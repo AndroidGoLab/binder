@@ -253,29 +253,20 @@ func writeStubConstructor(
 	for _, m := range decl.Methods {
 		methodOpts := scannerInputOptions(opts, m)
 		goName := AIDLToGoName(m.MethodName)
-		hasReturn := m.ReturnType != nil && typeIdentityName(m.ReturnType) != "void"
-		regular, _ := classifyParams(m.Params)
-		wrapNameMap := disambiguateParams(regular)
 
 		// Method signature.
+		params, results := methodGoShape(m, typeRef, methodOpts)
 		f.P("func (w *%s) %s(", wrapperName, goName)
 		f.P("\tctx context.Context,")
-		for _, param := range regular {
-			goType := paramGoType(typeRef, param, methodOpts)
-			f.P("\t%s %s,", wrapNameMap[param], goType)
+		for _, param := range params {
+			f.P("\t%s %s,", param.Name, param.Type)
 		}
-		if hasReturn {
-			goRetType := interfaceWireType(typeRef, m.ReturnType, opts)
-			f.P(") (%s, error) {", goRetType)
-		} else {
-			f.P(") error {")
-		}
+		f.P(") %s {", resultTypes(results))
 
 		// Build call args.
-		var args []string
-		args = append(args, "ctx")
-		for _, param := range regular {
-			args = append(args, wrapNameMap[param])
+		args := []string{"ctx"}
+		for _, param := range params {
+			args = append(args, param.Name)
 		}
 
 		f.P("\treturn w.impl.%s(%s)", goName, strings.Join(args, ", "))
@@ -333,21 +324,21 @@ func writeStubCase(
 	// Read parameters from data parcel. Track whether _err has been
 	// declared in this case scope so we can use = vs := correctly.
 	regularParams, _ := classifyParams(m.Params)
+	regular := make(map[*parser.ParamDecl]bool, len(regularParams))
+	for _, param := range regularParams {
+		regular[param] = true
+	}
 	allNameMap := disambiguateParams(m.Params)
-	paramVarNames := make([]string, 0, len(regularParams))
 	errDeclared := false
 
+	// Read the request. Out params carry no value, but AIDL clients send the
+	// requested length of an out array, which the server method receives.
 	for _, param := range m.Params {
+		varName := "_arg_" + allNameMap[param]
 		if param.Direction == parser.DirectionOut {
-			// Out-only params carry no value, but AIDL clients send the
-			// requested length of an out array; allocate that many elements.
-			varName := "_arg_" + allNameMap[param]
-			goType := interfaceWireType(typeRef, param.Type, opts)
-			f.P("\t\tvar %s %s", varName, goType)
 			if param.Type.IsArray {
-				writeStubReadOutArrayLength(f, varName, goType)
+				writeStubReadOutArrayLength(f, varName+"Len")
 			}
-			paramVarNames = append(paramVarNames, varName)
 			continue
 		}
 
@@ -358,45 +349,42 @@ func writeStubCase(
 			continue
 		}
 
-		varName := "_arg_" + allNameMap[param]
-		paramVarNames = append(paramVarNames, varName)
 		declared := writeStubReadParam(f, param, varName, opts, typeRef, errDeclared)
 		errDeclared = errDeclared || declared
 	}
 
-	// Build the call expression.
-	var callArgs []string
-	callArgs = append(callArgs, "ctx")
-	paramIdx := 0
+	// Call the server: inputs in declaration order, then out/inout values
+	// back as results after the return value.
+	callArgs := []string{"ctx"}
+	var lhs []string
+	if hasReturn {
+		f.P("\t\tvar _result %s", interfaceWireType(typeRef, m.ReturnType, opts))
+		lhs = append(lhs, "_result")
+	}
 	for _, param := range m.Params {
-		// Skip identity params that were discarded (not added to
-		// paramVarNames). DirectionOut identity params ARE in
-		// paramVarNames (handled at the top of the read loop), so
-		// only skip when the param was actually discarded.
-		if param.Direction != parser.DirectionOut && identityFieldForParam(param) != "" {
+		if !regular[param] {
 			continue
 		}
-		if paramIdx < len(paramVarNames) {
-			arg := paramVarNames[paramIdx]
-			if isOutOrInOut(param) {
-				arg = "&" + arg
+		varName := "_arg_" + allNameMap[param]
+		switch param.Direction {
+		case parser.DirectionOut:
+			if param.Type.IsArray {
+				callArgs = append(callArgs, varName+"Len")
 			}
-			callArgs = append(callArgs, arg)
-			paramIdx++
+			f.P("\t\tvar %s %s", varName, interfaceWireType(typeRef, param.Type, opts))
+			lhs = append(lhs, varName)
+		case parser.DirectionInOut:
+			callArgs = append(callArgs, varName)
+			lhs = append(lhs, varName)
+		default:
+			callArgs = append(callArgs, varName)
 		}
 	}
-
-	// When there's a return value, _result is always new, so := works.
-	// When there's no return value and _err was already declared by
-	// param reads, use = to avoid "no new variables" error.
-	switch {
-	case hasReturn:
-		f.P("\t\t_result, _err := s.Impl.%s(%s)", goName, strings.Join(callArgs, ", "))
-	case errDeclared:
-		f.P("\t\t_err = s.Impl.%s(%s)", goName, strings.Join(callArgs, ", "))
-	default:
-		f.P("\t\t_err := s.Impl.%s(%s)", goName, strings.Join(callArgs, ", "))
+	if !errDeclared {
+		f.P("\t\tvar _err error")
 	}
+	lhs = append(lhs, "_err")
+	f.P("\t\t%s = s.Impl.%s(%s)", strings.Join(lhs, ", "), goName, strings.Join(callArgs, ", "))
 
 	if isOneway {
 		// Oneway methods have no reply; return the error so the
@@ -429,12 +417,11 @@ func writeStubCase(
 			writeStubWriteReturn(f, m.ReturnType, opts, typeRef)
 		}
 
-		// Write out/inout params back to the reply parcel so the
+		// Write out/inout values back to the reply parcel so the
 		// proxy can read the modified values.
 		for _, param := range m.Params {
-			if param.Direction == parser.DirectionOut || param.Direction == parser.DirectionInOut {
-				outVarName := "_arg_" + allNameMap[param]
-				writeStubOutParam(f, param, outVarName, opts, typeRef)
+			if regular[param] && isOutOrInOut(param) {
+				writeStubOutParam(f, param, "_arg_"+allNameMap[param], opts, typeRef)
 			}
 		}
 
@@ -445,14 +432,15 @@ func writeStubCase(
 	}
 }
 
-// writeStubReadOutArrayLength reads the requested length of an out array
-// from the data parcel and allocates it, as AIDL stubs do.
+// writeStubReadOutArrayLength declares varName and reads into it the
+// requested length of an out array, which the server method receives; a
+// negative length is the client asking for a null array.
 func writeStubReadOutArrayLength(
 	f *GoFile,
 	varName string,
-	goType string,
 ) {
 	f.AddImport("fmt", "")
+	f.P("\t\tvar %s int", varName)
 	f.P("\t\t{")
 	f.P("\t\t\t_outLen, _err := _data.ReadInt32()")
 	f.P("\t\t\tif _err != nil {")
@@ -461,9 +449,7 @@ func writeStubReadOutArrayLength(
 	f.P("\t\t\tif _outLen > 1000000 {")
 	f.P("\t\t\t\treturn nil, fmt.Errorf(\"out array length too large: %%d\", _outLen)")
 	f.P("\t\t\t}")
-	f.P("\t\t\tif _outLen >= 0 {")
-	f.P("\t\t\t\t%s = make(%s, _outLen)", varName, goType)
-	f.P("\t\t\t}")
+	f.P("\t\t\t%s = int(_outLen)", varName)
 	f.P("\t\t}")
 }
 
@@ -472,33 +458,18 @@ func isOutOrInOut(param *parser.ParamDecl) bool {
 	return param.Direction == parser.DirectionOut || param.Direction == parser.DirectionInOut
 }
 
-// paramGoType returns the Go type of a method parameter in interface and proxy
-// signatures; out and inout parameters are pointers so callers receive the reply values.
-func paramGoType(
-	typeRef *TypeRefResolver,
-	param *parser.ParamDecl,
-	opts GenOptions,
-) string {
-	goType := interfaceWireType(typeRef, param.Type, opts)
-	if isOutOrInOut(param) {
-		return "*" + goType
-	}
-	return goType
-}
-
-// writeOutArrayLength writes the requested length of an out array, which AIDL
-// clients send in place of the value; other out params write nothing.
-// A nil slice requests zero elements: native servers reject the -1 null length.
+// writeOutArrayLength writes the requested length of an out array, which
+// AIDL clients send in place of the value; other out params write nothing.
 func writeOutArrayLength(
 	f *GoFile,
 	param *parser.ParamDecl,
-	varName string,
+	lengthExpr string,
 	indent string,
 ) {
 	if !param.Type.IsArray {
 		return
 	}
-	f.P("%s_data.WriteInt32(int32(len(%s)))", indent, varName)
+	f.P("%s_data.WriteInt32(int32(%s))", indent, lengthExpr)
 }
 
 // writeStubOutParam writes a single out/inout parameter value to the
@@ -1238,6 +1209,7 @@ type wireParam struct {
 	dexDesc       string // DEX type descriptor for signature matching
 	out           bool   // out param: carries no request value
 	outArray      bool   // out array: only its requested length is written
+	outLen        string // out array: the Go input holding the requested length
 }
 
 // writeWireParam emits the request bytes for one param: the value for
@@ -1247,7 +1219,7 @@ func writeWireParam(
 	m *parser.MethodDecl,
 	wp wireParam,
 	nameMap map[*parser.ParamDecl]string,
-	hasReturn bool,
+	results proxyResults,
 	opts GenOptions,
 	typeRef *TypeRefResolver,
 	indent string,
@@ -1255,13 +1227,13 @@ func writeWireParam(
 	param := m.Params[wp.index]
 	switch {
 	case wp.outArray:
-		writeOutArrayLength(f, param, nameMap[param], indent)
+		writeOutArrayLength(f, param, wp.outLen, indent)
 	case wp.out:
 	case wp.identityField != "":
 		expr := fmt.Sprintf(identityWriteExpr[typeIdentityName(param.Type)], "_identity."+wp.identityField)
 		f.P("%s%s", indent, expr)
 	default:
-		writeParamToParcelIndented(f, param, nameMap, hasReturn, opts, typeRef, indent)
+		writeParamToParcelIndented(f, param, nameMap, results, opts, typeRef, indent)
 	}
 }
 
@@ -1280,7 +1252,6 @@ func writeProxyMethod(
 	opts = scannerInputOptions(opts, m)
 	goName := AIDLToGoName(m.MethodName)
 	isOneway := m.Oneway || interfaceOneway
-	hasReturn := m.ReturnType != nil && typeIdentityName(m.ReturnType) != "void"
 	methodConst := "Method" + interfaceName + goName
 	operation := descriptorConst + ` + "." + ` + methodConst
 
@@ -1288,35 +1259,33 @@ func writeProxyMethod(
 	// and omitted from the proxy method signature.
 	regularParams, identityParams := classifyParams(m.Params)
 	hasIdentity := len(identityParams) > 0
-	nameMap := disambiguateParams(regularParams)
 
-	// Method signature — identity params are omitted.
+	// Out and inout values are named results; an inout result starts as its
+	// input, so the request and the reply use the same variable.
+	params, resultList := methodGoShape(m, typeRef, opts)
 	f.P("func (p *%s) %s(", proxyName, goName)
 	f.P("\tctx context.Context,")
-	for _, param := range regularParams {
-		goType := paramGoType(typeRef, param, opts)
-		f.P("\t%s %s,", nameMap[param], goType)
+	for _, param := range params {
+		f.P("\t%s %s,", param.Name, param.Type)
 	}
 	// Name the results so deferred cleanup can preserve or augment the returned error.
-	if hasReturn {
-		goRetType := interfaceWireType(typeRef, m.ReturnType, opts)
-		f.P(") (_result %s, _err error) {", goRetType)
-	} else {
-		f.P(") (_err error) {")
-	}
-	// Out and inout params are pointer destinations; the body uses their pointees.
+	f.P(") (%s) {", namedResults(resultList))
+	results := newProxyResults(resultList)
+	nameMap := disambiguateParams(regularParams)
 	valueMap := make(map[*parser.ParamDecl]string, len(nameMap))
+	outLen := make(map[*parser.ParamDecl]string)
 	for _, param := range regularParams {
 		name := nameMap[param]
-		if !isOutOrInOut(param) {
+		switch param.Direction {
+		case parser.DirectionOut:
+			valueMap[param] = outResultName(name)
+			outLen[param] = outLengthName(name)
+		case parser.DirectionInOut:
+			valueMap[param] = outResultName(name)
+			f.P("\t%s = %s", outResultName(name), name)
+		default:
 			valueMap[param] = name
-			continue
 		}
-		valueMap[param] = "(*" + name + ")"
-		f.AddImport("fmt", "")
-		f.P("\tif %s == nil {", name)
-		f.P("\t\treturn %sfmt.Errorf(\"%%s: nil %s destination\", %s)", codecErrorPrefix(hasReturn), name, operation)
-		f.P("\t}")
 	}
 	nameMap = valueMap
 	for _, param := range regularParams {
@@ -1325,7 +1294,7 @@ func writeProxyMethod(
 		}
 		identity, list := incompleteInterfaceValue(param.Type, opts)
 		if identity != "" {
-			emitIncompleteGuard(f, nameMap[param], identity, "\t", codecErrorPrefix(hasReturn), list)
+			emitIncompleteGuard(f, nameMap[param], identity, "\t", string(results), list)
 		}
 	}
 
@@ -1356,6 +1325,7 @@ func writeProxyMethod(
 			dexDesc:  AIDLTypeToDexDescriptor(param.Type, opts.Registry, opts.CurrentPkg),
 			out:      param.Direction == parser.DirectionOut,
 			outArray: param.Direction == parser.DirectionOut && param.Type.IsArray,
+			outLen:   outLen[param],
 		}
 		if field, ok := identityParams[i]; ok {
 			wp.identityField = field
@@ -1378,10 +1348,10 @@ func writeProxyMethod(
 	// and the reply carries out/inout values in that order.
 	adapted := false
 	if allResolvable {
-		adapted = writeSignatureAwareParams(f, m, wireParams, identityParams, nameMap, hasReturn, opts, typeRef, descriptorConst, interfaceName)
+		adapted = writeSignatureAwareParams(f, m, wireParams, identityParams, nameMap, results, opts, typeRef, descriptorConst, interfaceName)
 	} else {
 		// Fallback: write all params unconditionally (no signature adaptation).
-		writeAllParamsNormally(f, m, wireParams, identityParams, nameMap, hasReturn, opts, typeRef)
+		writeAllParamsNormally(f, m, wireParams, identityParams, nameMap, results, opts, typeRef)
 	}
 
 	// Determine flags.
@@ -1404,11 +1374,7 @@ func writeProxyMethod(
 		f.P("\t_code, _err := p.Remote.ResolveCode(ctx, %s, %s)", descriptorConst, methodConst)
 	}
 	f.P("\tif _err != nil {")
-	if hasReturn {
-		f.P("\t\treturn _result, fmt.Errorf(\"resolving %%s.%%s: %%w\", %s, %s, _err)", descriptorConst, methodConst)
-	} else {
-		f.P("\t\treturn fmt.Errorf(\"resolving %%s.%%s: %%w\", %s, %s, _err)", descriptorConst, methodConst)
-	}
+	f.P("\t\treturn %sfmt.Errorf(\"resolving %%s.%%s: %%w\", %s, %s, _err)", results, descriptorConst, methodConst)
 	f.P("\t}")
 	f.P("")
 	// The transport borrows the request. Any distinct reply is ours even on failure.
@@ -1420,13 +1386,13 @@ func writeProxyMethod(
 	if isOneway {
 		// A one-way transaction can return an empty or unexpected distinct parcel.
 		// Dispose it without reading any status or changing a committed send.
-		f.P("\t%s", errReturnStr(hasReturn))
+		f.P("\t%s", results.errReturn())
 	} else {
 		f.P("\tif _err != nil {")
-		f.P("\t\t%s", errReturnStr(hasReturn))
+		f.P("\t\t%s", results.errReturn())
 		f.P("\t}")
 		f.P("\tif !_replyOwned {")
-		f.P("\t\treturn %sfmt.Errorf(\"%%s: expected a non-nil reply distinct from the request\", %s)", codecErrorPrefix(hasReturn), operation)
+		f.P("\t\treturn %sfmt.Errorf(\"%%s: expected a non-nil reply distinct from the request\", %s)", results, operation)
 		f.P("\t}")
 		if needsContext {
 			f.P("\t_reply.SetTargetAPILevel(_data.TargetAPILevel())")
@@ -1442,21 +1408,21 @@ func writeProxyMethod(
 		// Read status.
 		f.P("")
 		f.P("\tif _err = binder.ReadStatus(_reply); _err != nil {")
-		f.P("\t\t%s", errReturnStr(hasReturn))
+		f.P("\t\t%s", results.errReturn())
 		f.P("\t}")
 
 		// AIDL writes the return value before out/inout arguments.
-		if hasReturn {
+		if m.ReturnType != nil && typeIdentityName(m.ReturnType) != "void" {
 			f.P("")
-			readReturnValue(f, m.ReturnType, opts, typeRef)
+			readReturnValue(f, m.ReturnType, opts, typeRef, results)
 		}
 
-		// Out/inout params are pointer destinations, so decoded values reach callers.
+		// Out/inout values are named results, so decoded values reach callers.
 		outArrayCounter := 0
 		switch {
 		case adapted && hasOutParams(m):
 			f.P("\tif _paramMap == nil {")
-			readOutParamsInOrder(f, m, nameMap, hasReturn, opts, typeRef, &outArrayCounter)
+			readOutParamsInOrder(f, m, nameMap, results, opts, typeRef, &outArrayCounter)
 			f.P("\t} else {")
 			// A device omits the params it dropped and orders the rest its way.
 			f.P("\t\tfor _, _pi := range _paramMap {")
@@ -1466,21 +1432,17 @@ func writeProxyMethod(
 					continue
 				}
 				f.P("\t\t\tcase %d:", i)
-				readOutParam(f, param, nameMap, hasReturn, opts, typeRef, &outArrayCounter)
+				readOutParam(f, param, nameMap, results, opts, typeRef, &outArrayCounter)
 			}
 			f.P("\t\t\t}")
 			f.P("\t\t}")
 			f.P("\t}")
 		default:
-			readOutParamsInOrder(f, m, nameMap, hasReturn, opts, typeRef, &outArrayCounter)
+			readOutParamsInOrder(f, m, nameMap, results, opts, typeRef, &outArrayCounter)
 		}
 
 		f.P("")
-		if hasReturn {
-			f.P("\treturn _result, nil")
-		} else {
-			f.P("\treturn nil")
-		}
+		f.P("\treturn %snil", results)
 	}
 
 	f.P("}")
@@ -1502,14 +1464,14 @@ func readOutParamsInOrder(
 	f *GoFile,
 	m *parser.MethodDecl,
 	nameMap map[*parser.ParamDecl]string,
-	hasReturn bool,
+	results proxyResults,
 	opts GenOptions,
 	typeRef *TypeRefResolver,
 	outArrayCounter *int,
 ) {
 	for _, param := range m.Params {
 		if isOutOrInOut(param) {
-			readOutParam(f, param, nameMap, hasReturn, opts, typeRef, outArrayCounter)
+			readOutParam(f, param, nameMap, results, opts, typeRef, outArrayCounter)
 		}
 	}
 }
@@ -1540,14 +1502,14 @@ func writeAllParamsNormally(
 	wireParams []wireParam,
 	identityParams map[int]string,
 	nameMap map[*parser.ParamDecl]string,
-	hasReturn bool,
+	results proxyResults,
 	opts GenOptions,
 	typeRef *TypeRefResolver,
 ) {
 	for _, wp := range wireParams {
 		param := m.Params[wp.index]
 		if wp.outArray {
-			writeOutArrayLength(f, param, nameMap[param], "\t")
+			writeOutArrayLength(f, param, wp.outLen, "\t")
 			continue
 		}
 		if wp.out {
@@ -1558,7 +1520,7 @@ func writeAllParamsNormally(
 			f.P("\t%s", expr)
 			continue
 		}
-		writeParamToParcel(f, param, nameMap, hasReturn, opts, typeRef)
+		writeParamToParcel(f, param, nameMap, results, opts, typeRef)
 	}
 }
 
@@ -1579,7 +1541,7 @@ func writeSignatureAwareParams(
 	wireParams []wireParam,
 	identityParams map[int]string,
 	nameMap map[*parser.ParamDecl]string,
-	hasReturn bool,
+	results proxyResults,
 	opts GenOptions,
 	typeRef *TypeRefResolver,
 	descriptorConst string,
@@ -1602,9 +1564,9 @@ func writeSignatureAwareParams(
 	if len(wireParams) == 1 && requiredScannerInput(m.Params[wireParams[0].index].Type, opts) {
 		f.AddImport("fmt", "")
 		f.P("\tif _sig != nil && !binder.SignatureMatches(_compiledDescs, _sig) {")
-		f.P("\t\treturn %sfmt.Errorf(%q)", codecErrorPrefix(hasReturn), m.MethodName+": incompatible native scanner signature")
+		f.P("\t\treturn %sfmt.Errorf(%q)", results, m.MethodName+": incompatible native scanner signature")
 		f.P("\t}")
-		writeParamToParcel(f, m.Params[wireParams[0].index], nameMap, hasReturn, opts, typeRef)
+		writeParamToParcel(f, m.Params[wireParams[0].index], nameMap, results, opts, typeRef)
 		return false
 	}
 
@@ -1613,7 +1575,7 @@ func writeSignatureAwareParams(
 
 	// Normal path: write all params in compiled order.
 	for _, wp := range wireParams {
-		writeWireParam(f, m, wp, nameMap, hasReturn, opts, typeRef, "\t\t")
+		writeWireParam(f, m, wp, nameMap, results, opts, typeRef, "\t\t")
 	}
 
 	f.P("\t} else {")
@@ -1627,11 +1589,11 @@ func writeSignatureAwareParams(
 	f.P("\t\t\tswitch _pi {")
 	f.P("\t\t\tcase -1:")
 	f.P("\t\t\t\tif _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {")
-	f.P("\t\t\t\t\treturn %sfmt.Errorf(\"%%s: device parameter %%d: %%w\", %s+\".\"+%s, _di, _err)", codecErrorPrefix(hasReturn), descriptorConst, methodConst)
+	f.P("\t\t\t\t\treturn %sfmt.Errorf(\"%%s: device parameter %%d: %%w\", %s+\".\"+%s, _di, _err)", results, descriptorConst, methodConst)
 	f.P("\t\t\t\t}")
 	for wi, wp := range wireParams {
 		f.P("\t\t\tcase %d:", wi)
-		writeWireParam(f, m, wp, nameMap, hasReturn, opts, typeRef, "\t\t\t\t")
+		writeWireParam(f, m, wp, nameMap, results, opts, typeRef, "\t\t\t\t")
 	}
 	f.P("\t\t\t}")
 	f.P("\t\t}")
@@ -1647,23 +1609,23 @@ func writeParamToParcelIndented(
 	f *GoFile,
 	param *parser.ParamDecl,
 	nameMap map[*parser.ParamDecl]string,
-	hasReturn bool,
+	results proxyResults,
 	opts GenOptions,
 	typeRef *TypeRefResolver,
 	indent string,
 ) {
 	varName := paramGoName(param, nameMap)
-	if emitIncompleteWrite(f, param.Type, opts, varName, "_data", indent, codecErrorPrefix(hasReturn)) {
+	if emitIncompleteWrite(f, param.Type, opts, varName, "_data", indent, string(results)) {
 		return
 	}
 
 	if param.Type.IsArray || typeIdentityName(param.Type) == "List" {
-		writeArrayToParcelWithIndent(f, param.Type, varName, hasReturn, opts, typeRef, indent)
+		writeArrayToParcelWithIndent(f, param.Type, varName, results, opts, typeRef, indent)
 		return
 	}
 
 	if typeIdentityName(param.Type) == "Map" {
-		writeMapToParcel(f, param.Type, varName, hasReturn, opts, typeRef, "_data", indent, "p.Remote.Transport()")
+		writeMapToParcel(f, param.Type, varName, results, opts, typeRef, "_data", indent, "p.Remote.Transport()")
 		return
 	}
 
@@ -1684,11 +1646,7 @@ func writeParamToParcelIndented(
 			if strings.Contains(info.WriteExpr, ".MarshalParcel") {
 				f.P("%s\t_data.WriteInt32(1)", indent)
 				f.P("%s\tif _err := %s; _err != nil {", indent, writeExpr)
-				if hasReturn {
-					f.P("%s\t\treturn _result, _err", indent)
-				} else {
-					f.P("%s\t\treturn _err", indent)
-				}
+				f.P("%s\t\t%s", indent, results.errReturn())
 				f.P("%s\t}", indent)
 			} else {
 				f.P("%s\t%s", indent, writeExpr)
@@ -1702,13 +1660,13 @@ func writeParamToParcelIndented(
 
 	if info.IsInterface {
 		f.P("%sif _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(%s), p.Remote.Transport()); _err != nil {", indent, varName)
-		if hasReturn { f.P("%s\treturn _result, _err", indent) } else { f.P("%s\treturn _err", indent) }
+		f.P("%s\t%s", indent, results.errReturn())
 		f.P("%s}", indent)
 		return
 	}
 	if info.IsIBinder {
 		f.P("%sif _err := binder.WriteBinderToParcel(ctx, _data, %s, p.Remote.Transport()); _err != nil {", indent, varName)
-		if hasReturn { f.P("%s\treturn _result, _err", indent) } else { f.P("%s\treturn _err", indent) }
+		f.P("%s\t%s", indent, results.errReturn())
 		f.P("%s}", indent)
 		return
 	}
@@ -1718,11 +1676,7 @@ func writeParamToParcelIndented(
 	if strings.Contains(info.WriteExpr, ".MarshalParcel") {
 		f.P("%s_data.WriteInt32(1)", indent)
 		f.P("%sif _err := %s; _err != nil {", indent, writeExpr)
-		if hasReturn {
-			f.P("%s\treturn _result, _err", indent)
-		} else {
-			f.P("%s\treturn _err", indent)
-		}
+		f.P("%s\t%s", indent, results.errReturn())
 		f.P("%s}", indent)
 		return
 	}
@@ -1736,7 +1690,7 @@ func writeArrayToParcelWithIndent(
 	f *GoFile,
 	ts *parser.TypeSpecifier,
 	varName string,
-	hasReturn bool,
+	results proxyResults,
 	opts GenOptions,
 	typeRef *TypeRefResolver,
 	indent string,
@@ -1759,19 +1713,15 @@ func writeArrayToParcelWithIndent(
 		case strings.Contains(elemInfo.WriteExpr, ".MarshalParcel"):
 			f.P("%s\t\t_data.WriteInt32(1)", indent)
 			f.P("%s\t\tif _err := %s; _err != nil {", indent, writeExpr)
-			if hasReturn {
-				f.P("%s\t\t\treturn _result, _err", indent)
-			} else {
-				f.P("%s\t\t\treturn _err", indent)
-			}
+			f.P("%s\t\t\t%s", indent, results.errReturn())
 			f.P("%s\t\t}", indent)
 		case elemInfo.IsInterface:
 			f.P("%s\t\tif _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(_item), p.Remote.Transport()); _err != nil {", indent)
-			if hasReturn { f.P("%s\t\t\treturn _result, _err", indent) } else { f.P("%s\t\t\treturn _err", indent) }
+			f.P("%s\t\t\t%s", indent, results.errReturn())
 			f.P("%s\t\t}", indent)
 		case elemInfo.IsIBinder:
 			f.P("%s\t\tif _err := binder.WriteBinderToParcel(ctx, _data, _item, p.Remote.Transport()); _err != nil {", indent)
-			if hasReturn { f.P("%s\t\t\treturn _result, _err", indent) } else { f.P("%s\t\t\treturn _err", indent) }
+			f.P("%s\t\t\t%s", indent, results.errReturn())
 			f.P("%s\t\t}", indent)
 		default:
 			f.P("%s\t\t%s", indent, writeExpr)
@@ -1834,35 +1784,34 @@ func writeByteArrayValue(
 	f.P("%s}", indent)
 }
 
-// writeParamToParcel writes the parcel serialization for a single input parameter.
-// hasReturn indicates whether the enclosing method has a return value, which
-// affects the shape of early-return error statements.
+// writeParamToParcel writes the parcel serialization for a single input
+// parameter; error returns repeat the method's named results.
 func writeParamToParcel(
 	f *GoFile,
 	param *parser.ParamDecl,
 	nameMap map[*parser.ParamDecl]string,
-	hasReturn bool,
+	results proxyResults,
 	opts GenOptions,
 	typeRef *TypeRefResolver,
 ) {
 	varName := paramGoName(param, nameMap)
-	if emitIncompleteWrite(f, param.Type, opts, varName, "_data", "\t", codecErrorPrefix(hasReturn)) {
+	if emitIncompleteWrite(f, param.Type, opts, varName, "_data", "\t", string(results)) {
 		return
 	}
 	if requiredScannerInput(param.Type, opts) {
 		f.P("\tif _err := writeRequiredScannerSettings(_data, %s); _err != nil {", varName)
-		f.P("\t\treturn %s_err", codecErrorPrefix(hasReturn))
+		f.P("\t\t%s", results.errReturn())
 		f.P("\t}")
 		return
 	}
 
 	if param.Type.IsArray || typeIdentityName(param.Type) == "List" {
-		writeArrayToParcelWithIndent(f, param.Type, varName, hasReturn, opts, typeRef, "\t")
+		writeArrayToParcelWithIndent(f, param.Type, varName, results, opts, typeRef, "\t")
 		return
 	}
 
 	if typeIdentityName(param.Type) == "Map" {
-		writeMapToParcel(f, param.Type, varName, hasReturn, opts, typeRef, "_data", "\t", "p.Remote.Transport()")
+		writeMapToParcel(f, param.Type, varName, results, opts, typeRef, "_data", "\t", "p.Remote.Transport()")
 		return
 	}
 
@@ -1888,11 +1837,7 @@ func writeParamToParcel(
 				// semantics. The null branch writes int32(0).
 				f.P("\t\t_data.WriteInt32(1)")
 				f.P("\t\tif _err := %s; _err != nil {", writeExpr)
-				if hasReturn {
-					f.P("\t\t\treturn _result, _err")
-				} else {
-					f.P("\t\t\treturn _err")
-				}
+				f.P("\t\t\t%s", results.errReturn())
 				f.P("\t\t}")
 			} else {
 				f.P("\t\t%s", writeExpr)
@@ -1909,13 +1854,13 @@ func writeParamToParcel(
 	// (BINDER_TYPE_BINDER) transparently.
 	if info.IsInterface {
 		f.P("\tif _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(%s), p.Remote.Transport()); _err != nil {", varName)
-		if hasReturn { f.P("\t\treturn _result, _err") } else { f.P("\t\treturn _err") }
+		f.P("\t\t%s", results.errReturn())
 		f.P("\t}")
 		return
 	}
 	if info.IsIBinder {
 		f.P("\tif _err := binder.WriteBinderToParcel(ctx, _data, %s, p.Remote.Transport()); _err != nil {", varName)
-		if hasReturn { f.P("\t\treturn _result, _err") } else { f.P("\t\treturn _err") }
+		f.P("\t\t%s", results.errReturn())
 		f.P("\t}")
 		return
 	}
@@ -1928,11 +1873,7 @@ func writeParamToParcel(
 		// this indicator before calling createFromParcel.
 		f.P("\t_data.WriteInt32(1)")
 		f.P("\tif _err := %s; _err != nil {", writeExpr)
-		if hasReturn {
-			f.P("\t\treturn _result, _err")
-		} else {
-			f.P("\t\treturn _err")
-		}
+		f.P("\t\t%s", results.errReturn())
 		f.P("\t}")
 		return
 	}
@@ -1979,17 +1920,18 @@ func readReturnValue(
 	retType *parser.TypeSpecifier,
 	opts GenOptions,
 	typeRef *TypeRefResolver,
+	results proxyResults,
 ) {
-	if emitIncompleteRead(f, retType, opts, typeRef, "_result", "_reply", "\t", "_result, ", "parcel.ErrIncompleteResult", false) {
+	if emitIncompleteRead(f, retType, opts, typeRef, "_result", "_reply", "\t", string(results), "parcel.ErrIncompleteResult", false) {
 		return
 	}
 	if retType.IsArray || typeIdentityName(retType) == "List" {
-		readArrayFromReply(f, retType, opts, typeRef)
+		readArrayFromReply(f, retType, opts, typeRef, results)
 		return
 	}
 
 	if typeIdentityName(retType) == "Map" {
-		readMapFromReply(f, retType, opts, typeRef, "_reply", "_result", "\t", "return _result, _err")
+		readMapFromReply(f, retType, opts, typeRef, "_reply", "_result", "\t", results.errReturn())
 		return
 	}
 
@@ -2004,12 +1946,12 @@ func readReturnValue(
 			f.AddImport("github.com/AndroidGoLab/binder/parcel", "")
 			f.P("\t_nullInd, _err := _reply.ReadInt32()")
 			f.P("\tif _err != nil {")
-			f.P("\t\treturn _result, _err")
+			f.P("\t\t%s", results.errReturn())
 			f.P("\t}")
 			f.P("\tif _nullInd != 0 {")
 			f.P("\t\t_endPos, _err := parcel.ReadParcelableHeader(_reply)")
 			f.P("\t\tif _err != nil {")
-			f.P("\t\t\treturn _result, _err")
+			f.P("\t\t\t%s", results.errReturn())
 			f.P("\t\t}")
 			f.P("\t\tparcel.SkipToParcelableEnd(_reply, _endPos)")
 			f.P("\t}")
@@ -2024,19 +1966,19 @@ func readReturnValue(
 		// calling createFromParcel. Skip unmarshaling for null (0).
 		f.P("\t_nullIndicator, _err := _reply.ReadInt32()")
 		f.P("\tif _err != nil {")
-		f.P("\t\treturn _result, _err")
+		f.P("\t\t%s", results.errReturn())
 		f.P("\t}")
 		f.P("\tif _nullIndicator != 0 {")
 		if isDisplayModeReference(retType) {
 			base := strings.TrimPrefix(resolveTypeRef(typeRef, retType), "*")
 			f.P("\t\t_value := new(%s)", base)
-			f.P("\t\tif _err = _value.UnmarshalParcel(_reply); _err != nil { return nil, _err }")
+			f.P("\t\tif _err = _value.UnmarshalParcel(_reply); _err != nil { %s }", results.errReturn())
 			f.P("\t\t_result = _value")
 			f.P("\t}")
 			return
 		}
 		f.P("\t\tif _err = _result.UnmarshalParcel(_reply); _err != nil {")
-		f.P("\t\t\treturn _result, _err")
+		f.P("\t\t\t%s", results.errReturn())
 		f.P("\t\t}")
 		f.P("\t}")
 		return
@@ -2046,7 +1988,7 @@ func readReturnValue(
 		proxyConstructor := interfaceProxyConstructor(typeRef, retType)
 		f.P("\t_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())")
 		f.P("\tif _err != nil {")
-		f.P("\t\treturn _result, _err")
+		f.P("\t\t%s", results.errReturn())
 		f.P("\t}")
 		f.P("\tif _binder != nil { _result = %s(_binder) }", proxyConstructor)
 		return
@@ -2055,7 +1997,7 @@ func readReturnValue(
 	if info.IsIBinder {
 		f.P("\t_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())")
 		f.P("\tif _err != nil {")
-		f.P("\t\treturn _result, _err")
+		f.P("\t\t%s", results.errReturn())
 		f.P("\t}")
 		f.P("\t_result = _binder")
 		return
@@ -2065,7 +2007,7 @@ func readReturnValue(
 		goType := resolveTypeRef(typeRef, retType)
 		f.P("\t_raw, _err := %s", readExpr)
 		f.P("\tif _err != nil {")
-		f.P("\t\treturn _result, _err")
+		f.P("\t\t%s", results.errReturn())
 		f.P("\t}")
 		f.P("\t_result = %s(_raw)", goType)
 		return
@@ -2073,7 +2015,7 @@ func readReturnValue(
 
 	f.P("\t_result, _err = %s", readExpr)
 	f.P("\tif _err != nil {")
-	f.P("\t\treturn _result, _err")
+	f.P("\t\t%s", results.errReturn())
 	f.P("\t}")
 }
 
@@ -2083,6 +2025,7 @@ func readArrayFromReply(
 	retType *parser.TypeSpecifier,
 	opts GenOptions,
 	typeRef *TypeRefResolver,
+	results proxyResults,
 ) {
 	elemType := elementTypeSpec(retType)
 
@@ -2091,7 +2034,7 @@ func readArrayFromReply(
 	if typeIdentityName(elemType) == "byte" {
 		f.P("\t_result, _err = _reply.ReadByteArray()")
 		f.P("\tif _err != nil {")
-		f.P("\t\treturn _result, _err")
+		f.P("\t\t%s", results.errReturn())
 		f.P("\t}")
 		return
 	}
@@ -2101,10 +2044,10 @@ func readArrayFromReply(
 
 	f.P("\t_count, _err := _reply.ReadInt32()")
 	f.P("\tif _err != nil {")
-	f.P("\t\treturn _result, _err")
+	f.P("\t\t%s", results.errReturn())
 	f.P("\t}")
 	f.P("\tif _count > 1000000 {")
-	f.P("\t\treturn _result, fmt.Errorf(\"array count too large: %%d\", _count)")
+	f.P("\t\treturn %sfmt.Errorf(\"array count too large: %%d\", _count)", results)
 	f.P("\t}")
 	f.P("")
 	f.P("\tif _count >= 0 {")
@@ -2119,11 +2062,11 @@ func readArrayFromReply(
 		if isLikelyParcelable(elemType) {
 			f.AddImport("github.com/AndroidGoLab/binder/parcel", "")
 			f.P("\t\t\tif _, _err = _reply.ReadInt32(); _err != nil {")
-			f.P("\t\t\t\treturn _result, _err")
+			f.P("\t\t\t\t%s", results.errReturn())
 			f.P("\t\t\t}")
 			f.P("\t\t\t_endPos, _err := parcel.ReadParcelableHeader(_reply)")
 			f.P("\t\t\tif _err != nil {")
-			f.P("\t\t\t\treturn _result, _err")
+			f.P("\t\t\t\t%s", results.errReturn())
 			f.P("\t\t\t}")
 			f.P("\t\t\tparcel.SkipToParcelableEnd(_reply, _endPos)")
 		}
@@ -2136,31 +2079,31 @@ func readArrayFromReply(
 	case strings.Contains(elemReadExpr, ".UnmarshalParcel"):
 		// Parcel.writeTypedObject writes a presence marker followed directly
 		// by the parcelable, without a list-specific size envelope.
-		emitReadTypedElement(f, "\t\t\t", "_reply", "_result[_i]", "_result, ")
+		emitReadTypedElement(f, "\t\t\t", "_reply", "_result[_i]", string(results))
 	case elemInfo.IsInterface:
 		proxyConstructor := interfaceProxyConstructor(typeRef, elemType)
 		f.P("\t\t\t_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())")
 		f.P("\t\t\tif _err != nil {")
-		f.P("\t\t\t\treturn _result, _err")
+		f.P("\t\t\t\t%s", results.errReturn())
 		f.P("\t\t\t}")
 		f.P("\t\t\tif _binder != nil { _result[_i] = %s(_binder) }", proxyConstructor)
 	case elemInfo.IsIBinder:
 		f.P("\t\t\t_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())")
 		f.P("\t\t\tif _err != nil {")
-		f.P("\t\t\t\treturn _result, _err")
+		f.P("\t\t\t\t%s", results.errReturn())
 		f.P("\t\t\t}")
 		f.P("\t\t\t_result[_i] = _binder")
 	case elemInfo.NeedsCast:
 		elemGoType := resolveTypeRef(typeRef, elemType)
 		f.P("\t\t\t_raw, _err := %s", elemReadExpr)
 		f.P("\t\t\tif _err != nil {")
-		f.P("\t\t\t\treturn _result, _err")
+		f.P("\t\t\t\t%s", results.errReturn())
 		f.P("\t\t\t}")
 		f.P("\t\t\t_result[_i] = %s(_raw)", elemGoType)
 	default:
 		f.P("\t\t\t_result[_i], _err = %s", elemReadExpr)
 		f.P("\t\t\tif _err != nil {")
-		f.P("\t\t\t\treturn _result, _err")
+		f.P("\t\t\t\t%s", results.errReturn())
 		f.P("\t\t\t}")
 	}
 
@@ -2168,33 +2111,32 @@ func readArrayFromReply(
 	f.P("\t}")
 }
 
-// readOutParam writes code to read an out/inout parameter from a reply parcel.
-// hasReturn indicates whether the enclosing method has a return value, which
-// affects the shape of early-return error statements.
+// readOutParam writes code to read an out/inout parameter from a reply
+// parcel into its named result; error returns repeat the named results.
 // outArrayIdx is a pointer to a counter for unique variable names when
 // reading multiple array out-params in the same method.
 func readOutParam(
 	f *GoFile,
 	param *parser.ParamDecl,
 	nameMap map[*parser.ParamDecl]string,
-	hasReturn bool,
+	results proxyResults,
 	opts GenOptions,
 	typeRef *TypeRefResolver,
 	outArrayIdx *int,
 ) {
 	varName := paramGoName(param, nameMap)
-	if emitIncompleteRead(f, param.Type, opts, typeRef, varName, "_reply", "\t", codecErrorPrefix(hasReturn), "parcel.ErrIncompleteCodec", false) {
+	if emitIncompleteRead(f, param.Type, opts, typeRef, varName, "_reply", "\t", string(results), "parcel.ErrIncompleteCodec", false) {
 		return
 	}
 
 	// Handle array/List out-params by reading element-by-element.
 	if param.Type.IsArray || typeIdentityName(param.Type) == "List" {
-		readOutParamArray(f, param.Type, varName, hasReturn, opts, typeRef, outArrayIdx)
+		readOutParamArray(f, param.Type, varName, results, opts, typeRef, outArrayIdx)
 		return
 	}
 
 	if typeIdentityName(param.Type) == "Map" {
-		readMapFromReply(f, param.Type, opts, typeRef, "_reply", varName, "\t", errReturnStr(hasReturn))
+		readMapFromReply(f, param.Type, opts, typeRef, "_reply", varName, "\t", results.errReturn())
 		return
 	}
 
@@ -2203,7 +2145,7 @@ func readOutParam(
 		return
 	}
 
-	errReturn := errReturnStr(hasReturn)
+	errReturn := results.errReturn()
 
 	if strings.Contains(info.ReadExpr, ".UnmarshalParcel") {
 		// Java's readTypedObject reads int32 null indicator before
@@ -2270,7 +2212,7 @@ func readOutParamArray(
 	f *GoFile,
 	ts *parser.TypeSpecifier,
 	varName string,
-	hasReturn bool,
+	results proxyResults,
 	opts GenOptions,
 	typeRef *TypeRefResolver,
 	outArrayIdx *int,
@@ -2280,13 +2222,9 @@ func readOutParamArray(
 	// AIDL uses compact readByteArray for byte[], not per-element
 	// ReadPaddedByte. This matches the NDK AParcel_readByteArray format.
 	if typeIdentityName(elemType) == "byte" {
-		errReturn := "\t\treturn _err"
-		if hasReturn {
-			errReturn = "\t\treturn _result, _err"
-		}
 		f.P("\t%s, _err = _reply.ReadByteArray()", varName)
 		f.P("\tif _err != nil {")
-		f.P("%s", errReturn)
+		f.P("\t\t%s", results.errReturn())
 		f.P("\t}")
 		return
 	}
@@ -2297,21 +2235,14 @@ func readOutParamArray(
 	countVar := fmt.Sprintf("_outCount%d", *outArrayIdx)
 	*outArrayIdx++
 
-	errReturn := "\t\treturn _err"
-	if hasReturn {
-		errReturn = "\t\treturn _result, _err"
-	}
+	errReturn := "\t\t" + results.errReturn()
 
 	f.P("\t%s, _err := _reply.ReadInt32()", countVar)
 	f.P("\tif _err != nil {")
 	f.P("%s", errReturn)
 	f.P("\t}")
 	f.P("\tif %s > 1000000 {", countVar)
-	if hasReturn {
-		f.P("\t\treturn _result, fmt.Errorf(\"array count too large: %%d\", %s)", countVar)
-	} else {
-		f.P("\t\treturn fmt.Errorf(\"array count too large: %%d\", %s)", countVar)
-	}
+	f.P("\t\treturn %sfmt.Errorf(\"array count too large: %%d\", %s)", results, countVar)
 	f.P("\t}")
 	f.P("\tif %s >= 0 {", countVar)
 	f.P("\t\t%s = make(%s, %s)", varName, goType, countVar)
@@ -2392,7 +2323,7 @@ func writeMapToParcel(
 	f *GoFile,
 	ts *parser.TypeSpecifier,
 	varName string,
-	hasReturn bool,
+	results proxyResults,
 	opts GenOptions,
 	typeRef *TypeRefResolver,
 	parcelVar string,
@@ -2422,7 +2353,7 @@ func writeMapToParcel(
 		writeValExpr := fmt.Sprintf(valInfo.WriteExpr, valVar)
 		writeValExpr = strings.ReplaceAll(writeValExpr, "_data", parcelVar)
 
-		errReturn := errReturnStr(hasReturn)
+		errReturn := results.errReturn()
 		writeMapElemExpr(f, keyInfo, writeKeyExpr, errReturn, indent+"\t\t", parcelVar, transportExpr, keyVar)
 		writeMapElemExpr(f, valInfo, writeValExpr, errReturn, indent+"\t\t", parcelVar, transportExpr, valVar)
 
@@ -2736,13 +2667,116 @@ func mapRangeVarWithAssertion(
 	return varName + ".(" + concreteGoType + ")"
 }
 
-// errReturnStr returns the appropriate error return statement based on
-// whether the enclosing method has a return value.
-func errReturnStr(hasReturn bool) string {
-	if hasReturn {
-		return "return _result, _err"
+// proxyResults is the comma-terminated list of a proxy method's non-error
+// named results, which every generated return statement repeats before the
+// error.
+//
+// Example: "_result, _outPorts, " for listAudioPorts.
+type proxyResults string
+
+// newProxyResults lists the names of results.
+//
+// Example: newProxyResults(results) in writeProxyMethod.
+func newProxyResults(results []goParam) proxyResults {
+	var b strings.Builder
+	for _, r := range results {
+		b.WriteString(r.Name)
+		b.WriteString(", ")
 	}
-	return "return _err"
+	return proxyResults(b.String())
+}
+
+// errReturn is the return statement for an error held in _err.
+//
+// Example: f.P("\t\t%s", results.errReturn()).
+func (r proxyResults) errReturn() string {
+	return "return " + string(r) + "_err"
+}
+
+// goParam is one Go parameter or named result of a generated method.
+//
+// Example: {Name: "portsLen", Type: "int"}.
+type goParam struct {
+	Name string
+	Type string
+}
+
+// outResultName names the proxy result holding an out/inout param's value.
+//
+// Example: "ports" gives "_outPorts".
+func outResultName(name string) string {
+	return "_out" + strings.ToUpper(name[:1]) + name[1:]
+}
+
+// outLengthName names the input holding an out array's requested length.
+//
+// Example: "ports" gives "portsLen".
+func outLengthName(name string) string {
+	return name + "Len"
+}
+
+// methodGoShape returns the Go parameters (after ctx) and the non-error
+// results shared by m's interface, proxy and server methods. In and inout
+// params are inputs; an out array becomes the input <name>Len, the length
+// the client requests (AIDL clients send it in the array's place); out
+// and inout values are results after the return value, in declaration
+// order. Identity params are omitted (proxies fill them in).
+//
+// Example: void f(out int[] a, inout Foo b) gives inputs (aLen int, b Foo)
+// and results (_outA []int32, _outB Foo).
+func methodGoShape(
+	m *parser.MethodDecl,
+	typeRef *TypeRefResolver,
+	opts GenOptions,
+) (params []goParam, results []goParam) {
+	regularParams, _ := classifyParams(m.Params)
+	nameMap := disambiguateParams(regularParams)
+	if m.ReturnType != nil && typeIdentityName(m.ReturnType) != "void" {
+		results = append(results, goParam{Name: "_result", Type: interfaceWireType(typeRef, m.ReturnType, opts)})
+	}
+	for _, p := range regularParams {
+		name := nameMap[p]
+		goType := interfaceWireType(typeRef, p.Type, opts)
+		switch p.Direction {
+		case parser.DirectionOut:
+			if p.Type.IsArray {
+				params = append(params, goParam{Name: outLengthName(name), Type: "int"})
+			}
+			results = append(results, goParam{Name: outResultName(name), Type: goType})
+		case parser.DirectionInOut:
+			params = append(params, goParam{Name: name, Type: goType})
+			results = append(results, goParam{Name: outResultName(name), Type: goType})
+		default:
+			params = append(params, goParam{Name: name, Type: goType})
+		}
+	}
+	return params, results
+}
+
+// resultTypes renders results and the trailing error as an unnamed result
+// list, parenthesized unless it is the error alone.
+//
+// Example: "([]int32, Foo, error)".
+func resultTypes(results []goParam) string {
+	if len(results) == 0 {
+		return "error"
+	}
+	types := make([]string, 0, len(results)+1)
+	for _, r := range results {
+		types = append(types, r.Type)
+	}
+	return "(" + strings.Join(append(types, "error"), ", ") + ")"
+}
+
+// namedResults renders results and the trailing _err as a named result list.
+//
+// Example: "_result int32, _outPorts []AudioPortFw, _err error".
+func namedResults(results []goParam) string {
+	named := make([]string, 0, len(results)+1)
+	for _, r := range results {
+		named = append(named, r.Name+" "+r.Type)
+	}
+	return strings.Join(append(named, "_err error"), ", ")
 }
 
 // methodSignature returns the Go signature for a method declaration.
@@ -2759,26 +2793,12 @@ func methodSignature(
 		opts = options[0]
 	}
 	opts = scannerInputOptions(opts, m)
-	goName := AIDLToGoName(m.MethodName)
-	hasReturn := m.ReturnType != nil && typeIdentityName(m.ReturnType) != "void"
-
-	regularParams, _ := classifyParams(m.Params)
-	nameMap := disambiguateParams(regularParams)
-
-	var params []string
-	params = append(params, "ctx context.Context")
-	for _, p := range regularParams {
-		goType := paramGoType(typeRef, p, opts)
-		params = append(params, nameMap[p]+" "+goType)
+	params, results := methodGoShape(m, typeRef, opts)
+	parts := []string{"ctx context.Context"}
+	for _, p := range params {
+		parts = append(parts, p.Name+" "+p.Type)
 	}
-
-	paramStr := strings.Join(params, ", ")
-
-	if hasReturn {
-		goRetType := interfaceWireType(typeRef, m.ReturnType, opts)
-		return fmt.Sprintf("%s(%s) (%s, error)", goName, paramStr, goRetType)
-	}
-	return fmt.Sprintf("%s(%s) error", goName, paramStr)
+	return fmt.Sprintf("%s(%s) %s", AIDLToGoName(m.MethodName), strings.Join(parts, ", "), resultTypes(results))
 }
 
 // isDisplayModeReference identifies the scoped nullable Java display object.

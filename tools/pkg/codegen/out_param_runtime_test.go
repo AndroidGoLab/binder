@@ -27,7 +27,7 @@ func TestOutParamsRoundTrip(t *testing.T) {
 		},
 	}, {
 		MethodName: "read", ReturnType: &parser.TypeSpecifier{Name: "void"},
-		Params:     []*parser.ParamDecl{{ParamName: "ids", Type: intArray, Direction: parser.DirectionIn}},
+		Params: []*parser.ParamDecl{{ParamName: "ids", Type: intArray, Direction: parser.DirectionIn}},
 	}, {
 		MethodName: "listFor", ReturnType: &parser.TypeSpecifier{Name: "int"},
 		Params: []*parser.ParamDecl{
@@ -57,7 +57,7 @@ func TestOutParamsRoundTrip(t *testing.T) {
 	}, {
 		// One in a device may extend with parameters we don't compile.
 		MethodName: "scalar", ReturnType: &parser.TypeSpecifier{Name: "void"},
-		Params:     []*parser.ParamDecl{{ParamName: "x", Type: &parser.TypeSpecifier{Name: "int"}, Direction: parser.DirectionIn}},
+		Params: []*parser.ParamDecl{{ParamName: "x", Type: &parser.TypeSpecifier{Name: "int"}, Direction: parser.DirectionIn}},
 	}}}
 	src, err := GenerateInterface(decl, "example", "example.IList")
 	require.NoError(t, err)
@@ -127,12 +127,7 @@ func TestProxyOutParams(t *testing.T) {
 	proxy := NewListProxy(binder.NewProxyBinder(tr, binder.CallerIdentity{}, 1))
 	for _, requested := range []int{0, 3} {
 		tr.reply = reply()
-		counts := []int32{4}
-		var items []int32
-		if requested > 0 {
-			items = make([]int32, requested)
-		}
-		result, err := proxy.List(ctx, &counts, &items)
+		result, counts, items, err := proxy.List(ctx, []int32{4}, requested)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -143,22 +138,19 @@ func TestProxyOutParams(t *testing.T) {
 			t.Fatalf("result=%d counts=%v items=%v", result, counts, items)
 		}
 	}
-	if _, err := proxy.List(ctx, nil, nil); err == nil {
-		t.Fatal("nil destinations accepted")
-	}
 
-	// A -1 (null) out array in the reply clears the caller's old contents.
+	// A -1 (null) array in the reply decodes as nil.
 	tr.reply = parcel.New()
 	binder.WriteStatus(tr.reply, nil)
 	tr.reply.WriteInt32(5)
 	tr.reply.WriteInt32(-1)
 	tr.reply.WriteInt32(-1)
-	counts, items := []int32{4}, []int32{7, 7}
-	if _, err := proxy.List(ctx, &counts, &items); err != nil {
+	_, counts, items, err := proxy.List(ctx, []int32{4}, 2)
+	if err != nil {
 		t.Fatal(err)
 	}
 	if counts != nil || items != nil {
-		t.Fatalf("null reply arrays kept old contents: counts=%v items=%v", counts, items)
+		t.Fatalf("null reply arrays decoded as counts=%v items=%v", counts, items)
 	}
 
 	// Stable interface: a nil non-nullable in array is sent empty; only
@@ -192,8 +184,7 @@ func requestTail(b []byte, n int) []int32 {
 }
 
 // The device signature decides which params the request and reply carry
-// and where an out array's length goes; a dropped param leaves the
-// caller's destination unchanged.
+// and where an out array's length goes; a dropped inout returns its input.
 func TestProxyDeviceSignature(t *testing.T) {
 	ctx := t.Context()
 	for _, tc := range []struct {
@@ -228,9 +219,7 @@ func TestProxyDeviceSignature(t *testing.T) {
 		binder.WriteStatus(tr.reply, nil)
 		tc.reply(tr.reply)
 		proxy := NewListProxy(binder.NewProxyBinder(tr, binder.CallerIdentity{}, 1))
-		counts := []int64{4}
-		var items []int32
-		result, err := proxy.ListFor(ctx, 3, &counts, &items)
+		result, counts, items, err := proxy.ListFor(ctx, 3, []int64{4}, 0)
 		if err != nil {
 			t.Fatalf("%s: %v", tc.name, err)
 		}
@@ -254,9 +243,8 @@ func TestProxyIntArrayWireOrder(t *testing.T) {
 			tr.reply.WriteInt32(v)
 		}
 		proxy := NewListProxy(binder.NewProxyBinder(tr, binder.CallerIdentity{}, 1))
-		a1 := make([]int32, 2)
-		a2 := []int32{8}
-		if err := proxy.IntArray(ctx, []int32{7}, &a1, &a2); err != nil {
+		a1, a2, err := proxy.IntArray(ctx, []int32{7}, 2, []int32{8})
+		if err != nil {
 			t.Fatal(err)
 		}
 		if got, want := requestTail(tr.request, 5), []int32{1, 7, 2, 1, 8}; !slices.Equal(got, want) {
@@ -269,7 +257,7 @@ func TestProxyIntArrayWireOrder(t *testing.T) {
 }
 
 // A device that reorders two outs sends their lengths and reply values in
-// its order; each value still lands in its own Go destination.
+// its order; each value still lands in its own result.
 func TestProxyReorderedOuts(t *testing.T) {
 	tr := &listTransport{sig: []string{"[J", "[I"}, reply: parcel.New()}
 	binder.WriteStatus(tr.reply, nil)
@@ -279,9 +267,8 @@ func TestProxyReorderedOuts(t *testing.T) {
 	tr.reply.WriteInt32(5)
 	tr.reply.WriteInt32(6)
 	proxy := NewListProxy(binder.NewProxyBinder(tr, binder.CallerIdentity{}, 1))
-	a := make([]int32, 2)
-	b := make([]int64, 1)
-	if err := proxy.Outs(t.Context(), &a, &b); err != nil {
+	a, b, err := proxy.Outs(t.Context(), 2, 1)
+	if err != nil {
 		t.Fatal(err)
 	}
 	if got, want := requestTail(tr.request, 2), []int32{1, 2}; !slices.Equal(got, want) {
@@ -332,30 +319,35 @@ func TestProxyDeviceOnlySlots(t *testing.T) {
 	}
 }
 
-// listImpl fills the out array the stub allocated.
+// listImpl fills the out array to the requested length.
 type listImpl struct{ gotLen int }
 
 func (*listImpl) Read(context.Context, []int32) error { return nil }
 
 func (*listImpl) ReadNullable(context.Context, []int32) error { return nil }
 
-func (*listImpl) ListFor(context.Context, int32, *[]int64, *[]int32) (int32, error) { return 0, nil }
+func (*listImpl) ListFor(context.Context, int32, []int64, int) (int32, []int64, []int32, error) {
+	return 0, nil, nil, nil
+}
 
-func (*listImpl) IntArray(context.Context, []int32, *[]int32, *[]int32) error { return nil }
+func (*listImpl) IntArray(context.Context, []int32, int, []int32) ([]int32, []int32, error) {
+	return nil, nil, nil
+}
 
 func (*listImpl) AsBinder() binder.IBinder { return nil }
 
-func (*listImpl) Outs(context.Context, *[]int32, *[]int64) error { return nil }
+func (*listImpl) Outs(context.Context, int, int) ([]int32, []int64, error) { return nil, nil, nil }
 
 func (*listImpl) Scalar(context.Context, int32) error { return nil }
 
-func (l *listImpl) List(_ context.Context, counts *[]int32, items *[]int32) (int32, error) {
-	l.gotLen = len(*items)
-	for i := range *items {
-		(*items)[i] = int32(i + 10)
+func (l *listImpl) List(_ context.Context, counts []int32, itemsLen int) (int32, []int32, []int32, error) {
+	l.gotLen = itemsLen
+	items := make([]int32, itemsLen)
+	for i := range items {
+		items[i] = int32(i + 10)
 	}
-	(*counts)[0]++
-	return 7, nil
+	counts[0]++
+	return 7, counts, items, nil
 }
 
 func TestStubOutParams(t *testing.T) {
@@ -373,7 +365,7 @@ func TestStubOutParams(t *testing.T) {
 		t.Fatal(err)
 	}
 	if impl.gotLen != 2 {
-		t.Fatalf("stub allocated %d out elements, want 2", impl.gotLen)
+		t.Fatalf("stub passed requested length %d, want 2", impl.gotLen)
 	}
 	r.SetPosition(0)
 	if err := binder.ReadStatus(r); err != nil {

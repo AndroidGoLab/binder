@@ -13,14 +13,6 @@ func incompleteInterfaceValue(ts *parser.TypeSpecifier, opts GenOptions) (string
  return typeIdentityName(ts), list
 }
 
-// codecErrorPrefix supplies any result required by a proxy's error return.
-//
-// Example: a getter returns its zero result before the codec error.
-func codecErrorPrefix(hasReturn bool) string {
- if hasReturn { return "_result, " }
- return ""
-}
-
 // emitIncompleteWrite writes only representable null and empty envelopes.
 //
 // Example: a nil ProxyInfo writes a Java null marker.

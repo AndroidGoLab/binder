@@ -8,7 +8,8 @@ import (
 )
 
 // TestOutArrayLengthFlag checks that an out array is sized by a
-// --<name>-length flag, since its length is the requested element count.
+// --<name>-length flag passed as the proxy's length input, and that the
+// array comes back as a result.
 func TestOutArrayLengthFlag(t *testing.T) {
 	iface := &interfaceInfo{Descriptor: "endpoint.IStates", ImportPath: "example.org/outfixture/endpoint", ProxyConstructor: "NewStatesProxy"}
 	gc := &genContext{iface: iface, ifaceAlias: "endpoint", importAliases: map[string]string{iface.ImportPath: "endpoint"}, aliasCounts: map[string]int{"endpoint": 1}}
@@ -18,7 +19,6 @@ func TestOutArrayLengthFlag(t *testing.T) {
 	}}, gc)
 	out := src.String()
 	require.Contains(t, out, `cmd.Flags().Int32("states-length", 0,`)
-	require.Contains(t, out, `if _n, _ := cmd.Flags().GetInt32("states-length"); _n > 0 {`)
-	require.Contains(t, out, "flagStates = make([]int32, _n)")
-	require.Contains(t, out, "&flagStates")
+	require.Contains(t, out, `flagStatesLen, _ := cmd.Flags().GetInt32("states-length")`)
+	require.Contains(t, out, "flagStates, err = svcProxy.GetStates(ctx, int(flagStatesLen))")
 }

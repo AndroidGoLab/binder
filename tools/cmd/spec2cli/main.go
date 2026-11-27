@@ -96,8 +96,8 @@ type paramInfo struct {
 	Name                    string
 	Type                    string
 	Ref                     *spec.TypeRef
-	IsOut                   bool // true for "out" params — passed as zero values, no CLI flag
-	IsDestination           bool // true for "out" and "inout" params — passed by pointer
+	IsOut                   bool // true for "out" params — returned as results, no CLI flag
+	IsDestination           bool // true for "out" and "inout" params — returned as results
 	RequiredScannerSettings bool
 }
 
@@ -2686,31 +2686,44 @@ func writeMethodCmd(
 	for _, p := range m.Params {
 		if p.IsOut {
 			// Out params carry no input value. An out array sends its length as
-			// the requested element count, so it is sized by a --<name>-length flag.
-			resolvedType := gc.resolveGoType(p.Type, p.Ref)
-			fmt.Fprintf(buf, "\t\t\tvar %s %s\n", paramVarName(p), resolvedType)
-			if strings.HasPrefix(resolvedType, "[]") {
-				fmt.Fprintf(buf, "\t\t\tif _n, _ := cmd.Flags().GetInt32(%q); _n > 0 {\n", outArrayLengthFlag(p))
-				fmt.Fprintf(buf, "\t\t\t\t%s = make(%s, _n)\n", paramVarName(p), resolvedType)
-				buf.WriteString("\t\t\t}\n")
+			// the requested element count, sized by a --<name>-length flag.
+			if strings.HasPrefix(gc.resolveGoType(p.Type, p.Ref), "[]") {
+				fmt.Fprintf(buf, "\t\t\t%sLen, _ := cmd.Flags().GetInt32(%q)\n", paramVarName(p), outArrayLengthFlag(p))
 			}
 			continue
 		}
 		writeParamExtraction(buf, p, gc)
 	}
 
-	switch {
-	case m.ReturnType != "":
-		fmt.Fprintf(buf, "\t\t\tresult, err := svcProxy.%s(ctx", m.Name)
-	default:
-		fmt.Fprintf(buf, "\t\t\terr = svcProxy.%s(ctx", m.Name)
+	// Out and inout values come back as results after the return value.
+	var lhs []string
+	if m.ReturnType != "" {
+		lhs = append(lhs, "result")
 	}
 	for _, p := range m.Params {
-		if p.IsDestination {
-			fmt.Fprintf(buf, ", &%s", paramVarName(p))
-			continue
+		switch {
+		case p.IsOut:
+			fmt.Fprintf(buf, "\t\t\tvar %s %s\n", paramVarName(p), gc.resolveGoType(p.Type, p.Ref))
+			lhs = append(lhs, paramVarName(p))
+		case p.IsDestination:
+			lhs = append(lhs, paramVarName(p))
 		}
-		fmt.Fprintf(buf, ", %s", paramVarName(p))
+	}
+	// result is the only variable not declared above, so it decides := or =.
+	assign := "="
+	if m.ReturnType != "" {
+		assign = ":="
+	}
+	lhs = append(lhs, "err")
+	fmt.Fprintf(buf, "\t\t\t%s %s svcProxy.%s(ctx", strings.Join(lhs, ", "), assign, m.Name)
+	for _, p := range m.Params {
+		switch {
+		case p.IsOut && strings.HasPrefix(gc.resolveGoType(p.Type, p.Ref), "[]"):
+			fmt.Fprintf(buf, ", int(%sLen)", paramVarName(p))
+		case p.IsOut:
+		default:
+			fmt.Fprintf(buf, ", %s", paramVarName(p))
+		}
 	}
 	buf.WriteString(")\n")
 	buf.WriteString("\t\t\tif err != nil {\n")

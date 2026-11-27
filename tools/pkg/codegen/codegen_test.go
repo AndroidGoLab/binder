@@ -464,6 +464,20 @@ func TestMethodSignature(t *testing.T) {
 		sig := methodSignature(m, nil)
 		assert.Equal(t, "GetCount(ctx context.Context, name string) (int32, error)", sig)
 	})
+
+	// Out and inout values are results; an out array is sized by an input.
+	t.Run("out_and_inout", func(t *testing.T) {
+		m := &aidlparser.MethodDecl{
+			MethodName: "f",
+			ReturnType: &aidlparser.TypeSpecifier{Name: "void"},
+			Params: []*aidlparser.ParamDecl{
+				{ParamName: "a", Direction: aidlparser.DirectionOut, Type: &aidlparser.TypeSpecifier{Name: "int", IsArray: true}},
+				{ParamName: "b", Direction: aidlparser.DirectionInOut, Type: &aidlparser.TypeSpecifier{Name: "long"}},
+			},
+		}
+		sig := methodSignature(m, nil)
+		assert.Equal(t, "F(ctx context.Context, aLen int, b int64) ([]int32, int64, error)", sig)
+	})
 }
 
 func TestLastPackageSegment(t *testing.T) {
