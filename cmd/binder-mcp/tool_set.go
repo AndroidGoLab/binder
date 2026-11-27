@@ -57,6 +57,15 @@ func (ts *ToolSet) Register(s *server.MCPServer) {
 
 	// Bluetooth.
 	ts.registerGetBluetoothState(s)
+
+	// Settings.
+	ts.registerGetSetting(s)
+	ts.registerListSettings(s)
+	ts.registerGetAirplaneMode(s)
+	ts.registerGetMobileDataState(s)
+
+	// Service dumps.
+	ts.registerDumpService(s)
 }
 
 // RegisterShellTools adds all shell-based MCP tools to the given server.
@@ -88,13 +97,11 @@ func RegisterShellTools(s *server.MCPServer) {
 	registerUninstallApp(s)
 
 	// P0: Settings.
-	registerGetSetting(s)
 	registerSetSetting(s)
 
 	// P0: Dev tools.
 	registerGetLogcat(s)
 	registerShellExec(s)
-	registerDumpService(s)
 
 	// P0: Activity & intent.
 	registerOpenURL(s)
@@ -161,9 +168,7 @@ func RegisterShellTools(s *server.MCPServer) {
 	registerSendBroadcast(s)
 
 	// P1: Network.
-	registerGetMobileDataState(s)
 	registerSetMobileDataEnabled(s)
-	registerGetAirplaneMode(s)
 	registerSetAirplaneMode(s)
 	registerGetIPAddress(s)
 	registerGetNetworkInfo(s)
@@ -207,7 +212,6 @@ func RegisterShellTools(s *server.MCPServer) {
 	registerGetNFCState(s)
 
 	// P1: Settings.
-	registerListSettings(s)
 	registerGetLocale(s)
 	registerGetTimezone(s)
 	registerGetDateTime(s)

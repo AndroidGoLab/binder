@@ -9,15 +9,19 @@ import (
 	"github.com/facebookincubator/go-belt/tool/logger"
 	"github.com/mark3labs/mcp-go/mcp"
 	"github.com/mark3labs/mcp-go/server"
+
+	"github.com/AndroidGoLab/binder/binder"
+	"github.com/AndroidGoLab/binder/servicemanager"
 )
 
-func registerDumpService(s *server.MCPServer) {
+func (ts *ToolSet) registerDumpService(s *server.MCPServer) {
 	tool := mcp.NewTool("dump_service",
 		mcp.WithDescription(
-			"Dump the state of an Android system service using 'dumpsys'. "+
-				"Returns the full text dump. Common services: activity, window, "+
-				"power, battery, wifi, connectivity, meminfo, cpuinfo, package, "+
-				"notification, alarm, audio, display, input.",
+			"Dump the state of an Android system service over binder "+
+				"(DUMP_TRANSACTION, the text 'dumpsys <service>' prints). "+
+				"Needs the DUMP permission (shell or root). Common services: "+
+				"activity, window, power, battery, wifi, connectivity, meminfo, "+
+				"cpuinfo, package, notification, alarm, audio, display, input.",
 		),
 		mcp.WithString("service",
 			mcp.Required(),
@@ -28,10 +32,10 @@ func registerDumpService(s *server.MCPServer) {
 		mcp.WithIdempotentHintAnnotation(true),
 	)
 
-	s.AddTool(tool, handleDumpService)
+	s.AddTool(tool, ts.handleDumpService)
 }
 
-func handleDumpService(
+func (ts *ToolSet) handleDumpService(
 	ctx context.Context,
 	request mcp.CallToolRequest,
 ) (*mcp.CallToolResult, error) {
@@ -43,12 +47,18 @@ func handleDumpService(
 		return mcp.NewToolResultError(err.Error()), nil
 	}
 
-	// TODO: use binder.Dump instead of shelling out to dumpsys.
-	cmd := fmt.Sprintf("dumpsys %s", shellQuote(service))
-	out, err := shellExec(cmd)
+	svc, err := ts.sm.CheckService(ctx, servicemanager.ServiceName(service))
 	if err != nil {
-		return mcp.NewToolResultError(fmt.Sprintf("dumpsys: %v", err)), nil
+		return mcp.NewToolResultError(fmt.Sprintf("looking up %q: %v", service, err)), nil
+	}
+	if svc == nil {
+		return mcp.NewToolResultError(fmt.Sprintf("service %q not found", service)), nil
 	}
 
-	return mcp.NewToolResultText(out), nil
+	out, err := binder.Dump(ctx, svc, nil)
+	if err != nil {
+		return mcp.NewToolResultError(fmt.Sprintf("dumping %q: %v", service, err)), nil
+	}
+
+	return mcp.NewToolResultText(string(out)), nil
 }

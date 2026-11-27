@@ -17,7 +17,7 @@ import (
 //	int32  count
 //	count × { String16 key, int32 valueType, value }
 //
-// String, Integer, Long, Boolean, String[], null and nested Bundle values are decoded.
+// String, Integer, Long, Boolean, String[], List, null and nested Bundle values are decoded.
 // Decoding stops at the first value of another type; that entry and every
 // entry after it are kept as raw bytes and re-emitted unchanged by
 // MarshalParcel, so no data is dropped.
@@ -25,7 +25,8 @@ type Bundle struct {
 	// Native records the 'BNDN' magic.
 	Native bool
 	// Entries holds the decoded entries in wire order. Values are nil,
-	// string, int32, int64, bool, []string (nil for a null array) or *Bundle.
+	// string, int32, int64, bool, []string (nil for a null array),
+	// BundleList or *Bundle.
 	Entries []BundleEntry
 	// Raw holds the undecoded tail entries, starting at the first entry
 	// whose value type is not decoded.
@@ -42,6 +43,11 @@ type BundleEntry struct {
 	Key   string
 	Value any
 }
+
+// BundleList is a java.util.List value (Parcel.writeList), e.g. the
+// ArrayList<String> from Bundle.putStringArrayList. Elements have the
+// Bundle value types; nil is a null list.
+type BundleList []any
 
 const (
 	bundleMagic       = 0x4C444E42 // 'BNDL'
@@ -252,9 +258,69 @@ func readBundleValue(p *parcel.Parcel, depth int) (_ any, ok bool, _ error) {
 	case parcel.ValStringArray:
 		v, err := readStringArray(p)
 		return v, err == nil, err
+	case parcel.ValList:
+		return readList(p, depth)
 	default:
 		return nil, false, nil
 	}
+}
+
+// readList reads Parcel.writeValue(List) after its type tag: the byte
+// length of the rest (writeValue's length prefix, Android 13+), then
+// Parcel.writeList's int32 count (-1 for null) and that many values. ok is
+// false when an element has an undecoded type.
+func readList(p *parcel.Parcel, depth int) (_ BundleList, ok bool, _ error) {
+	length, err := p.ReadInt32()
+	if err != nil {
+		return nil, false, err
+	}
+	if length < 4 || int(length) > p.Len()-p.Position() {
+		return nil, false, fmt.Errorf("bad list length %d", length)
+	}
+	start := p.Position()
+	end := start + int(length)
+	n, err := p.ReadInt32()
+	if err != nil {
+		return nil, false, err
+	}
+	var list BundleList
+	switch {
+	case n < 0:
+	case n > maxBundleEntries || int(n)*4 > end-p.Position():
+		return nil, false, fmt.Errorf("bad list count %d", n)
+	default:
+		list = make(BundleList, n)
+		for i := range list {
+			v, ok, err := readBundleValue(p, depth)
+			if err != nil || !ok {
+				return nil, false, err
+			}
+			list[i] = v
+		}
+	}
+	if p.Position() != end {
+		return nil, false, fmt.Errorf("list length %d disagrees with its %d-byte contents", length, p.Position()-start)
+	}
+	return list, true, nil
+}
+
+// writeList writes v as readList reads it.
+func writeList(ctx context.Context, p *parcel.Parcel, v BundleList) error {
+	lengthPos := p.Len()
+	p.WriteInt32(-1)
+	start := p.Len()
+	if v == nil {
+		p.WriteInt32(-1)
+	} else {
+		p.WriteInt32(int32(len(v)))
+	}
+	for i, e := range v {
+		if err := writeBundleValue(ctx, p, e); err != nil {
+			return fmt.Errorf("list element %d: %w", i, err)
+		}
+	}
+	binary.LittleEndian.PutUint32(p.Data()[lengthPos:], uint32(p.Len()-start))
+	return nil
 }
 
 func writeBundleValue(ctx context.Context, p *parcel.Parcel, value any) error {
@@ -283,6 +349,9 @@ func writeBundleValue(ctx context.Context, p *parcel.Parcel, value any) error {
 	case []string:
 		p.WriteInt32(parcel.ValStringArray)
 		p.WriteStringList(v)
+	case BundleList:
+		p.WriteInt32(parcel.ValList)
+		return writeList(ctx, p, v)
 	default:
 		return fmt.Errorf("unsupported bundle value type %T", value)
 	}

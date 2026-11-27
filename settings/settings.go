@@ -12,12 +12,13 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"strings"
 
 	"github.com/AndroidGoLab/binder/android/app"
 	"github.com/AndroidGoLab/binder/android/content"
+	androidos "github.com/AndroidGoLab/binder/android/os"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
-	"github.com/AndroidGoLab/binder/servicemanager"
 )
 
 // Table is a Settings table name.
@@ -49,16 +50,14 @@ func (nopReceiver) OnTransaction(context.Context, binder.TransactionCode, *parce
 	return nil, nil
 }
 
-// NewClient acquires the settings content provider from the activity manager.
-// Call Close to release it.
+// NewClient acquires the settings content provider from the activity
+// manager binder (servicemanager.ActivityService). Taking the binder rather
+// than a service manager lets any service lookup supply it. Call Close to
+// release the provider.
 func NewClient(
 	ctx context.Context,
-	sm *servicemanager.ServiceManager,
+	amBinder binder.IBinder,
 ) (*Client, error) {
-	amBinder, err := sm.GetService(ctx, servicemanager.ActivityService)
-	if err != nil {
-		return nil, fmt.Errorf("getting activity service: %w", err)
-	}
 	token := binder.NewStubBinder(nopReceiver{})
 	token.RegisterWithTransport(ctx, amBinder.Transport())
 	am := app.NewActivityManagerProxy(amBinder)
@@ -86,24 +85,68 @@ func (c *Client) Close(ctx context.Context) error {
 	return errors.Join(errs...)
 }
 
+// Setting is one row of a Settings table.
+type Setting struct {
+	Name string
+	// Value is the provider's text; a null value reads "null", as in
+	// `settings list`.
+	Value string
+}
+
+// List returns every setting in table, in the provider's order, from
+// SettingsProvider's LIST_<table> call (the one `settings list` makes). Its
+// reply is an ArrayList of "name=value" lines under "result_settings_list"
+// (SettingsProvider.buildSettingsList).
+func (c *Client) List(
+	ctx context.Context,
+	table Table,
+) ([]Setting, error) {
+	reply, err := c.provider.Call(ctx, attributionSource(), authority, "LIST_"+string(table), nil, nil)
+	if err != nil {
+		return nil, fmt.Errorf("listing %s: %w", table, err)
+	}
+	v, _ := reply.Get("result_settings_list")
+	lines, ok := v.(androidos.BundleList)
+	if !ok {
+		return nil, fmt.Errorf("listing %s: reply has no settings list (got %T)", table, v)
+	}
+	settings := make([]Setting, 0, len(lines))
+	for _, line := range lines {
+		s, ok := line.(string)
+		if !ok {
+			return nil, fmt.Errorf("listing %s: non-string line %#v", table, line)
+		}
+		name, value, ok := strings.Cut(s, "=")
+		if !ok {
+			return nil, fmt.Errorf("listing %s: line %q has no '='", table, s)
+		}
+		settings = append(settings, Setting{Name: name, Value: value})
+	}
+	return settings, nil
+}
+
 // Get returns the value of the named setting; ok is false when it is unset.
 func (c *Client) Get(
 	ctx context.Context,
 	table Table,
 	name string,
 ) (value string, ok bool, err error) {
-	attr := content.AttributionSourceState{
-		Pid:         int32(os.Getpid()),
-		Uid:         int32(os.Getuid()),
-		PackageName: callingPackage(),
-	}
-	reply, err := c.provider.Call(ctx, attr, authority, "GET_"+string(table), &name, nil)
+	reply, err := c.provider.Call(ctx, attributionSource(), authority, "GET_"+string(table), &name, nil)
 	if err != nil {
 		return "", false, fmt.Errorf("getting %s/%s: %w", table, name, err)
 	}
 	v, _ := reply.Get("value")
 	value, ok = v.(string)
 	return value, ok, nil
+}
+
+// attributionSource identifies this process to the provider.
+func attributionSource() content.AttributionSourceState {
+	return content.AttributionSourceState{
+		Pid:         int32(os.Getpid()),
+		Uid:         int32(os.Getuid()),
+		PackageName: callingPackage(),
+	}
 }
 
 func callingPackage() string {

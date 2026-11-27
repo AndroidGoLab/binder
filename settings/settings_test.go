@@ -11,13 +11,16 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-// callReplyTransport answers IContentProvider.call with a prepared Bundle.
+// callReplyTransport answers IContentProvider.call with a prepared Bundle
+// and records the request.
 type callReplyTransport struct {
 	binder.VersionAwareTransport
-	reply *os.Bundle
+	reply   *os.Bundle
+	request []byte
 }
 
-func (t *callReplyTransport) Transact(ctx context.Context, _ uint32, _ binder.TransactionCode, _ binder.TransactionFlags, _ *parcel.Parcel) (*parcel.Parcel, error) {
+func (t *callReplyTransport) Transact(ctx context.Context, _ uint32, _ binder.TransactionCode, _ binder.TransactionFlags, data *parcel.Parcel) (*parcel.Parcel, error) {
+	t.request = append([]byte(nil), data.Data()...)
 	p := parcel.New()
 	binder.WriteStatus(p, nil)
 	if err := os.WriteBundle(ctx, p, t.reply); err != nil {
@@ -26,9 +29,56 @@ func (t *callReplyTransport) Transact(ctx context.Context, _ uint32, _ binder.Tr
 	return p, nil
 }
 
-func clientReplying(reply *os.Bundle) *Client {
-	remote := binder.NewProxyBinder(&callReplyTransport{reply: reply}, binder.CallerIdentity{}, 1)
-	return &Client{provider: content.NewContentProviderProxy(remote)}
+func clientReplying(reply *os.Bundle) (*Client, *callReplyTransport) {
+	transport := &callReplyTransport{reply: reply}
+	remote := binder.NewProxyBinder(transport, binder.CallerIdentity{}, 1)
+	return &Client{provider: content.NewContentProviderProxy(remote)}, transport
+}
+
+// utf16 is s as String16 bytes, for finding it in a request.
+func utf16(s string) []byte {
+	p := parcel.New()
+	p.WriteString16(s)
+	return p.Data()[4 : 4+2*len(s)]
+}
+
+// TestList decodes SettingsProvider's LIST_<table> reply: an ArrayList of
+// "name=value" lines under "result_settings_list".
+func TestList(t *testing.T) {
+	ctx := context.Background()
+
+	reply := &os.Bundle{}
+	require.NoError(t, reply.Put("result_settings_list", os.BundleList{
+		"screen_off_timeout=600000",
+		"empty=",
+		"unset=null",
+		"eq=a=b",
+	}))
+	client, transport := clientReplying(reply)
+	got, err := client.List(ctx, TableSystem)
+	require.NoError(t, err)
+	require.Equal(t, []Setting{
+		{Name: "screen_off_timeout", Value: "600000"},
+		{Name: "empty", Value: ""},
+		{Name: "unset", Value: "null"},
+		{Name: "eq", Value: "a=b"},
+	}, got)
+	require.Contains(t, string(transport.request), string(utf16("LIST_system")))
+
+	for name, bad := range map[string]any{
+		"no equals":  os.BundleList{"novalue"},
+		"non-string": os.BundleList{int32(1)},
+		"not a list": "x",
+	} {
+		reply := &os.Bundle{}
+		require.NoError(t, reply.Put("result_settings_list", bad))
+		client, _ := clientReplying(reply)
+		_, err := client.List(ctx, TableSystem)
+		require.Error(t, err, name)
+	}
+	client, _ = clientReplying(nil)
+	_, err = client.List(ctx, TableSystem)
+	require.Error(t, err)
 }
 
 // TestGet covers a set value, a null reply Bundle and a reply without a
@@ -38,18 +88,21 @@ func TestGet(t *testing.T) {
 
 	set := &os.Bundle{}
 	require.NoError(t, set.Put("value", "600000"))
-	value, ok, err := clientReplying(set).Get(ctx, TableSystem, "screen_off_timeout")
+	client, _ := clientReplying(set)
+	value, ok, err := client.Get(ctx, TableSystem, "screen_off_timeout")
 	require.NoError(t, err)
 	require.True(t, ok)
 	require.Equal(t, "600000", value)
 
-	_, ok, err = clientReplying(nil).Get(ctx, TableSystem, "missing")
+	client, _ = clientReplying(nil)
+	_, ok, err = client.Get(ctx, TableSystem, "missing")
 	require.NoError(t, err)
 	require.False(t, ok)
 
 	unset := &os.Bundle{}
 	require.NoError(t, unset.Put("value", nil))
-	_, ok, err = clientReplying(unset).Get(ctx, TableSystem, "missing")
+	client, _ = clientReplying(unset)
+	_, ok, err = client.Get(ctx, TableSystem, "missing")
 	require.NoError(t, err)
 	require.False(t, ok)
 }

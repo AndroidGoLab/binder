@@ -14,6 +14,9 @@ type Bundle = types.Bundle
 // BundleEntry is one key/value pair of a Bundle.
 type BundleEntry = types.BundleEntry
 
+// BundleList is a java.util.List Bundle value.
+type BundleList = types.BundleList
+
 // ReadBundle reads a Bundle as Parcel.readBundle does: a length of -1 is null.
 func ReadBundle(p *parcel.Parcel) (*Bundle, error) {
 	return types.ReadBundle(p)

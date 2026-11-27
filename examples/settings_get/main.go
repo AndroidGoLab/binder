@@ -50,7 +50,11 @@ func run(ctx context.Context, table settings.Table, name string) (_ok bool, _err
 		return false, fmt.Errorf("version-aware transport: %w", err)
 	}
 
-	client, err := settings.NewClient(ctx, servicemanager.New(transport))
+	am, err := servicemanager.New(transport).GetService(ctx, servicemanager.ActivityService)
+	if err != nil {
+		return false, fmt.Errorf("get activity service: %w", err)
+	}
+	client, err := settings.NewClient(ctx, am)
 	if err != nil {
 		return false, err
 	}

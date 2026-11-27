@@ -248,3 +248,73 @@ func TestBundleStringArray(t *testing.T) {
 		t.Fatal("oversized string array accepted")
 	}
 }
+
+// javaList writes Parcel.writeValue(List): VAL_LIST, the byte length of the
+// rest (Android 13+ length prefix), then Parcel.writeList's count and values.
+func javaList(p *parcel.Parcel, count int32, values func(*parcel.Parcel)) {
+	body := parcel.New()
+	body.WriteInt32(count)
+	values(body)
+	p.WriteInt32(parcel.ValList)
+	p.WriteInt32(int32(body.Len()))
+	p.WriteRawBytes(body.Data())
+}
+
+func TestBundleList(t *testing.T) {
+	// SettingsProvider's LIST_<table> reply: putStringArrayList.
+	wire := javaBundle(bundleMagic, 2, func(p *parcel.Parcel) {
+		p.WriteString16("result_settings_list")
+		javaList(p, 3, func(p *parcel.Parcel) {
+			p.WriteInt32(parcel.ValString)
+			p.WriteString16("a=1")
+			p.WriteInt32(parcel.ValNull)
+			p.WriteInt32(parcel.ValString)
+			p.WriteString16("ü=null")
+		})
+		p.WriteString16("none")
+		javaList(p, -1, func(*parcel.Parcel) {})
+	})
+	b, _ := readFixture(t, wire)
+	v, _ := b.Get("result_settings_list")
+	if got, ok := v.(BundleList); !ok || len(got) != 3 || got[0] != "a=1" || got[1] != nil || got[2] != "ü=null" {
+		t.Fatalf("list = %#v", v)
+	}
+	if v, ok := b.Get("none"); !ok || v.(BundleList) != nil {
+		t.Fatalf("null list = %#v", v)
+	}
+	if got := marshal(t, b); !bytes.Equal(got, wire) {
+		t.Fatalf("round trip:\n got %x\nwant %x", got, wire)
+	}
+
+	// An undecoded element keeps the entry raw.
+	wire = javaBundle(bundleMagic, 1, func(p *parcel.Parcel) {
+		p.WriteString16("f")
+		javaList(p, 1, func(p *parcel.Parcel) {
+			p.WriteInt32(parcel.ValFloat)
+			p.WriteInt32(0)
+		})
+	})
+	b, _ = readFixture(t, wire)
+	if len(b.Entries) != 0 || b.RawCount != 1 {
+		t.Fatalf("entries = %#v, raw count %d", b.Entries, b.RawCount)
+	}
+	if got := marshal(t, b); !bytes.Equal(got, wire) {
+		t.Fatalf("raw round trip:\n got %x\nwant %x", got, wire)
+	}
+
+	// A length prefix that disagrees with the list's own size is an error.
+	bad := javaBundle(bundleMagic, 1, func(p *parcel.Parcel) {
+		p.WriteString16("a")
+		p.WriteInt32(parcel.ValList)
+		p.WriteInt32(8)
+		p.WriteInt32(1)
+		p.WriteInt32(parcel.ValString)
+		p.WriteString16("abc")
+	})
+	p := parcel.New()
+	p.WriteRawBytes(bad)
+	p.SetPosition(0)
+	if _, err := ReadBundle(p); err == nil {
+		t.Fatal("mismatched list length accepted")
+	}
+}

@@ -6,11 +6,12 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"strings"
 
 	"github.com/facebookincubator/go-belt/tool/logger"
 	"github.com/mark3labs/mcp-go/mcp"
 	"github.com/mark3labs/mcp-go/server"
+
+	"github.com/AndroidGoLab/binder/settings"
 )
 
 // AirplaneModeResult holds the airplane mode state.
@@ -18,37 +19,33 @@ type AirplaneModeResult struct {
 	Enabled bool `json:"enabled"`
 }
 
-func registerGetAirplaneMode(s *server.MCPServer) {
+func (ts *ToolSet) registerGetAirplaneMode(s *server.MCPServer) {
 	tool := mcp.NewTool("get_airplane_mode",
 		mcp.WithDescription(
 			"Check if airplane mode is currently enabled "+
-				"using 'settings get global airplane_mode_on'.",
+				"(global setting airplane_mode_on, read over binder).",
 		),
 		mcp.WithReadOnlyHintAnnotation(true),
 		mcp.WithDestructiveHintAnnotation(false),
 		mcp.WithIdempotentHintAnnotation(true),
 	)
 
-	s.AddTool(tool, handleGetAirplaneMode)
+	s.AddTool(tool, ts.handleGetAirplaneMode)
 }
 
-func handleGetAirplaneMode(
+func (ts *ToolSet) handleGetAirplaneMode(
 	ctx context.Context,
 	_ mcp.CallToolRequest,
 ) (*mcp.CallToolResult, error) {
 	logger.Tracef(ctx, "handleGetAirplaneMode")
 	defer func() { logger.Tracef(ctx, "/handleGetAirplaneMode") }()
 
-	out, err := shellExec("settings get global airplane_mode_on")
+	value, _, err := ts.getSetting(ctx, settings.TableGlobal, "airplane_mode_on")
 	if err != nil {
-		return mcp.NewToolResultError(fmt.Sprintf("settings get: %v", err)), nil
+		return mcp.NewToolResultError(fmt.Sprintf("reading airplane_mode_on: %v", err)), nil
 	}
 
-	result := AirplaneModeResult{
-		Enabled: strings.TrimSpace(out) == "1",
-	}
-
-	data, err := json.Marshal(result)
+	data, err := json.Marshal(AirplaneModeResult{Enabled: value == "1"})
 	if err != nil {
 		return nil, fmt.Errorf("marshaling airplane mode: %w", err)
 	}
