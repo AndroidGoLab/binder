@@ -22,8 +22,9 @@ type ProtocolCapabilities struct {
 	APILevel               int
 	DisplayInfoWireProfile parcel.DisplayInfoWireProfile
 	SurfaceComposerCapture SurfaceComposerCapture
-	// AconfigFlags is the target image's read-only flag snapshot, or nil when unknown.
-	AconfigFlags parcel.AconfigFlags
+	// WireFeatures overrides the target's aconfig/dexfield answers; nil uses
+	// this process's own snapshots, which are the target's when running on-device.
+	WireFeatures parcel.WireFeatures
 }
 
 // ProtocolCapabilitiesProvider supplies an immutable snapshot by value.

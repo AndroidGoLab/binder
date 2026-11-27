@@ -135,6 +135,20 @@ func TestProxyOutParams(t *testing.T) {
 		t.Fatal("nil destinations accepted")
 	}
 
+	// A -1 (null) out array in the reply clears the caller's old contents.
+	tr.reply = parcel.New()
+	binder.WriteStatus(tr.reply, nil)
+	tr.reply.WriteInt32(5)
+	tr.reply.WriteInt32(-1)
+	tr.reply.WriteInt32(-1)
+	counts, items := []int32{4}, []int32{7, 7}
+	if _, err := proxy.List(ctx, &counts, &items); err != nil {
+		t.Fatal(err)
+	}
+	if counts != nil || items != nil {
+		t.Fatalf("null reply arrays kept old contents: counts=%v items=%v", counts, items)
+	}
+
 	// Stable interface: a nil non-nullable in array is sent empty; only
 	// @nullable sends -1. Java interfaces: see TestJavaNilArrayIsNull.
 	tr.reply = parcel.New()

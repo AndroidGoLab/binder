@@ -14,11 +14,8 @@ parcelables:
           write_method: string8
         - name: Flags
           write_method: int32
-        # android14-qpr3 added mExtendedFlags and its write together; qpr2 has
-        # the same SDK 34 without either, so gate on the device's framework.
         - name: ExtendedFlags
           write_method: int32
-          condition: dexfield:android.content.Intent.mExtendedFlags
         - name: Package
           write_method: string8
         - name: ComponentName

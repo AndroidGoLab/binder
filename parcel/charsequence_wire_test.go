@@ -93,7 +93,7 @@ func TestCharSequenceNullAndMalformed(t *testing.T) {
 				require.EqualValues(t, 123, next)
 				p = FromBytes(spanWords(nil, kind, -1, 123))
 				p.SetTargetAPILevel(api)
-				require.NoError(t, p.SkipWriteValue(valCharSequence))
+				require.NoError(t, p.SkipWriteValue(ValCharSequence))
 				next, err = p.ReadInt32()
 				require.NoError(t, err)
 				require.EqualValues(t, 123, next)
@@ -174,7 +174,7 @@ func TestCharSequenceSupportedSpans(t *testing.T) {
 				case 1:
 					require.NoError(t, SkipCharSequence(p), "API %d span %d", api, tc.id)
 				case 2:
-					require.NoError(t, p.SkipWriteValue(valCharSequence), "API %d span %d", api, tc.id)
+					require.NoError(t, p.SkipWriteValue(ValCharSequence), "API %d span %d", api, tc.id)
 				}
 				next, err := p.ReadInt32()
 				require.NoError(t, err)

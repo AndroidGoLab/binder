@@ -10,10 +10,18 @@ import (
 	"fmt"
 	"io/fs"
 	"os"
+	"sync"
 )
 
 // SystemFlagsPath is the system partition's parsed flag file.
+//
+// TODO: also read the system_ext, product, vendor and APEX containers' flag
+// files; a flag declared only there reads as missing today.
 const SystemFlagsPath = "/system/etc/aconfig_flags.pb"
+
+// firstMandatorySDK is the first SDK whose images always ship every flag in
+// aconfig_flags.pb; below it a missing flag or file predates aconfig gating.
+const firstMandatorySDK = 36
 
 // Field numbers and enum values from aconfig.proto (android16-release):
 //
@@ -47,27 +55,35 @@ type Flag struct {
 
 // Flags is an immutable snapshot of an image's flag values.
 //
-// The zero value and a nil pointer describe an image whose flag file is
-// absent, so every flag reads as disabled and known.
+// A nil *Flags stands for the process snapshot, as returned by System.
 type Flags struct {
 	byName map[string]Flag
+	// unreadable is set when the flag file exists but could not be read.
+	unreadable error
 }
 
-// AconfigFlag reports a fully qualified flag's build-time value.
+// AconfigFlag reports a fully qualified flag's value on an image of SDK sdk
+// (0 when unknown).
 //
-// A flag missing from the snapshot predates the image and is disabled.
-// A flag that is not fixed read-only may change at runtime, so it is unknown.
+//   - A READ_ONLY flag is known: its value cannot change at runtime.
+//   - A READ_WRITE flag may change at runtime, so it is unknown.
+//   - A missing flag (or missing file) is disabled below SDK 36, where it
+//     predates the gate; from SDK 36, or with an unknown SDK, it is unknown,
+//     since the gate may have been removed from the source after shipping.
 //
-// Example: enabled, known := flags.AconfigFlag("android.security.prevent_intent_redirect").
-func (f *Flags) AconfigFlag(name string) (enabled, known bool) {
+// Example: enabled, known := flags.AconfigFlag("android.security.prevent_intent_redirect", 36).
+func (f *Flags) AconfigFlag(name string, sdk int) (enabled, known bool) {
 	if f == nil {
-		return false, true
+		f = System()
+	}
+	if f.unreadable != nil {
+		return false, false
 	}
 	flag, ok := f.byName[name]
 	if !ok {
-		return false, true
+		return false, sdk > 0 && sdk < firstMandatorySDK
 	}
-	if !flag.IsFixedReadOnly {
+	if !flag.ReadOnly {
 		return false, false
 	}
 	return flag.Enabled, true
@@ -76,10 +92,26 @@ func (f *Flags) AconfigFlag(name string) (enabled, known bool) {
 // Lookup returns the decoded entry for a fully qualified flag name.
 func (f *Flags) Lookup(name string) (Flag, bool) {
 	if f == nil {
-		return Flag{}, false
+		f = System()
 	}
 	flag, ok := f.byName[name]
 	return flag, ok
+}
+
+var systemFlags = sync.OnceValue(func() *Flags { return loadOrUnreadable(SystemFlagsPath) })
+
+// System returns this process's snapshot of SystemFlagsPath, loaded on first use.
+// A file that exists but cannot be read leaves every flag unknown.
+//
+// Example: enabled, known := aconfig.System().AconfigFlag(name, sdk).
+func System() *Flags { return systemFlags() }
+
+func loadOrUnreadable(path string) *Flags {
+	flags, err := Load(path)
+	if err != nil {
+		return &Flags{unreadable: err}
+	}
+	return flags
 }
 
 // Load reads a flag file; a missing file yields an empty snapshot.

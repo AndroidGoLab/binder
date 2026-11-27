@@ -15,39 +15,39 @@ const (
 
 // Java Parcel.writeValue type tags.
 const (
-	valNull              int32 = -1
-	valString            int32 = 0
-	valInteger           int32 = 1
-	valMap               int32 = 2
-	valBundle            int32 = 3
-	valParcelable        int32 = 4
-	valShort             int32 = 5
-	valLong              int32 = 6
-	valFloat             int32 = 7
-	valDouble            int32 = 8
-	valBoolean           int32 = 9
-	valCharSequence      int32 = 10
-	valList              int32 = 11
-	valSparseArray       int32 = 12
-	valByteArray         int32 = 13
-	valStringArray       int32 = 14
-	valIBinder           int32 = 15
-	valParcelableArray   int32 = 16
-	valObjectArray       int32 = 17
-	valIntArray          int32 = 18
-	valLongArray         int32 = 19
-	valByte              int32 = 20
-	valSerializable      int32 = 21
-	valBooleanArray      int32 = 23
-	valCharSequenceArr   int32 = 24
-	valPersistableBundle int32 = 25
-	valSize              int32 = 26
-	valSizeF             int32 = 27
-	valDoubleArray       int32 = 28
-	valChar              int32 = 29
-	valShortArray        int32 = 30
-	valCharArray         int32 = 31
-	valFloatArray        int32 = 32
+	ValNull              int32 = -1
+	ValString            int32 = 0
+	ValInteger           int32 = 1
+	ValMap               int32 = 2
+	ValBundle            int32 = 3
+	ValParcelable        int32 = 4
+	ValShort             int32 = 5
+	ValLong              int32 = 6
+	ValFloat             int32 = 7
+	ValDouble            int32 = 8
+	ValBoolean           int32 = 9
+	ValCharSequence      int32 = 10
+	ValList              int32 = 11
+	ValSparseArray       int32 = 12
+	ValByteArray         int32 = 13
+	ValStringArray       int32 = 14
+	ValIBinder           int32 = 15
+	ValParcelableArray   int32 = 16
+	ValObjectArray       int32 = 17
+	ValIntArray          int32 = 18
+	ValLongArray         int32 = 19
+	ValByte              int32 = 20
+	ValSerializable      int32 = 21
+	ValBooleanArray      int32 = 23
+	ValCharSequenceArr   int32 = 24
+	ValPersistableBundle int32 = 25
+	ValSize              int32 = 26
+	ValSizeF             int32 = 27
+	ValDoubleArray       int32 = 28
+	ValChar              int32 = 29
+	ValShortArray        int32 = 30
+	ValCharArray         int32 = 31
+	ValFloatArray        int32 = 32
 )
 
 // isLengthPrefixed returns true if the given writeValue type tag uses a
@@ -55,8 +55,8 @@ const (
 // Parcel.isLengthPrefixed().
 func isLengthPrefixed(typeTag int32) bool {
 	switch typeTag {
-	case valMap, valParcelable, valList, valSparseArray,
-		valParcelableArray, valObjectArray, valSerializable:
+	case ValMap, ValParcelable, ValList, ValSparseArray,
+		ValParcelableArray, ValObjectArray, ValSerializable:
 		return true
 	default:
 		return false
@@ -72,47 +72,48 @@ func (p *Parcel) SkipWriteValue(typeTag int32) error {
 		if err != nil {
 			return fmt.Errorf("parcel: SkipWriteValue: reading length for type %d: %w", typeTag, err)
 		}
-		if length > 0 {
-			p.SetPosition(p.Position() + int(length))
+		if length < 0 || int(length) > p.Len()-p.Position() {
+			return fmt.Errorf("parcel: SkipWriteValue: type %d length %d exceeds the %d remaining bytes", typeTag, length, p.Len()-p.Position())
 		}
+		p.SetPosition(p.Position() + int(length))
 		return nil
 	}
 
 	switch typeTag {
-	case valNull:
+	case ValNull:
 		// Nothing to read.
-	case valString:
+	case ValString:
 		_, err := p.ReadString16()
 		if err != nil {
 			return fmt.Errorf("parcel: SkipWriteValue: reading string: %w", err)
 		}
-	case valInteger:
+	case ValInteger:
 		_, err := p.ReadInt32()
 		if err != nil {
 			return fmt.Errorf("parcel: SkipWriteValue: reading int: %w", err)
 		}
-	case valShort, valByte, valBoolean, valChar:
+	case ValShort, ValByte, ValBoolean, ValChar:
 		// All stored as int32 on the wire.
 		_, err := p.ReadInt32()
 		if err != nil {
 			return fmt.Errorf("parcel: SkipWriteValue: reading small type %d: %w", typeTag, err)
 		}
-	case valLong:
+	case ValLong:
 		_, err := p.ReadInt64()
 		if err != nil {
 			return fmt.Errorf("parcel: SkipWriteValue: reading long: %w", err)
 		}
-	case valFloat:
+	case ValFloat:
 		_, err := p.ReadInt32()
 		if err != nil {
 			return fmt.Errorf("parcel: SkipWriteValue: reading float: %w", err)
 		}
-	case valDouble:
+	case ValDouble:
 		_, err := p.ReadInt64()
 		if err != nil {
 			return fmt.Errorf("parcel: SkipWriteValue: reading double: %w", err)
 		}
-	case valBundle:
+	case ValBundle:
 		// Bundle: int32 length + data.
 		length, err := p.ReadInt32()
 		if err != nil {
@@ -121,7 +122,7 @@ func (p *Parcel) SkipWriteValue(typeTag int32) error {
 		if length > 0 {
 			p.SetPosition(p.Position() + int(length))
 		}
-	case valByteArray:
+	case ValByteArray:
 		length, err := p.ReadInt32()
 		if err != nil {
 			return fmt.Errorf("parcel: SkipWriteValue: reading byte array length: %w", err)
@@ -131,7 +132,7 @@ func (p *Parcel) SkipWriteValue(typeTag int32) error {
 			aligned := (int(length) + 3) &^ 3
 			p.SetPosition(p.Position() + aligned)
 		}
-	case valIntArray:
+	case ValIntArray:
 		length, err := p.ReadInt32()
 		if err != nil {
 			return fmt.Errorf("parcel: SkipWriteValue: reading int array length: %w", err)
@@ -139,7 +140,7 @@ func (p *Parcel) SkipWriteValue(typeTag int32) error {
 		if length > 0 {
 			p.SetPosition(p.Position() + int(length)*4)
 		}
-	case valLongArray, valDoubleArray:
+	case ValLongArray, ValDoubleArray:
 		length, err := p.ReadInt32()
 		if err != nil {
 			return fmt.Errorf("parcel: SkipWriteValue: reading long/double array length: %w", err)
@@ -147,7 +148,7 @@ func (p *Parcel) SkipWriteValue(typeTag int32) error {
 		if length > 0 {
 			p.SetPosition(p.Position() + int(length)*8)
 		}
-	case valStringArray:
+	case ValStringArray:
 		count, err := p.ReadInt32()
 		if err != nil {
 			return fmt.Errorf("parcel: SkipWriteValue: reading string array count: %w", err)
@@ -157,7 +158,7 @@ func (p *Parcel) SkipWriteValue(typeTag int32) error {
 				return fmt.Errorf("parcel: SkipWriteValue: reading string array[%d]: %w", i, err)
 			}
 		}
-	case valBooleanArray:
+	case ValBooleanArray:
 		length, err := p.ReadInt32()
 		if err != nil {
 			return fmt.Errorf("parcel: SkipWriteValue: reading bool array length: %w", err)
@@ -165,7 +166,7 @@ func (p *Parcel) SkipWriteValue(typeTag int32) error {
 		if length > 0 {
 			p.SetPosition(p.Position() + int(length)*4)
 		}
-	case valFloatArray:
+	case ValFloatArray:
 		length, err := p.ReadInt32()
 		if err != nil {
 			return fmt.Errorf("parcel: SkipWriteValue: reading float array length: %w", err)
@@ -173,7 +174,7 @@ func (p *Parcel) SkipWriteValue(typeTag int32) error {
 		if length > 0 {
 			p.SetPosition(p.Position() + int(length)*4)
 		}
-	case valShortArray, valCharArray:
+	case ValShortArray, ValCharArray:
 		length, err := p.ReadInt32()
 		if err != nil {
 			return fmt.Errorf("parcel: SkipWriteValue: reading short/char array length: %w", err)
@@ -182,23 +183,40 @@ func (p *Parcel) SkipWriteValue(typeTag int32) error {
 			// Short and char arrays are written as int32 per element.
 			p.SetPosition(p.Position() + int(length)*4)
 		}
-	case valCharSequence:
+	case ValCharSequence:
 		err := SkipCharSequence(p)
 		if err != nil {
 			return fmt.Errorf("parcel: SkipWriteValue: reading charsequence: %w", err)
 		}
-	case valSize:
+	case ValSize:
 		// Size: width + height (2 x int32).
 		p.SetPosition(p.Position() + 8)
-	case valSizeF:
+	case ValSizeF:
 		// SizeF: width + height (2 x float = 2 x int32).
 		p.SetPosition(p.Position() + 8)
-	case valIBinder:
+	case ValIBinder:
 		return fmt.Errorf("parcel: SkipWriteValue: cannot skip IBinder (type 15)")
 	default:
 		return fmt.Errorf("parcel: SkipWriteValue: unknown type tag %d", typeTag)
 	}
 	return nil
+}
+
+// ReadValueSpan reads one value written by Java's Parcel.writeValue(),
+// including its type tag, and returns a copy of its raw bytes.
+//
+// Example: keep an unmodeled VAL_PARCELABLE payload to write back verbatim.
+func (p *Parcel) ReadValueSpan() ([]byte, error) {
+	start := p.Position()
+	typeTag, err := p.ReadInt32()
+	if err != nil {
+		return nil, err
+	}
+	if err := p.SkipWriteValue(typeTag); err != nil {
+		return nil, err
+	}
+	end := p.Position()
+	return append([]byte(nil), p.Data()[start:end]...), nil
 }
 
 // SkipWriteList reads and discards a list written by Java's

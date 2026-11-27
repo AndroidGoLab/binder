@@ -2,6 +2,7 @@ package types
 
 import (
 	"context"
+	"encoding/binary"
 	"fmt"
 
 	"github.com/AndroidGoLab/binder/parcel"
@@ -25,6 +26,11 @@ type AppOpsManagerPackageOps struct {
 
 // AppOpsManagerPackageOpsEntry is one AppOpsManager.OpEntry of a PackageOps.
 // The generated AppOpsManagerOpEntry has no codec, so this type carries it.
+//
+// TODO: a null attribution tag (AppOpsService.createSingleAttributionEntryLocked
+// accepts one) decodes to "" and marshals back as the string ""; marshal
+// iterates the Go map, so its entry order is not deterministic; and the
+// generated, empty AppOpsManagerOpEntry is unused. Only Go-side stubs marshal it.
 type AppOpsManagerPackageOpsEntry struct {
 	Op   int32
 	Mode int32
@@ -33,12 +39,8 @@ type AppOpsManagerPackageOpsEntry struct {
 	AttributedOpEntries map[string][]byte
 }
 
-const (
-	appOpsValString     = 0
-	appOpsValNull       = -1
-	appOpsMaxEntries    = 1 << 16
-	appOpsValParcelable = 4
-)
+// appOpsMaxEntries bounds decoded entry counts against corrupt replies.
+const appOpsMaxEntries = 1 << 16
 
 var _ parcel.Parcelable = (*AppOpsManagerPackageOps)(nil)
 
@@ -59,7 +61,7 @@ func (s *AppOpsManagerPackageOps) MarshalParcel(
 		}
 		p.WriteInt32(int32(len(e.AttributedOpEntries)))
 		for tag, raw := range e.AttributedOpEntries {
-			p.WriteInt32(appOpsValString)
+			p.WriteInt32(parcel.ValString)
 			p.WriteString16(tag)
 			p.WriteRawBytes(raw)
 		}
@@ -121,7 +123,7 @@ func (e *AppOpsManagerPackageOpsEntry) unmarshal(p *parcel.Parcel) error {
 		}
 		var tag string
 		switch keyType {
-		case appOpsValString:
+		case parcel.ValString:
 			s, err := p.ReadNullableString16()
 			if err != nil {
 				return err
@@ -129,7 +131,7 @@ func (e *AppOpsManagerPackageOpsEntry) unmarshal(p *parcel.Parcel) error {
 			if s != nil {
 				tag = *s
 			}
-		case appOpsValNull:
+		case parcel.ValNull:
 		default:
 			return fmt.Errorf("attributed entry key: value type %d, want String", keyType)
 		}
@@ -143,28 +145,14 @@ func (e *AppOpsManagerPackageOpsEntry) unmarshal(p *parcel.Parcel) error {
 }
 
 // readLengthPrefixedValue returns the raw bytes of one writeValue payload
-// whose type is length-prefixed (VAL_PARCELABLE and the other types for
-// which Parcel.isLengthPrefixed is true): int type, int length, length bytes.
+// that is null or a length-prefixed VAL_PARCELABLE: int type, int length, length bytes.
 func readLengthPrefixedValue(p *parcel.Parcel) ([]byte, error) {
-	start := p.Position()
-	typ, err := p.ReadInt32()
+	raw, err := p.ReadValueSpan()
 	if err != nil {
 		return nil, err
 	}
-	if typ == appOpsValNull {
-		return append([]byte(nil), p.Data()[start:p.Position()]...), nil
-	}
-	if typ != appOpsValParcelable {
+	if typ := int32(binary.LittleEndian.Uint32(raw)); typ != parcel.ValNull && typ != parcel.ValParcelable {
 		return nil, fmt.Errorf("value type %d, want Parcelable", typ)
 	}
-	length, err := p.ReadInt32()
-	if err != nil {
-		return nil, err
-	}
-	end := p.Position() + int(length)
-	if length < 0 || end > p.Len() {
-		return nil, fmt.Errorf("bad parcelable value length %d", length)
-	}
-	p.SetPosition(end)
-	return append([]byte(nil), p.Data()[start:end]...), nil
+	return raw, nil
 }
