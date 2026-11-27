@@ -123,7 +123,7 @@ func CreateVirtualDisplayOnLayerStackWithOptions(
 	height int32,
 	stack int32,
 	options VirtualDisplayOptions,
-) (*VirtualDisplay, error) {
+) (_ *VirtualDisplay, _err error) {
 	if sourceWidth <= 0 || sourceHeight <= 0 || width <= 0 || height <= 0 {
 		return nil, fmt.Errorf("display dimensions must be positive")
 	}
@@ -138,7 +138,13 @@ func CreateVirtualDisplayOnLayerStackWithOptions(
 		remote = aidl
 	}
 	p := parcel.New()
-	defer p.Recycle()
+	defer
+	// Dispose of the create request after its reply.
+	//
+	// Example: do not discard a successfully configured display on cleanup failure.
+	func() {
+		binder.ReportParcelRecycleError(ctx, &_err, "create virtual display", "request", p.Recycle())
+	}()
 	if api == 29 {
 		p.WriteInterfaceToken("android.ui.ISurfaceComposer")
 	} else {
@@ -157,10 +163,21 @@ func CreateVirtualDisplayOnLayerStackWithOptions(
 		code = 4
 	}
 	r, err := remote.Transact(ctx, code, 0, p)
+	if r != nil && r != p {
+		defer
+		// Dispose of the create reply after reading its token.
+		//
+		// Example: close unused reply descriptors even if create failed.
+		func() {
+			binder.ReportParcelRecycleError(ctx, &_err, "create virtual display", "reply", r.Recycle())
+		}()
+	}
 	if err != nil {
 		return nil, fmt.Errorf("create display: %w", err)
 	}
-	defer r.Recycle()
+	if r == nil || r == p {
+		return nil, fmt.Errorf("create display: missing or aliased reply")
+	}
 	if api == 34 {
 		if err := binder.ReadStatus(r); err != nil {
 			return nil, fmt.Errorf("create display: %w", err)
@@ -195,9 +212,25 @@ func CreateVirtualDisplayOnLayerStackWithOptions(
 // configure submits the display surface and projection state.
 //
 // Example: connect a buffer producer to the virtual display.
-func (d *VirtualDisplay) configure(ctx context.Context, raw binder.IBinder, transport binder.Transport, producer *binder.StubBinder, sourceWidth, sourceHeight, width, height, stack int32) error {
+func (d *VirtualDisplay) configure(
+	ctx context.Context,
+	raw binder.IBinder,
+	transport binder.Transport,
+	producer *binder.StubBinder,
+	sourceWidth int32,
+	sourceHeight int32,
+	width int32,
+	height int32,
+	stack int32,
+) (_err error) {
 	p := parcel.New()
-	defer p.Recycle()
+	defer
+	// Release the configuration request, including any producer leases.
+	//
+	// Example: release the first slot's lease if the second slot failed to marshal.
+	func() {
+		binder.ReportParcelRecycleError(ctx, &_err, "configure virtual display", "request", p.Recycle())
+	}()
 	if d.api == 29 {
 		p.WriteInterfaceToken("android.ui.ISurfaceComposer")
 		p.WriteInt32(0)
@@ -228,10 +261,14 @@ func (d *VirtualDisplay) configure(ctx context.Context, raw binder.IBinder, tran
 		p.WriteInt32(0)
 		p.WriteInt32(1)
 		p.WriteStrongBinder(d.token)
-		binder.WriteBinderToParcel(ctx, p, producer, transport)
+		if err := binder.WriteBinderToParcel(ctx, p, producer, transport); err != nil {
+			return fmt.Errorf("write display surface binder: %w", err)
+		}
 		writeAndroid14DisplayGeometryOnStack(p, sourceWidth, sourceHeight, width, height, stack)
 		p.WriteInt32(0)
-		binder.WriteBinderToParcel(ctx, p, producer, transport)
+		if err := binder.WriteBinderToParcel(ctx, p, producer, transport); err != nil {
+			return fmt.Errorf("write display producer binder: %w", err)
+		}
 		p.WriteInt32(0)
 		p.WriteInt32(0)
 		p.WriteInt64(0)
@@ -243,11 +280,11 @@ func (d *VirtualDisplay) configure(ctx context.Context, raw binder.IBinder, tran
 		p.WriteInt32(0)
 	}
 	r, err := raw.Transact(ctx, 8, 0, p)
+	if r != nil && r != p {
+		binder.ReportParcelRecycleError(ctx, &err, "configure virtual display", "reply", r.Recycle())
+	}
 	if err != nil {
 		return fmt.Errorf("configure display: %w", err)
-	}
-	if r != nil {
-		r.Recycle()
 	}
 	return nil
 }
@@ -255,9 +292,15 @@ func (d *VirtualDisplay) configure(ctx context.Context, raw binder.IBinder, tran
 // Close destroys the virtual display.
 //
 // Example: stop capture before releasing the producer's buffers.
-func (d *VirtualDisplay) Close(ctx context.Context) error {
+func (d *VirtualDisplay) Close(ctx context.Context) (_err error) {
 	p := parcel.New()
-	defer p.Recycle()
+	defer
+	// Release the destroy request after its reply.
+	//
+	// Example: do not turn an acknowledged destruction into a failure.
+	func() {
+		binder.ReportParcelRecycleError(ctx, &_err, "destroy virtual display", "request", p.Recycle())
+	}()
 	if d.api == 29 {
 		p.WriteInterfaceToken("android.ui.ISurfaceComposer")
 	} else {
@@ -273,14 +316,23 @@ func (d *VirtualDisplay) Close(ctx context.Context) error {
 		code = 5
 	}
 	r, err := d.remote.Transact(ctx, code, 0, p)
+	if r != nil && r != p {
+		defer
+		// Release any distinct reply after checking destroy status.
+		//
+		// Example: close unread descriptors even if destruction was rejected.
+		func() {
+			binder.ReportParcelRecycleError(ctx, &_err, "destroy virtual display", "reply", r.Recycle())
+		}()
+	}
 	if err != nil {
 		return fmt.Errorf("destroy display: %w", err)
 	}
-	if r != nil {
-		defer r.Recycle()
-		if d.api == 34 {
-			return binder.ReadStatus(r)
+	if d.api == 34 && r != nil {
+		if r == p {
+			return fmt.Errorf("destroy display: reply aliases the request")
 		}
+		return binder.ReadStatus(r)
 	}
 	return nil
 }

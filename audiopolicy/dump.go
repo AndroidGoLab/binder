@@ -8,10 +8,15 @@
 //	Port ID: <id>; "<tag name>"; {<legacy type>, @:<address>}
 //
 // (frameworks/av DeviceDescriptorBase::dump and DeviceDescriptor::dump;
-// the tag part is absent when the tag name is empty). This package
-// depends on that text format: it is the same text users already match
-// against, and it carries vendor device types the AOSP type table lacks.
-// The parser fixtures in testdata catch format drift.
+// the tag part is absent when the tag name is empty). The braced part is
+// AudioDeviceTypeAddr::toString; both phones checked print ", @:" even
+// for an empty address, but the parser also accepts the bare
+// "{<legacy type>}" form. This package depends on that text format: it is
+// the same text users already match against, and it carries vendor device
+// types the AOSP type table lacks. Consumers matching user regexes against
+// the dump text should use DumpDevice.TypeAddress (and TagName), which
+// hold the printed text verbatim. The parser fixtures in testdata catch
+// format drift.
 package audiopolicy
 
 import (
@@ -32,11 +37,14 @@ type DumpDevice struct {
 	// included (e.g. AUDIO_DEVICE_IN_2MIC).
 	LegacyType string
 	Address    string
+	// TypeAddress is the text inside the braces exactly as printed, e.g.
+	// "AUDIO_DEVICE_IN_BUILTIN_MIC, @:bottom" or "AUDIO_DEVICE_IN_2MIC".
+	TypeAddress string
 }
 
 // String renders d as the dump does after "Port ID: <id>; ".
 func (d DumpDevice) String() string {
-	typeAddr := fmt.Sprintf("{%s, @:%s}", d.LegacyType, d.Address)
+	typeAddr := "{" + d.TypeAddress + "}"
 	if d.TagName == "" {
 		return typeAddr
 	}
@@ -45,8 +53,8 @@ func (d DumpDevice) String() string {
 
 // deviceLine matches a numbered or bare device descriptor line. Lines from
 // other dump sections (mix ports, "[sink N] Device Port ID: ..." patches)
-// have other prefixes or no "{type, @:address}" tail.
-var deviceLine = regexp.MustCompile(`^\s*(?:\d+\.\s+)?Port ID: (\d+); (?:"(.*)"; )?\{([^,{}]+), @:(.*)\}$`)
+// have other prefixes or no "{type[, @:address]}" tail.
+var deviceLine = regexp.MustCompile(`^\s*(?:\d+\.\s+)?Port ID: (\d+); (?:"(.*)"; )?\{(([^,{}]+)(?:, @:(.*))?)\}$`)
 
 // ParseDumpDevices returns the device descriptors in an audio policy dump,
 // keyed by port ID. A port listed in several sections must render the same
@@ -65,10 +73,11 @@ func ParseDumpDevices(dump []byte) (map[int32]DumpDevice, error) {
 			return nil, fmt.Errorf("audiopolicy: port ID %q: %w", m[1], err)
 		}
 		d := DumpDevice{
-			ID:         int32(id),
-			TagName:    string(m[2]),
-			LegacyType: string(m[3]),
-			Address:    string(m[4]),
+			ID:          int32(id),
+			TagName:     string(m[2]),
+			TypeAddress: string(m[3]),
+			LegacyType:  string(m[4]),
+			Address:     string(m[5]),
 		}
 		if prev, ok := devices[d.ID]; ok && prev != d {
 			return nil, fmt.Errorf("audiopolicy: port %d dumped as both %s and %s", d.ID, prev, d)

@@ -9,6 +9,7 @@ import (
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
 	"github.com/stretchr/testify/require"
+	"golang.org/x/sys/unix"
 )
 
 // displayIDBinder records the physical display ID request.
@@ -143,6 +144,82 @@ func TestAndroid10PhysicalDisplayInfo(t *testing.T) {
 	}
 }
 
+// android10ProbeLifetimeBinder adds a close-observable descriptor to each legacy probe reply.
+//
+// Example: a subsequent Binder transaction observes EOF only if its predecessor was recycled.
+type android10ProbeLifetimeBinder struct {
+	android10InfoBinder
+	T         *testing.T
+	ProbePeer int
+}
+
+// Transact returns a real owned descriptor and checks its lifetime across requests.
+//
+// Example: the active-config transaction must observe the token reply's descriptor already closed.
+func (b *android10ProbeLifetimeBinder) Transact(
+	ctx context.Context,
+	code binder.TransactionCode,
+	flags binder.TransactionFlags,
+	data *parcel.Parcel,
+) (*parcel.Parcel, error) {
+	b.T.Helper()
+	if b.ProbePeer >= 0 {
+		var buf [1]byte
+		n, _, err := unix.Recvfrom(b.ProbePeer, buf[:], unix.MSG_DONTWAIT)
+		require.NoError(b.T, err, "previous probe still owns an unread descriptor before transaction %d", code)
+		require.Zero(b.T, n)
+		b.ProbePeer = -1
+	}
+
+	reply, err := b.android10InfoBinder.Transact(ctx, code, flags, data)
+	if err != nil {
+		return reply, err
+	}
+	switch code {
+	case android10GetPhysicalDisplayToken, android10GetActiveConfig:
+		sockets, err := unix.Socketpair(unix.AF_UNIX, unix.SOCK_STREAM, 0)
+		require.NoError(b.T, err)
+		unix.CloseOnExec(sockets[0])
+		unix.CloseOnExec(sockets[1])
+		reply.WriteFileDescriptor(int32(sockets[0]))
+		owned := parcel.FromReceivedBytes(reply.Data(), reply.Objects())
+		b.T.Cleanup(
+			// Release fixture resources even if the caller leaves a probe reply open.
+			//
+			// Example: a failed early-lifetime assertion still closes both socket ends.
+			func() {
+				require.NoError(b.T, unix.Close(sockets[1]))
+				require.NoError(b.T, owned.Close())
+			},
+		)
+		b.ProbePeer = sockets[1]
+		var buf [1]byte
+		_, _, err = unix.Recvfrom(b.ProbePeer, buf[:], unix.MSG_DONTWAIT)
+		require.ErrorIs(b.T, err, unix.EAGAIN, "probe descriptor must be open when delivered")
+		return owned, nil
+	default:
+		return reply, nil
+	}
+}
+
+// TestAndroid10PhysicalDisplayClosesEachProbeBeforeNextTransaction verifies prompt reply release.
+//
+// Example: neither the display token nor the active-config probe pins an unread descriptor into another IPC.
+func TestAndroid10PhysicalDisplayClosesEachProbeBeforeNextTransaction(t *testing.T) {
+	t.Parallel()
+
+	remote := &android10ProbeLifetimeBinder{
+		android10InfoBinder: android10InfoBinder{Token: 42, Active: 1},
+		T:                   t,
+		ProbePeer:           -1,
+	}
+	_, err := GetPhysicalDisplayInfo(t.Context(), remote, binder.APILevelAndroid10, 123)
+	require.NoError(t, err)
+	require.Equal(t, []binder.TransactionCode{
+		android10GetPhysicalDisplayToken, android10GetActiveConfig, android10GetDisplayConfigs,
+	}, remote.Codes)
+}
+
 // android14InfoBinder simulates the Android 14 AIDL display transactions.
 //
 // Example: verify that static, state and mode metadata are combined.
@@ -235,7 +312,12 @@ func TestAndroid14PhysicalDisplayInfo(t *testing.T) {
 // Example: decode a physical display configuration returned by SurfaceFlinger.
 func TestAndroid10DisplayInfo(t *testing.T) {
 	p := parcel.New()
-	defer p.Recycle()
+	t.Cleanup(
+		// Check disposal after the test has finished reading the legacy parcel.
+		//
+		// Example: fail the fixture if parcel cleanup fails.
+		func() { require.NoError(t, p.Recycle()) },
+	)
 	p.WriteUint32(1080)
 	p.WriteUint32(2400)
 	p.WriteFloat32(420)
@@ -259,7 +341,12 @@ func TestAndroid10DisplayInfo(t *testing.T) {
 // Example: select the active mode from a dynamic display info reply.
 func TestAndroid14DisplayModes(t *testing.T) {
 	p := parcel.New()
-	defer p.Recycle()
+	t.Cleanup(
+		// Check disposal after the test has exercised both reads of the modes parcel.
+		//
+		// Example: do not reset the parcel before testing the malformed second read.
+		func() { require.NoError(t, p.Recycle()) },
+	)
 	outer := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(1)
 	p.WriteInt32(1)

@@ -2,6 +2,7 @@ package gui
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"testing"
 
@@ -45,24 +46,51 @@ func TestVirtualDisplayRejectsInvalidGeometry(t *testing.T) {
 // virtualDisplayRemote records SurfaceFlinger transactions.
 type virtualDisplayRemote struct {
 	binder.IBinder
-	requests []*parcel.Parcel
-	codes    []binder.TransactionCode
-	aidl     bool
+	requests          []*parcel.Parcel
+	codes             []binder.TransactionCode
+	aidl              bool
+	destroyErr        error
+	destroyContextErr error
 }
 
-// Transact returns a legacy display token and records requests.
-func (r *virtualDisplayRemote) Transact(_ context.Context, code binder.TransactionCode, _ binder.TransactionFlags, p *parcel.Parcel) (*parcel.Parcel, error) {
+// Transact records requests and returns the selected SurfaceFlinger API's reply.
+//
+// Example: API 34 create returns a token; API 34 destroy returns only a status.
+func (r *virtualDisplayRemote) Transact(
+	ctx context.Context,
+	code binder.TransactionCode,
+	_ binder.TransactionFlags,
+	p *parcel.Parcel,
+) (*parcel.Parcel, error) {
 	r.codes = append(r.codes, code)
-	r.requests = append(r.requests, parcel.FromBytes(append([]byte(nil), p.Data()...)))
-	reply := parcel.New()
-	if r.aidl && code == 4 {
+	r.requests = append(r.requests, parcel.FromBytesWithObjects(
+		append([]byte(nil), p.Data()...),
+		append([]uint64(nil), p.Objects()...),
+	))
+	switch {
+	case r.aidl && code == 5:
+		r.destroyContextErr = ctx.Err()
+		if r.destroyErr != nil {
+			return nil, r.destroyErr
+		}
+		if r.destroyContextErr != nil {
+			return nil, r.destroyContextErr
+		}
+		reply := parcel.New()
+		binder.WriteStatus(reply, nil)
+		return reply, nil
+	case r.aidl && code == 4:
+		reply := parcel.New()
 		binder.WriteStatus(reply, nil)
 		reply.WriteStrongBinder(19)
-	}
-	if code == 5 {
+		return reply, nil
+	case !r.aidl && code == 5:
+		reply := parcel.New()
 		reply.WriteStrongBinderLegacy(19)
+		return reply, nil
+	default:
+		return parcel.New(), nil
 	}
-	return reply, nil
 }
 
 // TestAndroid10CreateUsesNativeDescriptor checks the native service contract.
@@ -83,6 +111,144 @@ type virtualDisplayTransport struct{ binder.Transport }
 // RegisterReceiver supplies a stable local Binder cookie.
 func (*virtualDisplayTransport) RegisterReceiver(context.Context, binder.TransactionReceiver) uintptr {
 	return 1
+}
+
+// virtualDisplayRegistration controls which producer write can obtain a Binder lease.
+//
+// Example: cancel after granting a cookie so only the first write can acquire a lease.
+type virtualDisplayRegistration struct {
+	binder.Transport
+	Cookie        uintptr
+	AfterGrant    context.CancelFunc
+	Registrations int
+	Unregistered  []uintptr
+}
+
+// RegisterReceiver returns the fixture cookie and, if configured, cancels the setup context.
+//
+// Example: a zero cookie rejects the first producer write.
+func (r *virtualDisplayRegistration) RegisterReceiver(
+	_ context.Context,
+	_ binder.TransactionReceiver,
+) uintptr {
+	r.Registrations++
+	if r.AfterGrant != nil {
+		r.AfterGrant()
+	}
+	return r.Cookie
+}
+
+// UnregisterReceiver records release of the producer's receiver registration.
+//
+// Example: a released first-write lease no longer prevents unregistration.
+func (r *virtualDisplayRegistration) UnregisterReceiver(
+	_ context.Context,
+	cookie uintptr,
+) error {
+	r.Unregistered = append(r.Unregistered, cookie)
+	return nil
+}
+
+// TestAndroid14VirtualDisplayRollsBackProducerWriteFailure covers both producer slots.
+//
+// Example: cancellation after the first slot prevents configure IPC but still destroys the token.
+func TestAndroid14VirtualDisplayRollsBackProducerWriteFailure(t *testing.T) {
+	t.Parallel()
+
+	for _, tc := range []struct {
+		Name        string
+		Cookie      uintptr
+		DestroyFail bool
+	}{
+		{Name: "first write"},
+		{Name: "second write", Cookie: 1},
+		{Name: "failed destroy retains the display", Cookie: 1, DestroyFail: true},
+	} {
+		t.Run(tc.Name,
+			// Exercise the real setup and rollback against independent SurfaceFlinger endpoints.
+			//
+			// Example: the second slot fails after registration succeeds but the context is canceled.
+			func(t *testing.T) {
+				ctx, cancel := context.WithCancel(t.Context())
+				defer cancel()
+				raw := &virtualDisplayRemote{}
+				aidl := &virtualDisplayRemote{aidl: true}
+				transport := &virtualDisplayRegistration{Cookie: tc.Cookie}
+				if tc.Cookie != 0 {
+					transport.AfterGrant = cancel
+				}
+				producer := binder.NewStubBinder(nil)
+				destroyErr := errors.New("destroy rejected")
+				if tc.DestroyFail {
+					aidl.destroyErr = destroyErr
+				}
+
+				display, err := CreateVirtualDisplay(ctx, raw, aidl, transport, android14API, producer, 1080, 2400, 360, 800)
+				require.Empty(t, raw.codes, "failed producer write must not configure the display")
+				require.Equal(t, []binder.TransactionCode{4, 5}, aidl.codes)
+				require.NoError(t, aidl.destroyContextErr, "rollback must not reuse the canceled setup context")
+				require.Nil(t, display)
+				require.Equal(t, 1, transport.Registrations)
+				if tc.Cookie == 0 {
+					require.ErrorContains(t, err, "receiver registration returned zero cookie")
+				} else {
+					require.ErrorIs(t, err, context.Canceled)
+				}
+
+				rollback := aidl.requests[1]
+				descriptor, readErr := rollback.ReadInterfaceToken()
+				require.NoError(t, readErr)
+				require.Equal(t, "android.gui.ISurfaceComposer", descriptor)
+				token, readErr := rollback.ReadStrongBinder()
+				require.NoError(t, readErr)
+				require.Equal(t, uint32(19), token)
+
+				var cleanupErr *VirtualDisplayCleanupError
+				if tc.DestroyFail {
+					require.ErrorIs(t, err, destroyErr)
+					require.ErrorAs(t, err, &cleanupErr)
+					require.NotNil(t, cleanupErr.Display)
+					aidl.destroyErr = nil
+					require.NoError(t, cleanupErr.Display.Close(t.Context()))
+					require.Equal(t, []binder.TransactionCode{4, 5, 5}, aidl.codes)
+				} else {
+					require.False(t, errors.As(err, &cleanupErr))
+				}
+
+				// An already-canceled context makes a leaked lease fail synchronously.
+				cancel()
+				require.NoError(t, producer.Release(ctx))
+				if tc.Cookie == 0 {
+					require.Empty(t, transport.Unregistered)
+				} else {
+					require.Equal(t, []uintptr{tc.Cookie}, transport.Unregistered)
+				}
+			},
+		)
+	}
+}
+
+// TestAndroid14VirtualDisplayConfiguresAndDestroys accepts the valid producer and display token.
+//
+// Example: a completely marshaled request is configured once, then explicitly destroyed.
+func TestAndroid14VirtualDisplayConfiguresAndDestroys(t *testing.T) {
+	t.Parallel()
+
+	raw := &virtualDisplayRemote{}
+	aidl := &virtualDisplayRemote{aidl: true}
+	transport := &virtualDisplayRegistration{Cookie: 1}
+	producer := binder.NewStubBinder(nil)
+	display, err := CreateVirtualDisplay(t.Context(), raw, aidl, transport, android14API, producer, 1080, 2400, 360, 800)
+	require.NoError(t, err)
+	require.Equal(t, []binder.TransactionCode{4}, aidl.codes)
+	require.Equal(t, []binder.TransactionCode{8}, raw.codes)
+	require.NoError(t, display.Close(t.Context()))
+	require.Equal(t, []binder.TransactionCode{4, 5}, aidl.codes)
+
+	releaseCtx, cancel := context.WithCancel(t.Context())
+	cancel()
+	require.NoError(t, producer.Release(releaseCtx))
+	require.Equal(t, []uintptr{transport.Cookie}, transport.Unregistered)
 }
 
 // TestAndroid14DisplayState verifies the extra flags field in its projection.
