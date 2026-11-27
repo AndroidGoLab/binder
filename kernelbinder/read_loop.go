@@ -5,6 +5,7 @@ package kernelbinder
 import (
 	"context"
 	"encoding/binary"
+	"errors"
 	"fmt"
 	"runtime"
 	"unsafe"
@@ -483,13 +484,20 @@ func (d *Driver) handleIncomingTransaction(
 		// Trace level: fires on every unhandled transaction code on the
 		// per-frame hot path. Warn-level consumed 20ms in profiling.
 		logger.Tracef(ctx, "OnTransaction(code=%d) failed: %v", code, err)
-		if !isOneway {
-			// Write the error as an AIDL status into the reply so the
-			// caller receives a proper error instead of an empty parcel.
-			errReply := parcel.New()
-			binder.WriteStatus(errReply, err)
-			d.sendReply(ctx, errReply)
+		if isOneway {
+			return
 		}
+		if errors.Is(err, binder.ErrUnknownTransaction) {
+			// libbinder answers an unhandled code with the UNKNOWN_TRANSACTION
+			// status code, not an AIDL exception (Binder.onTransact returning false).
+			d.sendStatusReply(ctx, binder.StatusUnknownTransaction)
+			return
+		}
+		// Write the error as an AIDL status into the reply so the
+		// caller receives a proper error instead of an empty parcel.
+		errReply := parcel.New()
+		binder.WriteStatus(errReply, err)
+		d.sendReply(ctx, errReply)
 		return
 	}
 
@@ -537,11 +545,40 @@ func (d *Driver) sendReply(
 	}
 }
 
+// sendStatusReply sends a BC_REPLY carrying only a native status code
+// (TF_STATUS_CODE), which the caller's kernel reply path reads as that status.
+//
+// Example: d.sendStatusReply(ctx, binder.StatusUnknownTransaction).
+func (d *Driver) sendStatusReply(
+	ctx context.Context,
+	status int32,
+) {
+	reply := parcel.New()
+	reply.WriteInt32(status)
+	if err := d.reply(ctx, reply, tfStatusCode); err != nil {
+		logger.Warnf(ctx, "failed to send BC_REPLY status %d: %v", status, err)
+	}
+	if err := reply.Recycle(); err != nil {
+		logger.Warnf(ctx, "failed to recycle status reply: %v", err)
+	}
+}
+
 // Reply sends BC_REPLY with the given parcel data back to the
 // transaction originator.
 func (d *Driver) Reply(
 	ctx context.Context,
 	reply *parcel.Parcel,
+) error {
+	return d.reply(ctx, reply, 0)
+}
+
+// reply sends BC_REPLY with the given parcel data and transaction flags.
+//
+// Example: d.reply(ctx, statusParcel, tfStatusCode).
+func (d *Driver) reply(
+	ctx context.Context,
+	reply *parcel.Parcel,
+	flags transactionFlag,
 ) (_err error) {
 	replyData := reply.Data()
 	objects := reply.Objects()
@@ -562,7 +599,7 @@ func (d *Driver) Reply(
 
 	txn := binderTransactionData{
 		code:          0,
-		flags:         0,
+		flags:         uint32(flags),
 		dataSize:      uint64(len(replyData)),
 		offsetsSize:   uint64(len(objects) * 8),
 		dataBuffer:    dataPtr,

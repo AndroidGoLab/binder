@@ -25,24 +25,8 @@ import (
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/binder/versionaware"
 	"github.com/AndroidGoLab/binder/kernelbinder"
-	"github.com/AndroidGoLab/binder/parcel"
 	"github.com/AndroidGoLab/binder/servicemanager"
 )
-
-// torchClientToken is a minimal TransactionReceiver used as the client
-// binder token for SetTorchMode. The camera service requires a non-null
-// binder to track torch ownership.
-type torchClientToken struct{}
-
-func (t *torchClientToken) Descriptor() string { return "torch.client" }
-
-func (t *torchClientToken) OnTransaction(
-	_ context.Context,
-	_ binder.TransactionCode,
-	_ *parcel.Parcel,
-) (*parcel.Parcel, error) {
-	return parcel.New(), nil
-}
 
 func main() {
 	ctx := context.Background()
@@ -96,7 +80,7 @@ func main() {
 	// The camera service requires a non-null client binder token to
 	// track torch ownership. Create a stub and register it with the
 	// transport so it gets a valid cookie.
-	clientToken := binder.NewStubBinder(&torchClientToken{})
+	clientToken := binder.NewTokenBinder("torch.client")
 	clientToken.RegisterWithTransport(ctx, transport)
 
 	const cameraID = "0"

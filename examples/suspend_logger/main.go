@@ -19,7 +19,6 @@ import (
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/binder/versionaware"
 	"github.com/AndroidGoLab/binder/kernelbinder"
-	"github.com/AndroidGoLab/binder/parcel"
 	"github.com/AndroidGoLab/binder/servicemanager"
 )
 
@@ -53,7 +52,7 @@ func main() {
 	}
 
 	// Create a binder token for wake lock ownership tracking.
-	lockToken := binder.NewStubBinder(&wakeLockToken{})
+	lockToken := binder.NewTokenBinder("wakelock.token")
 	lockToken.RegisterWithTransport(ctx, transport)
 
 	wlCallback := genOs.NewWakeLockCallbackStub(&noopWakeLockCallback{})
@@ -85,20 +84,6 @@ func main() {
 		os.Exit(1)
 	}
 	fmt.Println("Wake lock released. Device may suspend normally.")
-}
-
-// wakeLockToken is a minimal TransactionReceiver used as the binder token
-// for PowerManager wake lock acquire/release.
-type wakeLockToken struct{}
-
-func (w *wakeLockToken) Descriptor() string { return "wakelock.token" }
-
-func (w *wakeLockToken) OnTransaction(
-	_ context.Context,
-	_ binder.TransactionCode,
-	_ *parcel.Parcel,
-) (*parcel.Parcel, error) {
-	return parcel.New(), nil
 }
 
 // noopWakeLockCallback implements IWakeLockCallbackServer.

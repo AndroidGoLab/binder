@@ -11,7 +11,6 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"os"
 	"strings"
 
 	"github.com/AndroidGoLab/binder/android/app"
@@ -40,15 +39,13 @@ type Client struct {
 	am       *app.ActivityManagerProxy
 	provider *content.ContentProviderProxy
 	token    *binder.StubBinder
+	// identity is the caller the provider attributes calls to; the binder
+	// connection that reached the activity manager owns it.
+	identity binder.CallerIdentity
 }
 
-type nopReceiver struct{}
-
-func (nopReceiver) Descriptor() string { return "binder.settings.token" }
-
-func (nopReceiver) OnTransaction(context.Context, binder.TransactionCode, *parcel.Parcel) (*parcel.Parcel, error) {
-	return nil, nil
-}
+// tokenDescriptor names the client token passed to getContentProviderExternal.
+const tokenDescriptor = "binder.settings.token"
 
 // NewClient acquires the settings content provider from the activity
 // manager binder (servicemanager.ActivityService). Taking the binder rather
@@ -58,7 +55,7 @@ func NewClient(
 	ctx context.Context,
 	amBinder binder.IBinder,
 ) (*Client, error) {
-	token := binder.NewStubBinder(nopReceiver{})
+	token := binder.NewTokenBinder(tokenDescriptor)
 	token.RegisterWithTransport(ctx, amBinder.Transport())
 	am := app.NewActivityManagerProxy(amBinder)
 
@@ -70,6 +67,7 @@ func NewClient(
 		am:       am,
 		provider: content.NewContentProviderProxy(provider),
 		token:    token,
+		identity: amBinder.Identity(),
 	}, nil
 }
 
@@ -101,7 +99,7 @@ func (c *Client) List(
 	ctx context.Context,
 	table Table,
 ) ([]Setting, error) {
-	reply, err := c.provider.Call(ctx, attributionSource(), authority, "LIST_"+string(table), nil, nil)
+	reply, err := c.provider.Call(ctx, c.attributionSource(), authority, "LIST_"+string(table), nil, nil)
 	if err != nil {
 		return nil, fmt.Errorf("listing %s: %w", table, err)
 	}
@@ -131,7 +129,7 @@ func (c *Client) Get(
 	table Table,
 	name string,
 ) (value string, ok bool, err error) {
-	reply, err := c.provider.Call(ctx, attributionSource(), authority, "GET_"+string(table), &name, nil)
+	reply, err := c.provider.Call(ctx, c.attributionSource(), authority, "GET_"+string(table), &name, nil)
 	if err != nil {
 		return "", false, fmt.Errorf("getting %s/%s: %w", table, name, err)
 	}
@@ -140,22 +138,13 @@ func (c *Client) Get(
 	return string(s), ok, nil
 }
 
-// attributionSource identifies this process to the provider.
-func attributionSource() content.AttributionSourceState {
+// attributionSource identifies the client's caller to the provider.
+//
+// Example: a root process is attributed to uid 0 and package "root".
+func (c *Client) attributionSource() content.AttributionSourceState {
 	return content.AttributionSourceState{
-		Pid:         int32(os.Getpid()),
-		Uid:         int32(os.Getuid()),
-		PackageName: callingPackage(),
-	}
-}
-
-func callingPackage() string {
-	switch os.Getuid() {
-	case 0:
-		return "root"
-	case 2000:
-		return "com.android.shell"
-	default:
-		return ""
+		Pid:         c.identity.PID,
+		Uid:         c.identity.UID,
+		PackageName: c.identity.PackageName,
 	}
 }

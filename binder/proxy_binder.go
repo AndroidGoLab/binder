@@ -2,9 +2,13 @@ package binder
 
 import (
 	"context"
+	"errors"
+	"fmt"
 
 	"github.com/facebookincubator/go-belt/tool/logger"
 	"github.com/AndroidGoLab/binder/parcel"
+
+	aidlerrors "github.com/AndroidGoLab/binder/errors"
 )
 
 // ProxyBinder is a client-side handle to a remote Binder object.
@@ -44,7 +48,12 @@ func (b *ProxyBinder) Transact(
 	logger.Tracef(ctx, "Transact(handle=%d, code=%d, flags=%d)", b.handle, code, flags)
 	defer func() { logger.Tracef(ctx, "/Transact: %v", _err) }()
 
-	return b.transport.Transact(ctx, b.handle, code, flags, data)
+	reply, err := b.transport.Transact(ctx, b.handle, code, flags, data)
+	var status *aidlerrors.TransactionStatusError
+	if errors.As(err, &status) && status.Code == StatusUnknownTransaction {
+		return nil, fmt.Errorf("%w: code %d: %w", ErrUnknownTransaction, code, err)
+	}
+	return reply, err
 }
 
 // ResolveCode delegates to the underlying Transport.

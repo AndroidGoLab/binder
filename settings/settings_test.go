@@ -1,6 +1,7 @@
 package settings
 
 import (
+	"bytes"
 	"context"
 	"testing"
 
@@ -105,4 +106,29 @@ func TestGet(t *testing.T) {
 	_, ok, err = client.Get(ctx, TableSystem, "missing")
 	require.NoError(t, err)
 	require.False(t, ok)
+}
+
+// TestAttributionFromIdentity checks the provider sees the caller identity of
+// the binder connection, not this process's uid guessed into a package.
+func TestAttributionFromIdentity(t *testing.T) {
+	ctx := context.Background()
+	reply := &os.Bundle{}
+	reply.Put("value", parcel.StringValue("1"))
+	client, transport := clientReplying(reply)
+	client.identity = binder.CallerIdentity{UID: 1234567, PID: 4321, PackageName: "com.example.attribution"}
+	_, _, err := client.Get(ctx, TableSystem, "k")
+	require.NoError(t, err)
+
+	uid := parcel.New()
+	uid.WriteInt32(1234567)
+	require.True(t, bytes.Contains(transport.request, uid.Data()), "request lacks the identity's uid")
+	require.True(t, bytes.Contains(transport.request, utf16("com.example.attribution")), "request lacks the identity's package")
+}
+
+// TestTokenBinderRejectsTransactions checks the client token answers every
+// code as unknown instead of an empty success.
+func TestTokenBinderRejectsTransactions(t *testing.T) {
+	token := binder.NewTokenBinder(tokenDescriptor)
+	_, err := token.Receiver.OnTransaction(context.Background(), binder.FirstCallTransaction, parcel.New())
+	require.ErrorIs(t, err, binder.ErrUnknownTransaction)
 }
