@@ -32,9 +32,7 @@ func (s *FaceEnrollOptions) MarshalParcel(
 		return _err
 	}
 	p.WritePaddedByte(byte(s.EnrollmentType))
-	if s.Features == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Features)))
 		for _, _item := range s.Features {
 			p.WritePaddedByte(byte(_item))

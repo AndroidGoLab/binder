@@ -93,7 +93,7 @@ func (p *RoutingCoordinatorProxy) AddRoute(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorAddRoute, TransactionIRoutingCoordinatorAddRoute)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorAddRoute)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorAddRoute, _err)
 	}
@@ -156,7 +156,7 @@ func (p *RoutingCoordinatorProxy) RemoveRoute(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorRemoveRoute, TransactionIRoutingCoordinatorRemoveRoute)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorRemoveRoute)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorRemoveRoute, _err)
 	}
@@ -219,7 +219,7 @@ func (p *RoutingCoordinatorProxy) UpdateRoute(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorUpdateRoute, TransactionIRoutingCoordinatorUpdateRoute)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorUpdateRoute)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorUpdateRoute, _err)
 	}
@@ -279,7 +279,7 @@ func (p *RoutingCoordinatorProxy) AddInterfaceToNetwork(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorAddInterfaceToNetwork, TransactionIRoutingCoordinatorAddInterfaceToNetwork)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorAddInterfaceToNetwork)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorAddInterfaceToNetwork, _err)
 	}
@@ -339,7 +339,7 @@ func (p *RoutingCoordinatorProxy) RemoveInterfaceFromNetwork(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorRemoveInterfaceFromNetwork, TransactionIRoutingCoordinatorRemoveInterfaceFromNetwork)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorRemoveInterfaceFromNetwork)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorRemoveInterfaceFromNetwork, _err)
 	}
@@ -399,7 +399,7 @@ func (p *RoutingCoordinatorProxy) AddInterfaceForward(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorAddInterfaceForward, TransactionIRoutingCoordinatorAddInterfaceForward)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorAddInterfaceForward)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorAddInterfaceForward, _err)
 	}
@@ -459,7 +459,7 @@ func (p *RoutingCoordinatorProxy) RemoveInterfaceForward(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorRemoveInterfaceForward, TransactionIRoutingCoordinatorRemoveInterfaceForward)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorRemoveInterfaceForward)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorRemoveInterfaceForward, _err)
 	}

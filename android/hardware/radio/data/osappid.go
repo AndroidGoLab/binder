@@ -18,7 +18,11 @@ func (s *OsAppId) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	p.WriteByteArray(s.OsAppId)
+	if s.OsAppId == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.OsAppId)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

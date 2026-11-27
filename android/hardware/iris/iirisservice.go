@@ -57,7 +57,9 @@ func (p *IrisServiceProxy) RegisterAuthenticators(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if hidlSensors == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(hidlSensors)))
 			for _, _item := range hidlSensors {
 				_data.WriteInt32(1)
@@ -71,7 +73,9 @@ func (p *IrisServiceProxy) RegisterAuthenticators(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if hidlSensors == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(hidlSensors)))
 					for _, _item := range hidlSensors {
 						_data.WriteInt32(1)
@@ -84,7 +88,7 @@ func (p *IrisServiceProxy) RegisterAuthenticators(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIrisService, MethodIIrisServiceRegisterAuthenticators, TransactionIIrisServiceRegisterAuthenticators)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIrisService, MethodIIrisServiceRegisterAuthenticators)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIrisService, MethodIIrisServiceRegisterAuthenticators, _err)
 	}

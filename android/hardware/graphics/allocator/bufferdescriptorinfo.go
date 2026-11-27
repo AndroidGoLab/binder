@@ -33,9 +33,7 @@ func (s *BufferDescriptorInfo) MarshalParcel(
 	p.WriteInt32(int32(s.Format))
 	p.WriteInt64(int64(s.Usage))
 	p.WriteInt64(s.ReservedSize)
-	if s.AdditionalOptions == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.AdditionalOptions)))
 		for _, _item := range s.AdditionalOptions {
 			p.WriteInt32(1)

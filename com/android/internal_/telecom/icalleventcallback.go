@@ -134,7 +134,7 @@ func (p *CallEventCallbackProxy) OnAddCallControl(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallEventCallback, MethodICallEventCallbackOnAddCallControl, TransactionICallEventCallbackOnAddCallControl)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnAddCallControl)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallEventCallback, MethodICallEventCallbackOnAddCallControl, _err)
 	}
@@ -193,7 +193,7 @@ func (p *CallEventCallbackProxy) OnSetActive(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallEventCallback, MethodICallEventCallbackOnSetActive, TransactionICallEventCallbackOnSetActive)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnSetActive)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallEventCallback, MethodICallEventCallbackOnSetActive, _err)
 	}
@@ -252,7 +252,7 @@ func (p *CallEventCallbackProxy) OnSetInactive(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallEventCallback, MethodICallEventCallbackOnSetInactive, TransactionICallEventCallbackOnSetInactive)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnSetInactive)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallEventCallback, MethodICallEventCallbackOnSetInactive, _err)
 	}
@@ -316,7 +316,7 @@ func (p *CallEventCallbackProxy) OnAnswer(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallEventCallback, MethodICallEventCallbackOnAnswer, TransactionICallEventCallbackOnAnswer)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnAnswer)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallEventCallback, MethodICallEventCallbackOnAnswer, _err)
 	}
@@ -386,7 +386,7 @@ func (p *CallEventCallbackProxy) OnDisconnect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallEventCallback, MethodICallEventCallbackOnDisconnect, TransactionICallEventCallbackOnDisconnect)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnDisconnect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallEventCallback, MethodICallEventCallbackOnDisconnect, _err)
 	}
@@ -445,7 +445,7 @@ func (p *CallEventCallbackProxy) OnCallStreamingStarted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallEventCallback, MethodICallEventCallbackOnCallStreamingStarted, TransactionICallEventCallbackOnCallStreamingStarted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnCallStreamingStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallEventCallback, MethodICallEventCallbackOnCallStreamingStarted, _err)
 	}
@@ -494,7 +494,7 @@ func (p *CallEventCallbackProxy) OnCallStreamingFailed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallEventCallback, MethodICallEventCallbackOnCallStreamingFailed, TransactionICallEventCallbackOnCallStreamingFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnCallStreamingFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallEventCallback, MethodICallEventCallbackOnCallStreamingFailed, _err)
 	}
@@ -549,7 +549,7 @@ func (p *CallEventCallbackProxy) OnCallEndpointChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallEventCallback, MethodICallEventCallbackOnCallEndpointChanged, TransactionICallEventCallbackOnCallEndpointChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnCallEndpointChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallEventCallback, MethodICallEventCallbackOnCallEndpointChanged, _err)
 	}
@@ -585,7 +585,9 @@ func (p *CallEventCallbackProxy) OnAvailableCallEndpointsChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
-		{
+		if endpoint == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(endpoint)))
 			for _, _item := range endpoint {
 				_data.WriteInt32(1)
@@ -601,7 +603,9 @@ func (p *CallEventCallbackProxy) OnAvailableCallEndpointsChanged(
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
-				{
+				if endpoint == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(endpoint)))
 					for _, _item := range endpoint {
 						_data.WriteInt32(1)
@@ -614,7 +618,7 @@ func (p *CallEventCallbackProxy) OnAvailableCallEndpointsChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallEventCallback, MethodICallEventCallbackOnAvailableCallEndpointsChanged, TransactionICallEventCallbackOnAvailableCallEndpointsChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnAvailableCallEndpointsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallEventCallback, MethodICallEventCallbackOnAvailableCallEndpointsChanged, _err)
 	}
@@ -663,7 +667,7 @@ func (p *CallEventCallbackProxy) OnMuteStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallEventCallback, MethodICallEventCallbackOnMuteStateChanged, TransactionICallEventCallbackOnMuteStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnMuteStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallEventCallback, MethodICallEventCallbackOnMuteStateChanged, _err)
 	}
@@ -712,7 +716,7 @@ func (p *CallEventCallbackProxy) OnVideoStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallEventCallback, MethodICallEventCallbackOnVideoStateChanged, TransactionICallEventCallbackOnVideoStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnVideoStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallEventCallback, MethodICallEventCallbackOnVideoStateChanged, _err)
 	}
@@ -776,7 +780,7 @@ func (p *CallEventCallbackProxy) OnEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallEventCallback, MethodICallEventCallbackOnEvent, TransactionICallEventCallbackOnEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallEventCallback, MethodICallEventCallbackOnEvent, _err)
 	}
@@ -820,7 +824,7 @@ func (p *CallEventCallbackProxy) RemoveCallFromTransactionalServiceWrapper(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallEventCallback, MethodICallEventCallbackRemoveCallFromTransactionalServiceWrapper, TransactionICallEventCallbackRemoveCallFromTransactionalServiceWrapper)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallEventCallback, MethodICallEventCallbackRemoveCallFromTransactionalServiceWrapper)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallEventCallback, MethodICallEventCallbackRemoveCallFromTransactionalServiceWrapper, _err)
 	}

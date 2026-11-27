@@ -154,7 +154,7 @@ func (p *AccessibilityServiceClientProxy) Init(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientInit, TransactionIAccessibilityServiceClientInit)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientInit)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientInit, _err)
 	}
@@ -213,7 +213,7 @@ func (p *AccessibilityServiceClientProxy) OnAccessibilityEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnAccessibilityEvent, TransactionIAccessibilityServiceClientOnAccessibilityEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnAccessibilityEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnAccessibilityEvent, _err)
 	}
@@ -241,7 +241,7 @@ func (p *AccessibilityServiceClientProxy) OnInterrupt(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccessibilityServiceClient)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnInterrupt, TransactionIAccessibilityServiceClientOnInterrupt)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnInterrupt)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnInterrupt, _err)
 	}
@@ -291,7 +291,7 @@ func (p *AccessibilityServiceClientProxy) OnGesture(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnGesture, TransactionIAccessibilityServiceClientOnGesture)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnGesture)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnGesture, _err)
 	}
@@ -319,7 +319,7 @@ func (p *AccessibilityServiceClientProxy) ClearAccessibilityCache(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccessibilityServiceClient)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientClearAccessibilityCache, TransactionIAccessibilityServiceClientClearAccessibilityCache)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientClearAccessibilityCache)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientClearAccessibilityCache, _err)
 	}
@@ -374,7 +374,7 @@ func (p *AccessibilityServiceClientProxy) OnKeyEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnKeyEvent, TransactionIAccessibilityServiceClientOnKeyEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnKeyEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnKeyEvent, _err)
 	}
@@ -440,7 +440,7 @@ func (p *AccessibilityServiceClientProxy) OnMagnificationChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnMagnificationChanged, TransactionIAccessibilityServiceClientOnMagnificationChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnMagnificationChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnMagnificationChanged, _err)
 	}
@@ -490,7 +490,7 @@ func (p *AccessibilityServiceClientProxy) OnMotionEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnMotionEvent, TransactionIAccessibilityServiceClientOnMotionEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnMotionEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnMotionEvent, _err)
 	}
@@ -539,7 +539,7 @@ func (p *AccessibilityServiceClientProxy) OnTouchStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnTouchStateChanged, TransactionIAccessibilityServiceClientOnTouchStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnTouchStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnTouchStateChanged, _err)
 	}
@@ -583,7 +583,7 @@ func (p *AccessibilityServiceClientProxy) OnSoftKeyboardShowModeChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnSoftKeyboardShowModeChanged, TransactionIAccessibilityServiceClientOnSoftKeyboardShowModeChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnSoftKeyboardShowModeChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnSoftKeyboardShowModeChanged, _err)
 	}
@@ -632,7 +632,7 @@ func (p *AccessibilityServiceClientProxy) OnPerformGestureResult(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnPerformGestureResult, TransactionIAccessibilityServiceClientOnPerformGestureResult)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnPerformGestureResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnPerformGestureResult, _err)
 	}
@@ -676,7 +676,7 @@ func (p *AccessibilityServiceClientProxy) OnFingerprintCapturingGesturesChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnFingerprintCapturingGesturesChanged, TransactionIAccessibilityServiceClientOnFingerprintCapturingGesturesChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnFingerprintCapturingGesturesChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnFingerprintCapturingGesturesChanged, _err)
 	}
@@ -720,7 +720,7 @@ func (p *AccessibilityServiceClientProxy) OnFingerprintGesture(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnFingerprintGesture, TransactionIAccessibilityServiceClientOnFingerprintGesture)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnFingerprintGesture)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnFingerprintGesture, _err)
 	}
@@ -764,7 +764,7 @@ func (p *AccessibilityServiceClientProxy) OnAccessibilityButtonClicked(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnAccessibilityButtonClicked, TransactionIAccessibilityServiceClientOnAccessibilityButtonClicked)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnAccessibilityButtonClicked)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnAccessibilityButtonClicked, _err)
 	}
@@ -808,7 +808,7 @@ func (p *AccessibilityServiceClientProxy) OnAccessibilityButtonAvailabilityChang
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnAccessibilityButtonAvailabilityChanged, TransactionIAccessibilityServiceClientOnAccessibilityButtonAvailabilityChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnAccessibilityButtonAvailabilityChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnAccessibilityButtonAvailabilityChanged, _err)
 	}
@@ -836,7 +836,7 @@ func (p *AccessibilityServiceClientProxy) OnSystemActionsChanged(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccessibilityServiceClient)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnSystemActionsChanged, TransactionIAccessibilityServiceClientOnSystemActionsChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnSystemActionsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnSystemActionsChanged, _err)
 	}
@@ -888,7 +888,7 @@ func (p *AccessibilityServiceClientProxy) CreateImeSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientCreateImeSession, TransactionIAccessibilityServiceClientCreateImeSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientCreateImeSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientCreateImeSession, _err)
 	}
@@ -945,7 +945,7 @@ func (p *AccessibilityServiceClientProxy) SetImeSessionEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientSetImeSessionEnabled, TransactionIAccessibilityServiceClientSetImeSessionEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientSetImeSessionEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientSetImeSessionEnabled, _err)
 	}
@@ -973,7 +973,7 @@ func (p *AccessibilityServiceClientProxy) BindInput(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccessibilityServiceClient)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientBindInput, TransactionIAccessibilityServiceClientBindInput)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientBindInput)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientBindInput, _err)
 	}
@@ -1001,7 +1001,7 @@ func (p *AccessibilityServiceClientProxy) UnbindInput(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccessibilityServiceClient)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientUnbindInput, TransactionIAccessibilityServiceClientUnbindInput)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientUnbindInput)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientUnbindInput, _err)
 	}
@@ -1069,7 +1069,7 @@ func (p *AccessibilityServiceClientProxy) StartInput(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientStartInput, TransactionIAccessibilityServiceClientStartInput)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientStartInput)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientStartInput, _err)
 	}

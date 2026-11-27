@@ -22,9 +22,7 @@ func (s *OccupantDetection) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(int32(s.Role))
-	if s.PresenceData == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.PresenceData)))
 		for _, _item := range s.PresenceData {
 			p.WriteInt32(1)
@@ -33,9 +31,7 @@ func (s *OccupantDetection) MarshalParcel(
 			}
 		}
 	}
-	if s.GazeData == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.GazeData)))
 		for _, _item := range s.GazeData {
 			p.WriteInt32(1)
@@ -44,9 +40,7 @@ func (s *OccupantDetection) MarshalParcel(
 			}
 		}
 	}
-	if s.AttentionData == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.AttentionData)))
 		for _, _item := range s.AttentionData {
 			p.WriteInt32(1)

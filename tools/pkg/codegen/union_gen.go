@@ -20,6 +20,7 @@ func GenerateUnion(
 	options ...GenOption,
 ) ([]byte, error) {
 	opts := applyGenOptions(options)
+	opts.Stable = hasAnnotation(decl.Annots, "VintfStability")
 	f := NewGoFile(pkg)
 	typeRef := opts.newTypeRefResolver(f)
 	f.AddImport("fmt", "")

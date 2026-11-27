@@ -114,7 +114,7 @@ func (p *EvsEnumeratorProxy) CloseCamera(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorCloseCamera, TransactionIEvsEnumeratorCloseCamera)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorCloseCamera, TransactionIEvsEnumeratorCloseCamera)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsEnumerator, MethodIEvsEnumeratorCloseCamera, _err)
 	}
@@ -182,7 +182,7 @@ func (p *EvsEnumeratorProxy) CloseDisplay(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorCloseDisplay, TransactionIEvsEnumeratorCloseDisplay)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorCloseDisplay, TransactionIEvsEnumeratorCloseDisplay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsEnumerator, MethodIEvsEnumeratorCloseDisplay, _err)
 	}
@@ -250,7 +250,7 @@ func (p *EvsEnumeratorProxy) CloseUltrasonicsArray(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorCloseUltrasonicsArray, TransactionIEvsEnumeratorCloseUltrasonicsArray)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorCloseUltrasonicsArray, TransactionIEvsEnumeratorCloseUltrasonicsArray)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsEnumerator, MethodIEvsEnumeratorCloseUltrasonicsArray, _err)
 	}
@@ -294,7 +294,7 @@ func (p *EvsEnumeratorProxy) GetCameraList(
 	}()
 	_data.WriteInterfaceToken(DescriptorIEvsEnumerator)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorGetCameraList, TransactionIEvsEnumeratorGetCameraList)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorGetCameraList, TransactionIEvsEnumeratorGetCameraList)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsEnumerator, MethodIEvsEnumeratorGetCameraList, _err)
 	}
@@ -356,7 +356,7 @@ func (p *EvsEnumeratorProxy) GetDisplayIdList(
 	}()
 	_data.WriteInterfaceToken(DescriptorIEvsEnumerator)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorGetDisplayIdList, TransactionIEvsEnumeratorGetDisplayIdList)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorGetDisplayIdList, TransactionIEvsEnumeratorGetDisplayIdList)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsEnumerator, MethodIEvsEnumeratorGetDisplayIdList, _err)
 	}
@@ -400,7 +400,7 @@ func (p *EvsEnumeratorProxy) GetDisplayState(
 	}()
 	_data.WriteInterfaceToken(DescriptorIEvsEnumerator)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorGetDisplayState, TransactionIEvsEnumeratorGetDisplayState)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorGetDisplayState, TransactionIEvsEnumeratorGetDisplayState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsEnumerator, MethodIEvsEnumeratorGetDisplayState, _err)
 	}
@@ -467,7 +467,7 @@ func (p *EvsEnumeratorProxy) GetStreamList(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorGetStreamList, TransactionIEvsEnumeratorGetStreamList)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorGetStreamList, TransactionIEvsEnumeratorGetStreamList)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsEnumerator, MethodIEvsEnumeratorGetStreamList, _err)
 	}
@@ -529,7 +529,7 @@ func (p *EvsEnumeratorProxy) GetUltrasonicsArrayList(
 	}()
 	_data.WriteInterfaceToken(DescriptorIEvsEnumerator)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorGetUltrasonicsArrayList, TransactionIEvsEnumeratorGetUltrasonicsArrayList)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorGetUltrasonicsArrayList, TransactionIEvsEnumeratorGetUltrasonicsArrayList)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsEnumerator, MethodIEvsEnumeratorGetUltrasonicsArrayList, _err)
 	}
@@ -591,7 +591,7 @@ func (p *EvsEnumeratorProxy) IsHardware(
 	}()
 	_data.WriteInterfaceToken(DescriptorIEvsEnumerator)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorIsHardware, TransactionIEvsEnumeratorIsHardware)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorIsHardware, TransactionIEvsEnumeratorIsHardware)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsEnumerator, MethodIEvsEnumeratorIsHardware, _err)
 	}
@@ -666,7 +666,7 @@ func (p *EvsEnumeratorProxy) OpenCamera(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorOpenCamera, TransactionIEvsEnumeratorOpenCamera)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorOpenCamera, TransactionIEvsEnumeratorOpenCamera)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsEnumerator, MethodIEvsEnumeratorOpenCamera, _err)
 	}
@@ -738,7 +738,7 @@ func (p *EvsEnumeratorProxy) OpenDisplay(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorOpenDisplay, TransactionIEvsEnumeratorOpenDisplay)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorOpenDisplay, TransactionIEvsEnumeratorOpenDisplay)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsEnumerator, MethodIEvsEnumeratorOpenDisplay, _err)
 	}
@@ -810,7 +810,7 @@ func (p *EvsEnumeratorProxy) OpenUltrasonicsArray(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorOpenUltrasonicsArray, TransactionIEvsEnumeratorOpenUltrasonicsArray)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorOpenUltrasonicsArray, TransactionIEvsEnumeratorOpenUltrasonicsArray)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsEnumerator, MethodIEvsEnumeratorOpenUltrasonicsArray, _err)
 	}
@@ -886,7 +886,7 @@ func (p *EvsEnumeratorProxy) RegisterStatusCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorRegisterStatusCallback, TransactionIEvsEnumeratorRegisterStatusCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorRegisterStatusCallback, TransactionIEvsEnumeratorRegisterStatusCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsEnumerator, MethodIEvsEnumeratorRegisterStatusCallback, _err)
 	}
@@ -946,7 +946,7 @@ func (p *EvsEnumeratorProxy) GetDisplayStateById(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorGetDisplayStateById, TransactionIEvsEnumeratorGetDisplayStateById)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorGetDisplayStateById, TransactionIEvsEnumeratorGetDisplayStateById)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsEnumerator, MethodIEvsEnumeratorGetDisplayStateById, _err)
 	}
@@ -1101,9 +1101,7 @@ func (s *EvsEnumeratorStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -1121,7 +1119,11 @@ func (s *EvsEnumeratorStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionIEvsEnumeratorGetDisplayState:
 		_result, _err := s.Impl.GetDisplayState(ctx)
@@ -1153,9 +1155,7 @@ func (s *EvsEnumeratorStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -1173,9 +1173,7 @@ func (s *EvsEnumeratorStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)

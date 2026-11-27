@@ -62,11 +62,7 @@ func (p *RemoteLockscreenValidationServiceProxy) ValidateLockscreenGuess(
 		"Landroid/service/remotelockscreenvalidation/IRemoteLockscreenValidationCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if guess == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(guess)
-		}
+		_data.WriteByteArray(guess)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -75,11 +71,7 @@ func (p *RemoteLockscreenValidationServiceProxy) ValidateLockscreenGuess(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if guess == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(guess)
-				}
+				_data.WriteByteArray(guess)
 			case 1:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -88,7 +80,7 @@ func (p *RemoteLockscreenValidationServiceProxy) ValidateLockscreenGuess(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteLockscreenValidationService, MethodIRemoteLockscreenValidationServiceValidateLockscreenGuess, TransactionIRemoteLockscreenValidationServiceValidateLockscreenGuess)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteLockscreenValidationService, MethodIRemoteLockscreenValidationServiceValidateLockscreenGuess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteLockscreenValidationService, MethodIRemoteLockscreenValidationServiceValidateLockscreenGuess, _err)
 	}

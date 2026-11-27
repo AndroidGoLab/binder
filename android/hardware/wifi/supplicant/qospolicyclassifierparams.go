@@ -29,15 +29,27 @@ func (s *QosPolicyClassifierParams) MarshalParcel(
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WritePaddedByte(byte(s.IpVersion))
 	p.WriteInt32(int32(s.ClassifierParamMask))
-	p.WriteByteArray(s.SrcIp)
-	p.WriteByteArray(s.DstIp)
+	if s.SrcIp == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.SrcIp)
+	}
+	if s.DstIp == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.DstIp)
+	}
 	p.WriteInt32(s.SrcPort)
 	p.WriteInt32(1) // non-null indicator
 	if _err := s.DstPortRange.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WritePaddedByte(byte(s.ProtocolNextHdr))
-	p.WriteByteArray(s.FlowLabelIpv6)
+	if s.FlowLabelIpv6 == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.FlowLabelIpv6)
+	}
 	p.WriteString16(s.DomainName)
 	p.WritePaddedByte(s.Dscp)
 

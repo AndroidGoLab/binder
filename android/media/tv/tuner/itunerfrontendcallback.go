@@ -71,7 +71,7 @@ func (p *TunerFrontendCallbackProxy) OnEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerFrontendCallback, MethodITunerFrontendCallbackOnEvent, TransactionITunerFrontendCallbackOnEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerFrontendCallback, MethodITunerFrontendCallbackOnEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerFrontendCallback, MethodITunerFrontendCallbackOnEvent, _err)
 	}
@@ -137,7 +137,7 @@ func (p *TunerFrontendCallbackProxy) OnScanMessage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerFrontendCallback, MethodITunerFrontendCallbackOnScanMessage, TransactionITunerFrontendCallbackOnScanMessage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerFrontendCallback, MethodITunerFrontendCallbackOnScanMessage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerFrontendCallback, MethodITunerFrontendCallbackOnScanMessage, _err)
 	}

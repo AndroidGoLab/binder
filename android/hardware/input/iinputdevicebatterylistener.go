@@ -73,7 +73,7 @@ func (p *InputDeviceBatteryListenerProxy) OnBatteryStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputDeviceBatteryListener, MethodIInputDeviceBatteryListenerOnBatteryStateChanged, TransactionIInputDeviceBatteryListenerOnBatteryStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputDeviceBatteryListener, MethodIInputDeviceBatteryListenerOnBatteryStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputDeviceBatteryListener, MethodIInputDeviceBatteryListenerOnBatteryStateChanged, _err)
 	}

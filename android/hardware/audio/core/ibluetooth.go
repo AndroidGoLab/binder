@@ -76,7 +76,7 @@ func (p *BluetoothProxy) SetScoConfig(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetooth, MethodIBluetoothSetScoConfig, TransactionIBluetoothSetScoConfig)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetooth, MethodIBluetoothSetScoConfig, TransactionIBluetoothSetScoConfig)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetooth, MethodIBluetoothSetScoConfig, _err)
 	}
@@ -147,7 +147,7 @@ func (p *BluetoothProxy) SetHfpConfig(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetooth, MethodIBluetoothSetHfpConfig, TransactionIBluetoothSetHfpConfig)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetooth, MethodIBluetoothSetHfpConfig, TransactionIBluetoothSetHfpConfig)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetooth, MethodIBluetoothSetHfpConfig, _err)
 	}

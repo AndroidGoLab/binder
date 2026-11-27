@@ -192,7 +192,7 @@ func (p *InputMethodManagerProxy) AddClient(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerAddClient, TransactionIInputMethodManagerAddClient)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerAddClient)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerAddClient, _err)
 	}
@@ -256,7 +256,7 @@ func (p *InputMethodManagerProxy) GetCurrentInputMethodInfoAsUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerGetCurrentInputMethodInfoAsUser, TransactionIInputMethodManagerGetCurrentInputMethodInfoAsUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerGetCurrentInputMethodInfoAsUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerGetCurrentInputMethodInfoAsUser, _err)
 	}
@@ -335,7 +335,7 @@ func (p *InputMethodManagerProxy) GetInputMethodList(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerGetInputMethodList, TransactionIInputMethodManagerGetInputMethodList)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerGetInputMethodList)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerGetInputMethodList, _err)
 	}
@@ -422,7 +422,7 @@ func (p *InputMethodManagerProxy) GetEnabledInputMethodList(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerGetEnabledInputMethodList, TransactionIInputMethodManagerGetEnabledInputMethodList)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerGetEnabledInputMethodList)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerGetEnabledInputMethodList, _err)
 	}
@@ -519,7 +519,7 @@ func (p *InputMethodManagerProxy) GetEnabledInputMethodSubtypeList(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerGetEnabledInputMethodSubtypeList, TransactionIInputMethodManagerGetEnabledInputMethodSubtypeList)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerGetEnabledInputMethodSubtypeList)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerGetEnabledInputMethodSubtypeList, _err)
 	}
@@ -606,7 +606,7 @@ func (p *InputMethodManagerProxy) GetLastInputMethodSubtype(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerGetLastInputMethodSubtype, TransactionIInputMethodManagerGetLastInputMethodSubtype)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerGetLastInputMethodSubtype)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerGetLastInputMethodSubtype, _err)
 	}
@@ -738,7 +738,7 @@ func (p *InputMethodManagerProxy) ShowSoftInput(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerShowSoftInput, TransactionIInputMethodManagerShowSoftInput)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerShowSoftInput)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerShowSoftInput, _err)
 	}
@@ -860,7 +860,7 @@ func (p *InputMethodManagerProxy) HideSoftInput(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerHideSoftInput, TransactionIInputMethodManagerHideSoftInput)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerHideSoftInput)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerHideSoftInput, _err)
 	}
@@ -909,7 +909,7 @@ func (p *InputMethodManagerProxy) HideSoftInputFromServerForTest(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerHideSoftInputFromServerForTest, TransactionIInputMethodManagerHideSoftInputFromServerForTest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerHideSoftInputFromServerForTest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerHideSoftInputFromServerForTest, _err)
 	}
@@ -1059,7 +1059,7 @@ func (p *InputMethodManagerProxy) StartInputOrWindowGainedFocus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerStartInputOrWindowGainedFocus, TransactionIInputMethodManagerStartInputOrWindowGainedFocus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerStartInputOrWindowGainedFocus)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerStartInputOrWindowGainedFocus, _err)
 	}
@@ -1229,7 +1229,7 @@ func (p *InputMethodManagerProxy) StartInputOrWindowGainedFocusAsync(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerStartInputOrWindowGainedFocusAsync, TransactionIInputMethodManagerStartInputOrWindowGainedFocusAsync)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerStartInputOrWindowGainedFocusAsync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerStartInputOrWindowGainedFocusAsync, _err)
 	}
@@ -1302,7 +1302,7 @@ func (p *InputMethodManagerProxy) ShowInputMethodPickerFromClient(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerShowInputMethodPickerFromClient, TransactionIInputMethodManagerShowInputMethodPickerFromClient)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerShowInputMethodPickerFromClient)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerShowInputMethodPickerFromClient, _err)
 	}
@@ -1367,7 +1367,7 @@ func (p *InputMethodManagerProxy) ShowInputMethodPickerFromSystem(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerShowInputMethodPickerFromSystem, TransactionIInputMethodManagerShowInputMethodPickerFromSystem)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerShowInputMethodPickerFromSystem)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerShowInputMethodPickerFromSystem, _err)
 	}
@@ -1406,7 +1406,7 @@ func (p *InputMethodManagerProxy) IsInputMethodPickerShownForTest(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerIsInputMethodPickerShownForTest, TransactionIInputMethodManagerIsInputMethodPickerShownForTest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerIsInputMethodPickerShownForTest)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerIsInputMethodPickerShownForTest, _err)
 	}
@@ -1470,7 +1470,7 @@ func (p *InputMethodManagerProxy) GetCurrentInputMethodSubtype(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerGetCurrentInputMethodSubtype, TransactionIInputMethodManagerGetCurrentInputMethodSubtype)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerGetCurrentInputMethodSubtype)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerGetCurrentInputMethodSubtype, _err)
 	}
@@ -1538,7 +1538,9 @@ func (p *InputMethodManagerProxy) SetAdditionalInputMethodSubtypes(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(id)
-		{
+		if subtypes == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(subtypes)))
 			for _, _item := range subtypes {
 				_data.WriteInt32(1)
@@ -1555,7 +1557,9 @@ func (p *InputMethodManagerProxy) SetAdditionalInputMethodSubtypes(
 			case 0:
 				_data.WriteString16(id)
 			case 1:
-				{
+				if subtypes == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(subtypes)))
 					for _, _item := range subtypes {
 						_data.WriteInt32(1)
@@ -1570,7 +1574,7 @@ func (p *InputMethodManagerProxy) SetAdditionalInputMethodSubtypes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerSetAdditionalInputMethodSubtypes, TransactionIInputMethodManagerSetAdditionalInputMethodSubtypes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerSetAdditionalInputMethodSubtypes)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerSetAdditionalInputMethodSubtypes, _err)
 	}
@@ -1624,7 +1628,9 @@ func (p *InputMethodManagerProxy) SetExplicitlyEnabledInputMethodSubtypes(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(imeId)
-		{
+		if subtypeHashCodes == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(subtypeHashCodes)))
 			for _, _item := range subtypeHashCodes {
 				_data.WriteInt32(_item)
@@ -1638,7 +1644,9 @@ func (p *InputMethodManagerProxy) SetExplicitlyEnabledInputMethodSubtypes(
 			case 0:
 				_data.WriteString16(imeId)
 			case 1:
-				{
+				if subtypeHashCodes == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(subtypeHashCodes)))
 					for _, _item := range subtypeHashCodes {
 						_data.WriteInt32(_item)
@@ -1650,7 +1658,7 @@ func (p *InputMethodManagerProxy) SetExplicitlyEnabledInputMethodSubtypes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerSetExplicitlyEnabledInputMethodSubtypes, TransactionIInputMethodManagerSetExplicitlyEnabledInputMethodSubtypes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerSetExplicitlyEnabledInputMethodSubtypes)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerSetExplicitlyEnabledInputMethodSubtypes, _err)
 	}
@@ -1713,7 +1721,7 @@ func (p *InputMethodManagerProxy) GetInputMethodWindowVisibleHeight(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerGetInputMethodWindowVisibleHeight, TransactionIInputMethodManagerGetInputMethodWindowVisibleHeight)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerGetInputMethodWindowVisibleHeight)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerGetInputMethodWindowVisibleHeight, _err)
 	}
@@ -1791,7 +1799,7 @@ func (p *InputMethodManagerProxy) ReportPerceptibleAsync(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerReportPerceptibleAsync, TransactionIInputMethodManagerReportPerceptibleAsync)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerReportPerceptibleAsync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerReportPerceptibleAsync, _err)
 	}
@@ -1819,7 +1827,7 @@ func (p *InputMethodManagerProxy) RemoveImeSurface(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerRemoveImeSurface, TransactionIInputMethodManagerRemoveImeSurface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerRemoveImeSurface)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerRemoveImeSurface, _err)
 	}
@@ -1882,7 +1890,7 @@ func (p *InputMethodManagerProxy) RemoveImeSurfaceFromWindowAsync(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerRemoveImeSurfaceFromWindowAsync, TransactionIInputMethodManagerRemoveImeSurfaceFromWindowAsync)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerRemoveImeSurfaceFromWindowAsync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerRemoveImeSurfaceFromWindowAsync, _err)
 	}
@@ -1919,11 +1927,7 @@ func (p *InputMethodManagerProxy) StartProtoDump(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if protoDump == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(protoDump)
-		}
+		_data.WriteByteArray(protoDump)
 		_data.WriteInt32(source)
 		_data.WriteString16(where)
 	} else {
@@ -1931,11 +1935,7 @@ func (p *InputMethodManagerProxy) StartProtoDump(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if protoDump == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(protoDump)
-				}
+				_data.WriteByteArray(protoDump)
 			case 1:
 				_data.WriteInt32(source)
 			case 2:
@@ -1944,7 +1944,7 @@ func (p *InputMethodManagerProxy) StartProtoDump(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerStartProtoDump, TransactionIInputMethodManagerStartProtoDump)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerStartProtoDump)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerStartProtoDump, _err)
 	}
@@ -1983,7 +1983,7 @@ func (p *InputMethodManagerProxy) IsImeTraceEnabled(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerIsImeTraceEnabled, TransactionIInputMethodManagerIsImeTraceEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerIsImeTraceEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerIsImeTraceEnabled, _err)
 	}
@@ -2027,7 +2027,7 @@ func (p *InputMethodManagerProxy) StartImeTrace(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerStartImeTrace, TransactionIInputMethodManagerStartImeTrace)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerStartImeTrace)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerStartImeTrace, _err)
 	}
@@ -2066,7 +2066,7 @@ func (p *InputMethodManagerProxy) StopImeTrace(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerStopImeTrace, TransactionIInputMethodManagerStopImeTrace)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerStopImeTrace)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerStopImeTrace, _err)
 	}
@@ -2129,7 +2129,7 @@ func (p *InputMethodManagerProxy) StartStylusHandwriting(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerStartStylusHandwriting, TransactionIInputMethodManagerStartStylusHandwriting)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerStartStylusHandwriting)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerStartStylusHandwriting, _err)
 	}
@@ -2232,7 +2232,7 @@ func (p *InputMethodManagerProxy) StartConnectionlessStylusHandwriting(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerStartConnectionlessStylusHandwriting, TransactionIInputMethodManagerStartConnectionlessStylusHandwriting)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerStartConnectionlessStylusHandwriting)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerStartConnectionlessStylusHandwriting, _err)
 	}
@@ -2299,7 +2299,7 @@ func (p *InputMethodManagerProxy) PrepareStylusHandwritingDelegation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerPrepareStylusHandwritingDelegation, TransactionIInputMethodManagerPrepareStylusHandwritingDelegation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerPrepareStylusHandwritingDelegation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerPrepareStylusHandwritingDelegation, _err)
 	}
@@ -2387,7 +2387,7 @@ func (p *InputMethodManagerProxy) AcceptStylusHandwritingDelegation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerAcceptStylusHandwritingDelegation, TransactionIInputMethodManagerAcceptStylusHandwritingDelegation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerAcceptStylusHandwritingDelegation)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerAcceptStylusHandwritingDelegation, _err)
 	}
@@ -2489,7 +2489,7 @@ func (p *InputMethodManagerProxy) AcceptStylusHandwritingDelegationAsync(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerAcceptStylusHandwritingDelegationAsync, TransactionIInputMethodManagerAcceptStylusHandwritingDelegationAsync)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerAcceptStylusHandwritingDelegationAsync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerAcceptStylusHandwritingDelegationAsync, _err)
 	}
@@ -2538,7 +2538,7 @@ func (p *InputMethodManagerProxy) IsStylusHandwritingAvailableAsUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerIsStylusHandwritingAvailableAsUser, TransactionIInputMethodManagerIsStylusHandwritingAvailableAsUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerIsStylusHandwritingAvailableAsUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerIsStylusHandwritingAvailableAsUser, _err)
 	}
@@ -2606,7 +2606,7 @@ func (p *InputMethodManagerProxy) AddVirtualStylusIdForTestSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerAddVirtualStylusIdForTestSession, TransactionIInputMethodManagerAddVirtualStylusIdForTestSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerAddVirtualStylusIdForTestSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerAddVirtualStylusIdForTestSession, _err)
 	}
@@ -2679,7 +2679,7 @@ func (p *InputMethodManagerProxy) SetStylusWindowIdleTimeoutForTest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerSetStylusWindowIdleTimeoutForTest, TransactionIInputMethodManagerSetStylusWindowIdleTimeoutForTest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerSetStylusWindowIdleTimeoutForTest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerSetStylusWindowIdleTimeoutForTest, _err)
 	}
@@ -2727,7 +2727,7 @@ func (p *InputMethodManagerProxy) GetImeTrackerService(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodManager, MethodIInputMethodManagerGetImeTrackerService, TransactionIInputMethodManagerGetImeTrackerService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerGetImeTrackerService)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodManager, MethodIInputMethodManagerGetImeTrackerService, _err)
 	}

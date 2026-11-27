@@ -84,7 +84,7 @@ func (p *StreamingServiceCallbackProxy) OnError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamingServiceCallback, MethodIStreamingServiceCallbackOnError, TransactionIStreamingServiceCallbackOnError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStreamingServiceCallback, MethodIStreamingServiceCallbackOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamingServiceCallback, MethodIStreamingServiceCallbackOnError, _err)
 	}
@@ -133,7 +133,7 @@ func (p *StreamingServiceCallbackProxy) OnStreamStateUpdated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamingServiceCallback, MethodIStreamingServiceCallbackOnStreamStateUpdated, TransactionIStreamingServiceCallbackOnStreamStateUpdated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStreamingServiceCallback, MethodIStreamingServiceCallbackOnStreamStateUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamingServiceCallback, MethodIStreamingServiceCallbackOnStreamStateUpdated, _err)
 	}
@@ -161,7 +161,7 @@ func (p *StreamingServiceCallbackProxy) OnMediaDescriptionUpdated(
 	}()
 	_data.WriteInterfaceToken(DescriptorIStreamingServiceCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamingServiceCallback, MethodIStreamingServiceCallbackOnMediaDescriptionUpdated, TransactionIStreamingServiceCallbackOnMediaDescriptionUpdated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStreamingServiceCallback, MethodIStreamingServiceCallbackOnMediaDescriptionUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamingServiceCallback, MethodIStreamingServiceCallbackOnMediaDescriptionUpdated, _err)
 	}
@@ -205,7 +205,7 @@ func (p *StreamingServiceCallbackProxy) OnBroadcastSignalStrengthUpdated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamingServiceCallback, MethodIStreamingServiceCallbackOnBroadcastSignalStrengthUpdated, TransactionIStreamingServiceCallbackOnBroadcastSignalStrengthUpdated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStreamingServiceCallback, MethodIStreamingServiceCallbackOnBroadcastSignalStrengthUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamingServiceCallback, MethodIStreamingServiceCallbackOnBroadcastSignalStrengthUpdated, _err)
 	}
@@ -249,7 +249,7 @@ func (p *StreamingServiceCallbackProxy) OnStreamMethodUpdated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamingServiceCallback, MethodIStreamingServiceCallbackOnStreamMethodUpdated, TransactionIStreamingServiceCallbackOnStreamMethodUpdated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStreamingServiceCallback, MethodIStreamingServiceCallbackOnStreamMethodUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamingServiceCallback, MethodIStreamingServiceCallbackOnStreamMethodUpdated, _err)
 	}

@@ -29,9 +29,7 @@ func (s *KeyMetadata) MarshalParcel(
 		return _err
 	}
 	p.WriteInt32(int32(s.KeySecurityLevel))
-	if s.Authorizations == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Authorizations)))
 		for _, _item := range s.Authorizations {
 			p.WriteInt32(1)

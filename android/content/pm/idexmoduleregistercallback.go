@@ -77,7 +77,7 @@ func (p *DexModuleRegisterCallbackProxy) OnDexModuleRegistered(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDexModuleRegisterCallback, MethodIDexModuleRegisterCallbackOnDexModuleRegistered, TransactionIDexModuleRegisterCallbackOnDexModuleRegistered)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDexModuleRegisterCallback, MethodIDexModuleRegisterCallbackOnDexModuleRegistered)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDexModuleRegisterCallback, MethodIDexModuleRegisterCallbackOnDexModuleRegistered, _err)
 	}

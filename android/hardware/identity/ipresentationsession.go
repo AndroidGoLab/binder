@@ -63,7 +63,7 @@ func (p *PresentationSessionProxy) GetEphemeralKeyPair(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPresentationSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPresentationSession, MethodIPresentationSessionGetEphemeralKeyPair, TransactionIPresentationSessionGetEphemeralKeyPair)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPresentationSession, MethodIPresentationSessionGetEphemeralKeyPair, TransactionIPresentationSessionGetEphemeralKeyPair)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPresentationSession, MethodIPresentationSessionGetEphemeralKeyPair, _err)
 	}
@@ -107,7 +107,7 @@ func (p *PresentationSessionProxy) GetAuthChallenge(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPresentationSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPresentationSession, MethodIPresentationSessionGetAuthChallenge, TransactionIPresentationSessionGetAuthChallenge)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPresentationSession, MethodIPresentationSessionGetAuthChallenge, TransactionIPresentationSessionGetAuthChallenge)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPresentationSession, MethodIPresentationSessionGetAuthChallenge, _err)
 	}
@@ -175,7 +175,7 @@ func (p *PresentationSessionProxy) SetReaderEphemeralPublicKey(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPresentationSession, MethodIPresentationSessionSetReaderEphemeralPublicKey, TransactionIPresentationSessionSetReaderEphemeralPublicKey)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPresentationSession, MethodIPresentationSessionSetReaderEphemeralPublicKey, TransactionIPresentationSessionSetReaderEphemeralPublicKey)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPresentationSession, MethodIPresentationSessionSetReaderEphemeralPublicKey, _err)
 	}
@@ -238,7 +238,7 @@ func (p *PresentationSessionProxy) SetSessionTranscript(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPresentationSession, MethodIPresentationSessionSetSessionTranscript, TransactionIPresentationSessionSetSessionTranscript)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPresentationSession, MethodIPresentationSessionSetSessionTranscript, TransactionIPresentationSessionSetSessionTranscript)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPresentationSession, MethodIPresentationSessionSetSessionTranscript, _err)
 	}
@@ -305,7 +305,7 @@ func (p *PresentationSessionProxy) GetCredential(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPresentationSession, MethodIPresentationSessionGetCredential, TransactionIPresentationSessionGetCredential)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPresentationSession, MethodIPresentationSessionGetCredential, TransactionIPresentationSessionGetCredential)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPresentationSession, MethodIPresentationSessionGetCredential, _err)
 	}
@@ -377,7 +377,11 @@ func (s *PresentationSessionStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionIPresentationSessionGetAuthChallenge:
 		_result, _err := s.Impl.GetAuthChallenge(ctx)

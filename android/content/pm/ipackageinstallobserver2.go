@@ -82,7 +82,7 @@ func (p *PackageInstallObserver2Proxy) OnUserActionRequired(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallObserver2, MethodIPackageInstallObserver2OnUserActionRequired, TransactionIPackageInstallObserver2OnUserActionRequired)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallObserver2, MethodIPackageInstallObserver2OnUserActionRequired)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallObserver2, MethodIPackageInstallObserver2OnUserActionRequired, _err)
 	}
@@ -151,7 +151,7 @@ func (p *PackageInstallObserver2Proxy) OnPackageInstalled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallObserver2, MethodIPackageInstallObserver2OnPackageInstalled, TransactionIPackageInstallObserver2OnPackageInstalled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallObserver2, MethodIPackageInstallObserver2OnPackageInstalled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallObserver2, MethodIPackageInstallObserver2OnPackageInstalled, _err)
 	}

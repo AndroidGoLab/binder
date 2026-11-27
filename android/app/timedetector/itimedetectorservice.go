@@ -82,7 +82,7 @@ func (p *TimeDetectorServiceProxy) GetCapabilitiesAndConfig(
 	}()
 	_data.WriteInterfaceToken(DescriptorITimeDetectorService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeDetectorService, MethodITimeDetectorServiceGetCapabilitiesAndConfig, TransactionITimeDetectorServiceGetCapabilitiesAndConfig)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceGetCapabilitiesAndConfig)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITimeDetectorService, MethodITimeDetectorServiceGetCapabilitiesAndConfig, _err)
 	}
@@ -155,7 +155,7 @@ func (p *TimeDetectorServiceProxy) AddListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeDetectorService, MethodITimeDetectorServiceAddListener, TransactionITimeDetectorServiceAddListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceAddListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITimeDetectorService, MethodITimeDetectorServiceAddListener, _err)
 	}
@@ -223,7 +223,7 @@ func (p *TimeDetectorServiceProxy) RemoveListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeDetectorService, MethodITimeDetectorServiceRemoveListener, TransactionITimeDetectorServiceRemoveListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceRemoveListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITimeDetectorService, MethodITimeDetectorServiceRemoveListener, _err)
 	}
@@ -289,7 +289,7 @@ func (p *TimeDetectorServiceProxy) UpdateConfiguration(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeDetectorService, MethodITimeDetectorServiceUpdateConfiguration, TransactionITimeDetectorServiceUpdateConfiguration)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceUpdateConfiguration)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITimeDetectorService, MethodITimeDetectorServiceUpdateConfiguration, _err)
 	}
@@ -333,7 +333,7 @@ func (p *TimeDetectorServiceProxy) GetTimeState(
 	}()
 	_data.WriteInterfaceToken(DescriptorITimeDetectorService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeDetectorService, MethodITimeDetectorServiceGetTimeState, TransactionITimeDetectorServiceGetTimeState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceGetTimeState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITimeDetectorService, MethodITimeDetectorServiceGetTimeState, _err)
 	}
@@ -404,7 +404,7 @@ func (p *TimeDetectorServiceProxy) ConfirmTime(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeDetectorService, MethodITimeDetectorServiceConfirmTime, TransactionITimeDetectorServiceConfirmTime)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceConfirmTime)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITimeDetectorService, MethodITimeDetectorServiceConfirmTime, _err)
 	}
@@ -470,7 +470,7 @@ func (p *TimeDetectorServiceProxy) SetManualTime(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeDetectorService, MethodITimeDetectorServiceSetManualTime, TransactionITimeDetectorServiceSetManualTime)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceSetManualTime)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITimeDetectorService, MethodITimeDetectorServiceSetManualTime, _err)
 	}
@@ -536,7 +536,7 @@ func (p *TimeDetectorServiceProxy) SuggestExternalTime(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeDetectorService, MethodITimeDetectorServiceSuggestExternalTime, TransactionITimeDetectorServiceSuggestExternalTime)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceSuggestExternalTime)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITimeDetectorService, MethodITimeDetectorServiceSuggestExternalTime, _err)
 	}
@@ -597,7 +597,7 @@ func (p *TimeDetectorServiceProxy) SuggestManualTime(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeDetectorService, MethodITimeDetectorServiceSuggestManualTime, TransactionITimeDetectorServiceSuggestManualTime)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceSuggestManualTime)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITimeDetectorService, MethodITimeDetectorServiceSuggestManualTime, _err)
 	}
@@ -663,7 +663,7 @@ func (p *TimeDetectorServiceProxy) SuggestTelephonyTime(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeDetectorService, MethodITimeDetectorServiceSuggestTelephonyTime, TransactionITimeDetectorServiceSuggestTelephonyTime)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceSuggestTelephonyTime)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITimeDetectorService, MethodITimeDetectorServiceSuggestTelephonyTime, _err)
 	}
@@ -702,7 +702,7 @@ func (p *TimeDetectorServiceProxy) LatestNetworkTime(
 	}()
 	_data.WriteInterfaceToken(DescriptorITimeDetectorService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeDetectorService, MethodITimeDetectorServiceLatestNetworkTime, TransactionITimeDetectorServiceLatestNetworkTime)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceLatestNetworkTime)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITimeDetectorService, MethodITimeDetectorServiceLatestNetworkTime, _err)
 	}

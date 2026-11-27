@@ -57,7 +57,7 @@ func (p *MediaRouterClientProxy) OnStateChanged(
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterClient)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterClient, MethodIMediaRouterClientOnStateChanged, TransactionIMediaRouterClientOnStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterClient, MethodIMediaRouterClientOnStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterClient, MethodIMediaRouterClientOnStateChanged, _err)
 	}
@@ -85,7 +85,7 @@ func (p *MediaRouterClientProxy) OnRestoreRoute(
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterClient)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterClient, MethodIMediaRouterClientOnRestoreRoute, TransactionIMediaRouterClientOnRestoreRoute)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterClient, MethodIMediaRouterClientOnRestoreRoute)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterClient, MethodIMediaRouterClientOnRestoreRoute, _err)
 	}
@@ -129,7 +129,7 @@ func (p *MediaRouterClientProxy) OnGroupRouteSelected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterClient, MethodIMediaRouterClientOnGroupRouteSelected, TransactionIMediaRouterClientOnGroupRouteSelected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterClient, MethodIMediaRouterClientOnGroupRouteSelected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterClient, MethodIMediaRouterClientOnGroupRouteSelected, _err)
 	}

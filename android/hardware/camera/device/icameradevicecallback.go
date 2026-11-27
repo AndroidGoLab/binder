@@ -92,7 +92,7 @@ func (p *CameraDeviceCallbackProxy) Notify(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackNotify, TransactionICameraDeviceCallbackNotify)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackNotify, TransactionICameraDeviceCallbackNotify)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackNotify, _err)
 	}
@@ -163,7 +163,7 @@ func (p *CameraDeviceCallbackProxy) ProcessCaptureResult(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackProcessCaptureResult, TransactionICameraDeviceCallbackProcessCaptureResult)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackProcessCaptureResult, TransactionICameraDeviceCallbackProcessCaptureResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackProcessCaptureResult, _err)
 	}
@@ -209,7 +209,9 @@ func (p *CameraDeviceCallbackProxy) RequestStreamBuffers(
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackRequestStreamBuffers)
 	_compiledDescs := []string{
 		"[Landroid/hardware/camera/device/BufferRequest;",
+		"[Landroid/hardware/camera/device/StreamBufferRet;",
 	}
+	_sent1 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		{
 			_data.WriteInt32(int32(len(bufReqs)))
@@ -223,6 +225,7 @@ func (p *CameraDeviceCallbackProxy) RequestStreamBuffers(
 		_data.WriteInt32(int32(len((*buffers))))
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent1 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
@@ -235,12 +238,14 @@ func (p *CameraDeviceCallbackProxy) RequestStreamBuffers(
 						}
 					}
 				}
+			case 1:
+				_sent1 = true
+				_data.WriteInt32(int32(len((*buffers))))
 			}
 		}
-		_data.WriteInt32(int32(len((*buffers))))
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackRequestStreamBuffers, TransactionICameraDeviceCallbackRequestStreamBuffers)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackRequestStreamBuffers, TransactionICameraDeviceCallbackRequestStreamBuffers)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackRequestStreamBuffers, _err)
 	}
@@ -270,21 +275,23 @@ func (p *CameraDeviceCallbackProxy) RequestStreamBuffers(
 		return _result, _err
 	}
 	_result = BufferRequestStatus(_raw)
-	_outCount0, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _outCount0 > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _outCount0)
-	}
-	if _outCount0 >= 0 {
-		(*buffers) = make([]StreamBufferRet, _outCount0)
-		for _i := int32(0); _i < _outCount0; _i++ {
-			if _, _err = _reply.ReadInt32(); _err != nil {
-				return _result, _err
-			}
-			if _err = (*buffers)[_i].UnmarshalParcel(_reply); _err != nil {
-				return _result, _err
+	if _sent1 {
+		_outCount0, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _result, _err
+		}
+		if _outCount0 > 1000000 {
+			return _result, fmt.Errorf("array count too large: %d", _outCount0)
+		}
+		if _outCount0 >= 0 {
+			(*buffers) = make([]StreamBufferRet, _outCount0)
+			for _i := int32(0); _i < _outCount0; _i++ {
+				if _, _err = _reply.ReadInt32(); _err != nil {
+					return _result, _err
+				}
+				if _err = (*buffers)[_i].UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -335,7 +342,7 @@ func (p *CameraDeviceCallbackProxy) ReturnStreamBuffers(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackReturnStreamBuffers, TransactionICameraDeviceCallbackReturnStreamBuffers)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackReturnStreamBuffers, TransactionICameraDeviceCallbackReturnStreamBuffers)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackReturnStreamBuffers, _err)
 	}
@@ -498,9 +505,7 @@ func (s *CameraDeviceCallbackStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(int32(_result))
-		if _arg_buffers == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_arg_buffers)))
 			for _, _item := range _arg_buffers {
 				_reply.WriteInt32(1)

@@ -23,9 +23,7 @@ func (s *Processing) MarshalParcel(
 	if _err := s.Type.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	if s.Ids == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Ids)))
 		for _, _item := range s.Ids {
 			p.WriteInt32(1)

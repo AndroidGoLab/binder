@@ -83,7 +83,7 @@ func (p *RuntimePermissionPresenterProxy) GetAppPermissions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRuntimePermissionPresenter, MethodIRuntimePermissionPresenterGetAppPermissions, TransactionIRuntimePermissionPresenterGetAppPermissions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRuntimePermissionPresenter, MethodIRuntimePermissionPresenterGetAppPermissions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRuntimePermissionPresenter, MethodIRuntimePermissionPresenterGetAppPermissions, _err)
 	}

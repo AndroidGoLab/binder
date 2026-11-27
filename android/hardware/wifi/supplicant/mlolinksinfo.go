@@ -20,9 +20,7 @@ func (s *MloLinksInfo) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.Links == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Links)))
 		for _, _item := range s.Links {
 			p.WriteInt32(1)

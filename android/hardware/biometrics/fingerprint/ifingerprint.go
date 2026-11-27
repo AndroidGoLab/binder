@@ -54,7 +54,7 @@ func (p *FingerprintProxy) GetSensorProps(
 	}()
 	_data.WriteInterfaceToken(DescriptorIFingerprint)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprint, MethodIFingerprintGetSensorProps, TransactionIFingerprintGetSensorProps)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFingerprint, MethodIFingerprintGetSensorProps, TransactionIFingerprintGetSensorProps)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprint, MethodIFingerprintGetSensorProps, _err)
 	}
@@ -150,7 +150,7 @@ func (p *FingerprintProxy) CreateSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprint, MethodIFingerprintCreateSession, TransactionIFingerprintCreateSession)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFingerprint, MethodIFingerprintCreateSession, TransactionIFingerprintCreateSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprint, MethodIFingerprintCreateSession, _err)
 	}
@@ -222,9 +222,7 @@ func (s *FingerprintStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)

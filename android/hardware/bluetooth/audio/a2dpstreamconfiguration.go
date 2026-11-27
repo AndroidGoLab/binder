@@ -27,7 +27,11 @@ func (s *A2dpStreamConfiguration) MarshalParcel(
 	if _err := s.CodecId.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	p.WriteByteArray(s.Configuration)
+	if s.Configuration == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Configuration)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

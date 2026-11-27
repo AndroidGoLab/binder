@@ -81,7 +81,7 @@ func (p *PacProxyInstalledListenerProxy) OnPacProxyInstalled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPacProxyInstalledListener, MethodIPacProxyInstalledListenerOnPacProxyInstalled, TransactionIPacProxyInstalledListenerOnPacProxyInstalled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPacProxyInstalledListener, MethodIPacProxyInstalledListenerOnPacProxyInstalled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPacProxyInstalledListener, MethodIPacProxyInstalledListenerOnPacProxyInstalled, _err)
 	}

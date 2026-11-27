@@ -97,7 +97,7 @@ func (p *AudioPolicyCallbackProxy) NotifyAudioFocusGrant(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyCallback, MethodIAudioPolicyCallbackNotifyAudioFocusGrant, TransactionIAudioPolicyCallbackNotifyAudioFocusGrant)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyCallback, MethodIAudioPolicyCallbackNotifyAudioFocusGrant)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyCallback, MethodIAudioPolicyCallbackNotifyAudioFocusGrant, _err)
 	}
@@ -152,7 +152,7 @@ func (p *AudioPolicyCallbackProxy) NotifyAudioFocusLoss(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyCallback, MethodIAudioPolicyCallbackNotifyAudioFocusLoss, TransactionIAudioPolicyCallbackNotifyAudioFocusLoss)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyCallback, MethodIAudioPolicyCallbackNotifyAudioFocusLoss)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyCallback, MethodIAudioPolicyCallbackNotifyAudioFocusLoss, _err)
 	}
@@ -207,7 +207,7 @@ func (p *AudioPolicyCallbackProxy) NotifyAudioFocusRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyCallback, MethodIAudioPolicyCallbackNotifyAudioFocusRequest, TransactionIAudioPolicyCallbackNotifyAudioFocusRequest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyCallback, MethodIAudioPolicyCallbackNotifyAudioFocusRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyCallback, MethodIAudioPolicyCallbackNotifyAudioFocusRequest, _err)
 	}
@@ -257,7 +257,7 @@ func (p *AudioPolicyCallbackProxy) NotifyAudioFocusAbandon(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyCallback, MethodIAudioPolicyCallbackNotifyAudioFocusAbandon, TransactionIAudioPolicyCallbackNotifyAudioFocusAbandon)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyCallback, MethodIAudioPolicyCallbackNotifyAudioFocusAbandon)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyCallback, MethodIAudioPolicyCallbackNotifyAudioFocusAbandon, _err)
 	}
@@ -306,7 +306,7 @@ func (p *AudioPolicyCallbackProxy) NotifyMixStateUpdate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyCallback, MethodIAudioPolicyCallbackNotifyMixStateUpdate, TransactionIAudioPolicyCallbackNotifyMixStateUpdate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyCallback, MethodIAudioPolicyCallbackNotifyMixStateUpdate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyCallback, MethodIAudioPolicyCallbackNotifyMixStateUpdate, _err)
 	}
@@ -350,7 +350,7 @@ func (p *AudioPolicyCallbackProxy) NotifyVolumeAdjust(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyCallback, MethodIAudioPolicyCallbackNotifyVolumeAdjust, TransactionIAudioPolicyCallbackNotifyVolumeAdjust)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyCallback, MethodIAudioPolicyCallbackNotifyVolumeAdjust)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyCallback, MethodIAudioPolicyCallbackNotifyVolumeAdjust, _err)
 	}
@@ -378,7 +378,7 @@ func (p *AudioPolicyCallbackProxy) NotifyUnregistration(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioPolicyCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyCallback, MethodIAudioPolicyCallbackNotifyUnregistration, TransactionIAudioPolicyCallbackNotifyUnregistration)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyCallback, MethodIAudioPolicyCallbackNotifyUnregistration)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyCallback, MethodIAudioPolicyCallbackNotifyUnregistration, _err)
 	}

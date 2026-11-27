@@ -134,7 +134,13 @@ func newCmdAndroidMediaAudioIHalAdapterVendorExtension_ParseVendorParameters() *
 			}
 
 			var flagSyncParameters []core.VendorParameter
+			if _n, _ := cmd.Flags().GetInt32("sync-parameters-length"); _n > 0 {
+				flagSyncParameters = make([]core.VendorParameter, _n)
+			}
 			var flagAsyncParameters []core.VendorParameter
+			if _n, _ := cmd.Flags().GetInt32("async-parameters-length"); _n > 0 {
+				flagAsyncParameters = make([]core.VendorParameter, _n)
+			}
 			err = svcProxy.ParseVendorParameters(ctx, flagScope, flagRawKeysAndValues, &flagSyncParameters, &flagAsyncParameters)
 			if err != nil {
 				return fmt.Errorf("android.media.audio.IHalAdapterVendorExtension.ParseVendorParameters: %w", err)
@@ -156,6 +162,8 @@ func newCmdAndroidMediaAudioIHalAdapterVendorExtension_ParseVendorParameters() *
 	_ = cmd.MarkFlagRequired("scope")
 	cmd.Flags().String("rawKeysAndValues", "", "rawKeysAndValues (string)")
 	_ = cmd.MarkFlagRequired("rawKeysAndValues")
+	cmd.Flags().Int32("sync-parameters-length", 0, "number of syncParameters elements to request (out array)")
+	cmd.Flags().Int32("async-parameters-length", 0, "number of asyncParameters elements to request (out array)")
 
 	return cmd
 }

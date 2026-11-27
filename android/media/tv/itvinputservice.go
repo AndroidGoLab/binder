@@ -111,7 +111,7 @@ func (p *TvInputServiceProxy) RegisterCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputService, MethodITvInputServiceRegisterCallback, TransactionITvInputServiceRegisterCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputService, MethodITvInputServiceRegisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputService, MethodITvInputServiceRegisterCallback, _err)
 	}
@@ -163,7 +163,7 @@ func (p *TvInputServiceProxy) UnregisterCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputService, MethodITvInputServiceUnregisterCallback, TransactionITvInputServiceUnregisterCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputService, MethodITvInputServiceUnregisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputService, MethodITvInputServiceUnregisterCallback, _err)
 	}
@@ -247,7 +247,7 @@ func (p *TvInputServiceProxy) CreateSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputService, MethodITvInputServiceCreateSession, TransactionITvInputServiceCreateSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputService, MethodITvInputServiceCreateSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputService, MethodITvInputServiceCreateSession, _err)
 	}
@@ -309,7 +309,7 @@ func (p *TvInputServiceProxy) CreateRecordingSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputService, MethodITvInputServiceCreateRecordingSession, TransactionITvInputServiceCreateRecordingSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputService, MethodITvInputServiceCreateRecordingSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputService, MethodITvInputServiceCreateRecordingSession, _err)
 	}
@@ -337,7 +337,7 @@ func (p *TvInputServiceProxy) GetAvailableExtensionInterfaceNames(
 	}()
 	_data.WriteInterfaceToken(DescriptorITvInputService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputService, MethodITvInputServiceGetAvailableExtensionInterfaceNames, TransactionITvInputServiceGetAvailableExtensionInterfaceNames)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputService, MethodITvInputServiceGetAvailableExtensionInterfaceNames)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputService, MethodITvInputServiceGetAvailableExtensionInterfaceNames, _err)
 	}
@@ -414,7 +414,7 @@ func (p *TvInputServiceProxy) GetExtensionInterface(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputService, MethodITvInputServiceGetExtensionInterface, TransactionITvInputServiceGetExtensionInterface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputService, MethodITvInputServiceGetExtensionInterface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputService, MethodITvInputServiceGetExtensionInterface, _err)
 	}
@@ -480,7 +480,7 @@ func (p *TvInputServiceProxy) GetExtensionInterfacePermission(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputService, MethodITvInputServiceGetExtensionInterfacePermission, TransactionITvInputServiceGetExtensionInterfacePermission)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputService, MethodITvInputServiceGetExtensionInterfacePermission)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputService, MethodITvInputServiceGetExtensionInterfacePermission, _err)
 	}
@@ -546,7 +546,7 @@ func (p *TvInputServiceProxy) NotifyHardwareAdded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputService, MethodITvInputServiceNotifyHardwareAdded, TransactionITvInputServiceNotifyHardwareAdded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputService, MethodITvInputServiceNotifyHardwareAdded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputService, MethodITvInputServiceNotifyHardwareAdded, _err)
 	}
@@ -596,7 +596,7 @@ func (p *TvInputServiceProxy) NotifyHardwareRemoved(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputService, MethodITvInputServiceNotifyHardwareRemoved, TransactionITvInputServiceNotifyHardwareRemoved)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputService, MethodITvInputServiceNotifyHardwareRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputService, MethodITvInputServiceNotifyHardwareRemoved, _err)
 	}
@@ -646,7 +646,7 @@ func (p *TvInputServiceProxy) NotifyHdmiDeviceAdded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputService, MethodITvInputServiceNotifyHdmiDeviceAdded, TransactionITvInputServiceNotifyHdmiDeviceAdded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputService, MethodITvInputServiceNotifyHdmiDeviceAdded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputService, MethodITvInputServiceNotifyHdmiDeviceAdded, _err)
 	}
@@ -696,7 +696,7 @@ func (p *TvInputServiceProxy) NotifyHdmiDeviceRemoved(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputService, MethodITvInputServiceNotifyHdmiDeviceRemoved, TransactionITvInputServiceNotifyHdmiDeviceRemoved)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputService, MethodITvInputServiceNotifyHdmiDeviceRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputService, MethodITvInputServiceNotifyHdmiDeviceRemoved, _err)
 	}
@@ -746,7 +746,7 @@ func (p *TvInputServiceProxy) NotifyHdmiDeviceUpdated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputService, MethodITvInputServiceNotifyHdmiDeviceUpdated, TransactionITvInputServiceNotifyHdmiDeviceUpdated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputService, MethodITvInputServiceNotifyHdmiDeviceUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputService, MethodITvInputServiceNotifyHdmiDeviceUpdated, _err)
 	}

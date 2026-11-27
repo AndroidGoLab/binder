@@ -60,7 +60,9 @@ func (p *AudioConfigChangedCallbackProxy) OnPlaybackConfigChanged(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if configs == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(configs)))
 			for _, _item := range configs {
 				_data.WriteInt32(1)
@@ -74,7 +76,9 @@ func (p *AudioConfigChangedCallbackProxy) OnPlaybackConfigChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if configs == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(configs)))
 					for _, _item := range configs {
 						_data.WriteInt32(1)
@@ -87,7 +91,7 @@ func (p *AudioConfigChangedCallbackProxy) OnPlaybackConfigChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioConfigChangedCallback, MethodIAudioConfigChangedCallbackOnPlaybackConfigChanged, TransactionIAudioConfigChangedCallbackOnPlaybackConfigChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioConfigChangedCallback, MethodIAudioConfigChangedCallbackOnPlaybackConfigChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioConfigChangedCallback, MethodIAudioConfigChangedCallbackOnPlaybackConfigChanged, _err)
 	}
@@ -120,7 +124,9 @@ func (p *AudioConfigChangedCallbackProxy) OnRecordingConfigChanged(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if configs == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(configs)))
 			for _, _item := range configs {
 				_data.WriteInt32(1)
@@ -134,7 +140,9 @@ func (p *AudioConfigChangedCallbackProxy) OnRecordingConfigChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if configs == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(configs)))
 					for _, _item := range configs {
 						_data.WriteInt32(1)
@@ -147,7 +155,7 @@ func (p *AudioConfigChangedCallbackProxy) OnRecordingConfigChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioConfigChangedCallback, MethodIAudioConfigChangedCallbackOnRecordingConfigChanged, TransactionIAudioConfigChangedCallbackOnRecordingConfigChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioConfigChangedCallback, MethodIAudioConfigChangedCallbackOnRecordingConfigChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioConfigChangedCallback, MethodIAudioConfigChangedCallbackOnRecordingConfigChanged, _err)
 	}

@@ -123,7 +123,7 @@ func (p *KeyMintOperationProxy) UpdateAad(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyMintOperation, MethodIKeyMintOperationUpdateAad, TransactionIKeyMintOperationUpdateAad)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeyMintOperation, MethodIKeyMintOperationUpdateAad, TransactionIKeyMintOperationUpdateAad)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintOperation, MethodIKeyMintOperationUpdateAad, _err)
 	}
@@ -224,7 +224,7 @@ func (p *KeyMintOperationProxy) Update(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyMintOperation, MethodIKeyMintOperationUpdate, TransactionIKeyMintOperationUpdate)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeyMintOperation, MethodIKeyMintOperationUpdate, TransactionIKeyMintOperationUpdate)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintOperation, MethodIKeyMintOperationUpdate, _err)
 	}
@@ -332,7 +332,7 @@ func (p *KeyMintOperationProxy) Finish(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyMintOperation, MethodIKeyMintOperationFinish, TransactionIKeyMintOperationFinish)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeyMintOperation, MethodIKeyMintOperationFinish, TransactionIKeyMintOperationFinish)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintOperation, MethodIKeyMintOperationFinish, _err)
 	}
@@ -376,7 +376,7 @@ func (p *KeyMintOperationProxy) Abort(
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyMintOperation)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyMintOperation, MethodIKeyMintOperationAbort, TransactionIKeyMintOperationAbort)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeyMintOperation, MethodIKeyMintOperationAbort, TransactionIKeyMintOperationAbort)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintOperation, MethodIKeyMintOperationAbort, _err)
 	}
@@ -512,7 +512,11 @@ func (s *KeyMintOperationStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionIKeyMintOperationFinish:
 		var _arg_input []byte
@@ -572,7 +576,11 @@ func (s *KeyMintOperationStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionIKeyMintOperationAbort:
 		_err := s.Impl.Abort(ctx)

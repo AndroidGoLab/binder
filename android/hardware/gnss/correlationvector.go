@@ -24,9 +24,7 @@ func (s *CorrelationVector) MarshalParcel(
 	p.WriteFloat64(s.FrequencyOffsetMps)
 	p.WriteFloat64(s.SamplingWidthM)
 	p.WriteFloat64(s.SamplingStartM)
-	if s.Magnitude == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Magnitude)))
 		for _, _item := range s.Magnitude {
 			p.WriteInt32(_item)

@@ -22,9 +22,7 @@ func (s *StaScanData) MarshalParcel(
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.Flags)
 	p.WriteInt32(s.BucketsScanned)
-	if s.Results == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Results)))
 		for _, _item := range s.Results {
 			p.WriteInt32(1)

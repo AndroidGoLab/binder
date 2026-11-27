@@ -51,7 +51,7 @@ func (p *GameManagerProxy) GetGameMode(
 	}()
 	_data.WriteInterfaceToken(DescriptorIGameManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGameManager, MethodIGameManagerGetGameMode, TransactionIGameManagerGetGameMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameManager, MethodIGameManagerGetGameMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGameManager, MethodIGameManagerGetGameMode, _err)
 	}

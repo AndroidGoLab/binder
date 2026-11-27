@@ -111,7 +111,7 @@ func (p *PeopleManagerProxy) GetConversation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPeopleManager, MethodIPeopleManagerGetConversation, TransactionIPeopleManagerGetConversation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPeopleManager, MethodIPeopleManagerGetConversation)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPeopleManager, MethodIPeopleManagerGetConversation, _err)
 	}
@@ -160,7 +160,7 @@ func (p *PeopleManagerProxy) GetRecentConversations(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPeopleManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPeopleManager, MethodIPeopleManagerGetRecentConversations, TransactionIPeopleManagerGetRecentConversations)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPeopleManager, MethodIPeopleManagerGetRecentConversations)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPeopleManager, MethodIPeopleManagerGetRecentConversations, _err)
 	}
@@ -235,7 +235,7 @@ func (p *PeopleManagerProxy) RemoveRecentConversation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPeopleManager, MethodIPeopleManagerRemoveRecentConversation, TransactionIPeopleManagerRemoveRecentConversation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPeopleManager, MethodIPeopleManagerRemoveRecentConversation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPeopleManager, MethodIPeopleManagerRemoveRecentConversation, _err)
 	}
@@ -274,7 +274,7 @@ func (p *PeopleManagerProxy) RemoveAllRecentConversations(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPeopleManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPeopleManager, MethodIPeopleManagerRemoveAllRecentConversations, TransactionIPeopleManagerRemoveAllRecentConversations)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPeopleManager, MethodIPeopleManagerRemoveAllRecentConversations)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPeopleManager, MethodIPeopleManagerRemoveAllRecentConversations, _err)
 	}
@@ -339,7 +339,7 @@ func (p *PeopleManagerProxy) IsConversation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPeopleManager, MethodIPeopleManagerIsConversation, TransactionIPeopleManagerIsConversation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPeopleManager, MethodIPeopleManagerIsConversation)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPeopleManager, MethodIPeopleManagerIsConversation, _err)
 	}
@@ -409,7 +409,7 @@ func (p *PeopleManagerProxy) GetLastInteraction(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPeopleManager, MethodIPeopleManagerGetLastInteraction, TransactionIPeopleManagerGetLastInteraction)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPeopleManager, MethodIPeopleManagerGetLastInteraction)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPeopleManager, MethodIPeopleManagerGetLastInteraction, _err)
 	}
@@ -490,7 +490,7 @@ func (p *PeopleManagerProxy) AddOrUpdateStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPeopleManager, MethodIPeopleManagerAddOrUpdateStatus, TransactionIPeopleManagerAddOrUpdateStatus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPeopleManager, MethodIPeopleManagerAddOrUpdateStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPeopleManager, MethodIPeopleManagerAddOrUpdateStatus, _err)
 	}
@@ -560,7 +560,7 @@ func (p *PeopleManagerProxy) ClearStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPeopleManager, MethodIPeopleManagerClearStatus, TransactionIPeopleManagerClearStatus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPeopleManager, MethodIPeopleManagerClearStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPeopleManager, MethodIPeopleManagerClearStatus, _err)
 	}
@@ -625,7 +625,7 @@ func (p *PeopleManagerProxy) ClearStatuses(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPeopleManager, MethodIPeopleManagerClearStatuses, TransactionIPeopleManagerClearStatuses)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPeopleManager, MethodIPeopleManagerClearStatuses)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPeopleManager, MethodIPeopleManagerClearStatuses, _err)
 	}
@@ -690,7 +690,7 @@ func (p *PeopleManagerProxy) GetStatuses(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPeopleManager, MethodIPeopleManagerGetStatuses, TransactionIPeopleManagerGetStatuses)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPeopleManager, MethodIPeopleManagerGetStatuses)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPeopleManager, MethodIPeopleManagerGetStatuses, _err)
 	}
@@ -778,7 +778,7 @@ func (p *PeopleManagerProxy) RegisterConversationListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPeopleManager, MethodIPeopleManagerRegisterConversationListener, TransactionIPeopleManagerRegisterConversationListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPeopleManager, MethodIPeopleManagerRegisterConversationListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPeopleManager, MethodIPeopleManagerRegisterConversationListener, _err)
 	}
@@ -846,7 +846,7 @@ func (p *PeopleManagerProxy) UnregisterConversationListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPeopleManager, MethodIPeopleManagerUnregisterConversationListener, TransactionIPeopleManagerUnregisterConversationListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPeopleManager, MethodIPeopleManagerUnregisterConversationListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPeopleManager, MethodIPeopleManagerUnregisterConversationListener, _err)
 	}

@@ -73,7 +73,7 @@ func (p *SliceListenerProxy) OnSliceUpdated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISliceListener, MethodISliceListenerOnSliceUpdated, TransactionISliceListenerOnSliceUpdated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISliceListener, MethodISliceListenerOnSliceUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISliceListener, MethodISliceListenerOnSliceUpdated, _err)
 	}

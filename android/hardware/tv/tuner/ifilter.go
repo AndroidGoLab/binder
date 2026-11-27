@@ -98,8 +98,24 @@ func (p *FilterProxy) GetQueueDesc(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFilter)
+	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFilter, MethodIFilterGetQueueDesc)
+	_compiledDescs := []string{
+		"Landroid/hardware/common/fmq/MQDescriptor;",
+	}
+	_sent0 := true
+	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	} else {
+		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent0 = false
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 0:
+				_sent0 = true
+			}
+		}
+	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFilter, MethodIFilterGetQueueDesc, TransactionIFilterGetQueueDesc)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFilter, MethodIFilterGetQueueDesc, TransactionIFilterGetQueueDesc)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFilter, MethodIFilterGetQueueDesc, _err)
 	}
@@ -123,14 +139,16 @@ func (p *FilterProxy) GetQueueDesc(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _err
-		}
-		if _nullInd != 0 {
-			if _err = (*queue).UnmarshalParcel(_reply); _err != nil {
+	if _sent0 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _err
+			}
+			if _nullInd != 0 {
+				if _err = (*queue).UnmarshalParcel(_reply); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -149,7 +167,7 @@ func (p *FilterProxy) Close(
 	}()
 	_data.WriteInterfaceToken(DescriptorIFilter)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFilter, MethodIFilterClose, TransactionIFilterClose)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFilter, MethodIFilterClose, TransactionIFilterClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFilter, MethodIFilterClose, _err)
 	}
@@ -210,7 +228,7 @@ func (p *FilterProxy) Configure(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFilter, MethodIFilterConfigure, TransactionIFilterConfigure)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFilter, MethodIFilterConfigure, TransactionIFilterConfigure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFilter, MethodIFilterConfigure, _err)
 	}
@@ -271,7 +289,7 @@ func (p *FilterProxy) ConfigureAvStreamType(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFilter, MethodIFilterConfigureAvStreamType, TransactionIFilterConfigureAvStreamType)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFilter, MethodIFilterConfigureAvStreamType, TransactionIFilterConfigureAvStreamType)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFilter, MethodIFilterConfigureAvStreamType, _err)
 	}
@@ -326,7 +344,7 @@ func (p *FilterProxy) ConfigureIpCid(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFilter, MethodIFilterConfigureIpCid, TransactionIFilterConfigureIpCid)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFilter, MethodIFilterConfigureIpCid, TransactionIFilterConfigureIpCid)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFilter, MethodIFilterConfigureIpCid, _err)
 	}
@@ -381,7 +399,7 @@ func (p *FilterProxy) ConfigureMonitorEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFilter, MethodIFilterConfigureMonitorEvent, TransactionIFilterConfigureMonitorEvent)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFilter, MethodIFilterConfigureMonitorEvent, TransactionIFilterConfigureMonitorEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFilter, MethodIFilterConfigureMonitorEvent, _err)
 	}
@@ -420,7 +438,7 @@ func (p *FilterProxy) Start(
 	}()
 	_data.WriteInterfaceToken(DescriptorIFilter)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFilter, MethodIFilterStart, TransactionIFilterStart)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFilter, MethodIFilterStart, TransactionIFilterStart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFilter, MethodIFilterStart, _err)
 	}
@@ -459,7 +477,7 @@ func (p *FilterProxy) Stop(
 	}()
 	_data.WriteInterfaceToken(DescriptorIFilter)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFilter, MethodIFilterStop, TransactionIFilterStop)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFilter, MethodIFilterStop, TransactionIFilterStop)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFilter, MethodIFilterStop, _err)
 	}
@@ -498,7 +516,7 @@ func (p *FilterProxy) Flush(
 	}()
 	_data.WriteInterfaceToken(DescriptorIFilter)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFilter, MethodIFilterFlush, TransactionIFilterFlush)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFilter, MethodIFilterFlush, TransactionIFilterFlush)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFilter, MethodIFilterFlush, _err)
 	}
@@ -540,8 +558,24 @@ func (p *FilterProxy) GetAvSharedHandle(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFilter)
+	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFilter, MethodIFilterGetAvSharedHandle)
+	_compiledDescs := []string{
+		"Landroid/hardware/common/NativeHandle;",
+	}
+	_sent0 := true
+	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	} else {
+		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent0 = false
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 0:
+				_sent0 = true
+			}
+		}
+	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFilter, MethodIFilterGetAvSharedHandle, TransactionIFilterGetAvSharedHandle)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFilter, MethodIFilterGetAvSharedHandle, TransactionIFilterGetAvSharedHandle)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFilter, MethodIFilterGetAvSharedHandle, _err)
 	}
@@ -570,14 +604,16 @@ func (p *FilterProxy) GetAvSharedHandle(
 	if _err != nil {
 		return _result, _err
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*avMemory).UnmarshalParcel(_reply); _err != nil {
+	if _sent0 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*avMemory).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -596,7 +632,7 @@ func (p *FilterProxy) GetId(
 	}()
 	_data.WriteInterfaceToken(DescriptorIFilter)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFilter, MethodIFilterGetId, TransactionIFilterGetId)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFilter, MethodIFilterGetId, TransactionIFilterGetId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFilter, MethodIFilterGetId, _err)
 	}
@@ -640,7 +676,7 @@ func (p *FilterProxy) GetId64Bit(
 	}()
 	_data.WriteInterfaceToken(DescriptorIFilter)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFilter, MethodIFilterGetId64Bit, TransactionIFilterGetId64Bit)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFilter, MethodIFilterGetId64Bit, TransactionIFilterGetId64Bit)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFilter, MethodIFilterGetId64Bit, _err)
 	}
@@ -711,7 +747,7 @@ func (p *FilterProxy) ReleaseAvHandle(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFilter, MethodIFilterReleaseAvHandle, TransactionIFilterReleaseAvHandle)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFilter, MethodIFilterReleaseAvHandle, TransactionIFilterReleaseAvHandle)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFilter, MethodIFilterReleaseAvHandle, _err)
 	}
@@ -774,7 +810,7 @@ func (p *FilterProxy) SetDataSource(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFilter, MethodIFilterSetDataSource, TransactionIFilterSetDataSource)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFilter, MethodIFilterSetDataSource, TransactionIFilterSetDataSource)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFilter, MethodIFilterSetDataSource, _err)
 	}
@@ -840,7 +876,7 @@ func (p *FilterProxy) SetDelayHint(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFilter, MethodIFilterSetDelayHint, TransactionIFilterSetDelayHint)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFilter, MethodIFilterSetDelayHint, TransactionIFilterSetDelayHint)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFilter, MethodIFilterSetDelayHint, _err)
 	}

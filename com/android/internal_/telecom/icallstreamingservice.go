@@ -85,7 +85,7 @@ func (p *CallStreamingServiceProxy) SetStreamingCallAdapter(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallStreamingService, MethodICallStreamingServiceSetStreamingCallAdapter, TransactionICallStreamingServiceSetStreamingCallAdapter)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallStreamingService, MethodICallStreamingServiceSetStreamingCallAdapter)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallStreamingService, MethodICallStreamingServiceSetStreamingCallAdapter, _err)
 	}
@@ -135,7 +135,7 @@ func (p *CallStreamingServiceProxy) OnCallStreamingStarted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallStreamingService, MethodICallStreamingServiceOnCallStreamingStarted, TransactionICallStreamingServiceOnCallStreamingStarted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallStreamingService, MethodICallStreamingServiceOnCallStreamingStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallStreamingService, MethodICallStreamingServiceOnCallStreamingStarted, _err)
 	}
@@ -163,7 +163,7 @@ func (p *CallStreamingServiceProxy) OnCallStreamingStopped(
 	}()
 	_data.WriteInterfaceToken(DescriptorICallStreamingService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallStreamingService, MethodICallStreamingServiceOnCallStreamingStopped, TransactionICallStreamingServiceOnCallStreamingStopped)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallStreamingService, MethodICallStreamingServiceOnCallStreamingStopped)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallStreamingService, MethodICallStreamingServiceOnCallStreamingStopped, _err)
 	}
@@ -207,7 +207,7 @@ func (p *CallStreamingServiceProxy) OnCallStreamingStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallStreamingService, MethodICallStreamingServiceOnCallStreamingStateChanged, TransactionICallStreamingServiceOnCallStreamingStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallStreamingService, MethodICallStreamingServiceOnCallStreamingStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallStreamingService, MethodICallStreamingServiceOnCallStreamingStateChanged, _err)
 	}

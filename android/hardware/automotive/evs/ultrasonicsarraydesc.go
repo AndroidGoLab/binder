@@ -24,9 +24,7 @@ func (s *UltrasonicsArrayDesc) MarshalParcel(
 	p.WriteString16(s.UltrasonicsArrayId)
 	p.WriteInt32(s.MaxReadingsPerSensorCount)
 	p.WriteInt32(s.MaxReceiversCount)
-	if s.Sensors == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Sensors)))
 		for _, _item := range s.Sensors {
 			p.WriteInt32(1)

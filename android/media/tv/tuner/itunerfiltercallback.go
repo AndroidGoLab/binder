@@ -71,7 +71,7 @@ func (p *TunerFilterCallbackProxy) OnFilterStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerFilterCallback, MethodITunerFilterCallbackOnFilterStatus, TransactionITunerFilterCallbackOnFilterStatus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerFilterCallback, MethodITunerFilterCallbackOnFilterStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerFilterCallback, MethodITunerFilterCallbackOnFilterStatus, _err)
 	}
@@ -115,7 +115,9 @@ func (p *TunerFilterCallbackProxy) OnFilterEvent(
 		"[Landroid/hardware/tv/tuner/DemuxFilterEvent;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if events == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(events)))
 			for _, _item := range events {
 				_data.WriteInt32(1)
@@ -129,7 +131,9 @@ func (p *TunerFilterCallbackProxy) OnFilterEvent(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if events == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(events)))
 					for _, _item := range events {
 						_data.WriteInt32(1)
@@ -142,7 +146,7 @@ func (p *TunerFilterCallbackProxy) OnFilterEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerFilterCallback, MethodITunerFilterCallbackOnFilterEvent, TransactionITunerFilterCallbackOnFilterEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerFilterCallback, MethodITunerFilterCallbackOnFilterEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerFilterCallback, MethodITunerFilterCallbackOnFilterEvent, _err)
 	}

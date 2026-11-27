@@ -102,7 +102,7 @@ func (p *NfcProxy) Open(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfc, MethodINfcOpen, TransactionINfcOpen)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorINfc, MethodINfcOpen, TransactionINfcOpen)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfc, MethodINfcOpen, _err)
 	}
@@ -162,7 +162,7 @@ func (p *NfcProxy) Close(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfc, MethodINfcClose, TransactionINfcClose)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorINfc, MethodINfcClose, TransactionINfcClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfc, MethodINfcClose, _err)
 	}
@@ -201,7 +201,7 @@ func (p *NfcProxy) CoreInitialized(
 	}()
 	_data.WriteInterfaceToken(DescriptorINfc)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfc, MethodINfcCoreInitialized, TransactionINfcCoreInitialized)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorINfc, MethodINfcCoreInitialized, TransactionINfcCoreInitialized)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfc, MethodINfcCoreInitialized, _err)
 	}
@@ -240,7 +240,7 @@ func (p *NfcProxy) FactoryReset(
 	}()
 	_data.WriteInterfaceToken(DescriptorINfc)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfc, MethodINfcFactoryReset, TransactionINfcFactoryReset)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorINfc, MethodINfcFactoryReset, TransactionINfcFactoryReset)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfc, MethodINfcFactoryReset, _err)
 	}
@@ -279,7 +279,7 @@ func (p *NfcProxy) GetConfig(
 	}()
 	_data.WriteInterfaceToken(DescriptorINfc)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfc, MethodINfcGetConfig, TransactionINfcGetConfig)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorINfc, MethodINfcGetConfig, TransactionINfcGetConfig)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfc, MethodINfcGetConfig, _err)
 	}
@@ -328,7 +328,7 @@ func (p *NfcProxy) PowerCycle(
 	}()
 	_data.WriteInterfaceToken(DescriptorINfc)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfc, MethodINfcPowerCycle, TransactionINfcPowerCycle)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorINfc, MethodINfcPowerCycle, TransactionINfcPowerCycle)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfc, MethodINfcPowerCycle, _err)
 	}
@@ -367,7 +367,7 @@ func (p *NfcProxy) PreDiscover(
 	}()
 	_data.WriteInterfaceToken(DescriptorINfc)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfc, MethodINfcPreDiscover, TransactionINfcPreDiscover)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorINfc, MethodINfcPreDiscover, TransactionINfcPreDiscover)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfc, MethodINfcPreDiscover, _err)
 	}
@@ -430,7 +430,7 @@ func (p *NfcProxy) Write(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfc, MethodINfcWrite, TransactionINfcWrite)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorINfc, MethodINfcWrite, TransactionINfcWrite)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfc, MethodINfcWrite, _err)
 	}
@@ -490,7 +490,7 @@ func (p *NfcProxy) SetEnableVerboseLogging(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfc, MethodINfcSetEnableVerboseLogging, TransactionINfcSetEnableVerboseLogging)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorINfc, MethodINfcSetEnableVerboseLogging, TransactionINfcSetEnableVerboseLogging)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfc, MethodINfcSetEnableVerboseLogging, _err)
 	}
@@ -529,7 +529,7 @@ func (p *NfcProxy) IsVerboseLoggingEnabled(
 	}()
 	_data.WriteInterfaceToken(DescriptorINfc)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfc, MethodINfcIsVerboseLoggingEnabled, TransactionINfcIsVerboseLoggingEnabled)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorINfc, MethodINfcIsVerboseLoggingEnabled, TransactionINfcIsVerboseLoggingEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfc, MethodINfcIsVerboseLoggingEnabled, _err)
 	}

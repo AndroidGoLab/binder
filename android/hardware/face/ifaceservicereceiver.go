@@ -111,7 +111,7 @@ func (p *FaceServiceReceiverProxy) OnEnrollResult(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnEnrollResult, TransactionIFaceServiceReceiverOnEnrollResult)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnEnrollResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnEnrollResult, _err)
 	}
@@ -160,7 +160,7 @@ func (p *FaceServiceReceiverProxy) OnAcquired(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnAcquired, TransactionIFaceServiceReceiverOnAcquired)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnAcquired)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnAcquired, _err)
 	}
@@ -220,7 +220,7 @@ func (p *FaceServiceReceiverProxy) OnAuthenticationSucceeded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnAuthenticationSucceeded, TransactionIFaceServiceReceiverOnAuthenticationSucceeded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnAuthenticationSucceeded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnAuthenticationSucceeded, _err)
 	}
@@ -274,7 +274,7 @@ func (p *FaceServiceReceiverProxy) OnFaceDetected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnFaceDetected, TransactionIFaceServiceReceiverOnFaceDetected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnFaceDetected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnFaceDetected, _err)
 	}
@@ -302,7 +302,7 @@ func (p *FaceServiceReceiverProxy) OnAuthenticationFailed(
 	}()
 	_data.WriteInterfaceToken(DescriptorIFaceServiceReceiver)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnAuthenticationFailed, TransactionIFaceServiceReceiverOnAuthenticationFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnAuthenticationFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnAuthenticationFailed, _err)
 	}
@@ -351,7 +351,7 @@ func (p *FaceServiceReceiverProxy) OnError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnError, TransactionIFaceServiceReceiverOnError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnError, _err)
 	}
@@ -406,7 +406,7 @@ func (p *FaceServiceReceiverProxy) OnRemoved(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnRemoved, TransactionIFaceServiceReceiverOnRemoved)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnRemoved, _err)
 	}
@@ -455,7 +455,7 @@ func (p *FaceServiceReceiverProxy) OnFeatureSet(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnFeatureSet, TransactionIFaceServiceReceiverOnFeatureSet)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnFeatureSet)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnFeatureSet, _err)
 	}
@@ -493,13 +493,17 @@ func (p *FaceServiceReceiverProxy) OnFeatureGet(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(success)
-		{
+		if features == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(features)))
 			for _, _item := range features {
 				_data.WriteInt32(_item)
 			}
 		}
-		{
+		if featureState == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(featureState)))
 			for _, _item := range featureState {
 				_data.WriteBool(_item)
@@ -512,14 +516,18 @@ func (p *FaceServiceReceiverProxy) OnFeatureGet(
 			case 0:
 				_data.WriteBool(success)
 			case 1:
-				{
+				if features == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(features)))
 					for _, _item := range features {
 						_data.WriteInt32(_item)
 					}
 				}
 			case 2:
-				{
+				if featureState == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(featureState)))
 					for _, _item := range featureState {
 						_data.WriteBool(_item)
@@ -529,7 +537,7 @@ func (p *FaceServiceReceiverProxy) OnFeatureGet(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnFeatureGet, TransactionIFaceServiceReceiverOnFeatureGet)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnFeatureGet)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnFeatureGet, _err)
 	}
@@ -583,7 +591,7 @@ func (p *FaceServiceReceiverProxy) OnChallengeGenerated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnChallengeGenerated, TransactionIFaceServiceReceiverOnChallengeGenerated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnChallengeGenerated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnChallengeGenerated, _err)
 	}
@@ -633,7 +641,7 @@ func (p *FaceServiceReceiverProxy) OnAuthenticationFrame(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnAuthenticationFrame, TransactionIFaceServiceReceiverOnAuthenticationFrame)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnAuthenticationFrame)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnAuthenticationFrame, _err)
 	}
@@ -683,7 +691,7 @@ func (p *FaceServiceReceiverProxy) OnEnrollmentFrame(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnEnrollmentFrame, TransactionIFaceServiceReceiverOnEnrollmentFrame)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnEnrollmentFrame)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnEnrollmentFrame, _err)
 	}

@@ -89,7 +89,7 @@ func (p *RemoteTransitionFinishedCallbackProxy) OnTransitionFinished(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteTransitionFinishedCallback, MethodIRemoteTransitionFinishedCallbackOnTransitionFinished, TransactionIRemoteTransitionFinishedCallbackOnTransitionFinished)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteTransitionFinishedCallback, MethodIRemoteTransitionFinishedCallbackOnTransitionFinished)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteTransitionFinishedCallback, MethodIRemoteTransitionFinishedCallbackOnTransitionFinished, _err)
 	}

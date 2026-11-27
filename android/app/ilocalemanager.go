@@ -101,7 +101,7 @@ func (p *LocaleManagerProxy) SetApplicationLocales(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocaleManager, MethodILocaleManagerSetApplicationLocales, TransactionILocaleManagerSetApplicationLocales)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocaleManager, MethodILocaleManagerSetApplicationLocales)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocaleManager, MethodILocaleManagerSetApplicationLocales, _err)
 	}
@@ -161,7 +161,7 @@ func (p *LocaleManagerProxy) GetApplicationLocales(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocaleManager, MethodILocaleManagerGetApplicationLocales, TransactionILocaleManagerGetApplicationLocales)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocaleManager, MethodILocaleManagerGetApplicationLocales)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILocaleManager, MethodILocaleManagerGetApplicationLocales, _err)
 	}
@@ -210,7 +210,7 @@ func (p *LocaleManagerProxy) GetSystemLocales(
 	}()
 	_data.WriteInterfaceToken(DescriptorILocaleManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocaleManager, MethodILocaleManagerGetSystemLocales, TransactionILocaleManagerGetSystemLocales)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocaleManager, MethodILocaleManagerGetSystemLocales)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILocaleManager, MethodILocaleManagerGetSystemLocales, _err)
 	}
@@ -291,7 +291,7 @@ func (p *LocaleManagerProxy) SetOverrideLocaleConfig(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocaleManager, MethodILocaleManagerSetOverrideLocaleConfig, TransactionILocaleManagerSetOverrideLocaleConfig)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocaleManager, MethodILocaleManagerSetOverrideLocaleConfig)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocaleManager, MethodILocaleManagerSetOverrideLocaleConfig, _err)
 	}
@@ -351,7 +351,7 @@ func (p *LocaleManagerProxy) GetOverrideLocaleConfig(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocaleManager, MethodILocaleManagerGetOverrideLocaleConfig, TransactionILocaleManagerGetOverrideLocaleConfig)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocaleManager, MethodILocaleManagerGetOverrideLocaleConfig)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILocaleManager, MethodILocaleManagerGetOverrideLocaleConfig, _err)
 	}

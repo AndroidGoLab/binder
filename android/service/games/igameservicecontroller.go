@@ -67,7 +67,7 @@ func (p *GameServiceControllerProxy) CreateGameSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGameServiceController, MethodIGameServiceControllerCreateGameSession, TransactionIGameServiceControllerCreateGameSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameServiceController, MethodIGameServiceControllerCreateGameSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGameServiceController, MethodIGameServiceControllerCreateGameSession, _err)
 	}

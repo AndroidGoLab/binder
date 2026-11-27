@@ -88,7 +88,7 @@ func (p *SurfaceControlViewHostProxy) OnConfigurationChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostOnConfigurationChanged, TransactionISurfaceControlViewHostOnConfigurationChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostOnConfigurationChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostOnConfigurationChanged, _err)
 	}
@@ -116,7 +116,7 @@ func (p *SurfaceControlViewHostProxy) OnDispatchDetachedFromWindow(
 	}()
 	_data.WriteInterfaceToken(DescriptorISurfaceControlViewHost)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostOnDispatchDetachedFromWindow, TransactionISurfaceControlViewHostOnDispatchDetachedFromWindow)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostOnDispatchDetachedFromWindow)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostOnDispatchDetachedFromWindow, _err)
 	}
@@ -177,7 +177,7 @@ func (p *SurfaceControlViewHostProxy) OnInsetsChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostOnInsetsChanged, TransactionISurfaceControlViewHostOnInsetsChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostOnInsetsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostOnInsetsChanged, _err)
 	}
@@ -209,7 +209,7 @@ func (p *SurfaceControlViewHostProxy) GetSurfaceSyncGroup(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISurfaceControlViewHost)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostGetSurfaceSyncGroup, TransactionISurfaceControlViewHostGetSurfaceSyncGroup)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostGetSurfaceSyncGroup)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostGetSurfaceSyncGroup, _err)
 	}
@@ -285,7 +285,7 @@ func (p *SurfaceControlViewHostProxy) AttachParentInterface(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostAttachParentInterface, TransactionISurfaceControlViewHostAttachParentInterface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostAttachParentInterface)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostAttachParentInterface, _err)
 	}

@@ -58,7 +58,7 @@ func (p *ScrollCaptureCallbacksProxy) OnCaptureStarted(
 	}()
 	_data.WriteInterfaceToken(DescriptorIScrollCaptureCallbacks)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIScrollCaptureCallbacks, MethodIScrollCaptureCallbacksOnCaptureStarted, TransactionIScrollCaptureCallbacksOnCaptureStarted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIScrollCaptureCallbacks, MethodIScrollCaptureCallbacksOnCaptureStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIScrollCaptureCallbacks, MethodIScrollCaptureCallbacksOnCaptureStarted, _err)
 	}
@@ -113,7 +113,7 @@ func (p *ScrollCaptureCallbacksProxy) OnImageRequestCompleted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIScrollCaptureCallbacks, MethodIScrollCaptureCallbacksOnImageRequestCompleted, TransactionIScrollCaptureCallbacksOnImageRequestCompleted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIScrollCaptureCallbacks, MethodIScrollCaptureCallbacksOnImageRequestCompleted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIScrollCaptureCallbacks, MethodIScrollCaptureCallbacksOnImageRequestCompleted, _err)
 	}
@@ -141,7 +141,7 @@ func (p *ScrollCaptureCallbacksProxy) OnCaptureEnded(
 	}()
 	_data.WriteInterfaceToken(DescriptorIScrollCaptureCallbacks)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIScrollCaptureCallbacks, MethodIScrollCaptureCallbacksOnCaptureEnded, TransactionIScrollCaptureCallbacksOnCaptureEnded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIScrollCaptureCallbacks, MethodIScrollCaptureCallbacksOnCaptureEnded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIScrollCaptureCallbacks, MethodIScrollCaptureCallbacksOnCaptureEnded, _err)
 	}

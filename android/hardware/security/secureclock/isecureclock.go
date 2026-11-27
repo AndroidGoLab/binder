@@ -71,7 +71,7 @@ func (p *SecureClockProxy) GenerateTimeStamp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecureClock, MethodISecureClockGenerateTimeStamp, TransactionISecureClockGenerateTimeStamp)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecureClock, MethodISecureClockGenerateTimeStamp, TransactionISecureClockGenerateTimeStamp)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureClock, MethodISecureClockGenerateTimeStamp, _err)
 	}

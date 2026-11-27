@@ -77,7 +77,7 @@ func (p *VoldMountCallbackProxy) OnVolumeChecking(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoldMountCallback, MethodIVoldMountCallbackOnVolumeChecking, TransactionIVoldMountCallbackOnVolumeChecking)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoldMountCallback, MethodIVoldMountCallbackOnVolumeChecking)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVoldMountCallback, MethodIVoldMountCallbackOnVolumeChecking, _err)
 	}

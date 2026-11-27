@@ -123,7 +123,7 @@ func (p *InputMethodPrivilegedOperationsProxy) SetImeWindowStatusAsync(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsSetImeWindowStatusAsync, TransactionIInputMethodPrivilegedOperationsSetImeWindowStatusAsync)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsSetImeWindowStatusAsync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsSetImeWindowStatusAsync, _err)
 	}
@@ -175,7 +175,7 @@ func (p *InputMethodPrivilegedOperationsProxy) ReportStartInputAsync(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsReportStartInputAsync, TransactionIInputMethodPrivilegedOperationsReportStartInputAsync)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsReportStartInputAsync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsReportStartInputAsync, _err)
 	}
@@ -241,7 +241,7 @@ func (p *InputMethodPrivilegedOperationsProxy) CreateInputContentUriToken(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsCreateInputContentUriToken, TransactionIInputMethodPrivilegedOperationsCreateInputContentUriToken)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsCreateInputContentUriToken)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsCreateInputContentUriToken, _err)
 	}
@@ -285,7 +285,7 @@ func (p *InputMethodPrivilegedOperationsProxy) ReportFullscreenModeAsync(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsReportFullscreenModeAsync, TransactionIInputMethodPrivilegedOperationsReportFullscreenModeAsync)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsReportFullscreenModeAsync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsReportFullscreenModeAsync, _err)
 	}
@@ -340,7 +340,7 @@ func (p *InputMethodPrivilegedOperationsProxy) SetInputMethod(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsSetInputMethod, TransactionIInputMethodPrivilegedOperationsSetInputMethod)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsSetInputMethod)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsSetInputMethod, _err)
 	}
@@ -410,7 +410,7 @@ func (p *InputMethodPrivilegedOperationsProxy) SetInputMethodAndSubtype(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsSetInputMethodAndSubtype, TransactionIInputMethodPrivilegedOperationsSetInputMethodAndSubtype)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsSetInputMethodAndSubtype)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsSetInputMethodAndSubtype, _err)
 	}
@@ -481,7 +481,7 @@ func (p *InputMethodPrivilegedOperationsProxy) HideMySoftInput(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsHideMySoftInput, TransactionIInputMethodPrivilegedOperationsHideMySoftInput)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsHideMySoftInput)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsHideMySoftInput, _err)
 	}
@@ -552,7 +552,7 @@ func (p *InputMethodPrivilegedOperationsProxy) ShowMySoftInput(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsShowMySoftInput, TransactionIInputMethodPrivilegedOperationsShowMySoftInput)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsShowMySoftInput)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsShowMySoftInput, _err)
 	}
@@ -601,7 +601,7 @@ func (p *InputMethodPrivilegedOperationsProxy) UpdateStatusIconAsync(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsUpdateStatusIconAsync, TransactionIInputMethodPrivilegedOperationsUpdateStatusIconAsync)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsUpdateStatusIconAsync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsUpdateStatusIconAsync, _err)
 	}
@@ -651,7 +651,7 @@ func (p *InputMethodPrivilegedOperationsProxy) SwitchToPreviousInputMethod(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsSwitchToPreviousInputMethod, TransactionIInputMethodPrivilegedOperationsSwitchToPreviousInputMethod)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsSwitchToPreviousInputMethod)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsSwitchToPreviousInputMethod, _err)
 	}
@@ -706,7 +706,7 @@ func (p *InputMethodPrivilegedOperationsProxy) SwitchToNextInputMethod(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsSwitchToNextInputMethod, TransactionIInputMethodPrivilegedOperationsSwitchToNextInputMethod)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsSwitchToNextInputMethod)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsSwitchToNextInputMethod, _err)
 	}
@@ -756,7 +756,7 @@ func (p *InputMethodPrivilegedOperationsProxy) ShouldOfferSwitchingToNextInputMe
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsShouldOfferSwitchingToNextInputMethod, TransactionIInputMethodPrivilegedOperationsShouldOfferSwitchingToNextInputMethod)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsShouldOfferSwitchingToNextInputMethod)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsShouldOfferSwitchingToNextInputMethod, _err)
 	}
@@ -784,7 +784,7 @@ func (p *InputMethodPrivilegedOperationsProxy) NotifyUserActionAsync(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputMethodPrivilegedOperations)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsNotifyUserActionAsync, TransactionIInputMethodPrivilegedOperationsNotifyUserActionAsync)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsNotifyUserActionAsync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsNotifyUserActionAsync, _err)
 	}
@@ -852,7 +852,7 @@ func (p *InputMethodPrivilegedOperationsProxy) ApplyImeVisibilityAsync(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsApplyImeVisibilityAsync, TransactionIInputMethodPrivilegedOperationsApplyImeVisibilityAsync)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsApplyImeVisibilityAsync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsApplyImeVisibilityAsync, _err)
 	}
@@ -901,7 +901,7 @@ func (p *InputMethodPrivilegedOperationsProxy) OnStylusHandwritingReady(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsOnStylusHandwritingReady, TransactionIInputMethodPrivilegedOperationsOnStylusHandwritingReady)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsOnStylusHandwritingReady)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsOnStylusHandwritingReady, _err)
 	}
@@ -945,7 +945,7 @@ func (p *InputMethodPrivilegedOperationsProxy) ResetStylusHandwriting(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsResetStylusHandwriting, TransactionIInputMethodPrivilegedOperationsResetStylusHandwriting)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsResetStylusHandwriting)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsResetStylusHandwriting, _err)
 	}
@@ -989,7 +989,7 @@ func (p *InputMethodPrivilegedOperationsProxy) SwitchKeyboardLayoutAsync(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsSwitchKeyboardLayoutAsync, TransactionIInputMethodPrivilegedOperationsSwitchKeyboardLayoutAsync)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsSwitchKeyboardLayoutAsync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsSwitchKeyboardLayoutAsync, _err)
 	}

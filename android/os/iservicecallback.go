@@ -80,7 +80,7 @@ func (p *ServiceCallbackProxy) OnRegistration(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIServiceCallback, MethodIServiceCallbackOnRegistration, TransactionIServiceCallbackOnRegistration)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIServiceCallback, MethodIServiceCallbackOnRegistration)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIServiceCallback, MethodIServiceCallbackOnRegistration, _err)
 	}

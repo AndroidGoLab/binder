@@ -27,9 +27,7 @@ func (s *ClientTarget) MarshalParcel(
 		return _err
 	}
 	p.WriteInt32(int32(s.Dataspace))
-	if s.Damage == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Damage)))
 		for _, _item := range s.Damage {
 			p.WriteInt32(1)

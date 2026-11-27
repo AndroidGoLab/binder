@@ -111,7 +111,7 @@ func (p *PeriodicAdvertisingCallbackProxy) OnSyncEstablished(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPeriodicAdvertisingCallback, MethodIPeriodicAdvertisingCallbackOnSyncEstablished, TransactionIPeriodicAdvertisingCallbackOnSyncEstablished)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPeriodicAdvertisingCallback, MethodIPeriodicAdvertisingCallbackOnSyncEstablished)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPeriodicAdvertisingCallback, MethodIPeriodicAdvertisingCallbackOnSyncEstablished, _err)
 	}
@@ -161,7 +161,7 @@ func (p *PeriodicAdvertisingCallbackProxy) OnPeriodicAdvertisingReport(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPeriodicAdvertisingCallback, MethodIPeriodicAdvertisingCallbackOnPeriodicAdvertisingReport, TransactionIPeriodicAdvertisingCallbackOnPeriodicAdvertisingReport)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPeriodicAdvertisingCallback, MethodIPeriodicAdvertisingCallbackOnPeriodicAdvertisingReport)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPeriodicAdvertisingCallback, MethodIPeriodicAdvertisingCallbackOnPeriodicAdvertisingReport, _err)
 	}
@@ -205,7 +205,7 @@ func (p *PeriodicAdvertisingCallbackProxy) OnSyncLost(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPeriodicAdvertisingCallback, MethodIPeriodicAdvertisingCallbackOnSyncLost, TransactionIPeriodicAdvertisingCallbackOnSyncLost)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPeriodicAdvertisingCallback, MethodIPeriodicAdvertisingCallbackOnSyncLost)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPeriodicAdvertisingCallback, MethodIPeriodicAdvertisingCallbackOnSyncLost, _err)
 	}
@@ -260,7 +260,7 @@ func (p *PeriodicAdvertisingCallbackProxy) OnSyncTransferred(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPeriodicAdvertisingCallback, MethodIPeriodicAdvertisingCallbackOnSyncTransferred, TransactionIPeriodicAdvertisingCallbackOnSyncTransferred)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPeriodicAdvertisingCallback, MethodIPeriodicAdvertisingCallbackOnSyncTransferred)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPeriodicAdvertisingCallback, MethodIPeriodicAdvertisingCallbackOnSyncTransferred, _err)
 	}
@@ -309,7 +309,7 @@ func (p *PeriodicAdvertisingCallbackProxy) OnBigInfoAdvertisingReport(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPeriodicAdvertisingCallback, MethodIPeriodicAdvertisingCallbackOnBigInfoAdvertisingReport, TransactionIPeriodicAdvertisingCallbackOnBigInfoAdvertisingReport)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPeriodicAdvertisingCallback, MethodIPeriodicAdvertisingCallbackOnBigInfoAdvertisingReport)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPeriodicAdvertisingCallback, MethodIPeriodicAdvertisingCallbackOnBigInfoAdvertisingReport, _err)
 	}

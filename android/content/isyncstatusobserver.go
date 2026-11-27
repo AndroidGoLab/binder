@@ -67,7 +67,7 @@ func (p *SyncStatusObserverProxy) OnStatusChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISyncStatusObserver, MethodISyncStatusObserverOnStatusChanged, TransactionISyncStatusObserverOnStatusChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISyncStatusObserver, MethodISyncStatusObserverOnStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISyncStatusObserver, MethodISyncStatusObserverOnStatusChanged, _err)
 	}

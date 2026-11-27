@@ -3,6 +3,7 @@ package types
 import (
 	"bytes"
 	"context"
+	"errors"
 	"testing"
 
 	"github.com/AndroidGoLab/binder/parcel"
@@ -148,13 +149,38 @@ func TestBundleUnknownTypeKeepsRaw(t *testing.T) {
 	if got := marshal(t, b); !bytes.Equal(got, wire) {
 		t.Fatalf("raw entries not re-emitted:\n got %x\nwant %x", got, wire)
 	}
+	// The undecoded tail may hold any key, so setting a new key must fail
+	// rather than risk a duplicate; a decoded key can still be replaced.
+	if err := b.Put("after", "y"); !errors.Is(err, ErrUndecodedEntries) {
+		t.Fatalf("Put over undecoded tail = %v", err)
+	}
+	if err := b.Put("known", int32(2)); err != nil {
+		t.Fatalf("Put decoded key = %v", err)
+	}
+}
+
+func TestBundleOverrunIsError(t *testing.T) {
+	// Declared length covers the count only, but one entry follows it.
+	p := parcel.New()
+	p.WriteInt32(4)
+	p.WriteInt32(bundleMagic)
+	p.WriteInt32(1)
+	p.WriteString16("k")
+	p.WriteInt32(bundleValInteger)
+	p.WriteInt32(1)
+	p.SetPosition(0)
+	if _, err := ReadBundle(p); err == nil {
+		t.Fatal("overrunning bundle accepted")
+	}
 }
 
 func TestBundleBuildAndRead(t *testing.T) {
 	b := &Bundle{}
-	b.Put("k", "v")
-	b.Put("k", "w")
-	b.Put("n", int64(3))
+	for _, kv := range []BundleEntry{{"k", "v"}, {"k", "w"}, {"n", int64(3)}} {
+		if err := b.Put(kv.Key, kv.Value); err != nil {
+			t.Fatal(err)
+		}
+	}
 	p := parcel.New()
 	if err := WriteBundle(context.Background(), p, b); err != nil {
 		t.Fatal(err)

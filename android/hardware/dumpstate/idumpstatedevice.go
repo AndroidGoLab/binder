@@ -98,7 +98,7 @@ func (p *DumpstateDeviceProxy) DumpstateBoard(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDumpstateDevice, MethodIDumpstateDeviceDumpstateBoard, TransactionIDumpstateDeviceDumpstateBoard)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDumpstateDevice, MethodIDumpstateDeviceDumpstateBoard, TransactionIDumpstateDeviceDumpstateBoard)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDumpstateDevice, MethodIDumpstateDeviceDumpstateBoard, _err)
 	}
@@ -137,7 +137,7 @@ func (p *DumpstateDeviceProxy) GetVerboseLoggingEnabled(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDumpstateDevice)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDumpstateDevice, MethodIDumpstateDeviceGetVerboseLoggingEnabled, TransactionIDumpstateDeviceGetVerboseLoggingEnabled)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDumpstateDevice, MethodIDumpstateDeviceGetVerboseLoggingEnabled, TransactionIDumpstateDeviceGetVerboseLoggingEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDumpstateDevice, MethodIDumpstateDeviceGetVerboseLoggingEnabled, _err)
 	}
@@ -197,7 +197,7 @@ func (p *DumpstateDeviceProxy) SetVerboseLoggingEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDumpstateDevice, MethodIDumpstateDeviceSetVerboseLoggingEnabled, TransactionIDumpstateDeviceSetVerboseLoggingEnabled)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDumpstateDevice, MethodIDumpstateDeviceSetVerboseLoggingEnabled, TransactionIDumpstateDeviceSetVerboseLoggingEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDumpstateDevice, MethodIDumpstateDeviceSetVerboseLoggingEnabled, _err)
 	}

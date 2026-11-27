@@ -67,7 +67,7 @@ func (p *PackageLoadingProgressCallbackProxy) OnPackageLoadingProgressChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageLoadingProgressCallback, MethodIPackageLoadingProgressCallbackOnPackageLoadingProgressChanged, TransactionIPackageLoadingProgressCallbackOnPackageLoadingProgressChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageLoadingProgressCallback, MethodIPackageLoadingProgressCallbackOnPackageLoadingProgressChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageLoadingProgressCallback, MethodIPackageLoadingProgressCallbackOnPackageLoadingProgressChanged, _err)
 	}

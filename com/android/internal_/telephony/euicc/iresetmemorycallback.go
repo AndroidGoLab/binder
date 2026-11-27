@@ -67,7 +67,7 @@ func (p *ResetMemoryCallbackProxy) OnComplete(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIResetMemoryCallback, MethodIResetMemoryCallbackOnComplete, TransactionIResetMemoryCallbackOnComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIResetMemoryCallback, MethodIResetMemoryCallbackOnComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIResetMemoryCallback, MethodIResetMemoryCallbackOnComplete, _err)
 	}

@@ -102,7 +102,7 @@ func (p *DataLoaderManagerProxy) BindToDataLoader(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataLoaderManager, MethodIDataLoaderManagerBindToDataLoader, TransactionIDataLoaderManagerBindToDataLoader)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataLoaderManager, MethodIDataLoaderManagerBindToDataLoader)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDataLoaderManager, MethodIDataLoaderManagerBindToDataLoader, _err)
 	}
@@ -171,7 +171,7 @@ func (p *DataLoaderManagerProxy) GetDataLoader(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataLoaderManager, MethodIDataLoaderManagerGetDataLoader, TransactionIDataLoaderManagerGetDataLoader)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataLoaderManager, MethodIDataLoaderManagerGetDataLoader)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDataLoaderManager, MethodIDataLoaderManagerGetDataLoader, _err)
 	}
@@ -239,7 +239,7 @@ func (p *DataLoaderManagerProxy) UnbindFromDataLoader(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataLoaderManager, MethodIDataLoaderManagerUnbindFromDataLoader, TransactionIDataLoaderManagerUnbindFromDataLoader)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataLoaderManager, MethodIDataLoaderManagerUnbindFromDataLoader)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataLoaderManager, MethodIDataLoaderManagerUnbindFromDataLoader, _err)
 	}

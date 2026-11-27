@@ -41,9 +41,7 @@ func (s *CdmaInformationRecord) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.Name)
-	if s.Display == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Display)))
 		for _, _item := range s.Display {
 			p.WriteInt32(1)
@@ -52,9 +50,7 @@ func (s *CdmaInformationRecord) MarshalParcel(
 			}
 		}
 	}
-	if s.Number == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Number)))
 		for _, _item := range s.Number {
 			p.WriteInt32(1)
@@ -63,9 +59,7 @@ func (s *CdmaInformationRecord) MarshalParcel(
 			}
 		}
 	}
-	if s.Signal == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Signal)))
 		for _, _item := range s.Signal {
 			p.WriteInt32(1)
@@ -74,9 +68,7 @@ func (s *CdmaInformationRecord) MarshalParcel(
 			}
 		}
 	}
-	if s.Redir == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Redir)))
 		for _, _item := range s.Redir {
 			p.WriteInt32(1)
@@ -85,9 +77,7 @@ func (s *CdmaInformationRecord) MarshalParcel(
 			}
 		}
 	}
-	if s.LineCtrl == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.LineCtrl)))
 		for _, _item := range s.LineCtrl {
 			p.WriteInt32(1)
@@ -96,9 +86,7 @@ func (s *CdmaInformationRecord) MarshalParcel(
 			}
 		}
 	}
-	if s.Clir == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Clir)))
 		for _, _item := range s.Clir {
 			p.WriteInt32(1)
@@ -107,9 +95,7 @@ func (s *CdmaInformationRecord) MarshalParcel(
 			}
 		}
 	}
-	if s.AudioCtrl == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.AudioCtrl)))
 		for _, _item := range s.AudioCtrl {
 			p.WriteInt32(1)

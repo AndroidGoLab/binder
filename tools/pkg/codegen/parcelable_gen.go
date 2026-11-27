@@ -21,6 +21,7 @@ func GenerateParcelable(
 	options ...GenOption,
 ) ([]byte, error) {
 	opts := applyGenOptions(options)
+	opts.Stable = hasAnnotation(decl.Annots, "VintfStability")
 	if opts.IncompleteCodecs[qualifiedName] {
 		f := NewGoFile(pkg)
 		name := AIDLToGoName(decl.ParcName)
@@ -415,8 +416,7 @@ func writeArrayFieldToParcel(
 ) {
 	elemType := elementTypeSpec(ts)
 	if opts.IsIncompleteParcelable(elemType) {
-		f.P("\tif %s == nil { %s.WriteInt32(-1) } else {", fieldAccess, parcelVar)
-		f.P("\t\t%s.WriteInt32(int32(len(%s)))", parcelVar, fieldAccess)
+		writeArrayLengthOpen(f, ts, opts, parcelVar, fieldAccess, "\t")
 		f.P("\t\tfor _, _item := range %s {", fieldAccess)
 		emitNominalFieldWrite(f, parcelVar, "_item", typeIdentityName(elemType)+" "+structName+"."+fieldAccess)
 		f.P("\t\t}")
@@ -437,16 +437,13 @@ func writeArrayFieldToParcel(
 	// writes int32(len) + compact bytes (padded to 4 at the end), not
 	// per-element padded writes. Use WriteByteArray/ReadByteArray directly.
 	if typeIdentityName(elemType) == "byte" {
-		f.P("\t%s.WriteByteArray(%s)", parcelVar, fieldAccess)
+		writeByteArrayValue(f, ts, opts, parcelVar, fieldAccess, "\t")
 		return
 	}
 
 	elemInfo := marshalForTypeWithCycleCheck(elemType, opts, typeRef)
 
-	f.P("\tif %s == nil {", fieldAccess)
-	f.P("\t\t%s.WriteInt32(-1)", parcelVar)
-	f.P("\t} else {")
-	f.P("\t\t%s.WriteInt32(int32(len(%s)))", parcelVar, fieldAccess)
+	writeArrayLengthOpen(f, ts, opts, parcelVar, fieldAccess, "\t")
 
 	if elemInfo.WriteExpr != "" {
 		f.P("\t\tfor _, _item := range %s {", fieldAccess)

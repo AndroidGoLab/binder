@@ -86,7 +86,7 @@ func (p *MusicRecognitionManagerProxy) BeginRecognition(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMusicRecognitionManager, MethodIMusicRecognitionManagerBeginRecognition, TransactionIMusicRecognitionManagerBeginRecognition)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMusicRecognitionManager, MethodIMusicRecognitionManagerBeginRecognition)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMusicRecognitionManager, MethodIMusicRecognitionManagerBeginRecognition, _err)
 	}

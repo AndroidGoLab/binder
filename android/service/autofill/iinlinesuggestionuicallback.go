@@ -68,7 +68,7 @@ func (p *InlineSuggestionUiCallbackProxy) OnClick(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInlineSuggestionUiCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInlineSuggestionUiCallback, MethodIInlineSuggestionUiCallbackOnClick, TransactionIInlineSuggestionUiCallbackOnClick)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInlineSuggestionUiCallback, MethodIInlineSuggestionUiCallbackOnClick)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInlineSuggestionUiCallback, MethodIInlineSuggestionUiCallbackOnClick, _err)
 	}
@@ -96,7 +96,7 @@ func (p *InlineSuggestionUiCallbackProxy) OnLongClick(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInlineSuggestionUiCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInlineSuggestionUiCallback, MethodIInlineSuggestionUiCallbackOnLongClick, TransactionIInlineSuggestionUiCallbackOnLongClick)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInlineSuggestionUiCallback, MethodIInlineSuggestionUiCallbackOnLongClick)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInlineSuggestionUiCallback, MethodIInlineSuggestionUiCallbackOnLongClick, _err)
 	}
@@ -169,7 +169,7 @@ func (p *InlineSuggestionUiCallbackProxy) OnContent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInlineSuggestionUiCallback, MethodIInlineSuggestionUiCallbackOnContent, TransactionIInlineSuggestionUiCallbackOnContent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInlineSuggestionUiCallback, MethodIInlineSuggestionUiCallbackOnContent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInlineSuggestionUiCallback, MethodIInlineSuggestionUiCallbackOnContent, _err)
 	}
@@ -197,7 +197,7 @@ func (p *InlineSuggestionUiCallbackProxy) OnError(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInlineSuggestionUiCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInlineSuggestionUiCallback, MethodIInlineSuggestionUiCallbackOnError, TransactionIInlineSuggestionUiCallbackOnError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInlineSuggestionUiCallback, MethodIInlineSuggestionUiCallbackOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInlineSuggestionUiCallback, MethodIInlineSuggestionUiCallbackOnError, _err)
 	}
@@ -254,7 +254,7 @@ func (p *InlineSuggestionUiCallbackProxy) OnTransferTouchFocusToImeWindow(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInlineSuggestionUiCallback, MethodIInlineSuggestionUiCallbackOnTransferTouchFocusToImeWindow, TransactionIInlineSuggestionUiCallbackOnTransferTouchFocusToImeWindow)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInlineSuggestionUiCallback, MethodIInlineSuggestionUiCallbackOnTransferTouchFocusToImeWindow)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInlineSuggestionUiCallback, MethodIInlineSuggestionUiCallbackOnTransferTouchFocusToImeWindow, _err)
 	}
@@ -308,7 +308,7 @@ func (p *InlineSuggestionUiCallbackProxy) OnStartIntentSender(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInlineSuggestionUiCallback, MethodIInlineSuggestionUiCallbackOnStartIntentSender, TransactionIInlineSuggestionUiCallbackOnStartIntentSender)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInlineSuggestionUiCallback, MethodIInlineSuggestionUiCallbackOnStartIntentSender)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInlineSuggestionUiCallback, MethodIInlineSuggestionUiCallbackOnStartIntentSender, _err)
 	}

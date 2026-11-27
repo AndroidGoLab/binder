@@ -111,7 +111,7 @@ func (p *BluetoothGattServerCallbackProxy) OnServerRegistered(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothGattServerCallback, MethodIBluetoothGattServerCallbackOnServerRegistered, TransactionIBluetoothGattServerCallbackOnServerRegistered)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothGattServerCallback, MethodIBluetoothGattServerCallbackOnServerRegistered)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothGattServerCallback, MethodIBluetoothGattServerCallbackOnServerRegistered, _err)
 	}
@@ -186,7 +186,7 @@ func (p *BluetoothGattServerCallbackProxy) OnServerConnectionState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothGattServerCallback, MethodIBluetoothGattServerCallbackOnServerConnectionState, TransactionIBluetoothGattServerCallbackOnServerConnectionState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothGattServerCallback, MethodIBluetoothGattServerCallbackOnServerConnectionState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothGattServerCallback, MethodIBluetoothGattServerCallbackOnServerConnectionState, _err)
 	}
@@ -241,7 +241,7 @@ func (p *BluetoothGattServerCallbackProxy) OnServiceAdded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothGattServerCallback, MethodIBluetoothGattServerCallbackOnServiceAdded, TransactionIBluetoothGattServerCallbackOnServiceAdded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothGattServerCallback, MethodIBluetoothGattServerCallbackOnServiceAdded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothGattServerCallback, MethodIBluetoothGattServerCallbackOnServiceAdded, _err)
 	}
@@ -316,7 +316,7 @@ func (p *BluetoothGattServerCallbackProxy) OnCharacteristicReadRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothGattServerCallback, MethodIBluetoothGattServerCallbackOnCharacteristicReadRequest, TransactionIBluetoothGattServerCallbackOnCharacteristicReadRequest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothGattServerCallback, MethodIBluetoothGattServerCallbackOnCharacteristicReadRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothGattServerCallback, MethodIBluetoothGattServerCallbackOnCharacteristicReadRequest, _err)
 	}
@@ -391,7 +391,7 @@ func (p *BluetoothGattServerCallbackProxy) OnDescriptorReadRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothGattServerCallback, MethodIBluetoothGattServerCallbackOnDescriptorReadRequest, TransactionIBluetoothGattServerCallbackOnDescriptorReadRequest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothGattServerCallback, MethodIBluetoothGattServerCallbackOnDescriptorReadRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothGattServerCallback, MethodIBluetoothGattServerCallbackOnDescriptorReadRequest, _err)
 	}
@@ -451,11 +451,7 @@ func (p *BluetoothGattServerCallbackProxy) OnCharacteristicWriteRequest(
 		_data.WriteBool(isPrep)
 		_data.WriteBool(needRsp)
 		_data.WriteInt32(handle)
-		if value == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(value)
-		}
+		_data.WriteByteArray(value)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -480,16 +476,12 @@ func (p *BluetoothGattServerCallbackProxy) OnCharacteristicWriteRequest(
 			case 7:
 				_data.WriteInt32(handle)
 			case 8:
-				if value == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(value)
-				}
+				_data.WriteByteArray(value)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothGattServerCallback, MethodIBluetoothGattServerCallbackOnCharacteristicWriteRequest, TransactionIBluetoothGattServerCallbackOnCharacteristicWriteRequest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothGattServerCallback, MethodIBluetoothGattServerCallbackOnCharacteristicWriteRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothGattServerCallback, MethodIBluetoothGattServerCallbackOnCharacteristicWriteRequest, _err)
 	}
@@ -549,11 +541,7 @@ func (p *BluetoothGattServerCallbackProxy) OnDescriptorWriteRequest(
 		_data.WriteBool(isPrep)
 		_data.WriteBool(needRsp)
 		_data.WriteInt32(handle)
-		if value == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(value)
-		}
+		_data.WriteByteArray(value)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -578,16 +566,12 @@ func (p *BluetoothGattServerCallbackProxy) OnDescriptorWriteRequest(
 			case 7:
 				_data.WriteInt32(handle)
 			case 8:
-				if value == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(value)
-				}
+				_data.WriteByteArray(value)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothGattServerCallback, MethodIBluetoothGattServerCallbackOnDescriptorWriteRequest, TransactionIBluetoothGattServerCallbackOnDescriptorWriteRequest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothGattServerCallback, MethodIBluetoothGattServerCallbackOnDescriptorWriteRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothGattServerCallback, MethodIBluetoothGattServerCallbackOnDescriptorWriteRequest, _err)
 	}
@@ -652,7 +636,7 @@ func (p *BluetoothGattServerCallbackProxy) OnExecuteWrite(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothGattServerCallback, MethodIBluetoothGattServerCallbackOnExecuteWrite, TransactionIBluetoothGattServerCallbackOnExecuteWrite)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothGattServerCallback, MethodIBluetoothGattServerCallbackOnExecuteWrite)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothGattServerCallback, MethodIBluetoothGattServerCallbackOnExecuteWrite, _err)
 	}
@@ -712,7 +696,7 @@ func (p *BluetoothGattServerCallbackProxy) OnNotificationSent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothGattServerCallback, MethodIBluetoothGattServerCallbackOnNotificationSent, TransactionIBluetoothGattServerCallbackOnNotificationSent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothGattServerCallback, MethodIBluetoothGattServerCallbackOnNotificationSent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothGattServerCallback, MethodIBluetoothGattServerCallbackOnNotificationSent, _err)
 	}
@@ -772,7 +756,7 @@ func (p *BluetoothGattServerCallbackProxy) OnMtuChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothGattServerCallback, MethodIBluetoothGattServerCallbackOnMtuChanged, TransactionIBluetoothGattServerCallbackOnMtuChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothGattServerCallback, MethodIBluetoothGattServerCallbackOnMtuChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothGattServerCallback, MethodIBluetoothGattServerCallbackOnMtuChanged, _err)
 	}
@@ -842,7 +826,7 @@ func (p *BluetoothGattServerCallbackProxy) OnPhyUpdate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothGattServerCallback, MethodIBluetoothGattServerCallbackOnPhyUpdate, TransactionIBluetoothGattServerCallbackOnPhyUpdate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothGattServerCallback, MethodIBluetoothGattServerCallbackOnPhyUpdate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothGattServerCallback, MethodIBluetoothGattServerCallbackOnPhyUpdate, _err)
 	}
@@ -912,7 +896,7 @@ func (p *BluetoothGattServerCallbackProxy) OnPhyRead(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothGattServerCallback, MethodIBluetoothGattServerCallbackOnPhyRead, TransactionIBluetoothGattServerCallbackOnPhyRead)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothGattServerCallback, MethodIBluetoothGattServerCallbackOnPhyRead)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothGattServerCallback, MethodIBluetoothGattServerCallbackOnPhyRead, _err)
 	}
@@ -987,7 +971,7 @@ func (p *BluetoothGattServerCallbackProxy) OnConnectionUpdated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothGattServerCallback, MethodIBluetoothGattServerCallbackOnConnectionUpdated, TransactionIBluetoothGattServerCallbackOnConnectionUpdated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothGattServerCallback, MethodIBluetoothGattServerCallbackOnConnectionUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothGattServerCallback, MethodIBluetoothGattServerCallbackOnConnectionUpdated, _err)
 	}
@@ -1067,7 +1051,7 @@ func (p *BluetoothGattServerCallbackProxy) OnSubrateChange(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothGattServerCallback, MethodIBluetoothGattServerCallbackOnSubrateChange, TransactionIBluetoothGattServerCallbackOnSubrateChange)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothGattServerCallback, MethodIBluetoothGattServerCallbackOnSubrateChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothGattServerCallback, MethodIBluetoothGattServerCallbackOnSubrateChange, _err)
 	}

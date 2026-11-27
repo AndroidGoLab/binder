@@ -95,7 +95,7 @@ func (p *DisplayAreaOrganizerProxy) OnDisplayAreaAppeared(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayAreaOrganizer, MethodIDisplayAreaOrganizerOnDisplayAreaAppeared, TransactionIDisplayAreaOrganizerOnDisplayAreaAppeared)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayAreaOrganizer, MethodIDisplayAreaOrganizerOnDisplayAreaAppeared)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayAreaOrganizer, MethodIDisplayAreaOrganizerOnDisplayAreaAppeared, _err)
 	}
@@ -149,7 +149,7 @@ func (p *DisplayAreaOrganizerProxy) OnDisplayAreaVanished(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayAreaOrganizer, MethodIDisplayAreaOrganizerOnDisplayAreaVanished, TransactionIDisplayAreaOrganizerOnDisplayAreaVanished)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayAreaOrganizer, MethodIDisplayAreaOrganizerOnDisplayAreaVanished)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayAreaOrganizer, MethodIDisplayAreaOrganizerOnDisplayAreaVanished, _err)
 	}
@@ -203,7 +203,7 @@ func (p *DisplayAreaOrganizerProxy) OnDisplayAreaInfoChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayAreaOrganizer, MethodIDisplayAreaOrganizerOnDisplayAreaInfoChanged, TransactionIDisplayAreaOrganizerOnDisplayAreaInfoChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayAreaOrganizer, MethodIDisplayAreaOrganizerOnDisplayAreaInfoChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayAreaOrganizer, MethodIDisplayAreaOrganizerOnDisplayAreaInfoChanged, _err)
 	}

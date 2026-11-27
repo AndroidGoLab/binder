@@ -51,7 +51,7 @@ func (p *CancellationSignalProxy) Cancel(
 	}()
 	_data.WriteInterfaceToken(DescriptorICancellationSignal)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICancellationSignal, MethodICancellationSignalCancel, TransactionICancellationSignalCancel)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICancellationSignal, MethodICancellationSignalCancel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICancellationSignal, MethodICancellationSignalCancel, _err)
 	}

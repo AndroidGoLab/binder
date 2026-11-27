@@ -74,7 +74,7 @@ func (p *UsageCallbackProxy) OnThresholdReached(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsageCallback, MethodIUsageCallbackOnThresholdReached, TransactionIUsageCallbackOnThresholdReached)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageCallback, MethodIUsageCallbackOnThresholdReached)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageCallback, MethodIUsageCallbackOnThresholdReached, _err)
 	}
@@ -121,7 +121,7 @@ func (p *UsageCallbackProxy) OnCallbackReleased(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsageCallback, MethodIUsageCallbackOnCallbackReleased, TransactionIUsageCallbackOnCallbackReleased)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageCallback, MethodIUsageCallbackOnCallbackReleased)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageCallback, MethodIUsageCallbackOnCallbackReleased, _err)
 	}

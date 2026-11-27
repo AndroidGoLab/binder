@@ -87,7 +87,7 @@ func (p *VibratorControlServiceProxy) RegisterVibratorController(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibratorControlService, MethodIVibratorControlServiceRegisterVibratorController, TransactionIVibratorControlServiceRegisterVibratorController)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVibratorControlService, MethodIVibratorControlServiceRegisterVibratorController, TransactionIVibratorControlServiceRegisterVibratorController)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVibratorControlService, MethodIVibratorControlServiceRegisterVibratorController, _err)
 	}
@@ -139,7 +139,7 @@ func (p *VibratorControlServiceProxy) UnregisterVibratorController(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibratorControlService, MethodIVibratorControlServiceUnregisterVibratorController, TransactionIVibratorControlServiceUnregisterVibratorController)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVibratorControlService, MethodIVibratorControlServiceUnregisterVibratorController, TransactionIVibratorControlServiceUnregisterVibratorController)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVibratorControlService, MethodIVibratorControlServiceUnregisterVibratorController, _err)
 	}
@@ -212,7 +212,7 @@ func (p *VibratorControlServiceProxy) SetVibrationParams(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibratorControlService, MethodIVibratorControlServiceSetVibrationParams, TransactionIVibratorControlServiceSetVibrationParams)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVibratorControlService, MethodIVibratorControlServiceSetVibrationParams, TransactionIVibratorControlServiceSetVibrationParams)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVibratorControlService, MethodIVibratorControlServiceSetVibrationParams, _err)
 	}
@@ -269,7 +269,7 @@ func (p *VibratorControlServiceProxy) ClearVibrationParams(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibratorControlService, MethodIVibratorControlServiceClearVibrationParams, TransactionIVibratorControlServiceClearVibrationParams)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVibratorControlService, MethodIVibratorControlServiceClearVibrationParams, TransactionIVibratorControlServiceClearVibrationParams)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVibratorControlService, MethodIVibratorControlServiceClearVibrationParams, _err)
 	}
@@ -342,7 +342,7 @@ func (p *VibratorControlServiceProxy) OnRequestVibrationParamsComplete(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibratorControlService, MethodIVibratorControlServiceOnRequestVibrationParamsComplete, TransactionIVibratorControlServiceOnRequestVibrationParamsComplete)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVibratorControlService, MethodIVibratorControlServiceOnRequestVibrationParamsComplete, TransactionIVibratorControlServiceOnRequestVibrationParamsComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVibratorControlService, MethodIVibratorControlServiceOnRequestVibrationParamsComplete, _err)
 	}

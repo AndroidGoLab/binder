@@ -22,7 +22,11 @@ func (s *DemuxFilterTemiEvent) MarshalParcel(
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt64(s.Pts)
 	p.WritePaddedByte(s.DescrTag)
-	p.WriteByteArray(s.DescrData)
+	if s.DescrData == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.DescrData)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

@@ -73,7 +73,7 @@ func (p *ScrollCaptureResponseListenerProxy) OnScrollCaptureResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIScrollCaptureResponseListener, MethodIScrollCaptureResponseListenerOnScrollCaptureResponse, TransactionIScrollCaptureResponseListenerOnScrollCaptureResponse)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIScrollCaptureResponseListener, MethodIScrollCaptureResponseListenerOnScrollCaptureResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIScrollCaptureResponseListener, MethodIScrollCaptureResponseListenerOnScrollCaptureResponse, _err)
 	}

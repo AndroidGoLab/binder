@@ -95,7 +95,7 @@ func (p *RequestCallbackProxy) OnCaptureStarted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRequestCallback, MethodIRequestCallbackOnCaptureStarted, TransactionIRequestCallbackOnCaptureStarted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRequestCallback, MethodIRequestCallbackOnCaptureStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRequestCallback, MethodIRequestCallbackOnCaptureStarted, _err)
 	}
@@ -161,7 +161,7 @@ func (p *RequestCallbackProxy) OnCaptureProgressed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRequestCallback, MethodIRequestCallbackOnCaptureProgressed, TransactionIRequestCallbackOnCaptureProgressed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRequestCallback, MethodIRequestCallbackOnCaptureProgressed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRequestCallback, MethodIRequestCallbackOnCaptureProgressed, _err)
 	}
@@ -227,7 +227,7 @@ func (p *RequestCallbackProxy) OnCaptureCompleted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRequestCallback, MethodIRequestCallbackOnCaptureCompleted, TransactionIRequestCallbackOnCaptureCompleted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRequestCallback, MethodIRequestCallbackOnCaptureCompleted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRequestCallback, MethodIRequestCallbackOnCaptureCompleted, _err)
 	}
@@ -293,7 +293,7 @@ func (p *RequestCallbackProxy) OnCaptureFailed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRequestCallback, MethodIRequestCallbackOnCaptureFailed, TransactionIRequestCallbackOnCaptureFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRequestCallback, MethodIRequestCallbackOnCaptureFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRequestCallback, MethodIRequestCallbackOnCaptureFailed, _err)
 	}
@@ -358,7 +358,7 @@ func (p *RequestCallbackProxy) OnCaptureBufferLost(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRequestCallback, MethodIRequestCallbackOnCaptureBufferLost, TransactionIRequestCallbackOnCaptureBufferLost)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRequestCallback, MethodIRequestCallbackOnCaptureBufferLost)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRequestCallback, MethodIRequestCallbackOnCaptureBufferLost, _err)
 	}
@@ -418,7 +418,7 @@ func (p *RequestCallbackProxy) OnCaptureSequenceCompleted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRequestCallback, MethodIRequestCallbackOnCaptureSequenceCompleted, TransactionIRequestCallbackOnCaptureSequenceCompleted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRequestCallback, MethodIRequestCallbackOnCaptureSequenceCompleted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRequestCallback, MethodIRequestCallbackOnCaptureSequenceCompleted, _err)
 	}
@@ -473,7 +473,7 @@ func (p *RequestCallbackProxy) OnCaptureSequenceAborted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRequestCallback, MethodIRequestCallbackOnCaptureSequenceAborted, TransactionIRequestCallbackOnCaptureSequenceAborted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRequestCallback, MethodIRequestCallbackOnCaptureSequenceAborted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRequestCallback, MethodIRequestCallbackOnCaptureSequenceAborted, _err)
 	}

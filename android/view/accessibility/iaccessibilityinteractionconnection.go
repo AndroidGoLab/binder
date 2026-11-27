@@ -125,7 +125,9 @@ func (p *AccessibilityInteractionConnectionProxy) FindAccessibilityNodeInfoByAcc
 		if _err := spec.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		{
+		if matrixValues == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(matrixValues)))
 			for _, _item := range matrixValues {
 				_data.WriteFloat32(_item)
@@ -164,7 +166,9 @@ func (p *AccessibilityInteractionConnectionProxy) FindAccessibilityNodeInfoByAcc
 					return _err
 				}
 			case 8:
-				{
+				if matrixValues == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(matrixValues)))
 					for _, _item := range matrixValues {
 						_data.WriteFloat32(_item)
@@ -179,7 +183,7 @@ func (p *AccessibilityInteractionConnectionProxy) FindAccessibilityNodeInfoByAcc
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityInteractionConnection, MethodIAccessibilityInteractionConnectionFindAccessibilityNodeInfoByAccessibilityId, TransactionIAccessibilityInteractionConnectionFindAccessibilityNodeInfoByAccessibilityId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityInteractionConnection, MethodIAccessibilityInteractionConnectionFindAccessibilityNodeInfoByAccessibilityId)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityInteractionConnection, MethodIAccessibilityInteractionConnectionFindAccessibilityNodeInfoByAccessibilityId, _err)
 	}
@@ -251,7 +255,9 @@ func (p *AccessibilityInteractionConnectionProxy) FindAccessibilityNodeInfosByVi
 		if _err := spec.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		{
+		if matrix == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(matrix)))
 			for _, _item := range matrix {
 				_data.WriteFloat32(_item)
@@ -288,7 +294,9 @@ func (p *AccessibilityInteractionConnectionProxy) FindAccessibilityNodeInfosByVi
 					return _err
 				}
 			case 9:
-				{
+				if matrix == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(matrix)))
 					for _, _item := range matrix {
 						_data.WriteFloat32(_item)
@@ -298,7 +306,7 @@ func (p *AccessibilityInteractionConnectionProxy) FindAccessibilityNodeInfosByVi
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityInteractionConnection, MethodIAccessibilityInteractionConnectionFindAccessibilityNodeInfosByViewId, TransactionIAccessibilityInteractionConnectionFindAccessibilityNodeInfosByViewId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityInteractionConnection, MethodIAccessibilityInteractionConnectionFindAccessibilityNodeInfosByViewId)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityInteractionConnection, MethodIAccessibilityInteractionConnectionFindAccessibilityNodeInfosByViewId, _err)
 	}
@@ -370,7 +378,9 @@ func (p *AccessibilityInteractionConnectionProxy) FindAccessibilityNodeInfosByTe
 		if _err := spec.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		{
+		if matrixValues == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(matrixValues)))
 			for _, _item := range matrixValues {
 				_data.WriteFloat32(_item)
@@ -407,7 +417,9 @@ func (p *AccessibilityInteractionConnectionProxy) FindAccessibilityNodeInfosByTe
 					return _err
 				}
 			case 9:
-				{
+				if matrixValues == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(matrixValues)))
 					for _, _item := range matrixValues {
 						_data.WriteFloat32(_item)
@@ -417,7 +429,7 @@ func (p *AccessibilityInteractionConnectionProxy) FindAccessibilityNodeInfosByTe
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityInteractionConnection, MethodIAccessibilityInteractionConnectionFindAccessibilityNodeInfosByText, TransactionIAccessibilityInteractionConnectionFindAccessibilityNodeInfosByText)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityInteractionConnection, MethodIAccessibilityInteractionConnectionFindAccessibilityNodeInfosByText)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityInteractionConnection, MethodIAccessibilityInteractionConnectionFindAccessibilityNodeInfosByText, _err)
 	}
@@ -489,7 +501,9 @@ func (p *AccessibilityInteractionConnectionProxy) FindFocus(
 		if _err := spec.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		{
+		if matrixValues == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(matrixValues)))
 			for _, _item := range matrixValues {
 				_data.WriteFloat32(_item)
@@ -526,7 +540,9 @@ func (p *AccessibilityInteractionConnectionProxy) FindFocus(
 					return _err
 				}
 			case 9:
-				{
+				if matrixValues == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(matrixValues)))
 					for _, _item := range matrixValues {
 						_data.WriteFloat32(_item)
@@ -536,7 +552,7 @@ func (p *AccessibilityInteractionConnectionProxy) FindFocus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityInteractionConnection, MethodIAccessibilityInteractionConnectionFindFocus, TransactionIAccessibilityInteractionConnectionFindFocus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityInteractionConnection, MethodIAccessibilityInteractionConnectionFindFocus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityInteractionConnection, MethodIAccessibilityInteractionConnectionFindFocus, _err)
 	}
@@ -608,7 +624,9 @@ func (p *AccessibilityInteractionConnectionProxy) FocusSearch(
 		if _err := spec.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		{
+		if matrixValues == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(matrixValues)))
 			for _, _item := range matrixValues {
 				_data.WriteFloat32(_item)
@@ -645,7 +663,9 @@ func (p *AccessibilityInteractionConnectionProxy) FocusSearch(
 					return _err
 				}
 			case 9:
-				{
+				if matrixValues == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(matrixValues)))
 					for _, _item := range matrixValues {
 						_data.WriteFloat32(_item)
@@ -655,7 +675,7 @@ func (p *AccessibilityInteractionConnectionProxy) FocusSearch(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityInteractionConnection, MethodIAccessibilityInteractionConnectionFocusSearch, TransactionIAccessibilityInteractionConnectionFocusSearch)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityInteractionConnection, MethodIAccessibilityInteractionConnectionFocusSearch)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityInteractionConnection, MethodIAccessibilityInteractionConnectionFocusSearch, _err)
 	}
@@ -748,7 +768,7 @@ func (p *AccessibilityInteractionConnectionProxy) PerformAccessibilityAction(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityInteractionConnection, MethodIAccessibilityInteractionConnectionPerformAccessibilityAction, TransactionIAccessibilityInteractionConnectionPerformAccessibilityAction)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityInteractionConnection, MethodIAccessibilityInteractionConnectionPerformAccessibilityAction)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityInteractionConnection, MethodIAccessibilityInteractionConnectionPerformAccessibilityAction, _err)
 	}
@@ -776,7 +796,7 @@ func (p *AccessibilityInteractionConnectionProxy) ClearAccessibilityFocus(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccessibilityInteractionConnection)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityInteractionConnection, MethodIAccessibilityInteractionConnectionClearAccessibilityFocus, TransactionIAccessibilityInteractionConnectionClearAccessibilityFocus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityInteractionConnection, MethodIAccessibilityInteractionConnectionClearAccessibilityFocus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityInteractionConnection, MethodIAccessibilityInteractionConnectionClearAccessibilityFocus, _err)
 	}
@@ -804,7 +824,7 @@ func (p *AccessibilityInteractionConnectionProxy) NotifyOutsideTouch(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccessibilityInteractionConnection)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityInteractionConnection, MethodIAccessibilityInteractionConnectionNotifyOutsideTouch, TransactionIAccessibilityInteractionConnectionNotifyOutsideTouch)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityInteractionConnection, MethodIAccessibilityInteractionConnectionNotifyOutsideTouch)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityInteractionConnection, MethodIAccessibilityInteractionConnectionNotifyOutsideTouch, _err)
 	}
@@ -872,7 +892,7 @@ func (p *AccessibilityInteractionConnectionProxy) TakeScreenshotOfWindow(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityInteractionConnection, MethodIAccessibilityInteractionConnectionTakeScreenshotOfWindow, TransactionIAccessibilityInteractionConnectionTakeScreenshotOfWindow)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityInteractionConnection, MethodIAccessibilityInteractionConnectionTakeScreenshotOfWindow)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityInteractionConnection, MethodIAccessibilityInteractionConnectionTakeScreenshotOfWindow, _err)
 	}
@@ -940,7 +960,7 @@ func (p *AccessibilityInteractionConnectionProxy) AttachAccessibilityOverlayToWi
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityInteractionConnection, MethodIAccessibilityInteractionConnectionAttachAccessibilityOverlayToWindow, TransactionIAccessibilityInteractionConnectionAttachAccessibilityOverlayToWindow)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityInteractionConnection, MethodIAccessibilityInteractionConnectionAttachAccessibilityOverlayToWindow)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityInteractionConnection, MethodIAccessibilityInteractionConnectionAttachAccessibilityOverlayToWindow, _err)
 	}

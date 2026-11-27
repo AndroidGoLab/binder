@@ -76,7 +76,7 @@ func (p *AltitudeServiceProxy) AddMslAltitudeToLocation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAltitudeService, MethodIAltitudeServiceAddMslAltitudeToLocation, TransactionIAltitudeServiceAddMslAltitudeToLocation)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIAltitudeService, MethodIAltitudeServiceAddMslAltitudeToLocation, TransactionIAltitudeServiceAddMslAltitudeToLocation)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAltitudeService, MethodIAltitudeServiceAddMslAltitudeToLocation, _err)
 	}
@@ -147,7 +147,7 @@ func (p *AltitudeServiceProxy) GetGeoidHeight(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAltitudeService, MethodIAltitudeServiceGetGeoidHeight, TransactionIAltitudeServiceGetGeoidHeight)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIAltitudeService, MethodIAltitudeServiceGetGeoidHeight, TransactionIAltitudeServiceGetGeoidHeight)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAltitudeService, MethodIAltitudeServiceGetGeoidHeight, _err)
 	}

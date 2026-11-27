@@ -109,7 +109,7 @@ func (p *UsbCallbackProxy) NotifyPortStatusChange(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbCallback, MethodIUsbCallbackNotifyPortStatusChange, TransactionIUsbCallbackNotifyPortStatusChange)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUsbCallback, MethodIUsbCallbackNotifyPortStatusChange, TransactionIUsbCallbackNotifyPortStatusChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbCallback, MethodIUsbCallbackNotifyPortStatusChange, _err)
 	}
@@ -174,7 +174,7 @@ func (p *UsbCallbackProxy) NotifyRoleSwitchStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbCallback, MethodIUsbCallbackNotifyRoleSwitchStatus, TransactionIUsbCallbackNotifyRoleSwitchStatus)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUsbCallback, MethodIUsbCallbackNotifyRoleSwitchStatus, TransactionIUsbCallbackNotifyRoleSwitchStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbCallback, MethodIUsbCallbackNotifyRoleSwitchStatus, _err)
 	}
@@ -233,7 +233,7 @@ func (p *UsbCallbackProxy) NotifyEnableUsbDataStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbCallback, MethodIUsbCallbackNotifyEnableUsbDataStatus, TransactionIUsbCallbackNotifyEnableUsbDataStatus)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUsbCallback, MethodIUsbCallbackNotifyEnableUsbDataStatus, TransactionIUsbCallbackNotifyEnableUsbDataStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbCallback, MethodIUsbCallbackNotifyEnableUsbDataStatus, _err)
 	}
@@ -287,7 +287,7 @@ func (p *UsbCallbackProxy) NotifyEnableUsbDataWhileDockedStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbCallback, MethodIUsbCallbackNotifyEnableUsbDataWhileDockedStatus, TransactionIUsbCallbackNotifyEnableUsbDataWhileDockedStatus)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUsbCallback, MethodIUsbCallbackNotifyEnableUsbDataWhileDockedStatus, TransactionIUsbCallbackNotifyEnableUsbDataWhileDockedStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbCallback, MethodIUsbCallbackNotifyEnableUsbDataWhileDockedStatus, _err)
 	}
@@ -346,7 +346,7 @@ func (p *UsbCallbackProxy) NotifyContaminantEnabledStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbCallback, MethodIUsbCallbackNotifyContaminantEnabledStatus, TransactionIUsbCallbackNotifyContaminantEnabledStatus)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUsbCallback, MethodIUsbCallbackNotifyContaminantEnabledStatus, TransactionIUsbCallbackNotifyContaminantEnabledStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbCallback, MethodIUsbCallbackNotifyContaminantEnabledStatus, _err)
 	}
@@ -400,7 +400,7 @@ func (p *UsbCallbackProxy) NotifyQueryPortStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbCallback, MethodIUsbCallbackNotifyQueryPortStatus, TransactionIUsbCallbackNotifyQueryPortStatus)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUsbCallback, MethodIUsbCallbackNotifyQueryPortStatus, TransactionIUsbCallbackNotifyQueryPortStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbCallback, MethodIUsbCallbackNotifyQueryPortStatus, _err)
 	}
@@ -459,7 +459,7 @@ func (p *UsbCallbackProxy) NotifyLimitPowerTransferStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbCallback, MethodIUsbCallbackNotifyLimitPowerTransferStatus, TransactionIUsbCallbackNotifyLimitPowerTransferStatus)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUsbCallback, MethodIUsbCallbackNotifyLimitPowerTransferStatus, TransactionIUsbCallbackNotifyLimitPowerTransferStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbCallback, MethodIUsbCallbackNotifyLimitPowerTransferStatus, _err)
 	}
@@ -513,7 +513,7 @@ func (p *UsbCallbackProxy) NotifyResetUsbPortStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbCallback, MethodIUsbCallbackNotifyResetUsbPortStatus, TransactionIUsbCallbackNotifyResetUsbPortStatus)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUsbCallback, MethodIUsbCallbackNotifyResetUsbPortStatus, TransactionIUsbCallbackNotifyResetUsbPortStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbCallback, MethodIUsbCallbackNotifyResetUsbPortStatus, _err)
 	}

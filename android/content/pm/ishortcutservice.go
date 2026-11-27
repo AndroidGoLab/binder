@@ -154,7 +154,7 @@ func (p *ShortcutServiceProxy) SetDynamicShortcuts(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutService, MethodIShortcutServiceSetDynamicShortcuts, TransactionIShortcutServiceSetDynamicShortcuts)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceSetDynamicShortcuts)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceSetDynamicShortcuts, _err)
 	}
@@ -230,7 +230,7 @@ func (p *ShortcutServiceProxy) AddDynamicShortcuts(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutService, MethodIShortcutServiceAddDynamicShortcuts, TransactionIShortcutServiceAddDynamicShortcuts)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceAddDynamicShortcuts)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceAddDynamicShortcuts, _err)
 	}
@@ -284,7 +284,9 @@ func (p *ShortcutServiceProxy) RemoveDynamicShortcuts(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
-		{
+		if shortcutIds == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(shortcutIds)))
 			for _, _item := range shortcutIds {
 				_data.WriteString16(_item)
@@ -298,7 +300,9 @@ func (p *ShortcutServiceProxy) RemoveDynamicShortcuts(
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
-				{
+				if shortcutIds == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(shortcutIds)))
 					for _, _item := range shortcutIds {
 						_data.WriteString16(_item)
@@ -310,7 +314,7 @@ func (p *ShortcutServiceProxy) RemoveDynamicShortcuts(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutService, MethodIShortcutServiceRemoveDynamicShortcuts, TransactionIShortcutServiceRemoveDynamicShortcuts)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceRemoveDynamicShortcuts)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceRemoveDynamicShortcuts, _err)
 	}
@@ -370,7 +374,7 @@ func (p *ShortcutServiceProxy) RemoveAllDynamicShortcuts(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutService, MethodIShortcutServiceRemoveAllDynamicShortcuts, TransactionIShortcutServiceRemoveAllDynamicShortcuts)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceRemoveAllDynamicShortcuts)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceRemoveAllDynamicShortcuts, _err)
 	}
@@ -441,7 +445,7 @@ func (p *ShortcutServiceProxy) UpdateShortcuts(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutService, MethodIShortcutServiceUpdateShortcuts, TransactionIShortcutServiceUpdateShortcuts)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceUpdateShortcuts)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceUpdateShortcuts, _err)
 	}
@@ -543,7 +547,7 @@ func (p *ShortcutServiceProxy) RequestPinShortcut(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutService, MethodIShortcutServiceRequestPinShortcut, TransactionIShortcutServiceRequestPinShortcut)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceRequestPinShortcut)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceRequestPinShortcut, _err)
 	}
@@ -634,7 +638,7 @@ func (p *ShortcutServiceProxy) CreateShortcutResultIntent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutService, MethodIShortcutServiceCreateShortcutResultIntent, TransactionIShortcutServiceCreateShortcutResultIntent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceCreateShortcutResultIntent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceCreateShortcutResultIntent, _err)
 	}
@@ -696,7 +700,9 @@ func (p *ShortcutServiceProxy) DisableShortcuts(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
-		{
+		if shortcutIds == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(shortcutIds)))
 			for _, _item := range shortcutIds {
 				_data.WriteString16(_item)
@@ -712,7 +718,9 @@ func (p *ShortcutServiceProxy) DisableShortcuts(
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
-				{
+				if shortcutIds == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(shortcutIds)))
 					for _, _item := range shortcutIds {
 						_data.WriteString16(_item)
@@ -728,7 +736,7 @@ func (p *ShortcutServiceProxy) DisableShortcuts(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutService, MethodIShortcutServiceDisableShortcuts, TransactionIShortcutServiceDisableShortcuts)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceDisableShortcuts)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceDisableShortcuts, _err)
 	}
@@ -782,7 +790,9 @@ func (p *ShortcutServiceProxy) EnableShortcuts(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
-		{
+		if shortcutIds == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(shortcutIds)))
 			for _, _item := range shortcutIds {
 				_data.WriteString16(_item)
@@ -796,7 +806,9 @@ func (p *ShortcutServiceProxy) EnableShortcuts(
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
-				{
+				if shortcutIds == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(shortcutIds)))
 					for _, _item := range shortcutIds {
 						_data.WriteString16(_item)
@@ -808,7 +820,7 @@ func (p *ShortcutServiceProxy) EnableShortcuts(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutService, MethodIShortcutServiceEnableShortcuts, TransactionIShortcutServiceEnableShortcuts)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceEnableShortcuts)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceEnableShortcuts, _err)
 	}
@@ -868,7 +880,7 @@ func (p *ShortcutServiceProxy) GetMaxShortcutCountPerActivity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutService, MethodIShortcutServiceGetMaxShortcutCountPerActivity, TransactionIShortcutServiceGetMaxShortcutCountPerActivity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceGetMaxShortcutCountPerActivity)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceGetMaxShortcutCountPerActivity, _err)
 	}
@@ -933,7 +945,7 @@ func (p *ShortcutServiceProxy) GetRemainingCallCount(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutService, MethodIShortcutServiceGetRemainingCallCount, TransactionIShortcutServiceGetRemainingCallCount)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceGetRemainingCallCount)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceGetRemainingCallCount, _err)
 	}
@@ -998,7 +1010,7 @@ func (p *ShortcutServiceProxy) GetRateLimitResetTime(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutService, MethodIShortcutServiceGetRateLimitResetTime, TransactionIShortcutServiceGetRateLimitResetTime)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceGetRateLimitResetTime)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceGetRateLimitResetTime, _err)
 	}
@@ -1063,7 +1075,7 @@ func (p *ShortcutServiceProxy) GetIconMaxDimensions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutService, MethodIShortcutServiceGetIconMaxDimensions, TransactionIShortcutServiceGetIconMaxDimensions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceGetIconMaxDimensions)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceGetIconMaxDimensions, _err)
 	}
@@ -1133,7 +1145,7 @@ func (p *ShortcutServiceProxy) ReportShortcutUsed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutService, MethodIShortcutServiceReportShortcutUsed, TransactionIShortcutServiceReportShortcutUsed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceReportShortcutUsed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceReportShortcutUsed, _err)
 	}
@@ -1172,7 +1184,7 @@ func (p *ShortcutServiceProxy) ResetThrottling(
 	}()
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutService, MethodIShortcutServiceResetThrottling, TransactionIShortcutServiceResetThrottling)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceResetThrottling)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceResetThrottling, _err)
 	}
@@ -1232,7 +1244,7 @@ func (p *ShortcutServiceProxy) OnApplicationActive(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutService, MethodIShortcutServiceOnApplicationActive, TransactionIShortcutServiceOnApplicationActive)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceOnApplicationActive)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceOnApplicationActive, _err)
 	}
@@ -1276,7 +1288,7 @@ func (p *ShortcutServiceProxy) GetBackupPayload(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutService, MethodIShortcutServiceGetBackupPayload, TransactionIShortcutServiceGetBackupPayload)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceGetBackupPayload)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceGetBackupPayload, _err)
 	}
@@ -1327,29 +1339,21 @@ func (p *ShortcutServiceProxy) ApplyRestore(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if payload == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(payload)
-		}
+		_data.WriteByteArray(payload)
 		_data.WriteInt32(user)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if payload == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(payload)
-				}
+				_data.WriteByteArray(payload)
 			case 1:
 				_data.WriteInt32(user)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutService, MethodIShortcutServiceApplyRestore, TransactionIShortcutServiceApplyRestore)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceApplyRestore)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceApplyRestore, _err)
 	}
@@ -1409,7 +1413,7 @@ func (p *ShortcutServiceProxy) IsRequestPinItemSupported(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutService, MethodIShortcutServiceIsRequestPinItemSupported, TransactionIShortcutServiceIsRequestPinItemSupported)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceIsRequestPinItemSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceIsRequestPinItemSupported, _err)
 	}
@@ -1485,7 +1489,7 @@ func (p *ShortcutServiceProxy) GetShareTargets(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutService, MethodIShortcutServiceGetShareTargets, TransactionIShortcutServiceGetShareTargets)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceGetShareTargets)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceGetShareTargets, _err)
 	}
@@ -1560,7 +1564,7 @@ func (p *ShortcutServiceProxy) HasShareTargets(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutService, MethodIShortcutServiceHasShareTargets, TransactionIShortcutServiceHasShareTargets)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceHasShareTargets)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceHasShareTargets, _err)
 	}
@@ -1614,7 +1618,9 @@ func (p *ShortcutServiceProxy) RemoveLongLivedShortcuts(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
-		{
+		if shortcutIds == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(shortcutIds)))
 			for _, _item := range shortcutIds {
 				_data.WriteString16(_item)
@@ -1628,7 +1634,9 @@ func (p *ShortcutServiceProxy) RemoveLongLivedShortcuts(
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
-				{
+				if shortcutIds == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(shortcutIds)))
 					for _, _item := range shortcutIds {
 						_data.WriteString16(_item)
@@ -1640,7 +1648,7 @@ func (p *ShortcutServiceProxy) RemoveLongLivedShortcuts(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutService, MethodIShortcutServiceRemoveLongLivedShortcuts, TransactionIShortcutServiceRemoveLongLivedShortcuts)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceRemoveLongLivedShortcuts)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceRemoveLongLivedShortcuts, _err)
 	}
@@ -1705,7 +1713,7 @@ func (p *ShortcutServiceProxy) GetShortcuts(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutService, MethodIShortcutServiceGetShortcuts, TransactionIShortcutServiceGetShortcuts)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceGetShortcuts)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceGetShortcuts, _err)
 	}
@@ -1786,7 +1794,7 @@ func (p *ShortcutServiceProxy) PushDynamicShortcut(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutService, MethodIShortcutServicePushDynamicShortcut, TransactionIShortcutServicePushDynamicShortcut)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServicePushDynamicShortcut)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServicePushDynamicShortcut, _err)
 	}

@@ -81,7 +81,7 @@ func (p *MbmsGroupCallSessionCallbackProxy) OnError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsGroupCallSessionCallback, MethodIMbmsGroupCallSessionCallbackOnError, TransactionIMbmsGroupCallSessionCallbackOnError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsGroupCallSessionCallback, MethodIMbmsGroupCallSessionCallbackOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsGroupCallSessionCallback, MethodIMbmsGroupCallSessionCallbackOnError, _err)
 	}
@@ -116,10 +116,14 @@ func (p *MbmsGroupCallSessionCallbackProxy) OnAvailableSaisUpdated(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if currentSai == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(currentSai)))
 		}
-		{
+		if availableSais == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(availableSais)))
 		}
 	} else {
@@ -127,18 +131,22 @@ func (p *MbmsGroupCallSessionCallbackProxy) OnAvailableSaisUpdated(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if currentSai == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(currentSai)))
 				}
 			case 1:
-				{
+				if availableSais == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(availableSais)))
 				}
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsGroupCallSessionCallback, MethodIMbmsGroupCallSessionCallbackOnAvailableSaisUpdated, TransactionIMbmsGroupCallSessionCallbackOnAvailableSaisUpdated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsGroupCallSessionCallback, MethodIMbmsGroupCallSessionCallbackOnAvailableSaisUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsGroupCallSessionCallback, MethodIMbmsGroupCallSessionCallbackOnAvailableSaisUpdated, _err)
 	}
@@ -187,7 +195,7 @@ func (p *MbmsGroupCallSessionCallbackProxy) OnServiceInterfaceAvailable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsGroupCallSessionCallback, MethodIMbmsGroupCallSessionCallbackOnServiceInterfaceAvailable, TransactionIMbmsGroupCallSessionCallbackOnServiceInterfaceAvailable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsGroupCallSessionCallback, MethodIMbmsGroupCallSessionCallbackOnServiceInterfaceAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsGroupCallSessionCallback, MethodIMbmsGroupCallSessionCallbackOnServiceInterfaceAvailable, _err)
 	}
@@ -215,7 +223,7 @@ func (p *MbmsGroupCallSessionCallbackProxy) OnMiddlewareReady(
 	}()
 	_data.WriteInterfaceToken(DescriptorIMbmsGroupCallSessionCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsGroupCallSessionCallback, MethodIMbmsGroupCallSessionCallbackOnMiddlewareReady, TransactionIMbmsGroupCallSessionCallbackOnMiddlewareReady)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsGroupCallSessionCallback, MethodIMbmsGroupCallSessionCallbackOnMiddlewareReady)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsGroupCallSessionCallback, MethodIMbmsGroupCallSessionCallbackOnMiddlewareReady, _err)
 	}

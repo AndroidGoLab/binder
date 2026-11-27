@@ -84,7 +84,7 @@ func (p *AutoFillServiceProxy) OnConnectedStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAutoFillService, MethodIAutoFillServiceOnConnectedStateChanged, TransactionIAutoFillServiceOnConnectedStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAutoFillService, MethodIAutoFillServiceOnConnectedStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAutoFillService, MethodIAutoFillServiceOnConnectedStateChanged, _err)
 	}
@@ -147,7 +147,7 @@ func (p *AutoFillServiceProxy) OnFillRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAutoFillService, MethodIAutoFillServiceOnFillRequest, TransactionIAutoFillServiceOnFillRequest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAutoFillService, MethodIAutoFillServiceOnFillRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAutoFillService, MethodIAutoFillServiceOnFillRequest, _err)
 	}
@@ -219,7 +219,7 @@ func (p *AutoFillServiceProxy) OnFillCredentialRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAutoFillService, MethodIAutoFillServiceOnFillCredentialRequest, TransactionIAutoFillServiceOnFillCredentialRequest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAutoFillService, MethodIAutoFillServiceOnFillCredentialRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAutoFillService, MethodIAutoFillServiceOnFillCredentialRequest, _err)
 	}
@@ -282,7 +282,7 @@ func (p *AutoFillServiceProxy) OnSaveRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAutoFillService, MethodIAutoFillServiceOnSaveRequest, TransactionIAutoFillServiceOnSaveRequest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAutoFillService, MethodIAutoFillServiceOnSaveRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAutoFillService, MethodIAutoFillServiceOnSaveRequest, _err)
 	}
@@ -334,7 +334,7 @@ func (p *AutoFillServiceProxy) OnSavedPasswordCountRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAutoFillService, MethodIAutoFillServiceOnSavedPasswordCountRequest, TransactionIAutoFillServiceOnSavedPasswordCountRequest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAutoFillService, MethodIAutoFillServiceOnSavedPasswordCountRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAutoFillService, MethodIAutoFillServiceOnSavedPasswordCountRequest, _err)
 	}
@@ -397,7 +397,7 @@ func (p *AutoFillServiceProxy) OnConvertCredentialRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAutoFillService, MethodIAutoFillServiceOnConvertCredentialRequest, TransactionIAutoFillServiceOnConvertCredentialRequest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAutoFillService, MethodIAutoFillServiceOnConvertCredentialRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAutoFillService, MethodIAutoFillServiceOnConvertCredentialRequest, _err)
 	}

@@ -169,7 +169,7 @@ func (p *SessionProcessorImplProxy) InitSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionProcessorImpl, MethodISessionProcessorImplInitSession, TransactionISessionProcessorImplInitSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionProcessorImpl, MethodISessionProcessorImplInitSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISessionProcessorImpl, MethodISessionProcessorImplInitSession, _err)
 	}
@@ -247,7 +247,7 @@ func (p *SessionProcessorImplProxy) DeInitSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionProcessorImpl, MethodISessionProcessorImplDeInitSession, TransactionISessionProcessorImplDeInitSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionProcessorImpl, MethodISessionProcessorImplDeInitSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionProcessorImpl, MethodISessionProcessorImplDeInitSession, _err)
 	}
@@ -320,7 +320,7 @@ func (p *SessionProcessorImplProxy) OnCaptureSessionStart(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionProcessorImpl, MethodISessionProcessorImplOnCaptureSessionStart, TransactionISessionProcessorImplOnCaptureSessionStart)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionProcessorImpl, MethodISessionProcessorImplOnCaptureSessionStart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionProcessorImpl, MethodISessionProcessorImplOnCaptureSessionStart, _err)
 	}
@@ -364,7 +364,7 @@ func (p *SessionProcessorImplProxy) OnCaptureSessionEnd(
 	}()
 	_data.WriteInterfaceToken(DescriptorISessionProcessorImpl)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionProcessorImpl, MethodISessionProcessorImplOnCaptureSessionEnd, TransactionISessionProcessorImplOnCaptureSessionEnd)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionProcessorImpl, MethodISessionProcessorImplOnCaptureSessionEnd)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionProcessorImpl, MethodISessionProcessorImplOnCaptureSessionEnd, _err)
 	}
@@ -427,7 +427,7 @@ func (p *SessionProcessorImplProxy) StartRepeating(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionProcessorImpl, MethodISessionProcessorImplStartRepeating, TransactionISessionProcessorImplStartRepeating)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionProcessorImpl, MethodISessionProcessorImplStartRepeating)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISessionProcessorImpl, MethodISessionProcessorImplStartRepeating, _err)
 	}
@@ -476,7 +476,7 @@ func (p *SessionProcessorImplProxy) StopRepeating(
 	}()
 	_data.WriteInterfaceToken(DescriptorISessionProcessorImpl)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionProcessorImpl, MethodISessionProcessorImplStopRepeating, TransactionISessionProcessorImplStopRepeating)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionProcessorImpl, MethodISessionProcessorImplStopRepeating)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionProcessorImpl, MethodISessionProcessorImplStopRepeating, _err)
 	}
@@ -544,7 +544,7 @@ func (p *SessionProcessorImplProxy) StartCapture(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionProcessorImpl, MethodISessionProcessorImplStartCapture, TransactionISessionProcessorImplStartCapture)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionProcessorImpl, MethodISessionProcessorImplStartCapture)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISessionProcessorImpl, MethodISessionProcessorImplStartCapture, _err)
 	}
@@ -615,7 +615,7 @@ func (p *SessionProcessorImplProxy) SetParameters(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionProcessorImpl, MethodISessionProcessorImplSetParameters, TransactionISessionProcessorImplSetParameters)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionProcessorImpl, MethodISessionProcessorImplSetParameters)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionProcessorImpl, MethodISessionProcessorImplSetParameters, _err)
 	}
@@ -689,7 +689,7 @@ func (p *SessionProcessorImplProxy) StartTrigger(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionProcessorImpl, MethodISessionProcessorImplStartTrigger, TransactionISessionProcessorImplStartTrigger)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionProcessorImpl, MethodISessionProcessorImplStartTrigger)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISessionProcessorImpl, MethodISessionProcessorImplStartTrigger, _err)
 	}
@@ -738,7 +738,7 @@ func (p *SessionProcessorImplProxy) GetRealtimeCaptureLatency(
 	}()
 	_data.WriteInterfaceToken(DescriptorISessionProcessorImpl)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionProcessorImpl, MethodISessionProcessorImplGetRealtimeCaptureLatency, TransactionISessionProcessorImplGetRealtimeCaptureLatency)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionProcessorImpl, MethodISessionProcessorImplGetRealtimeCaptureLatency)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISessionProcessorImpl, MethodISessionProcessorImplGetRealtimeCaptureLatency, _err)
 	}

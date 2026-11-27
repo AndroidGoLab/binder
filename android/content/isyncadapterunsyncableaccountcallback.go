@@ -67,7 +67,7 @@ func (p *SyncAdapterUnsyncableAccountCallbackProxy) OnUnsyncableAccountDone(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISyncAdapterUnsyncableAccountCallback, MethodISyncAdapterUnsyncableAccountCallbackOnUnsyncableAccountDone, TransactionISyncAdapterUnsyncableAccountCallbackOnUnsyncableAccountDone)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISyncAdapterUnsyncableAccountCallback, MethodISyncAdapterUnsyncableAccountCallbackOnUnsyncableAccountDone)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISyncAdapterUnsyncableAccountCallback, MethodISyncAdapterUnsyncableAccountCallbackOnUnsyncableAccountDone, _err)
 	}

@@ -23,12 +23,20 @@ func (s *NetworkParams) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	p.WriteByteArray(s.Ssid)
+	if s.Ssid == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Ssid)
+	}
 	p.WriteBool(s.IsHidden)
 	p.WriteInt32(int32(s.EncryptionType))
 	p.WriteString16(s.Passphrase)
 	p.WriteBool(s.IsMetered)
-	p.WriteByteArray(s.VendorElements)
+	if s.VendorElements == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.VendorElements)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

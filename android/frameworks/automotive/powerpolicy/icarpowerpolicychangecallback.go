@@ -73,7 +73,7 @@ func (p *CarPowerPolicyChangeCallbackProxy) OnPolicyChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarPowerPolicyChangeCallback, MethodICarPowerPolicyChangeCallbackOnPolicyChanged, TransactionICarPowerPolicyChangeCallbackOnPolicyChanged)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICarPowerPolicyChangeCallback, MethodICarPowerPolicyChangeCallbackOnPolicyChanged, TransactionICarPowerPolicyChangeCallbackOnPolicyChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarPowerPolicyChangeCallback, MethodICarPowerPolicyChangeCallbackOnPolicyChanged, _err)
 	}

@@ -67,7 +67,7 @@ func (p *AddTileResultCallbackProxy) OnTileRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAddTileResultCallback, MethodIAddTileResultCallbackOnTileRequest, TransactionIAddTileResultCallbackOnTileRequest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAddTileResultCallback, MethodIAddTileResultCallbackOnTileRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAddTileResultCallback, MethodIAddTileResultCallbackOnTileRequest, _err)
 	}

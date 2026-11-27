@@ -88,7 +88,7 @@ func (p *SatelliteTransmissionUpdateCallbackProxy) OnSendDatagramStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatelliteTransmissionUpdateCallback, MethodISatelliteTransmissionUpdateCallbackOnSendDatagramStateChanged, TransactionISatelliteTransmissionUpdateCallbackOnSendDatagramStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatelliteTransmissionUpdateCallback, MethodISatelliteTransmissionUpdateCallbackOnSendDatagramStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatelliteTransmissionUpdateCallback, MethodISatelliteTransmissionUpdateCallbackOnSendDatagramStateChanged, _err)
 	}
@@ -142,7 +142,7 @@ func (p *SatelliteTransmissionUpdateCallbackProxy) OnReceiveDatagramStateChanged
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatelliteTransmissionUpdateCallback, MethodISatelliteTransmissionUpdateCallbackOnReceiveDatagramStateChanged, TransactionISatelliteTransmissionUpdateCallbackOnReceiveDatagramStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatelliteTransmissionUpdateCallback, MethodISatelliteTransmissionUpdateCallbackOnReceiveDatagramStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatelliteTransmissionUpdateCallback, MethodISatelliteTransmissionUpdateCallbackOnReceiveDatagramStateChanged, _err)
 	}
@@ -192,7 +192,7 @@ func (p *SatelliteTransmissionUpdateCallbackProxy) OnSatellitePositionChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatelliteTransmissionUpdateCallback, MethodISatelliteTransmissionUpdateCallbackOnSatellitePositionChanged, TransactionISatelliteTransmissionUpdateCallbackOnSatellitePositionChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatelliteTransmissionUpdateCallback, MethodISatelliteTransmissionUpdateCallbackOnSatellitePositionChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatelliteTransmissionUpdateCallback, MethodISatelliteTransmissionUpdateCallbackOnSatellitePositionChanged, _err)
 	}

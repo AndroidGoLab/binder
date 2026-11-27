@@ -129,7 +129,7 @@ func (p *MediaProjectionManagerProxy) HasProjectionPermission(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerHasProjectionPermission, TransactionIMediaProjectionManagerHasProjectionPermission)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerHasProjectionPermission)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerHasProjectionPermission, _err)
 	}
@@ -208,7 +208,7 @@ func (p *MediaProjectionManagerProxy) CreateProjection(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerCreateProjection, TransactionIMediaProjectionManagerCreateProjection)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerCreateProjection)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerCreateProjection, _err)
 	}
@@ -285,7 +285,7 @@ func (p *MediaProjectionManagerProxy) GetProjection(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerGetProjection, TransactionIMediaProjectionManagerGetProjection)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerGetProjection)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerGetProjection, _err)
 	}
@@ -361,7 +361,7 @@ func (p *MediaProjectionManagerProxy) IsCurrentProjection(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerIsCurrentProjection, TransactionIMediaProjectionManagerIsCurrentProjection)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerIsCurrentProjection)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerIsCurrentProjection, _err)
 	}
@@ -434,7 +434,7 @@ func (p *MediaProjectionManagerProxy) RequestConsentForInvalidProjection(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerRequestConsentForInvalidProjection, TransactionIMediaProjectionManagerRequestConsentForInvalidProjection)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerRequestConsentForInvalidProjection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerRequestConsentForInvalidProjection, _err)
 	}
@@ -478,7 +478,7 @@ func (p *MediaProjectionManagerProxy) GetActiveProjectionInfo(
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaProjectionManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerGetActiveProjectionInfo, TransactionIMediaProjectionManagerGetActiveProjectionInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerGetActiveProjectionInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerGetActiveProjectionInfo, _err)
 	}
@@ -527,7 +527,7 @@ func (p *MediaProjectionManagerProxy) StopActiveProjection(
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaProjectionManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerStopActiveProjection, TransactionIMediaProjectionManagerStopActiveProjection)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerStopActiveProjection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerStopActiveProjection, _err)
 	}
@@ -587,7 +587,7 @@ func (p *MediaProjectionManagerProxy) NotifyActiveProjectionCapturedContentResiz
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerNotifyActiveProjectionCapturedContentResized, TransactionIMediaProjectionManagerNotifyActiveProjectionCapturedContentResized)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerNotifyActiveProjectionCapturedContentResized)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerNotifyActiveProjectionCapturedContentResized, _err)
 	}
@@ -642,7 +642,7 @@ func (p *MediaProjectionManagerProxy) NotifyActiveProjectionCapturedContentVisib
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerNotifyActiveProjectionCapturedContentVisibilityChanged, TransactionIMediaProjectionManagerNotifyActiveProjectionCapturedContentVisibilityChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerNotifyActiveProjectionCapturedContentVisibilityChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerNotifyActiveProjectionCapturedContentVisibilityChanged, _err)
 	}
@@ -705,7 +705,7 @@ func (p *MediaProjectionManagerProxy) AddCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerAddCallback, TransactionIMediaProjectionManagerAddCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerAddCallback)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerAddCallback, _err)
 	}
@@ -783,7 +783,7 @@ func (p *MediaProjectionManagerProxy) RemoveCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerRemoveCallback, TransactionIMediaProjectionManagerRemoveCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerRemoveCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerRemoveCallback, _err)
 	}
@@ -862,7 +862,7 @@ func (p *MediaProjectionManagerProxy) SetContentRecordingSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerSetContentRecordingSession, TransactionIMediaProjectionManagerSetContentRecordingSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerSetContentRecordingSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerSetContentRecordingSession, _err)
 	}
@@ -940,7 +940,7 @@ func (p *MediaProjectionManagerProxy) SetUserReviewGrantedConsentResult(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerSetUserReviewGrantedConsentResult, TransactionIMediaProjectionManagerSetUserReviewGrantedConsentResult)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerSetUserReviewGrantedConsentResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerSetUserReviewGrantedConsentResult, _err)
 	}
@@ -1005,7 +1005,7 @@ func (p *MediaProjectionManagerProxy) NotifyPermissionRequestInitiated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerNotifyPermissionRequestInitiated, TransactionIMediaProjectionManagerNotifyPermissionRequestInitiated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerNotifyPermissionRequestInitiated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerNotifyPermissionRequestInitiated, _err)
 	}
@@ -1049,7 +1049,7 @@ func (p *MediaProjectionManagerProxy) NotifyPermissionRequestDisplayed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerNotifyPermissionRequestDisplayed, TransactionIMediaProjectionManagerNotifyPermissionRequestDisplayed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerNotifyPermissionRequestDisplayed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerNotifyPermissionRequestDisplayed, _err)
 	}
@@ -1093,7 +1093,7 @@ func (p *MediaProjectionManagerProxy) NotifyPermissionRequestCancelled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerNotifyPermissionRequestCancelled, TransactionIMediaProjectionManagerNotifyPermissionRequestCancelled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerNotifyPermissionRequestCancelled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerNotifyPermissionRequestCancelled, _err)
 	}
@@ -1137,7 +1137,7 @@ func (p *MediaProjectionManagerProxy) NotifyAppSelectorDisplayed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerNotifyAppSelectorDisplayed, TransactionIMediaProjectionManagerNotifyAppSelectorDisplayed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerNotifyAppSelectorDisplayed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerNotifyAppSelectorDisplayed, _err)
 	}
@@ -1191,7 +1191,7 @@ func (p *MediaProjectionManagerProxy) NotifyWindowingModeChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerNotifyWindowingModeChanged, TransactionIMediaProjectionManagerNotifyWindowingModeChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerNotifyWindowingModeChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerNotifyWindowingModeChanged, _err)
 	}

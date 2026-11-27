@@ -103,7 +103,7 @@ func (p *TunerDemuxProxy) SetFrontendDataSource(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerDemux, MethodITunerDemuxSetFrontendDataSource, TransactionITunerDemuxSetFrontendDataSource)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerDemux, MethodITunerDemuxSetFrontendDataSource)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerDemux, MethodITunerDemuxSetFrontendDataSource, _err)
 	}
@@ -163,7 +163,7 @@ func (p *TunerDemuxProxy) SetFrontendDataSourceById(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerDemux, MethodITunerDemuxSetFrontendDataSourceById, TransactionITunerDemuxSetFrontendDataSourceById)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerDemux, MethodITunerDemuxSetFrontendDataSourceById)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerDemux, MethodITunerDemuxSetFrontendDataSourceById, _err)
 	}
@@ -242,7 +242,7 @@ func (p *TunerDemuxProxy) OpenFilter(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerDemux, MethodITunerDemuxOpenFilter, TransactionITunerDemuxOpenFilter)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerDemux, MethodITunerDemuxOpenFilter)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITunerDemux, MethodITunerDemuxOpenFilter, _err)
 	}
@@ -298,7 +298,7 @@ func (p *TunerDemuxProxy) OpenTimeFilter(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITunerDemux)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerDemux, MethodITunerDemuxOpenTimeFilter, TransactionITunerDemuxOpenTimeFilter)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerDemux, MethodITunerDemuxOpenTimeFilter)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITunerDemux, MethodITunerDemuxOpenTimeFilter, _err)
 	}
@@ -374,7 +374,7 @@ func (p *TunerDemuxProxy) GetAvSyncHwId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerDemux, MethodITunerDemuxGetAvSyncHwId, TransactionITunerDemuxGetAvSyncHwId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerDemux, MethodITunerDemuxGetAvSyncHwId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITunerDemux, MethodITunerDemuxGetAvSyncHwId, _err)
 	}
@@ -439,7 +439,7 @@ func (p *TunerDemuxProxy) GetAvSyncTime(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerDemux, MethodITunerDemuxGetAvSyncTime, TransactionITunerDemuxGetAvSyncTime)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerDemux, MethodITunerDemuxGetAvSyncTime)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITunerDemux, MethodITunerDemuxGetAvSyncTime, _err)
 	}
@@ -517,7 +517,7 @@ func (p *TunerDemuxProxy) OpenDvr(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerDemux, MethodITunerDemuxOpenDvr, TransactionITunerDemuxOpenDvr)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerDemux, MethodITunerDemuxOpenDvr)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITunerDemux, MethodITunerDemuxOpenDvr, _err)
 	}
@@ -585,7 +585,7 @@ func (p *TunerDemuxProxy) ConnectCiCam(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerDemux, MethodITunerDemuxConnectCiCam, TransactionITunerDemuxConnectCiCam)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerDemux, MethodITunerDemuxConnectCiCam)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerDemux, MethodITunerDemuxConnectCiCam, _err)
 	}
@@ -624,7 +624,7 @@ func (p *TunerDemuxProxy) DisconnectCiCam(
 	}()
 	_data.WriteInterfaceToken(DescriptorITunerDemux)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerDemux, MethodITunerDemuxDisconnectCiCam, TransactionITunerDemuxDisconnectCiCam)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerDemux, MethodITunerDemuxDisconnectCiCam)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerDemux, MethodITunerDemuxDisconnectCiCam, _err)
 	}
@@ -663,7 +663,7 @@ func (p *TunerDemuxProxy) Close(
 	}()
 	_data.WriteInterfaceToken(DescriptorITunerDemux)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerDemux, MethodITunerDemuxClose, TransactionITunerDemuxClose)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerDemux, MethodITunerDemuxClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerDemux, MethodITunerDemuxClose, _err)
 	}

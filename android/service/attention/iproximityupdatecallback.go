@@ -67,7 +67,7 @@ func (p *ProximityUpdateCallbackProxy) OnProximityUpdate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProximityUpdateCallback, MethodIProximityUpdateCallbackOnProximityUpdate, TransactionIProximityUpdateCallbackOnProximityUpdate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProximityUpdateCallback, MethodIProximityUpdateCallbackOnProximityUpdate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProximityUpdateCallback, MethodIProximityUpdateCallbackOnProximityUpdate, _err)
 	}

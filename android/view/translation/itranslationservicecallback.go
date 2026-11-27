@@ -73,7 +73,7 @@ func (p *TranslationServiceCallbackProxy) UpdateTranslationCapability(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranslationServiceCallback, MethodITranslationServiceCallbackUpdateTranslationCapability, TransactionITranslationServiceCallbackUpdateTranslationCapability)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranslationServiceCallback, MethodITranslationServiceCallbackUpdateTranslationCapability)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranslationServiceCallback, MethodITranslationServiceCallbackUpdateTranslationCapability, _err)
 	}

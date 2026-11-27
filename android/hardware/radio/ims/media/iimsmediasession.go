@@ -99,7 +99,7 @@ func (p *ImsMediaSessionProxy) SetListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMediaSession, MethodIImsMediaSessionSetListener, TransactionIImsMediaSessionSetListener)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIImsMediaSession, MethodIImsMediaSessionSetListener, TransactionIImsMediaSessionSetListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMediaSession, MethodIImsMediaSessionSetListener, _err)
 	}
@@ -149,7 +149,7 @@ func (p *ImsMediaSessionProxy) ModifySession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMediaSession, MethodIImsMediaSessionModifySession, TransactionIImsMediaSessionModifySession)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIImsMediaSession, MethodIImsMediaSessionModifySession, TransactionIImsMediaSessionModifySession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMediaSession, MethodIImsMediaSessionModifySession, _err)
 	}
@@ -198,7 +198,7 @@ func (p *ImsMediaSessionProxy) SendDtmf(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMediaSession, MethodIImsMediaSessionSendDtmf, TransactionIImsMediaSessionSendDtmf)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIImsMediaSession, MethodIImsMediaSessionSendDtmf, TransactionIImsMediaSessionSendDtmf)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMediaSession, MethodIImsMediaSessionSendDtmf, _err)
 	}
@@ -242,7 +242,7 @@ func (p *ImsMediaSessionProxy) StartDtmf(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMediaSession, MethodIImsMediaSessionStartDtmf, TransactionIImsMediaSessionStartDtmf)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIImsMediaSession, MethodIImsMediaSessionStartDtmf, TransactionIImsMediaSessionStartDtmf)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMediaSession, MethodIImsMediaSessionStartDtmf, _err)
 	}
@@ -270,7 +270,7 @@ func (p *ImsMediaSessionProxy) StopDtmf(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsMediaSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMediaSession, MethodIImsMediaSessionStopDtmf, TransactionIImsMediaSessionStopDtmf)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIImsMediaSession, MethodIImsMediaSessionStopDtmf, TransactionIImsMediaSessionStopDtmf)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMediaSession, MethodIImsMediaSessionStopDtmf, _err)
 	}
@@ -330,7 +330,7 @@ func (p *ImsMediaSessionProxy) SendHeaderExtension(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMediaSession, MethodIImsMediaSessionSendHeaderExtension, TransactionIImsMediaSessionSendHeaderExtension)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIImsMediaSession, MethodIImsMediaSessionSendHeaderExtension, TransactionIImsMediaSessionSendHeaderExtension)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMediaSession, MethodIImsMediaSessionSendHeaderExtension, _err)
 	}
@@ -380,7 +380,7 @@ func (p *ImsMediaSessionProxy) SetMediaQualityThreshold(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMediaSession, MethodIImsMediaSessionSetMediaQualityThreshold, TransactionIImsMediaSessionSetMediaQualityThreshold)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIImsMediaSession, MethodIImsMediaSessionSetMediaQualityThreshold, TransactionIImsMediaSessionSetMediaQualityThreshold)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMediaSession, MethodIImsMediaSessionSetMediaQualityThreshold, _err)
 	}
@@ -424,7 +424,7 @@ func (p *ImsMediaSessionProxy) RequestRtpReceptionStats(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMediaSession, MethodIImsMediaSessionRequestRtpReceptionStats, TransactionIImsMediaSessionRequestRtpReceptionStats)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIImsMediaSession, MethodIImsMediaSessionRequestRtpReceptionStats, TransactionIImsMediaSessionRequestRtpReceptionStats)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMediaSession, MethodIImsMediaSessionRequestRtpReceptionStats, _err)
 	}
@@ -468,7 +468,7 @@ func (p *ImsMediaSessionProxy) AdjustDelay(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMediaSession, MethodIImsMediaSessionAdjustDelay, TransactionIImsMediaSessionAdjustDelay)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIImsMediaSession, MethodIImsMediaSessionAdjustDelay, TransactionIImsMediaSessionAdjustDelay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMediaSession, MethodIImsMediaSessionAdjustDelay, _err)
 	}

@@ -77,7 +77,7 @@ func (p *StartingWindowListenerProxy) OnTaskLaunching(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStartingWindowListener, MethodIStartingWindowListenerOnTaskLaunching, TransactionIStartingWindowListenerOnTaskLaunching)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStartingWindowListener, MethodIStartingWindowListenerOnTaskLaunching)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStartingWindowListener, MethodIStartingWindowListenerOnTaskLaunching, _err)
 	}

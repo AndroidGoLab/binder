@@ -79,7 +79,7 @@ func (p *CarrierMessagingCallbackProxy) OnFilterComplete(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnFilterComplete, TransactionICarrierMessagingCallbackOnFilterComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnFilterComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnFilterComplete, _err)
 	}
@@ -128,7 +128,7 @@ func (p *CarrierMessagingCallbackProxy) OnSendSmsComplete(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnSendSmsComplete, TransactionICarrierMessagingCallbackOnSendSmsComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnSendSmsComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnSendSmsComplete, _err)
 	}
@@ -164,7 +164,9 @@ func (p *CarrierMessagingCallbackProxy) OnSendMultipartSmsComplete(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(result)
-		{
+		if messageRefs == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(messageRefs)))
 			for _, _item := range messageRefs {
 				_data.WriteInt32(_item)
@@ -177,7 +179,9 @@ func (p *CarrierMessagingCallbackProxy) OnSendMultipartSmsComplete(
 			case 0:
 				_data.WriteInt32(result)
 			case 1:
-				{
+				if messageRefs == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(messageRefs)))
 					for _, _item := range messageRefs {
 						_data.WriteInt32(_item)
@@ -187,7 +191,7 @@ func (p *CarrierMessagingCallbackProxy) OnSendMultipartSmsComplete(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnSendMultipartSmsComplete, TransactionICarrierMessagingCallbackOnSendMultipartSmsComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnSendMultipartSmsComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnSendMultipartSmsComplete, _err)
 	}
@@ -223,11 +227,7 @@ func (p *CarrierMessagingCallbackProxy) OnSendMmsComplete(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(result)
-		if sendConfPdu == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(sendConfPdu)
-		}
+		_data.WriteByteArray(sendConfPdu)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -235,16 +235,12 @@ func (p *CarrierMessagingCallbackProxy) OnSendMmsComplete(
 			case 0:
 				_data.WriteInt32(result)
 			case 1:
-				if sendConfPdu == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(sendConfPdu)
-				}
+				_data.WriteByteArray(sendConfPdu)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnSendMmsComplete, TransactionICarrierMessagingCallbackOnSendMmsComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnSendMmsComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnSendMmsComplete, _err)
 	}
@@ -288,7 +284,7 @@ func (p *CarrierMessagingCallbackProxy) OnDownloadMmsComplete(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnDownloadMmsComplete, TransactionICarrierMessagingCallbackOnDownloadMmsComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnDownloadMmsComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnDownloadMmsComplete, _err)
 	}

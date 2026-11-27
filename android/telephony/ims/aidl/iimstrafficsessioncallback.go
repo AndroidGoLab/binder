@@ -55,7 +55,7 @@ func (p *ImsTrafficSessionCallbackProxy) OnReady(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsTrafficSessionCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsTrafficSessionCallback, MethodIImsTrafficSessionCallbackOnReady, TransactionIImsTrafficSessionCallbackOnReady)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsTrafficSessionCallback, MethodIImsTrafficSessionCallbackOnReady)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsTrafficSessionCallback, MethodIImsTrafficSessionCallbackOnReady, _err)
 	}
@@ -105,7 +105,7 @@ func (p *ImsTrafficSessionCallbackProxy) OnError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsTrafficSessionCallback, MethodIImsTrafficSessionCallbackOnError, TransactionIImsTrafficSessionCallbackOnError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsTrafficSessionCallback, MethodIImsTrafficSessionCallbackOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsTrafficSessionCallback, MethodIImsTrafficSessionCallbackOnError, _err)
 	}

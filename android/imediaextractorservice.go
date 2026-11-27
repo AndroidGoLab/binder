@@ -86,7 +86,7 @@ func (p *MediaExtractorServiceProxy) MakeExtractor(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaExtractorService, MethodIMediaExtractorServiceMakeExtractor, TransactionIMediaExtractorServiceMakeExtractor)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaExtractorService, MethodIMediaExtractorServiceMakeExtractor)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaExtractorService, MethodIMediaExtractorServiceMakeExtractor, _err)
 	}
@@ -168,7 +168,7 @@ func (p *MediaExtractorServiceProxy) MakeIDataSource(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaExtractorService, MethodIMediaExtractorServiceMakeIDataSource, TransactionIMediaExtractorServiceMakeIDataSource)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaExtractorService, MethodIMediaExtractorServiceMakeIDataSource)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaExtractorService, MethodIMediaExtractorServiceMakeIDataSource, _err)
 	}
@@ -220,7 +220,7 @@ func (p *MediaExtractorServiceProxy) GetSupportedTypes(
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaExtractorService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaExtractorService, MethodIMediaExtractorServiceGetSupportedTypes, TransactionIMediaExtractorServiceGetSupportedTypes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaExtractorService, MethodIMediaExtractorServiceGetSupportedTypes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaExtractorService, MethodIMediaExtractorServiceGetSupportedTypes, _err)
 	}

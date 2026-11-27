@@ -28,9 +28,7 @@ func (s *Dial) MarshalParcel(
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteString16(s.Address)
 	p.WriteInt32(s.Clir)
-	if s.UusInfo == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.UusInfo)))
 		for _, _item := range s.UusInfo {
 			p.WriteInt32(1)

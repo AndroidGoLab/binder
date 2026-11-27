@@ -30,7 +30,11 @@ func (s *ImsiEncryptionInfo) MarshalParcel(
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteString16(s.Mcc)
 	p.WriteString16(s.Mnc)
-	p.WriteByteArray(s.CarrierKey)
+	if s.CarrierKey == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.CarrierKey)
+	}
 	p.WriteString16(s.KeyIdentifier)
 	p.WriteInt64(s.ExpirationTime)
 	p.WritePaddedByte(s.KeyType)

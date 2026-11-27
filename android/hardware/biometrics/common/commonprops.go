@@ -24,9 +24,7 @@ func (s *CommonProps) MarshalParcel(
 	p.WriteInt32(s.SensorId)
 	p.WritePaddedByte(byte(s.SensorStrength))
 	p.WriteInt32(s.MaxEnrollmentsPerUser)
-	if s.ComponentInfo == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.ComponentInfo)))
 		for _, _item := range s.ComponentInfo {
 			p.WriteInt32(1)

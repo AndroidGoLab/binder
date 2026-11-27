@@ -73,7 +73,7 @@ func (p *DataShareReadAdapterProxy) Start(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataShareReadAdapter, MethodIDataShareReadAdapterStart, TransactionIDataShareReadAdapterStart)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataShareReadAdapter, MethodIDataShareReadAdapterStart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataShareReadAdapter, MethodIDataShareReadAdapterStart, _err)
 	}
@@ -117,7 +117,7 @@ func (p *DataShareReadAdapterProxy) Error(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataShareReadAdapter, MethodIDataShareReadAdapterError, TransactionIDataShareReadAdapterError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataShareReadAdapter, MethodIDataShareReadAdapterError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataShareReadAdapter, MethodIDataShareReadAdapterError, _err)
 	}
@@ -145,7 +145,7 @@ func (p *DataShareReadAdapterProxy) Finish(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDataShareReadAdapter)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataShareReadAdapter, MethodIDataShareReadAdapterFinish, TransactionIDataShareReadAdapterFinish)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataShareReadAdapter, MethodIDataShareReadAdapterFinish)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataShareReadAdapter, MethodIDataShareReadAdapterFinish, _err)
 	}

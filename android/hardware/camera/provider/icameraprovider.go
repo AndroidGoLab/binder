@@ -102,7 +102,7 @@ func (p *CameraProviderProxy) SetCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraProvider, MethodICameraProviderSetCallback, TransactionICameraProviderSetCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraProvider, MethodICameraProviderSetCallback, TransactionICameraProviderSetCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraProvider, MethodICameraProviderSetCallback, _err)
 	}
@@ -146,7 +146,7 @@ func (p *CameraProviderProxy) GetVendorTags(
 	}()
 	_data.WriteInterfaceToken(DescriptorICameraProvider)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraProvider, MethodICameraProviderGetVendorTags, TransactionICameraProviderGetVendorTags)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraProvider, MethodICameraProviderGetVendorTags, TransactionICameraProviderGetVendorTags)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraProvider, MethodICameraProviderGetVendorTags, _err)
 	}
@@ -208,7 +208,7 @@ func (p *CameraProviderProxy) GetCameraIdList(
 	}()
 	_data.WriteInterfaceToken(DescriptorICameraProvider)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraProvider, MethodICameraProviderGetCameraIdList, TransactionICameraProviderGetCameraIdList)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraProvider, MethodICameraProviderGetCameraIdList, TransactionICameraProviderGetCameraIdList)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraProvider, MethodICameraProviderGetCameraIdList, _err)
 	}
@@ -285,7 +285,7 @@ func (p *CameraProviderProxy) GetCameraDeviceInterface(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraProvider, MethodICameraProviderGetCameraDeviceInterface, TransactionICameraProviderGetCameraDeviceInterface)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraProvider, MethodICameraProviderGetCameraDeviceInterface, TransactionICameraProviderGetCameraDeviceInterface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraProvider, MethodICameraProviderGetCameraDeviceInterface, _err)
 	}
@@ -353,7 +353,7 @@ func (p *CameraProviderProxy) NotifyDeviceStateChange(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraProvider, MethodICameraProviderNotifyDeviceStateChange, TransactionICameraProviderNotifyDeviceStateChange)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraProvider, MethodICameraProviderNotifyDeviceStateChange, TransactionICameraProviderNotifyDeviceStateChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraProvider, MethodICameraProviderNotifyDeviceStateChange, _err)
 	}
@@ -392,7 +392,7 @@ func (p *CameraProviderProxy) GetConcurrentCameraIds(
 	}()
 	_data.WriteInterfaceToken(DescriptorICameraProvider)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraProvider, MethodICameraProviderGetConcurrentCameraIds, TransactionICameraProviderGetConcurrentCameraIds)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraProvider, MethodICameraProviderGetConcurrentCameraIds, TransactionICameraProviderGetConcurrentCameraIds)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraProvider, MethodICameraProviderGetConcurrentCameraIds, _err)
 	}
@@ -486,7 +486,7 @@ func (p *CameraProviderProxy) IsConcurrentStreamCombinationSupported(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraProvider, MethodICameraProviderIsConcurrentStreamCombinationSupported, TransactionICameraProviderIsConcurrentStreamCombinationSupported)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraProvider, MethodICameraProviderIsConcurrentStreamCombinationSupported, TransactionICameraProviderIsConcurrentStreamCombinationSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraProvider, MethodICameraProviderIsConcurrentStreamCombinationSupported, _err)
 	}
@@ -580,9 +580,7 @@ func (s *CameraProviderStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -600,9 +598,7 @@ func (s *CameraProviderStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteString16(_item)
@@ -657,9 +653,7 @@ func (s *CameraProviderStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)

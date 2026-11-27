@@ -67,7 +67,7 @@ func (p *UceListenerProxy) SetStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUceListener, MethodIUceListenerSetStatus, TransactionIUceListenerSetStatus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUceListener, MethodIUceListenerSetStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUceListener, MethodIUceListenerSetStatus, _err)
 	}

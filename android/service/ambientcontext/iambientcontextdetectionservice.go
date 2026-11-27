@@ -112,7 +112,7 @@ func (p *AmbientContextDetectionServiceProxy) StartDetection(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAmbientContextDetectionService, MethodIAmbientContextDetectionServiceStartDetection, TransactionIAmbientContextDetectionServiceStartDetection)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAmbientContextDetectionService, MethodIAmbientContextDetectionServiceStartDetection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAmbientContextDetectionService, MethodIAmbientContextDetectionServiceStartDetection, _err)
 	}
@@ -156,7 +156,7 @@ func (p *AmbientContextDetectionServiceProxy) StopDetection(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAmbientContextDetectionService, MethodIAmbientContextDetectionServiceStopDetection, TransactionIAmbientContextDetectionServiceStopDetection)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAmbientContextDetectionService, MethodIAmbientContextDetectionServiceStopDetection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAmbientContextDetectionService, MethodIAmbientContextDetectionServiceStopDetection, _err)
 	}
@@ -197,7 +197,9 @@ func (p *AmbientContextDetectionServiceProxy) QueryServiceStatus(
 		"Landroid/os/RemoteCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if eventTypes == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(eventTypes)))
 			for _, _item := range eventTypes {
 				_data.WriteInt32(_item)
@@ -213,7 +215,9 @@ func (p *AmbientContextDetectionServiceProxy) QueryServiceStatus(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if eventTypes == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(eventTypes)))
 					for _, _item := range eventTypes {
 						_data.WriteInt32(_item)
@@ -230,7 +234,7 @@ func (p *AmbientContextDetectionServiceProxy) QueryServiceStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAmbientContextDetectionService, MethodIAmbientContextDetectionServiceQueryServiceStatus, TransactionIAmbientContextDetectionServiceQueryServiceStatus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAmbientContextDetectionService, MethodIAmbientContextDetectionServiceQueryServiceStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAmbientContextDetectionService, MethodIAmbientContextDetectionServiceQueryServiceStatus, _err)
 	}

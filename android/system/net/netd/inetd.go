@@ -101,7 +101,7 @@ func (p *NetdProxy) AddInterfaceToOemNetwork(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetd, MethodINetdAddInterfaceToOemNetwork, TransactionINetdAddInterfaceToOemNetwork)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorINetd, MethodINetdAddInterfaceToOemNetwork, TransactionINetdAddInterfaceToOemNetwork)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetd, MethodINetdAddInterfaceToOemNetwork, _err)
 	}
@@ -171,7 +171,7 @@ func (p *NetdProxy) AddRouteToOemNetwork(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetd, MethodINetdAddRouteToOemNetwork, TransactionINetdAddRouteToOemNetwork)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorINetd, MethodINetdAddRouteToOemNetwork, TransactionINetdAddRouteToOemNetwork)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetd, MethodINetdAddRouteToOemNetwork, _err)
 	}
@@ -210,7 +210,7 @@ func (p *NetdProxy) CreateOemNetwork(
 	}()
 	_data.WriteInterfaceToken(DescriptorINetd)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetd, MethodINetdCreateOemNetwork, TransactionINetdCreateOemNetwork)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorINetd, MethodINetdCreateOemNetwork, TransactionINetdCreateOemNetwork)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetd, MethodINetdCreateOemNetwork, _err)
 	}
@@ -275,7 +275,7 @@ func (p *NetdProxy) DestroyOemNetwork(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetd, MethodINetdDestroyOemNetwork, TransactionINetdDestroyOemNetwork)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorINetd, MethodINetdDestroyOemNetwork, TransactionINetdDestroyOemNetwork)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetd, MethodINetdDestroyOemNetwork, _err)
 	}
@@ -335,7 +335,7 @@ func (p *NetdProxy) RemoveInterfaceFromOemNetwork(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetd, MethodINetdRemoveInterfaceFromOemNetwork, TransactionINetdRemoveInterfaceFromOemNetwork)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorINetd, MethodINetdRemoveInterfaceFromOemNetwork, TransactionINetdRemoveInterfaceFromOemNetwork)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetd, MethodINetdRemoveInterfaceFromOemNetwork, _err)
 	}
@@ -405,7 +405,7 @@ func (p *NetdProxy) RemoveRouteFromOemNetwork(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetd, MethodINetdRemoveRouteFromOemNetwork, TransactionINetdRemoveRouteFromOemNetwork)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorINetd, MethodINetdRemoveRouteFromOemNetwork, TransactionINetdRemoveRouteFromOemNetwork)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetd, MethodINetdRemoveRouteFromOemNetwork, _err)
 	}
@@ -470,7 +470,7 @@ func (p *NetdProxy) SetForwardingBetweenInterfaces(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetd, MethodINetdSetForwardingBetweenInterfaces, TransactionINetdSetForwardingBetweenInterfaces)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorINetd, MethodINetdSetForwardingBetweenInterfaces, TransactionINetdSetForwardingBetweenInterfaces)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetd, MethodINetdSetForwardingBetweenInterfaces, _err)
 	}
@@ -525,7 +525,7 @@ func (p *NetdProxy) SetIpForwardEnable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetd, MethodINetdSetIpForwardEnable, TransactionINetdSetIpForwardEnable)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorINetd, MethodINetdSetIpForwardEnable, TransactionINetdSetIpForwardEnable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetd, MethodINetdSetIpForwardEnable, _err)
 	}

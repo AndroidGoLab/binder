@@ -197,7 +197,7 @@ func (p *MediaRouterServiceProxy) RegisterClientAsUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceRegisterClientAsUser, TransactionIMediaRouterServiceRegisterClientAsUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceRegisterClientAsUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceRegisterClientAsUser, _err)
 	}
@@ -265,7 +265,7 @@ func (p *MediaRouterServiceProxy) UnregisterClient(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceUnregisterClient, TransactionIMediaRouterServiceUnregisterClient)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceUnregisterClient)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceUnregisterClient, _err)
 	}
@@ -338,7 +338,7 @@ func (p *MediaRouterServiceProxy) RegisterClientGroupId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceRegisterClientGroupId, TransactionIMediaRouterServiceRegisterClientGroupId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceRegisterClientGroupId)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceRegisterClientGroupId, _err)
 	}
@@ -406,7 +406,7 @@ func (p *MediaRouterServiceProxy) GetState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceGetState, TransactionIMediaRouterServiceGetState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceGetState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceGetState, _err)
 	}
@@ -484,7 +484,7 @@ func (p *MediaRouterServiceProxy) IsPlaybackActive(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceIsPlaybackActive, TransactionIMediaRouterServiceIsPlaybackActive)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceIsPlaybackActive)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceIsPlaybackActive, _err)
 	}
@@ -562,7 +562,7 @@ func (p *MediaRouterServiceProxy) SetBluetoothA2dpOn(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetBluetoothA2dpOn, TransactionIMediaRouterServiceSetBluetoothA2dpOn)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetBluetoothA2dpOn)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceSetBluetoothA2dpOn, _err)
 	}
@@ -640,7 +640,7 @@ func (p *MediaRouterServiceProxy) SetDiscoveryRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetDiscoveryRequest, TransactionIMediaRouterServiceSetDiscoveryRequest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetDiscoveryRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceSetDiscoveryRequest, _err)
 	}
@@ -718,7 +718,7 @@ func (p *MediaRouterServiceProxy) SetSelectedRoute(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetSelectedRoute, TransactionIMediaRouterServiceSetSelectedRoute)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetSelectedRoute)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceSetSelectedRoute, _err)
 	}
@@ -796,7 +796,7 @@ func (p *MediaRouterServiceProxy) RequestSetVolume(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceRequestSetVolume, TransactionIMediaRouterServiceRequestSetVolume)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceRequestSetVolume)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceRequestSetVolume, _err)
 	}
@@ -874,7 +874,7 @@ func (p *MediaRouterServiceProxy) RequestUpdateVolume(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceRequestUpdateVolume, TransactionIMediaRouterServiceRequestUpdateVolume)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceRequestUpdateVolume)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceRequestUpdateVolume, _err)
 	}
@@ -922,7 +922,7 @@ func (p *MediaRouterServiceProxy) GetSystemRoutes(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceGetSystemRoutes, TransactionIMediaRouterServiceGetSystemRoutes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceGetSystemRoutes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceGetSystemRoutes, _err)
 	}
@@ -989,7 +989,7 @@ func (p *MediaRouterServiceProxy) GetSystemSessionInfo(
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceGetSystemSessionInfo, TransactionIMediaRouterServiceGetSystemSessionInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceGetSystemSessionInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceGetSystemSessionInfo, _err)
 	}
@@ -1067,7 +1067,7 @@ func (p *MediaRouterServiceProxy) RegisterRouter2(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceRegisterRouter2, TransactionIMediaRouterServiceRegisterRouter2)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceRegisterRouter2)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceRegisterRouter2, _err)
 	}
@@ -1135,7 +1135,7 @@ func (p *MediaRouterServiceProxy) UnregisterRouter2(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceUnregisterRouter2, TransactionIMediaRouterServiceUnregisterRouter2)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceUnregisterRouter2)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceUnregisterRouter2, _err)
 	}
@@ -1208,7 +1208,7 @@ func (p *MediaRouterServiceProxy) UpdateScanningStateWithRouter2(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceUpdateScanningStateWithRouter2, TransactionIMediaRouterServiceUpdateScanningStateWithRouter2)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceUpdateScanningStateWithRouter2)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceUpdateScanningStateWithRouter2, _err)
 	}
@@ -1287,7 +1287,7 @@ func (p *MediaRouterServiceProxy) SetDiscoveryRequestWithRouter2(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetDiscoveryRequestWithRouter2, TransactionIMediaRouterServiceSetDiscoveryRequestWithRouter2)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetDiscoveryRequestWithRouter2)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceSetDiscoveryRequestWithRouter2, _err)
 	}
@@ -1374,7 +1374,7 @@ func (p *MediaRouterServiceProxy) SetRouteListingPreference(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetRouteListingPreference, TransactionIMediaRouterServiceSetRouteListingPreference)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetRouteListingPreference)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceSetRouteListingPreference, _err)
 	}
@@ -1458,7 +1458,7 @@ func (p *MediaRouterServiceProxy) SetRouteVolumeWithRouter2(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetRouteVolumeWithRouter2, TransactionIMediaRouterServiceSetRouteVolumeWithRouter2)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetRouteVolumeWithRouter2)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceSetRouteVolumeWithRouter2, _err)
 	}
@@ -1593,7 +1593,7 @@ func (p *MediaRouterServiceProxy) RequestCreateSessionWithRouter2(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceRequestCreateSessionWithRouter2, TransactionIMediaRouterServiceRequestCreateSessionWithRouter2)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceRequestCreateSessionWithRouter2)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceRequestCreateSessionWithRouter2, _err)
 	}
@@ -1677,7 +1677,7 @@ func (p *MediaRouterServiceProxy) SelectRouteWithRouter2(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceSelectRouteWithRouter2, TransactionIMediaRouterServiceSelectRouteWithRouter2)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceSelectRouteWithRouter2)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceSelectRouteWithRouter2, _err)
 	}
@@ -1761,7 +1761,7 @@ func (p *MediaRouterServiceProxy) DeselectRouteWithRouter2(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceDeselectRouteWithRouter2, TransactionIMediaRouterServiceDeselectRouteWithRouter2)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceDeselectRouteWithRouter2)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceDeselectRouteWithRouter2, _err)
 	}
@@ -1845,7 +1845,7 @@ func (p *MediaRouterServiceProxy) TransferToRouteWithRouter2(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceTransferToRouteWithRouter2, TransactionIMediaRouterServiceTransferToRouteWithRouter2)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceTransferToRouteWithRouter2)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceTransferToRouteWithRouter2, _err)
 	}
@@ -1923,7 +1923,7 @@ func (p *MediaRouterServiceProxy) SetSessionVolumeWithRouter2(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetSessionVolumeWithRouter2, TransactionIMediaRouterServiceSetSessionVolumeWithRouter2)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetSessionVolumeWithRouter2)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceSetSessionVolumeWithRouter2, _err)
 	}
@@ -1996,7 +1996,7 @@ func (p *MediaRouterServiceProxy) ReleaseSessionWithRouter2(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceReleaseSessionWithRouter2, TransactionIMediaRouterServiceReleaseSessionWithRouter2)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceReleaseSessionWithRouter2)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceReleaseSessionWithRouter2, _err)
 	}
@@ -2064,7 +2064,7 @@ func (p *MediaRouterServiceProxy) GetRemoteSessions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceGetRemoteSessions, TransactionIMediaRouterServiceGetRemoteSessions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceGetRemoteSessions)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceGetRemoteSessions, _err)
 	}
@@ -2147,7 +2147,7 @@ func (p *MediaRouterServiceProxy) GetSystemSessionInfoForPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceGetSystemSessionInfoForPackage, TransactionIMediaRouterServiceGetSystemSessionInfoForPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceGetSystemSessionInfoForPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceGetSystemSessionInfoForPackage, _err)
 	}
@@ -2225,7 +2225,7 @@ func (p *MediaRouterServiceProxy) RegisterManager(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceRegisterManager, TransactionIMediaRouterServiceRegisterManager)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceRegisterManager)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceRegisterManager, _err)
 	}
@@ -2314,7 +2314,7 @@ func (p *MediaRouterServiceProxy) RegisterProxyRouter(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceRegisterProxyRouter, TransactionIMediaRouterServiceRegisterProxyRouter)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceRegisterProxyRouter)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceRegisterProxyRouter, _err)
 	}
@@ -2382,7 +2382,7 @@ func (p *MediaRouterServiceProxy) UnregisterManager(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceUnregisterManager, TransactionIMediaRouterServiceUnregisterManager)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceUnregisterManager)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceUnregisterManager, _err)
 	}
@@ -2471,7 +2471,7 @@ func (p *MediaRouterServiceProxy) SetRouteVolumeWithManager(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetRouteVolumeWithManager, TransactionIMediaRouterServiceSetRouteVolumeWithManager)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetRouteVolumeWithManager)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceSetRouteVolumeWithManager, _err)
 	}
@@ -2544,7 +2544,7 @@ func (p *MediaRouterServiceProxy) UpdateScanningState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceUpdateScanningState, TransactionIMediaRouterServiceUpdateScanningState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceUpdateScanningState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceUpdateScanningState, _err)
 	}
@@ -2663,7 +2663,7 @@ func (p *MediaRouterServiceProxy) RequestCreateSessionWithManager(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceRequestCreateSessionWithManager, TransactionIMediaRouterServiceRequestCreateSessionWithManager)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceRequestCreateSessionWithManager)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceRequestCreateSessionWithManager, _err)
 	}
@@ -2752,7 +2752,7 @@ func (p *MediaRouterServiceProxy) SelectRouteWithManager(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceSelectRouteWithManager, TransactionIMediaRouterServiceSelectRouteWithManager)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceSelectRouteWithManager)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceSelectRouteWithManager, _err)
 	}
@@ -2841,7 +2841,7 @@ func (p *MediaRouterServiceProxy) DeselectRouteWithManager(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceDeselectRouteWithManager, TransactionIMediaRouterServiceDeselectRouteWithManager)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceDeselectRouteWithManager)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceDeselectRouteWithManager, _err)
 	}
@@ -2946,7 +2946,7 @@ func (p *MediaRouterServiceProxy) TransferToRouteWithManager(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceTransferToRouteWithManager, TransactionIMediaRouterServiceTransferToRouteWithManager)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceTransferToRouteWithManager)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceTransferToRouteWithManager, _err)
 	}
@@ -3029,7 +3029,7 @@ func (p *MediaRouterServiceProxy) SetSessionVolumeWithManager(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetSessionVolumeWithManager, TransactionIMediaRouterServiceSetSessionVolumeWithManager)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetSessionVolumeWithManager)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceSetSessionVolumeWithManager, _err)
 	}
@@ -3107,7 +3107,7 @@ func (p *MediaRouterServiceProxy) ReleaseSessionWithManager(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceReleaseSessionWithManager, TransactionIMediaRouterServiceReleaseSessionWithManager)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceReleaseSessionWithManager)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceReleaseSessionWithManager, _err)
 	}
@@ -3167,7 +3167,7 @@ func (p *MediaRouterServiceProxy) ShowMediaOutputSwitcher(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouterService, MethodIMediaRouterServiceShowMediaOutputSwitcher, TransactionIMediaRouterServiceShowMediaOutputSwitcher)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceShowMediaOutputSwitcher)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterService, MethodIMediaRouterServiceShowMediaOutputSwitcher, _err)
 	}

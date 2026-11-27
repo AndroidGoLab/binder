@@ -70,7 +70,7 @@ func (p *SpatializerCallbackProxy) DispatchSpatializerEnabledChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISpatializerCallback, MethodISpatializerCallbackDispatchSpatializerEnabledChanged, TransactionISpatializerCallbackDispatchSpatializerEnabledChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializerCallback, MethodISpatializerCallbackDispatchSpatializerEnabledChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializerCallback, MethodISpatializerCallbackDispatchSpatializerEnabledChanged, _err)
 	}
@@ -114,7 +114,7 @@ func (p *SpatializerCallbackProxy) DispatchSpatializerAvailableChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISpatializerCallback, MethodISpatializerCallbackDispatchSpatializerAvailableChanged, TransactionISpatializerCallbackDispatchSpatializerAvailableChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializerCallback, MethodISpatializerCallbackDispatchSpatializerAvailableChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializerCallback, MethodISpatializerCallbackDispatchSpatializerAvailableChanged, _err)
 	}

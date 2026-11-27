@@ -54,7 +54,7 @@ func (p *WallpaperManagerCallbackProxy) OnWallpaperChanged(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWallpaperManagerCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperManagerCallback, MethodIWallpaperManagerCallbackOnWallpaperChanged, TransactionIWallpaperManagerCallbackOnWallpaperChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperManagerCallback, MethodIWallpaperManagerCallbackOnWallpaperChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperManagerCallback, MethodIWallpaperManagerCallbackOnWallpaperChanged, _err)
 	}
@@ -114,7 +114,7 @@ func (p *WallpaperManagerCallbackProxy) OnWallpaperColorsChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperManagerCallback, MethodIWallpaperManagerCallbackOnWallpaperColorsChanged, TransactionIWallpaperManagerCallbackOnWallpaperColorsChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperManagerCallback, MethodIWallpaperManagerCallbackOnWallpaperColorsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperManagerCallback, MethodIWallpaperManagerCallbackOnWallpaperColorsChanged, _err)
 	}

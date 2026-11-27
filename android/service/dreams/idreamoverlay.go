@@ -75,7 +75,7 @@ func (p *DreamOverlayProxy) GetClient(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDreamOverlay, MethodIDreamOverlayGetClient, TransactionIDreamOverlayGetClient)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamOverlay, MethodIDreamOverlayGetClient)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamOverlay, MethodIDreamOverlayGetClient, _err)
 	}

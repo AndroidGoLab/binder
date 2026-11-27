@@ -72,7 +72,7 @@ func (p *StorageLoadingProgressListenerProxy) OnStorageLoadingProgressChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageLoadingProgressListener, MethodIStorageLoadingProgressListenerOnStorageLoadingProgressChanged, TransactionIStorageLoadingProgressListenerOnStorageLoadingProgressChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageLoadingProgressListener, MethodIStorageLoadingProgressListenerOnStorageLoadingProgressChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageLoadingProgressListener, MethodIStorageLoadingProgressListenerOnStorageLoadingProgressChanged, _err)
 	}

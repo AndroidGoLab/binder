@@ -70,7 +70,7 @@ func (p *SelectBackupTransportCallbackProxy) OnSuccess(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISelectBackupTransportCallback, MethodISelectBackupTransportCallbackOnSuccess, TransactionISelectBackupTransportCallbackOnSuccess)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISelectBackupTransportCallback, MethodISelectBackupTransportCallbackOnSuccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISelectBackupTransportCallback, MethodISelectBackupTransportCallbackOnSuccess, _err)
 	}
@@ -114,7 +114,7 @@ func (p *SelectBackupTransportCallbackProxy) OnFailure(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISelectBackupTransportCallback, MethodISelectBackupTransportCallbackOnFailure, TransactionISelectBackupTransportCallbackOnFailure)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISelectBackupTransportCallback, MethodISelectBackupTransportCallbackOnFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISelectBackupTransportCallback, MethodISelectBackupTransportCallbackOnFailure, _err)
 	}

@@ -67,7 +67,7 @@ func (p *ShortcutServiceProxy) NotifyShortcutKeyPressed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutService, MethodIShortcutServiceNotifyShortcutKeyPressed, TransactionIShortcutServiceNotifyShortcutKeyPressed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceNotifyShortcutKeyPressed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceNotifyShortcutKeyPressed, _err)
 	}

@@ -77,7 +77,7 @@ func (p *FeatureDetailsCallbackProxy) OnSuccess(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFeatureDetailsCallback, MethodIFeatureDetailsCallbackOnSuccess, TransactionIFeatureDetailsCallbackOnSuccess)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFeatureDetailsCallback, MethodIFeatureDetailsCallbackOnSuccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFeatureDetailsCallback, MethodIFeatureDetailsCallbackOnSuccess, _err)
 	}
@@ -148,7 +148,7 @@ func (p *FeatureDetailsCallbackProxy) OnFailure(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFeatureDetailsCallback, MethodIFeatureDetailsCallbackOnFailure, TransactionIFeatureDetailsCallbackOnFailure)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFeatureDetailsCallback, MethodIFeatureDetailsCallbackOnFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFeatureDetailsCallback, MethodIFeatureDetailsCallbackOnFailure, _err)
 	}

@@ -75,7 +75,7 @@ func (p *TextServicesSessionListenerProxy) OnServiceConnected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextServicesSessionListener, MethodITextServicesSessionListenerOnServiceConnected, TransactionITextServicesSessionListenerOnServiceConnected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextServicesSessionListener, MethodITextServicesSessionListenerOnServiceConnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextServicesSessionListener, MethodITextServicesSessionListenerOnServiceConnected, _err)
 	}

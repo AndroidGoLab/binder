@@ -30,9 +30,7 @@ func (s *Capabilities) MarshalParcel(
 	if _err := s.RelaxedFloat32toFloat16PerformanceTensor.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	if s.OperandPerformance == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.OperandPerformance)))
 		for _, _item := range s.OperandPerformance {
 			p.WriteInt32(1)

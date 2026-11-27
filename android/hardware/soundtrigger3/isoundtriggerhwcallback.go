@@ -74,7 +74,7 @@ func (p *SoundTriggerHwCallbackProxy) ModelUnloaded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerHwCallback, MethodISoundTriggerHwCallbackModelUnloaded, TransactionISoundTriggerHwCallbackModelUnloaded)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISoundTriggerHwCallback, MethodISoundTriggerHwCallbackModelUnloaded, TransactionISoundTriggerHwCallbackModelUnloaded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerHwCallback, MethodISoundTriggerHwCallbackModelUnloaded, _err)
 	}
@@ -140,7 +140,7 @@ func (p *SoundTriggerHwCallbackProxy) PhraseRecognitionCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerHwCallback, MethodISoundTriggerHwCallbackPhraseRecognitionCallback, TransactionISoundTriggerHwCallbackPhraseRecognitionCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISoundTriggerHwCallback, MethodISoundTriggerHwCallbackPhraseRecognitionCallback, TransactionISoundTriggerHwCallbackPhraseRecognitionCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerHwCallback, MethodISoundTriggerHwCallbackPhraseRecognitionCallback, _err)
 	}
@@ -206,7 +206,7 @@ func (p *SoundTriggerHwCallbackProxy) RecognitionCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerHwCallback, MethodISoundTriggerHwCallbackRecognitionCallback, TransactionISoundTriggerHwCallbackRecognitionCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISoundTriggerHwCallback, MethodISoundTriggerHwCallbackRecognitionCallback, TransactionISoundTriggerHwCallbackRecognitionCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerHwCallback, MethodISoundTriggerHwCallbackRecognitionCallback, _err)
 	}

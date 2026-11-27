@@ -28,9 +28,7 @@ func (s *VehiclePropConfig) MarshalParcel(
 	p.WriteInt32(s.Prop)
 	p.WriteInt32(int32(s.Access))
 	p.WriteInt32(int32(s.ChangeMode))
-	if s.AreaConfigs == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.AreaConfigs)))
 		for _, _item := range s.AreaConfigs {
 			p.WriteInt32(1)
@@ -39,9 +37,7 @@ func (s *VehiclePropConfig) MarshalParcel(
 			}
 		}
 	}
-	if s.ConfigArray == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.ConfigArray)))
 		for _, _item := range s.ConfigArray {
 			p.WriteInt32(_item)

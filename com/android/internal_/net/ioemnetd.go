@@ -54,7 +54,7 @@ func (p *OemNetdProxy) IsAlive(
 	}()
 	_data.WriteInterfaceToken(DescriptorIOemNetd)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOemNetd, MethodIOemNetdIsAlive, TransactionIOemNetdIsAlive)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOemNetd, MethodIOemNetdIsAlive)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOemNetd, MethodIOemNetdIsAlive, _err)
 	}
@@ -122,7 +122,7 @@ func (p *OemNetdProxy) RegisterOemUnsolicitedEventListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOemNetd, MethodIOemNetdRegisterOemUnsolicitedEventListener, TransactionIOemNetdRegisterOemUnsolicitedEventListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOemNetd, MethodIOemNetdRegisterOemUnsolicitedEventListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOemNetd, MethodIOemNetdRegisterOemUnsolicitedEventListener, _err)
 	}

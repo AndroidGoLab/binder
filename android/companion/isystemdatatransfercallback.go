@@ -54,7 +54,7 @@ func (p *SystemDataTransferCallbackProxy) OnResult(
 	}()
 	_data.WriteInterfaceToken(DescriptorISystemDataTransferCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemDataTransferCallback, MethodISystemDataTransferCallbackOnResult, TransactionISystemDataTransferCallbackOnResult)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemDataTransferCallback, MethodISystemDataTransferCallbackOnResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISystemDataTransferCallback, MethodISystemDataTransferCallbackOnResult, _err)
 	}
@@ -98,7 +98,7 @@ func (p *SystemDataTransferCallbackProxy) OnError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemDataTransferCallback, MethodISystemDataTransferCallbackOnError, TransactionISystemDataTransferCallbackOnError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemDataTransferCallback, MethodISystemDataTransferCallbackOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISystemDataTransferCallback, MethodISystemDataTransferCallbackOnError, _err)
 	}

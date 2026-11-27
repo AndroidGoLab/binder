@@ -85,7 +85,7 @@ func (p *TextToSpeechCallbackProxy) OnStart(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextToSpeechCallback, MethodITextToSpeechCallbackOnStart, TransactionITextToSpeechCallbackOnStart)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechCallback, MethodITextToSpeechCallbackOnStart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechCallback, MethodITextToSpeechCallbackOnStart, _err)
 	}
@@ -129,7 +129,7 @@ func (p *TextToSpeechCallbackProxy) OnSuccess(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextToSpeechCallback, MethodITextToSpeechCallbackOnSuccess, TransactionITextToSpeechCallbackOnSuccess)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechCallback, MethodITextToSpeechCallbackOnSuccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechCallback, MethodITextToSpeechCallbackOnSuccess, _err)
 	}
@@ -178,7 +178,7 @@ func (p *TextToSpeechCallbackProxy) OnStop(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextToSpeechCallback, MethodITextToSpeechCallbackOnStop, TransactionITextToSpeechCallbackOnStop)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechCallback, MethodITextToSpeechCallbackOnStop)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechCallback, MethodITextToSpeechCallbackOnStop, _err)
 	}
@@ -227,7 +227,7 @@ func (p *TextToSpeechCallbackProxy) OnError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextToSpeechCallback, MethodITextToSpeechCallbackOnError, TransactionITextToSpeechCallbackOnError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechCallback, MethodITextToSpeechCallbackOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechCallback, MethodITextToSpeechCallbackOnError, _err)
 	}
@@ -286,7 +286,7 @@ func (p *TextToSpeechCallbackProxy) OnBeginSynthesis(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextToSpeechCallback, MethodITextToSpeechCallbackOnBeginSynthesis, TransactionITextToSpeechCallbackOnBeginSynthesis)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechCallback, MethodITextToSpeechCallbackOnBeginSynthesis)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechCallback, MethodITextToSpeechCallbackOnBeginSynthesis, _err)
 	}
@@ -322,11 +322,7 @@ func (p *TextToSpeechCallbackProxy) OnAudioAvailable(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(utteranceId)
-		if audio == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(audio)
-		}
+		_data.WriteByteArray(audio)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -334,16 +330,12 @@ func (p *TextToSpeechCallbackProxy) OnAudioAvailable(
 			case 0:
 				_data.WriteString16(utteranceId)
 			case 1:
-				if audio == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(audio)
-				}
+				_data.WriteByteArray(audio)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextToSpeechCallback, MethodITextToSpeechCallbackOnAudioAvailable, TransactionITextToSpeechCallbackOnAudioAvailable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechCallback, MethodITextToSpeechCallbackOnAudioAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechCallback, MethodITextToSpeechCallbackOnAudioAvailable, _err)
 	}
@@ -402,7 +394,7 @@ func (p *TextToSpeechCallbackProxy) OnRangeStart(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextToSpeechCallback, MethodITextToSpeechCallbackOnRangeStart, TransactionITextToSpeechCallbackOnRangeStart)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechCallback, MethodITextToSpeechCallbackOnRangeStart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechCallback, MethodITextToSpeechCallbackOnRangeStart, _err)
 	}

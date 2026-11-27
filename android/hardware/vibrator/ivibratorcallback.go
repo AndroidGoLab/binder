@@ -51,7 +51,7 @@ func (p *VibratorCallbackProxy) OnComplete(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVibratorCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibratorCallback, MethodIVibratorCallbackOnComplete, TransactionIVibratorCallbackOnComplete)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVibratorCallback, MethodIVibratorCallbackOnComplete, TransactionIVibratorCallbackOnComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVibratorCallback, MethodIVibratorCallbackOnComplete, _err)
 	}

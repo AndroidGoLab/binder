@@ -81,7 +81,7 @@ func (p *NetworkServiceCallbackProxy) OnRequestNetworkRegistrationInfoComplete(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkServiceCallback, MethodINetworkServiceCallbackOnRequestNetworkRegistrationInfoComplete, TransactionINetworkServiceCallbackOnRequestNetworkRegistrationInfoComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkServiceCallback, MethodINetworkServiceCallbackOnRequestNetworkRegistrationInfoComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkServiceCallback, MethodINetworkServiceCallbackOnRequestNetworkRegistrationInfoComplete, _err)
 	}
@@ -109,7 +109,7 @@ func (p *NetworkServiceCallbackProxy) OnNetworkStateChanged(
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkServiceCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkServiceCallback, MethodINetworkServiceCallbackOnNetworkStateChanged, TransactionINetworkServiceCallbackOnNetworkStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkServiceCallback, MethodINetworkServiceCallbackOnNetworkStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkServiceCallback, MethodINetworkServiceCallbackOnNetworkStateChanged, _err)
 	}

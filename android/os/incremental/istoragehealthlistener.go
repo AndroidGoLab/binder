@@ -79,7 +79,7 @@ func (p *StorageHealthListenerProxy) OnHealthStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageHealthListener, MethodIStorageHealthListenerOnHealthStatus, TransactionIStorageHealthListenerOnHealthStatus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageHealthListener, MethodIStorageHealthListenerOnHealthStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageHealthListener, MethodIStorageHealthListenerOnHealthStatus, _err)
 	}

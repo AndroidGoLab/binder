@@ -75,7 +75,7 @@ func (p *RemoteMemoryIntArrayProxy) PeekInstance(
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteMemoryIntArray)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArrayPeekInstance, TransactionIRemoteMemoryIntArrayPeekInstance)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArrayPeekInstance)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArrayPeekInstance, _err)
 	}
@@ -140,7 +140,7 @@ func (p *RemoteMemoryIntArrayProxy) Create(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArrayCreate, TransactionIRemoteMemoryIntArrayCreate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArrayCreate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArrayCreate, _err)
 	}
@@ -179,7 +179,7 @@ func (p *RemoteMemoryIntArrayProxy) IsWritable(
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteMemoryIntArray)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArrayIsWritable, TransactionIRemoteMemoryIntArrayIsWritable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArrayIsWritable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArrayIsWritable, _err)
 	}
@@ -239,7 +239,7 @@ func (p *RemoteMemoryIntArrayProxy) Get(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArrayGet, TransactionIRemoteMemoryIntArrayGet)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArrayGet)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArrayGet, _err)
 	}
@@ -304,7 +304,7 @@ func (p *RemoteMemoryIntArrayProxy) Set(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArraySet, TransactionIRemoteMemoryIntArraySet)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArraySet)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArraySet, _err)
 	}
@@ -343,7 +343,7 @@ func (p *RemoteMemoryIntArrayProxy) Size(
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteMemoryIntArray)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArraySize, TransactionIRemoteMemoryIntArraySize)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArraySize)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArraySize, _err)
 	}
@@ -387,7 +387,7 @@ func (p *RemoteMemoryIntArrayProxy) Close(
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteMemoryIntArray)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArrayClose, TransactionIRemoteMemoryIntArrayClose)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArrayClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArrayClose, _err)
 	}
@@ -426,7 +426,7 @@ func (p *RemoteMemoryIntArrayProxy) IsClosed(
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteMemoryIntArray)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArrayIsClosed, TransactionIRemoteMemoryIntArrayIsClosed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArrayIsClosed)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArrayIsClosed, _err)
 	}
@@ -492,7 +492,7 @@ func (p *RemoteMemoryIntArrayProxy) AccessLastElementInRemoteProcess(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArrayAccessLastElementInRemoteProcess, TransactionIRemoteMemoryIntArrayAccessLastElementInRemoteProcess)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArrayAccessLastElementInRemoteProcess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArrayAccessLastElementInRemoteProcess, _err)
 	}

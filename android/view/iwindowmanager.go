@@ -538,7 +538,7 @@ func (p *WindowManagerProxy) StartViewServer(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerStartViewServer, TransactionIWindowManagerStartViewServer)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerStartViewServer)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerStartViewServer, _err)
 	}
@@ -582,7 +582,7 @@ func (p *WindowManagerProxy) StopViewServer(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerStopViewServer, TransactionIWindowManagerStopViewServer)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerStopViewServer)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerStopViewServer, _err)
 	}
@@ -626,7 +626,7 @@ func (p *WindowManagerProxy) IsViewServerRunning(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerIsViewServerRunning, TransactionIWindowManagerIsViewServerRunning)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerIsViewServerRunning)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerIsViewServerRunning, _err)
 	}
@@ -694,7 +694,7 @@ func (p *WindowManagerProxy) OpenSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerOpenSession, TransactionIWindowManagerOpenSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerOpenSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerOpenSession, _err)
 	}
@@ -753,20 +753,25 @@ func (p *WindowManagerProxy) GetInitialDisplaySize(
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerGetInitialDisplaySize)
 	_compiledDescs := []string{
 		"I",
+		"Landroid/graphics/Point;",
 	}
+	_sent1 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent1 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(displayId)
+			case 1:
+				_sent1 = true
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerGetInitialDisplaySize, TransactionIWindowManagerGetInitialDisplaySize)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerGetInitialDisplaySize)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerGetInitialDisplaySize, _err)
 	}
@@ -790,14 +795,16 @@ func (p *WindowManagerProxy) GetInitialDisplaySize(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _err
-		}
-		if _nullInd != 0 {
-			if _err = (*size).UnmarshalParcel(_reply); _err != nil {
+	if _sent1 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _err
+			}
+			if _nullInd != 0 {
+				if _err = (*size).UnmarshalParcel(_reply); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -823,20 +830,25 @@ func (p *WindowManagerProxy) GetBaseDisplaySize(
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerGetBaseDisplaySize)
 	_compiledDescs := []string{
 		"I",
+		"Landroid/graphics/Point;",
 	}
+	_sent1 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent1 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(displayId)
+			case 1:
+				_sent1 = true
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerGetBaseDisplaySize, TransactionIWindowManagerGetBaseDisplaySize)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerGetBaseDisplaySize)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerGetBaseDisplaySize, _err)
 	}
@@ -860,14 +872,16 @@ func (p *WindowManagerProxy) GetBaseDisplaySize(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _err
-		}
-		if _nullInd != 0 {
-			if _err = (*size).UnmarshalParcel(_reply); _err != nil {
+	if _sent1 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _err
+			}
+			if _nullInd != 0 {
+				if _err = (*size).UnmarshalParcel(_reply); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -912,7 +926,7 @@ func (p *WindowManagerProxy) SetForcedDisplaySize(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerSetForcedDisplaySize, TransactionIWindowManagerSetForcedDisplaySize)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerSetForcedDisplaySize)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerSetForcedDisplaySize, _err)
 	}
@@ -967,7 +981,7 @@ func (p *WindowManagerProxy) ClearForcedDisplaySize(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerClearForcedDisplaySize, TransactionIWindowManagerClearForcedDisplaySize)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerClearForcedDisplaySize)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerClearForcedDisplaySize, _err)
 	}
@@ -1022,7 +1036,7 @@ func (p *WindowManagerProxy) GetInitialDisplayDensity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerGetInitialDisplayDensity, TransactionIWindowManagerGetInitialDisplayDensity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerGetInitialDisplayDensity)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerGetInitialDisplayDensity, _err)
 	}
@@ -1082,7 +1096,7 @@ func (p *WindowManagerProxy) GetBaseDisplayDensity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerGetBaseDisplayDensity, TransactionIWindowManagerGetBaseDisplayDensity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerGetBaseDisplayDensity)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerGetBaseDisplayDensity, _err)
 	}
@@ -1142,7 +1156,7 @@ func (p *WindowManagerProxy) GetDisplayIdByUniqueId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerGetDisplayIdByUniqueId, TransactionIWindowManagerGetDisplayIdByUniqueId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerGetDisplayIdByUniqueId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerGetDisplayIdByUniqueId, _err)
 	}
@@ -1212,7 +1226,7 @@ func (p *WindowManagerProxy) SetForcedDisplayDensityForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerSetForcedDisplayDensityForUser, TransactionIWindowManagerSetForcedDisplayDensityForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerSetForcedDisplayDensityForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerSetForcedDisplayDensityForUser, _err)
 	}
@@ -1272,7 +1286,7 @@ func (p *WindowManagerProxy) ClearForcedDisplayDensityForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerClearForcedDisplayDensityForUser, TransactionIWindowManagerClearForcedDisplayDensityForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerClearForcedDisplayDensityForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerClearForcedDisplayDensityForUser, _err)
 	}
@@ -1332,7 +1346,7 @@ func (p *WindowManagerProxy) SetForcedDisplayScalingMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerSetForcedDisplayScalingMode, TransactionIWindowManagerSetForcedDisplayScalingMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerSetForcedDisplayScalingMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerSetForcedDisplayScalingMode, _err)
 	}
@@ -1387,7 +1401,7 @@ func (p *WindowManagerProxy) SetEventDispatching(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerSetEventDispatching, TransactionIWindowManagerSetEventDispatching)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerSetEventDispatching)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerSetEventDispatching, _err)
 	}
@@ -1450,7 +1464,7 @@ func (p *WindowManagerProxy) IsWindowToken(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerIsWindowToken, TransactionIWindowManagerIsWindowToken)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerIsWindowToken)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerIsWindowToken, _err)
 	}
@@ -1544,7 +1558,7 @@ func (p *WindowManagerProxy) AddWindowToken(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerAddWindowToken, TransactionIWindowManagerAddWindowToken)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerAddWindowToken)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerAddWindowToken, _err)
 	}
@@ -1617,7 +1631,7 @@ func (p *WindowManagerProxy) RemoveWindowToken(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerRemoveWindowToken, TransactionIWindowManagerRemoveWindowToken)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerRemoveWindowToken)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerRemoveWindowToken, _err)
 	}
@@ -1685,7 +1699,7 @@ func (p *WindowManagerProxy) SetDisplayChangeWindowController(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerSetDisplayChangeWindowController, TransactionIWindowManagerSetDisplayChangeWindowController)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerSetDisplayChangeWindowController)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerSetDisplayChangeWindowController, _err)
 	}
@@ -1763,7 +1777,7 @@ func (p *WindowManagerProxy) AddShellRoot(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerAddShellRoot, TransactionIWindowManagerAddShellRoot)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerAddShellRoot)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerAddShellRoot, _err)
 	}
@@ -1851,7 +1865,7 @@ func (p *WindowManagerProxy) SetShellRootAccessibilityWindow(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerSetShellRootAccessibilityWindow, TransactionIWindowManagerSetShellRootAccessibilityWindow)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerSetShellRootAccessibilityWindow)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerSetShellRootAccessibilityWindow, _err)
 	}
@@ -1938,7 +1952,7 @@ func (p *WindowManagerProxy) OverridePendingAppTransitionMultiThumbFuture(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerOverridePendingAppTransitionMultiThumbFuture, TransactionIWindowManagerOverridePendingAppTransitionMultiThumbFuture)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerOverridePendingAppTransitionMultiThumbFuture)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerOverridePendingAppTransitionMultiThumbFuture, _err)
 	}
@@ -2009,7 +2023,7 @@ func (p *WindowManagerProxy) OverridePendingAppTransitionRemote(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerOverridePendingAppTransitionRemote, TransactionIWindowManagerOverridePendingAppTransitionRemote)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerOverridePendingAppTransitionRemote)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerOverridePendingAppTransitionRemote, _err)
 	}
@@ -2048,7 +2062,7 @@ func (p *WindowManagerProxy) EndProlongedAnimations(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerEndProlongedAnimations, TransactionIWindowManagerEndProlongedAnimations)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerEndProlongedAnimations)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerEndProlongedAnimations, _err)
 	}
@@ -2108,7 +2122,7 @@ func (p *WindowManagerProxy) StartFreezingScreen(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerStartFreezingScreen, TransactionIWindowManagerStartFreezingScreen)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerStartFreezingScreen)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerStartFreezingScreen, _err)
 	}
@@ -2147,7 +2161,7 @@ func (p *WindowManagerProxy) StopFreezingScreen(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerStopFreezingScreen, TransactionIWindowManagerStopFreezingScreen)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerStopFreezingScreen)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerStopFreezingScreen, _err)
 	}
@@ -2220,7 +2234,7 @@ func (p *WindowManagerProxy) DisableKeyguard(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerDisableKeyguard, TransactionIWindowManagerDisableKeyguard)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerDisableKeyguard)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerDisableKeyguard, _err)
 	}
@@ -2293,7 +2307,7 @@ func (p *WindowManagerProxy) ReenableKeyguard(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerReenableKeyguard, TransactionIWindowManagerReenableKeyguard)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerReenableKeyguard)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerReenableKeyguard, _err)
 	}
@@ -2361,7 +2375,7 @@ func (p *WindowManagerProxy) ExitKeyguardSecurely(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerExitKeyguardSecurely, TransactionIWindowManagerExitKeyguardSecurely)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerExitKeyguardSecurely)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerExitKeyguardSecurely, _err)
 	}
@@ -2405,7 +2419,7 @@ func (p *WindowManagerProxy) IsKeyguardLocked(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerIsKeyguardLocked, TransactionIWindowManagerIsKeyguardLocked)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerIsKeyguardLocked)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerIsKeyguardLocked, _err)
 	}
@@ -2465,7 +2479,7 @@ func (p *WindowManagerProxy) IsKeyguardSecure(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerIsKeyguardSecure, TransactionIWindowManagerIsKeyguardSecure)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerIsKeyguardSecure)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerIsKeyguardSecure, _err)
 	}
@@ -2538,7 +2552,7 @@ func (p *WindowManagerProxy) DismissKeyguard(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerDismissKeyguard, TransactionIWindowManagerDismissKeyguard)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerDismissKeyguard)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerDismissKeyguard, _err)
 	}
@@ -2606,7 +2620,7 @@ func (p *WindowManagerProxy) AddKeyguardLockedStateListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerAddKeyguardLockedStateListener, TransactionIWindowManagerAddKeyguardLockedStateListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerAddKeyguardLockedStateListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerAddKeyguardLockedStateListener, _err)
 	}
@@ -2674,7 +2688,7 @@ func (p *WindowManagerProxy) RemoveKeyguardLockedStateListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerRemoveKeyguardLockedStateListener, TransactionIWindowManagerRemoveKeyguardLockedStateListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerRemoveKeyguardLockedStateListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerRemoveKeyguardLockedStateListener, _err)
 	}
@@ -2734,7 +2748,7 @@ func (p *WindowManagerProxy) SetSwitchingUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerSetSwitchingUser, TransactionIWindowManagerSetSwitchingUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerSetSwitchingUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerSetSwitchingUser, _err)
 	}
@@ -2789,7 +2803,7 @@ func (p *WindowManagerProxy) CloseSystemDialogs(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerCloseSystemDialogs, TransactionIWindowManagerCloseSystemDialogs)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerCloseSystemDialogs)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerCloseSystemDialogs, _err)
 	}
@@ -2844,7 +2858,7 @@ func (p *WindowManagerProxy) GetAnimationScale(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerGetAnimationScale, TransactionIWindowManagerGetAnimationScale)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerGetAnimationScale)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerGetAnimationScale, _err)
 	}
@@ -2888,7 +2902,7 @@ func (p *WindowManagerProxy) GetAnimationScales(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerGetAnimationScales, TransactionIWindowManagerGetAnimationScales)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerGetAnimationScales)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerGetAnimationScales, _err)
 	}
@@ -2966,7 +2980,7 @@ func (p *WindowManagerProxy) SetAnimationScale(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerSetAnimationScale, TransactionIWindowManagerSetAnimationScale)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerSetAnimationScale)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerSetAnimationScale, _err)
 	}
@@ -3010,7 +3024,9 @@ func (p *WindowManagerProxy) SetAnimationScales(
 		"[F",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if scales == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(scales)))
 			for _, _item := range scales {
 				_data.WriteFloat32(_item)
@@ -3021,7 +3037,9 @@ func (p *WindowManagerProxy) SetAnimationScales(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if scales == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(scales)))
 					for _, _item := range scales {
 						_data.WriteFloat32(_item)
@@ -3031,7 +3049,7 @@ func (p *WindowManagerProxy) SetAnimationScales(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerSetAnimationScales, TransactionIWindowManagerSetAnimationScales)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerSetAnimationScales)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerSetAnimationScales, _err)
 	}
@@ -3070,7 +3088,7 @@ func (p *WindowManagerProxy) GetCurrentAnimatorScale(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerGetCurrentAnimatorScale, TransactionIWindowManagerGetCurrentAnimatorScale)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerGetCurrentAnimatorScale)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerGetCurrentAnimatorScale, _err)
 	}
@@ -3135,7 +3153,7 @@ func (p *WindowManagerProxy) SetInTouchMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerSetInTouchMode, TransactionIWindowManagerSetInTouchMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerSetInTouchMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerSetInTouchMode, _err)
 	}
@@ -3190,7 +3208,7 @@ func (p *WindowManagerProxy) SetInTouchModeOnAllDisplays(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerSetInTouchModeOnAllDisplays, TransactionIWindowManagerSetInTouchModeOnAllDisplays)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerSetInTouchModeOnAllDisplays)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerSetInTouchModeOnAllDisplays, _err)
 	}
@@ -3245,7 +3263,7 @@ func (p *WindowManagerProxy) IsInTouchMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerIsInTouchMode, TransactionIWindowManagerIsInTouchMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerIsInTouchMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerIsInTouchMode, _err)
 	}
@@ -3305,7 +3323,7 @@ func (p *WindowManagerProxy) ShowStrictModeViolation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerShowStrictModeViolation, TransactionIWindowManagerShowStrictModeViolation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerShowStrictModeViolation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerShowStrictModeViolation, _err)
 	}
@@ -3360,7 +3378,7 @@ func (p *WindowManagerProxy) SetStrictModeVisualIndicatorPreference(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerSetStrictModeVisualIndicatorPreference, TransactionIWindowManagerSetStrictModeVisualIndicatorPreference)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerSetStrictModeVisualIndicatorPreference)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerSetStrictModeVisualIndicatorPreference, _err)
 	}
@@ -3399,7 +3417,7 @@ func (p *WindowManagerProxy) RefreshScreenCaptureDisabled(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerRefreshScreenCaptureDisabled, TransactionIWindowManagerRefreshScreenCaptureDisabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerRefreshScreenCaptureDisabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerRefreshScreenCaptureDisabled, _err)
 	}
@@ -3438,7 +3456,7 @@ func (p *WindowManagerProxy) GetDefaultDisplayRotation(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerGetDefaultDisplayRotation, TransactionIWindowManagerGetDefaultDisplayRotation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerGetDefaultDisplayRotation)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerGetDefaultDisplayRotation, _err)
 	}
@@ -3511,7 +3529,7 @@ func (p *WindowManagerProxy) WatchRotation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerWatchRotation, TransactionIWindowManagerWatchRotation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerWatchRotation)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerWatchRotation, _err)
 	}
@@ -3584,7 +3602,7 @@ func (p *WindowManagerProxy) RemoveRotationWatcher(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerRemoveRotationWatcher, TransactionIWindowManagerRemoveRotationWatcher)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerRemoveRotationWatcher)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerRemoveRotationWatcher, _err)
 	}
@@ -3661,7 +3679,7 @@ func (p *WindowManagerProxy) RegisterProposedRotationListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerRegisterProposedRotationListener, TransactionIWindowManagerRegisterProposedRotationListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerRegisterProposedRotationListener)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerRegisterProposedRotationListener, _err)
 	}
@@ -3726,7 +3744,7 @@ func (p *WindowManagerProxy) GetPreferredOptionsPanelGravity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerGetPreferredOptionsPanelGravity, TransactionIWindowManagerGetPreferredOptionsPanelGravity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerGetPreferredOptionsPanelGravity)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerGetPreferredOptionsPanelGravity, _err)
 	}
@@ -3791,7 +3809,7 @@ func (p *WindowManagerProxy) FreezeRotation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerFreezeRotation, TransactionIWindowManagerFreezeRotation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerFreezeRotation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerFreezeRotation, _err)
 	}
@@ -3846,7 +3864,7 @@ func (p *WindowManagerProxy) ThawRotation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerThawRotation, TransactionIWindowManagerThawRotation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerThawRotation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerThawRotation, _err)
 	}
@@ -3885,7 +3903,7 @@ func (p *WindowManagerProxy) IsRotationFrozen(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerIsRotationFrozen, TransactionIWindowManagerIsRotationFrozen)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerIsRotationFrozen)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerIsRotationFrozen, _err)
 	}
@@ -3955,7 +3973,7 @@ func (p *WindowManagerProxy) FreezeDisplayRotation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerFreezeDisplayRotation, TransactionIWindowManagerFreezeDisplayRotation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerFreezeDisplayRotation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerFreezeDisplayRotation, _err)
 	}
@@ -4015,7 +4033,7 @@ func (p *WindowManagerProxy) ThawDisplayRotation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerThawDisplayRotation, TransactionIWindowManagerThawDisplayRotation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerThawDisplayRotation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerThawDisplayRotation, _err)
 	}
@@ -4070,7 +4088,7 @@ func (p *WindowManagerProxy) IsDisplayRotationFrozen(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerIsDisplayRotationFrozen, TransactionIWindowManagerIsDisplayRotationFrozen)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerIsDisplayRotationFrozen)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerIsDisplayRotationFrozen, _err)
 	}
@@ -4135,7 +4153,7 @@ func (p *WindowManagerProxy) SetFixedToUserRotation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerSetFixedToUserRotation, TransactionIWindowManagerSetFixedToUserRotation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerSetFixedToUserRotation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerSetFixedToUserRotation, _err)
 	}
@@ -4195,7 +4213,7 @@ func (p *WindowManagerProxy) SetIgnoreOrientationRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerSetIgnoreOrientationRequest, TransactionIWindowManagerSetIgnoreOrientationRequest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerSetIgnoreOrientationRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerSetIgnoreOrientationRequest, _err)
 	}
@@ -4234,7 +4252,7 @@ func (p *WindowManagerProxy) ScreenshotWallpaper(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerScreenshotWallpaper, TransactionIWindowManagerScreenshotWallpaper)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerScreenshotWallpaper)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerScreenshotWallpaper, _err)
 	}
@@ -4299,7 +4317,7 @@ func (p *WindowManagerProxy) MirrorWallpaperSurface(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerMirrorWallpaperSurface, TransactionIWindowManagerMirrorWallpaperSurface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerMirrorWallpaperSurface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerMirrorWallpaperSurface, _err)
 	}
@@ -4377,7 +4395,7 @@ func (p *WindowManagerProxy) RegisterWallpaperVisibilityListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerRegisterWallpaperVisibilityListener, TransactionIWindowManagerRegisterWallpaperVisibilityListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerRegisterWallpaperVisibilityListener)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerRegisterWallpaperVisibilityListener, _err)
 	}
@@ -4455,7 +4473,7 @@ func (p *WindowManagerProxy) UnregisterWallpaperVisibilityListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerUnregisterWallpaperVisibilityListener, TransactionIWindowManagerUnregisterWallpaperVisibilityListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerUnregisterWallpaperVisibilityListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerUnregisterWallpaperVisibilityListener, _err)
 	}
@@ -4528,7 +4546,7 @@ func (p *WindowManagerProxy) RegisterSystemGestureExclusionListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerRegisterSystemGestureExclusionListener, TransactionIWindowManagerRegisterSystemGestureExclusionListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerRegisterSystemGestureExclusionListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerRegisterSystemGestureExclusionListener, _err)
 	}
@@ -4601,7 +4619,7 @@ func (p *WindowManagerProxy) UnregisterSystemGestureExclusionListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerUnregisterSystemGestureExclusionListener, TransactionIWindowManagerUnregisterSystemGestureExclusionListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerUnregisterSystemGestureExclusionListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerUnregisterSystemGestureExclusionListener, _err)
 	}
@@ -4669,7 +4687,7 @@ func (p *WindowManagerProxy) RequestAssistScreenshot(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerRequestAssistScreenshot, TransactionIWindowManagerRequestAssistScreenshot)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerRequestAssistScreenshot)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerRequestAssistScreenshot, _err)
 	}
@@ -4734,7 +4752,7 @@ func (p *WindowManagerProxy) HideTransientBars(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerHideTransientBars, TransactionIWindowManagerHideTransientBars)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerHideTransientBars)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerHideTransientBars, _err)
 	}
@@ -4778,7 +4796,7 @@ func (p *WindowManagerProxy) SetRecentsVisibility(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerSetRecentsVisibility, TransactionIWindowManagerSetRecentsVisibility)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerSetRecentsVisibility)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerSetRecentsVisibility, _err)
 	}
@@ -4814,7 +4832,9 @@ func (p *WindowManagerProxy) UpdateStaticPrivacyIndicatorBounds(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
-		{
+		if staticBounds == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(staticBounds)))
 			for _, _item := range staticBounds {
 				_data.WriteInt32(1)
@@ -4830,7 +4850,9 @@ func (p *WindowManagerProxy) UpdateStaticPrivacyIndicatorBounds(
 			case 0:
 				_data.WriteInt32(displayId)
 			case 1:
-				{
+				if staticBounds == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(staticBounds)))
 					for _, _item := range staticBounds {
 						_data.WriteInt32(1)
@@ -4843,7 +4865,7 @@ func (p *WindowManagerProxy) UpdateStaticPrivacyIndicatorBounds(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerUpdateStaticPrivacyIndicatorBounds, TransactionIWindowManagerUpdateStaticPrivacyIndicatorBounds)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerUpdateStaticPrivacyIndicatorBounds)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerUpdateStaticPrivacyIndicatorBounds, _err)
 	}
@@ -4887,7 +4909,7 @@ func (p *WindowManagerProxy) SetNavBarVirtualKeyHapticFeedbackEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerSetNavBarVirtualKeyHapticFeedbackEnabled, TransactionIWindowManagerSetNavBarVirtualKeyHapticFeedbackEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerSetNavBarVirtualKeyHapticFeedbackEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerSetNavBarVirtualKeyHapticFeedbackEnabled, _err)
 	}
@@ -4942,7 +4964,7 @@ func (p *WindowManagerProxy) HasNavigationBar(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerHasNavigationBar, TransactionIWindowManagerHasNavigationBar)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerHasNavigationBar)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerHasNavigationBar, _err)
 	}
@@ -5012,7 +5034,7 @@ func (p *WindowManagerProxy) LockNow(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerLockNow, TransactionIWindowManagerLockNow)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerLockNow)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerLockNow, _err)
 	}
@@ -5056,7 +5078,7 @@ func (p *WindowManagerProxy) IsSafeModeEnabled(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerIsSafeModeEnabled, TransactionIWindowManagerIsSafeModeEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerIsSafeModeEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerIsSafeModeEnabled, _err)
 	}
@@ -5124,7 +5146,7 @@ func (p *WindowManagerProxy) ClearWindowContentFrameStats(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerClearWindowContentFrameStats, TransactionIWindowManagerClearWindowContentFrameStats)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerClearWindowContentFrameStats)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerClearWindowContentFrameStats, _err)
 	}
@@ -5197,7 +5219,7 @@ func (p *WindowManagerProxy) GetWindowContentFrameStats(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerGetWindowContentFrameStats, TransactionIWindowManagerGetWindowContentFrameStats)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerGetWindowContentFrameStats)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerGetWindowContentFrameStats, _err)
 	}
@@ -5251,7 +5273,7 @@ func (p *WindowManagerProxy) GetDockedStackSide(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerGetDockedStackSide, TransactionIWindowManagerGetDockedStackSide)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerGetDockedStackSide)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerGetDockedStackSide, _err)
 	}
@@ -5324,7 +5346,7 @@ func (p *WindowManagerProxy) RegisterPinnedTaskListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerRegisterPinnedTaskListener, TransactionIWindowManagerRegisterPinnedTaskListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerRegisterPinnedTaskListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerRegisterPinnedTaskListener, _err)
 	}
@@ -5397,7 +5419,7 @@ func (p *WindowManagerProxy) RequestAppKeyboardShortcuts(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerRequestAppKeyboardShortcuts, TransactionIWindowManagerRequestAppKeyboardShortcuts)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerRequestAppKeyboardShortcuts)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerRequestAppKeyboardShortcuts, _err)
 	}
@@ -5470,7 +5492,7 @@ func (p *WindowManagerProxy) RequestImeKeyboardShortcuts(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerRequestImeKeyboardShortcuts, TransactionIWindowManagerRequestImeKeyboardShortcuts)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerRequestImeKeyboardShortcuts)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerRequestImeKeyboardShortcuts, _err)
 	}
@@ -5521,20 +5543,25 @@ func (p *WindowManagerProxy) GetStableInsets(
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerGetStableInsets)
 	_compiledDescs := []string{
 		"I",
+		"Landroid/graphics/Rect;",
 	}
+	_sent1 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent1 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(displayId)
+			case 1:
+				_sent1 = true
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerGetStableInsets, TransactionIWindowManagerGetStableInsets)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerGetStableInsets)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerGetStableInsets, _err)
 	}
@@ -5558,14 +5585,16 @@ func (p *WindowManagerProxy) GetStableInsets(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _err
-		}
-		if _nullInd != 0 {
-			if _err = (*outInsets).UnmarshalParcel(_reply); _err != nil {
+	if _sent1 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _err
+			}
+			if _nullInd != 0 {
+				if _err = (*outInsets).UnmarshalParcel(_reply); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -5613,7 +5642,7 @@ func (p *WindowManagerProxy) RegisterShortcutKey(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerRegisterShortcutKey, TransactionIWindowManagerRegisterShortcutKey)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerRegisterShortcutKey)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerRegisterShortcutKey, _err)
 	}
@@ -5672,7 +5701,9 @@ func (p *WindowManagerProxy) CreateInputConsumer(
 		"Landroid/os/IBinder;",
 		"Ljava/lang/String;",
 		"I",
+		"Landroid/view/InputChannel;",
 	}
+	_sent3 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
@@ -5681,6 +5712,7 @@ func (p *WindowManagerProxy) CreateInputConsumer(
 		_data.WriteInt32(displayId)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent3 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
@@ -5691,11 +5723,13 @@ func (p *WindowManagerProxy) CreateInputConsumer(
 				_data.WriteString16(name)
 			case 2:
 				_data.WriteInt32(displayId)
+			case 3:
+				_sent3 = true
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerCreateInputConsumer, TransactionIWindowManagerCreateInputConsumer)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerCreateInputConsumer)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerCreateInputConsumer, _err)
 	}
@@ -5724,14 +5758,16 @@ func (p *WindowManagerProxy) CreateInputConsumer(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _err
-		}
-		if _nullInd != 0 {
-			if _err = (*inputChannel).UnmarshalParcel(_reply); _err != nil {
+	if _sent3 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _err
+			}
+			if _nullInd != 0 {
+				if _err = (*inputChannel).UnmarshalParcel(_reply); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -5779,7 +5815,7 @@ func (p *WindowManagerProxy) DestroyInputConsumer(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerDestroyInputConsumer, TransactionIWindowManagerDestroyInputConsumer)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerDestroyInputConsumer)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerDestroyInputConsumer, _err)
 	}
@@ -5828,7 +5864,7 @@ func (p *WindowManagerProxy) GetCurrentImeTouchRegion(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerGetCurrentImeTouchRegion, TransactionIWindowManagerGetCurrentImeTouchRegion)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerGetCurrentImeTouchRegion)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerGetCurrentImeTouchRegion, _err)
 	}
@@ -5901,7 +5937,7 @@ func (p *WindowManagerProxy) RegisterDisplayFoldListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerRegisterDisplayFoldListener, TransactionIWindowManagerRegisterDisplayFoldListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerRegisterDisplayFoldListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerRegisterDisplayFoldListener, _err)
 	}
@@ -5969,7 +6005,7 @@ func (p *WindowManagerProxy) UnregisterDisplayFoldListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerUnregisterDisplayFoldListener, TransactionIWindowManagerUnregisterDisplayFoldListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerUnregisterDisplayFoldListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerUnregisterDisplayFoldListener, _err)
 	}
@@ -6037,7 +6073,7 @@ func (p *WindowManagerProxy) RegisterDisplayWindowListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerRegisterDisplayWindowListener, TransactionIWindowManagerRegisterDisplayWindowListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerRegisterDisplayWindowListener)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerRegisterDisplayWindowListener, _err)
 	}
@@ -6123,7 +6159,7 @@ func (p *WindowManagerProxy) UnregisterDisplayWindowListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerUnregisterDisplayWindowListener, TransactionIWindowManagerUnregisterDisplayWindowListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerUnregisterDisplayWindowListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerUnregisterDisplayWindowListener, _err)
 	}
@@ -6167,7 +6203,7 @@ func (p *WindowManagerProxy) StartWindowTrace(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerStartWindowTrace, TransactionIWindowManagerStartWindowTrace)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerStartWindowTrace)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerStartWindowTrace, _err)
 	}
@@ -6206,7 +6242,7 @@ func (p *WindowManagerProxy) StopWindowTrace(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerStopWindowTrace, TransactionIWindowManagerStopWindowTrace)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerStopWindowTrace)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerStopWindowTrace, _err)
 	}
@@ -6245,7 +6281,7 @@ func (p *WindowManagerProxy) SaveWindowTraceToFile(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerSaveWindowTraceToFile, TransactionIWindowManagerSaveWindowTraceToFile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerSaveWindowTraceToFile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerSaveWindowTraceToFile, _err)
 	}
@@ -6284,7 +6320,7 @@ func (p *WindowManagerProxy) IsWindowTraceEnabled(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerIsWindowTraceEnabled, TransactionIWindowManagerIsWindowTraceEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerIsWindowTraceEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerIsWindowTraceEnabled, _err)
 	}
@@ -6328,7 +6364,7 @@ func (p *WindowManagerProxy) StartTransitionTrace(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerStartTransitionTrace, TransactionIWindowManagerStartTransitionTrace)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerStartTransitionTrace)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerStartTransitionTrace, _err)
 	}
@@ -6367,7 +6403,7 @@ func (p *WindowManagerProxy) StopTransitionTrace(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerStopTransitionTrace, TransactionIWindowManagerStopTransitionTrace)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerStopTransitionTrace)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerStopTransitionTrace, _err)
 	}
@@ -6406,7 +6442,7 @@ func (p *WindowManagerProxy) IsTransitionTraceEnabled(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerIsTransitionTraceEnabled, TransactionIWindowManagerIsTransitionTraceEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerIsTransitionTraceEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerIsTransitionTraceEnabled, _err)
 	}
@@ -6466,7 +6502,7 @@ func (p *WindowManagerProxy) GetWindowingMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerGetWindowingMode, TransactionIWindowManagerGetWindowingMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerGetWindowingMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerGetWindowingMode, _err)
 	}
@@ -6531,7 +6567,7 @@ func (p *WindowManagerProxy) SetWindowingMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerSetWindowingMode, TransactionIWindowManagerSetWindowingMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerSetWindowingMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerSetWindowingMode, _err)
 	}
@@ -6586,7 +6622,7 @@ func (p *WindowManagerProxy) GetRemoveContentMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerGetRemoveContentMode, TransactionIWindowManagerGetRemoveContentMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerGetRemoveContentMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerGetRemoveContentMode, _err)
 	}
@@ -6651,7 +6687,7 @@ func (p *WindowManagerProxy) SetRemoveContentMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerSetRemoveContentMode, TransactionIWindowManagerSetRemoveContentMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerSetRemoveContentMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerSetRemoveContentMode, _err)
 	}
@@ -6706,7 +6742,7 @@ func (p *WindowManagerProxy) ShouldShowWithInsecureKeyguard(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerShouldShowWithInsecureKeyguard, TransactionIWindowManagerShouldShowWithInsecureKeyguard)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerShouldShowWithInsecureKeyguard)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerShouldShowWithInsecureKeyguard, _err)
 	}
@@ -6771,7 +6807,7 @@ func (p *WindowManagerProxy) SetShouldShowWithInsecureKeyguard(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerSetShouldShowWithInsecureKeyguard, TransactionIWindowManagerSetShouldShowWithInsecureKeyguard)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerSetShouldShowWithInsecureKeyguard)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerSetShouldShowWithInsecureKeyguard, _err)
 	}
@@ -6826,7 +6862,7 @@ func (p *WindowManagerProxy) ShouldShowSystemDecors(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerShouldShowSystemDecors, TransactionIWindowManagerShouldShowSystemDecors)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerShouldShowSystemDecors)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerShouldShowSystemDecors, _err)
 	}
@@ -6891,7 +6927,7 @@ func (p *WindowManagerProxy) SetShouldShowSystemDecors(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerSetShouldShowSystemDecors, TransactionIWindowManagerSetShouldShowSystemDecors)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerSetShouldShowSystemDecors)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerSetShouldShowSystemDecors, _err)
 	}
@@ -6946,7 +6982,7 @@ func (p *WindowManagerProxy) GetDisplayImePolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerGetDisplayImePolicy, TransactionIWindowManagerGetDisplayImePolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerGetDisplayImePolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerGetDisplayImePolicy, _err)
 	}
@@ -7011,7 +7047,7 @@ func (p *WindowManagerProxy) SetDisplayImePolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerSetDisplayImePolicy, TransactionIWindowManagerSetDisplayImePolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerSetDisplayImePolicy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerSetDisplayImePolicy, _err)
 	}
@@ -7066,7 +7102,7 @@ func (p *WindowManagerProxy) SyncInputTransactions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerSyncInputTransactions, TransactionIWindowManagerSyncInputTransactions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerSyncInputTransactions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerSyncInputTransactions, _err)
 	}
@@ -7105,7 +7141,7 @@ func (p *WindowManagerProxy) IsLayerTracing(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerIsLayerTracing, TransactionIWindowManagerIsLayerTracing)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerIsLayerTracing)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerIsLayerTracing, _err)
 	}
@@ -7165,7 +7201,7 @@ func (p *WindowManagerProxy) SetLayerTracing(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerSetLayerTracing, TransactionIWindowManagerSetLayerTracing)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerSetLayerTracing)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerSetLayerTracing, _err)
 	}
@@ -7211,20 +7247,25 @@ func (p *WindowManagerProxy) MirrorDisplay(
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerMirrorDisplay)
 	_compiledDescs := []string{
 		"I",
+		"Landroid/view/SurfaceControl;",
 	}
+	_sent1 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent1 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(displayId)
+			case 1:
+				_sent1 = true
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerMirrorDisplay, TransactionIWindowManagerMirrorDisplay)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerMirrorDisplay)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerMirrorDisplay, _err)
 	}
@@ -7253,14 +7294,16 @@ func (p *WindowManagerProxy) MirrorDisplay(
 	if _err != nil {
 		return _result, _err
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*outSurfaceControl).UnmarshalParcel(_reply); _err != nil {
+	if _sent1 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*outSurfaceControl).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -7308,7 +7351,7 @@ func (p *WindowManagerProxy) SetDisplayWindowInsetsController(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerSetDisplayWindowInsetsController, TransactionIWindowManagerSetDisplayWindowInsetsController)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerSetDisplayWindowInsetsController)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerSetDisplayWindowInsetsController, _err)
 	}
@@ -7373,7 +7416,7 @@ func (p *WindowManagerProxy) UpdateDisplayWindowRequestedVisibleTypes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerUpdateDisplayWindowRequestedVisibleTypes, TransactionIWindowManagerUpdateDisplayWindowRequestedVisibleTypes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerUpdateDisplayWindowRequestedVisibleTypes)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerUpdateDisplayWindowRequestedVisibleTypes, _err)
 	}
@@ -7425,7 +7468,9 @@ func (p *WindowManagerProxy) GetWindowInsets(
 	_compiledDescs := []string{
 		"I",
 		"Landroid/os/IBinder;",
+		"Landroid/view/InsetsState;",
 	}
+	_sent2 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
@@ -7433,6 +7478,7 @@ func (p *WindowManagerProxy) GetWindowInsets(
 		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent2 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
@@ -7441,11 +7487,13 @@ func (p *WindowManagerProxy) GetWindowInsets(
 				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 					return _result, _err
 				}
+			case 2:
+				_sent2 = true
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerGetWindowInsets, TransactionIWindowManagerGetWindowInsets)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerGetWindowInsets)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerGetWindowInsets, _err)
 	}
@@ -7479,14 +7527,16 @@ func (p *WindowManagerProxy) GetWindowInsets(
 	if _err != nil {
 		return _result, _err
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*outInsetsState).UnmarshalParcel(_reply); _err != nil {
+	if _sent2 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*outInsetsState).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -7521,7 +7571,7 @@ func (p *WindowManagerProxy) GetPossibleDisplayInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerGetPossibleDisplayInfo, TransactionIWindowManagerGetPossibleDisplayInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerGetPossibleDisplayInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerGetPossibleDisplayInfo, _err)
 	}
@@ -7583,7 +7633,7 @@ func (p *WindowManagerProxy) ShowGlobalActions(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerShowGlobalActions, TransactionIWindowManagerShowGlobalActions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerShowGlobalActions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerShowGlobalActions, _err)
 	}
@@ -7638,7 +7688,7 @@ func (p *WindowManagerProxy) SetLayerTracingFlags(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerSetLayerTracingFlags, TransactionIWindowManagerSetLayerTracingFlags)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerSetLayerTracingFlags)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerSetLayerTracingFlags, _err)
 	}
@@ -7693,7 +7743,7 @@ func (p *WindowManagerProxy) SetActiveTransactionTracing(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerSetActiveTransactionTracing, TransactionIWindowManagerSetActiveTransactionTracing)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerSetActiveTransactionTracing)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerSetActiveTransactionTracing, _err)
 	}
@@ -7775,7 +7825,7 @@ func (p *WindowManagerProxy) RequestScrollCapture(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerRequestScrollCapture, TransactionIWindowManagerRequestScrollCapture)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerRequestScrollCapture)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerRequestScrollCapture, _err)
 	}
@@ -7848,7 +7898,7 @@ func (p *WindowManagerProxy) HoldLock(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerHoldLock, TransactionIWindowManagerHoldLock)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerHoldLock)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerHoldLock, _err)
 	}
@@ -7892,7 +7942,7 @@ func (p *WindowManagerProxy) GetSupportedDisplayHashAlgorithms(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerGetSupportedDisplayHashAlgorithms, TransactionIWindowManagerGetSupportedDisplayHashAlgorithms)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerGetSupportedDisplayHashAlgorithms)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerGetSupportedDisplayHashAlgorithms, _err)
 	}
@@ -7971,7 +8021,7 @@ func (p *WindowManagerProxy) VerifyDisplayHash(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerVerifyDisplayHash, TransactionIWindowManagerVerifyDisplayHash)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerVerifyDisplayHash)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerVerifyDisplayHash, _err)
 	}
@@ -8036,7 +8086,7 @@ func (p *WindowManagerProxy) SetDisplayHashThrottlingEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerSetDisplayHashThrottlingEnabled, TransactionIWindowManagerSetDisplayHashThrottlingEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerSetDisplayHashThrottlingEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerSetDisplayHashThrottlingEnabled, _err)
 	}
@@ -8137,7 +8187,7 @@ func (p *WindowManagerProxy) AttachWindowContextToDisplayArea(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerAttachWindowContextToDisplayArea, TransactionIWindowManagerAttachWindowContextToDisplayArea)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerAttachWindowContextToDisplayArea)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerAttachWindowContextToDisplayArea, _err)
 	}
@@ -8233,7 +8283,7 @@ func (p *WindowManagerProxy) AttachWindowContextToWindowToken(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerAttachWindowContextToWindowToken, TransactionIWindowManagerAttachWindowContextToWindowToken)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerAttachWindowContextToWindowToken)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerAttachWindowContextToWindowToken, _err)
 	}
@@ -8325,7 +8375,7 @@ func (p *WindowManagerProxy) AttachWindowContextToDisplayContent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerAttachWindowContextToDisplayContent, TransactionIWindowManagerAttachWindowContextToDisplayContent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerAttachWindowContextToDisplayContent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerAttachWindowContextToDisplayContent, _err)
 	}
@@ -8403,7 +8453,7 @@ func (p *WindowManagerProxy) DetachWindowContext(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerDetachWindowContext, TransactionIWindowManagerDetachWindowContext)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerDetachWindowContext)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerDetachWindowContext, _err)
 	}
@@ -8471,7 +8521,7 @@ func (p *WindowManagerProxy) RegisterCrossWindowBlurEnabledListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerRegisterCrossWindowBlurEnabledListener, TransactionIWindowManagerRegisterCrossWindowBlurEnabledListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerRegisterCrossWindowBlurEnabledListener)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerRegisterCrossWindowBlurEnabledListener, _err)
 	}
@@ -8544,7 +8594,7 @@ func (p *WindowManagerProxy) UnregisterCrossWindowBlurEnabledListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerUnregisterCrossWindowBlurEnabledListener, TransactionIWindowManagerUnregisterCrossWindowBlurEnabledListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerUnregisterCrossWindowBlurEnabledListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerUnregisterCrossWindowBlurEnabledListener, _err)
 	}
@@ -8588,7 +8638,7 @@ func (p *WindowManagerProxy) IsTaskSnapshotSupported(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerIsTaskSnapshotSupported, TransactionIWindowManagerIsTaskSnapshotSupported)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerIsTaskSnapshotSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerIsTaskSnapshotSupported, _err)
 	}
@@ -8632,7 +8682,7 @@ func (p *WindowManagerProxy) GetImeDisplayId(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerGetImeDisplayId, TransactionIWindowManagerGetImeDisplayId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerGetImeDisplayId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerGetImeDisplayId, _err)
 	}
@@ -8692,7 +8742,7 @@ func (p *WindowManagerProxy) SetTaskSnapshotEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerSetTaskSnapshotEnabled, TransactionIWindowManagerSetTaskSnapshotEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerSetTaskSnapshotEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerSetTaskSnapshotEnabled, _err)
 	}
@@ -8753,7 +8803,7 @@ func (p *WindowManagerProxy) SetTaskTransitionSpec(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerSetTaskTransitionSpec, TransactionIWindowManagerSetTaskTransitionSpec)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerSetTaskTransitionSpec)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerSetTaskTransitionSpec, _err)
 	}
@@ -8792,7 +8842,7 @@ func (p *WindowManagerProxy) ClearTaskTransitionSpec(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerClearTaskTransitionSpec, TransactionIWindowManagerClearTaskTransitionSpec)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerClearTaskTransitionSpec)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerClearTaskTransitionSpec, _err)
 	}
@@ -8860,7 +8910,7 @@ func (p *WindowManagerProxy) RegisterTaskFpsCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerRegisterTaskFpsCallback, TransactionIWindowManagerRegisterTaskFpsCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerRegisterTaskFpsCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerRegisterTaskFpsCallback, _err)
 	}
@@ -8928,7 +8978,7 @@ func (p *WindowManagerProxy) UnregisterTaskFpsCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerUnregisterTaskFpsCallback, TransactionIWindowManagerUnregisterTaskFpsCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerUnregisterTaskFpsCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerUnregisterTaskFpsCallback, _err)
 	}
@@ -8988,7 +9038,7 @@ func (p *WindowManagerProxy) SnapshotTaskForRecents(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerSnapshotTaskForRecents, TransactionIWindowManagerSnapshotTaskForRecents)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerSnapshotTaskForRecents)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerSnapshotTaskForRecents, _err)
 	}
@@ -9053,7 +9103,7 @@ func (p *WindowManagerProxy) SetRecentsAppBehindSystemBars(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerSetRecentsAppBehindSystemBars, TransactionIWindowManagerSetRecentsAppBehindSystemBars)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerSetRecentsAppBehindSystemBars)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerSetRecentsAppBehindSystemBars, _err)
 	}
@@ -9092,7 +9142,7 @@ func (p *WindowManagerProxy) GetLetterboxBackgroundColorInArgb(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerGetLetterboxBackgroundColorInArgb, TransactionIWindowManagerGetLetterboxBackgroundColorInArgb)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerGetLetterboxBackgroundColorInArgb)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerGetLetterboxBackgroundColorInArgb, _err)
 	}
@@ -9136,7 +9186,7 @@ func (p *WindowManagerProxy) IsLetterboxBackgroundMultiColored(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerIsLetterboxBackgroundMultiColored, TransactionIWindowManagerIsLetterboxBackgroundMultiColored)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerIsLetterboxBackgroundMultiColored)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerIsLetterboxBackgroundMultiColored, _err)
 	}
@@ -9226,7 +9276,7 @@ func (p *WindowManagerProxy) CaptureDisplay(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerCaptureDisplay, TransactionIWindowManagerCaptureDisplay)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerCaptureDisplay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerCaptureDisplay, _err)
 	}
@@ -9270,7 +9320,7 @@ func (p *WindowManagerProxy) IsGlobalKey(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerIsGlobalKey, TransactionIWindowManagerIsGlobalKey)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerIsGlobalKey)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerIsGlobalKey, _err)
 	}
@@ -9329,7 +9379,9 @@ func (p *WindowManagerProxy) AddToSurfaceSyncGroup(
 		"Landroid/os/IBinder;",
 		"Z",
 		"Landroid/window/ISurfaceSyncGroupCompletedListener;",
+		"Landroid/window/AddToSurfaceSyncGroupResult;",
 	}
+	_sent3 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, syncGroupToken, p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -9340,6 +9392,7 @@ func (p *WindowManagerProxy) AddToSurfaceSyncGroup(
 		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent3 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
@@ -9352,11 +9405,13 @@ func (p *WindowManagerProxy) AddToSurfaceSyncGroup(
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(completedListener), p.Remote.Transport()); _err != nil {
 					return _result, _err
 				}
+			case 3:
+				_sent3 = true
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerAddToSurfaceSyncGroup, TransactionIWindowManagerAddToSurfaceSyncGroup)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerAddToSurfaceSyncGroup)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerAddToSurfaceSyncGroup, _err)
 	}
@@ -9390,14 +9445,16 @@ func (p *WindowManagerProxy) AddToSurfaceSyncGroup(
 	if _err != nil {
 		return _result, _err
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*addToSurfaceSyncGroupResult).UnmarshalParcel(_reply); _err != nil {
+	if _sent3 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*addToSurfaceSyncGroupResult).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -9440,7 +9497,7 @@ func (p *WindowManagerProxy) MarkSurfaceSyncGroupReady(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerMarkSurfaceSyncGroupReady, TransactionIWindowManagerMarkSurfaceSyncGroupReady)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerMarkSurfaceSyncGroupReady)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerMarkSurfaceSyncGroupReady, _err)
 	}
@@ -9484,7 +9541,7 @@ func (p *WindowManagerProxy) NotifyScreenshotListeners(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerNotifyScreenshotListeners, TransactionIWindowManagerNotifyScreenshotListeners)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerNotifyScreenshotListeners)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerNotifyScreenshotListeners, _err)
 	}
@@ -9573,7 +9630,7 @@ func (p *WindowManagerProxy) ReplaceContentOnDisplay(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerReplaceContentOnDisplay, TransactionIWindowManagerReplaceContentOnDisplay)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerReplaceContentOnDisplay)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerReplaceContentOnDisplay, _err)
 	}
@@ -9646,7 +9703,7 @@ func (p *WindowManagerProxy) RegisterDecorViewGestureListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerRegisterDecorViewGestureListener, TransactionIWindowManagerRegisterDecorViewGestureListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerRegisterDecorViewGestureListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerRegisterDecorViewGestureListener, _err)
 	}
@@ -9719,7 +9776,7 @@ func (p *WindowManagerProxy) UnregisterDecorViewGestureListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerUnregisterDecorViewGestureListener, TransactionIWindowManagerUnregisterDecorViewGestureListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerUnregisterDecorViewGestureListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerUnregisterDecorViewGestureListener, _err)
 	}
@@ -9812,7 +9869,7 @@ func (p *WindowManagerProxy) RegisterTrustedPresentationListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerRegisterTrustedPresentationListener, TransactionIWindowManagerRegisterTrustedPresentationListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerRegisterTrustedPresentationListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerRegisterTrustedPresentationListener, _err)
 	}
@@ -9885,7 +9942,7 @@ func (p *WindowManagerProxy) UnregisterTrustedPresentationListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerUnregisterTrustedPresentationListener, TransactionIWindowManagerUnregisterTrustedPresentationListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerUnregisterTrustedPresentationListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerUnregisterTrustedPresentationListener, _err)
 	}
@@ -9953,7 +10010,7 @@ func (p *WindowManagerProxy) RegisterScreenRecordingCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerRegisterScreenRecordingCallback, TransactionIWindowManagerRegisterScreenRecordingCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerRegisterScreenRecordingCallback)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerRegisterScreenRecordingCallback, _err)
 	}
@@ -10026,7 +10083,7 @@ func (p *WindowManagerProxy) UnregisterScreenRecordingCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerUnregisterScreenRecordingCallback, TransactionIWindowManagerUnregisterScreenRecordingCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerUnregisterScreenRecordingCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerUnregisterScreenRecordingCallback, _err)
 	}
@@ -10094,7 +10151,7 @@ func (p *WindowManagerProxy) SetGlobalDragListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerSetGlobalDragListener, TransactionIWindowManagerSetGlobalDragListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerSetGlobalDragListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerSetGlobalDragListener, _err)
 	}
@@ -10175,7 +10232,7 @@ func (p *WindowManagerProxy) TransferTouchGesture(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowManager, MethodIWindowManagerTransferTouchGesture, TransactionIWindowManagerTransferTouchGesture)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowManager, MethodIWindowManagerTransferTouchGesture)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowManager, MethodIWindowManagerTransferTouchGesture, _err)
 	}

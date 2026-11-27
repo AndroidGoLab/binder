@@ -54,7 +54,7 @@ func (p *StoreUpgradedKeyCallbackProxy) OnSuccess(
 	}()
 	_data.WriteInterfaceToken(DescriptorIStoreUpgradedKeyCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStoreUpgradedKeyCallback, MethodIStoreUpgradedKeyCallbackOnSuccess, TransactionIStoreUpgradedKeyCallbackOnSuccess)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStoreUpgradedKeyCallback, MethodIStoreUpgradedKeyCallbackOnSuccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStoreUpgradedKeyCallback, MethodIStoreUpgradedKeyCallbackOnSuccess, _err)
 	}
@@ -98,7 +98,7 @@ func (p *StoreUpgradedKeyCallbackProxy) OnError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStoreUpgradedKeyCallback, MethodIStoreUpgradedKeyCallbackOnError, TransactionIStoreUpgradedKeyCallbackOnError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStoreUpgradedKeyCallback, MethodIStoreUpgradedKeyCallbackOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStoreUpgradedKeyCallback, MethodIStoreUpgradedKeyCallbackOnError, _err)
 	}

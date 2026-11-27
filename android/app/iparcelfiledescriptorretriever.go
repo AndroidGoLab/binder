@@ -51,7 +51,7 @@ func (p *ParcelFileDescriptorRetrieverProxy) GetPfd(
 	}()
 	_data.WriteInterfaceToken(DescriptorIParcelFileDescriptorRetriever)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIParcelFileDescriptorRetriever, MethodIParcelFileDescriptorRetrieverGetPfd, TransactionIParcelFileDescriptorRetrieverGetPfd)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIParcelFileDescriptorRetriever, MethodIParcelFileDescriptorRetrieverGetPfd)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIParcelFileDescriptorRetriever, MethodIParcelFileDescriptorRetrieverGetPfd, _err)
 	}

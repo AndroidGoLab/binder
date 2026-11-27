@@ -35,9 +35,7 @@ func (s *CellIdentityGsm) MarshalParcel(
 	if _err := s.OperatorNames.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	if s.AdditionalPlmns == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.AdditionalPlmns)))
 		for _, _item := range s.AdditionalPlmns {
 			p.WriteString16(_item)

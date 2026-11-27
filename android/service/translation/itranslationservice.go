@@ -87,7 +87,7 @@ func (p *TranslationServiceProxy) OnConnected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranslationService, MethodITranslationServiceOnConnected, TransactionITranslationServiceOnConnected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranslationService, MethodITranslationServiceOnConnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranslationService, MethodITranslationServiceOnConnected, _err)
 	}
@@ -115,7 +115,7 @@ func (p *TranslationServiceProxy) OnDisconnected(
 	}()
 	_data.WriteInterfaceToken(DescriptorITranslationService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranslationService, MethodITranslationServiceOnDisconnected, TransactionITranslationServiceOnDisconnected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranslationService, MethodITranslationServiceOnDisconnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranslationService, MethodITranslationServiceOnDisconnected, _err)
 	}
@@ -183,7 +183,7 @@ func (p *TranslationServiceProxy) OnCreateTranslationSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranslationService, MethodITranslationServiceOnCreateTranslationSession, TransactionITranslationServiceOnCreateTranslationSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranslationService, MethodITranslationServiceOnCreateTranslationSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranslationService, MethodITranslationServiceOnCreateTranslationSession, _err)
 	}
@@ -247,7 +247,7 @@ func (p *TranslationServiceProxy) OnTranslationCapabilitiesRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranslationService, MethodITranslationServiceOnTranslationCapabilitiesRequest, TransactionITranslationServiceOnTranslationCapabilitiesRequest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranslationService, MethodITranslationServiceOnTranslationCapabilitiesRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranslationService, MethodITranslationServiceOnTranslationCapabilitiesRequest, _err)
 	}

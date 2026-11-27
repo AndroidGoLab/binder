@@ -130,7 +130,7 @@ func (p *TaskStackListenerProxy) OnTaskStackChanged(
 	}()
 	_data.WriteInterfaceToken(DescriptorITaskStackListener)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskStackChanged, TransactionITaskStackListenerOnTaskStackChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskStackChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskStackListener, MethodITaskStackListenerOnTaskStackChanged, _err)
 	}
@@ -189,7 +189,7 @@ func (p *TaskStackListenerProxy) OnActivityPinned(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskStackListener, MethodITaskStackListenerOnActivityPinned, TransactionITaskStackListenerOnActivityPinned)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnActivityPinned)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskStackListener, MethodITaskStackListenerOnActivityPinned, _err)
 	}
@@ -217,7 +217,7 @@ func (p *TaskStackListenerProxy) OnActivityUnpinned(
 	}()
 	_data.WriteInterfaceToken(DescriptorITaskStackListener)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskStackListener, MethodITaskStackListenerOnActivityUnpinned, TransactionITaskStackListenerOnActivityUnpinned)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnActivityUnpinned)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskStackListener, MethodITaskStackListenerOnActivityUnpinned, _err)
 	}
@@ -282,7 +282,7 @@ func (p *TaskStackListenerProxy) OnActivityRestartAttempt(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskStackListener, MethodITaskStackListenerOnActivityRestartAttempt, TransactionITaskStackListenerOnActivityRestartAttempt)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnActivityRestartAttempt)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskStackListener, MethodITaskStackListenerOnActivityRestartAttempt, _err)
 	}
@@ -336,7 +336,7 @@ func (p *TaskStackListenerProxy) OnActivityForcedResizable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskStackListener, MethodITaskStackListenerOnActivityForcedResizable, TransactionITaskStackListenerOnActivityForcedResizable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnActivityForcedResizable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskStackListener, MethodITaskStackListenerOnActivityForcedResizable, _err)
 	}
@@ -364,7 +364,7 @@ func (p *TaskStackListenerProxy) OnActivityDismissingDockedTask(
 	}()
 	_data.WriteInterfaceToken(DescriptorITaskStackListener)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskStackListener, MethodITaskStackListenerOnActivityDismissingDockedTask, TransactionITaskStackListenerOnActivityDismissingDockedTask)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnActivityDismissingDockedTask)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskStackListener, MethodITaskStackListenerOnActivityDismissingDockedTask, _err)
 	}
@@ -419,7 +419,7 @@ func (p *TaskStackListenerProxy) OnActivityLaunchOnSecondaryDisplayFailed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskStackListener, MethodITaskStackListenerOnActivityLaunchOnSecondaryDisplayFailed, TransactionITaskStackListenerOnActivityLaunchOnSecondaryDisplayFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnActivityLaunchOnSecondaryDisplayFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskStackListener, MethodITaskStackListenerOnActivityLaunchOnSecondaryDisplayFailed, _err)
 	}
@@ -474,7 +474,7 @@ func (p *TaskStackListenerProxy) OnActivityLaunchOnSecondaryDisplayRerouted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskStackListener, MethodITaskStackListenerOnActivityLaunchOnSecondaryDisplayRerouted, TransactionITaskStackListenerOnActivityLaunchOnSecondaryDisplayRerouted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnActivityLaunchOnSecondaryDisplayRerouted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskStackListener, MethodITaskStackListenerOnActivityLaunchOnSecondaryDisplayRerouted, _err)
 	}
@@ -529,7 +529,7 @@ func (p *TaskStackListenerProxy) OnTaskCreated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskCreated, TransactionITaskStackListenerOnTaskCreated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskCreated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskStackListener, MethodITaskStackListenerOnTaskCreated, _err)
 	}
@@ -573,7 +573,7 @@ func (p *TaskStackListenerProxy) OnTaskRemoved(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskRemoved, TransactionITaskStackListenerOnTaskRemoved)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskStackListener, MethodITaskStackListenerOnTaskRemoved, _err)
 	}
@@ -623,7 +623,7 @@ func (p *TaskStackListenerProxy) OnTaskMovedToFront(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskMovedToFront, TransactionITaskStackListenerOnTaskMovedToFront)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskMovedToFront)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskStackListener, MethodITaskStackListenerOnTaskMovedToFront, _err)
 	}
@@ -673,7 +673,7 @@ func (p *TaskStackListenerProxy) OnTaskDescriptionChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskDescriptionChanged, TransactionITaskStackListenerOnTaskDescriptionChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskDescriptionChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskStackListener, MethodITaskStackListenerOnTaskDescriptionChanged, _err)
 	}
@@ -722,7 +722,7 @@ func (p *TaskStackListenerProxy) OnActivityRequestedOrientationChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskStackListener, MethodITaskStackListenerOnActivityRequestedOrientationChanged, TransactionITaskStackListenerOnActivityRequestedOrientationChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnActivityRequestedOrientationChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskStackListener, MethodITaskStackListenerOnActivityRequestedOrientationChanged, _err)
 	}
@@ -772,7 +772,7 @@ func (p *TaskStackListenerProxy) OnTaskRemovalStarted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskRemovalStarted, TransactionITaskStackListenerOnTaskRemovalStarted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskRemovalStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskStackListener, MethodITaskStackListenerOnTaskRemovalStarted, _err)
 	}
@@ -827,7 +827,7 @@ func (p *TaskStackListenerProxy) OnTaskProfileLocked(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskProfileLocked, TransactionITaskStackListenerOnTaskProfileLocked)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskProfileLocked)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskStackListener, MethodITaskStackListenerOnTaskProfileLocked, _err)
 	}
@@ -882,7 +882,7 @@ func (p *TaskStackListenerProxy) OnTaskSnapshotChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskSnapshotChanged, TransactionITaskStackListenerOnTaskSnapshotChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskSnapshotChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskStackListener, MethodITaskStackListenerOnTaskSnapshotChanged, _err)
 	}
@@ -932,7 +932,7 @@ func (p *TaskStackListenerProxy) OnBackPressedOnTaskRoot(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskStackListener, MethodITaskStackListenerOnBackPressedOnTaskRoot, TransactionITaskStackListenerOnBackPressedOnTaskRoot)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnBackPressedOnTaskRoot)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskStackListener, MethodITaskStackListenerOnBackPressedOnTaskRoot, _err)
 	}
@@ -981,7 +981,7 @@ func (p *TaskStackListenerProxy) OnTaskDisplayChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskDisplayChanged, TransactionITaskStackListenerOnTaskDisplayChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskDisplayChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskStackListener, MethodITaskStackListenerOnTaskDisplayChanged, _err)
 	}
@@ -1009,7 +1009,7 @@ func (p *TaskStackListenerProxy) OnRecentTaskListUpdated(
 	}()
 	_data.WriteInterfaceToken(DescriptorITaskStackListener)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskStackListener, MethodITaskStackListenerOnRecentTaskListUpdated, TransactionITaskStackListenerOnRecentTaskListUpdated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnRecentTaskListUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskStackListener, MethodITaskStackListenerOnRecentTaskListUpdated, _err)
 	}
@@ -1053,7 +1053,7 @@ func (p *TaskStackListenerProxy) OnRecentTaskListFrozenChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskStackListener, MethodITaskStackListenerOnRecentTaskListFrozenChanged, TransactionITaskStackListenerOnRecentTaskListFrozenChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnRecentTaskListFrozenChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskStackListener, MethodITaskStackListenerOnRecentTaskListFrozenChanged, _err)
 	}
@@ -1102,7 +1102,7 @@ func (p *TaskStackListenerProxy) OnTaskFocusChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskFocusChanged, TransactionITaskStackListenerOnTaskFocusChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskFocusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskStackListener, MethodITaskStackListenerOnTaskFocusChanged, _err)
 	}
@@ -1151,7 +1151,7 @@ func (p *TaskStackListenerProxy) OnTaskRequestedOrientationChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskRequestedOrientationChanged, TransactionITaskStackListenerOnTaskRequestedOrientationChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskRequestedOrientationChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskStackListener, MethodITaskStackListenerOnTaskRequestedOrientationChanged, _err)
 	}
@@ -1195,7 +1195,7 @@ func (p *TaskStackListenerProxy) OnActivityRotation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskStackListener, MethodITaskStackListenerOnActivityRotation, TransactionITaskStackListenerOnActivityRotation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnActivityRotation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskStackListener, MethodITaskStackListenerOnActivityRotation, _err)
 	}
@@ -1245,7 +1245,7 @@ func (p *TaskStackListenerProxy) OnTaskMovedToBack(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskMovedToBack, TransactionITaskStackListenerOnTaskMovedToBack)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnTaskMovedToBack)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskStackListener, MethodITaskStackListenerOnTaskMovedToBack, _err)
 	}
@@ -1289,7 +1289,7 @@ func (p *TaskStackListenerProxy) OnLockTaskModeChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskStackListener, MethodITaskStackListenerOnLockTaskModeChanged, TransactionITaskStackListenerOnLockTaskModeChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskStackListener, MethodITaskStackListenerOnLockTaskModeChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskStackListener, MethodITaskStackListenerOnLockTaskModeChanged, _err)
 	}

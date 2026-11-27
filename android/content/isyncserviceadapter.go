@@ -90,7 +90,7 @@ func (p *SyncServiceAdapterProxy) StartSync(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISyncServiceAdapter, MethodISyncServiceAdapterStartSync, TransactionISyncServiceAdapterStartSync)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISyncServiceAdapter, MethodISyncServiceAdapterStartSync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISyncServiceAdapter, MethodISyncServiceAdapterStartSync, _err)
 	}
@@ -142,7 +142,7 @@ func (p *SyncServiceAdapterProxy) CancelSync(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISyncServiceAdapter, MethodISyncServiceAdapterCancelSync, TransactionISyncServiceAdapterCancelSync)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISyncServiceAdapter, MethodISyncServiceAdapterCancelSync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISyncServiceAdapter, MethodISyncServiceAdapterCancelSync, _err)
 	}

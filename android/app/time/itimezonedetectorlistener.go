@@ -51,7 +51,7 @@ func (p *TimeZoneDetectorListenerProxy) OnChange(
 	}()
 	_data.WriteInterfaceToken(DescriptorITimeZoneDetectorListener)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeZoneDetectorListener, MethodITimeZoneDetectorListenerOnChange, TransactionITimeZoneDetectorListenerOnChange)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeZoneDetectorListener, MethodITimeZoneDetectorListenerOnChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITimeZoneDetectorListener, MethodITimeZoneDetectorListenerOnChange, _err)
 	}

@@ -70,7 +70,7 @@ func (p *SnapshotRuntimeProfileCallbackProxy) OnSuccess(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISnapshotRuntimeProfileCallback, MethodISnapshotRuntimeProfileCallbackOnSuccess, TransactionISnapshotRuntimeProfileCallbackOnSuccess)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISnapshotRuntimeProfileCallback, MethodISnapshotRuntimeProfileCallbackOnSuccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISnapshotRuntimeProfileCallback, MethodISnapshotRuntimeProfileCallbackOnSuccess, _err)
 	}
@@ -114,7 +114,7 @@ func (p *SnapshotRuntimeProfileCallbackProxy) OnError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISnapshotRuntimeProfileCallback, MethodISnapshotRuntimeProfileCallbackOnError, TransactionISnapshotRuntimeProfileCallbackOnError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISnapshotRuntimeProfileCallback, MethodISnapshotRuntimeProfileCallbackOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISnapshotRuntimeProfileCallback, MethodISnapshotRuntimeProfileCallbackOnError, _err)
 	}

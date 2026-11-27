@@ -58,7 +58,7 @@ func (p *TelephonyProxy) GetSupportedAudioModes(
 	}()
 	_data.WriteInterfaceToken(DescriptorITelephony)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephony, MethodITelephonyGetSupportedAudioModes, TransactionITelephonyGetSupportedAudioModes)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITelephony, MethodITelephonyGetSupportedAudioModes, TransactionITelephonyGetSupportedAudioModes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelephony, MethodITelephonyGetSupportedAudioModes, _err)
 	}
@@ -132,7 +132,7 @@ func (p *TelephonyProxy) SwitchAudioMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephony, MethodITelephonySwitchAudioMode, TransactionITelephonySwitchAudioMode)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITelephony, MethodITelephonySwitchAudioMode, TransactionITelephonySwitchAudioMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephony, MethodITelephonySwitchAudioMode, _err)
 	}
@@ -193,7 +193,7 @@ func (p *TelephonyProxy) SetTelecomConfig(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephony, MethodITelephonySetTelecomConfig, TransactionITelephonySetTelecomConfig)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITelephony, MethodITelephonySetTelecomConfig, TransactionITelephonySetTelecomConfig)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelephony, MethodITelephonySetTelecomConfig, _err)
 	}
@@ -262,9 +262,7 @@ func (s *TelephonyStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(int32(_item))

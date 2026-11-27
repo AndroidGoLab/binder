@@ -71,7 +71,7 @@ func (p *PublishResponseCallbackProxy) OnCommandError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPublishResponseCallback, MethodIPublishResponseCallbackOnCommandError, TransactionIPublishResponseCallbackOnCommandError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPublishResponseCallback, MethodIPublishResponseCallbackOnCommandError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPublishResponseCallback, MethodIPublishResponseCallbackOnCommandError, _err)
 	}
@@ -121,7 +121,7 @@ func (p *PublishResponseCallbackProxy) OnNetworkResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPublishResponseCallback, MethodIPublishResponseCallbackOnNetworkResponse, TransactionIPublishResponseCallbackOnNetworkResponse)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPublishResponseCallback, MethodIPublishResponseCallbackOnNetworkResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPublishResponseCallback, MethodIPublishResponseCallbackOnNetworkResponse, _err)
 	}

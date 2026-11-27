@@ -73,7 +73,7 @@ func (p *NfcWlcStateListenerProxy) OnWlcStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcWlcStateListener, MethodINfcWlcStateListenerOnWlcStateChanged, TransactionINfcWlcStateListenerOnWlcStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcWlcStateListener, MethodINfcWlcStateListenerOnWlcStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfcWlcStateListener, MethodINfcWlcStateListenerOnWlcStateChanged, _err)
 	}

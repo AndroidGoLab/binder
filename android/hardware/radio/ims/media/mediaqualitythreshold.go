@@ -24,9 +24,7 @@ func (s *MediaQualityThreshold) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.RtpInactivityTimerMillis == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.RtpInactivityTimerMillis)))
 		for _, _item := range s.RtpInactivityTimerMillis {
 			p.WriteInt32(_item)
@@ -35,17 +33,13 @@ func (s *MediaQualityThreshold) MarshalParcel(
 	p.WriteInt32(s.RtcpInactivityTimerMillis)
 	p.WriteInt32(s.RtpPacketLossDurationMillis)
 	p.WriteInt32(s.RtpHysteresisTimeInMillis)
-	if s.RtpPacketLossRate == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.RtpPacketLossRate)))
 		for _, _item := range s.RtpPacketLossRate {
 			p.WriteInt32(_item)
 		}
 	}
-	if s.RtpJitterMillis == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.RtpJitterMillis)))
 		for _, _item := range s.RtpJitterMillis {
 			p.WriteInt32(_item)

@@ -75,7 +75,7 @@ func (p *AlarmCompleteListenerProxy) AlarmComplete(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAlarmCompleteListener, MethodIAlarmCompleteListenerAlarmComplete, TransactionIAlarmCompleteListenerAlarmComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAlarmCompleteListener, MethodIAlarmCompleteListenerAlarmComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAlarmCompleteListener, MethodIAlarmCompleteListenerAlarmComplete, _err)
 	}

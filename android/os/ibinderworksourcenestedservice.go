@@ -70,7 +70,7 @@ func (p *BinderWorkSourceNestedServiceProxy) NestedCallWithWorkSourceToSet(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBinderWorkSourceNestedService, MethodIBinderWorkSourceNestedServiceNestedCallWithWorkSourceToSet, TransactionIBinderWorkSourceNestedServiceNestedCallWithWorkSourceToSet)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBinderWorkSourceNestedService, MethodIBinderWorkSourceNestedServiceNestedCallWithWorkSourceToSet)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBinderWorkSourceNestedService, MethodIBinderWorkSourceNestedServiceNestedCallWithWorkSourceToSet, _err)
 	}
@@ -127,7 +127,7 @@ func (p *BinderWorkSourceNestedServiceProxy) NestedCall(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBinderWorkSourceNestedService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBinderWorkSourceNestedService, MethodIBinderWorkSourceNestedServiceNestedCall, TransactionIBinderWorkSourceNestedServiceNestedCall)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBinderWorkSourceNestedService, MethodIBinderWorkSourceNestedServiceNestedCall)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBinderWorkSourceNestedService, MethodIBinderWorkSourceNestedServiceNestedCall, _err)
 	}

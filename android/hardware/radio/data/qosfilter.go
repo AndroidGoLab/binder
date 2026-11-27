@@ -38,17 +38,13 @@ func (s *QosFilter) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.LocalAddresses == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.LocalAddresses)))
 		for _, _item := range s.LocalAddresses {
 			p.WriteString16(_item)
 		}
 	}
-	if s.RemoteAddresses == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.RemoteAddresses)))
 		for _, _item := range s.RemoteAddresses {
 			p.WriteString16(_item)

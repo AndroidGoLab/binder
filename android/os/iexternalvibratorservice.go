@@ -80,7 +80,7 @@ func (p *ExternalVibratorServiceProxy) OnExternalVibrationStart(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIExternalVibratorService, MethodIExternalVibratorServiceOnExternalVibrationStart, TransactionIExternalVibratorServiceOnExternalVibrationStart)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIExternalVibratorService, MethodIExternalVibratorServiceOnExternalVibrationStart)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIExternalVibratorService, MethodIExternalVibratorServiceOnExternalVibrationStart, _err)
 	}
@@ -160,7 +160,7 @@ func (p *ExternalVibratorServiceProxy) OnExternalVibrationStop(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIExternalVibratorService, MethodIExternalVibratorServiceOnExternalVibrationStop, TransactionIExternalVibratorServiceOnExternalVibrationStop)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIExternalVibratorService, MethodIExternalVibratorServiceOnExternalVibrationStop)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIExternalVibratorService, MethodIExternalVibratorServiceOnExternalVibrationStop, _err)
 	}

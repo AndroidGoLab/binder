@@ -87,7 +87,7 @@ func (p *SecureStorageProxy) StartSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecureStorage, MethodISecureStorageStartSession, TransactionISecureStorageStartSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISecureStorage, MethodISecureStorageStartSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureStorage, MethodISecureStorageStartSession, _err)
 	}

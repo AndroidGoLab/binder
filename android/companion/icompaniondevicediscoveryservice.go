@@ -106,7 +106,7 @@ func (p *CompanionDeviceDiscoveryServiceProxy) StartDiscovery(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompanionDeviceDiscoveryService, MethodICompanionDeviceDiscoveryServiceStartDiscovery, TransactionICompanionDeviceDiscoveryServiceStartDiscovery)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceDiscoveryService, MethodICompanionDeviceDiscoveryServiceStartDiscovery)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceDiscoveryService, MethodICompanionDeviceDiscoveryServiceStartDiscovery, _err)
 	}
@@ -134,7 +134,7 @@ func (p *CompanionDeviceDiscoveryServiceProxy) OnAssociationCreated(
 	}()
 	_data.WriteInterfaceToken(DescriptorICompanionDeviceDiscoveryService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompanionDeviceDiscoveryService, MethodICompanionDeviceDiscoveryServiceOnAssociationCreated, TransactionICompanionDeviceDiscoveryServiceOnAssociationCreated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceDiscoveryService, MethodICompanionDeviceDiscoveryServiceOnAssociationCreated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceDiscoveryService, MethodICompanionDeviceDiscoveryServiceOnAssociationCreated, _err)
 	}

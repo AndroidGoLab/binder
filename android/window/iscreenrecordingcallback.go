@@ -67,7 +67,7 @@ func (p *ScreenRecordingCallbackProxy) OnScreenRecordingStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIScreenRecordingCallback, MethodIScreenRecordingCallbackOnScreenRecordingStateChanged, TransactionIScreenRecordingCallbackOnScreenRecordingStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIScreenRecordingCallback, MethodIScreenRecordingCallbackOnScreenRecordingStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIScreenRecordingCallback, MethodIScreenRecordingCallbackOnScreenRecordingStateChanged, _err)
 	}

@@ -150,7 +150,7 @@ func (p *VpnManagerProxy) PrepareVpn(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVpnManager, MethodIVpnManagerPrepareVpn, TransactionIVpnManagerPrepareVpn)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerPrepareVpn)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerPrepareVpn, _err)
 	}
@@ -220,7 +220,7 @@ func (p *VpnManagerProxy) SetVpnPackageAuthorization(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVpnManager, MethodIVpnManagerSetVpnPackageAuthorization, TransactionIVpnManagerSetVpnPackageAuthorization)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerSetVpnPackageAuthorization)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerSetVpnPackageAuthorization, _err)
 	}
@@ -281,7 +281,7 @@ func (p *VpnManagerProxy) EstablishVpn(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVpnManager, MethodIVpnManagerEstablishVpn, TransactionIVpnManagerEstablishVpn)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerEstablishVpn)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerEstablishVpn, _err)
 	}
@@ -346,7 +346,7 @@ func (p *VpnManagerProxy) AddVpnAddress(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVpnManager, MethodIVpnManagerAddVpnAddress, TransactionIVpnManagerAddVpnAddress)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerAddVpnAddress)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerAddVpnAddress, _err)
 	}
@@ -411,7 +411,7 @@ func (p *VpnManagerProxy) RemoveVpnAddress(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVpnManager, MethodIVpnManagerRemoveVpnAddress, TransactionIVpnManagerRemoveVpnAddress)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerRemoveVpnAddress)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerRemoveVpnAddress, _err)
 	}
@@ -460,7 +460,9 @@ func (p *VpnManagerProxy) SetUnderlyingNetworksForVpn(
 		"[Landroid/net/Network;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if networks == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(networks)))
 			for _, _item := range networks {
 				_data.WriteInt32(1)
@@ -474,7 +476,9 @@ func (p *VpnManagerProxy) SetUnderlyingNetworksForVpn(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if networks == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(networks)))
 					for _, _item := range networks {
 						_data.WriteInt32(1)
@@ -487,7 +491,7 @@ func (p *VpnManagerProxy) SetUnderlyingNetworksForVpn(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVpnManager, MethodIVpnManagerSetUnderlyingNetworksForVpn, TransactionIVpnManagerSetUnderlyingNetworksForVpn)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerSetUnderlyingNetworksForVpn)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerSetUnderlyingNetworksForVpn, _err)
 	}
@@ -558,7 +562,7 @@ func (p *VpnManagerProxy) ProvisionVpnProfile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVpnManager, MethodIVpnManagerProvisionVpnProfile, TransactionIVpnManagerProvisionVpnProfile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerProvisionVpnProfile)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerProvisionVpnProfile, _err)
 	}
@@ -618,7 +622,7 @@ func (p *VpnManagerProxy) DeleteVpnProfile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVpnManager, MethodIVpnManagerDeleteVpnProfile, TransactionIVpnManagerDeleteVpnProfile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerDeleteVpnProfile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerDeleteVpnProfile, _err)
 	}
@@ -673,7 +677,7 @@ func (p *VpnManagerProxy) StartVpnProfile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVpnManager, MethodIVpnManagerStartVpnProfile, TransactionIVpnManagerStartVpnProfile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerStartVpnProfile)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerStartVpnProfile, _err)
 	}
@@ -733,7 +737,7 @@ func (p *VpnManagerProxy) StopVpnProfile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVpnManager, MethodIVpnManagerStopVpnProfile, TransactionIVpnManagerStopVpnProfile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerStopVpnProfile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerStopVpnProfile, _err)
 	}
@@ -788,7 +792,7 @@ func (p *VpnManagerProxy) GetProvisionedVpnProfileState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVpnManager, MethodIVpnManagerGetProvisionedVpnProfileState, TransactionIVpnManagerGetProvisionedVpnProfileState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerGetProvisionedVpnProfileState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerGetProvisionedVpnProfileState, _err)
 	}
@@ -848,7 +852,9 @@ func (p *VpnManagerProxy) SetAppExclusionList(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(vpnPackage)
-		{
+		if excludedApps == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(excludedApps)))
 			for _, _item := range excludedApps {
 				_data.WriteString16(_item)
@@ -863,7 +869,9 @@ func (p *VpnManagerProxy) SetAppExclusionList(
 			case 1:
 				_data.WriteString16(vpnPackage)
 			case 2:
-				{
+				if excludedApps == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(excludedApps)))
 					for _, _item := range excludedApps {
 						_data.WriteString16(_item)
@@ -873,7 +881,7 @@ func (p *VpnManagerProxy) SetAppExclusionList(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVpnManager, MethodIVpnManagerSetAppExclusionList, TransactionIVpnManagerSetAppExclusionList)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerSetAppExclusionList)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerSetAppExclusionList, _err)
 	}
@@ -938,7 +946,7 @@ func (p *VpnManagerProxy) GetAppExclusionList(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVpnManager, MethodIVpnManagerGetAppExclusionList, TransactionIVpnManagerGetAppExclusionList)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerGetAppExclusionList)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerGetAppExclusionList, _err)
 	}
@@ -1016,7 +1024,7 @@ func (p *VpnManagerProxy) IsAlwaysOnVpnPackageSupported(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVpnManager, MethodIVpnManagerIsAlwaysOnVpnPackageSupported, TransactionIVpnManagerIsAlwaysOnVpnPackageSupported)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerIsAlwaysOnVpnPackageSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerIsAlwaysOnVpnPackageSupported, _err)
 	}
@@ -1074,7 +1082,9 @@ func (p *VpnManagerProxy) SetAlwaysOnVpnPackage(
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(packageName)
 		_data.WriteBool(lockdown)
-		{
+		if lockdownAllowlist == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(lockdownAllowlist)))
 			for _, _item := range lockdownAllowlist {
 				_data.WriteString16(_item)
@@ -1091,7 +1101,9 @@ func (p *VpnManagerProxy) SetAlwaysOnVpnPackage(
 			case 2:
 				_data.WriteBool(lockdown)
 			case 3:
-				{
+				if lockdownAllowlist == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(lockdownAllowlist)))
 					for _, _item := range lockdownAllowlist {
 						_data.WriteString16(_item)
@@ -1101,7 +1113,7 @@ func (p *VpnManagerProxy) SetAlwaysOnVpnPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVpnManager, MethodIVpnManagerSetAlwaysOnVpnPackage, TransactionIVpnManagerSetAlwaysOnVpnPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerSetAlwaysOnVpnPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerSetAlwaysOnVpnPackage, _err)
 	}
@@ -1161,7 +1173,7 @@ func (p *VpnManagerProxy) GetAlwaysOnVpnPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVpnManager, MethodIVpnManagerGetAlwaysOnVpnPackage, TransactionIVpnManagerGetAlwaysOnVpnPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerGetAlwaysOnVpnPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerGetAlwaysOnVpnPackage, _err)
 	}
@@ -1221,7 +1233,7 @@ func (p *VpnManagerProxy) IsVpnLockdownEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVpnManager, MethodIVpnManagerIsVpnLockdownEnabled, TransactionIVpnManagerIsVpnLockdownEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerIsVpnLockdownEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerIsVpnLockdownEnabled, _err)
 	}
@@ -1281,7 +1293,7 @@ func (p *VpnManagerProxy) GetVpnLockdownAllowlist(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVpnManager, MethodIVpnManagerGetVpnLockdownAllowlist, TransactionIVpnManagerGetVpnLockdownAllowlist)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerGetVpnLockdownAllowlist)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerGetVpnLockdownAllowlist, _err)
 	}
@@ -1338,7 +1350,7 @@ func (p *VpnManagerProxy) IsCallerCurrentAlwaysOnVpnApp(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVpnManager, MethodIVpnManagerIsCallerCurrentAlwaysOnVpnApp, TransactionIVpnManagerIsCallerCurrentAlwaysOnVpnApp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerIsCallerCurrentAlwaysOnVpnApp)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerIsCallerCurrentAlwaysOnVpnApp, _err)
 	}
@@ -1382,7 +1394,7 @@ func (p *VpnManagerProxy) IsCallerCurrentAlwaysOnVpnLockdownApp(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVpnManager, MethodIVpnManagerIsCallerCurrentAlwaysOnVpnLockdownApp, TransactionIVpnManagerIsCallerCurrentAlwaysOnVpnLockdownApp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerIsCallerCurrentAlwaysOnVpnLockdownApp)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerIsCallerCurrentAlwaysOnVpnLockdownApp, _err)
 	}
@@ -1448,7 +1460,7 @@ func (p *VpnManagerProxy) StartLegacyVpn(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVpnManager, MethodIVpnManagerStartLegacyVpn, TransactionIVpnManagerStartLegacyVpn)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerStartLegacyVpn)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerStartLegacyVpn, _err)
 	}
@@ -1507,7 +1519,7 @@ func (p *VpnManagerProxy) GetLegacyVpnInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVpnManager, MethodIVpnManagerGetLegacyVpnInfo, TransactionIVpnManagerGetLegacyVpnInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerGetLegacyVpnInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerGetLegacyVpnInfo, _err)
 	}
@@ -1561,7 +1573,7 @@ func (p *VpnManagerProxy) UpdateLockdownVpn(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVpnManager, MethodIVpnManagerUpdateLockdownVpn, TransactionIVpnManagerUpdateLockdownVpn)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerUpdateLockdownVpn)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerUpdateLockdownVpn, _err)
 	}
@@ -1621,7 +1633,7 @@ func (p *VpnManagerProxy) GetVpnConfig(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVpnManager, MethodIVpnManagerGetVpnConfig, TransactionIVpnManagerGetVpnConfig)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerGetVpnConfig)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerGetVpnConfig, _err)
 	}
@@ -1670,7 +1682,7 @@ func (p *VpnManagerProxy) FactoryReset(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVpnManager, MethodIVpnManagerFactoryReset, TransactionIVpnManagerFactoryReset)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerFactoryReset)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerFactoryReset, _err)
 	}

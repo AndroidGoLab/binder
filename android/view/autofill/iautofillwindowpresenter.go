@@ -99,7 +99,7 @@ func (p *AutofillWindowPresenterProxy) Show(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAutofillWindowPresenter, MethodIAutofillWindowPresenterShow, TransactionIAutofillWindowPresenterShow)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAutofillWindowPresenter, MethodIAutofillWindowPresenterShow)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAutofillWindowPresenter, MethodIAutofillWindowPresenterShow, _err)
 	}
@@ -149,7 +149,7 @@ func (p *AutofillWindowPresenterProxy) Hide(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAutofillWindowPresenter, MethodIAutofillWindowPresenterHide, TransactionIAutofillWindowPresenterHide)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAutofillWindowPresenter, MethodIAutofillWindowPresenterHide)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAutofillWindowPresenter, MethodIAutofillWindowPresenterHide, _err)
 	}

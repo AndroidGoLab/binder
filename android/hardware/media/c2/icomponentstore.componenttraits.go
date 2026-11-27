@@ -28,9 +28,7 @@ func (s *IComponentStoreComponentTraits) MarshalParcel(
 	p.WriteInt32(int32(s.Kind))
 	p.WriteInt32(s.Rank)
 	p.WriteString16(s.MediaType)
-	if s.Aliases == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Aliases)))
 		for _, _item := range s.Aliases {
 			p.WriteString16(_item)

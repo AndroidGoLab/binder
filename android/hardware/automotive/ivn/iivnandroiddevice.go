@@ -66,7 +66,7 @@ func (p *IvnAndroidDeviceProxy) GetMyDeviceId(
 	}()
 	_data.WriteInterfaceToken(DescriptorIIvnAndroidDevice)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetMyDeviceId, TransactionIIvnAndroidDeviceGetMyDeviceId)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetMyDeviceId, TransactionIIvnAndroidDeviceGetMyDeviceId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetMyDeviceId, _err)
 	}
@@ -110,7 +110,7 @@ func (p *IvnAndroidDeviceProxy) GetOtherDeviceIds(
 	}()
 	_data.WriteInterfaceToken(DescriptorIIvnAndroidDevice)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetOtherDeviceIds, TransactionIIvnAndroidDeviceGetOtherDeviceIds)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetOtherDeviceIds, TransactionIIvnAndroidDeviceGetOtherDeviceIds)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetOtherDeviceIds, _err)
 	}
@@ -183,7 +183,7 @@ func (p *IvnAndroidDeviceProxy) GetDeviceIdForOccupantZone(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetDeviceIdForOccupantZone, TransactionIIvnAndroidDeviceGetDeviceIdForOccupantZone)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetDeviceIdForOccupantZone, TransactionIIvnAndroidDeviceGetDeviceIdForOccupantZone)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetDeviceIdForOccupantZone, _err)
 	}
@@ -243,7 +243,7 @@ func (p *IvnAndroidDeviceProxy) GetOccupantZonesForDevice(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetOccupantZonesForDevice, TransactionIIvnAndroidDeviceGetOccupantZonesForDevice)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetOccupantZonesForDevice, TransactionIIvnAndroidDeviceGetOccupantZonesForDevice)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetOccupantZonesForDevice, _err)
 	}
@@ -305,7 +305,7 @@ func (p *IvnAndroidDeviceProxy) GetMyEndpointInfo(
 	}()
 	_data.WriteInterfaceToken(DescriptorIIvnAndroidDevice)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetMyEndpointInfo, TransactionIIvnAndroidDeviceGetMyEndpointInfo)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetMyEndpointInfo, TransactionIIvnAndroidDeviceGetMyEndpointInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetMyEndpointInfo, _err)
 	}
@@ -370,7 +370,7 @@ func (p *IvnAndroidDeviceProxy) GetEndpointInfoForDevice(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetEndpointInfoForDevice, TransactionIIvnAndroidDeviceGetEndpointInfoForDevice)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetEndpointInfoForDevice, TransactionIIvnAndroidDeviceGetEndpointInfoForDevice)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetEndpointInfoForDevice, _err)
 	}
@@ -449,9 +449,7 @@ func (s *IvnAndroidDeviceStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(_item)
@@ -484,9 +482,7 @@ func (s *IvnAndroidDeviceStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)

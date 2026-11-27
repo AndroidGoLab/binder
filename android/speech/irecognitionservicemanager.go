@@ -104,7 +104,7 @@ func (p *RecognitionServiceManagerProxy) CreateSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecognitionServiceManager, MethodIRecognitionServiceManagerCreateSession, TransactionIRecognitionServiceManagerCreateSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionServiceManager, MethodIRecognitionServiceManagerCreateSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionServiceManager, MethodIRecognitionServiceManagerCreateSession, _err)
 	}
@@ -154,7 +154,7 @@ func (p *RecognitionServiceManagerProxy) SetTemporaryComponent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecognitionServiceManager, MethodIRecognitionServiceManagerSetTemporaryComponent, TransactionIRecognitionServiceManagerSetTemporaryComponent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionServiceManager, MethodIRecognitionServiceManagerSetTemporaryComponent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionServiceManager, MethodIRecognitionServiceManagerSetTemporaryComponent, _err)
 	}

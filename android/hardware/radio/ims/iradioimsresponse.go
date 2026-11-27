@@ -92,7 +92,7 @@ func (p *RadioImsResponseProxy) SetSrvccCallInfoResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioImsResponse, MethodIRadioImsResponseSetSrvccCallInfoResponse, TransactionIRadioImsResponseSetSrvccCallInfoResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioImsResponse, MethodIRadioImsResponseSetSrvccCallInfoResponse, TransactionIRadioImsResponseSetSrvccCallInfoResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioImsResponse, MethodIRadioImsResponseSetSrvccCallInfoResponse, _err)
 	}
@@ -142,7 +142,7 @@ func (p *RadioImsResponseProxy) UpdateImsRegistrationInfoResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioImsResponse, MethodIRadioImsResponseUpdateImsRegistrationInfoResponse, TransactionIRadioImsResponseUpdateImsRegistrationInfoResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioImsResponse, MethodIRadioImsResponseUpdateImsRegistrationInfoResponse, TransactionIRadioImsResponseUpdateImsRegistrationInfoResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioImsResponse, MethodIRadioImsResponseUpdateImsRegistrationInfoResponse, _err)
 	}
@@ -211,7 +211,7 @@ func (p *RadioImsResponseProxy) StartImsTrafficResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioImsResponse, MethodIRadioImsResponseStartImsTrafficResponse, TransactionIRadioImsResponseStartImsTrafficResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioImsResponse, MethodIRadioImsResponseStartImsTrafficResponse, TransactionIRadioImsResponseStartImsTrafficResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioImsResponse, MethodIRadioImsResponseStartImsTrafficResponse, _err)
 	}
@@ -261,7 +261,7 @@ func (p *RadioImsResponseProxy) StopImsTrafficResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioImsResponse, MethodIRadioImsResponseStopImsTrafficResponse, TransactionIRadioImsResponseStopImsTrafficResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioImsResponse, MethodIRadioImsResponseStopImsTrafficResponse, TransactionIRadioImsResponseStopImsTrafficResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioImsResponse, MethodIRadioImsResponseStopImsTrafficResponse, _err)
 	}
@@ -311,7 +311,7 @@ func (p *RadioImsResponseProxy) TriggerEpsFallbackResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioImsResponse, MethodIRadioImsResponseTriggerEpsFallbackResponse, TransactionIRadioImsResponseTriggerEpsFallbackResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioImsResponse, MethodIRadioImsResponseTriggerEpsFallbackResponse, TransactionIRadioImsResponseTriggerEpsFallbackResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioImsResponse, MethodIRadioImsResponseTriggerEpsFallbackResponse, _err)
 	}
@@ -361,7 +361,7 @@ func (p *RadioImsResponseProxy) SendAnbrQueryResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioImsResponse, MethodIRadioImsResponseSendAnbrQueryResponse, TransactionIRadioImsResponseSendAnbrQueryResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioImsResponse, MethodIRadioImsResponseSendAnbrQueryResponse, TransactionIRadioImsResponseSendAnbrQueryResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioImsResponse, MethodIRadioImsResponseSendAnbrQueryResponse, _err)
 	}
@@ -411,7 +411,7 @@ func (p *RadioImsResponseProxy) UpdateImsCallStatusResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioImsResponse, MethodIRadioImsResponseUpdateImsCallStatusResponse, TransactionIRadioImsResponseUpdateImsCallStatusResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioImsResponse, MethodIRadioImsResponseUpdateImsCallStatusResponse, TransactionIRadioImsResponseUpdateImsCallStatusResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioImsResponse, MethodIRadioImsResponseUpdateImsCallStatusResponse, _err)
 	}

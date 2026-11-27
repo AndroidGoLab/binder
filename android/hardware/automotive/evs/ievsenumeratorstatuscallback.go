@@ -83,7 +83,7 @@ func (p *EvsEnumeratorStatusCallbackProxy) DeviceStatusChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsEnumeratorStatusCallback, MethodIEvsEnumeratorStatusCallbackDeviceStatusChanged, TransactionIEvsEnumeratorStatusCallbackDeviceStatusChanged)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsEnumeratorStatusCallback, MethodIEvsEnumeratorStatusCallbackDeviceStatusChanged, TransactionIEvsEnumeratorStatusCallbackDeviceStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsEnumeratorStatusCallback, MethodIEvsEnumeratorStatusCallbackDeviceStatusChanged, _err)
 	}

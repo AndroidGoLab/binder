@@ -80,7 +80,7 @@ func (p *CameraServiceListenerProxy) OnPhysicalCameraStatusChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraServiceListener, MethodICameraServiceListenerOnPhysicalCameraStatusChanged, TransactionICameraServiceListenerOnPhysicalCameraStatusChanged)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraServiceListener, MethodICameraServiceListenerOnPhysicalCameraStatusChanged, TransactionICameraServiceListenerOnPhysicalCameraStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraServiceListener, MethodICameraServiceListenerOnPhysicalCameraStatusChanged, _err)
 	}
@@ -129,7 +129,7 @@ func (p *CameraServiceListenerProxy) OnStatusChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraServiceListener, MethodICameraServiceListenerOnStatusChanged, TransactionICameraServiceListenerOnStatusChanged)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraServiceListener, MethodICameraServiceListenerOnStatusChanged, TransactionICameraServiceListenerOnStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraServiceListener, MethodICameraServiceListenerOnStatusChanged, _err)
 	}

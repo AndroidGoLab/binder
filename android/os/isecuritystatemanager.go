@@ -55,7 +55,7 @@ func (p *SecurityStateManagerProxy) GetGlobalSecurityState(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISecurityStateManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecurityStateManager, MethodISecurityStateManagerGetGlobalSecurityState, TransactionISecurityStateManagerGetGlobalSecurityState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISecurityStateManager, MethodISecurityStateManagerGetGlobalSecurityState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecurityStateManager, MethodISecurityStateManagerGetGlobalSecurityState, _err)
 	}

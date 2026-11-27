@@ -252,7 +252,7 @@ func (p *InstalldProxy) CreateUserData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldCreateUserData, TransactionIInstalldCreateUserData)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldCreateUserData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldCreateUserData, _err)
 	}
@@ -317,7 +317,7 @@ func (p *InstalldProxy) DestroyUserData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldDestroyUserData, TransactionIInstalldDestroyUserData)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldDestroyUserData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldDestroyUserData, _err)
 	}
@@ -356,7 +356,7 @@ func (p *InstalldProxy) SetFirstBoot(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInstalld)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldSetFirstBoot, TransactionIInstalldSetFirstBoot)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldSetFirstBoot)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldSetFirstBoot, _err)
 	}
@@ -417,7 +417,7 @@ func (p *InstalldProxy) CreateAppData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldCreateAppData, TransactionIInstalldCreateAppData)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldCreateAppData)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldCreateAppData, _err)
 	}
@@ -471,7 +471,9 @@ func (p *InstalldProxy) CreateAppDataBatched(
 		"[Landroid/os/CreateAppDataArgs;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if args == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(args)))
 			for _, _item := range args {
 				_data.WriteInt32(1)
@@ -485,7 +487,9 @@ func (p *InstalldProxy) CreateAppDataBatched(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if args == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(args)))
 					for _, _item := range args {
 						_data.WriteInt32(1)
@@ -498,7 +502,7 @@ func (p *InstalldProxy) CreateAppDataBatched(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldCreateAppDataBatched, TransactionIInstalldCreateAppDataBatched)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldCreateAppDataBatched)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldCreateAppDataBatched, _err)
 	}
@@ -582,7 +586,7 @@ func (p *InstalldProxy) ReconcileSdkData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldReconcileSdkData, TransactionIInstalldReconcileSdkData)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldReconcileSdkData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldReconcileSdkData, _err)
 	}
@@ -662,7 +666,7 @@ func (p *InstalldProxy) RestoreconAppData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldRestoreconAppData, TransactionIInstalldRestoreconAppData)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldRestoreconAppData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldRestoreconAppData, _err)
 	}
@@ -732,7 +736,7 @@ func (p *InstalldProxy) MigrateAppData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldMigrateAppData, TransactionIInstalldMigrateAppData)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldMigrateAppData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldMigrateAppData, _err)
 	}
@@ -807,7 +811,7 @@ func (p *InstalldProxy) ClearAppData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldClearAppData, TransactionIInstalldClearAppData)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldClearAppData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldClearAppData, _err)
 	}
@@ -882,7 +886,7 @@ func (p *InstalldProxy) DestroyAppData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldDestroyAppData, TransactionIInstalldDestroyAppData)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldDestroyAppData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldDestroyAppData, _err)
 	}
@@ -942,7 +946,7 @@ func (p *InstalldProxy) FixupAppData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldFixupAppData, TransactionIInstalldFixupAppData)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldFixupAppData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldFixupAppData, _err)
 	}
@@ -999,7 +1003,9 @@ func (p *InstalldProxy) GetAppSize(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(uuid)
-		{
+		if packageNames == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -1008,13 +1014,17 @@ func (p *InstalldProxy) GetAppSize(
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(flags)
 		_data.WriteInt32(appId)
-		{
+		if ceDataInodes == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(ceDataInodes)))
 			for _, _item := range ceDataInodes {
 				_data.WriteInt64(_item)
 			}
 		}
-		{
+		if codePaths == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(codePaths)))
 			for _, _item := range codePaths {
 				_data.WriteString16(_item)
@@ -1027,7 +1037,9 @@ func (p *InstalldProxy) GetAppSize(
 			case 0:
 				_data.WriteString16(uuid)
 			case 1:
-				{
+				if packageNames == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -1040,14 +1052,18 @@ func (p *InstalldProxy) GetAppSize(
 			case 4:
 				_data.WriteInt32(appId)
 			case 5:
-				{
+				if ceDataInodes == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(ceDataInodes)))
 					for _, _item := range ceDataInodes {
 						_data.WriteInt64(_item)
 					}
 				}
 			case 6:
-				{
+				if codePaths == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(codePaths)))
 					for _, _item := range codePaths {
 						_data.WriteString16(_item)
@@ -1057,7 +1073,7 @@ func (p *InstalldProxy) GetAppSize(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldGetAppSize, TransactionIInstalldGetAppSize)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldGetAppSize)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldGetAppSize, _err)
 	}
@@ -1128,7 +1144,9 @@ func (p *InstalldProxy) GetUserSize(
 		_data.WriteString16(uuid)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(flags)
-		{
+		if appIds == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(appIds)))
 			for _, _item := range appIds {
 				_data.WriteInt32(_item)
@@ -1145,7 +1163,9 @@ func (p *InstalldProxy) GetUserSize(
 			case 2:
 				_data.WriteInt32(flags)
 			case 3:
-				{
+				if appIds == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(appIds)))
 					for _, _item := range appIds {
 						_data.WriteInt32(_item)
@@ -1155,7 +1175,7 @@ func (p *InstalldProxy) GetUserSize(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldGetUserSize, TransactionIInstalldGetUserSize)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldGetUserSize)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldGetUserSize, _err)
 	}
@@ -1226,7 +1246,9 @@ func (p *InstalldProxy) GetExternalSize(
 		_data.WriteString16(uuid)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(flags)
-		{
+		if appIds == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(appIds)))
 			for _, _item := range appIds {
 				_data.WriteInt32(_item)
@@ -1243,7 +1265,9 @@ func (p *InstalldProxy) GetExternalSize(
 			case 2:
 				_data.WriteInt32(flags)
 			case 3:
-				{
+				if appIds == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(appIds)))
 					for _, _item := range appIds {
 						_data.WriteInt32(_item)
@@ -1253,7 +1277,7 @@ func (p *InstalldProxy) GetExternalSize(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldGetExternalSize, TransactionIInstalldGetExternalSize)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldGetExternalSize)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldGetExternalSize, _err)
 	}
@@ -1320,7 +1344,9 @@ func (p *InstalldProxy) GetAppCrates(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(uuid)
-		{
+		if packageNames == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -1334,7 +1360,9 @@ func (p *InstalldProxy) GetAppCrates(
 			case 0:
 				_data.WriteString16(uuid)
 			case 1:
-				{
+				if packageNames == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -1346,7 +1374,7 @@ func (p *InstalldProxy) GetAppCrates(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldGetAppCrates, TransactionIInstalldGetAppCrates)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldGetAppCrates)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldGetAppCrates, _err)
 	}
@@ -1429,7 +1457,7 @@ func (p *InstalldProxy) GetUserCrates(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldGetUserCrates, TransactionIInstalldGetUserCrates)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldGetUserCrates)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldGetUserCrates, _err)
 	}
@@ -1522,7 +1550,7 @@ func (p *InstalldProxy) SetAppQuota(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldSetAppQuota, TransactionIInstalldSetAppQuota)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldSetAppQuota)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldSetAppQuota, _err)
 	}
@@ -1607,7 +1635,7 @@ func (p *InstalldProxy) MoveCompleteApp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldMoveCompleteApp, TransactionIInstalldMoveCompleteApp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldMoveCompleteApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldMoveCompleteApp, _err)
 	}
@@ -1737,7 +1765,7 @@ func (p *InstalldProxy) Dexopt(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldDexopt, TransactionIInstalldDexopt)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldDexopt)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldDexopt, _err)
 	}
@@ -1797,7 +1825,7 @@ func (p *InstalldProxy) ControlDexOptBlocking(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldControlDexOptBlocking, TransactionIInstalldControlDexOptBlocking)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldControlDexOptBlocking)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldControlDexOptBlocking, _err)
 	}
@@ -1857,7 +1885,7 @@ func (p *InstalldProxy) Rmdex(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldRmdex, TransactionIInstalldRmdex)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldRmdex)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldRmdex, _err)
 	}
@@ -1922,7 +1950,7 @@ func (p *InstalldProxy) MergeProfiles(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldMergeProfiles, TransactionIInstalldMergeProfiles)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldMergeProfiles)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldMergeProfiles, _err)
 	}
@@ -2002,7 +2030,7 @@ func (p *InstalldProxy) DumpProfiles(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldDumpProfiles, TransactionIInstalldDumpProfiles)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldDumpProfiles)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldDumpProfiles, _err)
 	}
@@ -2077,7 +2105,7 @@ func (p *InstalldProxy) CopySystemProfile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldCopySystemProfile, TransactionIInstalldCopySystemProfile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldCopySystemProfile)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldCopySystemProfile, _err)
 	}
@@ -2142,7 +2170,7 @@ func (p *InstalldProxy) ClearAppProfiles(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldClearAppProfiles, TransactionIInstalldClearAppProfiles)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldClearAppProfiles)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldClearAppProfiles, _err)
 	}
@@ -2197,7 +2225,7 @@ func (p *InstalldProxy) DestroyAppProfiles(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldDestroyAppProfiles, TransactionIInstalldDestroyAppProfiles)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldDestroyAppProfiles)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldDestroyAppProfiles, _err)
 	}
@@ -2257,7 +2285,7 @@ func (p *InstalldProxy) DeleteReferenceProfile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldDeleteReferenceProfile, TransactionIInstalldDeleteReferenceProfile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldDeleteReferenceProfile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldDeleteReferenceProfile, _err)
 	}
@@ -2327,7 +2355,7 @@ func (p *InstalldProxy) CreateProfileSnapshot(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldCreateProfileSnapshot, TransactionIInstalldCreateProfileSnapshot)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldCreateProfileSnapshot)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldCreateProfileSnapshot, _err)
 	}
@@ -2392,7 +2420,7 @@ func (p *InstalldProxy) DestroyProfileSnapshot(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldDestroyProfileSnapshot, TransactionIInstalldDestroyProfileSnapshot)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldDestroyProfileSnapshot)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldDestroyProfileSnapshot, _err)
 	}
@@ -2452,7 +2480,7 @@ func (p *InstalldProxy) RmPackageDir(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldRmPackageDir, TransactionIInstalldRmPackageDir)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldRmPackageDir)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldRmPackageDir, _err)
 	}
@@ -2517,7 +2545,7 @@ func (p *InstalldProxy) FreeCache(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldFreeCache, TransactionIInstalldFreeCache)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldFreeCache)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldFreeCache, _err)
 	}
@@ -2587,7 +2615,7 @@ func (p *InstalldProxy) LinkNativeLibraryDirectory(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldLinkNativeLibraryDirectory, TransactionIInstalldLinkNativeLibraryDirectory)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldLinkNativeLibraryDirectory)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldLinkNativeLibraryDirectory, _err)
 	}
@@ -2652,7 +2680,7 @@ func (p *InstalldProxy) CreateOatDir(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldCreateOatDir, TransactionIInstalldCreateOatDir)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldCreateOatDir)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldCreateOatDir, _err)
 	}
@@ -2722,7 +2750,7 @@ func (p *InstalldProxy) LinkFile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldLinkFile, TransactionIInstalldLinkFile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldLinkFile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldLinkFile, _err)
 	}
@@ -2792,7 +2820,7 @@ func (p *InstalldProxy) MoveAb(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldMoveAb, TransactionIInstalldMoveAb)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldMoveAb)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldMoveAb, _err)
 	}
@@ -2862,7 +2890,7 @@ func (p *InstalldProxy) DeleteOdex(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldDeleteOdex, TransactionIInstalldDeleteOdex)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldDeleteOdex)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldDeleteOdex, _err)
 	}
@@ -2924,7 +2952,9 @@ func (p *InstalldProxy) ReconcileSecondaryDexFile(
 		_data.WriteString16(dexPath)
 		_data.WriteString16(pkgName)
 		_data.WriteInt32(uid)
-		{
+		if isas == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(isas)))
 			for _, _item := range isas {
 				_data.WriteString16(_item)
@@ -2943,7 +2973,9 @@ func (p *InstalldProxy) ReconcileSecondaryDexFile(
 			case 2:
 				_data.WriteInt32(uid)
 			case 3:
-				{
+				if isas == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(isas)))
 					for _, _item := range isas {
 						_data.WriteString16(_item)
@@ -2957,7 +2989,7 @@ func (p *InstalldProxy) ReconcileSecondaryDexFile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldReconcileSecondaryDexFile, TransactionIInstalldReconcileSecondaryDexFile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldReconcileSecondaryDexFile)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldReconcileSecondaryDexFile, _err)
 	}
@@ -3037,7 +3069,7 @@ func (p *InstalldProxy) HashSecondaryDexFile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldHashSecondaryDexFile, TransactionIInstalldHashSecondaryDexFile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldHashSecondaryDexFile)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldHashSecondaryDexFile, _err)
 	}
@@ -3081,7 +3113,7 @@ func (p *InstalldProxy) InvalidateMounts(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInstalld)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldInvalidateMounts, TransactionIInstalldInvalidateMounts)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldInvalidateMounts)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldInvalidateMounts, _err)
 	}
@@ -3136,7 +3168,7 @@ func (p *InstalldProxy) IsQuotaSupported(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldIsQuotaSupported, TransactionIInstalldIsQuotaSupported)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldIsQuotaSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldIsQuotaSupported, _err)
 	}
@@ -3221,7 +3253,7 @@ func (p *InstalldProxy) PrepareAppProfile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldPrepareAppProfile, TransactionIInstalldPrepareAppProfile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldPrepareAppProfile)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldPrepareAppProfile, _err)
 	}
@@ -3301,7 +3333,7 @@ func (p *InstalldProxy) SnapshotAppData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldSnapshotAppData, TransactionIInstalldSnapshotAppData)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldSnapshotAppData)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldSnapshotAppData, _err)
 	}
@@ -3391,7 +3423,7 @@ func (p *InstalldProxy) RestoreAppDataSnapshot(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldRestoreAppDataSnapshot, TransactionIInstalldRestoreAppDataSnapshot)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldRestoreAppDataSnapshot)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldRestoreAppDataSnapshot, _err)
 	}
@@ -3471,7 +3503,7 @@ func (p *InstalldProxy) DestroyAppDataSnapshot(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldDestroyAppDataSnapshot, TransactionIInstalldDestroyAppDataSnapshot)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldDestroyAppDataSnapshot)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldDestroyAppDataSnapshot, _err)
 	}
@@ -3521,7 +3553,9 @@ func (p *InstalldProxy) DestroyCeSnapshotsNotSpecified(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(uuid)
 		_data.WriteInt32(_identity.UserID)
-		{
+		if retainSnapshotIds == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(retainSnapshotIds)))
 			for _, _item := range retainSnapshotIds {
 				_data.WriteInt32(_item)
@@ -3536,7 +3570,9 @@ func (p *InstalldProxy) DestroyCeSnapshotsNotSpecified(
 			case 1:
 				_data.WriteInt32(_identity.UserID)
 			case 2:
-				{
+				if retainSnapshotIds == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(retainSnapshotIds)))
 					for _, _item := range retainSnapshotIds {
 						_data.WriteInt32(_item)
@@ -3546,7 +3582,7 @@ func (p *InstalldProxy) DestroyCeSnapshotsNotSpecified(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldDestroyCeSnapshotsNotSpecified, TransactionIInstalldDestroyCeSnapshotsNotSpecified)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldDestroyCeSnapshotsNotSpecified)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldDestroyCeSnapshotsNotSpecified, _err)
 	}
@@ -3601,7 +3637,7 @@ func (p *InstalldProxy) TryMountDataMirror(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldTryMountDataMirror, TransactionIInstalldTryMountDataMirror)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldTryMountDataMirror)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldTryMountDataMirror, _err)
 	}
@@ -3656,7 +3692,7 @@ func (p *InstalldProxy) OnPrivateVolumeRemoved(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldOnPrivateVolumeRemoved, TransactionIInstalldOnPrivateVolumeRemoved)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldOnPrivateVolumeRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldOnPrivateVolumeRemoved, _err)
 	}
@@ -3695,7 +3731,7 @@ func (p *InstalldProxy) MigrateLegacyObbData(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInstalld)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldMigrateLegacyObbData, TransactionIInstalldMigrateLegacyObbData)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldMigrateLegacyObbData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldMigrateLegacyObbData, _err)
 	}
@@ -3760,7 +3796,7 @@ func (p *InstalldProxy) CleanupInvalidPackageDirs(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldCleanupInvalidPackageDirs, TransactionIInstalldCleanupInvalidPackageDirs)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldCleanupInvalidPackageDirs)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldCleanupInvalidPackageDirs, _err)
 	}
@@ -3830,7 +3866,7 @@ func (p *InstalldProxy) GetOdexVisibility(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldGetOdexVisibility, TransactionIInstalldGetOdexVisibility)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldGetOdexVisibility)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldGetOdexVisibility, _err)
 	}
@@ -3899,7 +3935,7 @@ func (p *InstalldProxy) CreateFsveritySetupAuthToken(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldCreateFsveritySetupAuthToken, TransactionIInstalldCreateFsveritySetupAuthToken)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldCreateFsveritySetupAuthToken)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldCreateFsveritySetupAuthToken, _err)
 	}
@@ -3985,7 +4021,7 @@ func (p *InstalldProxy) EnableFsverity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstalld, MethodIInstalldEnableFsverity, TransactionIInstalldEnableFsverity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstalld, MethodIInstalldEnableFsverity)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInstalld, MethodIInstalldEnableFsverity, _err)
 	}

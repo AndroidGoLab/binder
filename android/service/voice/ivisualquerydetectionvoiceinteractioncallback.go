@@ -79,7 +79,7 @@ func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnQueryDetected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVisualQueryDetectionVoiceInteractionCallback, MethodIVisualQueryDetectionVoiceInteractionCallbackOnQueryDetected, TransactionIVisualQueryDetectionVoiceInteractionCallbackOnQueryDetected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVisualQueryDetectionVoiceInteractionCallback, MethodIVisualQueryDetectionVoiceInteractionCallbackOnQueryDetected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVisualQueryDetectionVoiceInteractionCallback, MethodIVisualQueryDetectionVoiceInteractionCallbackOnQueryDetected, _err)
 	}
@@ -129,7 +129,7 @@ func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnResultDetected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVisualQueryDetectionVoiceInteractionCallback, MethodIVisualQueryDetectionVoiceInteractionCallbackOnResultDetected, TransactionIVisualQueryDetectionVoiceInteractionCallbackOnResultDetected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVisualQueryDetectionVoiceInteractionCallback, MethodIVisualQueryDetectionVoiceInteractionCallbackOnResultDetected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVisualQueryDetectionVoiceInteractionCallback, MethodIVisualQueryDetectionVoiceInteractionCallbackOnResultDetected, _err)
 	}
@@ -157,7 +157,7 @@ func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnQueryFinished(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVisualQueryDetectionVoiceInteractionCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVisualQueryDetectionVoiceInteractionCallback, MethodIVisualQueryDetectionVoiceInteractionCallbackOnQueryFinished, TransactionIVisualQueryDetectionVoiceInteractionCallbackOnQueryFinished)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVisualQueryDetectionVoiceInteractionCallback, MethodIVisualQueryDetectionVoiceInteractionCallbackOnQueryFinished)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVisualQueryDetectionVoiceInteractionCallback, MethodIVisualQueryDetectionVoiceInteractionCallbackOnQueryFinished, _err)
 	}
@@ -185,7 +185,7 @@ func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnQueryRejected(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVisualQueryDetectionVoiceInteractionCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVisualQueryDetectionVoiceInteractionCallback, MethodIVisualQueryDetectionVoiceInteractionCallbackOnQueryRejected, TransactionIVisualQueryDetectionVoiceInteractionCallbackOnQueryRejected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVisualQueryDetectionVoiceInteractionCallback, MethodIVisualQueryDetectionVoiceInteractionCallbackOnQueryRejected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVisualQueryDetectionVoiceInteractionCallback, MethodIVisualQueryDetectionVoiceInteractionCallbackOnQueryRejected, _err)
 	}
@@ -235,7 +235,7 @@ func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnVisualQueryDetecti
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVisualQueryDetectionVoiceInteractionCallback, MethodIVisualQueryDetectionVoiceInteractionCallbackOnVisualQueryDetectionServiceFailure, TransactionIVisualQueryDetectionVoiceInteractionCallbackOnVisualQueryDetectionServiceFailure)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVisualQueryDetectionVoiceInteractionCallback, MethodIVisualQueryDetectionVoiceInteractionCallbackOnVisualQueryDetectionServiceFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVisualQueryDetectionVoiceInteractionCallback, MethodIVisualQueryDetectionVoiceInteractionCallbackOnVisualQueryDetectionServiceFailure, _err)
 	}

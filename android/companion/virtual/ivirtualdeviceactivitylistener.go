@@ -87,7 +87,7 @@ func (p *VirtualDeviceActivityListenerProxy) OnTopActivityChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDeviceActivityListener, MethodIVirtualDeviceActivityListenerOnTopActivityChanged, TransactionIVirtualDeviceActivityListenerOnTopActivityChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDeviceActivityListener, MethodIVirtualDeviceActivityListenerOnTopActivityChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDeviceActivityListener, MethodIVirtualDeviceActivityListenerOnTopActivityChanged, _err)
 	}
@@ -131,7 +131,7 @@ func (p *VirtualDeviceActivityListenerProxy) OnDisplayEmpty(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDeviceActivityListener, MethodIVirtualDeviceActivityListenerOnDisplayEmpty, TransactionIVirtualDeviceActivityListenerOnDisplayEmpty)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDeviceActivityListener, MethodIVirtualDeviceActivityListenerOnDisplayEmpty)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDeviceActivityListener, MethodIVirtualDeviceActivityListenerOnDisplayEmpty, _err)
 	}

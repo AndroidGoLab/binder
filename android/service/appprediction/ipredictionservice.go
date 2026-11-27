@@ -111,7 +111,7 @@ func (p *PredictionServiceProxy) OnCreatePredictionSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPredictionService, MethodIPredictionServiceOnCreatePredictionSession, TransactionIPredictionServiceOnCreatePredictionSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPredictionService, MethodIPredictionServiceOnCreatePredictionSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPredictionService, MethodIPredictionServiceOnCreatePredictionSession, _err)
 	}
@@ -172,7 +172,7 @@ func (p *PredictionServiceProxy) NotifyAppTargetEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPredictionService, MethodIPredictionServiceNotifyAppTargetEvent, TransactionIPredictionServiceNotifyAppTargetEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPredictionService, MethodIPredictionServiceNotifyAppTargetEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPredictionService, MethodIPredictionServiceNotifyAppTargetEvent, _err)
 	}
@@ -238,7 +238,7 @@ func (p *PredictionServiceProxy) NotifyLaunchLocationShown(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPredictionService, MethodIPredictionServiceNotifyLaunchLocationShown, TransactionIPredictionServiceNotifyLaunchLocationShown)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPredictionService, MethodIPredictionServiceNotifyLaunchLocationShown)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPredictionService, MethodIPredictionServiceNotifyLaunchLocationShown, _err)
 	}
@@ -312,7 +312,7 @@ func (p *PredictionServiceProxy) SortAppTargets(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPredictionService, MethodIPredictionServiceSortAppTargets, TransactionIPredictionServiceSortAppTargets)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPredictionService, MethodIPredictionServiceSortAppTargets)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPredictionService, MethodIPredictionServiceSortAppTargets, _err)
 	}
@@ -375,7 +375,7 @@ func (p *PredictionServiceProxy) RegisterPredictionUpdates(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPredictionService, MethodIPredictionServiceRegisterPredictionUpdates, TransactionIPredictionServiceRegisterPredictionUpdates)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPredictionService, MethodIPredictionServiceRegisterPredictionUpdates)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPredictionService, MethodIPredictionServiceRegisterPredictionUpdates, _err)
 	}
@@ -438,7 +438,7 @@ func (p *PredictionServiceProxy) UnregisterPredictionUpdates(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPredictionService, MethodIPredictionServiceUnregisterPredictionUpdates, TransactionIPredictionServiceUnregisterPredictionUpdates)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPredictionService, MethodIPredictionServiceUnregisterPredictionUpdates)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPredictionService, MethodIPredictionServiceUnregisterPredictionUpdates, _err)
 	}
@@ -488,7 +488,7 @@ func (p *PredictionServiceProxy) RequestPredictionUpdate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPredictionService, MethodIPredictionServiceRequestPredictionUpdate, TransactionIPredictionServiceRequestPredictionUpdate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPredictionService, MethodIPredictionServiceRequestPredictionUpdate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPredictionService, MethodIPredictionServiceRequestPredictionUpdate, _err)
 	}
@@ -538,7 +538,7 @@ func (p *PredictionServiceProxy) OnDestroyPredictionSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPredictionService, MethodIPredictionServiceOnDestroyPredictionSession, TransactionIPredictionServiceOnDestroyPredictionSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPredictionService, MethodIPredictionServiceOnDestroyPredictionSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPredictionService, MethodIPredictionServiceOnDestroyPredictionSession, _err)
 	}
@@ -601,7 +601,7 @@ func (p *PredictionServiceProxy) RequestServiceFeatures(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPredictionService, MethodIPredictionServiceRequestServiceFeatures, TransactionIPredictionServiceRequestServiceFeatures)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPredictionService, MethodIPredictionServiceRequestServiceFeatures)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPredictionService, MethodIPredictionServiceRequestServiceFeatures, _err)
 	}

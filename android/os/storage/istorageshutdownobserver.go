@@ -67,7 +67,7 @@ func (p *StorageShutdownObserverProxy) OnShutDownComplete(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageShutdownObserver, MethodIStorageShutdownObserverOnShutDownComplete, TransactionIStorageShutdownObserverOnShutDownComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageShutdownObserver, MethodIStorageShutdownObserverOnShutDownComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageShutdownObserver, MethodIStorageShutdownObserverOnShutDownComplete, _err)
 	}

@@ -102,7 +102,7 @@ func (p *VirtualSensorCallbackProxy) OnConfigurationChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualSensorCallback, MethodIVirtualSensorCallbackOnConfigurationChanged, TransactionIVirtualSensorCallbackOnConfigurationChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualSensorCallback, MethodIVirtualSensorCallbackOnConfigurationChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualSensorCallback, MethodIVirtualSensorCallbackOnConfigurationChanged, _err)
 	}
@@ -157,7 +157,7 @@ func (p *VirtualSensorCallbackProxy) OnDirectChannelCreated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualSensorCallback, MethodIVirtualSensorCallbackOnDirectChannelCreated, TransactionIVirtualSensorCallbackOnDirectChannelCreated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualSensorCallback, MethodIVirtualSensorCallbackOnDirectChannelCreated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualSensorCallback, MethodIVirtualSensorCallbackOnDirectChannelCreated, _err)
 	}
@@ -201,7 +201,7 @@ func (p *VirtualSensorCallbackProxy) OnDirectChannelDestroyed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualSensorCallback, MethodIVirtualSensorCallbackOnDirectChannelDestroyed, TransactionIVirtualSensorCallbackOnDirectChannelDestroyed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualSensorCallback, MethodIVirtualSensorCallbackOnDirectChannelDestroyed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualSensorCallback, MethodIVirtualSensorCallbackOnDirectChannelDestroyed, _err)
 	}
@@ -270,7 +270,7 @@ func (p *VirtualSensorCallbackProxy) OnDirectChannelConfigured(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualSensorCallback, MethodIVirtualSensorCallbackOnDirectChannelConfigured, TransactionIVirtualSensorCallbackOnDirectChannelConfigured)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualSensorCallback, MethodIVirtualSensorCallbackOnDirectChannelConfigured)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualSensorCallback, MethodIVirtualSensorCallbackOnDirectChannelConfigured, _err)
 	}

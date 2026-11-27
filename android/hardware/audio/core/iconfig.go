@@ -55,7 +55,7 @@ func (p *ConfigProxy) GetSurroundSoundConfig(
 	}()
 	_data.WriteInterfaceToken(DescriptorIConfig)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConfig, MethodIConfigGetSurroundSoundConfig, TransactionIConfigGetSurroundSoundConfig)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIConfig, MethodIConfigGetSurroundSoundConfig, TransactionIConfigGetSurroundSoundConfig)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConfig, MethodIConfigGetSurroundSoundConfig, _err)
 	}
@@ -104,7 +104,7 @@ func (p *ConfigProxy) GetEngineConfig(
 	}()
 	_data.WriteInterfaceToken(DescriptorIConfig)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConfig, MethodIConfigGetEngineConfig, TransactionIConfigGetEngineConfig)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIConfig, MethodIConfigGetEngineConfig, TransactionIConfigGetEngineConfig)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConfig, MethodIConfigGetEngineConfig, _err)
 	}

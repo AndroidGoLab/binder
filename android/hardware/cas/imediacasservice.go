@@ -83,7 +83,7 @@ func (p *MediaCasServiceProxy) CreateDescrambler(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaCasService, MethodIMediaCasServiceCreateDescrambler, TransactionIMediaCasServiceCreateDescrambler)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIMediaCasService, MethodIMediaCasServiceCreateDescrambler, TransactionIMediaCasServiceCreateDescrambler)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaCasService, MethodIMediaCasServiceCreateDescrambler, _err)
 	}
@@ -164,7 +164,7 @@ func (p *MediaCasServiceProxy) CreatePlugin(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaCasService, MethodIMediaCasServiceCreatePlugin, TransactionIMediaCasServiceCreatePlugin)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIMediaCasService, MethodIMediaCasServiceCreatePlugin, TransactionIMediaCasServiceCreatePlugin)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaCasService, MethodIMediaCasServiceCreatePlugin, _err)
 	}
@@ -216,7 +216,7 @@ func (p *MediaCasServiceProxy) EnumeratePlugins(
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaCasService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaCasService, MethodIMediaCasServiceEnumeratePlugins, TransactionIMediaCasServiceEnumeratePlugins)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIMediaCasService, MethodIMediaCasServiceEnumeratePlugins, TransactionIMediaCasServiceEnumeratePlugins)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaCasService, MethodIMediaCasServiceEnumeratePlugins, _err)
 	}
@@ -294,7 +294,7 @@ func (p *MediaCasServiceProxy) IsDescramblerSupported(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaCasService, MethodIMediaCasServiceIsDescramblerSupported, TransactionIMediaCasServiceIsDescramblerSupported)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIMediaCasService, MethodIMediaCasServiceIsDescramblerSupported, TransactionIMediaCasServiceIsDescramblerSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaCasService, MethodIMediaCasServiceIsDescramblerSupported, _err)
 	}
@@ -354,7 +354,7 @@ func (p *MediaCasServiceProxy) IsSystemIdSupported(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaCasService, MethodIMediaCasServiceIsSystemIdSupported, TransactionIMediaCasServiceIsSystemIdSupported)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIMediaCasService, MethodIMediaCasServiceIsSystemIdSupported, TransactionIMediaCasServiceIsSystemIdSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaCasService, MethodIMediaCasServiceIsSystemIdSupported, _err)
 	}
@@ -482,9 +482,7 @@ func (s *MediaCasServiceStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)

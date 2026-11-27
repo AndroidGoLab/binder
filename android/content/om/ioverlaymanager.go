@@ -109,7 +109,7 @@ func (p *OverlayManagerProxy) GetAllOverlays(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOverlayManager, MethodIOverlayManagerGetAllOverlays, TransactionIOverlayManagerGetAllOverlays)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverlayManager, MethodIOverlayManagerGetAllOverlays)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOverlayManager, MethodIOverlayManagerGetAllOverlays, _err)
 	}
@@ -204,7 +204,7 @@ func (p *OverlayManagerProxy) GetOverlayInfosForTarget(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOverlayManager, MethodIOverlayManagerGetOverlayInfosForTarget, TransactionIOverlayManagerGetOverlayInfosForTarget)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverlayManager, MethodIOverlayManagerGetOverlayInfosForTarget)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOverlayManager, MethodIOverlayManagerGetOverlayInfosForTarget, _err)
 	}
@@ -287,7 +287,7 @@ func (p *OverlayManagerProxy) GetOverlayInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOverlayManager, MethodIOverlayManagerGetOverlayInfo, TransactionIOverlayManagerGetOverlayInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverlayManager, MethodIOverlayManagerGetOverlayInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOverlayManager, MethodIOverlayManagerGetOverlayInfo, _err)
 	}
@@ -363,7 +363,7 @@ func (p *OverlayManagerProxy) GetOverlayInfoByIdentifier(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOverlayManager, MethodIOverlayManagerGetOverlayInfoByIdentifier, TransactionIOverlayManagerGetOverlayInfoByIdentifier)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverlayManager, MethodIOverlayManagerGetOverlayInfoByIdentifier)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOverlayManager, MethodIOverlayManagerGetOverlayInfoByIdentifier, _err)
 	}
@@ -438,7 +438,7 @@ func (p *OverlayManagerProxy) SetEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOverlayManager, MethodIOverlayManagerSetEnabled, TransactionIOverlayManagerSetEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverlayManager, MethodIOverlayManagerSetEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOverlayManager, MethodIOverlayManagerSetEnabled, _err)
 	}
@@ -508,7 +508,7 @@ func (p *OverlayManagerProxy) SetEnabledExclusive(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOverlayManager, MethodIOverlayManagerSetEnabledExclusive, TransactionIOverlayManagerSetEnabledExclusive)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverlayManager, MethodIOverlayManagerSetEnabledExclusive)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOverlayManager, MethodIOverlayManagerSetEnabledExclusive, _err)
 	}
@@ -573,7 +573,7 @@ func (p *OverlayManagerProxy) SetEnabledExclusiveInCategory(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOverlayManager, MethodIOverlayManagerSetEnabledExclusiveInCategory, TransactionIOverlayManagerSetEnabledExclusiveInCategory)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverlayManager, MethodIOverlayManagerSetEnabledExclusiveInCategory)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOverlayManager, MethodIOverlayManagerSetEnabledExclusiveInCategory, _err)
 	}
@@ -643,7 +643,7 @@ func (p *OverlayManagerProxy) SetPriority(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOverlayManager, MethodIOverlayManagerSetPriority, TransactionIOverlayManagerSetPriority)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverlayManager, MethodIOverlayManagerSetPriority)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOverlayManager, MethodIOverlayManagerSetPriority, _err)
 	}
@@ -708,7 +708,7 @@ func (p *OverlayManagerProxy) SetHighestPriority(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOverlayManager, MethodIOverlayManagerSetHighestPriority, TransactionIOverlayManagerSetHighestPriority)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverlayManager, MethodIOverlayManagerSetHighestPriority)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOverlayManager, MethodIOverlayManagerSetHighestPriority, _err)
 	}
@@ -773,7 +773,7 @@ func (p *OverlayManagerProxy) SetLowestPriority(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOverlayManager, MethodIOverlayManagerSetLowestPriority, TransactionIOverlayManagerSetLowestPriority)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverlayManager, MethodIOverlayManagerSetLowestPriority)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOverlayManager, MethodIOverlayManagerSetLowestPriority, _err)
 	}
@@ -817,7 +817,7 @@ func (p *OverlayManagerProxy) GetDefaultOverlayPackages(
 	}()
 	_data.WriteInterfaceToken(DescriptorIOverlayManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOverlayManager, MethodIOverlayManagerGetDefaultOverlayPackages, TransactionIOverlayManagerGetDefaultOverlayPackages)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverlayManager, MethodIOverlayManagerGetDefaultOverlayPackages)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOverlayManager, MethodIOverlayManagerGetDefaultOverlayPackages, _err)
 	}
@@ -895,7 +895,7 @@ func (p *OverlayManagerProxy) InvalidateCachesForOverlay(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOverlayManager, MethodIOverlayManagerInvalidateCachesForOverlay, TransactionIOverlayManagerInvalidateCachesForOverlay)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverlayManager, MethodIOverlayManagerInvalidateCachesForOverlay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOverlayManager, MethodIOverlayManagerInvalidateCachesForOverlay, _err)
 	}
@@ -956,7 +956,7 @@ func (p *OverlayManagerProxy) Commit(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOverlayManager, MethodIOverlayManagerCommit, TransactionIOverlayManagerCommit)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverlayManager, MethodIOverlayManagerCommit)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOverlayManager, MethodIOverlayManagerCommit, _err)
 	}
@@ -995,7 +995,7 @@ func (p *OverlayManagerProxy) GetPartitionOrder(
 	}()
 	_data.WriteInterfaceToken(DescriptorIOverlayManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOverlayManager, MethodIOverlayManagerGetPartitionOrder, TransactionIOverlayManagerGetPartitionOrder)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverlayManager, MethodIOverlayManagerGetPartitionOrder)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOverlayManager, MethodIOverlayManagerGetPartitionOrder, _err)
 	}
@@ -1039,7 +1039,7 @@ func (p *OverlayManagerProxy) IsDefaultPartitionOrder(
 	}()
 	_data.WriteInterfaceToken(DescriptorIOverlayManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOverlayManager, MethodIOverlayManagerIsDefaultPartitionOrder, TransactionIOverlayManagerIsDefaultPartitionOrder)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverlayManager, MethodIOverlayManagerIsDefaultPartitionOrder)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOverlayManager, MethodIOverlayManagerIsDefaultPartitionOrder, _err)
 	}

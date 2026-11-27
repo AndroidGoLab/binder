@@ -80,7 +80,7 @@ func (p *FeatureProvisioningCallbackProxy) OnFeatureProvisioningChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFeatureProvisioningCallback, MethodIFeatureProvisioningCallbackOnFeatureProvisioningChanged, TransactionIFeatureProvisioningCallbackOnFeatureProvisioningChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFeatureProvisioningCallback, MethodIFeatureProvisioningCallbackOnFeatureProvisioningChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFeatureProvisioningCallback, MethodIFeatureProvisioningCallbackOnFeatureProvisioningChanged, _err)
 	}
@@ -134,7 +134,7 @@ func (p *FeatureProvisioningCallbackProxy) OnRcsFeatureProvisioningChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFeatureProvisioningCallback, MethodIFeatureProvisioningCallbackOnRcsFeatureProvisioningChanged, TransactionIFeatureProvisioningCallbackOnRcsFeatureProvisioningChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFeatureProvisioningCallback, MethodIFeatureProvisioningCallbackOnRcsFeatureProvisioningChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFeatureProvisioningCallback, MethodIFeatureProvisioningCallbackOnRcsFeatureProvisioningChanged, _err)
 	}

@@ -67,7 +67,9 @@ func (p *CacheQuotaServiceProxy) ComputeCacheQuotaHints(
 		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		{
+		if requests == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(requests)))
 			for _, _item := range requests {
 				_data.WriteInt32(1)
@@ -86,7 +88,9 @@ func (p *CacheQuotaServiceProxy) ComputeCacheQuotaHints(
 					return _err
 				}
 			case 1:
-				{
+				if requests == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(requests)))
 					for _, _item := range requests {
 						_data.WriteInt32(1)
@@ -99,7 +103,7 @@ func (p *CacheQuotaServiceProxy) ComputeCacheQuotaHints(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICacheQuotaService, MethodICacheQuotaServiceComputeCacheQuotaHints, TransactionICacheQuotaServiceComputeCacheQuotaHints)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICacheQuotaService, MethodICacheQuotaServiceComputeCacheQuotaHints)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICacheQuotaService, MethodICacheQuotaServiceComputeCacheQuotaHints, _err)
 	}

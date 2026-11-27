@@ -56,7 +56,9 @@ func (p *FaceAuthenticatorsRegisteredCallbackProxy) OnAllAuthenticatorsRegistere
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if sensors == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(sensors)))
 			for _, _item := range sensors {
 				_data.WriteInt32(1)
@@ -70,7 +72,9 @@ func (p *FaceAuthenticatorsRegisteredCallbackProxy) OnAllAuthenticatorsRegistere
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if sensors == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(sensors)))
 					for _, _item := range sensors {
 						_data.WriteInt32(1)
@@ -83,7 +87,7 @@ func (p *FaceAuthenticatorsRegisteredCallbackProxy) OnAllAuthenticatorsRegistere
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFaceAuthenticatorsRegisteredCallback, MethodIFaceAuthenticatorsRegisteredCallbackOnAllAuthenticatorsRegistered, TransactionIFaceAuthenticatorsRegisteredCallbackOnAllAuthenticatorsRegistered)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceAuthenticatorsRegisteredCallback, MethodIFaceAuthenticatorsRegisteredCallbackOnAllAuthenticatorsRegistered)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceAuthenticatorsRegisteredCallback, MethodIFaceAuthenticatorsRegisteredCallbackOnAllAuthenticatorsRegistered, _err)
 	}

@@ -26,7 +26,11 @@ func (s *NanDataPathRequestInd) MarshalParcel(
 	p.WriteFixedByteArray(s.PeerDiscMacAddr, 6)
 	p.WriteInt32(s.NdpInstanceId)
 	p.WriteBool(s.SecurityRequired)
-	p.WriteByteArray(s.AppInfo)
+	if s.AppInfo == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.AppInfo)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

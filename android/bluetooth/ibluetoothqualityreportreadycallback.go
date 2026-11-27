@@ -89,7 +89,7 @@ func (p *BluetoothQualityReportReadyCallbackProxy) OnBluetoothQualityReportReady
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothQualityReportReadyCallback, MethodIBluetoothQualityReportReadyCallbackOnBluetoothQualityReportReady, TransactionIBluetoothQualityReportReadyCallbackOnBluetoothQualityReportReady)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothQualityReportReadyCallback, MethodIBluetoothQualityReportReadyCallbackOnBluetoothQualityReportReady)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothQualityReportReadyCallback, MethodIBluetoothQualityReportReadyCallbackOnBluetoothQualityReportReady, _err)
 	}

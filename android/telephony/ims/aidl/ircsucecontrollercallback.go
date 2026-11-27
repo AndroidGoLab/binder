@@ -63,7 +63,9 @@ func (p *RcsUceControllerCallbackProxy) OnCapabilitiesReceived(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if contactCapabilities == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(contactCapabilities)))
 			for _, _item := range contactCapabilities {
 				_data.WriteInt32(1)
@@ -77,7 +79,9 @@ func (p *RcsUceControllerCallbackProxy) OnCapabilitiesReceived(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if contactCapabilities == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(contactCapabilities)))
 					for _, _item := range contactCapabilities {
 						_data.WriteInt32(1)
@@ -90,7 +94,7 @@ func (p *RcsUceControllerCallbackProxy) OnCapabilitiesReceived(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRcsUceControllerCallback, MethodIRcsUceControllerCallbackOnCapabilitiesReceived, TransactionIRcsUceControllerCallbackOnCapabilitiesReceived)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRcsUceControllerCallback, MethodIRcsUceControllerCallbackOnCapabilitiesReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRcsUceControllerCallback, MethodIRcsUceControllerCallbackOnCapabilitiesReceived, _err)
 	}
@@ -140,7 +144,7 @@ func (p *RcsUceControllerCallbackProxy) OnComplete(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRcsUceControllerCallback, MethodIRcsUceControllerCallbackOnComplete, TransactionIRcsUceControllerCallbackOnComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRcsUceControllerCallback, MethodIRcsUceControllerCallbackOnComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRcsUceControllerCallback, MethodIRcsUceControllerCallbackOnComplete, _err)
 	}
@@ -200,7 +204,7 @@ func (p *RcsUceControllerCallbackProxy) OnError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRcsUceControllerCallback, MethodIRcsUceControllerCallbackOnError, TransactionIRcsUceControllerCallbackOnError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRcsUceControllerCallback, MethodIRcsUceControllerCallbackOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRcsUceControllerCallback, MethodIRcsUceControllerCallbackOnError, _err)
 	}

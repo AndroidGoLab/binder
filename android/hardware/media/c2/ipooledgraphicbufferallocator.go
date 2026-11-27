@@ -76,7 +76,7 @@ func (p *PooledGraphicBufferAllocatorProxy) Allocate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPooledGraphicBufferAllocator, MethodIPooledGraphicBufferAllocatorAllocate, TransactionIPooledGraphicBufferAllocatorAllocate)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPooledGraphicBufferAllocator, MethodIPooledGraphicBufferAllocatorAllocate, TransactionIPooledGraphicBufferAllocatorAllocate)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPooledGraphicBufferAllocator, MethodIPooledGraphicBufferAllocatorAllocate, _err)
 	}
@@ -141,7 +141,7 @@ func (p *PooledGraphicBufferAllocatorProxy) Deallocate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPooledGraphicBufferAllocator, MethodIPooledGraphicBufferAllocatorDeallocate, TransactionIPooledGraphicBufferAllocatorDeallocate)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPooledGraphicBufferAllocator, MethodIPooledGraphicBufferAllocatorDeallocate, TransactionIPooledGraphicBufferAllocatorDeallocate)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPooledGraphicBufferAllocator, MethodIPooledGraphicBufferAllocatorDeallocate, _err)
 	}

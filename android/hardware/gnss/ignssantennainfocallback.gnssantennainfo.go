@@ -28,9 +28,7 @@ func (s *IGnssAntennaInfoCallbackGnssAntennaInfo) MarshalParcel(
 	if _err := s.PhaseCenterOffsetCoordinateMillimeters.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	if s.PhaseCenterVariationCorrectionMillimeters == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.PhaseCenterVariationCorrectionMillimeters)))
 		for _, _item := range s.PhaseCenterVariationCorrectionMillimeters {
 			p.WriteInt32(1)
@@ -39,9 +37,7 @@ func (s *IGnssAntennaInfoCallbackGnssAntennaInfo) MarshalParcel(
 			}
 		}
 	}
-	if s.PhaseCenterVariationCorrectionUncertaintyMillimeters == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.PhaseCenterVariationCorrectionUncertaintyMillimeters)))
 		for _, _item := range s.PhaseCenterVariationCorrectionUncertaintyMillimeters {
 			p.WriteInt32(1)
@@ -50,9 +46,7 @@ func (s *IGnssAntennaInfoCallbackGnssAntennaInfo) MarshalParcel(
 			}
 		}
 	}
-	if s.SignalGainCorrectionDbi == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.SignalGainCorrectionDbi)))
 		for _, _item := range s.SignalGainCorrectionDbi {
 			p.WriteInt32(1)
@@ -61,9 +55,7 @@ func (s *IGnssAntennaInfoCallbackGnssAntennaInfo) MarshalParcel(
 			}
 		}
 	}
-	if s.SignalGainCorrectionUncertaintyDbi == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.SignalGainCorrectionUncertaintyDbi)))
 		for _, _item := range s.SignalGainCorrectionUncertaintyDbi {
 			p.WriteInt32(1)

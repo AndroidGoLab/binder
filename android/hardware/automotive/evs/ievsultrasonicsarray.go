@@ -85,7 +85,7 @@ func (p *EvsUltrasonicsArrayProxy) DoneWithDataFrame(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArrayDoneWithDataFrame, TransactionIEvsUltrasonicsArrayDoneWithDataFrame)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArrayDoneWithDataFrame, TransactionIEvsUltrasonicsArrayDoneWithDataFrame)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArrayDoneWithDataFrame, _err)
 	}
@@ -124,7 +124,7 @@ func (p *EvsUltrasonicsArrayProxy) GetUltrasonicArrayInfo(
 	}()
 	_data.WriteInterfaceToken(DescriptorIEvsUltrasonicsArray)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArrayGetUltrasonicArrayInfo, TransactionIEvsUltrasonicsArrayGetUltrasonicArrayInfo)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArrayGetUltrasonicArrayInfo, TransactionIEvsUltrasonicsArrayGetUltrasonicArrayInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArrayGetUltrasonicArrayInfo, _err)
 	}
@@ -189,7 +189,7 @@ func (p *EvsUltrasonicsArrayProxy) SetMaxFramesInFlight(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArraySetMaxFramesInFlight, TransactionIEvsUltrasonicsArraySetMaxFramesInFlight)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArraySetMaxFramesInFlight, TransactionIEvsUltrasonicsArraySetMaxFramesInFlight)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArraySetMaxFramesInFlight, _err)
 	}
@@ -252,7 +252,7 @@ func (p *EvsUltrasonicsArrayProxy) StartStream(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArrayStartStream, TransactionIEvsUltrasonicsArrayStartStream)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArrayStartStream, TransactionIEvsUltrasonicsArrayStartStream)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArrayStartStream, _err)
 	}
@@ -296,7 +296,7 @@ func (p *EvsUltrasonicsArrayProxy) StopStream(
 	}()
 	_data.WriteInterfaceToken(DescriptorIEvsUltrasonicsArray)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArrayStopStream, TransactionIEvsUltrasonicsArrayStopStream)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArrayStopStream, TransactionIEvsUltrasonicsArrayStopStream)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArrayStopStream, _err)
 	}

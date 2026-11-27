@@ -59,7 +59,9 @@ func (p *AmbientContextObserverProxy) OnEvents(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if events == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(events)))
 			for _, _item := range events {
 				_data.WriteInt32(1)
@@ -73,7 +75,9 @@ func (p *AmbientContextObserverProxy) OnEvents(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if events == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(events)))
 					for _, _item := range events {
 						_data.WriteInt32(1)
@@ -86,7 +90,7 @@ func (p *AmbientContextObserverProxy) OnEvents(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAmbientContextObserver, MethodIAmbientContextObserverOnEvents, TransactionIAmbientContextObserverOnEvents)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAmbientContextObserver, MethodIAmbientContextObserverOnEvents)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAmbientContextObserver, MethodIAmbientContextObserverOnEvents, _err)
 	}
@@ -130,7 +134,7 @@ func (p *AmbientContextObserverProxy) OnRegistrationComplete(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAmbientContextObserver, MethodIAmbientContextObserverOnRegistrationComplete, TransactionIAmbientContextObserverOnRegistrationComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAmbientContextObserver, MethodIAmbientContextObserverOnRegistrationComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAmbientContextObserver, MethodIAmbientContextObserverOnRegistrationComplete, _err)
 	}

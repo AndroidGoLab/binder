@@ -72,7 +72,7 @@ func (p *MediaResourceMonitorProxy) NotifyResourceGranted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaResourceMonitor, MethodIMediaResourceMonitorNotifyResourceGranted, TransactionIMediaResourceMonitorNotifyResourceGranted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaResourceMonitor, MethodIMediaResourceMonitorNotifyResourceGranted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaResourceMonitor, MethodIMediaResourceMonitorNotifyResourceGranted, _err)
 	}

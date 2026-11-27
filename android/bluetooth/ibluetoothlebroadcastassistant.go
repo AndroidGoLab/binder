@@ -135,7 +135,7 @@ func (p *BluetoothLeBroadcastAssistantProxy) GetConnectionState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLeBroadcastAssistant, MethodIBluetoothLeBroadcastAssistantGetConnectionState, TransactionIBluetoothLeBroadcastAssistantGetConnectionState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeBroadcastAssistant, MethodIBluetoothLeBroadcastAssistantGetConnectionState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeBroadcastAssistant, MethodIBluetoothLeBroadcastAssistantGetConnectionState, _err)
 	}
@@ -195,7 +195,9 @@ func (p *BluetoothLeBroadcastAssistantProxy) GetDevicesMatchingConnectionStates(
 		"Landroid/content/AttributionSource;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if states == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(states)))
 			for _, _item := range states {
 				_data.WriteInt32(_item)
@@ -210,7 +212,9 @@ func (p *BluetoothLeBroadcastAssistantProxy) GetDevicesMatchingConnectionStates(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if states == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(states)))
 					for _, _item := range states {
 						_data.WriteInt32(_item)
@@ -225,7 +229,7 @@ func (p *BluetoothLeBroadcastAssistantProxy) GetDevicesMatchingConnectionStates(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLeBroadcastAssistant, MethodIBluetoothLeBroadcastAssistantGetDevicesMatchingConnectionStates, TransactionIBluetoothLeBroadcastAssistantGetDevicesMatchingConnectionStates)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeBroadcastAssistant, MethodIBluetoothLeBroadcastAssistantGetDevicesMatchingConnectionStates)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeBroadcastAssistant, MethodIBluetoothLeBroadcastAssistantGetDevicesMatchingConnectionStates, _err)
 	}
@@ -318,7 +322,7 @@ func (p *BluetoothLeBroadcastAssistantProxy) GetConnectedDevices(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLeBroadcastAssistant, MethodIBluetoothLeBroadcastAssistantGetConnectedDevices, TransactionIBluetoothLeBroadcastAssistantGetConnectedDevices)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeBroadcastAssistant, MethodIBluetoothLeBroadcastAssistantGetConnectedDevices)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeBroadcastAssistant, MethodIBluetoothLeBroadcastAssistantGetConnectedDevices, _err)
 	}
@@ -427,7 +431,7 @@ func (p *BluetoothLeBroadcastAssistantProxy) SetConnectionPolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLeBroadcastAssistant, MethodIBluetoothLeBroadcastAssistantSetConnectionPolicy, TransactionIBluetoothLeBroadcastAssistantSetConnectionPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeBroadcastAssistant, MethodIBluetoothLeBroadcastAssistantSetConnectionPolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeBroadcastAssistant, MethodIBluetoothLeBroadcastAssistantSetConnectionPolicy, _err)
 	}
@@ -513,7 +517,7 @@ func (p *BluetoothLeBroadcastAssistantProxy) GetConnectionPolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLeBroadcastAssistant, MethodIBluetoothLeBroadcastAssistantGetConnectionPolicy, TransactionIBluetoothLeBroadcastAssistantGetConnectionPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeBroadcastAssistant, MethodIBluetoothLeBroadcastAssistantGetConnectionPolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeBroadcastAssistant, MethodIBluetoothLeBroadcastAssistantGetConnectionPolicy, _err)
 	}
@@ -597,7 +601,7 @@ func (p *BluetoothLeBroadcastAssistantProxy) RegisterCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLeBroadcastAssistant, MethodIBluetoothLeBroadcastAssistantRegisterCallback, TransactionIBluetoothLeBroadcastAssistantRegisterCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeBroadcastAssistant, MethodIBluetoothLeBroadcastAssistantRegisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeBroadcastAssistant, MethodIBluetoothLeBroadcastAssistantRegisterCallback, _err)
 	}
@@ -676,7 +680,7 @@ func (p *BluetoothLeBroadcastAssistantProxy) UnregisterCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLeBroadcastAssistant, MethodIBluetoothLeBroadcastAssistantUnregisterCallback, TransactionIBluetoothLeBroadcastAssistantUnregisterCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeBroadcastAssistant, MethodIBluetoothLeBroadcastAssistantUnregisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeBroadcastAssistant, MethodIBluetoothLeBroadcastAssistantUnregisterCallback, _err)
 	}
@@ -731,7 +735,9 @@ func (p *BluetoothLeBroadcastAssistantProxy) StartSearchingForSources(
 		"Landroid/content/AttributionSource;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if filters == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(filters)))
 			for _, _item := range filters {
 				_data.WriteInt32(1)
@@ -749,7 +755,9 @@ func (p *BluetoothLeBroadcastAssistantProxy) StartSearchingForSources(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if filters == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(filters)))
 					for _, _item := range filters {
 						_data.WriteInt32(1)
@@ -767,7 +775,7 @@ func (p *BluetoothLeBroadcastAssistantProxy) StartSearchingForSources(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLeBroadcastAssistant, MethodIBluetoothLeBroadcastAssistantStartSearchingForSources, TransactionIBluetoothLeBroadcastAssistantStartSearchingForSources)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeBroadcastAssistant, MethodIBluetoothLeBroadcastAssistantStartSearchingForSources)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeBroadcastAssistant, MethodIBluetoothLeBroadcastAssistantStartSearchingForSources, _err)
 	}
@@ -837,7 +845,7 @@ func (p *BluetoothLeBroadcastAssistantProxy) StopSearchingForSources(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLeBroadcastAssistant, MethodIBluetoothLeBroadcastAssistantStopSearchingForSources, TransactionIBluetoothLeBroadcastAssistantStopSearchingForSources)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeBroadcastAssistant, MethodIBluetoothLeBroadcastAssistantStopSearchingForSources)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeBroadcastAssistant, MethodIBluetoothLeBroadcastAssistantStopSearchingForSources, _err)
 	}
@@ -907,7 +915,7 @@ func (p *BluetoothLeBroadcastAssistantProxy) IsSearchInProgress(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLeBroadcastAssistant, MethodIBluetoothLeBroadcastAssistantIsSearchInProgress, TransactionIBluetoothLeBroadcastAssistantIsSearchInProgress)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeBroadcastAssistant, MethodIBluetoothLeBroadcastAssistantIsSearchInProgress)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeBroadcastAssistant, MethodIBluetoothLeBroadcastAssistantIsSearchInProgress, _err)
 	}
@@ -1009,7 +1017,7 @@ func (p *BluetoothLeBroadcastAssistantProxy) AddSource(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLeBroadcastAssistant, MethodIBluetoothLeBroadcastAssistantAddSource, TransactionIBluetoothLeBroadcastAssistantAddSource)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeBroadcastAssistant, MethodIBluetoothLeBroadcastAssistantAddSource)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeBroadcastAssistant, MethodIBluetoothLeBroadcastAssistantAddSource, _err)
 	}
@@ -1106,7 +1114,7 @@ func (p *BluetoothLeBroadcastAssistantProxy) ModifySource(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLeBroadcastAssistant, MethodIBluetoothLeBroadcastAssistantModifySource, TransactionIBluetoothLeBroadcastAssistantModifySource)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeBroadcastAssistant, MethodIBluetoothLeBroadcastAssistantModifySource)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeBroadcastAssistant, MethodIBluetoothLeBroadcastAssistantModifySource, _err)
 	}
@@ -1192,7 +1200,7 @@ func (p *BluetoothLeBroadcastAssistantProxy) RemoveSource(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLeBroadcastAssistant, MethodIBluetoothLeBroadcastAssistantRemoveSource, TransactionIBluetoothLeBroadcastAssistantRemoveSource)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeBroadcastAssistant, MethodIBluetoothLeBroadcastAssistantRemoveSource)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeBroadcastAssistant, MethodIBluetoothLeBroadcastAssistantRemoveSource, _err)
 	}
@@ -1273,7 +1281,7 @@ func (p *BluetoothLeBroadcastAssistantProxy) GetAllSources(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLeBroadcastAssistant, MethodIBluetoothLeBroadcastAssistantGetAllSources, TransactionIBluetoothLeBroadcastAssistantGetAllSources)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeBroadcastAssistant, MethodIBluetoothLeBroadcastAssistantGetAllSources)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeBroadcastAssistant, MethodIBluetoothLeBroadcastAssistantGetAllSources, _err)
 	}
@@ -1377,7 +1385,7 @@ func (p *BluetoothLeBroadcastAssistantProxy) GetMaximumSourceCapacity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLeBroadcastAssistant, MethodIBluetoothLeBroadcastAssistantGetMaximumSourceCapacity, TransactionIBluetoothLeBroadcastAssistantGetMaximumSourceCapacity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeBroadcastAssistant, MethodIBluetoothLeBroadcastAssistantGetMaximumSourceCapacity)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeBroadcastAssistant, MethodIBluetoothLeBroadcastAssistantGetMaximumSourceCapacity, _err)
 	}
@@ -1468,7 +1476,7 @@ func (p *BluetoothLeBroadcastAssistantProxy) GetSourceMetadata(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLeBroadcastAssistant, MethodIBluetoothLeBroadcastAssistantGetSourceMetadata, TransactionIBluetoothLeBroadcastAssistantGetSourceMetadata)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeBroadcastAssistant, MethodIBluetoothLeBroadcastAssistantGetSourceMetadata)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeBroadcastAssistant, MethodIBluetoothLeBroadcastAssistantGetSourceMetadata, _err)
 	}

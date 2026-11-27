@@ -87,7 +87,7 @@ func (p *SuspendControlServiceInternalProxy) EnableAutosuspend(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISuspendControlServiceInternal, MethodISuspendControlServiceInternalEnableAutosuspend, TransactionISuspendControlServiceInternalEnableAutosuspend)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISuspendControlServiceInternal, MethodISuspendControlServiceInternalEnableAutosuspend)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISuspendControlServiceInternal, MethodISuspendControlServiceInternalEnableAutosuspend, _err)
 	}
@@ -136,7 +136,7 @@ func (p *SuspendControlServiceInternalProxy) ForceSuspend(
 	}()
 	_data.WriteInterfaceToken(DescriptorISuspendControlServiceInternal)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISuspendControlServiceInternal, MethodISuspendControlServiceInternalForceSuspend, TransactionISuspendControlServiceInternalForceSuspend)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISuspendControlServiceInternal, MethodISuspendControlServiceInternalForceSuspend)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISuspendControlServiceInternal, MethodISuspendControlServiceInternalForceSuspend, _err)
 	}
@@ -180,7 +180,7 @@ func (p *SuspendControlServiceInternalProxy) GetWakeLockStats(
 	}()
 	_data.WriteInterfaceToken(DescriptorISuspendControlServiceInternal)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISuspendControlServiceInternal, MethodISuspendControlServiceInternalGetWakeLockStats, TransactionISuspendControlServiceInternalGetWakeLockStats)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISuspendControlServiceInternal, MethodISuspendControlServiceInternalGetWakeLockStats)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISuspendControlServiceInternal, MethodISuspendControlServiceInternalGetWakeLockStats, _err)
 	}
@@ -242,7 +242,7 @@ func (p *SuspendControlServiceInternalProxy) GetWakeupStats(
 	}()
 	_data.WriteInterfaceToken(DescriptorISuspendControlServiceInternal)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISuspendControlServiceInternal, MethodISuspendControlServiceInternalGetWakeupStats, TransactionISuspendControlServiceInternalGetWakeupStats)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISuspendControlServiceInternal, MethodISuspendControlServiceInternalGetWakeupStats)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISuspendControlServiceInternal, MethodISuspendControlServiceInternalGetWakeupStats, _err)
 	}
@@ -304,7 +304,7 @@ func (p *SuspendControlServiceInternalProxy) GetSuspendStats(
 	}()
 	_data.WriteInterfaceToken(DescriptorISuspendControlServiceInternal)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISuspendControlServiceInternal, MethodISuspendControlServiceInternalGetSuspendStats, TransactionISuspendControlServiceInternalGetSuspendStats)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISuspendControlServiceInternal, MethodISuspendControlServiceInternalGetSuspendStats)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISuspendControlServiceInternal, MethodISuspendControlServiceInternalGetSuspendStats, _err)
 	}

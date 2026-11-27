@@ -30,9 +30,17 @@ func (s *KeepaliveRequest) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.Type)
-	p.WriteByteArray(s.SourceAddress)
+	if s.SourceAddress == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.SourceAddress)
+	}
 	p.WriteInt32(s.SourcePort)
-	p.WriteByteArray(s.DestinationAddress)
+	if s.DestinationAddress == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.DestinationAddress)
+	}
 	p.WriteInt32(s.DestinationPort)
 	p.WriteInt32(s.MaxKeepaliveIntervalMillis)
 	p.WriteInt32(s.Cid)

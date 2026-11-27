@@ -75,7 +75,7 @@ func (p *SplitScreenListenerProxy) OnStagePositionChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISplitScreenListener, MethodISplitScreenListenerOnStagePositionChanged, TransactionISplitScreenListenerOnStagePositionChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISplitScreenListener, MethodISplitScreenListenerOnStagePositionChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISplitScreenListener, MethodISplitScreenListenerOnStagePositionChanged, _err)
 	}
@@ -129,7 +129,7 @@ func (p *SplitScreenListenerProxy) OnTaskStageChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISplitScreenListener, MethodISplitScreenListenerOnTaskStageChanged, TransactionISplitScreenListenerOnTaskStageChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISplitScreenListener, MethodISplitScreenListenerOnTaskStageChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISplitScreenListener, MethodISplitScreenListenerOnTaskStageChanged, _err)
 	}

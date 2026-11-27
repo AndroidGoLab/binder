@@ -76,7 +76,7 @@ func (p *WifiEventCallbackProxy) OnFailure(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiEventCallback, MethodIWifiEventCallbackOnFailure, TransactionIWifiEventCallbackOnFailure)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiEventCallback, MethodIWifiEventCallbackOnFailure, TransactionIWifiEventCallbackOnFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiEventCallback, MethodIWifiEventCallbackOnFailure, _err)
 	}
@@ -104,7 +104,7 @@ func (p *WifiEventCallbackProxy) OnStart(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiEventCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiEventCallback, MethodIWifiEventCallbackOnStart, TransactionIWifiEventCallbackOnStart)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiEventCallback, MethodIWifiEventCallbackOnStart, TransactionIWifiEventCallbackOnStart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiEventCallback, MethodIWifiEventCallbackOnStart, _err)
 	}
@@ -132,7 +132,7 @@ func (p *WifiEventCallbackProxy) OnStop(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiEventCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiEventCallback, MethodIWifiEventCallbackOnStop, TransactionIWifiEventCallbackOnStop)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiEventCallback, MethodIWifiEventCallbackOnStop, TransactionIWifiEventCallbackOnStop)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiEventCallback, MethodIWifiEventCallbackOnStop, _err)
 	}
@@ -176,7 +176,7 @@ func (p *WifiEventCallbackProxy) OnSubsystemRestart(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiEventCallback, MethodIWifiEventCallbackOnSubsystemRestart, TransactionIWifiEventCallbackOnSubsystemRestart)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiEventCallback, MethodIWifiEventCallbackOnSubsystemRestart, TransactionIWifiEventCallbackOnSubsystemRestart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiEventCallback, MethodIWifiEventCallbackOnSubsystemRestart, _err)
 	}

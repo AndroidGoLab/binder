@@ -51,7 +51,7 @@ func (p *InvalidationCallbackProxy) OnCompleted(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInvalidationCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInvalidationCallback, MethodIInvalidationCallbackOnCompleted, TransactionIInvalidationCallbackOnCompleted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInvalidationCallback, MethodIInvalidationCallbackOnCompleted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInvalidationCallback, MethodIInvalidationCallbackOnCompleted, _err)
 	}

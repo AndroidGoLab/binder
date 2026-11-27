@@ -93,7 +93,7 @@ func (p *ControlsSubscriberProxy) OnSubscribe(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIControlsSubscriber, MethodIControlsSubscriberOnSubscribe, TransactionIControlsSubscriberOnSubscribe)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIControlsSubscriber, MethodIControlsSubscriberOnSubscribe)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIControlsSubscriber, MethodIControlsSubscriberOnSubscribe, _err)
 	}
@@ -156,7 +156,7 @@ func (p *ControlsSubscriberProxy) OnNext(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIControlsSubscriber, MethodIControlsSubscriberOnNext, TransactionIControlsSubscriberOnNext)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIControlsSubscriber, MethodIControlsSubscriberOnNext)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIControlsSubscriber, MethodIControlsSubscriberOnNext, _err)
 	}
@@ -213,7 +213,7 @@ func (p *ControlsSubscriberProxy) OnError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIControlsSubscriber, MethodIControlsSubscriberOnError, TransactionIControlsSubscriberOnError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIControlsSubscriber, MethodIControlsSubscriberOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIControlsSubscriber, MethodIControlsSubscriberOnError, _err)
 	}
@@ -265,7 +265,7 @@ func (p *ControlsSubscriberProxy) OnComplete(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIControlsSubscriber, MethodIControlsSubscriberOnComplete, TransactionIControlsSubscriberOnComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIControlsSubscriber, MethodIControlsSubscriberOnComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIControlsSubscriber, MethodIControlsSubscriberOnComplete, _err)
 	}

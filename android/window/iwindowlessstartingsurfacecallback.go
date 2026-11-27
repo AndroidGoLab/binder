@@ -74,7 +74,7 @@ func (p *WindowlessStartingSurfaceCallbackProxy) OnSurfaceAdded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowlessStartingSurfaceCallback, MethodIWindowlessStartingSurfaceCallbackOnSurfaceAdded, TransactionIWindowlessStartingSurfaceCallbackOnSurfaceAdded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowlessStartingSurfaceCallback, MethodIWindowlessStartingSurfaceCallbackOnSurfaceAdded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowlessStartingSurfaceCallback, MethodIWindowlessStartingSurfaceCallbackOnSurfaceAdded, _err)
 	}

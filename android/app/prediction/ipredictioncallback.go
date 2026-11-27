@@ -74,7 +74,7 @@ func (p *PredictionCallbackProxy) OnResult(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPredictionCallback, MethodIPredictionCallbackOnResult, TransactionIPredictionCallbackOnResult)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPredictionCallback, MethodIPredictionCallbackOnResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPredictionCallback, MethodIPredictionCallbackOnResult, _err)
 	}

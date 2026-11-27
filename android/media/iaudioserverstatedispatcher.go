@@ -67,7 +67,7 @@ func (p *AudioServerStateDispatcherProxy) DispatchAudioServerStateChange(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioServerStateDispatcher, MethodIAudioServerStateDispatcherDispatchAudioServerStateChange, TransactionIAudioServerStateDispatcherDispatchAudioServerStateChange)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioServerStateDispatcher, MethodIAudioServerStateDispatcherDispatchAudioServerStateChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioServerStateDispatcher, MethodIAudioServerStateDispatcherDispatchAudioServerStateChange, _err)
 	}

@@ -17,7 +17,9 @@ import (
 func TestOutParamsRoundTrip(t *testing.T) {
 	t.Parallel()
 	intArray := &parser.TypeSpecifier{Name: "int", IsArray: true}
-	decl := &parser.InterfaceDecl{IntfName: "IList", Methods: []*parser.MethodDecl{{
+	// VintfStability: a stable (NDK/C++) interface, where nil non-@nullable
+	// arrays are sent empty.
+	decl := &parser.InterfaceDecl{IntfName: "IList", Annots: []*parser.Annotation{{Name: "VintfStability"}}, Methods: []*parser.MethodDecl{{
 		MethodName: "list", ReturnType: &parser.TypeSpecifier{Name: "int"},
 		Params: []*parser.ParamDecl{
 			{ParamName: "counts", Type: intArray, Direction: parser.DirectionInOut},
@@ -26,6 +28,21 @@ func TestOutParamsRoundTrip(t *testing.T) {
 	}, {
 		MethodName: "read", ReturnType: &parser.TypeSpecifier{Name: "void"},
 		Params:     []*parser.ParamDecl{{ParamName: "ids", Type: intArray, Direction: parser.DirectionIn}},
+	}, {
+		MethodName: "listFor", ReturnType: &parser.TypeSpecifier{Name: "int"},
+		Params: []*parser.ParamDecl{
+			{ParamName: "role", Type: &parser.TypeSpecifier{Name: "int"}, Direction: parser.DirectionIn},
+			{ParamName: "counts", Type: &parser.TypeSpecifier{Name: "long", IsArray: true}, Direction: parser.DirectionInOut},
+			{ParamName: "items", Type: intArray, Direction: parser.DirectionOut},
+		},
+	}, {
+		// android.os.IAidlTest.IntArray wire order: in, out, inout.
+		MethodName: "intArray", ReturnType: &parser.TypeSpecifier{Name: "void"},
+		Params: []*parser.ParamDecl{
+			{ParamName: "a0", Type: intArray, Direction: parser.DirectionIn},
+			{ParamName: "a1", Type: intArray, Direction: parser.DirectionOut},
+			{ParamName: "a2", Type: intArray, Direction: parser.DirectionInOut},
+		},
 	}, {
 		MethodName: "readNullable", ReturnType: &parser.TypeSpecifier{Name: "void"},
 		Params: []*parser.ParamDecl{{ParamName: "ids", Direction: parser.DirectionIn,
@@ -64,13 +81,14 @@ type listTransport struct {
 	binder.VersionAwareTransport
 	request []byte
 	reply   *parcel.Parcel
+	sig     []string
 }
 
 func (*listTransport) ResolveCode(context.Context, string, string) (binder.TransactionCode, error) {
 	return binder.FirstCallTransaction, nil
 }
 
-func (*listTransport) ResolveMethodSignature(context.Context, string, string) []string { return nil }
+func (t *listTransport) ResolveMethodSignature(context.Context, string, string) []string { return t.sig }
 
 func (t *listTransport) Transact(_ context.Context, _ uint32, _ binder.TransactionCode, _ binder.TransactionFlags, data *parcel.Parcel) (*parcel.Parcel, error) {
 	t.request = append([]byte(nil), data.Data()...)
@@ -117,7 +135,8 @@ func TestProxyOutParams(t *testing.T) {
 		t.Fatal("nil destinations accepted")
 	}
 
-	// A nil non-nullable in array is sent empty; only @nullable sends -1.
+	// Stable interface: a nil non-nullable in array is sent empty; only
+	// @nullable sends -1. Java interfaces: see TestJavaNilArrayIsNull.
 	tr.reply = parcel.New()
 	binder.WriteStatus(tr.reply, nil)
 	if err := proxy.Read(ctx, nil); err != nil {
@@ -136,12 +155,103 @@ func TestProxyOutParams(t *testing.T) {
 	}
 }
 
+// requestTail returns the last n int32 words of the request.
+func requestTail(b []byte, n int) []int32 {
+	out := make([]int32, n)
+	for i := range out {
+		off := len(b) - 4*(n-i)
+		out[i] = int32(binary.LittleEndian.Uint32(b[off : off+4]))
+	}
+	return out
+}
+
+// The device signature decides which params the request and reply carry
+// and where an out array's length goes; a dropped param leaves the
+// caller's destination unchanged.
+func TestProxyDeviceSignature(t *testing.T) {
+	ctx := t.Context()
+	for _, tc := range []struct {
+		name       string
+		sig        []string
+		wantCounts []int64
+		wantTail   []int32
+		reply      func(*parcel.Parcel)
+	}{
+		{"compiled", nil, []int64{9}, []int32{3, 1, 4, 0, 0}, func(p *parcel.Parcel) {
+			p.WriteInt32(5)
+			p.WriteInt32(1)
+			p.WriteInt64(9)
+			p.WriteInt32(2)
+			p.WriteInt32(1)
+			p.WriteInt32(2)
+		}},
+		{"dropped", []string{"I", "[I"}, []int64{4}, []int32{3, 0}, func(p *parcel.Parcel) {
+			p.WriteInt32(5)
+			p.WriteInt32(2)
+			p.WriteInt32(1)
+			p.WriteInt32(2)
+		}},
+		{"reordered", []string{"[I", "I"}, []int64{4}, []int32{0, 3}, func(p *parcel.Parcel) {
+			p.WriteInt32(5)
+			p.WriteInt32(2)
+			p.WriteInt32(1)
+			p.WriteInt32(2)
+		}},
+	} {
+		tr := &listTransport{sig: tc.sig, reply: parcel.New()}
+		binder.WriteStatus(tr.reply, nil)
+		tc.reply(tr.reply)
+		proxy := NewListProxy(binder.NewProxyBinder(tr, binder.CallerIdentity{}, 1))
+		counts := []int64{4}
+		var items []int32
+		result, err := proxy.ListFor(ctx, 3, &counts, &items)
+		if err != nil {
+			t.Fatalf("%s: %v", tc.name, err)
+		}
+		if result != 5 || !slices.Equal(counts, tc.wantCounts) || !slices.Equal(items, []int32{1, 2}) {
+			t.Fatalf("%s: result=%d counts=%v items=%v", tc.name, result, counts, items)
+		}
+		if got := requestTail(tr.request, len(tc.wantTail)); !slices.Equal(got, tc.wantTail) {
+			t.Fatalf("%s: request tail = %v, want %v", tc.name, got, tc.wantTail)
+		}
+	}
+}
+
+// IAidlTest.IntArray(in a0, out a1, inout a2): the out length sits between
+// the in and inout values, and the reply carries a1 then a2.
+func TestProxyIntArrayWireOrder(t *testing.T) {
+	ctx := t.Context()
+	for _, sig := range [][]string{nil, {"[I", "[I", "[I"}} {
+		tr := &listTransport{sig: sig, reply: parcel.New()}
+		binder.WriteStatus(tr.reply, nil)
+		for _, v := range []int32{2, 1, 2, 1, 9} {
+			tr.reply.WriteInt32(v)
+		}
+		proxy := NewListProxy(binder.NewProxyBinder(tr, binder.CallerIdentity{}, 1))
+		a1 := make([]int32, 2)
+		a2 := []int32{8}
+		if err := proxy.IntArray(ctx, []int32{7}, &a1, &a2); err != nil {
+			t.Fatal(err)
+		}
+		if got, want := requestTail(tr.request, 5), []int32{1, 7, 2, 1, 8}; !slices.Equal(got, want) {
+			t.Fatalf("sig=%v request tail = %v, want %v", sig, got, want)
+		}
+		if !slices.Equal(a1, []int32{1, 2}) || !slices.Equal(a2, []int32{9}) {
+			t.Fatalf("sig=%v a1=%v a2=%v", sig, a1, a2)
+		}
+	}
+}
+
 // listImpl fills the out array the stub allocated.
 type listImpl struct{ gotLen int }
 
 func (*listImpl) Read(context.Context, []int32) error { return nil }
 
 func (*listImpl) ReadNullable(context.Context, []int32) error { return nil }
+
+func (*listImpl) ListFor(context.Context, int32, *[]int64, *[]int32) (int32, error) { return 0, nil }
+
+func (*listImpl) IntArray(context.Context, []int32, *[]int32, *[]int32) error { return nil }
 
 func (*listImpl) AsBinder() binder.IBinder { return nil }
 

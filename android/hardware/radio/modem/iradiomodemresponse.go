@@ -116,7 +116,7 @@ func (p *RadioModemResponseProxy) AcknowledgeRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioModemResponse, MethodIRadioModemResponseAcknowledgeRequest, TransactionIRadioModemResponseAcknowledgeRequest)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioModemResponse, MethodIRadioModemResponseAcknowledgeRequest, TransactionIRadioModemResponseAcknowledgeRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioModemResponse, MethodIRadioModemResponseAcknowledgeRequest, _err)
 	}
@@ -166,7 +166,7 @@ func (p *RadioModemResponseProxy) EnableModemResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioModemResponse, MethodIRadioModemResponseEnableModemResponse, TransactionIRadioModemResponseEnableModemResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioModemResponse, MethodIRadioModemResponseEnableModemResponse, TransactionIRadioModemResponseEnableModemResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioModemResponse, MethodIRadioModemResponseEnableModemResponse, _err)
 	}
@@ -221,7 +221,7 @@ func (p *RadioModemResponseProxy) GetBasebandVersionResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioModemResponse, MethodIRadioModemResponseGetBasebandVersionResponse, TransactionIRadioModemResponseGetBasebandVersionResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioModemResponse, MethodIRadioModemResponseGetBasebandVersionResponse, TransactionIRadioModemResponseGetBasebandVersionResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioModemResponse, MethodIRadioModemResponseGetBasebandVersionResponse, _err)
 	}
@@ -291,7 +291,7 @@ func (p *RadioModemResponseProxy) GetDeviceIdentityResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioModemResponse, MethodIRadioModemResponseGetDeviceIdentityResponse, TransactionIRadioModemResponseGetDeviceIdentityResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioModemResponse, MethodIRadioModemResponseGetDeviceIdentityResponse, TransactionIRadioModemResponseGetDeviceIdentityResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioModemResponse, MethodIRadioModemResponseGetDeviceIdentityResponse, _err)
 	}
@@ -362,7 +362,7 @@ func (p *RadioModemResponseProxy) GetHardwareConfigResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioModemResponse, MethodIRadioModemResponseGetHardwareConfigResponse, TransactionIRadioModemResponseGetHardwareConfigResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioModemResponse, MethodIRadioModemResponseGetHardwareConfigResponse, TransactionIRadioModemResponseGetHardwareConfigResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioModemResponse, MethodIRadioModemResponseGetHardwareConfigResponse, _err)
 	}
@@ -423,7 +423,7 @@ func (p *RadioModemResponseProxy) GetModemActivityInfoResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioModemResponse, MethodIRadioModemResponseGetModemActivityInfoResponse, TransactionIRadioModemResponseGetModemActivityInfoResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioModemResponse, MethodIRadioModemResponseGetModemActivityInfoResponse, TransactionIRadioModemResponseGetModemActivityInfoResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioModemResponse, MethodIRadioModemResponseGetModemActivityInfoResponse, _err)
 	}
@@ -478,7 +478,7 @@ func (p *RadioModemResponseProxy) GetModemStackStatusResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioModemResponse, MethodIRadioModemResponseGetModemStackStatusResponse, TransactionIRadioModemResponseGetModemStackStatusResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioModemResponse, MethodIRadioModemResponseGetModemStackStatusResponse, TransactionIRadioModemResponseGetModemStackStatusResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioModemResponse, MethodIRadioModemResponseGetModemStackStatusResponse, _err)
 	}
@@ -539,7 +539,7 @@ func (p *RadioModemResponseProxy) GetRadioCapabilityResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioModemResponse, MethodIRadioModemResponseGetRadioCapabilityResponse, TransactionIRadioModemResponseGetRadioCapabilityResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioModemResponse, MethodIRadioModemResponseGetRadioCapabilityResponse, TransactionIRadioModemResponseGetRadioCapabilityResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioModemResponse, MethodIRadioModemResponseGetRadioCapabilityResponse, _err)
 	}
@@ -594,7 +594,7 @@ func (p *RadioModemResponseProxy) NvReadItemResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioModemResponse, MethodIRadioModemResponseNvReadItemResponse, TransactionIRadioModemResponseNvReadItemResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioModemResponse, MethodIRadioModemResponseNvReadItemResponse, TransactionIRadioModemResponseNvReadItemResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioModemResponse, MethodIRadioModemResponseNvReadItemResponse, _err)
 	}
@@ -644,7 +644,7 @@ func (p *RadioModemResponseProxy) NvResetConfigResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioModemResponse, MethodIRadioModemResponseNvResetConfigResponse, TransactionIRadioModemResponseNvResetConfigResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioModemResponse, MethodIRadioModemResponseNvResetConfigResponse, TransactionIRadioModemResponseNvResetConfigResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioModemResponse, MethodIRadioModemResponseNvResetConfigResponse, _err)
 	}
@@ -694,7 +694,7 @@ func (p *RadioModemResponseProxy) NvWriteCdmaPrlResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioModemResponse, MethodIRadioModemResponseNvWriteCdmaPrlResponse, TransactionIRadioModemResponseNvWriteCdmaPrlResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioModemResponse, MethodIRadioModemResponseNvWriteCdmaPrlResponse, TransactionIRadioModemResponseNvWriteCdmaPrlResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioModemResponse, MethodIRadioModemResponseNvWriteCdmaPrlResponse, _err)
 	}
@@ -744,7 +744,7 @@ func (p *RadioModemResponseProxy) NvWriteItemResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioModemResponse, MethodIRadioModemResponseNvWriteItemResponse, TransactionIRadioModemResponseNvWriteItemResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioModemResponse, MethodIRadioModemResponseNvWriteItemResponse, TransactionIRadioModemResponseNvWriteItemResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioModemResponse, MethodIRadioModemResponseNvWriteItemResponse, _err)
 	}
@@ -794,7 +794,7 @@ func (p *RadioModemResponseProxy) RequestShutdownResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioModemResponse, MethodIRadioModemResponseRequestShutdownResponse, TransactionIRadioModemResponseRequestShutdownResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioModemResponse, MethodIRadioModemResponseRequestShutdownResponse, TransactionIRadioModemResponseRequestShutdownResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioModemResponse, MethodIRadioModemResponseRequestShutdownResponse, _err)
 	}
@@ -844,7 +844,7 @@ func (p *RadioModemResponseProxy) SendDeviceStateResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioModemResponse, MethodIRadioModemResponseSendDeviceStateResponse, TransactionIRadioModemResponseSendDeviceStateResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioModemResponse, MethodIRadioModemResponseSendDeviceStateResponse, TransactionIRadioModemResponseSendDeviceStateResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioModemResponse, MethodIRadioModemResponseSendDeviceStateResponse, _err)
 	}
@@ -905,7 +905,7 @@ func (p *RadioModemResponseProxy) SetRadioCapabilityResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioModemResponse, MethodIRadioModemResponseSetRadioCapabilityResponse, TransactionIRadioModemResponseSetRadioCapabilityResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioModemResponse, MethodIRadioModemResponseSetRadioCapabilityResponse, TransactionIRadioModemResponseSetRadioCapabilityResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioModemResponse, MethodIRadioModemResponseSetRadioCapabilityResponse, _err)
 	}
@@ -955,7 +955,7 @@ func (p *RadioModemResponseProxy) SetRadioPowerResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioModemResponse, MethodIRadioModemResponseSetRadioPowerResponse, TransactionIRadioModemResponseSetRadioPowerResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioModemResponse, MethodIRadioModemResponseSetRadioPowerResponse, TransactionIRadioModemResponseSetRadioPowerResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioModemResponse, MethodIRadioModemResponseSetRadioPowerResponse, _err)
 	}
@@ -1024,7 +1024,7 @@ func (p *RadioModemResponseProxy) GetImeiResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioModemResponse, MethodIRadioModemResponseGetImeiResponse, TransactionIRadioModemResponseGetImeiResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioModemResponse, MethodIRadioModemResponseGetImeiResponse, TransactionIRadioModemResponseGetImeiResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioModemResponse, MethodIRadioModemResponseGetImeiResponse, _err)
 	}

@@ -88,7 +88,7 @@ func (p *FieldClassificationCallbackProxy) OnCancellable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFieldClassificationCallback, MethodIFieldClassificationCallbackOnCancellable, TransactionIFieldClassificationCallbackOnCancellable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFieldClassificationCallback, MethodIFieldClassificationCallbackOnCancellable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFieldClassificationCallback, MethodIFieldClassificationCallbackOnCancellable, _err)
 	}
@@ -154,7 +154,7 @@ func (p *FieldClassificationCallbackProxy) OnSuccess(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFieldClassificationCallback, MethodIFieldClassificationCallbackOnSuccess, TransactionIFieldClassificationCallbackOnSuccess)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFieldClassificationCallback, MethodIFieldClassificationCallbackOnSuccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFieldClassificationCallback, MethodIFieldClassificationCallbackOnSuccess, _err)
 	}
@@ -193,7 +193,7 @@ func (p *FieldClassificationCallbackProxy) OnFailure(
 	}()
 	_data.WriteInterfaceToken(DescriptorIFieldClassificationCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFieldClassificationCallback, MethodIFieldClassificationCallbackOnFailure, TransactionIFieldClassificationCallbackOnFailure)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFieldClassificationCallback, MethodIFieldClassificationCallbackOnFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFieldClassificationCallback, MethodIFieldClassificationCallbackOnFailure, _err)
 	}
@@ -232,7 +232,7 @@ func (p *FieldClassificationCallbackProxy) IsCompleted(
 	}()
 	_data.WriteInterfaceToken(DescriptorIFieldClassificationCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFieldClassificationCallback, MethodIFieldClassificationCallbackIsCompleted, TransactionIFieldClassificationCallbackIsCompleted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFieldClassificationCallback, MethodIFieldClassificationCallbackIsCompleted)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFieldClassificationCallback, MethodIFieldClassificationCallbackIsCompleted, _err)
 	}
@@ -276,7 +276,7 @@ func (p *FieldClassificationCallbackProxy) Cancel(
 	}()
 	_data.WriteInterfaceToken(DescriptorIFieldClassificationCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFieldClassificationCallback, MethodIFieldClassificationCallbackCancel, TransactionIFieldClassificationCallbackCancel)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFieldClassificationCallback, MethodIFieldClassificationCallbackCancel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFieldClassificationCallback, MethodIFieldClassificationCallbackCancel, _err)
 	}

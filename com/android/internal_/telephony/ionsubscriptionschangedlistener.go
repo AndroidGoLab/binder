@@ -51,7 +51,7 @@ func (p *OnSubscriptionsChangedListenerProxy) OnSubscriptionsChanged(
 	}()
 	_data.WriteInterfaceToken(DescriptorIOnSubscriptionsChangedListener)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnSubscriptionsChangedListener, MethodIOnSubscriptionsChangedListenerOnSubscriptionsChanged, TransactionIOnSubscriptionsChangedListenerOnSubscriptionsChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnSubscriptionsChangedListener, MethodIOnSubscriptionsChangedListenerOnSubscriptionsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnSubscriptionsChangedListener, MethodIOnSubscriptionsChangedListenerOnSubscriptionsChanged, _err)
 	}

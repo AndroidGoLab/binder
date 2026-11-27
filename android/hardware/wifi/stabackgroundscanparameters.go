@@ -26,9 +26,7 @@ func (s *StaBackgroundScanParameters) MarshalParcel(
 	p.WriteInt32(s.MaxApPerScan)
 	p.WriteInt32(s.ReportThresholdPercent)
 	p.WriteInt32(s.ReportThresholdNumScans)
-	if s.Buckets == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Buckets)))
 		for _, _item := range s.Buckets {
 			p.WriteInt32(1)

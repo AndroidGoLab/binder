@@ -57,7 +57,7 @@ func (p *NoteTaskBubblesServiceProxy) AreBubblesAvailable(
 	}()
 	_data.WriteInterfaceToken(DescriptorINoteTaskBubblesService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINoteTaskBubblesService, MethodINoteTaskBubblesServiceAreBubblesAvailable, TransactionINoteTaskBubblesServiceAreBubblesAvailable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINoteTaskBubblesService, MethodINoteTaskBubblesServiceAreBubblesAvailable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINoteTaskBubblesService, MethodINoteTaskBubblesServiceAreBubblesAvailable, _err)
 	}
@@ -149,7 +149,7 @@ func (p *NoteTaskBubblesServiceProxy) ShowOrHideAppBubble(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINoteTaskBubblesService, MethodINoteTaskBubblesServiceShowOrHideAppBubble, TransactionINoteTaskBubblesServiceShowOrHideAppBubble)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINoteTaskBubblesService, MethodINoteTaskBubblesServiceShowOrHideAppBubble)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINoteTaskBubblesService, MethodINoteTaskBubblesServiceShowOrHideAppBubble, _err)
 	}

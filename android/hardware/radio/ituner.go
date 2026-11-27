@@ -109,7 +109,7 @@ func (p *TunerProxy) Close(
 	}()
 	_data.WriteInterfaceToken(DescriptorITuner)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITuner, MethodITunerClose, TransactionITunerClose)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITuner, MethodITunerClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITuner, MethodITunerClose, _err)
 	}
@@ -148,7 +148,7 @@ func (p *TunerProxy) IsClosed(
 	}()
 	_data.WriteInterfaceToken(DescriptorITuner)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITuner, MethodITunerIsClosed, TransactionITunerIsClosed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITuner, MethodITunerIsClosed)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITuner, MethodITunerIsClosed, _err)
 	}
@@ -214,7 +214,7 @@ func (p *TunerProxy) SetConfiguration(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITuner, MethodITunerSetConfiguration, TransactionITunerSetConfiguration)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITuner, MethodITunerSetConfiguration)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITuner, MethodITunerSetConfiguration, _err)
 	}
@@ -253,7 +253,7 @@ func (p *TunerProxy) GetConfiguration(
 	}()
 	_data.WriteInterfaceToken(DescriptorITuner)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITuner, MethodITunerGetConfiguration, TransactionITunerGetConfiguration)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITuner, MethodITunerGetConfiguration)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITuner, MethodITunerGetConfiguration, _err)
 	}
@@ -318,7 +318,7 @@ func (p *TunerProxy) SetMuted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITuner, MethodITunerSetMuted, TransactionITunerSetMuted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITuner, MethodITunerSetMuted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITuner, MethodITunerSetMuted, _err)
 	}
@@ -357,7 +357,7 @@ func (p *TunerProxy) IsMuted(
 	}()
 	_data.WriteInterfaceToken(DescriptorITuner)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITuner, MethodITunerIsMuted, TransactionITunerIsMuted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITuner, MethodITunerIsMuted)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITuner, MethodITunerIsMuted, _err)
 	}
@@ -422,7 +422,7 @@ func (p *TunerProxy) Step(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITuner, MethodITunerStep, TransactionITunerStep)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITuner, MethodITunerStep)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITuner, MethodITunerStep, _err)
 	}
@@ -482,7 +482,7 @@ func (p *TunerProxy) Seek(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITuner, MethodITunerSeek, TransactionITunerSeek)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITuner, MethodITunerSeek)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITuner, MethodITunerSeek, _err)
 	}
@@ -543,7 +543,7 @@ func (p *TunerProxy) Tune(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITuner, MethodITunerTune, TransactionITunerTune)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITuner, MethodITunerTune)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITuner, MethodITunerTune, _err)
 	}
@@ -582,7 +582,7 @@ func (p *TunerProxy) Cancel(
 	}()
 	_data.WriteInterfaceToken(DescriptorITuner)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITuner, MethodITunerCancel, TransactionITunerCancel)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITuner, MethodITunerCancel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITuner, MethodITunerCancel, _err)
 	}
@@ -621,7 +621,7 @@ func (p *TunerProxy) CancelAnnouncement(
 	}()
 	_data.WriteInterfaceToken(DescriptorITuner)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITuner, MethodITunerCancelAnnouncement, TransactionITunerCancelAnnouncement)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITuner, MethodITunerCancelAnnouncement)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITuner, MethodITunerCancelAnnouncement, _err)
 	}
@@ -676,7 +676,7 @@ func (p *TunerProxy) GetImage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITuner, MethodITunerGetImage, TransactionITunerGetImage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITuner, MethodITunerGetImage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITuner, MethodITunerGetImage, _err)
 	}
@@ -725,7 +725,7 @@ func (p *TunerProxy) StartBackgroundScan(
 	}()
 	_data.WriteInterfaceToken(DescriptorITuner)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITuner, MethodITunerStartBackgroundScan, TransactionITunerStartBackgroundScan)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITuner, MethodITunerStartBackgroundScan)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITuner, MethodITunerStartBackgroundScan, _err)
 	}
@@ -791,7 +791,7 @@ func (p *TunerProxy) StartProgramListUpdates(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITuner, MethodITunerStartProgramListUpdates, TransactionITunerStartProgramListUpdates)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITuner, MethodITunerStartProgramListUpdates)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITuner, MethodITunerStartProgramListUpdates, _err)
 	}
@@ -830,7 +830,7 @@ func (p *TunerProxy) StopProgramListUpdates(
 	}()
 	_data.WriteInterfaceToken(DescriptorITuner)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITuner, MethodITunerStopProgramListUpdates, TransactionITunerStopProgramListUpdates)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITuner, MethodITunerStopProgramListUpdates)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITuner, MethodITunerStopProgramListUpdates, _err)
 	}
@@ -885,7 +885,7 @@ func (p *TunerProxy) IsConfigFlagSupported(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITuner, MethodITunerIsConfigFlagSupported, TransactionITunerIsConfigFlagSupported)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITuner, MethodITunerIsConfigFlagSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITuner, MethodITunerIsConfigFlagSupported, _err)
 	}
@@ -945,7 +945,7 @@ func (p *TunerProxy) IsConfigFlagSet(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITuner, MethodITunerIsConfigFlagSet, TransactionITunerIsConfigFlagSet)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITuner, MethodITunerIsConfigFlagSet)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITuner, MethodITunerIsConfigFlagSet, _err)
 	}
@@ -1010,7 +1010,7 @@ func (p *TunerProxy) SetConfigFlag(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITuner, MethodITunerSetConfigFlag, TransactionITunerSetConfigFlag)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITuner, MethodITunerSetConfigFlag)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITuner, MethodITunerSetConfigFlag, _err)
 	}
@@ -1081,7 +1081,7 @@ func (p *TunerProxy) SetParameters(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITuner, MethodITunerSetParameters, TransactionITunerSetParameters)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITuner, MethodITunerSetParameters)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITuner, MethodITunerSetParameters, _err)
 	}
@@ -1146,7 +1146,9 @@ func (p *TunerProxy) GetParameters(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if keys == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(keys)))
 			for _, _item := range keys {
 				_data.WriteString16(_item)
@@ -1157,7 +1159,9 @@ func (p *TunerProxy) GetParameters(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if keys == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(keys)))
 					for _, _item := range keys {
 						_data.WriteString16(_item)
@@ -1167,7 +1171,7 @@ func (p *TunerProxy) GetParameters(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITuner, MethodITunerGetParameters, TransactionITunerGetParameters)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITuner, MethodITunerGetParameters)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITuner, MethodITunerGetParameters, _err)
 	}

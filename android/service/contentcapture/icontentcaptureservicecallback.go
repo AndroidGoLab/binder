@@ -69,13 +69,17 @@ func (p *ContentCaptureServiceCallbackProxy) SetContentCaptureWhitelist(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if packages == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(packages)))
 			for _, _item := range packages {
 				_data.WriteString16(_item)
 			}
 		}
-		{
+		if activities == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(activities)))
 			for _, _item := range activities {
 				_data.WriteInt32(1)
@@ -89,14 +93,18 @@ func (p *ContentCaptureServiceCallbackProxy) SetContentCaptureWhitelist(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if packages == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(packages)))
 					for _, _item := range packages {
 						_data.WriteString16(_item)
 					}
 				}
 			case 1:
-				{
+				if activities == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(activities)))
 					for _, _item := range activities {
 						_data.WriteInt32(1)
@@ -109,7 +117,7 @@ func (p *ContentCaptureServiceCallbackProxy) SetContentCaptureWhitelist(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentCaptureServiceCallback, MethodIContentCaptureServiceCallbackSetContentCaptureWhitelist, TransactionIContentCaptureServiceCallbackSetContentCaptureWhitelist)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentCaptureServiceCallback, MethodIContentCaptureServiceCallbackSetContentCaptureWhitelist)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentCaptureServiceCallback, MethodIContentCaptureServiceCallbackSetContentCaptureWhitelist, _err)
 	}
@@ -145,7 +153,9 @@ func (p *ContentCaptureServiceCallbackProxy) SetContentCaptureConditions(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
-		{
+		if conditions == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(conditions)))
 			for _, _item := range conditions {
 				_data.WriteInt32(1)
@@ -161,7 +171,9 @@ func (p *ContentCaptureServiceCallbackProxy) SetContentCaptureConditions(
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
-				{
+				if conditions == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(conditions)))
 					for _, _item := range conditions {
 						_data.WriteInt32(1)
@@ -174,7 +186,7 @@ func (p *ContentCaptureServiceCallbackProxy) SetContentCaptureConditions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentCaptureServiceCallback, MethodIContentCaptureServiceCallbackSetContentCaptureConditions, TransactionIContentCaptureServiceCallbackSetContentCaptureConditions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentCaptureServiceCallback, MethodIContentCaptureServiceCallbackSetContentCaptureConditions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentCaptureServiceCallback, MethodIContentCaptureServiceCallbackSetContentCaptureConditions, _err)
 	}
@@ -202,7 +214,7 @@ func (p *ContentCaptureServiceCallbackProxy) DisableSelf(
 	}()
 	_data.WriteInterfaceToken(DescriptorIContentCaptureServiceCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentCaptureServiceCallback, MethodIContentCaptureServiceCallbackDisableSelf, TransactionIContentCaptureServiceCallbackDisableSelf)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentCaptureServiceCallback, MethodIContentCaptureServiceCallbackDisableSelf)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentCaptureServiceCallback, MethodIContentCaptureServiceCallbackDisableSelf, _err)
 	}
@@ -284,7 +296,7 @@ func (p *ContentCaptureServiceCallbackProxy) WriteSessionFlush(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentCaptureServiceCallback, MethodIContentCaptureServiceCallbackWriteSessionFlush, TransactionIContentCaptureServiceCallbackWriteSessionFlush)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentCaptureServiceCallback, MethodIContentCaptureServiceCallbackWriteSessionFlush)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentCaptureServiceCallback, MethodIContentCaptureServiceCallbackWriteSessionFlush, _err)
 	}

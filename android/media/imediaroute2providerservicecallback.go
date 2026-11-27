@@ -85,7 +85,7 @@ func (p *MediaRoute2ProviderServiceCallbackProxy) NotifyProviderUpdated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRoute2ProviderServiceCallback, MethodIMediaRoute2ProviderServiceCallbackNotifyProviderUpdated, TransactionIMediaRoute2ProviderServiceCallbackNotifyProviderUpdated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRoute2ProviderServiceCallback, MethodIMediaRoute2ProviderServiceCallbackNotifyProviderUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRoute2ProviderServiceCallback, MethodIMediaRoute2ProviderServiceCallbackNotifyProviderUpdated, _err)
 	}
@@ -140,7 +140,7 @@ func (p *MediaRoute2ProviderServiceCallbackProxy) NotifySessionCreated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRoute2ProviderServiceCallback, MethodIMediaRoute2ProviderServiceCallbackNotifySessionCreated, TransactionIMediaRoute2ProviderServiceCallbackNotifySessionCreated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRoute2ProviderServiceCallback, MethodIMediaRoute2ProviderServiceCallbackNotifySessionCreated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRoute2ProviderServiceCallback, MethodIMediaRoute2ProviderServiceCallbackNotifySessionCreated, _err)
 	}
@@ -173,7 +173,9 @@ func (p *MediaRoute2ProviderServiceCallbackProxy) NotifySessionsUpdated(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if sessionInfo == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(sessionInfo)))
 			for _, _item := range sessionInfo {
 				_data.WriteInt32(1)
@@ -187,7 +189,9 @@ func (p *MediaRoute2ProviderServiceCallbackProxy) NotifySessionsUpdated(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if sessionInfo == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(sessionInfo)))
 					for _, _item := range sessionInfo {
 						_data.WriteInt32(1)
@@ -200,7 +204,7 @@ func (p *MediaRoute2ProviderServiceCallbackProxy) NotifySessionsUpdated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRoute2ProviderServiceCallback, MethodIMediaRoute2ProviderServiceCallbackNotifySessionsUpdated, TransactionIMediaRoute2ProviderServiceCallbackNotifySessionsUpdated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRoute2ProviderServiceCallback, MethodIMediaRoute2ProviderServiceCallbackNotifySessionsUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRoute2ProviderServiceCallback, MethodIMediaRoute2ProviderServiceCallbackNotifySessionsUpdated, _err)
 	}
@@ -250,7 +254,7 @@ func (p *MediaRoute2ProviderServiceCallbackProxy) NotifySessionReleased(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRoute2ProviderServiceCallback, MethodIMediaRoute2ProviderServiceCallbackNotifySessionReleased, TransactionIMediaRoute2ProviderServiceCallbackNotifySessionReleased)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRoute2ProviderServiceCallback, MethodIMediaRoute2ProviderServiceCallbackNotifySessionReleased)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRoute2ProviderServiceCallback, MethodIMediaRoute2ProviderServiceCallbackNotifySessionReleased, _err)
 	}
@@ -299,7 +303,7 @@ func (p *MediaRoute2ProviderServiceCallbackProxy) NotifyRequestFailed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRoute2ProviderServiceCallback, MethodIMediaRoute2ProviderServiceCallbackNotifyRequestFailed, TransactionIMediaRoute2ProviderServiceCallbackNotifyRequestFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRoute2ProviderServiceCallback, MethodIMediaRoute2ProviderServiceCallbackNotifyRequestFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRoute2ProviderServiceCallback, MethodIMediaRoute2ProviderServiceCallbackNotifyRequestFailed, _err)
 	}

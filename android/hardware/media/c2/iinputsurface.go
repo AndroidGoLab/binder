@@ -58,7 +58,7 @@ func (p *InputSurfaceProxy) GetSurface(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputSurface)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputSurface, MethodIInputSurfaceGetSurface, TransactionIInputSurfaceGetSurface)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIInputSurface, MethodIInputSurfaceGetSurface, TransactionIInputSurfaceGetSurface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputSurface, MethodIInputSurfaceGetSurface, _err)
 	}
@@ -111,7 +111,7 @@ func (p *InputSurfaceProxy) GetConfigurable(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInputSurface)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputSurface, MethodIInputSurfaceGetConfigurable, TransactionIInputSurfaceGetConfigurable)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIInputSurface, MethodIInputSurfaceGetConfigurable, TransactionIInputSurfaceGetConfigurable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputSurface, MethodIInputSurfaceGetConfigurable, _err)
 	}
@@ -187,7 +187,7 @@ func (p *InputSurfaceProxy) Connect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputSurface, MethodIInputSurfaceConnect, TransactionIInputSurfaceConnect)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIInputSurface, MethodIInputSurfaceConnect, TransactionIInputSurfaceConnect)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputSurface, MethodIInputSurfaceConnect, _err)
 	}

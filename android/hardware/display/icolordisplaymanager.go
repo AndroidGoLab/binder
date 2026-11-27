@@ -123,7 +123,7 @@ func (p *ColorDisplayManagerProxy) IsDeviceColorManaged(
 	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIColorDisplayManager, MethodIColorDisplayManagerIsDeviceColorManaged, TransactionIColorDisplayManagerIsDeviceColorManaged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerIsDeviceColorManaged)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerIsDeviceColorManaged, _err)
 	}
@@ -183,7 +183,7 @@ func (p *ColorDisplayManagerProxy) SetSaturationLevel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetSaturationLevel, TransactionIColorDisplayManagerSetSaturationLevel)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetSaturationLevel)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetSaturationLevel, _err)
 	}
@@ -248,7 +248,7 @@ func (p *ColorDisplayManagerProxy) SetAppSaturationLevel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetAppSaturationLevel, TransactionIColorDisplayManagerSetAppSaturationLevel)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetAppSaturationLevel)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetAppSaturationLevel, _err)
 	}
@@ -292,7 +292,7 @@ func (p *ColorDisplayManagerProxy) IsSaturationActivated(
 	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIColorDisplayManager, MethodIColorDisplayManagerIsSaturationActivated, TransactionIColorDisplayManagerIsSaturationActivated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerIsSaturationActivated)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerIsSaturationActivated, _err)
 	}
@@ -336,7 +336,7 @@ func (p *ColorDisplayManagerProxy) GetTransformCapabilities(
 	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetTransformCapabilities, TransactionIColorDisplayManagerGetTransformCapabilities)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetTransformCapabilities)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetTransformCapabilities, _err)
 	}
@@ -380,7 +380,7 @@ func (p *ColorDisplayManagerProxy) IsNightDisplayActivated(
 	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIColorDisplayManager, MethodIColorDisplayManagerIsNightDisplayActivated, TransactionIColorDisplayManagerIsNightDisplayActivated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerIsNightDisplayActivated)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerIsNightDisplayActivated, _err)
 	}
@@ -440,7 +440,7 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayActivated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayActivated, TransactionIColorDisplayManagerSetNightDisplayActivated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayActivated)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayActivated, _err)
 	}
@@ -484,7 +484,7 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayColorTemperature(
 	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetNightDisplayColorTemperature, TransactionIColorDisplayManagerGetNightDisplayColorTemperature)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetNightDisplayColorTemperature)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetNightDisplayColorTemperature, _err)
 	}
@@ -544,7 +544,7 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayColorTemperature(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayColorTemperature, TransactionIColorDisplayManagerSetNightDisplayColorTemperature)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayColorTemperature)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayColorTemperature, _err)
 	}
@@ -588,7 +588,7 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayAutoMode(
 	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetNightDisplayAutoMode, TransactionIColorDisplayManagerGetNightDisplayAutoMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetNightDisplayAutoMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetNightDisplayAutoMode, _err)
 	}
@@ -632,7 +632,7 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayAutoModeRaw(
 	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetNightDisplayAutoModeRaw, TransactionIColorDisplayManagerGetNightDisplayAutoModeRaw)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetNightDisplayAutoModeRaw)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetNightDisplayAutoModeRaw, _err)
 	}
@@ -692,7 +692,7 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayAutoMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayAutoMode, TransactionIColorDisplayManagerSetNightDisplayAutoMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayAutoMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayAutoMode, _err)
 	}
@@ -736,7 +736,7 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayCustomStartTime(
 	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetNightDisplayCustomStartTime, TransactionIColorDisplayManagerGetNightDisplayCustomStartTime)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetNightDisplayCustomStartTime)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetNightDisplayCustomStartTime, _err)
 	}
@@ -807,7 +807,7 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayCustomStartTime(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayCustomStartTime, TransactionIColorDisplayManagerSetNightDisplayCustomStartTime)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayCustomStartTime)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayCustomStartTime, _err)
 	}
@@ -851,7 +851,7 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayCustomEndTime(
 	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetNightDisplayCustomEndTime, TransactionIColorDisplayManagerGetNightDisplayCustomEndTime)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetNightDisplayCustomEndTime)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetNightDisplayCustomEndTime, _err)
 	}
@@ -922,7 +922,7 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayCustomEndTime(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayCustomEndTime, TransactionIColorDisplayManagerSetNightDisplayCustomEndTime)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayCustomEndTime)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayCustomEndTime, _err)
 	}
@@ -966,7 +966,7 @@ func (p *ColorDisplayManagerProxy) GetColorMode(
 	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetColorMode, TransactionIColorDisplayManagerGetColorMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetColorMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetColorMode, _err)
 	}
@@ -1026,7 +1026,7 @@ func (p *ColorDisplayManagerProxy) SetColorMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetColorMode, TransactionIColorDisplayManagerSetColorMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetColorMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetColorMode, _err)
 	}
@@ -1065,7 +1065,7 @@ func (p *ColorDisplayManagerProxy) IsDisplayWhiteBalanceEnabled(
 	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIColorDisplayManager, MethodIColorDisplayManagerIsDisplayWhiteBalanceEnabled, TransactionIColorDisplayManagerIsDisplayWhiteBalanceEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerIsDisplayWhiteBalanceEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerIsDisplayWhiteBalanceEnabled, _err)
 	}
@@ -1125,7 +1125,7 @@ func (p *ColorDisplayManagerProxy) SetDisplayWhiteBalanceEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetDisplayWhiteBalanceEnabled, TransactionIColorDisplayManagerSetDisplayWhiteBalanceEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetDisplayWhiteBalanceEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetDisplayWhiteBalanceEnabled, _err)
 	}
@@ -1169,7 +1169,7 @@ func (p *ColorDisplayManagerProxy) IsReduceBrightColorsActivated(
 	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIColorDisplayManager, MethodIColorDisplayManagerIsReduceBrightColorsActivated, TransactionIColorDisplayManagerIsReduceBrightColorsActivated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerIsReduceBrightColorsActivated)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerIsReduceBrightColorsActivated, _err)
 	}
@@ -1229,7 +1229,7 @@ func (p *ColorDisplayManagerProxy) SetReduceBrightColorsActivated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetReduceBrightColorsActivated, TransactionIColorDisplayManagerSetReduceBrightColorsActivated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetReduceBrightColorsActivated)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetReduceBrightColorsActivated, _err)
 	}
@@ -1273,7 +1273,7 @@ func (p *ColorDisplayManagerProxy) GetReduceBrightColorsStrength(
 	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetReduceBrightColorsStrength, TransactionIColorDisplayManagerGetReduceBrightColorsStrength)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetReduceBrightColorsStrength)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetReduceBrightColorsStrength, _err)
 	}
@@ -1333,7 +1333,7 @@ func (p *ColorDisplayManagerProxy) SetReduceBrightColorsStrength(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetReduceBrightColorsStrength, TransactionIColorDisplayManagerSetReduceBrightColorsStrength)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetReduceBrightColorsStrength)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetReduceBrightColorsStrength, _err)
 	}
@@ -1377,7 +1377,7 @@ func (p *ColorDisplayManagerProxy) GetReduceBrightColorsOffsetFactor(
 	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetReduceBrightColorsOffsetFactor, TransactionIColorDisplayManagerGetReduceBrightColorsOffsetFactor)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetReduceBrightColorsOffsetFactor)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetReduceBrightColorsOffsetFactor, _err)
 	}

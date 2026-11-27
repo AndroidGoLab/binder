@@ -60,7 +60,9 @@ func (p *PhoneAccountSuggestionCallbackProxy) SuggestPhoneAccounts(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(number)
-		{
+		if suggestions == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(suggestions)))
 			for _, _item := range suggestions {
 				_data.WriteInt32(1)
@@ -76,7 +78,9 @@ func (p *PhoneAccountSuggestionCallbackProxy) SuggestPhoneAccounts(
 			case 0:
 				_data.WriteString16(number)
 			case 1:
-				{
+				if suggestions == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(suggestions)))
 					for _, _item := range suggestions {
 						_data.WriteInt32(1)
@@ -89,7 +93,7 @@ func (p *PhoneAccountSuggestionCallbackProxy) SuggestPhoneAccounts(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneAccountSuggestionCallback, MethodIPhoneAccountSuggestionCallbackSuggestPhoneAccounts, TransactionIPhoneAccountSuggestionCallbackSuggestPhoneAccounts)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneAccountSuggestionCallback, MethodIPhoneAccountSuggestionCallbackSuggestPhoneAccounts)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneAccountSuggestionCallback, MethodIPhoneAccountSuggestionCallbackSuggestPhoneAccounts, _err)
 	}

@@ -142,7 +142,7 @@ func (p *PlatformCompatProxy) ReportChange(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompat, MethodIPlatformCompatReportChange, TransactionIPlatformCompatReportChange)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatReportChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatReportChange, _err)
 	}
@@ -207,7 +207,7 @@ func (p *PlatformCompatProxy) ReportChangeByPackageName(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompat, MethodIPlatformCompatReportChangeByPackageName, TransactionIPlatformCompatReportChangeByPackageName)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatReportChangeByPackageName)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatReportChangeByPackageName, _err)
 	}
@@ -267,7 +267,7 @@ func (p *PlatformCompatProxy) ReportChangeByUid(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompat, MethodIPlatformCompatReportChangeByUid, TransactionIPlatformCompatReportChangeByUid)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatReportChangeByUid)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatReportChangeByUid, _err)
 	}
@@ -333,7 +333,7 @@ func (p *PlatformCompatProxy) IsChangeEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompat, MethodIPlatformCompatIsChangeEnabled, TransactionIPlatformCompatIsChangeEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatIsChangeEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatIsChangeEnabled, _err)
 	}
@@ -403,7 +403,7 @@ func (p *PlatformCompatProxy) IsChangeEnabledByPackageName(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompat, MethodIPlatformCompatIsChangeEnabledByPackageName, TransactionIPlatformCompatIsChangeEnabledByPackageName)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatIsChangeEnabledByPackageName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatIsChangeEnabledByPackageName, _err)
 	}
@@ -468,7 +468,7 @@ func (p *PlatformCompatProxy) IsChangeEnabledByUid(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompat, MethodIPlatformCompatIsChangeEnabledByUid, TransactionIPlatformCompatIsChangeEnabledByUid)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatIsChangeEnabledByUid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatIsChangeEnabledByUid, _err)
 	}
@@ -539,7 +539,7 @@ func (p *PlatformCompatProxy) SetOverrides(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompat, MethodIPlatformCompatSetOverrides, TransactionIPlatformCompatSetOverrides)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatSetOverrides)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatSetOverrides, _err)
 	}
@@ -600,7 +600,7 @@ func (p *PlatformCompatProxy) PutAllOverridesOnReleaseBuilds(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompat, MethodIPlatformCompatPutAllOverridesOnReleaseBuilds, TransactionIPlatformCompatPutAllOverridesOnReleaseBuilds)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatPutAllOverridesOnReleaseBuilds)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatPutAllOverridesOnReleaseBuilds, _err)
 	}
@@ -666,7 +666,7 @@ func (p *PlatformCompatProxy) PutOverridesOnReleaseBuilds(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompat, MethodIPlatformCompatPutOverridesOnReleaseBuilds, TransactionIPlatformCompatPutOverridesOnReleaseBuilds)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatPutOverridesOnReleaseBuilds)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatPutOverridesOnReleaseBuilds, _err)
 	}
@@ -732,7 +732,7 @@ func (p *PlatformCompatProxy) SetOverridesForTest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompat, MethodIPlatformCompatSetOverridesForTest, TransactionIPlatformCompatSetOverridesForTest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatSetOverridesForTest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatSetOverridesForTest, _err)
 	}
@@ -792,7 +792,7 @@ func (p *PlatformCompatProxy) ClearOverride(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompat, MethodIPlatformCompatClearOverride, TransactionIPlatformCompatClearOverride)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatClearOverride)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatClearOverride, _err)
 	}
@@ -857,7 +857,7 @@ func (p *PlatformCompatProxy) ClearOverrideForTest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompat, MethodIPlatformCompatClearOverrideForTest, TransactionIPlatformCompatClearOverrideForTest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatClearOverrideForTest)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatClearOverrideForTest, _err)
 	}
@@ -923,7 +923,7 @@ func (p *PlatformCompatProxy) RemoveAllOverridesOnReleaseBuilds(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompat, MethodIPlatformCompatRemoveAllOverridesOnReleaseBuilds, TransactionIPlatformCompatRemoveAllOverridesOnReleaseBuilds)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatRemoveAllOverridesOnReleaseBuilds)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatRemoveAllOverridesOnReleaseBuilds, _err)
 	}
@@ -989,7 +989,7 @@ func (p *PlatformCompatProxy) RemoveOverridesOnReleaseBuilds(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompat, MethodIPlatformCompatRemoveOverridesOnReleaseBuilds, TransactionIPlatformCompatRemoveOverridesOnReleaseBuilds)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatRemoveOverridesOnReleaseBuilds)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatRemoveOverridesOnReleaseBuilds, _err)
 	}
@@ -1049,7 +1049,7 @@ func (p *PlatformCompatProxy) EnableTargetSdkChanges(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompat, MethodIPlatformCompatEnableTargetSdkChanges, TransactionIPlatformCompatEnableTargetSdkChanges)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatEnableTargetSdkChanges)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatEnableTargetSdkChanges, _err)
 	}
@@ -1114,7 +1114,7 @@ func (p *PlatformCompatProxy) DisableTargetSdkChanges(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompat, MethodIPlatformCompatDisableTargetSdkChanges, TransactionIPlatformCompatDisableTargetSdkChanges)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatDisableTargetSdkChanges)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatDisableTargetSdkChanges, _err)
 	}
@@ -1174,7 +1174,7 @@ func (p *PlatformCompatProxy) ClearOverrides(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompat, MethodIPlatformCompatClearOverrides, TransactionIPlatformCompatClearOverrides)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatClearOverrides)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatClearOverrides, _err)
 	}
@@ -1229,7 +1229,7 @@ func (p *PlatformCompatProxy) ClearOverridesForTest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompat, MethodIPlatformCompatClearOverridesForTest, TransactionIPlatformCompatClearOverridesForTest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatClearOverridesForTest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatClearOverridesForTest, _err)
 	}
@@ -1290,7 +1290,7 @@ func (p *PlatformCompatProxy) GetAppConfig(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompat, MethodIPlatformCompatGetAppConfig, TransactionIPlatformCompatGetAppConfig)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatGetAppConfig)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatGetAppConfig, _err)
 	}
@@ -1339,7 +1339,7 @@ func (p *PlatformCompatProxy) ListAllChanges(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompat, MethodIPlatformCompatListAllChanges, TransactionIPlatformCompatListAllChanges)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatListAllChanges)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatListAllChanges, _err)
 	}
@@ -1401,7 +1401,7 @@ func (p *PlatformCompatProxy) ListUIChanges(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompat, MethodIPlatformCompatListUIChanges, TransactionIPlatformCompatListUIChanges)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatListUIChanges)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatListUIChanges, _err)
 	}
@@ -1467,7 +1467,7 @@ func (p *PlatformCompatProxy) GetOverrideValidator(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompat, MethodIPlatformCompatGetOverrideValidator, TransactionIPlatformCompatGetOverrideValidator)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatGetOverrideValidator)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatGetOverrideValidator, _err)
 	}

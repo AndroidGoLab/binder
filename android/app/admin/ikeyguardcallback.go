@@ -77,7 +77,7 @@ func (p *KeyguardCallbackProxy) OnRemoteContentReady(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardCallback, MethodIKeyguardCallbackOnRemoteContentReady, TransactionIKeyguardCallbackOnRemoteContentReady)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardCallback, MethodIKeyguardCallbackOnRemoteContentReady)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardCallback, MethodIKeyguardCallbackOnRemoteContentReady, _err)
 	}
@@ -105,7 +105,7 @@ func (p *KeyguardCallbackProxy) OnDismiss(
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardCallback, MethodIKeyguardCallbackOnDismiss, TransactionIKeyguardCallbackOnDismiss)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardCallback, MethodIKeyguardCallbackOnDismiss)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardCallback, MethodIKeyguardCallbackOnDismiss, _err)
 	}

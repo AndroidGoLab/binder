@@ -68,7 +68,9 @@ func (p *ResourceObserverServiceProxy) RegisterObserver(
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
 			return _err
 		}
-		{
+		if filters == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(filters)))
 			for _, _item := range filters {
 				_data.WriteInt32(1)
@@ -86,7 +88,9 @@ func (p *ResourceObserverServiceProxy) RegisterObserver(
 					return _err
 				}
 			case 1:
-				{
+				if filters == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(filters)))
 					for _, _item := range filters {
 						_data.WriteInt32(1)
@@ -99,7 +103,7 @@ func (p *ResourceObserverServiceProxy) RegisterObserver(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIResourceObserverService, MethodIResourceObserverServiceRegisterObserver, TransactionIResourceObserverServiceRegisterObserver)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIResourceObserverService, MethodIResourceObserverServiceRegisterObserver)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIResourceObserverService, MethodIResourceObserverServiceRegisterObserver, _err)
 	}
@@ -167,7 +171,7 @@ func (p *ResourceObserverServiceProxy) UnregisterObserver(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIResourceObserverService, MethodIResourceObserverServiceUnregisterObserver, TransactionIResourceObserverServiceUnregisterObserver)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIResourceObserverService, MethodIResourceObserverServiceUnregisterObserver)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIResourceObserverService, MethodIResourceObserverServiceUnregisterObserver, _err)
 	}

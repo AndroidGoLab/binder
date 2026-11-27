@@ -58,7 +58,7 @@ func (p *ConditionProviderProxy) OnConnected(
 	}()
 	_data.WriteInterfaceToken(DescriptorIConditionProvider)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConditionProvider, MethodIConditionProviderOnConnected, TransactionIConditionProviderOnConnected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConditionProvider, MethodIConditionProviderOnConnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConditionProvider, MethodIConditionProviderOnConnected, _err)
 	}
@@ -108,7 +108,7 @@ func (p *ConditionProviderProxy) OnSubscribe(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConditionProvider, MethodIConditionProviderOnSubscribe, TransactionIConditionProviderOnSubscribe)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConditionProvider, MethodIConditionProviderOnSubscribe)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConditionProvider, MethodIConditionProviderOnSubscribe, _err)
 	}
@@ -158,7 +158,7 @@ func (p *ConditionProviderProxy) OnUnsubscribe(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConditionProvider, MethodIConditionProviderOnUnsubscribe, TransactionIConditionProviderOnUnsubscribe)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConditionProvider, MethodIConditionProviderOnUnsubscribe)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConditionProvider, MethodIConditionProviderOnUnsubscribe, _err)
 	}

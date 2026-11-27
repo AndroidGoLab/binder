@@ -32,26 +32,20 @@ func (s *PrepareModelConfig) MarshalParcel(
 	p.WriteInt32(int32(s.Preference))
 	p.WriteInt32(int32(s.Priority))
 	p.WriteInt64(s.DeadlineNs)
-	if s.ModelCache == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.ModelCache)))
 		for _, _item := range s.ModelCache {
 			p.WriteParcelFileDescriptor(_item)
 		}
 	}
-	if s.DataCache == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.DataCache)))
 		for _, _item := range s.DataCache {
 			p.WriteParcelFileDescriptor(_item)
 		}
 	}
 	p.WriteFixedByteArray(s.CacheToken, int(PrepareModelConfigByteSizeOfCacheToken))
-	if s.CompilationHints == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.CompilationHints)))
 		for _, _item := range s.CompilationHints {
 			p.WriteInt32(1)
@@ -60,9 +54,7 @@ func (s *PrepareModelConfig) MarshalParcel(
 			}
 		}
 	}
-	if s.ExtensionNameToPrefix == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.ExtensionNameToPrefix)))
 		for _, _item := range s.ExtensionNameToPrefix {
 			p.WriteInt32(1)

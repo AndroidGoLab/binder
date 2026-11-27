@@ -87,7 +87,7 @@ func (p *BufferSubscriberProxy) OnSubscribe(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBufferSubscriber, MethodIBufferSubscriberOnSubscribe, TransactionIBufferSubscriberOnSubscribe)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBufferSubscriber, MethodIBufferSubscriberOnSubscribe)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBufferSubscriber, MethodIBufferSubscriberOnSubscribe, _err)
 	}
@@ -141,7 +141,7 @@ func (p *BufferSubscriberProxy) OnBufferCacheUpdate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBufferSubscriber, MethodIBufferSubscriberOnBufferCacheUpdate, TransactionIBufferSubscriberOnBufferCacheUpdate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBufferSubscriber, MethodIBufferSubscriberOnBufferCacheUpdate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBufferSubscriber, MethodIBufferSubscriberOnBufferCacheUpdate, _err)
 	}
@@ -191,7 +191,7 @@ func (p *BufferSubscriberProxy) OnNext(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBufferSubscriber, MethodIBufferSubscriberOnNext, TransactionIBufferSubscriberOnNext)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBufferSubscriber, MethodIBufferSubscriberOnNext)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBufferSubscriber, MethodIBufferSubscriberOnNext, _err)
 	}
@@ -219,7 +219,7 @@ func (p *BufferSubscriberProxy) OnError(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBufferSubscriber)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBufferSubscriber, MethodIBufferSubscriberOnError, TransactionIBufferSubscriberOnError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBufferSubscriber, MethodIBufferSubscriberOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBufferSubscriber, MethodIBufferSubscriberOnError, _err)
 	}
@@ -247,7 +247,7 @@ func (p *BufferSubscriberProxy) OnComplete(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBufferSubscriber)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBufferSubscriber, MethodIBufferSubscriberOnComplete, TransactionIBufferSubscriberOnComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBufferSubscriber, MethodIBufferSubscriberOnComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBufferSubscriber, MethodIBufferSubscriberOnComplete, _err)
 	}

@@ -226,7 +226,7 @@ func (p *ComposerClientProxy) CreateLayer(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientCreateLayer, TransactionIComposerClientCreateLayer)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientCreateLayer, TransactionIComposerClientCreateLayer)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerClient, MethodIComposerClientCreateLayer, _err)
 	}
@@ -301,7 +301,7 @@ func (p *ComposerClientProxy) CreateVirtualDisplay(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientCreateVirtualDisplay, TransactionIComposerClientCreateVirtualDisplay)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientCreateVirtualDisplay, TransactionIComposerClientCreateVirtualDisplay)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerClient, MethodIComposerClientCreateVirtualDisplay, _err)
 	}
@@ -371,7 +371,7 @@ func (p *ComposerClientProxy) DestroyLayer(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientDestroyLayer, TransactionIComposerClientDestroyLayer)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientDestroyLayer, TransactionIComposerClientDestroyLayer)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerClient, MethodIComposerClientDestroyLayer, _err)
 	}
@@ -426,7 +426,7 @@ func (p *ComposerClientProxy) DestroyVirtualDisplay(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientDestroyVirtualDisplay, TransactionIComposerClientDestroyVirtualDisplay)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientDestroyVirtualDisplay, TransactionIComposerClientDestroyVirtualDisplay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerClient, MethodIComposerClientDestroyVirtualDisplay, _err)
 	}
@@ -497,7 +497,7 @@ func (p *ComposerClientProxy) ExecuteCommands(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientExecuteCommands, TransactionIComposerClientExecuteCommands)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientExecuteCommands, TransactionIComposerClientExecuteCommands)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerClient, MethodIComposerClientExecuteCommands, _err)
 	}
@@ -575,7 +575,7 @@ func (p *ComposerClientProxy) GetActiveConfig(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetActiveConfig, TransactionIComposerClientGetActiveConfig)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetActiveConfig, TransactionIComposerClientGetActiveConfig)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerClient, MethodIComposerClientGetActiveConfig, _err)
 	}
@@ -635,7 +635,7 @@ func (p *ComposerClientProxy) GetColorModes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetColorModes, TransactionIComposerClientGetColorModes)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetColorModes, TransactionIComposerClientGetColorModes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerClient, MethodIComposerClientGetColorModes, _err)
 	}
@@ -709,7 +709,7 @@ func (p *ComposerClientProxy) GetDataspaceSaturationMatrix(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetDataspaceSaturationMatrix, TransactionIComposerClientGetDataspaceSaturationMatrix)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetDataspaceSaturationMatrix, TransactionIComposerClientGetDataspaceSaturationMatrix)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerClient, MethodIComposerClientGetDataspaceSaturationMatrix, _err)
 	}
@@ -792,7 +792,7 @@ func (p *ComposerClientProxy) GetDisplayAttribute(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetDisplayAttribute, TransactionIComposerClientGetDisplayAttribute)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetDisplayAttribute, TransactionIComposerClientGetDisplayAttribute)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerClient, MethodIComposerClientGetDisplayAttribute, _err)
 	}
@@ -852,7 +852,7 @@ func (p *ComposerClientProxy) GetDisplayCapabilities(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetDisplayCapabilities, TransactionIComposerClientGetDisplayCapabilities)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetDisplayCapabilities, TransactionIComposerClientGetDisplayCapabilities)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerClient, MethodIComposerClientGetDisplayCapabilities, _err)
 	}
@@ -926,7 +926,7 @@ func (p *ComposerClientProxy) GetDisplayConfigs(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetDisplayConfigs, TransactionIComposerClientGetDisplayConfigs)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetDisplayConfigs, TransactionIComposerClientGetDisplayConfigs)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerClient, MethodIComposerClientGetDisplayConfigs, _err)
 	}
@@ -999,7 +999,7 @@ func (p *ComposerClientProxy) GetDisplayConnectionType(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetDisplayConnectionType, TransactionIComposerClientGetDisplayConnectionType)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetDisplayConnectionType, TransactionIComposerClientGetDisplayConnectionType)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerClient, MethodIComposerClientGetDisplayConnectionType, _err)
 	}
@@ -1060,7 +1060,7 @@ func (p *ComposerClientProxy) GetDisplayIdentificationData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetDisplayIdentificationData, TransactionIComposerClientGetDisplayIdentificationData)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetDisplayIdentificationData, TransactionIComposerClientGetDisplayIdentificationData)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerClient, MethodIComposerClientGetDisplayIdentificationData, _err)
 	}
@@ -1125,7 +1125,7 @@ func (p *ComposerClientProxy) GetDisplayName(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetDisplayName, TransactionIComposerClientGetDisplayName)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetDisplayName, TransactionIComposerClientGetDisplayName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerClient, MethodIComposerClientGetDisplayName, _err)
 	}
@@ -1185,7 +1185,7 @@ func (p *ComposerClientProxy) GetDisplayVsyncPeriod(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetDisplayVsyncPeriod, TransactionIComposerClientGetDisplayVsyncPeriod)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetDisplayVsyncPeriod, TransactionIComposerClientGetDisplayVsyncPeriod)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerClient, MethodIComposerClientGetDisplayVsyncPeriod, _err)
 	}
@@ -1255,7 +1255,7 @@ func (p *ComposerClientProxy) GetDisplayedContentSample(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetDisplayedContentSample, TransactionIComposerClientGetDisplayedContentSample)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetDisplayedContentSample, TransactionIComposerClientGetDisplayedContentSample)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerClient, MethodIComposerClientGetDisplayedContentSample, _err)
 	}
@@ -1320,7 +1320,7 @@ func (p *ComposerClientProxy) GetDisplayedContentSamplingAttributes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetDisplayedContentSamplingAttributes, TransactionIComposerClientGetDisplayedContentSamplingAttributes)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetDisplayedContentSamplingAttributes, TransactionIComposerClientGetDisplayedContentSamplingAttributes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerClient, MethodIComposerClientGetDisplayedContentSamplingAttributes, _err)
 	}
@@ -1385,7 +1385,7 @@ func (p *ComposerClientProxy) GetDisplayPhysicalOrientation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetDisplayPhysicalOrientation, TransactionIComposerClientGetDisplayPhysicalOrientation)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetDisplayPhysicalOrientation, TransactionIComposerClientGetDisplayPhysicalOrientation)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerClient, MethodIComposerClientGetDisplayPhysicalOrientation, _err)
 	}
@@ -1446,7 +1446,7 @@ func (p *ComposerClientProxy) GetHdrCapabilities(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetHdrCapabilities, TransactionIComposerClientGetHdrCapabilities)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetHdrCapabilities, TransactionIComposerClientGetHdrCapabilities)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerClient, MethodIComposerClientGetHdrCapabilities, _err)
 	}
@@ -1495,7 +1495,7 @@ func (p *ComposerClientProxy) GetMaxVirtualDisplayCount(
 	}()
 	_data.WriteInterfaceToken(DescriptorIComposerClient)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetMaxVirtualDisplayCount, TransactionIComposerClientGetMaxVirtualDisplayCount)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetMaxVirtualDisplayCount, TransactionIComposerClientGetMaxVirtualDisplayCount)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerClient, MethodIComposerClientGetMaxVirtualDisplayCount, _err)
 	}
@@ -1555,7 +1555,7 @@ func (p *ComposerClientProxy) GetPerFrameMetadataKeys(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetPerFrameMetadataKeys, TransactionIComposerClientGetPerFrameMetadataKeys)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetPerFrameMetadataKeys, TransactionIComposerClientGetPerFrameMetadataKeys)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerClient, MethodIComposerClientGetPerFrameMetadataKeys, _err)
 	}
@@ -1629,7 +1629,7 @@ func (p *ComposerClientProxy) GetReadbackBufferAttributes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetReadbackBufferAttributes, TransactionIComposerClientGetReadbackBufferAttributes)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetReadbackBufferAttributes, TransactionIComposerClientGetReadbackBufferAttributes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerClient, MethodIComposerClientGetReadbackBufferAttributes, _err)
 	}
@@ -1694,7 +1694,7 @@ func (p *ComposerClientProxy) GetReadbackBufferFence(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetReadbackBufferFence, TransactionIComposerClientGetReadbackBufferFence)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetReadbackBufferFence, TransactionIComposerClientGetReadbackBufferFence)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerClient, MethodIComposerClientGetReadbackBufferFence, _err)
 	}
@@ -1759,7 +1759,7 @@ func (p *ComposerClientProxy) GetRenderIntents(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetRenderIntents, TransactionIComposerClientGetRenderIntents)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetRenderIntents, TransactionIComposerClientGetRenderIntents)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerClient, MethodIComposerClientGetRenderIntents, _err)
 	}
@@ -1833,7 +1833,7 @@ func (p *ComposerClientProxy) GetSupportedContentTypes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetSupportedContentTypes, TransactionIComposerClientGetSupportedContentTypes)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetSupportedContentTypes, TransactionIComposerClientGetSupportedContentTypes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerClient, MethodIComposerClientGetSupportedContentTypes, _err)
 	}
@@ -1907,7 +1907,7 @@ func (p *ComposerClientProxy) GetDisplayDecorationSupport(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetDisplayDecorationSupport, TransactionIComposerClientGetDisplayDecorationSupport)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetDisplayDecorationSupport, TransactionIComposerClientGetDisplayDecorationSupport)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerClient, MethodIComposerClientGetDisplayDecorationSupport, _err)
 	}
@@ -1980,7 +1980,7 @@ func (p *ComposerClientProxy) RegisterCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientRegisterCallback, TransactionIComposerClientRegisterCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientRegisterCallback, TransactionIComposerClientRegisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerClient, MethodIComposerClientRegisterCallback, _err)
 	}
@@ -2045,7 +2045,7 @@ func (p *ComposerClientProxy) SetActiveConfig(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientSetActiveConfig, TransactionIComposerClientSetActiveConfig)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientSetActiveConfig, TransactionIComposerClientSetActiveConfig)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerClient, MethodIComposerClientSetActiveConfig, _err)
 	}
@@ -2116,7 +2116,7 @@ func (p *ComposerClientProxy) SetActiveConfigWithConstraints(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientSetActiveConfigWithConstraints, TransactionIComposerClientSetActiveConfigWithConstraints)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientSetActiveConfigWithConstraints, TransactionIComposerClientSetActiveConfigWithConstraints)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerClient, MethodIComposerClientSetActiveConfigWithConstraints, _err)
 	}
@@ -2186,7 +2186,7 @@ func (p *ComposerClientProxy) SetBootDisplayConfig(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientSetBootDisplayConfig, TransactionIComposerClientSetBootDisplayConfig)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientSetBootDisplayConfig, TransactionIComposerClientSetBootDisplayConfig)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerClient, MethodIComposerClientSetBootDisplayConfig, _err)
 	}
@@ -2241,7 +2241,7 @@ func (p *ComposerClientProxy) ClearBootDisplayConfig(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientClearBootDisplayConfig, TransactionIComposerClientClearBootDisplayConfig)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientClearBootDisplayConfig, TransactionIComposerClientClearBootDisplayConfig)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerClient, MethodIComposerClientClearBootDisplayConfig, _err)
 	}
@@ -2296,7 +2296,7 @@ func (p *ComposerClientProxy) GetPreferredBootDisplayConfig(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetPreferredBootDisplayConfig, TransactionIComposerClientGetPreferredBootDisplayConfig)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetPreferredBootDisplayConfig, TransactionIComposerClientGetPreferredBootDisplayConfig)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerClient, MethodIComposerClientGetPreferredBootDisplayConfig, _err)
 	}
@@ -2361,7 +2361,7 @@ func (p *ComposerClientProxy) SetAutoLowLatencyMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientSetAutoLowLatencyMode, TransactionIComposerClientSetAutoLowLatencyMode)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientSetAutoLowLatencyMode, TransactionIComposerClientSetAutoLowLatencyMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerClient, MethodIComposerClientSetAutoLowLatencyMode, _err)
 	}
@@ -2421,7 +2421,7 @@ func (p *ComposerClientProxy) SetClientTargetSlotCount(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientSetClientTargetSlotCount, TransactionIComposerClientSetClientTargetSlotCount)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientSetClientTargetSlotCount, TransactionIComposerClientSetClientTargetSlotCount)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerClient, MethodIComposerClientSetClientTargetSlotCount, _err)
 	}
@@ -2486,7 +2486,7 @@ func (p *ComposerClientProxy) SetColorMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientSetColorMode, TransactionIComposerClientSetColorMode)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientSetColorMode, TransactionIComposerClientSetColorMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerClient, MethodIComposerClientSetColorMode, _err)
 	}
@@ -2546,7 +2546,7 @@ func (p *ComposerClientProxy) SetContentType(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientSetContentType, TransactionIComposerClientSetContentType)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientSetContentType, TransactionIComposerClientSetContentType)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerClient, MethodIComposerClientSetContentType, _err)
 	}
@@ -2616,7 +2616,7 @@ func (p *ComposerClientProxy) SetDisplayedContentSamplingEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientSetDisplayedContentSamplingEnabled, TransactionIComposerClientSetDisplayedContentSamplingEnabled)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientSetDisplayedContentSamplingEnabled, TransactionIComposerClientSetDisplayedContentSamplingEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerClient, MethodIComposerClientSetDisplayedContentSamplingEnabled, _err)
 	}
@@ -2676,7 +2676,7 @@ func (p *ComposerClientProxy) SetPowerMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientSetPowerMode, TransactionIComposerClientSetPowerMode)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientSetPowerMode, TransactionIComposerClientSetPowerMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerClient, MethodIComposerClientSetPowerMode, _err)
 	}
@@ -2755,7 +2755,7 @@ func (p *ComposerClientProxy) SetReadbackBuffer(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientSetReadbackBuffer, TransactionIComposerClientSetReadbackBuffer)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientSetReadbackBuffer, TransactionIComposerClientSetReadbackBuffer)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerClient, MethodIComposerClientSetReadbackBuffer, _err)
 	}
@@ -2815,7 +2815,7 @@ func (p *ComposerClientProxy) SetVsyncEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientSetVsyncEnabled, TransactionIComposerClientSetVsyncEnabled)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientSetVsyncEnabled, TransactionIComposerClientSetVsyncEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerClient, MethodIComposerClientSetVsyncEnabled, _err)
 	}
@@ -2875,7 +2875,7 @@ func (p *ComposerClientProxy) SetIdleTimerEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientSetIdleTimerEnabled, TransactionIComposerClientSetIdleTimerEnabled)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientSetIdleTimerEnabled, TransactionIComposerClientSetIdleTimerEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerClient, MethodIComposerClientSetIdleTimerEnabled, _err)
 	}
@@ -2914,7 +2914,7 @@ func (p *ComposerClientProxy) GetOverlaySupport(
 	}()
 	_data.WriteInterfaceToken(DescriptorIComposerClient)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetOverlaySupport, TransactionIComposerClientGetOverlaySupport)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetOverlaySupport, TransactionIComposerClientGetOverlaySupport)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerClient, MethodIComposerClientGetOverlaySupport, _err)
 	}
@@ -2963,7 +2963,7 @@ func (p *ComposerClientProxy) GetHdrConversionCapabilities(
 	}()
 	_data.WriteInterfaceToken(DescriptorIComposerClient)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetHdrConversionCapabilities, TransactionIComposerClientGetHdrConversionCapabilities)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetHdrConversionCapabilities, TransactionIComposerClientGetHdrConversionCapabilities)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerClient, MethodIComposerClientGetHdrConversionCapabilities, _err)
 	}
@@ -3047,7 +3047,7 @@ func (p *ComposerClientProxy) SetHdrConversionStrategy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientSetHdrConversionStrategy, TransactionIComposerClientSetHdrConversionStrategy)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientSetHdrConversionStrategy, TransactionIComposerClientSetHdrConversionStrategy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerClient, MethodIComposerClientSetHdrConversionStrategy, _err)
 	}
@@ -3113,7 +3113,7 @@ func (p *ComposerClientProxy) SetRefreshRateChangedCallbackDebugEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientSetRefreshRateChangedCallbackDebugEnabled, TransactionIComposerClientSetRefreshRateChangedCallbackDebugEnabled)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientSetRefreshRateChangedCallbackDebugEnabled, TransactionIComposerClientSetRefreshRateChangedCallbackDebugEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerClient, MethodIComposerClientSetRefreshRateChangedCallbackDebugEnabled, _err)
 	}
@@ -3173,7 +3173,7 @@ func (p *ComposerClientProxy) GetDisplayConfigurations(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetDisplayConfigurations, TransactionIComposerClientGetDisplayConfigurations)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientGetDisplayConfigurations, TransactionIComposerClientGetDisplayConfigurations)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerClient, MethodIComposerClientGetDisplayConfigurations, _err)
 	}
@@ -3267,7 +3267,7 @@ func (p *ComposerClientProxy) NotifyExpectedPresent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientNotifyExpectedPresent, TransactionIComposerClientNotifyExpectedPresent)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerClient, MethodIComposerClientNotifyExpectedPresent, TransactionIComposerClientNotifyExpectedPresent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerClient, MethodIComposerClientNotifyExpectedPresent, _err)
 	}
@@ -3417,9 +3417,7 @@ func (s *ComposerClientStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -3455,9 +3453,7 @@ func (s *ComposerClientStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(int32(_item))
@@ -3477,9 +3473,7 @@ func (s *ComposerClientStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteFloat32(_item)
@@ -3521,9 +3515,7 @@ func (s *ComposerClientStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(int32(_item))
@@ -3542,9 +3534,7 @@ func (s *ComposerClientStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(_item)
@@ -3705,9 +3695,7 @@ func (s *ComposerClientStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(int32(_item))
@@ -3762,9 +3750,7 @@ func (s *ComposerClientStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(int32(_item))
@@ -3783,9 +3769,7 @@ func (s *ComposerClientStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(int32(_item))
@@ -4137,9 +4121,7 @@ func (s *ComposerClientStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -4204,9 +4186,7 @@ func (s *ComposerClientStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)

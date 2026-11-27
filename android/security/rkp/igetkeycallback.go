@@ -79,7 +79,7 @@ func (p *GetKeyCallbackProxy) OnSuccess(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGetKeyCallback, MethodIGetKeyCallbackOnSuccess, TransactionIGetKeyCallbackOnSuccess)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGetKeyCallback, MethodIGetKeyCallbackOnSuccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGetKeyCallback, MethodIGetKeyCallbackOnSuccess, _err)
 	}
@@ -107,7 +107,7 @@ func (p *GetKeyCallbackProxy) OnCancel(
 	}()
 	_data.WriteInterfaceToken(DescriptorIGetKeyCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGetKeyCallback, MethodIGetKeyCallbackOnCancel, TransactionIGetKeyCallbackOnCancel)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGetKeyCallback, MethodIGetKeyCallbackOnCancel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGetKeyCallback, MethodIGetKeyCallbackOnCancel, _err)
 	}
@@ -156,7 +156,7 @@ func (p *GetKeyCallbackProxy) OnError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGetKeyCallback, MethodIGetKeyCallbackOnError, TransactionIGetKeyCallbackOnError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGetKeyCallback, MethodIGetKeyCallbackOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGetKeyCallback, MethodIGetKeyCallbackOnError, _err)
 	}

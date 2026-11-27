@@ -170,7 +170,9 @@ func (p *AppWidgetServiceProxy) StartListening(
 		}
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(hostId)
-		{
+		if appWidgetIds == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(appWidgetIds)))
 			for _, _item := range appWidgetIds {
 				_data.WriteInt32(_item)
@@ -189,7 +191,9 @@ func (p *AppWidgetServiceProxy) StartListening(
 			case 2:
 				_data.WriteInt32(hostId)
 			case 3:
-				{
+				if appWidgetIds == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(appWidgetIds)))
 					for _, _item := range appWidgetIds {
 						_data.WriteInt32(_item)
@@ -199,7 +203,7 @@ func (p *AppWidgetServiceProxy) StartListening(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceStartListening, TransactionIAppWidgetServiceStartListening)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceStartListening)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceStartListening, _err)
 	}
@@ -274,7 +278,7 @@ func (p *AppWidgetServiceProxy) StopListening(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceStopListening, TransactionIAppWidgetServiceStopListening)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceStopListening)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceStopListening, _err)
 	}
@@ -334,7 +338,7 @@ func (p *AppWidgetServiceProxy) AllocateAppWidgetId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceAllocateAppWidgetId, TransactionIAppWidgetServiceAllocateAppWidgetId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceAllocateAppWidgetId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceAllocateAppWidgetId, _err)
 	}
@@ -399,7 +403,7 @@ func (p *AppWidgetServiceProxy) DeleteAppWidgetId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceDeleteAppWidgetId, TransactionIAppWidgetServiceDeleteAppWidgetId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceDeleteAppWidgetId)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceDeleteAppWidgetId, _err)
 	}
@@ -459,7 +463,7 @@ func (p *AppWidgetServiceProxy) DeleteHost(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceDeleteHost, TransactionIAppWidgetServiceDeleteHost)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceDeleteHost)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceDeleteHost, _err)
 	}
@@ -498,7 +502,7 @@ func (p *AppWidgetServiceProxy) DeleteAllHosts(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAppWidgetService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceDeleteAllHosts, TransactionIAppWidgetServiceDeleteAllHosts)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceDeleteAllHosts)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceDeleteAllHosts, _err)
 	}
@@ -558,7 +562,7 @@ func (p *AppWidgetServiceProxy) GetAppWidgetViews(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceGetAppWidgetViews, TransactionIAppWidgetServiceGetAppWidgetViews)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceGetAppWidgetViews)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceGetAppWidgetViews, _err)
 	}
@@ -628,7 +632,7 @@ func (p *AppWidgetServiceProxy) GetAppWidgetIdsForHost(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceGetAppWidgetIdsForHost, TransactionIAppWidgetServiceGetAppWidgetIdsForHost)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceGetAppWidgetIdsForHost)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceGetAppWidgetIdsForHost, _err)
 	}
@@ -706,7 +710,7 @@ func (p *AppWidgetServiceProxy) SetAppWidgetHidden(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceSetAppWidgetHidden, TransactionIAppWidgetServiceSetAppWidgetHidden)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceSetAppWidgetHidden)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceSetAppWidgetHidden, _err)
 	}
@@ -775,7 +779,7 @@ func (p *AppWidgetServiceProxy) CreateAppWidgetConfigIntentSender(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceCreateAppWidgetConfigIntentSender, TransactionIAppWidgetServiceCreateAppWidgetConfigIntentSender)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceCreateAppWidgetConfigIntentSender)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceCreateAppWidgetConfigIntentSender, _err)
 	}
@@ -839,7 +843,9 @@ func (p *AppWidgetServiceProxy) UpdateAppWidgetIds(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
-		{
+		if appWidgetIds == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(appWidgetIds)))
 			for _, _item := range appWidgetIds {
 				_data.WriteInt32(_item)
@@ -856,7 +862,9 @@ func (p *AppWidgetServiceProxy) UpdateAppWidgetIds(
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
-				{
+				if appWidgetIds == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(appWidgetIds)))
 					for _, _item := range appWidgetIds {
 						_data.WriteInt32(_item)
@@ -871,7 +879,7 @@ func (p *AppWidgetServiceProxy) UpdateAppWidgetIds(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceUpdateAppWidgetIds, TransactionIAppWidgetServiceUpdateAppWidgetIds)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceUpdateAppWidgetIds)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceUpdateAppWidgetIds, _err)
 	}
@@ -946,7 +954,7 @@ func (p *AppWidgetServiceProxy) UpdateAppWidgetOptions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceUpdateAppWidgetOptions, TransactionIAppWidgetServiceUpdateAppWidgetOptions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceUpdateAppWidgetOptions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceUpdateAppWidgetOptions, _err)
 	}
@@ -1015,7 +1023,7 @@ func (p *AppWidgetServiceProxy) GetAppWidgetOptions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceGetAppWidgetOptions, TransactionIAppWidgetServiceGetAppWidgetOptions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceGetAppWidgetOptions)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceGetAppWidgetOptions, _err)
 	}
@@ -1079,7 +1087,9 @@ func (p *AppWidgetServiceProxy) PartiallyUpdateAppWidgetIds(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
-		{
+		if appWidgetIds == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(appWidgetIds)))
 			for _, _item := range appWidgetIds {
 				_data.WriteInt32(_item)
@@ -1096,7 +1106,9 @@ func (p *AppWidgetServiceProxy) PartiallyUpdateAppWidgetIds(
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
-				{
+				if appWidgetIds == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(appWidgetIds)))
 					for _, _item := range appWidgetIds {
 						_data.WriteInt32(_item)
@@ -1111,7 +1123,7 @@ func (p *AppWidgetServiceProxy) PartiallyUpdateAppWidgetIds(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServicePartiallyUpdateAppWidgetIds, TransactionIAppWidgetServicePartiallyUpdateAppWidgetIds)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServicePartiallyUpdateAppWidgetIds)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServicePartiallyUpdateAppWidgetIds, _err)
 	}
@@ -1183,7 +1195,7 @@ func (p *AppWidgetServiceProxy) UpdateAppWidgetProvider(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceUpdateAppWidgetProvider, TransactionIAppWidgetServiceUpdateAppWidgetProvider)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceUpdateAppWidgetProvider)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceUpdateAppWidgetProvider, _err)
 	}
@@ -1249,7 +1261,7 @@ func (p *AppWidgetServiceProxy) UpdateAppWidgetProviderInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceUpdateAppWidgetProviderInfo, TransactionIAppWidgetServiceUpdateAppWidgetProviderInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceUpdateAppWidgetProviderInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceUpdateAppWidgetProviderInfo, _err)
 	}
@@ -1298,7 +1310,9 @@ func (p *AppWidgetServiceProxy) NotifyAppWidgetViewDataChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
-		{
+		if appWidgetIds == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(appWidgetIds)))
 			for _, _item := range appWidgetIds {
 				_data.WriteInt32(_item)
@@ -1312,7 +1326,9 @@ func (p *AppWidgetServiceProxy) NotifyAppWidgetViewDataChanged(
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
-				{
+				if appWidgetIds == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(appWidgetIds)))
 					for _, _item := range appWidgetIds {
 						_data.WriteInt32(_item)
@@ -1324,7 +1340,7 @@ func (p *AppWidgetServiceProxy) NotifyAppWidgetViewDataChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceNotifyAppWidgetViewDataChanged, TransactionIAppWidgetServiceNotifyAppWidgetViewDataChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceNotifyAppWidgetViewDataChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceNotifyAppWidgetViewDataChanged, _err)
 	}
@@ -1389,7 +1405,7 @@ func (p *AppWidgetServiceProxy) GetInstalledProvidersForProfile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceGetInstalledProvidersForProfile, TransactionIAppWidgetServiceGetInstalledProvidersForProfile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceGetInstalledProvidersForProfile)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceGetInstalledProvidersForProfile, _err)
 	}
@@ -1459,7 +1475,7 @@ func (p *AppWidgetServiceProxy) GetAppWidgetInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceGetAppWidgetInfo, TransactionIAppWidgetServiceGetAppWidgetInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceGetAppWidgetInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceGetAppWidgetInfo, _err)
 	}
@@ -1529,7 +1545,7 @@ func (p *AppWidgetServiceProxy) HasBindAppWidgetPermission(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceHasBindAppWidgetPermission, TransactionIAppWidgetServiceHasBindAppWidgetPermission)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceHasBindAppWidgetPermission)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceHasBindAppWidgetPermission, _err)
 	}
@@ -1599,7 +1615,7 @@ func (p *AppWidgetServiceProxy) SetBindAppWidgetPermission(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceSetBindAppWidgetPermission, TransactionIAppWidgetServiceSetBindAppWidgetPermission)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceSetBindAppWidgetPermission)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceSetBindAppWidgetPermission, _err)
 	}
@@ -1690,7 +1706,7 @@ func (p *AppWidgetServiceProxy) BindAppWidgetId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceBindAppWidgetId, TransactionIAppWidgetServiceBindAppWidgetId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceBindAppWidgetId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceBindAppWidgetId, _err)
 	}
@@ -1807,7 +1823,7 @@ func (p *AppWidgetServiceProxy) BindRemoteViewsService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceBindRemoteViewsService, TransactionIAppWidgetServiceBindRemoteViewsService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceBindRemoteViewsService)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceBindRemoteViewsService, _err)
 	}
@@ -1861,7 +1877,9 @@ func (p *AppWidgetServiceProxy) NotifyProviderInheritance(
 		"[Landroid/content/ComponentName;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if componentNames == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(componentNames)))
 			for _, _item := range componentNames {
 				_data.WriteInt32(1)
@@ -1875,7 +1893,9 @@ func (p *AppWidgetServiceProxy) NotifyProviderInheritance(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if componentNames == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(componentNames)))
 					for _, _item := range componentNames {
 						_data.WriteInt32(1)
@@ -1888,7 +1908,7 @@ func (p *AppWidgetServiceProxy) NotifyProviderInheritance(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceNotifyProviderInheritance, TransactionIAppWidgetServiceNotifyProviderInheritance)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceNotifyProviderInheritance)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceNotifyProviderInheritance, _err)
 	}
@@ -1949,7 +1969,7 @@ func (p *AppWidgetServiceProxy) GetAppWidgetIds(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceGetAppWidgetIds, TransactionIAppWidgetServiceGetAppWidgetIds)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceGetAppWidgetIds)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceGetAppWidgetIds, _err)
 	}
@@ -2027,7 +2047,7 @@ func (p *AppWidgetServiceProxy) IsBoundWidgetPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceIsBoundWidgetPackage, TransactionIAppWidgetServiceIsBoundWidgetPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceIsBoundWidgetPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceIsBoundWidgetPackage, _err)
 	}
@@ -2124,7 +2144,7 @@ func (p *AppWidgetServiceProxy) RequestPinAppWidget(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceRequestPinAppWidget, TransactionIAppWidgetServiceRequestPinAppWidget)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceRequestPinAppWidget)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceRequestPinAppWidget, _err)
 	}
@@ -2173,7 +2193,7 @@ func (p *AppWidgetServiceProxy) IsRequestPinAppWidgetSupported(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAppWidgetService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceIsRequestPinAppWidgetSupported, TransactionIAppWidgetServiceIsRequestPinAppWidgetSupported)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceIsRequestPinAppWidgetSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceIsRequestPinAppWidgetSupported, _err)
 	}
@@ -2238,7 +2258,7 @@ func (p *AppWidgetServiceProxy) NoteAppWidgetTapped(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceNoteAppWidgetTapped, TransactionIAppWidgetServiceNoteAppWidgetTapped)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceNoteAppWidgetTapped)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceNoteAppWidgetTapped, _err)
 	}
@@ -2304,7 +2324,7 @@ func (p *AppWidgetServiceProxy) SetWidgetPreview(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceSetWidgetPreview, TransactionIAppWidgetServiceSetWidgetPreview)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceSetWidgetPreview)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceSetWidgetPreview, _err)
 	}
@@ -2380,7 +2400,7 @@ func (p *AppWidgetServiceProxy) GetWidgetPreview(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceGetWidgetPreview, TransactionIAppWidgetServiceGetWidgetPreview)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceGetWidgetPreview)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceGetWidgetPreview, _err)
 	}
@@ -2456,7 +2476,7 @@ func (p *AppWidgetServiceProxy) RemoveWidgetPreview(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetService, MethodIAppWidgetServiceRemoveWidgetPreview, TransactionIAppWidgetServiceRemoveWidgetPreview)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceRemoveWidgetPreview)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetService, MethodIAppWidgetServiceRemoveWidgetPreview, _err)
 	}

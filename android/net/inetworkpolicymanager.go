@@ -148,7 +148,7 @@ func (p *NetworkPolicyManagerProxy) SetUidPolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerSetUidPolicy, TransactionINetworkPolicyManagerSetUidPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerSetUidPolicy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerSetUidPolicy, _err)
 	}
@@ -208,7 +208,7 @@ func (p *NetworkPolicyManagerProxy) AddUidPolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerAddUidPolicy, TransactionINetworkPolicyManagerAddUidPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerAddUidPolicy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerAddUidPolicy, _err)
 	}
@@ -268,7 +268,7 @@ func (p *NetworkPolicyManagerProxy) RemoveUidPolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerRemoveUidPolicy, TransactionINetworkPolicyManagerRemoveUidPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerRemoveUidPolicy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerRemoveUidPolicy, _err)
 	}
@@ -323,7 +323,7 @@ func (p *NetworkPolicyManagerProxy) GetUidPolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerGetUidPolicy, TransactionINetworkPolicyManagerGetUidPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerGetUidPolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerGetUidPolicy, _err)
 	}
@@ -383,7 +383,7 @@ func (p *NetworkPolicyManagerProxy) GetUidsWithPolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerGetUidsWithPolicy, TransactionINetworkPolicyManagerGetUidsWithPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerGetUidsWithPolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerGetUidsWithPolicy, _err)
 	}
@@ -464,7 +464,7 @@ func (p *NetworkPolicyManagerProxy) RegisterListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerRegisterListener, TransactionINetworkPolicyManagerRegisterListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerRegisterListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerRegisterListener, _err)
 	}
@@ -532,7 +532,7 @@ func (p *NetworkPolicyManagerProxy) UnregisterListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerUnregisterListener, TransactionINetworkPolicyManagerUnregisterListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerUnregisterListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerUnregisterListener, _err)
 	}
@@ -581,7 +581,9 @@ func (p *NetworkPolicyManagerProxy) SetNetworkPolicies(
 		"[Landroid/net/NetworkPolicy;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if policies == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(policies)))
 			for _, _item := range policies {
 				_data.WriteInt32(1)
@@ -595,7 +597,9 @@ func (p *NetworkPolicyManagerProxy) SetNetworkPolicies(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if policies == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(policies)))
 					for _, _item := range policies {
 						_data.WriteInt32(1)
@@ -608,7 +612,7 @@ func (p *NetworkPolicyManagerProxy) SetNetworkPolicies(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerSetNetworkPolicies, TransactionINetworkPolicyManagerSetNetworkPolicies)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerSetNetworkPolicies)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerSetNetworkPolicies, _err)
 	}
@@ -663,7 +667,7 @@ func (p *NetworkPolicyManagerProxy) GetNetworkPolicies(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerGetNetworkPolicies, TransactionINetworkPolicyManagerGetNetworkPolicies)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerGetNetworkPolicies)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerGetNetworkPolicies, _err)
 	}
@@ -744,7 +748,7 @@ func (p *NetworkPolicyManagerProxy) SnoozeLimit(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerSnoozeLimit, TransactionINetworkPolicyManagerSnoozeLimit)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerSnoozeLimit)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerSnoozeLimit, _err)
 	}
@@ -799,7 +803,7 @@ func (p *NetworkPolicyManagerProxy) SetRestrictBackground(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerSetRestrictBackground, TransactionINetworkPolicyManagerSetRestrictBackground)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerSetRestrictBackground)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerSetRestrictBackground, _err)
 	}
@@ -838,7 +842,7 @@ func (p *NetworkPolicyManagerProxy) GetRestrictBackground(
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkPolicyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerGetRestrictBackground, TransactionINetworkPolicyManagerGetRestrictBackground)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerGetRestrictBackground)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerGetRestrictBackground, _err)
 	}
@@ -882,7 +886,7 @@ func (p *NetworkPolicyManagerProxy) GetRestrictBackgroundByCaller(
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkPolicyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerGetRestrictBackgroundByCaller, TransactionINetworkPolicyManagerGetRestrictBackgroundByCaller)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerGetRestrictBackgroundByCaller)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerGetRestrictBackgroundByCaller, _err)
 	}
@@ -942,7 +946,7 @@ func (p *NetworkPolicyManagerProxy) GetRestrictBackgroundStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerGetRestrictBackgroundStatus, TransactionINetworkPolicyManagerGetRestrictBackgroundStatus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerGetRestrictBackgroundStatus)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerGetRestrictBackgroundStatus, _err)
 	}
@@ -1002,7 +1006,7 @@ func (p *NetworkPolicyManagerProxy) SetDeviceIdleMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerSetDeviceIdleMode, TransactionINetworkPolicyManagerSetDeviceIdleMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerSetDeviceIdleMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerSetDeviceIdleMode, _err)
 	}
@@ -1062,7 +1066,7 @@ func (p *NetworkPolicyManagerProxy) SetWifiMeteredOverride(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerSetWifiMeteredOverride, TransactionINetworkPolicyManagerSetWifiMeteredOverride)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerSetWifiMeteredOverride)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerSetWifiMeteredOverride, _err)
 	}
@@ -1123,7 +1127,7 @@ func (p *NetworkPolicyManagerProxy) GetMultipathPreference(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerGetMultipathPreference, TransactionINetworkPolicyManagerGetMultipathPreference)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerGetMultipathPreference)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerGetMultipathPreference, _err)
 	}
@@ -1186,7 +1190,7 @@ func (p *NetworkPolicyManagerProxy) GetSubscriptionPlan(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerGetSubscriptionPlan, TransactionINetworkPolicyManagerGetSubscriptionPlan)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerGetSubscriptionPlan)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerGetSubscriptionPlan, _err)
 	}
@@ -1235,7 +1239,7 @@ func (p *NetworkPolicyManagerProxy) NotifyStatsProviderWarningOrLimitReached(
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkPolicyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerNotifyStatsProviderWarningOrLimitReached, TransactionINetworkPolicyManagerNotifyStatsProviderWarningOrLimitReached)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerNotifyStatsProviderWarningOrLimitReached)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerNotifyStatsProviderWarningOrLimitReached, _err)
 	}
@@ -1295,7 +1299,7 @@ func (p *NetworkPolicyManagerProxy) GetSubscriptionPlans(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerGetSubscriptionPlans, TransactionINetworkPolicyManagerGetSubscriptionPlans)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerGetSubscriptionPlans)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerGetSubscriptionPlans, _err)
 	}
@@ -1369,7 +1373,9 @@ func (p *NetworkPolicyManagerProxy) SetSubscriptionPlans(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
-		{
+		if plans == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(plans)))
 			for _, _item := range plans {
 				_data.WriteInt32(1)
@@ -1387,7 +1393,9 @@ func (p *NetworkPolicyManagerProxy) SetSubscriptionPlans(
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
-				{
+				if plans == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(plans)))
 					for _, _item := range plans {
 						_data.WriteInt32(1)
@@ -1404,7 +1412,7 @@ func (p *NetworkPolicyManagerProxy) SetSubscriptionPlans(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerSetSubscriptionPlans, TransactionINetworkPolicyManagerSetSubscriptionPlans)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerSetSubscriptionPlans)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerSetSubscriptionPlans, _err)
 	}
@@ -1459,7 +1467,7 @@ func (p *NetworkPolicyManagerProxy) GetSubscriptionPlansOwner(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerGetSubscriptionPlansOwner, TransactionINetworkPolicyManagerGetSubscriptionPlansOwner)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerGetSubscriptionPlansOwner)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerGetSubscriptionPlansOwner, _err)
 	}
@@ -1521,7 +1529,9 @@ func (p *NetworkPolicyManagerProxy) SetSubscriptionOverride(
 		_data.WriteInt32(subId)
 		_data.WriteInt32(overrideMask)
 		_data.WriteInt32(overrideValue)
-		{
+		if networkTypes == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(networkTypes)))
 			for _, _item := range networkTypes {
 				_data.WriteInt32(_item)
@@ -1540,7 +1550,9 @@ func (p *NetworkPolicyManagerProxy) SetSubscriptionOverride(
 			case 2:
 				_data.WriteInt32(overrideValue)
 			case 3:
-				{
+				if networkTypes == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(networkTypes)))
 					for _, _item := range networkTypes {
 						_data.WriteInt32(_item)
@@ -1554,7 +1566,7 @@ func (p *NetworkPolicyManagerProxy) SetSubscriptionOverride(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerSetSubscriptionOverride, TransactionINetworkPolicyManagerSetSubscriptionOverride)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerSetSubscriptionOverride)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerSetSubscriptionOverride, _err)
 	}
@@ -1609,7 +1621,7 @@ func (p *NetworkPolicyManagerProxy) FactoryReset(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerFactoryReset, TransactionINetworkPolicyManagerFactoryReset)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerFactoryReset)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerFactoryReset, _err)
 	}
@@ -1669,7 +1681,7 @@ func (p *NetworkPolicyManagerProxy) IsUidNetworkingBlocked(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerIsUidNetworkingBlocked, TransactionINetworkPolicyManagerIsUidNetworkingBlocked)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerIsUidNetworkingBlocked)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerIsUidNetworkingBlocked, _err)
 	}
@@ -1729,7 +1741,7 @@ func (p *NetworkPolicyManagerProxy) IsUidRestrictedOnMeteredNetworks(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerIsUidRestrictedOnMeteredNetworks, TransactionINetworkPolicyManagerIsUidRestrictedOnMeteredNetworks)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerIsUidRestrictedOnMeteredNetworks)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerIsUidRestrictedOnMeteredNetworks, _err)
 	}

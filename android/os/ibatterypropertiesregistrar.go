@@ -61,20 +61,25 @@ func (p *BatteryPropertiesRegistrarProxy) GetProperty(
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryPropertiesRegistrar, MethodIBatteryPropertiesRegistrarGetProperty)
 	_compiledDescs := []string{
 		"I",
+		"Landroid/os/BatteryProperty;",
 	}
+	_sent1 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(id)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent1 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(id)
+			case 1:
+				_sent1 = true
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryPropertiesRegistrar, MethodIBatteryPropertiesRegistrarGetProperty, TransactionIBatteryPropertiesRegistrarGetProperty)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryPropertiesRegistrar, MethodIBatteryPropertiesRegistrarGetProperty)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryPropertiesRegistrar, MethodIBatteryPropertiesRegistrarGetProperty, _err)
 	}
@@ -103,14 +108,16 @@ func (p *BatteryPropertiesRegistrarProxy) GetProperty(
 	if _err != nil {
 		return _result, _err
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*prop).UnmarshalParcel(_reply); _err != nil {
+	if _sent1 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*prop).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -129,7 +136,7 @@ func (p *BatteryPropertiesRegistrarProxy) ScheduleUpdate(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryPropertiesRegistrar)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryPropertiesRegistrar, MethodIBatteryPropertiesRegistrarScheduleUpdate, TransactionIBatteryPropertiesRegistrarScheduleUpdate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryPropertiesRegistrar, MethodIBatteryPropertiesRegistrarScheduleUpdate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryPropertiesRegistrar, MethodIBatteryPropertiesRegistrarScheduleUpdate, _err)
 	}

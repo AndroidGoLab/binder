@@ -73,7 +73,7 @@ func (p *DirectReportChannelProxy) Configure(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDirectReportChannel, MethodIDirectReportChannelConfigure, TransactionIDirectReportChannelConfigure)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDirectReportChannel, MethodIDirectReportChannelConfigure, TransactionIDirectReportChannelConfigure)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDirectReportChannel, MethodIDirectReportChannelConfigure, _err)
 	}

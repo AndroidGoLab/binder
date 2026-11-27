@@ -90,7 +90,7 @@ func (p *ThreadChipProxy) Open(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIThreadChip, MethodIThreadChipOpen, TransactionIThreadChipOpen)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIThreadChip, MethodIThreadChipOpen, TransactionIThreadChipOpen)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIThreadChip, MethodIThreadChipOpen, _err)
 	}
@@ -134,7 +134,7 @@ func (p *ThreadChipProxy) Close(
 	}()
 	_data.WriteInterfaceToken(DescriptorIThreadChip)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIThreadChip, MethodIThreadChipClose, TransactionIThreadChipClose)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIThreadChip, MethodIThreadChipClose, TransactionIThreadChipClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIThreadChip, MethodIThreadChipClose, _err)
 	}
@@ -173,7 +173,7 @@ func (p *ThreadChipProxy) HardwareReset(
 	}()
 	_data.WriteInterfaceToken(DescriptorIThreadChip)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIThreadChip, MethodIThreadChipHardwareReset, TransactionIThreadChipHardwareReset)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIThreadChip, MethodIThreadChipHardwareReset, TransactionIThreadChipHardwareReset)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIThreadChip, MethodIThreadChipHardwareReset, _err)
 	}
@@ -236,7 +236,7 @@ func (p *ThreadChipProxy) SendSpinelFrame(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIThreadChip, MethodIThreadChipSendSpinelFrame, TransactionIThreadChipSendSpinelFrame)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIThreadChip, MethodIThreadChipSendSpinelFrame, TransactionIThreadChipSendSpinelFrame)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIThreadChip, MethodIThreadChipSendSpinelFrame, _err)
 	}

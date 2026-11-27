@@ -89,7 +89,7 @@ func (p *QualifiedNetworksServiceProxy) CreateNetworkAvailabilityProvider(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQualifiedNetworksService, MethodIQualifiedNetworksServiceCreateNetworkAvailabilityProvider, TransactionIQualifiedNetworksServiceCreateNetworkAvailabilityProvider)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQualifiedNetworksService, MethodIQualifiedNetworksServiceCreateNetworkAvailabilityProvider)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQualifiedNetworksService, MethodIQualifiedNetworksServiceCreateNetworkAvailabilityProvider, _err)
 	}
@@ -133,7 +133,7 @@ func (p *QualifiedNetworksServiceProxy) RemoveNetworkAvailabilityProvider(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQualifiedNetworksService, MethodIQualifiedNetworksServiceRemoveNetworkAvailabilityProvider, TransactionIQualifiedNetworksServiceRemoveNetworkAvailabilityProvider)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQualifiedNetworksService, MethodIQualifiedNetworksServiceRemoveNetworkAvailabilityProvider)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQualifiedNetworksService, MethodIQualifiedNetworksServiceRemoveNetworkAvailabilityProvider, _err)
 	}
@@ -169,7 +169,9 @@ func (p *QualifiedNetworksServiceProxy) ReportThrottleStatusChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(slotId)
-		{
+		if statuses == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(statuses)))
 			for _, _item := range statuses {
 				_data.WriteInt32(1)
@@ -185,7 +187,9 @@ func (p *QualifiedNetworksServiceProxy) ReportThrottleStatusChanged(
 			case 0:
 				_data.WriteInt32(slotId)
 			case 1:
-				{
+				if statuses == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(statuses)))
 					for _, _item := range statuses {
 						_data.WriteInt32(1)
@@ -198,7 +202,7 @@ func (p *QualifiedNetworksServiceProxy) ReportThrottleStatusChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQualifiedNetworksService, MethodIQualifiedNetworksServiceReportThrottleStatusChanged, TransactionIQualifiedNetworksServiceReportThrottleStatusChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQualifiedNetworksService, MethodIQualifiedNetworksServiceReportThrottleStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQualifiedNetworksService, MethodIQualifiedNetworksServiceReportThrottleStatusChanged, _err)
 	}
@@ -247,7 +251,7 @@ func (p *QualifiedNetworksServiceProxy) ReportEmergencyDataNetworkPreferredTrans
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQualifiedNetworksService, MethodIQualifiedNetworksServiceReportEmergencyDataNetworkPreferredTransportChanged, TransactionIQualifiedNetworksServiceReportEmergencyDataNetworkPreferredTransportChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQualifiedNetworksService, MethodIQualifiedNetworksServiceReportEmergencyDataNetworkPreferredTransportChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQualifiedNetworksService, MethodIQualifiedNetworksServiceReportEmergencyDataNetworkPreferredTransportChanged, _err)
 	}

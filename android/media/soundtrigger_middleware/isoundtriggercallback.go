@@ -99,7 +99,7 @@ func (p *SoundTriggerCallbackProxy) OnRecognition(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerCallback, MethodISoundTriggerCallbackOnRecognition, TransactionISoundTriggerCallbackOnRecognition)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerCallback, MethodISoundTriggerCallbackOnRecognition)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerCallback, MethodISoundTriggerCallbackOnRecognition, _err)
 	}
@@ -163,7 +163,7 @@ func (p *SoundTriggerCallbackProxy) OnPhraseRecognition(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerCallback, MethodISoundTriggerCallbackOnPhraseRecognition, TransactionISoundTriggerCallbackOnPhraseRecognition)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerCallback, MethodISoundTriggerCallbackOnPhraseRecognition)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerCallback, MethodISoundTriggerCallbackOnPhraseRecognition, _err)
 	}
@@ -191,7 +191,7 @@ func (p *SoundTriggerCallbackProxy) OnResourcesAvailable(
 	}()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerCallback, MethodISoundTriggerCallbackOnResourcesAvailable, TransactionISoundTriggerCallbackOnResourcesAvailable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerCallback, MethodISoundTriggerCallbackOnResourcesAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerCallback, MethodISoundTriggerCallbackOnResourcesAvailable, _err)
 	}
@@ -235,7 +235,7 @@ func (p *SoundTriggerCallbackProxy) OnModelUnloaded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerCallback, MethodISoundTriggerCallbackOnModelUnloaded, TransactionISoundTriggerCallbackOnModelUnloaded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerCallback, MethodISoundTriggerCallbackOnModelUnloaded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerCallback, MethodISoundTriggerCallbackOnModelUnloaded, _err)
 	}
@@ -263,7 +263,7 @@ func (p *SoundTriggerCallbackProxy) OnModuleDied(
 	}()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerCallback, MethodISoundTriggerCallbackOnModuleDied, TransactionISoundTriggerCallbackOnModuleDied)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerCallback, MethodISoundTriggerCallbackOnModuleDied)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerCallback, MethodISoundTriggerCallbackOnModuleDied, _err)
 	}

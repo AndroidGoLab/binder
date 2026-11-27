@@ -75,7 +75,7 @@ func (p *OccupantAwarenessClientCallbackProxy) OnSystemStatusChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOccupantAwarenessClientCallback, MethodIOccupantAwarenessClientCallbackOnSystemStatusChanged, TransactionIOccupantAwarenessClientCallbackOnSystemStatusChanged)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIOccupantAwarenessClientCallback, MethodIOccupantAwarenessClientCallbackOnSystemStatusChanged, TransactionIOccupantAwarenessClientCallbackOnSystemStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOccupantAwarenessClientCallback, MethodIOccupantAwarenessClientCallbackOnSystemStatusChanged, _err)
 	}
@@ -125,7 +125,7 @@ func (p *OccupantAwarenessClientCallbackProxy) OnDetectionEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOccupantAwarenessClientCallback, MethodIOccupantAwarenessClientCallbackOnDetectionEvent, TransactionIOccupantAwarenessClientCallbackOnDetectionEvent)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIOccupantAwarenessClientCallback, MethodIOccupantAwarenessClientCallbackOnDetectionEvent, TransactionIOccupantAwarenessClientCallbackOnDetectionEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOccupantAwarenessClientCallback, MethodIOccupantAwarenessClientCallbackOnDetectionEvent, _err)
 	}

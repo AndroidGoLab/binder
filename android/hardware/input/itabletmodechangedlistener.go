@@ -72,7 +72,7 @@ func (p *TabletModeChangedListenerProxy) OnTabletModeChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITabletModeChangedListener, MethodITabletModeChangedListenerOnTabletModeChanged, TransactionITabletModeChangedListenerOnTabletModeChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITabletModeChangedListener, MethodITabletModeChangedListenerOnTabletModeChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITabletModeChangedListener, MethodITabletModeChangedListenerOnTabletModeChanged, _err)
 	}

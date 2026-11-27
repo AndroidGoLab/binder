@@ -105,7 +105,7 @@ func (p *TranslationDirectManagerProxy) OnTranslationRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranslationDirectManager, MethodITranslationDirectManagerOnTranslationRequest, TransactionITranslationDirectManagerOnTranslationRequest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranslationDirectManager, MethodITranslationDirectManagerOnTranslationRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranslationDirectManager, MethodITranslationDirectManagerOnTranslationRequest, _err)
 	}
@@ -149,7 +149,7 @@ func (p *TranslationDirectManagerProxy) OnFinishTranslationSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranslationDirectManager, MethodITranslationDirectManagerOnFinishTranslationSession, TransactionITranslationDirectManagerOnFinishTranslationSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranslationDirectManager, MethodITranslationDirectManagerOnFinishTranslationSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranslationDirectManager, MethodITranslationDirectManagerOnFinishTranslationSession, _err)
 	}

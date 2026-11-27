@@ -73,7 +73,7 @@ func (p *GnssMeasurementCallbackProxy) GnssMeasurementCb(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssMeasurementCallback, MethodIGnssMeasurementCallbackGnssMeasurementCb, TransactionIGnssMeasurementCallbackGnssMeasurementCb)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssMeasurementCallback, MethodIGnssMeasurementCallbackGnssMeasurementCb, TransactionIGnssMeasurementCallbackGnssMeasurementCb)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssMeasurementCallback, MethodIGnssMeasurementCallbackGnssMeasurementCb, _err)
 	}

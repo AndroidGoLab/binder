@@ -94,7 +94,7 @@ func (p *SharedConnectivityCallbackProxy) OnHotspotNetworksUpdated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnHotspotNetworksUpdated, TransactionISharedConnectivityCallbackOnHotspotNetworksUpdated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnHotspotNetworksUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnHotspotNetworksUpdated, _err)
 	}
@@ -141,7 +141,7 @@ func (p *SharedConnectivityCallbackProxy) OnHotspotNetworkConnectionStatusChange
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnHotspotNetworkConnectionStatusChanged, TransactionISharedConnectivityCallbackOnHotspotNetworkConnectionStatusChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnHotspotNetworkConnectionStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnHotspotNetworkConnectionStatusChanged, _err)
 	}
@@ -196,7 +196,7 @@ func (p *SharedConnectivityCallbackProxy) OnKnownNetworksUpdated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnKnownNetworksUpdated, TransactionISharedConnectivityCallbackOnKnownNetworksUpdated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnKnownNetworksUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnKnownNetworksUpdated, _err)
 	}
@@ -243,7 +243,7 @@ func (p *SharedConnectivityCallbackProxy) OnKnownNetworkConnectionStatusChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnKnownNetworkConnectionStatusChanged, TransactionISharedConnectivityCallbackOnKnownNetworkConnectionStatusChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnKnownNetworkConnectionStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnKnownNetworkConnectionStatusChanged, _err)
 	}
@@ -290,7 +290,7 @@ func (p *SharedConnectivityCallbackProxy) OnSharedConnectivitySettingsChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnSharedConnectivitySettingsChanged, TransactionISharedConnectivityCallbackOnSharedConnectivitySettingsChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnSharedConnectivitySettingsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnSharedConnectivitySettingsChanged, _err)
 	}
@@ -318,7 +318,7 @@ func (p *SharedConnectivityCallbackProxy) OnServiceConnected(
 	}()
 	_data.WriteInterfaceToken(DescriptorISharedConnectivityCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnServiceConnected, TransactionISharedConnectivityCallbackOnServiceConnected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnServiceConnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnServiceConnected, _err)
 	}

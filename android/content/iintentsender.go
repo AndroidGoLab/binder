@@ -122,7 +122,7 @@ func (p *IntentSenderProxy) Send(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIntentSender, MethodIIntentSenderSend, TransactionIIntentSenderSend)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIntentSender, MethodIIntentSenderSend)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIntentSender, MethodIIntentSenderSend, _err)
 	}

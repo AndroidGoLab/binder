@@ -67,7 +67,7 @@ func (p *DeleteProfileCallbackProxy) OnComplete(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeleteProfileCallback, MethodIDeleteProfileCallbackOnComplete, TransactionIDeleteProfileCallbackOnComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeleteProfileCallback, MethodIDeleteProfileCallbackOnComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDeleteProfileCallback, MethodIDeleteProfileCallbackOnComplete, _err)
 	}

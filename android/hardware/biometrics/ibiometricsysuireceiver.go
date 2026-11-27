@@ -74,11 +74,7 @@ func (p *BiometricSysuiReceiverProxy) OnDialogDismissed(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(reason)
-		if credentialAttestation == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(credentialAttestation)
-		}
+		_data.WriteByteArray(credentialAttestation)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -86,16 +82,12 @@ func (p *BiometricSysuiReceiverProxy) OnDialogDismissed(
 			case 0:
 				_data.WriteInt32(reason)
 			case 1:
-				if credentialAttestation == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(credentialAttestation)
-				}
+				_data.WriteByteArray(credentialAttestation)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricSysuiReceiver, MethodIBiometricSysuiReceiverOnDialogDismissed, TransactionIBiometricSysuiReceiverOnDialogDismissed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricSysuiReceiver, MethodIBiometricSysuiReceiverOnDialogDismissed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricSysuiReceiver, MethodIBiometricSysuiReceiverOnDialogDismissed, _err)
 	}
@@ -123,7 +115,7 @@ func (p *BiometricSysuiReceiverProxy) OnTryAgainPressed(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBiometricSysuiReceiver)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricSysuiReceiver, MethodIBiometricSysuiReceiverOnTryAgainPressed, TransactionIBiometricSysuiReceiverOnTryAgainPressed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricSysuiReceiver, MethodIBiometricSysuiReceiverOnTryAgainPressed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricSysuiReceiver, MethodIBiometricSysuiReceiverOnTryAgainPressed, _err)
 	}
@@ -151,7 +143,7 @@ func (p *BiometricSysuiReceiverProxy) OnDeviceCredentialPressed(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBiometricSysuiReceiver)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricSysuiReceiver, MethodIBiometricSysuiReceiverOnDeviceCredentialPressed, TransactionIBiometricSysuiReceiverOnDeviceCredentialPressed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricSysuiReceiver, MethodIBiometricSysuiReceiverOnDeviceCredentialPressed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricSysuiReceiver, MethodIBiometricSysuiReceiverOnDeviceCredentialPressed, _err)
 	}
@@ -195,7 +187,7 @@ func (p *BiometricSysuiReceiverProxy) OnSystemEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricSysuiReceiver, MethodIBiometricSysuiReceiverOnSystemEvent, TransactionIBiometricSysuiReceiverOnSystemEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricSysuiReceiver, MethodIBiometricSysuiReceiverOnSystemEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricSysuiReceiver, MethodIBiometricSysuiReceiverOnSystemEvent, _err)
 	}
@@ -239,7 +231,7 @@ func (p *BiometricSysuiReceiverProxy) OnDialogAnimatedIn(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricSysuiReceiver, MethodIBiometricSysuiReceiverOnDialogAnimatedIn, TransactionIBiometricSysuiReceiverOnDialogAnimatedIn)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricSysuiReceiver, MethodIBiometricSysuiReceiverOnDialogAnimatedIn)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricSysuiReceiver, MethodIBiometricSysuiReceiverOnDialogAnimatedIn, _err)
 	}
@@ -267,7 +259,7 @@ func (p *BiometricSysuiReceiverProxy) OnStartFingerprintNow(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBiometricSysuiReceiver)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricSysuiReceiver, MethodIBiometricSysuiReceiverOnStartFingerprintNow, TransactionIBiometricSysuiReceiverOnStartFingerprintNow)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricSysuiReceiver, MethodIBiometricSysuiReceiverOnStartFingerprintNow)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricSysuiReceiver, MethodIBiometricSysuiReceiverOnStartFingerprintNow, _err)
 	}

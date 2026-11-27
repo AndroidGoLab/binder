@@ -51,7 +51,7 @@ func (p *NetworkActivityListenerProxy) OnNetworkActive(
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkActivityListener)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkActivityListener, MethodINetworkActivityListenerOnNetworkActive, TransactionINetworkActivityListenerOnNetworkActive)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkActivityListener, MethodINetworkActivityListenerOnNetworkActive)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkActivityListener, MethodINetworkActivityListenerOnNetworkActive, _err)
 	}

@@ -72,7 +72,7 @@ func (p *TimeReceiverCallbackProxy) SendTime(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeReceiverCallback, MethodITimeReceiverCallbackSendTime, TransactionITimeReceiverCallbackSendTime)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeReceiverCallback, MethodITimeReceiverCallbackSendTime)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITimeReceiverCallback, MethodITimeReceiverCallbackSendTime, _err)
 	}

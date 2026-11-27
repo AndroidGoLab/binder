@@ -474,6 +474,9 @@ func newCmdAndroidOsIAidlTest_BooleanArray() *cobra.Command {
 			}
 
 			var flagA1 []bool
+			if _n, _ := cmd.Flags().GetInt32("a1-length"); _n > 0 {
+				flagA1 = make([]bool, _n)
+			}
 			flagA2Str, err := cmd.Flags().GetString("a2")
 			if err != nil {
 				return fmt.Errorf("reading flag a2: %w", err)
@@ -508,6 +511,7 @@ func newCmdAndroidOsIAidlTest_BooleanArray() *cobra.Command {
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("a0", "", "a0 (comma-separated bool)")
 	_ = cmd.MarkFlagRequired("a0")
+	cmd.Flags().Int32("a1-length", 0, "number of a1 elements to request (out array)")
 	cmd.Flags().String("a2", "", "a2 (comma-separated bool)")
 	_ = cmd.MarkFlagRequired("a2")
 
@@ -552,6 +556,9 @@ func newCmdAndroidOsIAidlTest_CharArray() *cobra.Command {
 			}
 
 			var flagA1 []uint16
+			if _n, _ := cmd.Flags().GetInt32("a1-length"); _n > 0 {
+				flagA1 = make([]uint16, _n)
+			}
 			flagA2JSON, err := cmd.Flags().GetString("a2")
 			if err != nil {
 				return fmt.Errorf("reading flag a2: %w", err)
@@ -582,6 +589,7 @@ func newCmdAndroidOsIAidlTest_CharArray() *cobra.Command {
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("a0", "", "a0 (JSON []uint16)")
 	_ = cmd.MarkFlagRequired("a0")
+	cmd.Flags().Int32("a1-length", 0, "number of a1 elements to request (out array)")
 	cmd.Flags().String("a2", "", "a2 (JSON []uint16)")
 	_ = cmd.MarkFlagRequired("a2")
 
@@ -630,6 +638,9 @@ func newCmdAndroidOsIAidlTest_IntArray() *cobra.Command {
 			}
 
 			var flagA1 []int32
+			if _n, _ := cmd.Flags().GetInt32("a1-length"); _n > 0 {
+				flagA1 = make([]int32, _n)
+			}
 			flagA2Str, err := cmd.Flags().GetString("a2")
 			if err != nil {
 				return fmt.Errorf("reading flag a2: %w", err)
@@ -664,6 +675,7 @@ func newCmdAndroidOsIAidlTest_IntArray() *cobra.Command {
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("a0", "", "a0 (comma-separated int32)")
 	_ = cmd.MarkFlagRequired("a0")
+	cmd.Flags().Int32("a1-length", 0, "number of a1 elements to request (out array)")
 	cmd.Flags().String("a2", "", "a2 (comma-separated int32)")
 	_ = cmd.MarkFlagRequired("a2")
 
@@ -712,6 +724,9 @@ func newCmdAndroidOsIAidlTest_LongArray() *cobra.Command {
 			}
 
 			var flagA1 []int64
+			if _n, _ := cmd.Flags().GetInt32("a1-length"); _n > 0 {
+				flagA1 = make([]int64, _n)
+			}
 			flagA2Str, err := cmd.Flags().GetString("a2")
 			if err != nil {
 				return fmt.Errorf("reading flag a2: %w", err)
@@ -746,6 +761,7 @@ func newCmdAndroidOsIAidlTest_LongArray() *cobra.Command {
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("a0", "", "a0 (comma-separated int64)")
 	_ = cmd.MarkFlagRequired("a0")
+	cmd.Flags().Int32("a1-length", 0, "number of a1 elements to request (out array)")
 	cmd.Flags().String("a2", "", "a2 (comma-separated int64)")
 	_ = cmd.MarkFlagRequired("a2")
 
@@ -794,6 +810,9 @@ func newCmdAndroidOsIAidlTest_FloatArray() *cobra.Command {
 			}
 
 			var flagA1 []float32
+			if _n, _ := cmd.Flags().GetInt32("a1-length"); _n > 0 {
+				flagA1 = make([]float32, _n)
+			}
 			flagA2Str, err := cmd.Flags().GetString("a2")
 			if err != nil {
 				return fmt.Errorf("reading flag a2: %w", err)
@@ -828,6 +847,7 @@ func newCmdAndroidOsIAidlTest_FloatArray() *cobra.Command {
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("a0", "", "a0 (comma-separated float32)")
 	_ = cmd.MarkFlagRequired("a0")
+	cmd.Flags().Int32("a1-length", 0, "number of a1 elements to request (out array)")
 	cmd.Flags().String("a2", "", "a2 (comma-separated float32)")
 	_ = cmd.MarkFlagRequired("a2")
 
@@ -876,6 +896,9 @@ func newCmdAndroidOsIAidlTest_DoubleArray() *cobra.Command {
 			}
 
 			var flagA1 []float64
+			if _n, _ := cmd.Flags().GetInt32("a1-length"); _n > 0 {
+				flagA1 = make([]float64, _n)
+			}
 			flagA2Str, err := cmd.Flags().GetString("a2")
 			if err != nil {
 				return fmt.Errorf("reading flag a2: %w", err)
@@ -910,6 +933,7 @@ func newCmdAndroidOsIAidlTest_DoubleArray() *cobra.Command {
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("a0", "", "a0 (comma-separated float64)")
 	_ = cmd.MarkFlagRequired("a0")
+	cmd.Flags().Int32("a1-length", 0, "number of a1 elements to request (out array)")
 	cmd.Flags().String("a2", "", "a2 (comma-separated float64)")
 	_ = cmd.MarkFlagRequired("a2")
 
@@ -952,6 +976,9 @@ func newCmdAndroidOsIAidlTest_StringArray() *cobra.Command {
 			}
 
 			var flagA1 []string
+			if _n, _ := cmd.Flags().GetInt32("a1-length"); _n > 0 {
+				flagA1 = make([]string, _n)
+			}
 			flagA2Str, err := cmd.Flags().GetString("a2")
 			if err != nil {
 				return fmt.Errorf("reading flag a2: %w", err)
@@ -980,6 +1007,7 @@ func newCmdAndroidOsIAidlTest_StringArray() *cobra.Command {
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("a0", "", "a0 (comma-separated)")
 	_ = cmd.MarkFlagRequired("a0")
+	cmd.Flags().Int32("a1-length", 0, "number of a1 elements to request (out array)")
 	cmd.Flags().String("a2", "", "a2 (comma-separated)")
 	_ = cmd.MarkFlagRequired("a2")
 
@@ -1024,6 +1052,9 @@ func newCmdAndroidOsIAidlTest_ParcelableArray() *cobra.Command {
 			}
 
 			var flagA1 []os2.AidlTestTestParcelable
+			if _n, _ := cmd.Flags().GetInt32("a1-length"); _n > 0 {
+				flagA1 = make([]os2.AidlTestTestParcelable, _n)
+			}
 			flagA2JSON, err := cmd.Flags().GetString("a2")
 			if err != nil {
 				return fmt.Errorf("reading flag a2: %w", err)
@@ -1054,6 +1085,7 @@ func newCmdAndroidOsIAidlTest_ParcelableArray() *cobra.Command {
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("a0", "", "a0 (JSON []AidlTestTestParcelable)")
 	_ = cmd.MarkFlagRequired("a0")
+	cmd.Flags().Int32("a1-length", 0, "number of a1 elements to request (out array)")
 	cmd.Flags().String("a2", "", "a2 (JSON []AidlTestTestParcelable)")
 	_ = cmd.MarkFlagRequired("a2")
 
@@ -16816,6 +16848,9 @@ func newCmdAndroidOsIProcessInfoService_GetProcessStatesFromPids() *cobra.Comman
 			}
 
 			var flagStates []int32
+			if _n, _ := cmd.Flags().GetInt32("states-length"); _n > 0 {
+				flagStates = make([]int32, _n)
+			}
 			err = svcProxy.GetProcessStatesFromPids(ctx, flagPids, &flagStates)
 			if err != nil {
 				return fmt.Errorf("android.os.IProcessInfoService.GetProcessStatesFromPids: %w", err)
@@ -16834,6 +16869,7 @@ func newCmdAndroidOsIProcessInfoService_GetProcessStatesFromPids() *cobra.Comman
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("pids", "", "pids (comma-separated int32)")
 	_ = cmd.MarkFlagRequired("pids")
+	cmd.Flags().Int32("states-length", 0, "number of states elements to request (out array)")
 
 	return cmd
 }
@@ -16880,7 +16916,13 @@ func newCmdAndroidOsIProcessInfoService_GetProcessStatesAndOomScoresFromPids() *
 			}
 
 			var flagStates []int32
+			if _n, _ := cmd.Flags().GetInt32("states-length"); _n > 0 {
+				flagStates = make([]int32, _n)
+			}
 			var flagScores []int32
+			if _n, _ := cmd.Flags().GetInt32("scores-length"); _n > 0 {
+				flagScores = make([]int32, _n)
+			}
 			err = svcProxy.GetProcessStatesAndOomScoresFromPids(ctx, flagPids, &flagStates, &flagScores)
 			if err != nil {
 				return fmt.Errorf("android.os.IProcessInfoService.GetProcessStatesAndOomScoresFromPids: %w", err)
@@ -16900,6 +16942,8 @@ func newCmdAndroidOsIProcessInfoService_GetProcessStatesAndOomScoresFromPids() *
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("pids", "", "pids (comma-separated int32)")
 	_ = cmd.MarkFlagRequired("pids")
+	cmd.Flags().Int32("states-length", 0, "number of states elements to request (out array)")
+	cmd.Flags().Int32("scores-length", 0, "number of scores elements to request (out array)")
 
 	return cmd
 }

@@ -36,9 +36,7 @@ func (s *StepTonePct) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.TonePcts == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.TonePcts)))
 		for _, _item := range s.TonePcts {
 			p.WriteInt32(1)
@@ -47,7 +45,11 @@ func (s *StepTonePct) MarshalParcel(
 			}
 		}
 	}
-	p.WriteByteArray(s.ToneQualityIndicator)
+	if s.ToneQualityIndicator == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.ToneQualityIndicator)
+	}
 	p.WritePaddedByte(s.ToneExtensionAntennaIndex)
 
 	parcel.WriteParcelableFooter(p, _headerPos)

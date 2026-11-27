@@ -134,7 +134,7 @@ func (p *EvsCameraProxy) DoneWithFrame(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsCamera, MethodIEvsCameraDoneWithFrame, TransactionIEvsCameraDoneWithFrame)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsCamera, MethodIEvsCameraDoneWithFrame, TransactionIEvsCameraDoneWithFrame)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsCamera, MethodIEvsCameraDoneWithFrame, _err)
 	}
@@ -197,7 +197,7 @@ func (p *EvsCameraProxy) ForcePrimaryClient(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsCamera, MethodIEvsCameraForcePrimaryClient, TransactionIEvsCameraForcePrimaryClient)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsCamera, MethodIEvsCameraForcePrimaryClient, TransactionIEvsCameraForcePrimaryClient)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsCamera, MethodIEvsCameraForcePrimaryClient, _err)
 	}
@@ -241,7 +241,7 @@ func (p *EvsCameraProxy) GetCameraInfo(
 	}()
 	_data.WriteInterfaceToken(DescriptorIEvsCamera)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsCamera, MethodIEvsCameraGetCameraInfo, TransactionIEvsCameraGetCameraInfo)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsCamera, MethodIEvsCameraGetCameraInfo, TransactionIEvsCameraGetCameraInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsCamera, MethodIEvsCameraGetCameraInfo, _err)
 	}
@@ -306,7 +306,7 @@ func (p *EvsCameraProxy) GetExtendedInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsCamera, MethodIEvsCameraGetExtendedInfo, TransactionIEvsCameraGetExtendedInfo)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsCamera, MethodIEvsCameraGetExtendedInfo, TransactionIEvsCameraGetExtendedInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsCamera, MethodIEvsCameraGetExtendedInfo, _err)
 	}
@@ -366,7 +366,7 @@ func (p *EvsCameraProxy) GetIntParameter(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsCamera, MethodIEvsCameraGetIntParameter, TransactionIEvsCameraGetIntParameter)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsCamera, MethodIEvsCameraGetIntParameter, TransactionIEvsCameraGetIntParameter)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsCamera, MethodIEvsCameraGetIntParameter, _err)
 	}
@@ -439,7 +439,7 @@ func (p *EvsCameraProxy) GetIntParameterRange(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsCamera, MethodIEvsCameraGetIntParameterRange, TransactionIEvsCameraGetIntParameterRange)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsCamera, MethodIEvsCameraGetIntParameterRange, TransactionIEvsCameraGetIntParameterRange)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsCamera, MethodIEvsCameraGetIntParameterRange, _err)
 	}
@@ -488,7 +488,7 @@ func (p *EvsCameraProxy) GetParameterList(
 	}()
 	_data.WriteInterfaceToken(DescriptorIEvsCamera)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsCamera, MethodIEvsCameraGetParameterList, TransactionIEvsCameraGetParameterList)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsCamera, MethodIEvsCameraGetParameterList, TransactionIEvsCameraGetParameterList)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsCamera, MethodIEvsCameraGetParameterList, _err)
 	}
@@ -562,7 +562,7 @@ func (p *EvsCameraProxy) GetPhysicalCameraInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsCamera, MethodIEvsCameraGetPhysicalCameraInfo, TransactionIEvsCameraGetPhysicalCameraInfo)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsCamera, MethodIEvsCameraGetPhysicalCameraInfo, TransactionIEvsCameraGetPhysicalCameraInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsCamera, MethodIEvsCameraGetPhysicalCameraInfo, _err)
 	}
@@ -643,7 +643,7 @@ func (p *EvsCameraProxy) ImportExternalBuffers(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsCamera, MethodIEvsCameraImportExternalBuffers, TransactionIEvsCameraImportExternalBuffers)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsCamera, MethodIEvsCameraImportExternalBuffers, TransactionIEvsCameraImportExternalBuffers)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsCamera, MethodIEvsCameraImportExternalBuffers, _err)
 	}
@@ -687,7 +687,7 @@ func (p *EvsCameraProxy) PauseVideoStream(
 	}()
 	_data.WriteInterfaceToken(DescriptorIEvsCamera)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsCamera, MethodIEvsCameraPauseVideoStream, TransactionIEvsCameraPauseVideoStream)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsCamera, MethodIEvsCameraPauseVideoStream, TransactionIEvsCameraPauseVideoStream)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsCamera, MethodIEvsCameraPauseVideoStream, _err)
 	}
@@ -726,7 +726,7 @@ func (p *EvsCameraProxy) ResumeVideoStream(
 	}()
 	_data.WriteInterfaceToken(DescriptorIEvsCamera)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsCamera, MethodIEvsCameraResumeVideoStream, TransactionIEvsCameraResumeVideoStream)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsCamera, MethodIEvsCameraResumeVideoStream, TransactionIEvsCameraResumeVideoStream)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsCamera, MethodIEvsCameraResumeVideoStream, _err)
 	}
@@ -794,7 +794,7 @@ func (p *EvsCameraProxy) SetExtendedInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsCamera, MethodIEvsCameraSetExtendedInfo, TransactionIEvsCameraSetExtendedInfo)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsCamera, MethodIEvsCameraSetExtendedInfo, TransactionIEvsCameraSetExtendedInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsCamera, MethodIEvsCameraSetExtendedInfo, _err)
 	}
@@ -854,7 +854,7 @@ func (p *EvsCameraProxy) SetIntParameter(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsCamera, MethodIEvsCameraSetIntParameter, TransactionIEvsCameraSetIntParameter)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsCamera, MethodIEvsCameraSetIntParameter, TransactionIEvsCameraSetIntParameter)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsCamera, MethodIEvsCameraSetIntParameter, _err)
 	}
@@ -911,7 +911,7 @@ func (p *EvsCameraProxy) SetPrimaryClient(
 	}()
 	_data.WriteInterfaceToken(DescriptorIEvsCamera)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsCamera, MethodIEvsCameraSetPrimaryClient, TransactionIEvsCameraSetPrimaryClient)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsCamera, MethodIEvsCameraSetPrimaryClient, TransactionIEvsCameraSetPrimaryClient)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsCamera, MethodIEvsCameraSetPrimaryClient, _err)
 	}
@@ -966,7 +966,7 @@ func (p *EvsCameraProxy) SetMaxFramesInFlight(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsCamera, MethodIEvsCameraSetMaxFramesInFlight, TransactionIEvsCameraSetMaxFramesInFlight)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsCamera, MethodIEvsCameraSetMaxFramesInFlight, TransactionIEvsCameraSetMaxFramesInFlight)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsCamera, MethodIEvsCameraSetMaxFramesInFlight, _err)
 	}
@@ -1029,7 +1029,7 @@ func (p *EvsCameraProxy) StartVideoStream(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsCamera, MethodIEvsCameraStartVideoStream, TransactionIEvsCameraStartVideoStream)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsCamera, MethodIEvsCameraStartVideoStream, TransactionIEvsCameraStartVideoStream)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsCamera, MethodIEvsCameraStartVideoStream, _err)
 	}
@@ -1073,7 +1073,7 @@ func (p *EvsCameraProxy) StopVideoStream(
 	}()
 	_data.WriteInterfaceToken(DescriptorIEvsCamera)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsCamera, MethodIEvsCameraStopVideoStream, TransactionIEvsCameraStopVideoStream)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsCamera, MethodIEvsCameraStopVideoStream, TransactionIEvsCameraStopVideoStream)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsCamera, MethodIEvsCameraStopVideoStream, _err)
 	}
@@ -1112,7 +1112,7 @@ func (p *EvsCameraProxy) UnsetPrimaryClient(
 	}()
 	_data.WriteInterfaceToken(DescriptorIEvsCamera)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsCamera, MethodIEvsCameraUnsetPrimaryClient, TransactionIEvsCameraUnsetPrimaryClient)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsCamera, MethodIEvsCameraUnsetPrimaryClient, TransactionIEvsCameraUnsetPrimaryClient)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsCamera, MethodIEvsCameraUnsetPrimaryClient, _err)
 	}
@@ -1251,7 +1251,11 @@ func (s *EvsCameraStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionIEvsCameraGetIntParameter:
 		_raw_id, _err := _data.ReadInt32()
@@ -1266,9 +1270,7 @@ func (s *EvsCameraStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(_item)
@@ -1301,9 +1303,7 @@ func (s *EvsCameraStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(int32(_item))
@@ -1417,9 +1417,7 @@ func (s *EvsCameraStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(_item)

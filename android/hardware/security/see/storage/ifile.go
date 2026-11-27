@@ -84,7 +84,7 @@ func (p *FileProxy) Read(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFile, MethodIFileRead, TransactionIFileRead)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFile, MethodIFileRead)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFile, MethodIFileRead, _err)
 	}
@@ -136,11 +136,7 @@ func (p *FileProxy) Write(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(offset)
-		if buffer == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(buffer)
-		}
+		_data.WriteByteArray(buffer)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -148,16 +144,12 @@ func (p *FileProxy) Write(
 			case 0:
 				_data.WriteInt64(offset)
 			case 1:
-				if buffer == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(buffer)
-				}
+				_data.WriteByteArray(buffer)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFile, MethodIFileWrite, TransactionIFileWrite)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFile, MethodIFileWrite)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFile, MethodIFileWrite, _err)
 	}
@@ -201,7 +193,7 @@ func (p *FileProxy) GetSize(
 	}()
 	_data.WriteInterfaceToken(DescriptorIFile)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFile, MethodIFileGetSize, TransactionIFileGetSize)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFile, MethodIFileGetSize)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFile, MethodIFileGetSize, _err)
 	}
@@ -261,7 +253,7 @@ func (p *FileProxy) SetSize(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFile, MethodIFileSetSize, TransactionIFileSetSize)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFile, MethodIFileSetSize)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFile, MethodIFileSetSize, _err)
 	}
@@ -321,7 +313,7 @@ func (p *FileProxy) Rename(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFile, MethodIFileRename, TransactionIFileRename)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFile, MethodIFileRename)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFile, MethodIFileRename, _err)
 	}

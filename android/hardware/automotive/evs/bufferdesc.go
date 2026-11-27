@@ -36,7 +36,11 @@ func (s *BufferDesc) MarshalParcel(
 	p.WriteInt32(s.BufferId)
 	p.WriteString16(s.DeviceId)
 	p.WriteInt64(s.Timestamp)
-	p.WriteByteArray(s.Metadata)
+	if s.Metadata == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Metadata)
+	}
 	if s.ExposureSettings == nil {
 		p.WriteInt32(-1)
 	} else {

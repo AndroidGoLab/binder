@@ -98,7 +98,7 @@ func (p *UsbProxy) EnableContaminantPresenceDetection(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsb, MethodIUsbEnableContaminantPresenceDetection, TransactionIUsbEnableContaminantPresenceDetection)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUsb, MethodIUsbEnableContaminantPresenceDetection, TransactionIUsbEnableContaminantPresenceDetection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsb, MethodIUsbEnableContaminantPresenceDetection, _err)
 	}
@@ -152,7 +152,7 @@ func (p *UsbProxy) EnableUsbData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsb, MethodIUsbEnableUsbData, TransactionIUsbEnableUsbData)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUsb, MethodIUsbEnableUsbData, TransactionIUsbEnableUsbData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsb, MethodIUsbEnableUsbData, _err)
 	}
@@ -201,7 +201,7 @@ func (p *UsbProxy) EnableUsbDataWhileDocked(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsb, MethodIUsbEnableUsbDataWhileDocked, TransactionIUsbEnableUsbDataWhileDocked)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUsb, MethodIUsbEnableUsbDataWhileDocked, TransactionIUsbEnableUsbDataWhileDocked)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsb, MethodIUsbEnableUsbDataWhileDocked, _err)
 	}
@@ -245,7 +245,7 @@ func (p *UsbProxy) QueryPortStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsb, MethodIUsbQueryPortStatus, TransactionIUsbQueryPortStatus)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUsb, MethodIUsbQueryPortStatus, TransactionIUsbQueryPortStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsb, MethodIUsbQueryPortStatus, _err)
 	}
@@ -297,7 +297,7 @@ func (p *UsbProxy) SetCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsb, MethodIUsbSetCallback, TransactionIUsbSetCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUsb, MethodIUsbSetCallback, TransactionIUsbSetCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsb, MethodIUsbSetCallback, _err)
 	}
@@ -357,7 +357,7 @@ func (p *UsbProxy) SwitchRole(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsb, MethodIUsbSwitchRole, TransactionIUsbSwitchRole)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUsb, MethodIUsbSwitchRole, TransactionIUsbSwitchRole)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsb, MethodIUsbSwitchRole, _err)
 	}
@@ -411,7 +411,7 @@ func (p *UsbProxy) LimitPowerTransfer(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsb, MethodIUsbLimitPowerTransfer, TransactionIUsbLimitPowerTransfer)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUsb, MethodIUsbLimitPowerTransfer, TransactionIUsbLimitPowerTransfer)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsb, MethodIUsbLimitPowerTransfer, _err)
 	}
@@ -460,7 +460,7 @@ func (p *UsbProxy) ResetUsbPort(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsb, MethodIUsbResetUsbPort, TransactionIUsbResetUsbPort)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUsb, MethodIUsbResetUsbPort, TransactionIUsbResetUsbPort)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsb, MethodIUsbResetUsbPort, _err)
 	}

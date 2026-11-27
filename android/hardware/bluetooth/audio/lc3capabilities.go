@@ -23,35 +23,35 @@ func (s *Lc3Capabilities) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	p.WriteByteArray(s.PcmBitDepth)
-	if s.SamplingFrequencyHz == nil {
-		p.WriteInt32(-1)
+	if s.PcmBitDepth == nil {
+		p.WriteInt32(0)
 	} else {
+		p.WriteByteArray(s.PcmBitDepth)
+	}
+	{
 		p.WriteInt32(int32(len(s.SamplingFrequencyHz)))
 		for _, _item := range s.SamplingFrequencyHz {
 			p.WriteInt32(_item)
 		}
 	}
-	if s.FrameDurationUs == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.FrameDurationUs)))
 		for _, _item := range s.FrameDurationUs {
 			p.WriteInt32(_item)
 		}
 	}
-	if s.OctetsPerFrame == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.OctetsPerFrame)))
 		for _, _item := range s.OctetsPerFrame {
 			p.WriteInt32(_item)
 		}
 	}
-	p.WriteByteArray(s.BlocksPerSdu)
-	if s.ChannelMode == nil {
-		p.WriteInt32(-1)
+	if s.BlocksPerSdu == nil {
+		p.WriteInt32(0)
 	} else {
+		p.WriteByteArray(s.BlocksPerSdu)
+	}
+	{
 		p.WriteInt32(int32(len(s.ChannelMode)))
 		for _, _item := range s.ChannelMode {
 			p.WritePaddedByte(byte(_item))

@@ -101,7 +101,7 @@ func (p *CallDiagnosticServiceProxy) SetAdapter(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallDiagnosticService, MethodICallDiagnosticServiceSetAdapter, TransactionICallDiagnosticServiceSetAdapter)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallDiagnosticService, MethodICallDiagnosticServiceSetAdapter)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallDiagnosticService, MethodICallDiagnosticServiceSetAdapter, _err)
 	}
@@ -155,7 +155,7 @@ func (p *CallDiagnosticServiceProxy) InitializeDiagnosticCall(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallDiagnosticService, MethodICallDiagnosticServiceInitializeDiagnosticCall, TransactionICallDiagnosticServiceInitializeDiagnosticCall)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallDiagnosticService, MethodICallDiagnosticServiceInitializeDiagnosticCall)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallDiagnosticService, MethodICallDiagnosticServiceInitializeDiagnosticCall, _err)
 	}
@@ -209,7 +209,7 @@ func (p *CallDiagnosticServiceProxy) UpdateCall(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallDiagnosticService, MethodICallDiagnosticServiceUpdateCall, TransactionICallDiagnosticServiceUpdateCall)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallDiagnosticService, MethodICallDiagnosticServiceUpdateCall)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallDiagnosticService, MethodICallDiagnosticServiceUpdateCall, _err)
 	}
@@ -259,7 +259,7 @@ func (p *CallDiagnosticServiceProxy) UpdateCallAudioState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallDiagnosticService, MethodICallDiagnosticServiceUpdateCallAudioState, TransactionICallDiagnosticServiceUpdateCallAudioState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallDiagnosticService, MethodICallDiagnosticServiceUpdateCallAudioState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallDiagnosticService, MethodICallDiagnosticServiceUpdateCallAudioState, _err)
 	}
@@ -303,7 +303,7 @@ func (p *CallDiagnosticServiceProxy) RemoveDiagnosticCall(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallDiagnosticService, MethodICallDiagnosticServiceRemoveDiagnosticCall, TransactionICallDiagnosticServiceRemoveDiagnosticCall)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallDiagnosticService, MethodICallDiagnosticServiceRemoveDiagnosticCall)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallDiagnosticService, MethodICallDiagnosticServiceRemoveDiagnosticCall, _err)
 	}
@@ -357,7 +357,7 @@ func (p *CallDiagnosticServiceProxy) ReceiveDeviceToDeviceMessage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallDiagnosticService, MethodICallDiagnosticServiceReceiveDeviceToDeviceMessage, TransactionICallDiagnosticServiceReceiveDeviceToDeviceMessage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallDiagnosticService, MethodICallDiagnosticServiceReceiveDeviceToDeviceMessage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallDiagnosticService, MethodICallDiagnosticServiceReceiveDeviceToDeviceMessage, _err)
 	}
@@ -412,7 +412,7 @@ func (p *CallDiagnosticServiceProxy) CallQualityChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallDiagnosticService, MethodICallDiagnosticServiceCallQualityChanged, TransactionICallDiagnosticServiceCallQualityChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallDiagnosticService, MethodICallDiagnosticServiceCallQualityChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallDiagnosticService, MethodICallDiagnosticServiceCallQualityChanged, _err)
 	}
@@ -462,7 +462,7 @@ func (p *CallDiagnosticServiceProxy) ReceiveBluetoothCallQualityReport(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallDiagnosticService, MethodICallDiagnosticServiceReceiveBluetoothCallQualityReport, TransactionICallDiagnosticServiceReceiveBluetoothCallQualityReport)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallDiagnosticService, MethodICallDiagnosticServiceReceiveBluetoothCallQualityReport)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallDiagnosticService, MethodICallDiagnosticServiceReceiveBluetoothCallQualityReport, _err)
 	}
@@ -521,7 +521,7 @@ func (p *CallDiagnosticServiceProxy) NotifyCallDisconnected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallDiagnosticService, MethodICallDiagnosticServiceNotifyCallDisconnected, TransactionICallDiagnosticServiceNotifyCallDisconnected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallDiagnosticService, MethodICallDiagnosticServiceNotifyCallDisconnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallDiagnosticService, MethodICallDiagnosticServiceNotifyCallDisconnected, _err)
 	}

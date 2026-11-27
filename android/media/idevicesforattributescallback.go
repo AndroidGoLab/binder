@@ -65,7 +65,9 @@ func (p *DevicesForAttributesCallbackProxy) OnDevicesForAttributesChanged(
 			return _err
 		}
 		_data.WriteBool(forVolume)
-		{
+		if devices == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(devices)))
 			for _, _item := range devices {
 				_data.WriteInt32(1)
@@ -86,7 +88,9 @@ func (p *DevicesForAttributesCallbackProxy) OnDevicesForAttributesChanged(
 			case 1:
 				_data.WriteBool(forVolume)
 			case 2:
-				{
+				if devices == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(devices)))
 					for _, _item := range devices {
 						_data.WriteInt32(1)
@@ -99,7 +103,7 @@ func (p *DevicesForAttributesCallbackProxy) OnDevicesForAttributesChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicesForAttributesCallback, MethodIDevicesForAttributesCallbackOnDevicesForAttributesChanged, TransactionIDevicesForAttributesCallbackOnDevicesForAttributesChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicesForAttributesCallback, MethodIDevicesForAttributesCallbackOnDevicesForAttributesChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicesForAttributesCallback, MethodIDevicesForAttributesCallbackOnDevicesForAttributesChanged, _err)
 	}

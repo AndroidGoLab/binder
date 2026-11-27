@@ -114,7 +114,7 @@ func (p *AdbManagerProxy) AllowDebugging(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdbManager, MethodIAdbManagerAllowDebugging, TransactionIAdbManagerAllowDebugging)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdbManager, MethodIAdbManagerAllowDebugging)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdbManager, MethodIAdbManagerAllowDebugging, _err)
 	}
@@ -153,7 +153,7 @@ func (p *AdbManagerProxy) DenyDebugging(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdbManager, MethodIAdbManagerDenyDebugging, TransactionIAdbManagerDenyDebugging)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdbManager, MethodIAdbManagerDenyDebugging)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdbManager, MethodIAdbManagerDenyDebugging, _err)
 	}
@@ -192,7 +192,7 @@ func (p *AdbManagerProxy) ClearDebuggingKeys(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdbManager, MethodIAdbManagerClearDebuggingKeys, TransactionIAdbManagerClearDebuggingKeys)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdbManager, MethodIAdbManagerClearDebuggingKeys)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdbManager, MethodIAdbManagerClearDebuggingKeys, _err)
 	}
@@ -252,7 +252,7 @@ func (p *AdbManagerProxy) AllowWirelessDebugging(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdbManager, MethodIAdbManagerAllowWirelessDebugging, TransactionIAdbManagerAllowWirelessDebugging)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdbManager, MethodIAdbManagerAllowWirelessDebugging)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdbManager, MethodIAdbManagerAllowWirelessDebugging, _err)
 	}
@@ -291,7 +291,7 @@ func (p *AdbManagerProxy) DenyWirelessDebugging(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdbManager, MethodIAdbManagerDenyWirelessDebugging, TransactionIAdbManagerDenyWirelessDebugging)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdbManager, MethodIAdbManagerDenyWirelessDebugging)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdbManager, MethodIAdbManagerDenyWirelessDebugging, _err)
 	}
@@ -330,7 +330,7 @@ func (p *AdbManagerProxy) GetPairedDevices(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdbManager, MethodIAdbManagerGetPairedDevices, TransactionIAdbManagerGetPairedDevices)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdbManager, MethodIAdbManagerGetPairedDevices)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAdbManager, MethodIAdbManagerGetPairedDevices, _err)
 	}
@@ -408,7 +408,7 @@ func (p *AdbManagerProxy) UnpairDevice(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdbManager, MethodIAdbManagerUnpairDevice, TransactionIAdbManagerUnpairDevice)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdbManager, MethodIAdbManagerUnpairDevice)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdbManager, MethodIAdbManagerUnpairDevice, _err)
 	}
@@ -447,7 +447,7 @@ func (p *AdbManagerProxy) EnablePairingByPairingCode(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdbManager, MethodIAdbManagerEnablePairingByPairingCode, TransactionIAdbManagerEnablePairingByPairingCode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdbManager, MethodIAdbManagerEnablePairingByPairingCode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdbManager, MethodIAdbManagerEnablePairingByPairingCode, _err)
 	}
@@ -507,7 +507,7 @@ func (p *AdbManagerProxy) EnablePairingByQrCode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdbManager, MethodIAdbManagerEnablePairingByQrCode, TransactionIAdbManagerEnablePairingByQrCode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdbManager, MethodIAdbManagerEnablePairingByQrCode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdbManager, MethodIAdbManagerEnablePairingByQrCode, _err)
 	}
@@ -546,7 +546,7 @@ func (p *AdbManagerProxy) GetAdbWirelessPort(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdbManager, MethodIAdbManagerGetAdbWirelessPort, TransactionIAdbManagerGetAdbWirelessPort)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdbManager, MethodIAdbManagerGetAdbWirelessPort)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAdbManager, MethodIAdbManagerGetAdbWirelessPort, _err)
 	}
@@ -590,7 +590,7 @@ func (p *AdbManagerProxy) DisablePairing(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdbManager, MethodIAdbManagerDisablePairing, TransactionIAdbManagerDisablePairing)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdbManager, MethodIAdbManagerDisablePairing)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdbManager, MethodIAdbManagerDisablePairing, _err)
 	}
@@ -629,7 +629,7 @@ func (p *AdbManagerProxy) IsAdbWifiSupported(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdbManager, MethodIAdbManagerIsAdbWifiSupported, TransactionIAdbManagerIsAdbWifiSupported)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdbManager, MethodIAdbManagerIsAdbWifiSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAdbManager, MethodIAdbManagerIsAdbWifiSupported, _err)
 	}
@@ -673,7 +673,7 @@ func (p *AdbManagerProxy) IsAdbWifiQrSupported(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdbManager, MethodIAdbManagerIsAdbWifiQrSupported, TransactionIAdbManagerIsAdbWifiQrSupported)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdbManager, MethodIAdbManagerIsAdbWifiQrSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAdbManager, MethodIAdbManagerIsAdbWifiQrSupported, _err)
 	}
@@ -741,7 +741,7 @@ func (p *AdbManagerProxy) RegisterCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdbManager, MethodIAdbManagerRegisterCallback, TransactionIAdbManagerRegisterCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdbManager, MethodIAdbManagerRegisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdbManager, MethodIAdbManagerRegisterCallback, _err)
 	}
@@ -809,7 +809,7 @@ func (p *AdbManagerProxy) UnregisterCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdbManager, MethodIAdbManagerUnregisterCallback, TransactionIAdbManagerUnregisterCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdbManager, MethodIAdbManagerUnregisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdbManager, MethodIAdbManagerUnregisterCallback, _err)
 	}

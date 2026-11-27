@@ -20,9 +20,7 @@ func (s *RequestNamespace) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteString16(s.NamespaceName)
-	if s.Items == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Items)))
 		for _, _item := range s.Items {
 			p.WriteInt32(1)

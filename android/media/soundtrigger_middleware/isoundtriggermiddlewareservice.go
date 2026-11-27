@@ -86,7 +86,7 @@ func (p *SoundTriggerMiddlewareServiceProxy) ListModulesAsOriginator(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerMiddlewareService, MethodISoundTriggerMiddlewareServiceListModulesAsOriginator, TransactionISoundTriggerMiddlewareServiceListModulesAsOriginator)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerMiddlewareService, MethodISoundTriggerMiddlewareServiceListModulesAsOriginator)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerMiddlewareService, MethodISoundTriggerMiddlewareServiceListModulesAsOriginator, _err)
 	}
@@ -181,7 +181,7 @@ func (p *SoundTriggerMiddlewareServiceProxy) ListModulesAsMiddleman(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerMiddlewareService, MethodISoundTriggerMiddlewareServiceListModulesAsMiddleman, TransactionISoundTriggerMiddlewareServiceListModulesAsMiddleman)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerMiddlewareService, MethodISoundTriggerMiddlewareServiceListModulesAsMiddleman)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerMiddlewareService, MethodISoundTriggerMiddlewareServiceListModulesAsMiddleman, _err)
 	}
@@ -283,7 +283,7 @@ func (p *SoundTriggerMiddlewareServiceProxy) AttachAsOriginator(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerMiddlewareService, MethodISoundTriggerMiddlewareServiceAttachAsOriginator, TransactionISoundTriggerMiddlewareServiceAttachAsOriginator)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerMiddlewareService, MethodISoundTriggerMiddlewareServiceAttachAsOriginator)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerMiddlewareService, MethodISoundTriggerMiddlewareServiceAttachAsOriginator, _err)
 	}
@@ -391,7 +391,7 @@ func (p *SoundTriggerMiddlewareServiceProxy) AttachAsMiddleman(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerMiddlewareService, MethodISoundTriggerMiddlewareServiceAttachAsMiddleman, TransactionISoundTriggerMiddlewareServiceAttachAsMiddleman)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerMiddlewareService, MethodISoundTriggerMiddlewareServiceAttachAsMiddleman)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerMiddlewareService, MethodISoundTriggerMiddlewareServiceAttachAsMiddleman, _err)
 	}
@@ -467,7 +467,7 @@ func (p *SoundTriggerMiddlewareServiceProxy) AttachFakeHalInjection(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerMiddlewareService, MethodISoundTriggerMiddlewareServiceAttachFakeHalInjection, TransactionISoundTriggerMiddlewareServiceAttachFakeHalInjection)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerMiddlewareService, MethodISoundTriggerMiddlewareServiceAttachFakeHalInjection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerMiddlewareService, MethodISoundTriggerMiddlewareServiceAttachFakeHalInjection, _err)
 	}

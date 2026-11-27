@@ -78,7 +78,7 @@ func (p *ImsMultiEndpointProxy) SetListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMultiEndpoint, MethodIImsMultiEndpointSetListener, TransactionIImsMultiEndpointSetListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMultiEndpoint, MethodIImsMultiEndpointSetListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMultiEndpoint, MethodIImsMultiEndpointSetListener, _err)
 	}
@@ -122,7 +122,7 @@ func (p *ImsMultiEndpointProxy) RequestImsExternalCallStateInfo(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsMultiEndpoint)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMultiEndpoint, MethodIImsMultiEndpointRequestImsExternalCallStateInfo, TransactionIImsMultiEndpointRequestImsExternalCallStateInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMultiEndpoint, MethodIImsMultiEndpointRequestImsExternalCallStateInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMultiEndpoint, MethodIImsMultiEndpointRequestImsExternalCallStateInfo, _err)
 	}

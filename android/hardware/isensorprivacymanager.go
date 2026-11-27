@@ -117,7 +117,7 @@ func (p *SensorPrivacyManagerProxy) SupportsSensorToggle(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSupportsSensorToggle, TransactionISensorPrivacyManagerSupportsSensorToggle)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSupportsSensorToggle)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSupportsSensorToggle, _err)
 	}
@@ -185,7 +185,7 @@ func (p *SensorPrivacyManagerProxy) AddSensorPrivacyListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerAddSensorPrivacyListener, TransactionISensorPrivacyManagerAddSensorPrivacyListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerAddSensorPrivacyListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerAddSensorPrivacyListener, _err)
 	}
@@ -253,7 +253,7 @@ func (p *SensorPrivacyManagerProxy) AddToggleSensorPrivacyListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerAddToggleSensorPrivacyListener, TransactionISensorPrivacyManagerAddToggleSensorPrivacyListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerAddToggleSensorPrivacyListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerAddToggleSensorPrivacyListener, _err)
 	}
@@ -321,7 +321,7 @@ func (p *SensorPrivacyManagerProxy) RemoveSensorPrivacyListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerRemoveSensorPrivacyListener, TransactionISensorPrivacyManagerRemoveSensorPrivacyListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerRemoveSensorPrivacyListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerRemoveSensorPrivacyListener, _err)
 	}
@@ -389,7 +389,7 @@ func (p *SensorPrivacyManagerProxy) RemoveToggleSensorPrivacyListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerRemoveToggleSensorPrivacyListener, TransactionISensorPrivacyManagerRemoveToggleSensorPrivacyListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerRemoveToggleSensorPrivacyListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerRemoveToggleSensorPrivacyListener, _err)
 	}
@@ -433,7 +433,7 @@ func (p *SensorPrivacyManagerProxy) IsSensorPrivacyEnabled(
 	}()
 	_data.WriteInterfaceToken(DescriptorISensorPrivacyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerIsSensorPrivacyEnabled, TransactionISensorPrivacyManagerIsSensorPrivacyEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerIsSensorPrivacyEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerIsSensorPrivacyEnabled, _err)
 	}
@@ -493,7 +493,7 @@ func (p *SensorPrivacyManagerProxy) IsCombinedToggleSensorPrivacyEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerIsCombinedToggleSensorPrivacyEnabled, TransactionISensorPrivacyManagerIsCombinedToggleSensorPrivacyEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerIsCombinedToggleSensorPrivacyEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerIsCombinedToggleSensorPrivacyEnabled, _err)
 	}
@@ -558,7 +558,7 @@ func (p *SensorPrivacyManagerProxy) IsToggleSensorPrivacyEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerIsToggleSensorPrivacyEnabled, TransactionISensorPrivacyManagerIsToggleSensorPrivacyEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerIsToggleSensorPrivacyEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerIsToggleSensorPrivacyEnabled, _err)
 	}
@@ -618,7 +618,7 @@ func (p *SensorPrivacyManagerProxy) SetSensorPrivacy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetSensorPrivacy, TransactionISensorPrivacyManagerSetSensorPrivacy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetSensorPrivacy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetSensorPrivacy, _err)
 	}
@@ -688,7 +688,7 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetToggleSensorPrivacy, TransactionISensorPrivacyManagerSetToggleSensorPrivacy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetToggleSensorPrivacy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetToggleSensorPrivacy, _err)
 	}
@@ -758,7 +758,7 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacyForProfileGroup(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetToggleSensorPrivacyForProfileGroup, TransactionISensorPrivacyManagerSetToggleSensorPrivacyForProfileGroup)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetToggleSensorPrivacyForProfileGroup)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetToggleSensorPrivacyForProfileGroup, _err)
 	}
@@ -797,7 +797,7 @@ func (p *SensorPrivacyManagerProxy) GetCameraPrivacyAllowlist(
 	}()
 	_data.WriteInterfaceToken(DescriptorISensorPrivacyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerGetCameraPrivacyAllowlist, TransactionISensorPrivacyManagerGetCameraPrivacyAllowlist)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerGetCameraPrivacyAllowlist)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerGetCameraPrivacyAllowlist, _err)
 	}
@@ -880,7 +880,7 @@ func (p *SensorPrivacyManagerProxy) GetToggleSensorPrivacyState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerGetToggleSensorPrivacyState, TransactionISensorPrivacyManagerGetToggleSensorPrivacyState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerGetToggleSensorPrivacyState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerGetToggleSensorPrivacyState, _err)
 	}
@@ -955,7 +955,7 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacyState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetToggleSensorPrivacyState, TransactionISensorPrivacyManagerSetToggleSensorPrivacyState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetToggleSensorPrivacyState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetToggleSensorPrivacyState, _err)
 	}
@@ -1025,7 +1025,7 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacyStateForProfileGroup(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetToggleSensorPrivacyStateForProfileGroup, TransactionISensorPrivacyManagerSetToggleSensorPrivacyStateForProfileGroup)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetToggleSensorPrivacyStateForProfileGroup)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetToggleSensorPrivacyStateForProfileGroup, _err)
 	}
@@ -1080,7 +1080,7 @@ func (p *SensorPrivacyManagerProxy) IsCameraPrivacyEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerIsCameraPrivacyEnabled, TransactionISensorPrivacyManagerIsCameraPrivacyEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerIsCameraPrivacyEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerIsCameraPrivacyEnabled, _err)
 	}

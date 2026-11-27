@@ -86,7 +86,7 @@ func (p *FillCallbackProxy) OnCancellable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFillCallback, MethodIFillCallbackOnCancellable, TransactionIFillCallbackOnCancellable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFillCallback, MethodIFillCallbackOnCancellable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFillCallback, MethodIFillCallbackOnCancellable, _err)
 	}
@@ -194,7 +194,7 @@ func (p *FillCallbackProxy) OnSuccess(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFillCallback, MethodIFillCallbackOnSuccess, TransactionIFillCallbackOnSuccess)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFillCallback, MethodIFillCallbackOnSuccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFillCallback, MethodIFillCallbackOnSuccess, _err)
 	}
@@ -238,7 +238,7 @@ func (p *FillCallbackProxy) IsCompleted(
 	}()
 	_data.WriteInterfaceToken(DescriptorIFillCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFillCallback, MethodIFillCallbackIsCompleted, TransactionIFillCallbackIsCompleted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFillCallback, MethodIFillCallbackIsCompleted)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFillCallback, MethodIFillCallbackIsCompleted, _err)
 	}
@@ -282,7 +282,7 @@ func (p *FillCallbackProxy) Cancel(
 	}()
 	_data.WriteInterfaceToken(DescriptorIFillCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFillCallback, MethodIFillCallbackCancel, TransactionIFillCallbackCancel)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFillCallback, MethodIFillCallbackCancel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFillCallback, MethodIFillCallbackCancel, _err)
 	}

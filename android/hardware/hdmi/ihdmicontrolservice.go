@@ -222,7 +222,7 @@ func (p *HdmiControlServiceProxy) GetSupportedTypes(
 	}()
 	_data.WriteInterfaceToken(DescriptorIHdmiControlService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceGetSupportedTypes, TransactionIHdmiControlServiceGetSupportedTypes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceGetSupportedTypes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceGetSupportedTypes, _err)
 	}
@@ -279,7 +279,7 @@ func (p *HdmiControlServiceProxy) GetActiveSource(
 	}()
 	_data.WriteInterfaceToken(DescriptorIHdmiControlService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceGetActiveSource, TransactionIHdmiControlServiceGetActiveSource)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceGetActiveSource)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceGetActiveSource, _err)
 	}
@@ -352,7 +352,7 @@ func (p *HdmiControlServiceProxy) OneTouchPlay(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceOneTouchPlay, TransactionIHdmiControlServiceOneTouchPlay)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceOneTouchPlay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceOneTouchPlay, _err)
 	}
@@ -396,7 +396,7 @@ func (p *HdmiControlServiceProxy) ToggleAndFollowTvPower(
 	}()
 	_data.WriteInterfaceToken(DescriptorIHdmiControlService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceToggleAndFollowTvPower, TransactionIHdmiControlServiceToggleAndFollowTvPower)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceToggleAndFollowTvPower)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceToggleAndFollowTvPower, _err)
 	}
@@ -435,7 +435,7 @@ func (p *HdmiControlServiceProxy) ShouldHandleTvPowerKey(
 	}()
 	_data.WriteInterfaceToken(DescriptorIHdmiControlService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceShouldHandleTvPowerKey, TransactionIHdmiControlServiceShouldHandleTvPowerKey)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceShouldHandleTvPowerKey)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceShouldHandleTvPowerKey, _err)
 	}
@@ -503,7 +503,7 @@ func (p *HdmiControlServiceProxy) QueryDisplayStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceQueryDisplayStatus, TransactionIHdmiControlServiceQueryDisplayStatus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceQueryDisplayStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceQueryDisplayStatus, _err)
 	}
@@ -571,7 +571,7 @@ func (p *HdmiControlServiceProxy) AddHdmiControlStatusChangeListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceAddHdmiControlStatusChangeListener, TransactionIHdmiControlServiceAddHdmiControlStatusChangeListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceAddHdmiControlStatusChangeListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceAddHdmiControlStatusChangeListener, _err)
 	}
@@ -639,7 +639,7 @@ func (p *HdmiControlServiceProxy) RemoveHdmiControlStatusChangeListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceRemoveHdmiControlStatusChangeListener, TransactionIHdmiControlServiceRemoveHdmiControlStatusChangeListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceRemoveHdmiControlStatusChangeListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceRemoveHdmiControlStatusChangeListener, _err)
 	}
@@ -707,7 +707,7 @@ func (p *HdmiControlServiceProxy) AddHdmiCecVolumeControlFeatureListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceAddHdmiCecVolumeControlFeatureListener, TransactionIHdmiControlServiceAddHdmiCecVolumeControlFeatureListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceAddHdmiCecVolumeControlFeatureListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceAddHdmiCecVolumeControlFeatureListener, _err)
 	}
@@ -775,7 +775,7 @@ func (p *HdmiControlServiceProxy) RemoveHdmiCecVolumeControlFeatureListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceRemoveHdmiCecVolumeControlFeatureListener, TransactionIHdmiControlServiceRemoveHdmiCecVolumeControlFeatureListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceRemoveHdmiCecVolumeControlFeatureListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceRemoveHdmiCecVolumeControlFeatureListener, _err)
 	}
@@ -843,7 +843,7 @@ func (p *HdmiControlServiceProxy) AddHotplugEventListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceAddHotplugEventListener, TransactionIHdmiControlServiceAddHotplugEventListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceAddHotplugEventListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceAddHotplugEventListener, _err)
 	}
@@ -911,7 +911,7 @@ func (p *HdmiControlServiceProxy) RemoveHotplugEventListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceRemoveHotplugEventListener, TransactionIHdmiControlServiceRemoveHotplugEventListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceRemoveHotplugEventListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceRemoveHotplugEventListener, _err)
 	}
@@ -979,7 +979,7 @@ func (p *HdmiControlServiceProxy) AddDeviceEventListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceAddDeviceEventListener, TransactionIHdmiControlServiceAddDeviceEventListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceAddDeviceEventListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceAddDeviceEventListener, _err)
 	}
@@ -1052,7 +1052,7 @@ func (p *HdmiControlServiceProxy) DeviceSelect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceDeviceSelect, TransactionIHdmiControlServiceDeviceSelect)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceDeviceSelect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceDeviceSelect, _err)
 	}
@@ -1125,7 +1125,7 @@ func (p *HdmiControlServiceProxy) PortSelect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServicePortSelect, TransactionIHdmiControlServicePortSelect)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServicePortSelect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServicePortSelect, _err)
 	}
@@ -1195,7 +1195,7 @@ func (p *HdmiControlServiceProxy) SendKeyEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceSendKeyEvent, TransactionIHdmiControlServiceSendKeyEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceSendKeyEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceSendKeyEvent, _err)
 	}
@@ -1260,7 +1260,7 @@ func (p *HdmiControlServiceProxy) SendVolumeKeyEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceSendVolumeKeyEvent, TransactionIHdmiControlServiceSendVolumeKeyEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceSendVolumeKeyEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceSendVolumeKeyEvent, _err)
 	}
@@ -1299,7 +1299,7 @@ func (p *HdmiControlServiceProxy) GetPortInfo(
 	}()
 	_data.WriteInterfaceToken(DescriptorIHdmiControlService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceGetPortInfo, TransactionIHdmiControlServiceGetPortInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceGetPortInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceGetPortInfo, _err)
 	}
@@ -1361,7 +1361,7 @@ func (p *HdmiControlServiceProxy) CanChangeSystemAudioMode(
 	}()
 	_data.WriteInterfaceToken(DescriptorIHdmiControlService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceCanChangeSystemAudioMode, TransactionIHdmiControlServiceCanChangeSystemAudioMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceCanChangeSystemAudioMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceCanChangeSystemAudioMode, _err)
 	}
@@ -1405,7 +1405,7 @@ func (p *HdmiControlServiceProxy) GetSystemAudioMode(
 	}()
 	_data.WriteInterfaceToken(DescriptorIHdmiControlService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceGetSystemAudioMode, TransactionIHdmiControlServiceGetSystemAudioMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceGetSystemAudioMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceGetSystemAudioMode, _err)
 	}
@@ -1449,7 +1449,7 @@ func (p *HdmiControlServiceProxy) GetPhysicalAddress(
 	}()
 	_data.WriteInterfaceToken(DescriptorIHdmiControlService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceGetPhysicalAddress, TransactionIHdmiControlServiceGetPhysicalAddress)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceGetPhysicalAddress)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceGetPhysicalAddress, _err)
 	}
@@ -1522,7 +1522,7 @@ func (p *HdmiControlServiceProxy) SetSystemAudioMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceSetSystemAudioMode, TransactionIHdmiControlServiceSetSystemAudioMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceSetSystemAudioMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceSetSystemAudioMode, _err)
 	}
@@ -1590,7 +1590,7 @@ func (p *HdmiControlServiceProxy) AddSystemAudioModeChangeListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceAddSystemAudioModeChangeListener, TransactionIHdmiControlServiceAddSystemAudioModeChangeListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceAddSystemAudioModeChangeListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceAddSystemAudioModeChangeListener, _err)
 	}
@@ -1658,7 +1658,7 @@ func (p *HdmiControlServiceProxy) RemoveSystemAudioModeChangeListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceRemoveSystemAudioModeChangeListener, TransactionIHdmiControlServiceRemoveSystemAudioModeChangeListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceRemoveSystemAudioModeChangeListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceRemoveSystemAudioModeChangeListener, _err)
 	}
@@ -1718,7 +1718,7 @@ func (p *HdmiControlServiceProxy) SetArcMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceSetArcMode, TransactionIHdmiControlServiceSetArcMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceSetArcMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceSetArcMode, _err)
 	}
@@ -1773,7 +1773,7 @@ func (p *HdmiControlServiceProxy) SetProhibitMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceSetProhibitMode, TransactionIHdmiControlServiceSetProhibitMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceSetProhibitMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceSetProhibitMode, _err)
 	}
@@ -1838,7 +1838,7 @@ func (p *HdmiControlServiceProxy) SetSystemAudioVolume(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceSetSystemAudioVolume, TransactionIHdmiControlServiceSetSystemAudioVolume)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceSetSystemAudioVolume)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceSetSystemAudioVolume, _err)
 	}
@@ -1893,7 +1893,7 @@ func (p *HdmiControlServiceProxy) SetSystemAudioMute(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceSetSystemAudioMute, TransactionIHdmiControlServiceSetSystemAudioMute)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceSetSystemAudioMute)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceSetSystemAudioMute, _err)
 	}
@@ -1956,7 +1956,7 @@ func (p *HdmiControlServiceProxy) SetInputChangeListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceSetInputChangeListener, TransactionIHdmiControlServiceSetInputChangeListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceSetInputChangeListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceSetInputChangeListener, _err)
 	}
@@ -2000,7 +2000,7 @@ func (p *HdmiControlServiceProxy) GetInputDevices(
 	}()
 	_data.WriteInterfaceToken(DescriptorIHdmiControlService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceGetInputDevices, TransactionIHdmiControlServiceGetInputDevices)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceGetInputDevices)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceGetInputDevices, _err)
 	}
@@ -2062,7 +2062,7 @@ func (p *HdmiControlServiceProxy) GetDeviceList(
 	}()
 	_data.WriteInterfaceToken(DescriptorIHdmiControlService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceGetDeviceList, TransactionIHdmiControlServiceGetDeviceList)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceGetDeviceList)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceGetDeviceList, _err)
 	}
@@ -2145,7 +2145,7 @@ func (p *HdmiControlServiceProxy) PowerOffRemoteDevice(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServicePowerOffRemoteDevice, TransactionIHdmiControlServicePowerOffRemoteDevice)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServicePowerOffRemoteDevice)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServicePowerOffRemoteDevice, _err)
 	}
@@ -2205,7 +2205,7 @@ func (p *HdmiControlServiceProxy) PowerOnRemoteDevice(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServicePowerOnRemoteDevice, TransactionIHdmiControlServicePowerOnRemoteDevice)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServicePowerOnRemoteDevice)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServicePowerOnRemoteDevice, _err)
 	}
@@ -2260,7 +2260,7 @@ func (p *HdmiControlServiceProxy) AskRemoteDeviceToBecomeActiveSource(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceAskRemoteDeviceToBecomeActiveSource, TransactionIHdmiControlServiceAskRemoteDeviceToBecomeActiveSource)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceAskRemoteDeviceToBecomeActiveSource)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceAskRemoteDeviceToBecomeActiveSource, _err)
 	}
@@ -2312,11 +2312,7 @@ func (p *HdmiControlServiceProxy) SendVendorCommand(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(deviceType)
 		_data.WriteInt32(targetAddress)
-		if params == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(params)
-		}
+		_data.WriteByteArray(params)
 		_data.WriteBool(hasVendorId)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -2327,18 +2323,14 @@ func (p *HdmiControlServiceProxy) SendVendorCommand(
 			case 1:
 				_data.WriteInt32(targetAddress)
 			case 2:
-				if params == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(params)
-				}
+				_data.WriteByteArray(params)
 			case 3:
 				_data.WriteBool(hasVendorId)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceSendVendorCommand, TransactionIHdmiControlServiceSendVendorCommand)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceSendVendorCommand)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceSendVendorCommand, _err)
 	}
@@ -2406,7 +2398,7 @@ func (p *HdmiControlServiceProxy) AddVendorCommandListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceAddVendorCommandListener, TransactionIHdmiControlServiceAddVendorCommandListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceAddVendorCommandListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceAddVendorCommandListener, _err)
 	}
@@ -2471,7 +2463,7 @@ func (p *HdmiControlServiceProxy) SendStandby(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceSendStandby, TransactionIHdmiControlServiceSendStandby)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceSendStandby)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceSendStandby, _err)
 	}
@@ -2534,7 +2526,7 @@ func (p *HdmiControlServiceProxy) SetHdmiRecordListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceSetHdmiRecordListener, TransactionIHdmiControlServiceSetHdmiRecordListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceSetHdmiRecordListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceSetHdmiRecordListener, _err)
 	}
@@ -2586,11 +2578,7 @@ func (p *HdmiControlServiceProxy) StartOneTouchRecord(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(recorderAddress)
-		if recordSource == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(recordSource)
-		}
+		_data.WriteByteArray(recordSource)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -2598,16 +2586,12 @@ func (p *HdmiControlServiceProxy) StartOneTouchRecord(
 			case 0:
 				_data.WriteInt32(recorderAddress)
 			case 1:
-				if recordSource == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(recordSource)
-				}
+				_data.WriteByteArray(recordSource)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceStartOneTouchRecord, TransactionIHdmiControlServiceStartOneTouchRecord)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceStartOneTouchRecord)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceStartOneTouchRecord, _err)
 	}
@@ -2662,7 +2646,7 @@ func (p *HdmiControlServiceProxy) StopOneTouchRecord(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceStopOneTouchRecord, TransactionIHdmiControlServiceStopOneTouchRecord)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceStopOneTouchRecord)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceStopOneTouchRecord, _err)
 	}
@@ -2712,11 +2696,7 @@ func (p *HdmiControlServiceProxy) StartTimerRecording(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(recorderAddress)
 		_data.WriteInt32(sourceType)
-		if recordSource == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(recordSource)
-		}
+		_data.WriteByteArray(recordSource)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -2726,16 +2706,12 @@ func (p *HdmiControlServiceProxy) StartTimerRecording(
 			case 1:
 				_data.WriteInt32(sourceType)
 			case 2:
-				if recordSource == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(recordSource)
-				}
+				_data.WriteByteArray(recordSource)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceStartTimerRecording, TransactionIHdmiControlServiceStartTimerRecording)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceStartTimerRecording)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceStartTimerRecording, _err)
 	}
@@ -2785,11 +2761,7 @@ func (p *HdmiControlServiceProxy) ClearTimerRecording(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(recorderAddress)
 		_data.WriteInt32(sourceType)
-		if recordSource == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(recordSource)
-		}
+		_data.WriteByteArray(recordSource)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -2799,16 +2771,12 @@ func (p *HdmiControlServiceProxy) ClearTimerRecording(
 			case 1:
 				_data.WriteInt32(sourceType)
 			case 2:
-				if recordSource == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(recordSource)
-				}
+				_data.WriteByteArray(recordSource)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceClearTimerRecording, TransactionIHdmiControlServiceClearTimerRecording)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceClearTimerRecording)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceClearTimerRecording, _err)
 	}
@@ -2861,11 +2829,7 @@ func (p *HdmiControlServiceProxy) SendMhlVendorCommand(
 		_data.WriteInt32(portId)
 		_data.WriteInt32(offset)
 		_data.WriteInt32(length)
-		if data == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(data)
-		}
+		_data.WriteByteArray(data)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -2877,16 +2841,12 @@ func (p *HdmiControlServiceProxy) SendMhlVendorCommand(
 			case 2:
 				_data.WriteInt32(length)
 			case 3:
-				if data == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(data)
-				}
+				_data.WriteByteArray(data)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceSendMhlVendorCommand, TransactionIHdmiControlServiceSendMhlVendorCommand)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceSendMhlVendorCommand)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceSendMhlVendorCommand, _err)
 	}
@@ -2949,7 +2909,7 @@ func (p *HdmiControlServiceProxy) AddHdmiMhlVendorCommandListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceAddHdmiMhlVendorCommandListener, TransactionIHdmiControlServiceAddHdmiMhlVendorCommandListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceAddHdmiMhlVendorCommandListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceAddHdmiMhlVendorCommandListener, _err)
 	}
@@ -3009,7 +2969,7 @@ func (p *HdmiControlServiceProxy) SetStandbyMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceSetStandbyMode, TransactionIHdmiControlServiceSetStandbyMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceSetStandbyMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceSetStandbyMode, _err)
 	}
@@ -3079,7 +3039,7 @@ func (p *HdmiControlServiceProxy) ReportAudioStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceReportAudioStatus, TransactionIHdmiControlServiceReportAudioStatus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceReportAudioStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceReportAudioStatus, _err)
 	}
@@ -3118,7 +3078,7 @@ func (p *HdmiControlServiceProxy) SetSystemAudioModeOnForAudioOnlySource(
 	}()
 	_data.WriteInterfaceToken(DescriptorIHdmiControlService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceSetSystemAudioModeOnForAudioOnlySource, TransactionIHdmiControlServiceSetSystemAudioModeOnForAudioOnlySource)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceSetSystemAudioModeOnForAudioOnlySource)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceSetSystemAudioModeOnForAudioOnlySource, _err)
 	}
@@ -3173,7 +3133,7 @@ func (p *HdmiControlServiceProxy) SetMessageHistorySize(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceSetMessageHistorySize, TransactionIHdmiControlServiceSetMessageHistorySize)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceSetMessageHistorySize)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceSetMessageHistorySize, _err)
 	}
@@ -3217,7 +3177,7 @@ func (p *HdmiControlServiceProxy) GetMessageHistorySize(
 	}()
 	_data.WriteInterfaceToken(DescriptorIHdmiControlService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceGetMessageHistorySize, TransactionIHdmiControlServiceGetMessageHistorySize)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceGetMessageHistorySize)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceGetMessageHistorySize, _err)
 	}
@@ -3290,7 +3250,7 @@ func (p *HdmiControlServiceProxy) AddCecSettingChangeListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceAddCecSettingChangeListener, TransactionIHdmiControlServiceAddCecSettingChangeListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceAddCecSettingChangeListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceAddCecSettingChangeListener, _err)
 	}
@@ -3363,7 +3323,7 @@ func (p *HdmiControlServiceProxy) RemoveCecSettingChangeListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceRemoveCecSettingChangeListener, TransactionIHdmiControlServiceRemoveCecSettingChangeListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceRemoveCecSettingChangeListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceRemoveCecSettingChangeListener, _err)
 	}
@@ -3407,7 +3367,7 @@ func (p *HdmiControlServiceProxy) GetUserCecSettings(
 	}()
 	_data.WriteInterfaceToken(DescriptorIHdmiControlService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceGetUserCecSettings, TransactionIHdmiControlServiceGetUserCecSettings)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceGetUserCecSettings)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceGetUserCecSettings, _err)
 	}
@@ -3480,7 +3440,7 @@ func (p *HdmiControlServiceProxy) GetAllowedCecSettingStringValues(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceGetAllowedCecSettingStringValues, TransactionIHdmiControlServiceGetAllowedCecSettingStringValues)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceGetAllowedCecSettingStringValues)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceGetAllowedCecSettingStringValues, _err)
 	}
@@ -3553,7 +3513,7 @@ func (p *HdmiControlServiceProxy) GetAllowedCecSettingIntValues(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceGetAllowedCecSettingIntValues, TransactionIHdmiControlServiceGetAllowedCecSettingIntValues)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceGetAllowedCecSettingIntValues)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceGetAllowedCecSettingIntValues, _err)
 	}
@@ -3626,7 +3586,7 @@ func (p *HdmiControlServiceProxy) GetCecSettingStringValue(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceGetCecSettingStringValue, TransactionIHdmiControlServiceGetCecSettingStringValue)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceGetCecSettingStringValue)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceGetCecSettingStringValue, _err)
 	}
@@ -3691,7 +3651,7 @@ func (p *HdmiControlServiceProxy) SetCecSettingStringValue(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceSetCecSettingStringValue, TransactionIHdmiControlServiceSetCecSettingStringValue)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceSetCecSettingStringValue)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceSetCecSettingStringValue, _err)
 	}
@@ -3746,7 +3706,7 @@ func (p *HdmiControlServiceProxy) GetCecSettingIntValue(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceGetCecSettingIntValue, TransactionIHdmiControlServiceGetCecSettingIntValue)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceGetCecSettingIntValue)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceGetCecSettingIntValue, _err)
 	}
@@ -3811,7 +3771,7 @@ func (p *HdmiControlServiceProxy) SetCecSettingIntValue(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlService, MethodIHdmiControlServiceSetCecSettingIntValue, TransactionIHdmiControlServiceSetCecSettingIntValue)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlService, MethodIHdmiControlServiceSetCecSettingIntValue)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlService, MethodIHdmiControlServiceSetCecSettingIntValue, _err)
 	}

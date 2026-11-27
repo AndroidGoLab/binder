@@ -72,7 +72,7 @@ func (p *HdmiConnectionCallbackProxy) OnHotplugEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiConnectionCallback, MethodIHdmiConnectionCallbackOnHotplugEvent, TransactionIHdmiConnectionCallbackOnHotplugEvent)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHdmiConnectionCallback, MethodIHdmiConnectionCallbackOnHotplugEvent, TransactionIHdmiConnectionCallbackOnHotplugEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiConnectionCallback, MethodIHdmiConnectionCallbackOnHotplugEvent, _err)
 	}

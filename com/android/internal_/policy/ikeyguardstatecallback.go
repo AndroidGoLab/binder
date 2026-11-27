@@ -81,7 +81,7 @@ func (p *KeyguardStateCallbackProxy) OnShowingStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardStateCallback, MethodIKeyguardStateCallbackOnShowingStateChanged, TransactionIKeyguardStateCallbackOnShowingStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardStateCallback, MethodIKeyguardStateCallbackOnShowingStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardStateCallback, MethodIKeyguardStateCallbackOnShowingStateChanged, _err)
 	}
@@ -136,7 +136,7 @@ func (p *KeyguardStateCallbackProxy) OnSimSecureStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardStateCallback, MethodIKeyguardStateCallbackOnSimSecureStateChanged, TransactionIKeyguardStateCallbackOnSimSecureStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardStateCallback, MethodIKeyguardStateCallbackOnSimSecureStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardStateCallback, MethodIKeyguardStateCallbackOnSimSecureStateChanged, _err)
 	}
@@ -191,7 +191,7 @@ func (p *KeyguardStateCallbackProxy) OnInputRestrictedStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardStateCallback, MethodIKeyguardStateCallbackOnInputRestrictedStateChanged, TransactionIKeyguardStateCallbackOnInputRestrictedStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardStateCallback, MethodIKeyguardStateCallbackOnInputRestrictedStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardStateCallback, MethodIKeyguardStateCallbackOnInputRestrictedStateChanged, _err)
 	}
@@ -246,7 +246,7 @@ func (p *KeyguardStateCallbackProxy) OnTrustedChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardStateCallback, MethodIKeyguardStateCallbackOnTrustedChanged, TransactionIKeyguardStateCallbackOnTrustedChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardStateCallback, MethodIKeyguardStateCallbackOnTrustedChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardStateCallback, MethodIKeyguardStateCallbackOnTrustedChanged, _err)
 	}

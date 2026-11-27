@@ -51,7 +51,7 @@ func (p *StreamAliasingDispatcherProxy) DispatchStreamAliasingChanged(
 	}()
 	_data.WriteInterfaceToken(DescriptorIStreamAliasingDispatcher)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamAliasingDispatcher, MethodIStreamAliasingDispatcherDispatchStreamAliasingChanged, TransactionIStreamAliasingDispatcherDispatchStreamAliasingChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStreamAliasingDispatcher, MethodIStreamAliasingDispatcherDispatchStreamAliasingChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamAliasingDispatcher, MethodIStreamAliasingDispatcherDispatchStreamAliasingChanged, _err)
 	}

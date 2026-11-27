@@ -70,7 +70,7 @@ func (p *TestSessionCallbackProxy) OnCleanupStarted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITestSessionCallback, MethodITestSessionCallbackOnCleanupStarted, TransactionITestSessionCallbackOnCleanupStarted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITestSessionCallback, MethodITestSessionCallbackOnCleanupStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITestSessionCallback, MethodITestSessionCallbackOnCleanupStarted, _err)
 	}
@@ -114,7 +114,7 @@ func (p *TestSessionCallbackProxy) OnCleanupFinished(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITestSessionCallback, MethodITestSessionCallbackOnCleanupFinished, TransactionITestSessionCallbackOnCleanupFinished)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITestSessionCallback, MethodITestSessionCallbackOnCleanupFinished)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITestSessionCallback, MethodITestSessionCallbackOnCleanupFinished, _err)
 	}

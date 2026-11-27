@@ -80,7 +80,7 @@ func (p *GetCandidateCredentialsCallbackProxy) OnResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGetCandidateCredentialsCallback, MethodIGetCandidateCredentialsCallbackOnResponse, TransactionIGetCandidateCredentialsCallbackOnResponse)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGetCandidateCredentialsCallback, MethodIGetCandidateCredentialsCallbackOnResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGetCandidateCredentialsCallback, MethodIGetCandidateCredentialsCallbackOnResponse, _err)
 	}
@@ -129,7 +129,7 @@ func (p *GetCandidateCredentialsCallbackProxy) OnError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGetCandidateCredentialsCallback, MethodIGetCandidateCredentialsCallbackOnError, TransactionIGetCandidateCredentialsCallbackOnError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGetCandidateCredentialsCallback, MethodIGetCandidateCredentialsCallbackOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGetCandidateCredentialsCallback, MethodIGetCandidateCredentialsCallbackOnError, _err)
 	}

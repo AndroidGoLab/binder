@@ -70,7 +70,7 @@ func (p *EventQueueProxy) DisableSensor(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEventQueue, MethodIEventQueueDisableSensor, TransactionIEventQueueDisableSensor)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEventQueue, MethodIEventQueueDisableSensor, TransactionIEventQueueDisableSensor)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEventQueue, MethodIEventQueueDisableSensor, _err)
 	}
@@ -135,7 +135,7 @@ func (p *EventQueueProxy) EnableSensor(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEventQueue, MethodIEventQueueEnableSensor, TransactionIEventQueueEnableSensor)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEventQueue, MethodIEventQueueEnableSensor, TransactionIEventQueueEnableSensor)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEventQueue, MethodIEventQueueEnableSensor, _err)
 	}

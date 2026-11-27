@@ -51,7 +51,7 @@ func (p *VcnUnderlyingNetworkPolicyListenerProxy) OnPolicyChanged(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVcnUnderlyingNetworkPolicyListener)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVcnUnderlyingNetworkPolicyListener, MethodIVcnUnderlyingNetworkPolicyListenerOnPolicyChanged, TransactionIVcnUnderlyingNetworkPolicyListenerOnPolicyChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVcnUnderlyingNetworkPolicyListener, MethodIVcnUnderlyingNetworkPolicyListenerOnPolicyChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVcnUnderlyingNetworkPolicyListener, MethodIVcnUnderlyingNetworkPolicyListenerOnPolicyChanged, _err)
 	}

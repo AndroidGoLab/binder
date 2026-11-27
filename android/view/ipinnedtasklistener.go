@@ -74,7 +74,7 @@ func (p *PinnedTaskListenerProxy) OnMovementBoundsChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPinnedTaskListener, MethodIPinnedTaskListenerOnMovementBoundsChanged, TransactionIPinnedTaskListenerOnMovementBoundsChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPinnedTaskListener, MethodIPinnedTaskListenerOnMovementBoundsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPinnedTaskListener, MethodIPinnedTaskListenerOnMovementBoundsChanged, _err)
 	}
@@ -123,7 +123,7 @@ func (p *PinnedTaskListenerProxy) OnImeVisibilityChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPinnedTaskListener, MethodIPinnedTaskListenerOnImeVisibilityChanged, TransactionIPinnedTaskListenerOnImeVisibilityChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPinnedTaskListener, MethodIPinnedTaskListenerOnImeVisibilityChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPinnedTaskListener, MethodIPinnedTaskListenerOnImeVisibilityChanged, _err)
 	}
@@ -173,7 +173,7 @@ func (p *PinnedTaskListenerProxy) OnActivityHidden(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPinnedTaskListener, MethodIPinnedTaskListenerOnActivityHidden, TransactionIPinnedTaskListenerOnActivityHidden)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPinnedTaskListener, MethodIPinnedTaskListenerOnActivityHidden)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPinnedTaskListener, MethodIPinnedTaskListenerOnActivityHidden, _err)
 	}

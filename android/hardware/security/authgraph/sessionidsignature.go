@@ -18,7 +18,11 @@ func (s *SessionIdSignature) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	p.WriteByteArray(s.Signature)
+	if s.Signature == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Signature)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

@@ -126,7 +126,7 @@ func (p *CredentialManagerProxy) ExecuteGetCredential(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICredentialManager, MethodICredentialManagerExecuteGetCredential, TransactionICredentialManagerExecuteGetCredential)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICredentialManager, MethodICredentialManagerExecuteGetCredential)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICredentialManager, MethodICredentialManagerExecuteGetCredential, _err)
 	}
@@ -227,7 +227,7 @@ func (p *CredentialManagerProxy) ExecutePrepareGetCredential(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICredentialManager, MethodICredentialManagerExecutePrepareGetCredential, TransactionICredentialManagerExecutePrepareGetCredential)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICredentialManager, MethodICredentialManagerExecutePrepareGetCredential)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICredentialManager, MethodICredentialManagerExecutePrepareGetCredential, _err)
 	}
@@ -319,7 +319,7 @@ func (p *CredentialManagerProxy) ExecuteCreateCredential(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICredentialManager, MethodICredentialManagerExecuteCreateCredential, TransactionICredentialManagerExecuteCreateCredential)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICredentialManager, MethodICredentialManagerExecuteCreateCredential)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICredentialManager, MethodICredentialManagerExecuteCreateCredential, _err)
 	}
@@ -420,7 +420,7 @@ func (p *CredentialManagerProxy) GetCandidateCredentials(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICredentialManager, MethodICredentialManagerGetCandidateCredentials, TransactionICredentialManagerGetCandidateCredentials)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICredentialManager, MethodICredentialManagerGetCandidateCredentials)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICredentialManager, MethodICredentialManagerGetCandidateCredentials, _err)
 	}
@@ -512,7 +512,7 @@ func (p *CredentialManagerProxy) ClearCredentialState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICredentialManager, MethodICredentialManagerClearCredentialState, TransactionICredentialManagerClearCredentialState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICredentialManager, MethodICredentialManagerClearCredentialState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICredentialManager, MethodICredentialManagerClearCredentialState, _err)
 	}
@@ -579,13 +579,17 @@ func (p *CredentialManagerProxy) SetEnabledProviders(
 		"Landroid/credentials/ISetEnabledProvidersCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if primaryProviders == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(primaryProviders)))
 			for _, _item := range primaryProviders {
 				_data.WriteString16(_item)
 			}
 		}
-		{
+		if providers == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(providers)))
 			for _, _item := range providers {
 				_data.WriteString16(_item)
@@ -600,14 +604,18 @@ func (p *CredentialManagerProxy) SetEnabledProviders(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if primaryProviders == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(primaryProviders)))
 					for _, _item := range primaryProviders {
 						_data.WriteString16(_item)
 					}
 				}
 			case 1:
-				{
+				if providers == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(providers)))
 					for _, _item := range providers {
 						_data.WriteString16(_item)
@@ -623,7 +631,7 @@ func (p *CredentialManagerProxy) SetEnabledProviders(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICredentialManager, MethodICredentialManagerSetEnabledProviders, TransactionICredentialManagerSetEnabledProviders)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICredentialManager, MethodICredentialManagerSetEnabledProviders)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICredentialManager, MethodICredentialManagerSetEnabledProviders, _err)
 	}
@@ -694,7 +702,7 @@ func (p *CredentialManagerProxy) RegisterCredentialDescription(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICredentialManager, MethodICredentialManagerRegisterCredentialDescription, TransactionICredentialManagerRegisterCredentialDescription)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICredentialManager, MethodICredentialManagerRegisterCredentialDescription)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICredentialManager, MethodICredentialManagerRegisterCredentialDescription, _err)
 	}
@@ -760,7 +768,7 @@ func (p *CredentialManagerProxy) UnregisterCredentialDescription(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICredentialManager, MethodICredentialManagerUnregisterCredentialDescription, TransactionICredentialManagerUnregisterCredentialDescription)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICredentialManager, MethodICredentialManagerUnregisterCredentialDescription)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICredentialManager, MethodICredentialManagerUnregisterCredentialDescription, _err)
 	}
@@ -826,7 +834,7 @@ func (p *CredentialManagerProxy) IsEnabledCredentialProviderService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICredentialManager, MethodICredentialManagerIsEnabledCredentialProviderService, TransactionICredentialManagerIsEnabledCredentialProviderService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICredentialManager, MethodICredentialManagerIsEnabledCredentialProviderService)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICredentialManager, MethodICredentialManagerIsEnabledCredentialProviderService, _err)
 	}
@@ -895,7 +903,7 @@ func (p *CredentialManagerProxy) GetCredentialProviderServices(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICredentialManager, MethodICredentialManagerGetCredentialProviderServices, TransactionICredentialManagerGetCredentialProviderServices)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICredentialManager, MethodICredentialManagerGetCredentialProviderServices)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICredentialManager, MethodICredentialManagerGetCredentialProviderServices, _err)
 	}
@@ -982,7 +990,7 @@ func (p *CredentialManagerProxy) GetCredentialProviderServicesForTesting(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICredentialManager, MethodICredentialManagerGetCredentialProviderServicesForTesting, TransactionICredentialManagerGetCredentialProviderServicesForTesting)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICredentialManager, MethodICredentialManagerGetCredentialProviderServicesForTesting)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICredentialManager, MethodICredentialManagerGetCredentialProviderServicesForTesting, _err)
 	}
@@ -1049,7 +1057,7 @@ func (p *CredentialManagerProxy) IsServiceEnabled(
 	}()
 	_data.WriteInterfaceToken(DescriptorICredentialManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICredentialManager, MethodICredentialManagerIsServiceEnabled, TransactionICredentialManagerIsServiceEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICredentialManager, MethodICredentialManagerIsServiceEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICredentialManager, MethodICredentialManagerIsServiceEnabled, _err)
 	}

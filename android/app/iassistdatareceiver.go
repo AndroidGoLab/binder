@@ -82,7 +82,7 @@ func (p *AssistDataReceiverProxy) OnHandleAssistData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAssistDataReceiver, MethodIAssistDataReceiverOnHandleAssistData, TransactionIAssistDataReceiverOnHandleAssistData)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAssistDataReceiver, MethodIAssistDataReceiverOnHandleAssistData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAssistDataReceiver, MethodIAssistDataReceiverOnHandleAssistData, _err)
 	}
@@ -132,7 +132,7 @@ func (p *AssistDataReceiverProxy) OnHandleAssistScreenshot(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAssistDataReceiver, MethodIAssistDataReceiverOnHandleAssistScreenshot, TransactionIAssistDataReceiverOnHandleAssistScreenshot)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAssistDataReceiver, MethodIAssistDataReceiverOnHandleAssistScreenshot)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAssistDataReceiver, MethodIAssistDataReceiverOnHandleAssistScreenshot, _err)
 	}

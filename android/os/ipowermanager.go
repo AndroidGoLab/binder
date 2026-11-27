@@ -341,7 +341,7 @@ func (p *PowerManagerProxy) AcquireWakeLock(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerAcquireWakeLock, TransactionIPowerManagerAcquireWakeLock)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerAcquireWakeLock)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerAcquireWakeLock, _err)
 	}
@@ -443,7 +443,7 @@ func (p *PowerManagerProxy) AcquireWakeLockWithUid(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerAcquireWakeLockWithUid, TransactionIPowerManagerAcquireWakeLockWithUid)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerAcquireWakeLockWithUid)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerAcquireWakeLockWithUid, _err)
 	}
@@ -516,7 +516,7 @@ func (p *PowerManagerProxy) ReleaseWakeLock(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerReleaseWakeLock, TransactionIPowerManagerReleaseWakeLock)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerReleaseWakeLock)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerReleaseWakeLock, _err)
 	}
@@ -574,7 +574,9 @@ func (p *PowerManagerProxy) UpdateWakeLockUids(
 		if _err := binder.WriteBinderToParcel(ctx, _data, lock, p.Remote.Transport()); _err != nil {
 			return _err
 		}
-		{
+		if uids == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(uids)))
 			for _, _item := range uids {
 				_data.WriteInt32(_item)
@@ -589,7 +591,9 @@ func (p *PowerManagerProxy) UpdateWakeLockUids(
 					return _err
 				}
 			case 1:
-				{
+				if uids == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(uids)))
 					for _, _item := range uids {
 						_data.WriteInt32(_item)
@@ -599,7 +603,7 @@ func (p *PowerManagerProxy) UpdateWakeLockUids(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerUpdateWakeLockUids, TransactionIPowerManagerUpdateWakeLockUids)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerUpdateWakeLockUids)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerUpdateWakeLockUids, _err)
 	}
@@ -664,7 +668,7 @@ func (p *PowerManagerProxy) SetPowerBoost(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerSetPowerBoost, TransactionIPowerManagerSetPowerBoost)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerSetPowerBoost)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerSetPowerBoost, _err)
 	}
@@ -713,7 +717,7 @@ func (p *PowerManagerProxy) SetPowerMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerSetPowerMode, TransactionIPowerManagerSetPowerMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerSetPowerMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerSetPowerMode, _err)
 	}
@@ -762,7 +766,7 @@ func (p *PowerManagerProxy) SetPowerModeChecked(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerSetPowerModeChecked, TransactionIPowerManagerSetPowerModeChecked)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerSetPowerModeChecked)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerSetPowerModeChecked, _err)
 	}
@@ -846,7 +850,7 @@ func (p *PowerManagerProxy) UpdateWakeLockWorkSource(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerUpdateWakeLockWorkSource, TransactionIPowerManagerUpdateWakeLockWorkSource)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerUpdateWakeLockWorkSource)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerUpdateWakeLockWorkSource, _err)
 	}
@@ -923,7 +927,7 @@ func (p *PowerManagerProxy) UpdateWakeLockCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerUpdateWakeLockCallback, TransactionIPowerManagerUpdateWakeLockCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerUpdateWakeLockCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerUpdateWakeLockCallback, _err)
 	}
@@ -983,7 +987,7 @@ func (p *PowerManagerProxy) IsWakeLockLevelSupported(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerIsWakeLockLevelSupported, TransactionIPowerManagerIsWakeLockLevelSupported)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerIsWakeLockLevelSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerIsWakeLockLevelSupported, _err)
 	}
@@ -1058,7 +1062,7 @@ func (p *PowerManagerProxy) UserActivity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerUserActivity, TransactionIPowerManagerUserActivity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerUserActivity)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerUserActivity, _err)
 	}
@@ -1128,7 +1132,7 @@ func (p *PowerManagerProxy) WakeUp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerWakeUp, TransactionIPowerManagerWakeUp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerWakeUp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerWakeUp, _err)
 	}
@@ -1193,7 +1197,7 @@ func (p *PowerManagerProxy) GoToSleep(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerGoToSleep, TransactionIPowerManagerGoToSleep)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerGoToSleep)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerGoToSleep, _err)
 	}
@@ -1263,7 +1267,7 @@ func (p *PowerManagerProxy) GoToSleepWithDisplayId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerGoToSleepWithDisplayId, TransactionIPowerManagerGoToSleepWithDisplayId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerGoToSleepWithDisplayId)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerGoToSleepWithDisplayId, _err)
 	}
@@ -1318,7 +1322,7 @@ func (p *PowerManagerProxy) Nap(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerNap, TransactionIPowerManagerNap)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerNap)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerNap, _err)
 	}
@@ -1373,7 +1377,7 @@ func (p *PowerManagerProxy) GetBrightnessConstraint(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerGetBrightnessConstraint, TransactionIPowerManagerGetBrightnessConstraint)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerGetBrightnessConstraint)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerGetBrightnessConstraint, _err)
 	}
@@ -1417,7 +1421,7 @@ func (p *PowerManagerProxy) IsInteractive(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerIsInteractive, TransactionIPowerManagerIsInteractive)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerIsInteractive)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerIsInteractive, _err)
 	}
@@ -1477,7 +1481,7 @@ func (p *PowerManagerProxy) IsDisplayInteractive(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerIsDisplayInteractive, TransactionIPowerManagerIsDisplayInteractive)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerIsDisplayInteractive)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerIsDisplayInteractive, _err)
 	}
@@ -1521,7 +1525,7 @@ func (p *PowerManagerProxy) AreAutoPowerSaveModesEnabled(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerAreAutoPowerSaveModesEnabled, TransactionIPowerManagerAreAutoPowerSaveModesEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerAreAutoPowerSaveModesEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerAreAutoPowerSaveModesEnabled, _err)
 	}
@@ -1565,7 +1569,7 @@ func (p *PowerManagerProxy) IsPowerSaveMode(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerIsPowerSaveMode, TransactionIPowerManagerIsPowerSaveMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerIsPowerSaveMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerIsPowerSaveMode, _err)
 	}
@@ -1625,7 +1629,7 @@ func (p *PowerManagerProxy) GetPowerSaveState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerGetPowerSaveState, TransactionIPowerManagerGetPowerSaveState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerGetPowerSaveState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerGetPowerSaveState, _err)
 	}
@@ -1690,7 +1694,7 @@ func (p *PowerManagerProxy) SetPowerSaveModeEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerSetPowerSaveModeEnabled, TransactionIPowerManagerSetPowerSaveModeEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerSetPowerSaveModeEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerSetPowerSaveModeEnabled, _err)
 	}
@@ -1734,7 +1738,7 @@ func (p *PowerManagerProxy) IsBatterySaverSupported(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerIsBatterySaverSupported, TransactionIPowerManagerIsBatterySaverSupported)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerIsBatterySaverSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerIsBatterySaverSupported, _err)
 	}
@@ -1778,7 +1782,7 @@ func (p *PowerManagerProxy) GetFullPowerSavePolicy(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerGetFullPowerSavePolicy, TransactionIPowerManagerGetFullPowerSavePolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerGetFullPowerSavePolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerGetFullPowerSavePolicy, _err)
 	}
@@ -1849,7 +1853,7 @@ func (p *PowerManagerProxy) SetFullPowerSavePolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerSetFullPowerSavePolicy, TransactionIPowerManagerSetFullPowerSavePolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerSetFullPowerSavePolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerSetFullPowerSavePolicy, _err)
 	}
@@ -1914,7 +1918,7 @@ func (p *PowerManagerProxy) SetDynamicPowerSaveHint(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerSetDynamicPowerSaveHint, TransactionIPowerManagerSetDynamicPowerSaveHint)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerSetDynamicPowerSaveHint)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerSetDynamicPowerSaveHint, _err)
 	}
@@ -1980,7 +1984,7 @@ func (p *PowerManagerProxy) SetAdaptivePowerSavePolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerSetAdaptivePowerSavePolicy, TransactionIPowerManagerSetAdaptivePowerSavePolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerSetAdaptivePowerSavePolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerSetAdaptivePowerSavePolicy, _err)
 	}
@@ -2040,7 +2044,7 @@ func (p *PowerManagerProxy) SetAdaptivePowerSaveEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerSetAdaptivePowerSaveEnabled, TransactionIPowerManagerSetAdaptivePowerSaveEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerSetAdaptivePowerSaveEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerSetAdaptivePowerSaveEnabled, _err)
 	}
@@ -2084,7 +2088,7 @@ func (p *PowerManagerProxy) GetPowerSaveModeTrigger(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerGetPowerSaveModeTrigger, TransactionIPowerManagerGetPowerSaveModeTrigger)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerGetPowerSaveModeTrigger)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerGetPowerSaveModeTrigger, _err)
 	}
@@ -2155,7 +2159,7 @@ func (p *PowerManagerProxy) SetBatteryDischargePrediction(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerSetBatteryDischargePrediction, TransactionIPowerManagerSetBatteryDischargePrediction)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerSetBatteryDischargePrediction)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerSetBatteryDischargePrediction, _err)
 	}
@@ -2194,7 +2198,7 @@ func (p *PowerManagerProxy) GetBatteryDischargePrediction(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerGetBatteryDischargePrediction, TransactionIPowerManagerGetBatteryDischargePrediction)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerGetBatteryDischargePrediction)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerGetBatteryDischargePrediction, _err)
 	}
@@ -2243,7 +2247,7 @@ func (p *PowerManagerProxy) IsBatteryDischargePredictionPersonalized(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerIsBatteryDischargePredictionPersonalized, TransactionIPowerManagerIsBatteryDischargePredictionPersonalized)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerIsBatteryDischargePredictionPersonalized)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerIsBatteryDischargePredictionPersonalized, _err)
 	}
@@ -2287,7 +2291,7 @@ func (p *PowerManagerProxy) IsDeviceIdleMode(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerIsDeviceIdleMode, TransactionIPowerManagerIsDeviceIdleMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerIsDeviceIdleMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerIsDeviceIdleMode, _err)
 	}
@@ -2331,7 +2335,7 @@ func (p *PowerManagerProxy) IsLightDeviceIdleMode(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerIsLightDeviceIdleMode, TransactionIPowerManagerIsLightDeviceIdleMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerIsLightDeviceIdleMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerIsLightDeviceIdleMode, _err)
 	}
@@ -2375,7 +2379,7 @@ func (p *PowerManagerProxy) IsLowPowerStandbySupported(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerIsLowPowerStandbySupported, TransactionIPowerManagerIsLowPowerStandbySupported)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerIsLowPowerStandbySupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerIsLowPowerStandbySupported, _err)
 	}
@@ -2419,7 +2423,7 @@ func (p *PowerManagerProxy) IsLowPowerStandbyEnabled(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerIsLowPowerStandbyEnabled, TransactionIPowerManagerIsLowPowerStandbyEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerIsLowPowerStandbyEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerIsLowPowerStandbyEnabled, _err)
 	}
@@ -2479,7 +2483,7 @@ func (p *PowerManagerProxy) SetLowPowerStandbyEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerSetLowPowerStandbyEnabled, TransactionIPowerManagerSetLowPowerStandbyEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerSetLowPowerStandbyEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerSetLowPowerStandbyEnabled, _err)
 	}
@@ -2534,7 +2538,7 @@ func (p *PowerManagerProxy) SetLowPowerStandbyActiveDuringMaintenance(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerSetLowPowerStandbyActiveDuringMaintenance, TransactionIPowerManagerSetLowPowerStandbyActiveDuringMaintenance)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerSetLowPowerStandbyActiveDuringMaintenance)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerSetLowPowerStandbyActiveDuringMaintenance, _err)
 	}
@@ -2589,7 +2593,7 @@ func (p *PowerManagerProxy) ForceLowPowerStandbyActive(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerForceLowPowerStandbyActive, TransactionIPowerManagerForceLowPowerStandbyActive)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerForceLowPowerStandbyActive)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerForceLowPowerStandbyActive, _err)
 	}
@@ -2658,7 +2662,7 @@ func (p *PowerManagerProxy) SetLowPowerStandbyPolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerSetLowPowerStandbyPolicy, TransactionIPowerManagerSetLowPowerStandbyPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerSetLowPowerStandbyPolicy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerSetLowPowerStandbyPolicy, _err)
 	}
@@ -2697,7 +2701,7 @@ func (p *PowerManagerProxy) GetLowPowerStandbyPolicy(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerGetLowPowerStandbyPolicy, TransactionIPowerManagerGetLowPowerStandbyPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerGetLowPowerStandbyPolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerGetLowPowerStandbyPolicy, _err)
 	}
@@ -2746,7 +2750,7 @@ func (p *PowerManagerProxy) IsExemptFromLowPowerStandby(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerIsExemptFromLowPowerStandby, TransactionIPowerManagerIsExemptFromLowPowerStandby)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerIsExemptFromLowPowerStandby)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerIsExemptFromLowPowerStandby, _err)
 	}
@@ -2806,7 +2810,7 @@ func (p *PowerManagerProxy) IsReasonAllowedInLowPowerStandby(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerIsReasonAllowedInLowPowerStandby, TransactionIPowerManagerIsReasonAllowedInLowPowerStandby)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerIsReasonAllowedInLowPowerStandby)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerIsReasonAllowedInLowPowerStandby, _err)
 	}
@@ -2866,7 +2870,7 @@ func (p *PowerManagerProxy) IsFeatureAllowedInLowPowerStandby(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerIsFeatureAllowedInLowPowerStandby, TransactionIPowerManagerIsFeatureAllowedInLowPowerStandby)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerIsFeatureAllowedInLowPowerStandby)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerIsFeatureAllowedInLowPowerStandby, _err)
 	}
@@ -2924,7 +2928,9 @@ func (p *PowerManagerProxy) AcquireLowPowerStandbyPorts(
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
-		{
+		if ports == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(ports)))
 			for _, _item := range ports {
 				_data.WriteInt32(1)
@@ -2942,7 +2948,9 @@ func (p *PowerManagerProxy) AcquireLowPowerStandbyPorts(
 					return _err
 				}
 			case 1:
-				{
+				if ports == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(ports)))
 					for _, _item := range ports {
 						_data.WriteInt32(1)
@@ -2955,7 +2963,7 @@ func (p *PowerManagerProxy) AcquireLowPowerStandbyPorts(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerAcquireLowPowerStandbyPorts, TransactionIPowerManagerAcquireLowPowerStandbyPorts)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerAcquireLowPowerStandbyPorts)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerAcquireLowPowerStandbyPorts, _err)
 	}
@@ -3023,7 +3031,7 @@ func (p *PowerManagerProxy) ReleaseLowPowerStandbyPorts(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerReleaseLowPowerStandbyPorts, TransactionIPowerManagerReleaseLowPowerStandbyPorts)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerReleaseLowPowerStandbyPorts)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerReleaseLowPowerStandbyPorts, _err)
 	}
@@ -3067,7 +3075,7 @@ func (p *PowerManagerProxy) GetActiveLowPowerStandbyPorts(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerGetActiveLowPowerStandbyPorts, TransactionIPowerManagerGetActiveLowPowerStandbyPorts)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerGetActiveLowPowerStandbyPorts)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerGetActiveLowPowerStandbyPorts, _err)
 	}
@@ -3155,7 +3163,7 @@ func (p *PowerManagerProxy) Reboot(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerReboot, TransactionIPowerManagerReboot)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerReboot)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerReboot, _err)
 	}
@@ -3215,7 +3223,7 @@ func (p *PowerManagerProxy) RebootSafeMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerRebootSafeMode, TransactionIPowerManagerRebootSafeMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerRebootSafeMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerRebootSafeMode, _err)
 	}
@@ -3280,7 +3288,7 @@ func (p *PowerManagerProxy) Shutdown(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerShutdown, TransactionIPowerManagerShutdown)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerShutdown)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerShutdown, _err)
 	}
@@ -3335,7 +3343,7 @@ func (p *PowerManagerProxy) Crash(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerCrash, TransactionIPowerManagerCrash)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerCrash)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerCrash, _err)
 	}
@@ -3374,7 +3382,7 @@ func (p *PowerManagerProxy) GetLastShutdownReason(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerGetLastShutdownReason, TransactionIPowerManagerGetLastShutdownReason)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerGetLastShutdownReason)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerGetLastShutdownReason, _err)
 	}
@@ -3418,7 +3426,7 @@ func (p *PowerManagerProxy) GetLastSleepReason(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerGetLastSleepReason, TransactionIPowerManagerGetLastSleepReason)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerGetLastSleepReason)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerGetLastSleepReason, _err)
 	}
@@ -3478,7 +3486,7 @@ func (p *PowerManagerProxy) SetStayOnSetting(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerSetStayOnSetting, TransactionIPowerManagerSetStayOnSetting)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerSetStayOnSetting)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerSetStayOnSetting, _err)
 	}
@@ -3533,7 +3541,7 @@ func (p *PowerManagerProxy) BoostScreenBrightness(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerBoostScreenBrightness, TransactionIPowerManagerBoostScreenBrightness)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerBoostScreenBrightness)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerBoostScreenBrightness, _err)
 	}
@@ -3627,7 +3635,7 @@ func (p *PowerManagerProxy) AcquireWakeLockAsync(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerAcquireWakeLockAsync, TransactionIPowerManagerAcquireWakeLockAsync)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerAcquireWakeLockAsync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerAcquireWakeLockAsync, _err)
 	}
@@ -3684,7 +3692,7 @@ func (p *PowerManagerProxy) ReleaseWakeLockAsync(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerReleaseWakeLockAsync, TransactionIPowerManagerReleaseWakeLockAsync)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerReleaseWakeLockAsync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerReleaseWakeLockAsync, _err)
 	}
@@ -3726,7 +3734,9 @@ func (p *PowerManagerProxy) UpdateWakeLockUidsAsync(
 		if _err := binder.WriteBinderToParcel(ctx, _data, lock, p.Remote.Transport()); _err != nil {
 			return _err
 		}
-		{
+		if uids == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(uids)))
 			for _, _item := range uids {
 				_data.WriteInt32(_item)
@@ -3741,7 +3751,9 @@ func (p *PowerManagerProxy) UpdateWakeLockUidsAsync(
 					return _err
 				}
 			case 1:
-				{
+				if uids == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(uids)))
 					for _, _item := range uids {
 						_data.WriteInt32(_item)
@@ -3751,7 +3763,7 @@ func (p *PowerManagerProxy) UpdateWakeLockUidsAsync(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerUpdateWakeLockUidsAsync, TransactionIPowerManagerUpdateWakeLockUidsAsync)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerUpdateWakeLockUidsAsync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerUpdateWakeLockUidsAsync, _err)
 	}
@@ -3779,7 +3791,7 @@ func (p *PowerManagerProxy) IsScreenBrightnessBoosted(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerIsScreenBrightnessBoosted, TransactionIPowerManagerIsScreenBrightnessBoosted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerIsScreenBrightnessBoosted)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerIsScreenBrightnessBoosted, _err)
 	}
@@ -3844,7 +3856,7 @@ func (p *PowerManagerProxy) SetAttentionLight(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerSetAttentionLight, TransactionIPowerManagerSetAttentionLight)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerSetAttentionLight)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerSetAttentionLight, _err)
 	}
@@ -3899,7 +3911,7 @@ func (p *PowerManagerProxy) SetDozeAfterScreenOff(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerSetDozeAfterScreenOff, TransactionIPowerManagerSetDozeAfterScreenOff)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerSetDozeAfterScreenOff)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerSetDozeAfterScreenOff, _err)
 	}
@@ -3938,7 +3950,7 @@ func (p *PowerManagerProxy) IsAmbientDisplayAvailable(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerIsAmbientDisplayAvailable, TransactionIPowerManagerIsAmbientDisplayAvailable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerIsAmbientDisplayAvailable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerIsAmbientDisplayAvailable, _err)
 	}
@@ -4003,7 +4015,7 @@ func (p *PowerManagerProxy) SuppressAmbientDisplay(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerSuppressAmbientDisplay, TransactionIPowerManagerSuppressAmbientDisplay)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerSuppressAmbientDisplay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerSuppressAmbientDisplay, _err)
 	}
@@ -4058,7 +4070,7 @@ func (p *PowerManagerProxy) IsAmbientDisplaySuppressedForToken(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerIsAmbientDisplaySuppressedForToken, TransactionIPowerManagerIsAmbientDisplaySuppressedForToken)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerIsAmbientDisplaySuppressedForToken)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerIsAmbientDisplaySuppressedForToken, _err)
 	}
@@ -4102,7 +4114,7 @@ func (p *PowerManagerProxy) IsAmbientDisplaySuppressed(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerIsAmbientDisplaySuppressed, TransactionIPowerManagerIsAmbientDisplaySuppressed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerIsAmbientDisplaySuppressed)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerIsAmbientDisplaySuppressed, _err)
 	}
@@ -4167,7 +4179,7 @@ func (p *PowerManagerProxy) IsAmbientDisplaySuppressedForTokenByApp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerIsAmbientDisplaySuppressedForTokenByApp, TransactionIPowerManagerIsAmbientDisplaySuppressedForTokenByApp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerIsAmbientDisplaySuppressedForTokenByApp)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerIsAmbientDisplaySuppressedForTokenByApp, _err)
 	}
@@ -4211,7 +4223,7 @@ func (p *PowerManagerProxy) ForceSuspend(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerManager, MethodIPowerManagerForceSuspend, TransactionIPowerManagerForceSuspend)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerManager, MethodIPowerManagerForceSuspend)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerManager, MethodIPowerManagerForceSuspend, _err)
 	}

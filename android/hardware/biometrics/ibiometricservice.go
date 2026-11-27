@@ -133,7 +133,7 @@ func (p *BiometricServiceProxy) CreateTestSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricService, MethodIBiometricServiceCreateTestSession, TransactionIBiometricServiceCreateTestSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricService, MethodIBiometricServiceCreateTestSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricService, MethodIBiometricServiceCreateTestSession, _err)
 	}
@@ -201,7 +201,7 @@ func (p *BiometricServiceProxy) GetSensorProperties(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricService, MethodIBiometricServiceGetSensorProperties, TransactionIBiometricServiceGetSensorProperties)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricService, MethodIBiometricServiceGetSensorProperties)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricService, MethodIBiometricServiceGetSensorProperties, _err)
 	}
@@ -321,7 +321,7 @@ func (p *BiometricServiceProxy) Authenticate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricService, MethodIBiometricServiceAuthenticate, TransactionIBiometricServiceAuthenticate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricService, MethodIBiometricServiceAuthenticate)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricService, MethodIBiometricServiceAuthenticate, _err)
 	}
@@ -404,7 +404,7 @@ func (p *BiometricServiceProxy) CancelAuthentication(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricService, MethodIBiometricServiceCancelAuthentication, TransactionIBiometricServiceCancelAuthentication)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricService, MethodIBiometricServiceCancelAuthentication)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricService, MethodIBiometricServiceCancelAuthentication, _err)
 	}
@@ -477,7 +477,7 @@ func (p *BiometricServiceProxy) CanAuthenticate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricService, MethodIBiometricServiceCanAuthenticate, TransactionIBiometricServiceCanAuthenticate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricService, MethodIBiometricServiceCanAuthenticate)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricService, MethodIBiometricServiceCanAuthenticate, _err)
 	}
@@ -542,7 +542,7 @@ func (p *BiometricServiceProxy) GetLastAuthenticationTime(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricService, MethodIBiometricServiceGetLastAuthenticationTime, TransactionIBiometricServiceGetLastAuthenticationTime)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricService, MethodIBiometricServiceGetLastAuthenticationTime)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricService, MethodIBiometricServiceGetLastAuthenticationTime, _err)
 	}
@@ -606,7 +606,7 @@ func (p *BiometricServiceProxy) HasEnrolledBiometrics(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricService, MethodIBiometricServiceHasEnrolledBiometrics, TransactionIBiometricServiceHasEnrolledBiometrics)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricService, MethodIBiometricServiceHasEnrolledBiometrics)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricService, MethodIBiometricServiceHasEnrolledBiometrics, _err)
 	}
@@ -689,7 +689,7 @@ func (p *BiometricServiceProxy) RegisterAuthenticator(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricService, MethodIBiometricServiceRegisterAuthenticator, TransactionIBiometricServiceRegisterAuthenticator)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricService, MethodIBiometricServiceRegisterAuthenticator)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricService, MethodIBiometricServiceRegisterAuthenticator, _err)
 	}
@@ -757,7 +757,7 @@ func (p *BiometricServiceProxy) RegisterEnabledOnKeyguardCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricService, MethodIBiometricServiceRegisterEnabledOnKeyguardCallback, TransactionIBiometricServiceRegisterEnabledOnKeyguardCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricService, MethodIBiometricServiceRegisterEnabledOnKeyguardCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricService, MethodIBiometricServiceRegisterEnabledOnKeyguardCallback, _err)
 	}
@@ -822,7 +822,7 @@ func (p *BiometricServiceProxy) OnReadyForAuthentication(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricService, MethodIBiometricServiceOnReadyForAuthentication, TransactionIBiometricServiceOnReadyForAuthentication)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricService, MethodIBiometricServiceOnReadyForAuthentication)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricService, MethodIBiometricServiceOnReadyForAuthentication, _err)
 	}
@@ -895,7 +895,7 @@ func (p *BiometricServiceProxy) InvalidateAuthenticatorIds(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricService, MethodIBiometricServiceInvalidateAuthenticatorIds, TransactionIBiometricServiceInvalidateAuthenticatorIds)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricService, MethodIBiometricServiceInvalidateAuthenticatorIds)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricService, MethodIBiometricServiceInvalidateAuthenticatorIds, _err)
 	}
@@ -955,7 +955,7 @@ func (p *BiometricServiceProxy) GetAuthenticatorIds(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricService, MethodIBiometricServiceGetAuthenticatorIds, TransactionIBiometricServiceGetAuthenticatorIds)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricService, MethodIBiometricServiceGetAuthenticatorIds)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricService, MethodIBiometricServiceGetAuthenticatorIds, _err)
 	}
@@ -1034,11 +1034,7 @@ func (p *BiometricServiceProxy) ResetLockoutTimeBound(
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(fromSensorId)
 		_data.WriteInt32(_identity.UserID)
-		if hardwareAuthToken == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(hardwareAuthToken)
-		}
+		_data.WriteByteArray(hardwareAuthToken)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -1054,16 +1050,12 @@ func (p *BiometricServiceProxy) ResetLockoutTimeBound(
 			case 3:
 				_data.WriteInt32(_identity.UserID)
 			case 4:
-				if hardwareAuthToken == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(hardwareAuthToken)
-				}
+				_data.WriteByteArray(hardwareAuthToken)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricService, MethodIBiometricServiceResetLockoutTimeBound, TransactionIBiometricServiceResetLockoutTimeBound)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricService, MethodIBiometricServiceResetLockoutTimeBound)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricService, MethodIBiometricServiceResetLockoutTimeBound, _err)
 	}
@@ -1115,11 +1107,7 @@ func (p *BiometricServiceProxy) ResetLockout(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
-		if hardwareAuthToken == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(hardwareAuthToken)
-		}
+		_data.WriteByteArray(hardwareAuthToken)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -1127,16 +1115,12 @@ func (p *BiometricServiceProxy) ResetLockout(
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			case 1:
-				if hardwareAuthToken == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(hardwareAuthToken)
-				}
+				_data.WriteByteArray(hardwareAuthToken)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricService, MethodIBiometricServiceResetLockout, TransactionIBiometricServiceResetLockout)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricService, MethodIBiometricServiceResetLockout)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricService, MethodIBiometricServiceResetLockout, _err)
 	}
@@ -1191,7 +1175,7 @@ func (p *BiometricServiceProxy) GetCurrentStrength(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricService, MethodIBiometricServiceGetCurrentStrength, TransactionIBiometricServiceGetCurrentStrength)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricService, MethodIBiometricServiceGetCurrentStrength)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricService, MethodIBiometricServiceGetCurrentStrength, _err)
 	}
@@ -1264,7 +1248,7 @@ func (p *BiometricServiceProxy) GetCurrentModality(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricService, MethodIBiometricServiceGetCurrentModality, TransactionIBiometricServiceGetCurrentModality)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricService, MethodIBiometricServiceGetCurrentModality)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricService, MethodIBiometricServiceGetCurrentModality, _err)
 	}
@@ -1324,7 +1308,7 @@ func (p *BiometricServiceProxy) GetSupportedModalities(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricService, MethodIBiometricServiceGetSupportedModalities, TransactionIBiometricServiceGetSupportedModalities)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricService, MethodIBiometricServiceGetSupportedModalities)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricService, MethodIBiometricServiceGetSupportedModalities, _err)
 	}

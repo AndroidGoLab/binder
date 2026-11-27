@@ -18,9 +18,7 @@ func (s *ConcurrentCameraIdCombination) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.Combination == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Combination)))
 		for _, _item := range s.Combination {
 			p.WriteString16(_item)

@@ -142,7 +142,7 @@ func (p *NfcCardEmulationProxy) IsDefaultServiceForCategory(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcCardEmulation, MethodINfcCardEmulationIsDefaultServiceForCategory, TransactionINfcCardEmulationIsDefaultServiceForCategory)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationIsDefaultServiceForCategory)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcCardEmulation, MethodINfcCardEmulationIsDefaultServiceForCategory, _err)
 	}
@@ -218,7 +218,7 @@ func (p *NfcCardEmulationProxy) IsDefaultServiceForAid(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcCardEmulation, MethodINfcCardEmulationIsDefaultServiceForAid, TransactionINfcCardEmulationIsDefaultServiceForAid)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationIsDefaultServiceForAid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcCardEmulation, MethodINfcCardEmulationIsDefaultServiceForAid, _err)
 	}
@@ -294,7 +294,7 @@ func (p *NfcCardEmulationProxy) SetDefaultServiceForCategory(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcCardEmulation, MethodINfcCardEmulationSetDefaultServiceForCategory, TransactionINfcCardEmulationSetDefaultServiceForCategory)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationSetDefaultServiceForCategory)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcCardEmulation, MethodINfcCardEmulationSetDefaultServiceForCategory, _err)
 	}
@@ -365,7 +365,7 @@ func (p *NfcCardEmulationProxy) SetDefaultForNextTap(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcCardEmulation, MethodINfcCardEmulationSetDefaultForNextTap, TransactionINfcCardEmulationSetDefaultForNextTap)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationSetDefaultForNextTap)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcCardEmulation, MethodINfcCardEmulationSetDefaultForNextTap, _err)
 	}
@@ -441,7 +441,7 @@ func (p *NfcCardEmulationProxy) SetShouldDefaultToObserveModeForService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcCardEmulation, MethodINfcCardEmulationSetShouldDefaultToObserveModeForService, TransactionINfcCardEmulationSetShouldDefaultToObserveModeForService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationSetShouldDefaultToObserveModeForService)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcCardEmulation, MethodINfcCardEmulationSetShouldDefaultToObserveModeForService, _err)
 	}
@@ -523,7 +523,7 @@ func (p *NfcCardEmulationProxy) RegisterAidGroupForService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcCardEmulation, MethodINfcCardEmulationRegisterAidGroupForService, TransactionINfcCardEmulationRegisterAidGroupForService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationRegisterAidGroupForService)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcCardEmulation, MethodINfcCardEmulationRegisterAidGroupForService, _err)
 	}
@@ -604,7 +604,7 @@ func (p *NfcCardEmulationProxy) RegisterPollingLoopFilterForService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcCardEmulation, MethodINfcCardEmulationRegisterPollingLoopFilterForService, TransactionINfcCardEmulationRegisterPollingLoopFilterForService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationRegisterPollingLoopFilterForService)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcCardEmulation, MethodINfcCardEmulationRegisterPollingLoopFilterForService, _err)
 	}
@@ -680,7 +680,7 @@ func (p *NfcCardEmulationProxy) SetOffHostForService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcCardEmulation, MethodINfcCardEmulationSetOffHostForService, TransactionINfcCardEmulationSetOffHostForService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationSetOffHostForService)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcCardEmulation, MethodINfcCardEmulationSetOffHostForService, _err)
 	}
@@ -751,7 +751,7 @@ func (p *NfcCardEmulationProxy) UnsetOffHostForService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcCardEmulation, MethodINfcCardEmulationUnsetOffHostForService, TransactionINfcCardEmulationUnsetOffHostForService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationUnsetOffHostForService)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcCardEmulation, MethodINfcCardEmulationUnsetOffHostForService, _err)
 	}
@@ -827,7 +827,7 @@ func (p *NfcCardEmulationProxy) GetAidGroupForService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcCardEmulation, MethodINfcCardEmulationGetAidGroupForService, TransactionINfcCardEmulationGetAidGroupForService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationGetAidGroupForService)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcCardEmulation, MethodINfcCardEmulationGetAidGroupForService, _err)
 	}
@@ -908,7 +908,7 @@ func (p *NfcCardEmulationProxy) RemoveAidGroupForService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcCardEmulation, MethodINfcCardEmulationRemoveAidGroupForService, TransactionINfcCardEmulationRemoveAidGroupForService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationRemoveAidGroupForService)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcCardEmulation, MethodINfcCardEmulationRemoveAidGroupForService, _err)
 	}
@@ -977,7 +977,7 @@ func (p *NfcCardEmulationProxy) GetServices(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcCardEmulation, MethodINfcCardEmulationGetServices, TransactionINfcCardEmulationGetServices)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationGetServices)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcCardEmulation, MethodINfcCardEmulationGetServices, _err)
 	}
@@ -1066,7 +1066,7 @@ func (p *NfcCardEmulationProxy) SetPreferredService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcCardEmulation, MethodINfcCardEmulationSetPreferredService, TransactionINfcCardEmulationSetPreferredService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationSetPreferredService)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcCardEmulation, MethodINfcCardEmulationSetPreferredService, _err)
 	}
@@ -1110,7 +1110,7 @@ func (p *NfcCardEmulationProxy) UnsetPreferredService(
 	}()
 	_data.WriteInterfaceToken(DescriptorINfcCardEmulation)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcCardEmulation, MethodINfcCardEmulationUnsetPreferredService, TransactionINfcCardEmulationUnsetPreferredService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationUnsetPreferredService)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcCardEmulation, MethodINfcCardEmulationUnsetPreferredService, _err)
 	}
@@ -1154,7 +1154,7 @@ func (p *NfcCardEmulationProxy) SupportsAidPrefixRegistration(
 	}()
 	_data.WriteInterfaceToken(DescriptorINfcCardEmulation)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcCardEmulation, MethodINfcCardEmulationSupportsAidPrefixRegistration, TransactionINfcCardEmulationSupportsAidPrefixRegistration)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationSupportsAidPrefixRegistration)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcCardEmulation, MethodINfcCardEmulationSupportsAidPrefixRegistration, _err)
 	}
@@ -1218,7 +1218,7 @@ func (p *NfcCardEmulationProxy) GetPreferredPaymentService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcCardEmulation, MethodINfcCardEmulationGetPreferredPaymentService, TransactionINfcCardEmulationGetPreferredPaymentService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationGetPreferredPaymentService)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcCardEmulation, MethodINfcCardEmulationGetPreferredPaymentService, _err)
 	}
@@ -1304,7 +1304,7 @@ func (p *NfcCardEmulationProxy) SetServiceEnabledForCategoryOther(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcCardEmulation, MethodINfcCardEmulationSetServiceEnabledForCategoryOther, TransactionINfcCardEmulationSetServiceEnabledForCategoryOther)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationSetServiceEnabledForCategoryOther)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcCardEmulation, MethodINfcCardEmulationSetServiceEnabledForCategoryOther, _err)
 	}
@@ -1348,7 +1348,7 @@ func (p *NfcCardEmulationProxy) IsDefaultPaymentRegistered(
 	}()
 	_data.WriteInterfaceToken(DescriptorINfcCardEmulation)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcCardEmulation, MethodINfcCardEmulationIsDefaultPaymentRegistered, TransactionINfcCardEmulationIsDefaultPaymentRegistered)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationIsDefaultPaymentRegistered)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcCardEmulation, MethodINfcCardEmulationIsDefaultPaymentRegistered, _err)
 	}
@@ -1418,7 +1418,7 @@ func (p *NfcCardEmulationProxy) OverrideRoutingTable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcCardEmulation, MethodINfcCardEmulationOverrideRoutingTable, TransactionINfcCardEmulationOverrideRoutingTable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationOverrideRoutingTable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcCardEmulation, MethodINfcCardEmulationOverrideRoutingTable, _err)
 	}
@@ -1478,7 +1478,7 @@ func (p *NfcCardEmulationProxy) RecoverRoutingTable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcCardEmulation, MethodINfcCardEmulationRecoverRoutingTable, TransactionINfcCardEmulationRecoverRoutingTable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationRecoverRoutingTable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcCardEmulation, MethodINfcCardEmulationRecoverRoutingTable, _err)
 	}

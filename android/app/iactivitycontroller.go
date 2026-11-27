@@ -98,7 +98,7 @@ func (p *ActivityControllerProxy) ActivityStarting(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityController, MethodIActivityControllerActivityStarting, TransactionIActivityControllerActivityStarting)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityController, MethodIActivityControllerActivityStarting)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityController, MethodIActivityControllerActivityStarting, _err)
 	}
@@ -163,7 +163,7 @@ func (p *ActivityControllerProxy) ActivityResuming(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityController, MethodIActivityControllerActivityResuming, TransactionIActivityControllerActivityResuming)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityController, MethodIActivityControllerActivityResuming)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityController, MethodIActivityControllerActivityResuming, _err)
 	}
@@ -248,7 +248,7 @@ func (p *ActivityControllerProxy) AppCrashed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityController, MethodIActivityControllerAppCrashed, TransactionIActivityControllerAppCrashed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityController, MethodIActivityControllerAppCrashed)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityController, MethodIActivityControllerAppCrashed, _err)
 	}
@@ -318,7 +318,7 @@ func (p *ActivityControllerProxy) AppEarlyNotResponding(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityController, MethodIActivityControllerAppEarlyNotResponding, TransactionIActivityControllerAppEarlyNotResponding)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityController, MethodIActivityControllerAppEarlyNotResponding)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityController, MethodIActivityControllerAppEarlyNotResponding, _err)
 	}
@@ -388,7 +388,7 @@ func (p *ActivityControllerProxy) AppNotResponding(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityController, MethodIActivityControllerAppNotResponding, TransactionIActivityControllerAppNotResponding)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityController, MethodIActivityControllerAppNotResponding)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityController, MethodIActivityControllerAppNotResponding, _err)
 	}
@@ -448,7 +448,7 @@ func (p *ActivityControllerProxy) SystemNotResponding(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityController, MethodIActivityControllerSystemNotResponding, TransactionIActivityControllerSystemNotResponding)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityController, MethodIActivityControllerSystemNotResponding)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityController, MethodIActivityControllerSystemNotResponding, _err)
 	}

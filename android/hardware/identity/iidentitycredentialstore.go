@@ -80,7 +80,7 @@ func (p *IdentityCredentialStoreProxy) GetHardwareInformation(
 	}()
 	_data.WriteInterfaceToken(DescriptorIIdentityCredentialStore)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdentityCredentialStore, MethodIIdentityCredentialStoreGetHardwareInformation, TransactionIIdentityCredentialStoreGetHardwareInformation)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIIdentityCredentialStore, MethodIIdentityCredentialStoreGetHardwareInformation, TransactionIIdentityCredentialStoreGetHardwareInformation)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdentityCredentialStore, MethodIIdentityCredentialStoreGetHardwareInformation, _err)
 	}
@@ -154,7 +154,7 @@ func (p *IdentityCredentialStoreProxy) CreateCredential(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdentityCredentialStore, MethodIIdentityCredentialStoreCreateCredential, TransactionIIdentityCredentialStoreCreateCredential)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIIdentityCredentialStore, MethodIIdentityCredentialStoreCreateCredential, TransactionIIdentityCredentialStoreCreateCredential)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdentityCredentialStore, MethodIIdentityCredentialStoreCreateCredential, _err)
 	}
@@ -239,7 +239,7 @@ func (p *IdentityCredentialStoreProxy) GetCredential(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdentityCredentialStore, MethodIIdentityCredentialStoreGetCredential, TransactionIIdentityCredentialStoreGetCredential)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIIdentityCredentialStore, MethodIIdentityCredentialStoreGetCredential, TransactionIIdentityCredentialStoreGetCredential)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdentityCredentialStore, MethodIIdentityCredentialStoreGetCredential, _err)
 	}
@@ -311,7 +311,7 @@ func (p *IdentityCredentialStoreProxy) CreatePresentationSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdentityCredentialStore, MethodIIdentityCredentialStoreCreatePresentationSession, TransactionIIdentityCredentialStoreCreatePresentationSession)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIIdentityCredentialStore, MethodIIdentityCredentialStoreCreatePresentationSession, TransactionIIdentityCredentialStoreCreatePresentationSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdentityCredentialStore, MethodIIdentityCredentialStoreCreatePresentationSession, _err)
 	}
@@ -367,7 +367,7 @@ func (p *IdentityCredentialStoreProxy) GetRemotelyProvisionedComponent(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIIdentityCredentialStore)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdentityCredentialStore, MethodIIdentityCredentialStoreGetRemotelyProvisionedComponent, TransactionIIdentityCredentialStoreGetRemotelyProvisionedComponent)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIIdentityCredentialStore, MethodIIdentityCredentialStoreGetRemotelyProvisionedComponent, TransactionIIdentityCredentialStoreGetRemotelyProvisionedComponent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdentityCredentialStore, MethodIIdentityCredentialStoreGetRemotelyProvisionedComponent, _err)
 	}

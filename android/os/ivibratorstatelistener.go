@@ -67,7 +67,7 @@ func (p *VibratorStateListenerProxy) OnVibrating(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibratorStateListener, MethodIVibratorStateListenerOnVibrating, TransactionIVibratorStateListenerOnVibrating)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVibratorStateListener, MethodIVibratorStateListenerOnVibrating)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVibratorStateListener, MethodIVibratorStateListenerOnVibrating, _err)
 	}

@@ -171,7 +171,7 @@ func (p *AlarmManagerProxy) Set(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAlarmManager, MethodIAlarmManagerSet, TransactionIAlarmManagerSet)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAlarmManager, MethodIAlarmManagerSet)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAlarmManager, MethodIAlarmManagerSet, _err)
 	}
@@ -231,7 +231,7 @@ func (p *AlarmManagerProxy) SetTime(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAlarmManager, MethodIAlarmManagerSetTime, TransactionIAlarmManagerSetTime)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAlarmManager, MethodIAlarmManagerSetTime)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAlarmManager, MethodIAlarmManagerSetTime, _err)
 	}
@@ -291,7 +291,7 @@ func (p *AlarmManagerProxy) SetTimeZone(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAlarmManager, MethodIAlarmManagerSetTimeZone, TransactionIAlarmManagerSetTimeZone)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAlarmManager, MethodIAlarmManagerSetTimeZone)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAlarmManager, MethodIAlarmManagerSetTimeZone, _err)
 	}
@@ -365,7 +365,7 @@ func (p *AlarmManagerProxy) Remove(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAlarmManager, MethodIAlarmManagerRemove, TransactionIAlarmManagerRemove)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAlarmManager, MethodIAlarmManagerRemove)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAlarmManager, MethodIAlarmManagerRemove, _err)
 	}
@@ -425,7 +425,7 @@ func (p *AlarmManagerProxy) RemoveAll(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAlarmManager, MethodIAlarmManagerRemoveAll, TransactionIAlarmManagerRemoveAll)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAlarmManager, MethodIAlarmManagerRemoveAll)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAlarmManager, MethodIAlarmManagerRemoveAll, _err)
 	}
@@ -464,7 +464,7 @@ func (p *AlarmManagerProxy) GetNextWakeFromIdleTime(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAlarmManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAlarmManager, MethodIAlarmManagerGetNextWakeFromIdleTime, TransactionIAlarmManagerGetNextWakeFromIdleTime)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAlarmManager, MethodIAlarmManagerGetNextWakeFromIdleTime)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAlarmManager, MethodIAlarmManagerGetNextWakeFromIdleTime, _err)
 	}
@@ -524,7 +524,7 @@ func (p *AlarmManagerProxy) GetNextAlarmClock(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAlarmManager, MethodIAlarmManagerGetNextAlarmClock, TransactionIAlarmManagerGetNextAlarmClock)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAlarmManager, MethodIAlarmManagerGetNextAlarmClock)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAlarmManager, MethodIAlarmManagerGetNextAlarmClock, _err)
 	}
@@ -589,7 +589,7 @@ func (p *AlarmManagerProxy) CanScheduleExactAlarms(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAlarmManager, MethodIAlarmManagerCanScheduleExactAlarms, TransactionIAlarmManagerCanScheduleExactAlarms)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAlarmManager, MethodIAlarmManagerCanScheduleExactAlarms)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAlarmManager, MethodIAlarmManagerCanScheduleExactAlarms, _err)
 	}
@@ -654,7 +654,7 @@ func (p *AlarmManagerProxy) HasScheduleExactAlarm(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAlarmManager, MethodIAlarmManagerHasScheduleExactAlarm, TransactionIAlarmManagerHasScheduleExactAlarm)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAlarmManager, MethodIAlarmManagerHasScheduleExactAlarm)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAlarmManager, MethodIAlarmManagerHasScheduleExactAlarm, _err)
 	}
@@ -698,7 +698,7 @@ func (p *AlarmManagerProxy) GetConfigVersion(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAlarmManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAlarmManager, MethodIAlarmManagerGetConfigVersion, TransactionIAlarmManagerGetConfigVersion)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAlarmManager, MethodIAlarmManagerGetConfigVersion)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAlarmManager, MethodIAlarmManagerGetConfigVersion, _err)
 	}

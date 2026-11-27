@@ -72,7 +72,9 @@ func (p *RemoteAnimationRunnerProxy) OnAnimationStart(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(transit)
-		{
+		if apps == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(apps)))
 			for _, _item := range apps {
 				_data.WriteInt32(1)
@@ -81,7 +83,9 @@ func (p *RemoteAnimationRunnerProxy) OnAnimationStart(
 				}
 			}
 		}
-		{
+		if wallpapers == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(wallpapers)))
 			for _, _item := range wallpapers {
 				_data.WriteInt32(1)
@@ -90,7 +94,9 @@ func (p *RemoteAnimationRunnerProxy) OnAnimationStart(
 				}
 			}
 		}
-		{
+		if nonApps == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(nonApps)))
 			for _, _item := range nonApps {
 				_data.WriteInt32(1)
@@ -109,7 +115,9 @@ func (p *RemoteAnimationRunnerProxy) OnAnimationStart(
 			case 0:
 				_data.WriteInt32(transit)
 			case 1:
-				{
+				if apps == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(apps)))
 					for _, _item := range apps {
 						_data.WriteInt32(1)
@@ -119,7 +127,9 @@ func (p *RemoteAnimationRunnerProxy) OnAnimationStart(
 					}
 				}
 			case 2:
-				{
+				if wallpapers == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(wallpapers)))
 					for _, _item := range wallpapers {
 						_data.WriteInt32(1)
@@ -129,7 +139,9 @@ func (p *RemoteAnimationRunnerProxy) OnAnimationStart(
 					}
 				}
 			case 3:
-				{
+				if nonApps == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(nonApps)))
 					for _, _item := range nonApps {
 						_data.WriteInt32(1)
@@ -146,7 +158,7 @@ func (p *RemoteAnimationRunnerProxy) OnAnimationStart(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteAnimationRunner, MethodIRemoteAnimationRunnerOnAnimationStart, TransactionIRemoteAnimationRunnerOnAnimationStart)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteAnimationRunner, MethodIRemoteAnimationRunnerOnAnimationStart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteAnimationRunner, MethodIRemoteAnimationRunnerOnAnimationStart, _err)
 	}
@@ -174,7 +186,7 @@ func (p *RemoteAnimationRunnerProxy) OnAnimationCancelled(
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteAnimationRunner)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteAnimationRunner, MethodIRemoteAnimationRunnerOnAnimationCancelled, TransactionIRemoteAnimationRunnerOnAnimationCancelled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteAnimationRunner, MethodIRemoteAnimationRunnerOnAnimationCancelled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteAnimationRunner, MethodIRemoteAnimationRunnerOnAnimationCancelled, _err)
 	}

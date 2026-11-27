@@ -104,7 +104,7 @@ func (p *NfcFCardEmulationProxy) GetSystemCodeForService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcFCardEmulation, MethodINfcFCardEmulationGetSystemCodeForService, TransactionINfcFCardEmulationGetSystemCodeForService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcFCardEmulation, MethodINfcFCardEmulationGetSystemCodeForService)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcFCardEmulation, MethodINfcFCardEmulationGetSystemCodeForService, _err)
 	}
@@ -180,7 +180,7 @@ func (p *NfcFCardEmulationProxy) RegisterSystemCodeForService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcFCardEmulation, MethodINfcFCardEmulationRegisterSystemCodeForService, TransactionINfcFCardEmulationRegisterSystemCodeForService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcFCardEmulation, MethodINfcFCardEmulationRegisterSystemCodeForService)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcFCardEmulation, MethodINfcFCardEmulationRegisterSystemCodeForService, _err)
 	}
@@ -251,7 +251,7 @@ func (p *NfcFCardEmulationProxy) RemoveSystemCodeForService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcFCardEmulation, MethodINfcFCardEmulationRemoveSystemCodeForService, TransactionINfcFCardEmulationRemoveSystemCodeForService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcFCardEmulation, MethodINfcFCardEmulationRemoveSystemCodeForService)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcFCardEmulation, MethodINfcFCardEmulationRemoveSystemCodeForService, _err)
 	}
@@ -322,7 +322,7 @@ func (p *NfcFCardEmulationProxy) GetNfcid2ForService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcFCardEmulation, MethodINfcFCardEmulationGetNfcid2ForService, TransactionINfcFCardEmulationGetNfcid2ForService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcFCardEmulation, MethodINfcFCardEmulationGetNfcid2ForService)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcFCardEmulation, MethodINfcFCardEmulationGetNfcid2ForService, _err)
 	}
@@ -398,7 +398,7 @@ func (p *NfcFCardEmulationProxy) SetNfcid2ForService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcFCardEmulation, MethodINfcFCardEmulationSetNfcid2ForService, TransactionINfcFCardEmulationSetNfcid2ForService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcFCardEmulation, MethodINfcFCardEmulationSetNfcid2ForService)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcFCardEmulation, MethodINfcFCardEmulationSetNfcid2ForService, _err)
 	}
@@ -464,7 +464,7 @@ func (p *NfcFCardEmulationProxy) EnableNfcFForegroundService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcFCardEmulation, MethodINfcFCardEmulationEnableNfcFForegroundService, TransactionINfcFCardEmulationEnableNfcFForegroundService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcFCardEmulation, MethodINfcFCardEmulationEnableNfcFForegroundService)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcFCardEmulation, MethodINfcFCardEmulationEnableNfcFForegroundService, _err)
 	}
@@ -508,7 +508,7 @@ func (p *NfcFCardEmulationProxy) DisableNfcFForegroundService(
 	}()
 	_data.WriteInterfaceToken(DescriptorINfcFCardEmulation)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcFCardEmulation, MethodINfcFCardEmulationDisableNfcFForegroundService, TransactionINfcFCardEmulationDisableNfcFForegroundService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcFCardEmulation, MethodINfcFCardEmulationDisableNfcFForegroundService)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcFCardEmulation, MethodINfcFCardEmulationDisableNfcFForegroundService, _err)
 	}
@@ -572,7 +572,7 @@ func (p *NfcFCardEmulationProxy) GetNfcFServices(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcFCardEmulation, MethodINfcFCardEmulationGetNfcFServices, TransactionINfcFCardEmulationGetNfcFServices)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcFCardEmulation, MethodINfcFCardEmulationGetNfcFServices)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcFCardEmulation, MethodINfcFCardEmulationGetNfcFServices, _err)
 	}
@@ -639,7 +639,7 @@ func (p *NfcFCardEmulationProxy) GetMaxNumOfRegisterableSystemCodes(
 	}()
 	_data.WriteInterfaceToken(DescriptorINfcFCardEmulation)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcFCardEmulation, MethodINfcFCardEmulationGetMaxNumOfRegisterableSystemCodes, TransactionINfcFCardEmulationGetMaxNumOfRegisterableSystemCodes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcFCardEmulation, MethodINfcFCardEmulationGetMaxNumOfRegisterableSystemCodes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcFCardEmulation, MethodINfcFCardEmulationGetMaxNumOfRegisterableSystemCodes, _err)
 	}

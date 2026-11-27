@@ -63,7 +63,7 @@ func (p *GpsGeofenceHardwareProxy) IsHardwareGeofenceSupported(
 	}()
 	_data.WriteInterfaceToken(DescriptorIGpsGeofenceHardware)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGpsGeofenceHardware, MethodIGpsGeofenceHardwareIsHardwareGeofenceSupported, TransactionIGpsGeofenceHardwareIsHardwareGeofenceSupported)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGpsGeofenceHardware, MethodIGpsGeofenceHardwareIsHardwareGeofenceSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGpsGeofenceHardware, MethodIGpsGeofenceHardwareIsHardwareGeofenceSupported, _err)
 	}
@@ -158,7 +158,7 @@ func (p *GpsGeofenceHardwareProxy) AddCircularHardwareGeofence(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGpsGeofenceHardware, MethodIGpsGeofenceHardwareAddCircularHardwareGeofence, TransactionIGpsGeofenceHardwareAddCircularHardwareGeofence)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGpsGeofenceHardware, MethodIGpsGeofenceHardwareAddCircularHardwareGeofence)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGpsGeofenceHardware, MethodIGpsGeofenceHardwareAddCircularHardwareGeofence, _err)
 	}
@@ -218,7 +218,7 @@ func (p *GpsGeofenceHardwareProxy) RemoveHardwareGeofence(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGpsGeofenceHardware, MethodIGpsGeofenceHardwareRemoveHardwareGeofence, TransactionIGpsGeofenceHardwareRemoveHardwareGeofence)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGpsGeofenceHardware, MethodIGpsGeofenceHardwareRemoveHardwareGeofence)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGpsGeofenceHardware, MethodIGpsGeofenceHardwareRemoveHardwareGeofence, _err)
 	}
@@ -278,7 +278,7 @@ func (p *GpsGeofenceHardwareProxy) PauseHardwareGeofence(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGpsGeofenceHardware, MethodIGpsGeofenceHardwarePauseHardwareGeofence, TransactionIGpsGeofenceHardwarePauseHardwareGeofence)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGpsGeofenceHardware, MethodIGpsGeofenceHardwarePauseHardwareGeofence)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGpsGeofenceHardware, MethodIGpsGeofenceHardwarePauseHardwareGeofence, _err)
 	}
@@ -343,7 +343,7 @@ func (p *GpsGeofenceHardwareProxy) ResumeHardwareGeofence(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGpsGeofenceHardware, MethodIGpsGeofenceHardwareResumeHardwareGeofence, TransactionIGpsGeofenceHardwareResumeHardwareGeofence)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGpsGeofenceHardware, MethodIGpsGeofenceHardwareResumeHardwareGeofence)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGpsGeofenceHardware, MethodIGpsGeofenceHardwareResumeHardwareGeofence, _err)
 	}

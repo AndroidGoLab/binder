@@ -90,7 +90,7 @@ func (p *AppHibernationServiceProxy) IsHibernatingForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppHibernationService, MethodIAppHibernationServiceIsHibernatingForUser, TransactionIAppHibernationServiceIsHibernatingForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppHibernationService, MethodIAppHibernationServiceIsHibernatingForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppHibernationService, MethodIAppHibernationServiceIsHibernatingForUser, _err)
 	}
@@ -160,7 +160,7 @@ func (p *AppHibernationServiceProxy) SetHibernatingForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppHibernationService, MethodIAppHibernationServiceSetHibernatingForUser, TransactionIAppHibernationServiceSetHibernatingForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppHibernationService, MethodIAppHibernationServiceSetHibernatingForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppHibernationService, MethodIAppHibernationServiceSetHibernatingForUser, _err)
 	}
@@ -215,7 +215,7 @@ func (p *AppHibernationServiceProxy) IsHibernatingGlobally(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppHibernationService, MethodIAppHibernationServiceIsHibernatingGlobally, TransactionIAppHibernationServiceIsHibernatingGlobally)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppHibernationService, MethodIAppHibernationServiceIsHibernatingGlobally)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppHibernationService, MethodIAppHibernationServiceIsHibernatingGlobally, _err)
 	}
@@ -280,7 +280,7 @@ func (p *AppHibernationServiceProxy) SetHibernatingGlobally(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppHibernationService, MethodIAppHibernationServiceSetHibernatingGlobally, TransactionIAppHibernationServiceSetHibernatingGlobally)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppHibernationService, MethodIAppHibernationServiceSetHibernatingGlobally)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppHibernationService, MethodIAppHibernationServiceSetHibernatingGlobally, _err)
 	}
@@ -335,7 +335,7 @@ func (p *AppHibernationServiceProxy) GetHibernatingPackagesForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppHibernationService, MethodIAppHibernationServiceGetHibernatingPackagesForUser, TransactionIAppHibernationServiceGetHibernatingPackagesForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppHibernationService, MethodIAppHibernationServiceGetHibernatingPackagesForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppHibernationService, MethodIAppHibernationServiceGetHibernatingPackagesForUser, _err)
 	}
@@ -399,7 +399,9 @@ func (p *AppHibernationServiceProxy) GetHibernationStatsForUser(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if packageNames == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -411,7 +413,9 @@ func (p *AppHibernationServiceProxy) GetHibernationStatsForUser(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if packageNames == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -423,7 +427,7 @@ func (p *AppHibernationServiceProxy) GetHibernationStatsForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppHibernationService, MethodIAppHibernationServiceGetHibernationStatsForUser, TransactionIAppHibernationServiceGetHibernationStatsForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppHibernationService, MethodIAppHibernationServiceGetHibernationStatsForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppHibernationService, MethodIAppHibernationServiceGetHibernationStatsForUser, _err)
 	}
@@ -486,7 +490,7 @@ func (p *AppHibernationServiceProxy) IsOatArtifactDeletionEnabled(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAppHibernationService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppHibernationService, MethodIAppHibernationServiceIsOatArtifactDeletionEnabled, TransactionIAppHibernationServiceIsOatArtifactDeletionEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppHibernationService, MethodIAppHibernationServiceIsOatArtifactDeletionEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppHibernationService, MethodIAppHibernationServiceIsOatArtifactDeletionEnabled, _err)
 	}

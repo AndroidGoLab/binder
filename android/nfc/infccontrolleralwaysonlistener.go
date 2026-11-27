@@ -67,7 +67,7 @@ func (p *NfcControllerAlwaysOnListenerProxy) OnControllerAlwaysOnChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcControllerAlwaysOnListener, MethodINfcControllerAlwaysOnListenerOnControllerAlwaysOnChanged, TransactionINfcControllerAlwaysOnListenerOnControllerAlwaysOnChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcControllerAlwaysOnListener, MethodINfcControllerAlwaysOnListenerOnControllerAlwaysOnChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfcControllerAlwaysOnListener, MethodINfcControllerAlwaysOnListenerOnControllerAlwaysOnChanged, _err)
 	}

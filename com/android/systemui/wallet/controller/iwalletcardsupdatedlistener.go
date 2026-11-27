@@ -61,7 +61,9 @@ func (p *WalletCardsUpdatedListenerProxy) RegisterNewWalletCards(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if cards == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(cards)))
 			for _, _item := range cards {
 				_data.WriteInt32(1)
@@ -75,7 +77,9 @@ func (p *WalletCardsUpdatedListenerProxy) RegisterNewWalletCards(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if cards == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(cards)))
 					for _, _item := range cards {
 						_data.WriteInt32(1)
@@ -88,7 +92,7 @@ func (p *WalletCardsUpdatedListenerProxy) RegisterNewWalletCards(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWalletCardsUpdatedListener, MethodIWalletCardsUpdatedListenerRegisterNewWalletCards, TransactionIWalletCardsUpdatedListenerRegisterNewWalletCards)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWalletCardsUpdatedListener, MethodIWalletCardsUpdatedListenerRegisterNewWalletCards)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWalletCardsUpdatedListener, MethodIWalletCardsUpdatedListenerRegisterNewWalletCards, _err)
 	}

@@ -73,7 +73,7 @@ func (p *FeatureFlagsCallbackProxy) OnFlagChange(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFeatureFlagsCallback, MethodIFeatureFlagsCallbackOnFlagChange, TransactionIFeatureFlagsCallbackOnFlagChange)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFeatureFlagsCallback, MethodIFeatureFlagsCallbackOnFlagChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFeatureFlagsCallback, MethodIFeatureFlagsCallbackOnFlagChange, _err)
 	}

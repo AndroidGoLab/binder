@@ -128,7 +128,7 @@ func (p *AdvancedExtenderImplProxy) IsExtensionAvailable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplIsExtensionAvailable, TransactionIAdvancedExtenderImplIsExtensionAvailable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplIsExtensionAvailable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplIsExtensionAvailable, _err)
 	}
@@ -215,7 +215,7 @@ func (p *AdvancedExtenderImplProxy) Init(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplInit, TransactionIAdvancedExtenderImplInit)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplInit)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplInit, _err)
 	}
@@ -286,7 +286,7 @@ func (p *AdvancedExtenderImplProxy) GetEstimatedCaptureLatencyRange(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetEstimatedCaptureLatencyRange, TransactionIAdvancedExtenderImplGetEstimatedCaptureLatencyRange)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetEstimatedCaptureLatencyRange)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetEstimatedCaptureLatencyRange, _err)
 	}
@@ -351,7 +351,7 @@ func (p *AdvancedExtenderImplProxy) GetSupportedPreviewOutputResolutions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetSupportedPreviewOutputResolutions, TransactionIAdvancedExtenderImplGetSupportedPreviewOutputResolutions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetSupportedPreviewOutputResolutions)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetSupportedPreviewOutputResolutions, _err)
 	}
@@ -429,7 +429,7 @@ func (p *AdvancedExtenderImplProxy) GetSupportedCaptureOutputResolutions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetSupportedCaptureOutputResolutions, TransactionIAdvancedExtenderImplGetSupportedCaptureOutputResolutions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetSupportedCaptureOutputResolutions)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetSupportedCaptureOutputResolutions, _err)
 	}
@@ -513,7 +513,7 @@ func (p *AdvancedExtenderImplProxy) GetSupportedPostviewResolutions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetSupportedPostviewResolutions, TransactionIAdvancedExtenderImplGetSupportedPostviewResolutions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetSupportedPostviewResolutions)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetSupportedPostviewResolutions, _err)
 	}
@@ -579,7 +579,7 @@ func (p *AdvancedExtenderImplProxy) GetSessionProcessor(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAdvancedExtenderImpl)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetSessionProcessor, TransactionIAdvancedExtenderImplGetSessionProcessor)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetSessionProcessor)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetSessionProcessor, _err)
 	}
@@ -647,7 +647,7 @@ func (p *AdvancedExtenderImplProxy) GetAvailableCaptureRequestKeys(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetAvailableCaptureRequestKeys, TransactionIAdvancedExtenderImplGetAvailableCaptureRequestKeys)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetAvailableCaptureRequestKeys)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetAvailableCaptureRequestKeys, _err)
 	}
@@ -712,7 +712,7 @@ func (p *AdvancedExtenderImplProxy) GetAvailableCaptureResultKeys(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetAvailableCaptureResultKeys, TransactionIAdvancedExtenderImplGetAvailableCaptureResultKeys)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetAvailableCaptureResultKeys)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetAvailableCaptureResultKeys, _err)
 	}
@@ -761,7 +761,7 @@ func (p *AdvancedExtenderImplProxy) IsCaptureProcessProgressAvailable(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdvancedExtenderImpl)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplIsCaptureProcessProgressAvailable, TransactionIAdvancedExtenderImplIsCaptureProcessProgressAvailable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplIsCaptureProcessProgressAvailable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplIsCaptureProcessProgressAvailable, _err)
 	}
@@ -805,7 +805,7 @@ func (p *AdvancedExtenderImplProxy) IsPostviewAvailable(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdvancedExtenderImpl)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplIsPostviewAvailable, TransactionIAdvancedExtenderImplIsPostviewAvailable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplIsPostviewAvailable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplIsPostviewAvailable, _err)
 	}
@@ -865,7 +865,7 @@ func (p *AdvancedExtenderImplProxy) GetAvailableCharacteristicsKeyValues(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetAvailableCharacteristicsKeyValues, TransactionIAdvancedExtenderImplGetAvailableCharacteristicsKeyValues)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetAvailableCharacteristicsKeyValues)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetAvailableCharacteristicsKeyValues, _err)
 	}

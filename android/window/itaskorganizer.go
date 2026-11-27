@@ -103,7 +103,7 @@ func (p *TaskOrganizerProxy) AddStartingWindow(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskOrganizer, MethodITaskOrganizerAddStartingWindow, TransactionITaskOrganizerAddStartingWindow)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskOrganizer, MethodITaskOrganizerAddStartingWindow)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskOrganizer, MethodITaskOrganizerAddStartingWindow, _err)
 	}
@@ -153,7 +153,7 @@ func (p *TaskOrganizerProxy) RemoveStartingWindow(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskOrganizer, MethodITaskOrganizerRemoveStartingWindow, TransactionITaskOrganizerRemoveStartingWindow)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskOrganizer, MethodITaskOrganizerRemoveStartingWindow)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskOrganizer, MethodITaskOrganizerRemoveStartingWindow, _err)
 	}
@@ -197,7 +197,7 @@ func (p *TaskOrganizerProxy) CopySplashScreenView(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskOrganizer, MethodITaskOrganizerCopySplashScreenView, TransactionITaskOrganizerCopySplashScreenView)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskOrganizer, MethodITaskOrganizerCopySplashScreenView)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskOrganizer, MethodITaskOrganizerCopySplashScreenView, _err)
 	}
@@ -241,7 +241,7 @@ func (p *TaskOrganizerProxy) OnAppSplashScreenViewRemoved(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskOrganizer, MethodITaskOrganizerOnAppSplashScreenViewRemoved, TransactionITaskOrganizerOnAppSplashScreenViewRemoved)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskOrganizer, MethodITaskOrganizerOnAppSplashScreenViewRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskOrganizer, MethodITaskOrganizerOnAppSplashScreenViewRemoved, _err)
 	}
@@ -302,7 +302,7 @@ func (p *TaskOrganizerProxy) OnTaskAppeared(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskOrganizer, MethodITaskOrganizerOnTaskAppeared, TransactionITaskOrganizerOnTaskAppeared)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskOrganizer, MethodITaskOrganizerOnTaskAppeared)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskOrganizer, MethodITaskOrganizerOnTaskAppeared, _err)
 	}
@@ -352,7 +352,7 @@ func (p *TaskOrganizerProxy) OnTaskVanished(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskOrganizer, MethodITaskOrganizerOnTaskVanished, TransactionITaskOrganizerOnTaskVanished)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskOrganizer, MethodITaskOrganizerOnTaskVanished)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskOrganizer, MethodITaskOrganizerOnTaskVanished, _err)
 	}
@@ -402,7 +402,7 @@ func (p *TaskOrganizerProxy) OnTaskInfoChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskOrganizer, MethodITaskOrganizerOnTaskInfoChanged, TransactionITaskOrganizerOnTaskInfoChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskOrganizer, MethodITaskOrganizerOnTaskInfoChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskOrganizer, MethodITaskOrganizerOnTaskInfoChanged, _err)
 	}
@@ -452,7 +452,7 @@ func (p *TaskOrganizerProxy) OnBackPressedOnTaskRoot(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskOrganizer, MethodITaskOrganizerOnBackPressedOnTaskRoot, TransactionITaskOrganizerOnBackPressedOnTaskRoot)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskOrganizer, MethodITaskOrganizerOnBackPressedOnTaskRoot)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskOrganizer, MethodITaskOrganizerOnBackPressedOnTaskRoot, _err)
 	}
@@ -496,7 +496,7 @@ func (p *TaskOrganizerProxy) OnImeDrawnOnTask(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskOrganizer, MethodITaskOrganizerOnImeDrawnOnTask, TransactionITaskOrganizerOnImeDrawnOnTask)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskOrganizer, MethodITaskOrganizerOnImeDrawnOnTask)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskOrganizer, MethodITaskOrganizerOnImeDrawnOnTask, _err)
 	}

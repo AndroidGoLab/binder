@@ -84,7 +84,7 @@ func (p *TransportSelectorCallbackProxy) OnCreated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITransportSelectorCallback, MethodITransportSelectorCallbackOnCreated, TransactionITransportSelectorCallbackOnCreated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITransportSelectorCallback, MethodITransportSelectorCallbackOnCreated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITransportSelectorCallback, MethodITransportSelectorCallbackOnCreated, _err)
 	}
@@ -128,7 +128,7 @@ func (p *TransportSelectorCallbackProxy) OnWlanSelected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITransportSelectorCallback, MethodITransportSelectorCallbackOnWlanSelected, TransactionITransportSelectorCallbackOnWlanSelected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITransportSelectorCallback, MethodITransportSelectorCallbackOnWlanSelected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITransportSelectorCallback, MethodITransportSelectorCallbackOnWlanSelected, _err)
 	}
@@ -180,7 +180,7 @@ func (p *TransportSelectorCallbackProxy) OnWwanSelectedAsync(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITransportSelectorCallback, MethodITransportSelectorCallbackOnWwanSelectedAsync, TransactionITransportSelectorCallbackOnWwanSelectedAsync)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITransportSelectorCallback, MethodITransportSelectorCallbackOnWwanSelectedAsync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITransportSelectorCallback, MethodITransportSelectorCallbackOnWwanSelectedAsync, _err)
 	}
@@ -224,7 +224,7 @@ func (p *TransportSelectorCallbackProxy) OnSelectionTerminated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITransportSelectorCallback, MethodITransportSelectorCallbackOnSelectionTerminated, TransactionITransportSelectorCallbackOnSelectionTerminated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITransportSelectorCallback, MethodITransportSelectorCallbackOnSelectionTerminated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITransportSelectorCallback, MethodITransportSelectorCallbackOnSelectionTerminated, _err)
 	}

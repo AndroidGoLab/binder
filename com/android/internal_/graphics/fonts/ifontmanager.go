@@ -56,7 +56,7 @@ func (p *FontManagerProxy) GetFontConfig(
 	}()
 	_data.WriteInterfaceToken(DescriptorIFontManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFontManager, MethodIFontManagerGetFontConfig, TransactionIFontManagerGetFontConfig)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFontManager, MethodIFontManagerGetFontConfig)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFontManager, MethodIFontManagerGetFontConfig, _err)
 	}
@@ -112,7 +112,9 @@ func (p *FontManagerProxy) UpdateFontFamily(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if request == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(request)))
 			for _, _item := range request {
 				_data.WriteInt32(1)
@@ -127,7 +129,9 @@ func (p *FontManagerProxy) UpdateFontFamily(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if request == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(request)))
 					for _, _item := range request {
 						_data.WriteInt32(1)
@@ -142,7 +146,7 @@ func (p *FontManagerProxy) UpdateFontFamily(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFontManager, MethodIFontManagerUpdateFontFamily, TransactionIFontManagerUpdateFontFamily)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFontManager, MethodIFontManagerUpdateFontFamily)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFontManager, MethodIFontManagerUpdateFontFamily, _err)
 	}

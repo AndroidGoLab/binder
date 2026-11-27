@@ -58,13 +58,17 @@ func (p *UidFrozenStateChangedCallbackProxy) OnUidFrozenStateChanged(
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if uids == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(uids)))
 			for _, _item := range uids {
 				_data.WriteInt32(_item)
 			}
 		}
-		{
+		if frozenStates == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(frozenStates)))
 			for _, _item := range frozenStates {
 				_data.WriteInt32(_item)
@@ -75,14 +79,18 @@ func (p *UidFrozenStateChangedCallbackProxy) OnUidFrozenStateChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if uids == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(uids)))
 					for _, _item := range uids {
 						_data.WriteInt32(_item)
 					}
 				}
 			case 1:
-				{
+				if frozenStates == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(frozenStates)))
 					for _, _item := range frozenStates {
 						_data.WriteInt32(_item)
@@ -92,7 +100,7 @@ func (p *UidFrozenStateChangedCallbackProxy) OnUidFrozenStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUidFrozenStateChangedCallback, MethodIUidFrozenStateChangedCallbackOnUidFrozenStateChanged, TransactionIUidFrozenStateChangedCallbackOnUidFrozenStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUidFrozenStateChangedCallback, MethodIUidFrozenStateChangedCallbackOnUidFrozenStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUidFrozenStateChangedCallback, MethodIUidFrozenStateChangedCallbackOnUidFrozenStateChanged, _err)
 	}

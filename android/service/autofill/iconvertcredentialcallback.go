@@ -76,7 +76,7 @@ func (p *ConvertCredentialCallbackProxy) OnSuccess(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConvertCredentialCallback, MethodIConvertCredentialCallbackOnSuccess, TransactionIConvertCredentialCallbackOnSuccess)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConvertCredentialCallback, MethodIConvertCredentialCallbackOnSuccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConvertCredentialCallback, MethodIConvertCredentialCallbackOnSuccess, _err)
 	}
@@ -124,7 +124,7 @@ func (p *ConvertCredentialCallbackProxy) OnFailure(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConvertCredentialCallback, MethodIConvertCredentialCallbackOnFailure, TransactionIConvertCredentialCallbackOnFailure)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConvertCredentialCallback, MethodIConvertCredentialCallbackOnFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConvertCredentialCallback, MethodIConvertCredentialCallbackOnFailure, _err)
 	}

@@ -78,7 +78,7 @@ func (p *BinderProxyCountingServiceProxy) RegisterCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBinderProxyCountingService, MethodIBinderProxyCountingServiceRegisterCallback, TransactionIBinderProxyCountingServiceRegisterCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBinderProxyCountingService, MethodIBinderProxyCountingServiceRegisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBinderProxyCountingService, MethodIBinderProxyCountingServiceRegisterCallback, _err)
 	}
@@ -146,7 +146,7 @@ func (p *BinderProxyCountingServiceProxy) UnregisterCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBinderProxyCountingService, MethodIBinderProxyCountingServiceUnregisterCallback, TransactionIBinderProxyCountingServiceUnregisterCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBinderProxyCountingService, MethodIBinderProxyCountingServiceUnregisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBinderProxyCountingService, MethodIBinderProxyCountingServiceUnregisterCallback, _err)
 	}

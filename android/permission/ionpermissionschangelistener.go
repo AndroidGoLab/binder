@@ -72,7 +72,7 @@ func (p *OnPermissionsChangeListenerProxy) OnPermissionsChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnPermissionsChangeListener, MethodIOnPermissionsChangeListenerOnPermissionsChanged, TransactionIOnPermissionsChangeListenerOnPermissionsChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnPermissionsChangeListener, MethodIOnPermissionsChangeListenerOnPermissionsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnPermissionsChangeListener, MethodIOnPermissionsChangeListenerOnPermissionsChanged, _err)
 	}

@@ -154,7 +154,7 @@ func (p *CrossProfileAppsProxy) StartActivityAsUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICrossProfileApps, MethodICrossProfileAppsStartActivityAsUser, TransactionICrossProfileAppsStartActivityAsUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsStartActivityAsUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICrossProfileApps, MethodICrossProfileAppsStartActivityAsUser, _err)
 	}
@@ -266,7 +266,7 @@ func (p *CrossProfileAppsProxy) StartActivityAsUserByIntent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICrossProfileApps, MethodICrossProfileAppsStartActivityAsUserByIntent, TransactionICrossProfileAppsStartActivityAsUserByIntent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsStartActivityAsUserByIntent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICrossProfileApps, MethodICrossProfileAppsStartActivityAsUserByIntent, _err)
 	}
@@ -326,7 +326,7 @@ func (p *CrossProfileAppsProxy) GetTargetUserProfiles(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICrossProfileApps, MethodICrossProfileAppsGetTargetUserProfiles, TransactionICrossProfileAppsGetTargetUserProfiles)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsGetTargetUserProfiles)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICrossProfileApps, MethodICrossProfileAppsGetTargetUserProfiles, _err)
 	}
@@ -404,7 +404,7 @@ func (p *CrossProfileAppsProxy) CanInteractAcrossProfiles(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICrossProfileApps, MethodICrossProfileAppsCanInteractAcrossProfiles, TransactionICrossProfileAppsCanInteractAcrossProfiles)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsCanInteractAcrossProfiles)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICrossProfileApps, MethodICrossProfileAppsCanInteractAcrossProfiles, _err)
 	}
@@ -464,7 +464,7 @@ func (p *CrossProfileAppsProxy) CanRequestInteractAcrossProfiles(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICrossProfileApps, MethodICrossProfileAppsCanRequestInteractAcrossProfiles, TransactionICrossProfileAppsCanRequestInteractAcrossProfiles)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsCanRequestInteractAcrossProfiles)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICrossProfileApps, MethodICrossProfileAppsCanRequestInteractAcrossProfiles, _err)
 	}
@@ -534,7 +534,7 @@ func (p *CrossProfileAppsProxy) SetInteractAcrossProfilesAppOp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICrossProfileApps, MethodICrossProfileAppsSetInteractAcrossProfilesAppOp, TransactionICrossProfileAppsSetInteractAcrossProfilesAppOp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsSetInteractAcrossProfilesAppOp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICrossProfileApps, MethodICrossProfileAppsSetInteractAcrossProfilesAppOp, _err)
 	}
@@ -594,7 +594,7 @@ func (p *CrossProfileAppsProxy) CanConfigureInteractAcrossProfiles(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICrossProfileApps, MethodICrossProfileAppsCanConfigureInteractAcrossProfiles, TransactionICrossProfileAppsCanConfigureInteractAcrossProfiles)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsCanConfigureInteractAcrossProfiles)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICrossProfileApps, MethodICrossProfileAppsCanConfigureInteractAcrossProfiles, _err)
 	}
@@ -659,7 +659,7 @@ func (p *CrossProfileAppsProxy) CanUserAttemptToConfigureInteractAcrossProfiles(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICrossProfileApps, MethodICrossProfileAppsCanUserAttemptToConfigureInteractAcrossProfiles, TransactionICrossProfileAppsCanUserAttemptToConfigureInteractAcrossProfiles)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsCanUserAttemptToConfigureInteractAcrossProfiles)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICrossProfileApps, MethodICrossProfileAppsCanUserAttemptToConfigureInteractAcrossProfiles, _err)
 	}
@@ -711,7 +711,9 @@ func (p *CrossProfileAppsProxy) ResetInteractAcrossProfilesAppOps(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
-		{
+		if packageNames == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -724,7 +726,9 @@ func (p *CrossProfileAppsProxy) ResetInteractAcrossProfilesAppOps(
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			case 1:
-				{
+				if packageNames == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -734,7 +738,7 @@ func (p *CrossProfileAppsProxy) ResetInteractAcrossProfilesAppOps(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICrossProfileApps, MethodICrossProfileAppsResetInteractAcrossProfilesAppOps, TransactionICrossProfileAppsResetInteractAcrossProfilesAppOps)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsResetInteractAcrossProfilesAppOps)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICrossProfileApps, MethodICrossProfileAppsResetInteractAcrossProfilesAppOps, _err)
 	}
@@ -789,7 +793,7 @@ func (p *CrossProfileAppsProxy) ClearInteractAcrossProfilesAppOps(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICrossProfileApps, MethodICrossProfileAppsClearInteractAcrossProfilesAppOps, TransactionICrossProfileAppsClearInteractAcrossProfilesAppOps)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsClearInteractAcrossProfilesAppOps)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICrossProfileApps, MethodICrossProfileAppsClearInteractAcrossProfilesAppOps, _err)
 	}

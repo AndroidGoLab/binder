@@ -78,7 +78,7 @@ func (p *WindowFocusObserverProxy) FocusGained(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowFocusObserver, MethodIWindowFocusObserverFocusGained, TransactionIWindowFocusObserverFocusGained)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowFocusObserver, MethodIWindowFocusObserverFocusGained)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowFocusObserver, MethodIWindowFocusObserverFocusGained, _err)
 	}
@@ -130,7 +130,7 @@ func (p *WindowFocusObserverProxy) FocusLost(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowFocusObserver, MethodIWindowFocusObserverFocusLost, TransactionIWindowFocusObserverFocusLost)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowFocusObserver, MethodIWindowFocusObserverFocusLost)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowFocusObserver, MethodIWindowFocusObserverFocusLost, _err)
 	}

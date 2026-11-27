@@ -81,7 +81,7 @@ func (p *LocationCallbackProxy) OnLocation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationCallback, MethodILocationCallbackOnLocation, TransactionILocationCallbackOnLocation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationCallback, MethodILocationCallbackOnLocation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationCallback, MethodILocationCallbackOnLocation, _err)
 	}

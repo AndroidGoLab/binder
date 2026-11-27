@@ -59,11 +59,7 @@ func (p *OnMessageReceivedListenerProxy) OnMessageReceived(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(associationId)
-		if data == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(data)
-		}
+		_data.WriteByteArray(data)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -71,16 +67,12 @@ func (p *OnMessageReceivedListenerProxy) OnMessageReceived(
 			case 0:
 				_data.WriteInt32(associationId)
 			case 1:
-				if data == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(data)
-				}
+				_data.WriteByteArray(data)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnMessageReceivedListener, MethodIOnMessageReceivedListenerOnMessageReceived, TransactionIOnMessageReceivedListenerOnMessageReceived)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnMessageReceivedListener, MethodIOnMessageReceivedListenerOnMessageReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnMessageReceivedListener, MethodIOnMessageReceivedListenerOnMessageReceived, _err)
 	}

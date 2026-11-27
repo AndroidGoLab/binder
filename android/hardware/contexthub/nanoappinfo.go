@@ -25,17 +25,13 @@ func (s *NanoappInfo) MarshalParcel(
 	p.WriteInt64(s.NanoappId)
 	p.WriteInt32(s.NanoappVersion)
 	p.WriteBool(s.Enabled)
-	if s.Permissions == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Permissions)))
 		for _, _item := range s.Permissions {
 			p.WriteString16(_item)
 		}
 	}
-	if s.RpcServices == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.RpcServices)))
 		for _, _item := range s.RpcServices {
 			p.WriteInt32(1)

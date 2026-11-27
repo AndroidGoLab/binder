@@ -85,7 +85,7 @@ func (p *IpConnectivityMetricsProxy) LogEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsLogEvent, TransactionIIpConnectivityMetricsLogEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsLogEvent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsLogEvent, _err)
 	}
@@ -145,7 +145,7 @@ func (p *IpConnectivityMetricsProxy) LogDefaultNetworkValidity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsLogDefaultNetworkValidity, TransactionIIpConnectivityMetricsLogDefaultNetworkValidity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsLogDefaultNetworkValidity)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsLogDefaultNetworkValidity, _err)
 	}
@@ -264,7 +264,7 @@ func (p *IpConnectivityMetricsProxy) LogDefaultNetworkEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsLogDefaultNetworkEvent, TransactionIIpConnectivityMetricsLogDefaultNetworkEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsLogDefaultNetworkEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsLogDefaultNetworkEvent, _err)
 	}
@@ -332,7 +332,7 @@ func (p *IpConnectivityMetricsProxy) AddNetdEventCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsAddNetdEventCallback, TransactionIIpConnectivityMetricsAddNetdEventCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsAddNetdEventCallback)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsAddNetdEventCallback, _err)
 	}
@@ -397,7 +397,7 @@ func (p *IpConnectivityMetricsProxy) RemoveNetdEventCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsRemoveNetdEventCallback, TransactionIIpConnectivityMetricsRemoveNetdEventCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsRemoveNetdEventCallback)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsRemoveNetdEventCallback, _err)
 	}

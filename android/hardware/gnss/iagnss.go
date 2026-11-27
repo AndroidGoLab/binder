@@ -87,7 +87,7 @@ func (p *AGnssProxy) SetCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAGnss, MethodIAGnssSetCallback, TransactionIAGnssSetCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIAGnss, MethodIAGnssSetCallback, TransactionIAGnssSetCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAGnss, MethodIAGnssSetCallback, _err)
 	}
@@ -131,7 +131,7 @@ func (p *AGnssProxy) DataConnClosed(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAGnss)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAGnss, MethodIAGnssDataConnClosed, TransactionIAGnssDataConnClosed)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIAGnss, MethodIAGnssDataConnClosed, TransactionIAGnssDataConnClosed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAGnss, MethodIAGnssDataConnClosed, _err)
 	}
@@ -170,7 +170,7 @@ func (p *AGnssProxy) DataConnFailed(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAGnss)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAGnss, MethodIAGnssDataConnFailed, TransactionIAGnssDataConnFailed)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIAGnss, MethodIAGnssDataConnFailed, TransactionIAGnssDataConnFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAGnss, MethodIAGnssDataConnFailed, _err)
 	}
@@ -235,7 +235,7 @@ func (p *AGnssProxy) SetServer(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAGnss, MethodIAGnssSetServer, TransactionIAGnssSetServer)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIAGnss, MethodIAGnssSetServer, TransactionIAGnssSetServer)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAGnss, MethodIAGnssSetServer, _err)
 	}
@@ -300,7 +300,7 @@ func (p *AGnssProxy) DataConnOpen(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAGnss, MethodIAGnssDataConnOpen, TransactionIAGnssDataConnOpen)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIAGnss, MethodIAGnssDataConnOpen, TransactionIAGnssDataConnOpen)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAGnss, MethodIAGnssDataConnOpen, _err)
 	}

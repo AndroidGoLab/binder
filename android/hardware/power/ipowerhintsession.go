@@ -91,7 +91,7 @@ func (p *PowerHintSessionProxy) UpdateTargetWorkDuration(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerHintSession, MethodIPowerHintSessionUpdateTargetWorkDuration, TransactionIPowerHintSessionUpdateTargetWorkDuration)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPowerHintSession, MethodIPowerHintSessionUpdateTargetWorkDuration, TransactionIPowerHintSessionUpdateTargetWorkDuration)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerHintSession, MethodIPowerHintSessionUpdateTargetWorkDuration, _err)
 	}
@@ -151,7 +151,7 @@ func (p *PowerHintSessionProxy) ReportActualWorkDuration(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerHintSession, MethodIPowerHintSessionReportActualWorkDuration, TransactionIPowerHintSessionReportActualWorkDuration)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPowerHintSession, MethodIPowerHintSessionReportActualWorkDuration, TransactionIPowerHintSessionReportActualWorkDuration)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerHintSession, MethodIPowerHintSessionReportActualWorkDuration, _err)
 	}
@@ -179,7 +179,7 @@ func (p *PowerHintSessionProxy) Pause(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPowerHintSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerHintSession, MethodIPowerHintSessionPause, TransactionIPowerHintSessionPause)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPowerHintSession, MethodIPowerHintSessionPause, TransactionIPowerHintSessionPause)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerHintSession, MethodIPowerHintSessionPause, _err)
 	}
@@ -207,7 +207,7 @@ func (p *PowerHintSessionProxy) Resume(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPowerHintSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerHintSession, MethodIPowerHintSessionResume, TransactionIPowerHintSessionResume)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPowerHintSession, MethodIPowerHintSessionResume, TransactionIPowerHintSessionResume)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerHintSession, MethodIPowerHintSessionResume, _err)
 	}
@@ -235,7 +235,7 @@ func (p *PowerHintSessionProxy) Close(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPowerHintSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerHintSession, MethodIPowerHintSessionClose, TransactionIPowerHintSessionClose)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPowerHintSession, MethodIPowerHintSessionClose, TransactionIPowerHintSessionClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerHintSession, MethodIPowerHintSessionClose, _err)
 	}
@@ -279,7 +279,7 @@ func (p *PowerHintSessionProxy) SendHint(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerHintSession, MethodIPowerHintSessionSendHint, TransactionIPowerHintSessionSendHint)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPowerHintSession, MethodIPowerHintSessionSendHint, TransactionIPowerHintSessionSendHint)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerHintSession, MethodIPowerHintSessionSendHint, _err)
 	}
@@ -333,7 +333,7 @@ func (p *PowerHintSessionProxy) SetThreads(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerHintSession, MethodIPowerHintSessionSetThreads, TransactionIPowerHintSessionSetThreads)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPowerHintSession, MethodIPowerHintSessionSetThreads, TransactionIPowerHintSessionSetThreads)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerHintSession, MethodIPowerHintSessionSetThreads, _err)
 	}
@@ -393,7 +393,7 @@ func (p *PowerHintSessionProxy) SetMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerHintSession, MethodIPowerHintSessionSetMode, TransactionIPowerHintSessionSetMode)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPowerHintSession, MethodIPowerHintSessionSetMode, TransactionIPowerHintSessionSetMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerHintSession, MethodIPowerHintSessionSetMode, _err)
 	}
@@ -421,7 +421,7 @@ func (p *PowerHintSessionProxy) GetSessionConfig(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPowerHintSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerHintSession, MethodIPowerHintSessionGetSessionConfig, TransactionIPowerHintSessionGetSessionConfig)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPowerHintSession, MethodIPowerHintSessionGetSessionConfig, TransactionIPowerHintSessionGetSessionConfig)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerHintSession, MethodIPowerHintSessionGetSessionConfig, _err)
 	}

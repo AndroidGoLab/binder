@@ -55,7 +55,11 @@ func (s *CdmaSmsAddress) MarshalParcel(
 	p.WriteBool(s.IsNumberModeDataNetwork)
 	p.WriteInt32(s.NumberType)
 	p.WriteInt32(s.NumberPlan)
-	p.WriteByteArray(s.Digits)
+	if s.Digits == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Digits)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

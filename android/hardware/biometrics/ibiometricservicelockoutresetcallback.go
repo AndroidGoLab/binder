@@ -81,7 +81,7 @@ func (p *BiometricServiceLockoutResetCallbackProxy) OnLockoutReset(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricServiceLockoutResetCallback, MethodIBiometricServiceLockoutResetCallbackOnLockoutReset, TransactionIBiometricServiceLockoutResetCallbackOnLockoutReset)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricServiceLockoutResetCallback, MethodIBiometricServiceLockoutResetCallbackOnLockoutReset)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricServiceLockoutResetCallback, MethodIBiometricServiceLockoutResetCallbackOnLockoutReset, _err)
 	}

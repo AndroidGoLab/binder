@@ -51,7 +51,7 @@ func (p *InputThreadIInputThreadCallbackProxy) LoopOnce(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputThreadIInputThreadCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputThreadIInputThreadCallback, MethodIInputThreadIInputThreadCallbackLoopOnce, TransactionIInputThreadIInputThreadCallbackLoopOnce)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputThreadIInputThreadCallback, MethodIInputThreadIInputThreadCallbackLoopOnce)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputThreadIInputThreadCallback, MethodIInputThreadIInputThreadCallbackLoopOnce, _err)
 	}

@@ -72,7 +72,7 @@ func (p *DisplayFoldListenerProxy) OnDisplayFoldChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayFoldListener, MethodIDisplayFoldListenerOnDisplayFoldChanged, TransactionIDisplayFoldListenerOnDisplayFoldChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayFoldListener, MethodIDisplayFoldListenerOnDisplayFoldChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayFoldListener, MethodIDisplayFoldListenerOnDisplayFoldChanged, _err)
 	}

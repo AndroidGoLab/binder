@@ -3,6 +3,7 @@ package types
 import (
 	"context"
 	"encoding/binary"
+	"errors"
 	"fmt"
 
 	"github.com/AndroidGoLab/binder/parcel"
@@ -73,15 +74,25 @@ func (b *Bundle) Get(key string) (any, bool) {
 	return nil, false
 }
 
-// Put appends or replaces a decoded entry.
-func (b *Bundle) Put(key string, value any) {
+// ErrUndecodedEntries reports a change to a Bundle whose undecoded tail
+// (Raw) may already hold the key: the tail cannot be searched, so writing
+// the entry could emit the key twice.
+var ErrUndecodedEntries = errors.New("bundle: has undecoded entries; cannot safely set a key")
+
+// Put replaces the decoded entry for key or appends one. It fails with
+// ErrUndecodedEntries when the Bundle carries undecoded entries.
+func (b *Bundle) Put(key string, value any) error {
 	for i := range b.Entries {
 		if b.Entries[i].Key == key {
 			b.Entries[i].Value = value
-			return
+			return nil
 		}
 	}
+	if b.RawCount > 0 {
+		return ErrUndecodedEntries
+	}
 	b.Entries = append(b.Entries, BundleEntry{Key: key, Value: value})
+	return nil
 }
 
 // ReadBundle reads a Bundle as Parcel.readBundle does: a length of -1 is null.
@@ -211,6 +222,9 @@ func (b *Bundle) unmarshal(p *parcel.Parcel, depth int) error {
 			break
 		}
 		b.Entries = append(b.Entries, BundleEntry{Key: key, Value: value})
+	}
+	if p.Position() > end {
+		return fmt.Errorf("bundle entries overrun the declared length by %d bytes", p.Position()-end)
 	}
 	p.SetPosition(end)
 	return nil

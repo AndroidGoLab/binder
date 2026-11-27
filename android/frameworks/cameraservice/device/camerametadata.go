@@ -18,7 +18,11 @@ func (s *CameraMetadata) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	p.WriteByteArray(s.Metadata)
+	if s.Metadata == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Metadata)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

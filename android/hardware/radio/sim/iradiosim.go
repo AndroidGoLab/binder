@@ -175,7 +175,7 @@ func (p *RadioSimProxy) AreUiccApplicationsEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimAreUiccApplicationsEnabled, TransactionIRadioSimAreUiccApplicationsEnabled)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimAreUiccApplicationsEnabled, TransactionIRadioSimAreUiccApplicationsEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimAreUiccApplicationsEnabled, _err)
 	}
@@ -234,7 +234,7 @@ func (p *RadioSimProxy) ChangeIccPin2ForApp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimChangeIccPin2ForApp, TransactionIRadioSimChangeIccPin2ForApp)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimChangeIccPin2ForApp, TransactionIRadioSimChangeIccPin2ForApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimChangeIccPin2ForApp, _err)
 	}
@@ -293,7 +293,7 @@ func (p *RadioSimProxy) ChangeIccPinForApp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimChangeIccPinForApp, TransactionIRadioSimChangeIccPinForApp)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimChangeIccPinForApp, TransactionIRadioSimChangeIccPinForApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimChangeIccPinForApp, _err)
 	}
@@ -342,7 +342,7 @@ func (p *RadioSimProxy) EnableUiccApplications(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimEnableUiccApplications, TransactionIRadioSimEnableUiccApplications)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimEnableUiccApplications, TransactionIRadioSimEnableUiccApplications)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimEnableUiccApplications, _err)
 	}
@@ -386,7 +386,7 @@ func (p *RadioSimProxy) GetAllowedCarriers(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimGetAllowedCarriers, TransactionIRadioSimGetAllowedCarriers)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimGetAllowedCarriers, TransactionIRadioSimGetAllowedCarriers)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimGetAllowedCarriers, _err)
 	}
@@ -430,7 +430,7 @@ func (p *RadioSimProxy) GetCdmaSubscription(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimGetCdmaSubscription, TransactionIRadioSimGetCdmaSubscription)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimGetCdmaSubscription, TransactionIRadioSimGetCdmaSubscription)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimGetCdmaSubscription, _err)
 	}
@@ -474,7 +474,7 @@ func (p *RadioSimProxy) GetCdmaSubscriptionSource(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimGetCdmaSubscriptionSource, TransactionIRadioSimGetCdmaSubscriptionSource)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimGetCdmaSubscriptionSource, TransactionIRadioSimGetCdmaSubscriptionSource)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimGetCdmaSubscriptionSource, _err)
 	}
@@ -538,7 +538,7 @@ func (p *RadioSimProxy) GetFacilityLockForApp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimGetFacilityLockForApp, TransactionIRadioSimGetFacilityLockForApp)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimGetFacilityLockForApp, TransactionIRadioSimGetFacilityLockForApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimGetFacilityLockForApp, _err)
 	}
@@ -582,7 +582,7 @@ func (p *RadioSimProxy) GetIccCardStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimGetIccCardStatus, TransactionIRadioSimGetIccCardStatus)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimGetIccCardStatus, TransactionIRadioSimGetIccCardStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimGetIccCardStatus, _err)
 	}
@@ -631,7 +631,7 @@ func (p *RadioSimProxy) GetImsiForApp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimGetImsiForApp, TransactionIRadioSimGetImsiForApp)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimGetImsiForApp, TransactionIRadioSimGetImsiForApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimGetImsiForApp, _err)
 	}
@@ -675,7 +675,7 @@ func (p *RadioSimProxy) GetSimPhonebookCapacity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimGetSimPhonebookCapacity, TransactionIRadioSimGetSimPhonebookCapacity)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimGetSimPhonebookCapacity, TransactionIRadioSimGetSimPhonebookCapacity)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimGetSimPhonebookCapacity, _err)
 	}
@@ -719,7 +719,7 @@ func (p *RadioSimProxy) GetSimPhonebookRecords(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimGetSimPhonebookRecords, TransactionIRadioSimGetSimPhonebookRecords)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimGetSimPhonebookRecords, TransactionIRadioSimGetSimPhonebookRecords)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimGetSimPhonebookRecords, _err)
 	}
@@ -768,7 +768,7 @@ func (p *RadioSimProxy) IccCloseLogicalChannel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimIccCloseLogicalChannel, TransactionIRadioSimIccCloseLogicalChannel)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimIccCloseLogicalChannel, TransactionIRadioSimIccCloseLogicalChannel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimIccCloseLogicalChannel, _err)
 	}
@@ -823,7 +823,7 @@ func (p *RadioSimProxy) IccIoForApp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimIccIoForApp, TransactionIRadioSimIccIoForApp)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimIccIoForApp, TransactionIRadioSimIccIoForApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimIccIoForApp, _err)
 	}
@@ -877,7 +877,7 @@ func (p *RadioSimProxy) IccOpenLogicalChannel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimIccOpenLogicalChannel, TransactionIRadioSimIccOpenLogicalChannel)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimIccOpenLogicalChannel, TransactionIRadioSimIccOpenLogicalChannel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimIccOpenLogicalChannel, _err)
 	}
@@ -932,7 +932,7 @@ func (p *RadioSimProxy) IccTransmitApduBasicChannel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimIccTransmitApduBasicChannel, TransactionIRadioSimIccTransmitApduBasicChannel)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimIccTransmitApduBasicChannel, TransactionIRadioSimIccTransmitApduBasicChannel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimIccTransmitApduBasicChannel, _err)
 	}
@@ -987,7 +987,7 @@ func (p *RadioSimProxy) IccTransmitApduLogicalChannel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimIccTransmitApduLogicalChannel, TransactionIRadioSimIccTransmitApduLogicalChannel)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimIccTransmitApduLogicalChannel, TransactionIRadioSimIccTransmitApduLogicalChannel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimIccTransmitApduLogicalChannel, _err)
 	}
@@ -1031,7 +1031,7 @@ func (p *RadioSimProxy) ReportStkServiceIsRunning(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimReportStkServiceIsRunning, TransactionIRadioSimReportStkServiceIsRunning)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimReportStkServiceIsRunning, TransactionIRadioSimReportStkServiceIsRunning)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimReportStkServiceIsRunning, _err)
 	}
@@ -1090,7 +1090,7 @@ func (p *RadioSimProxy) RequestIccSimAuthentication(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimRequestIccSimAuthentication, TransactionIRadioSimRequestIccSimAuthentication)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimRequestIccSimAuthentication, TransactionIRadioSimRequestIccSimAuthentication)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimRequestIccSimAuthentication, _err)
 	}
@@ -1118,7 +1118,7 @@ func (p *RadioSimProxy) ResponseAcknowledgement(
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioSim)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimResponseAcknowledgement, TransactionIRadioSimResponseAcknowledgement)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimResponseAcknowledgement, TransactionIRadioSimResponseAcknowledgement)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimResponseAcknowledgement, _err)
 	}
@@ -1167,7 +1167,7 @@ func (p *RadioSimProxy) SendEnvelope(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSendEnvelope, TransactionIRadioSimSendEnvelope)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSendEnvelope, TransactionIRadioSimSendEnvelope)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimSendEnvelope, _err)
 	}
@@ -1216,7 +1216,7 @@ func (p *RadioSimProxy) SendEnvelopeWithStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSendEnvelopeWithStatus, TransactionIRadioSimSendEnvelopeWithStatus)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSendEnvelopeWithStatus, TransactionIRadioSimSendEnvelopeWithStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimSendEnvelopeWithStatus, _err)
 	}
@@ -1265,7 +1265,7 @@ func (p *RadioSimProxy) SendTerminalResponseToSim(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSendTerminalResponseToSim, TransactionIRadioSimSendTerminalResponseToSim)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSendTerminalResponseToSim, TransactionIRadioSimSendTerminalResponseToSim)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimSendTerminalResponseToSim, _err)
 	}
@@ -1325,7 +1325,7 @@ func (p *RadioSimProxy) SetAllowedCarriers(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSetAllowedCarriers, TransactionIRadioSimSetAllowedCarriers)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSetAllowedCarriers, TransactionIRadioSimSetAllowedCarriers)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimSetAllowedCarriers, _err)
 	}
@@ -1380,7 +1380,7 @@ func (p *RadioSimProxy) SetCarrierInfoForImsiEncryption(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSetCarrierInfoForImsiEncryption, TransactionIRadioSimSetCarrierInfoForImsiEncryption)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSetCarrierInfoForImsiEncryption, TransactionIRadioSimSetCarrierInfoForImsiEncryption)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimSetCarrierInfoForImsiEncryption, _err)
 	}
@@ -1429,7 +1429,7 @@ func (p *RadioSimProxy) SetCdmaSubscriptionSource(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSetCdmaSubscriptionSource, TransactionIRadioSimSetCdmaSubscriptionSource)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSetCdmaSubscriptionSource, TransactionIRadioSimSetCdmaSubscriptionSource)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimSetCdmaSubscriptionSource, _err)
 	}
@@ -1498,7 +1498,7 @@ func (p *RadioSimProxy) SetFacilityLockForApp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSetFacilityLockForApp, TransactionIRadioSimSetFacilityLockForApp)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSetFacilityLockForApp, TransactionIRadioSimSetFacilityLockForApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimSetFacilityLockForApp, _err)
 	}
@@ -1559,7 +1559,7 @@ func (p *RadioSimProxy) SetResponseFunctions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSetResponseFunctions, TransactionIRadioSimSetResponseFunctions)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSetResponseFunctions, TransactionIRadioSimSetResponseFunctions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimSetResponseFunctions, _err)
 	}
@@ -1608,7 +1608,7 @@ func (p *RadioSimProxy) SetSimCardPower(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSetSimCardPower, TransactionIRadioSimSetSimCardPower)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSetSimCardPower, TransactionIRadioSimSetSimCardPower)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimSetSimCardPower, _err)
 	}
@@ -1663,7 +1663,7 @@ func (p *RadioSimProxy) SetUiccSubscription(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSetUiccSubscription, TransactionIRadioSimSetUiccSubscription)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSetUiccSubscription, TransactionIRadioSimSetUiccSubscription)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimSetUiccSubscription, _err)
 	}
@@ -1717,7 +1717,7 @@ func (p *RadioSimProxy) SupplyIccPin2ForApp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSupplyIccPin2ForApp, TransactionIRadioSimSupplyIccPin2ForApp)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSupplyIccPin2ForApp, TransactionIRadioSimSupplyIccPin2ForApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimSupplyIccPin2ForApp, _err)
 	}
@@ -1771,7 +1771,7 @@ func (p *RadioSimProxy) SupplyIccPinForApp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSupplyIccPinForApp, TransactionIRadioSimSupplyIccPinForApp)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSupplyIccPinForApp, TransactionIRadioSimSupplyIccPinForApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimSupplyIccPinForApp, _err)
 	}
@@ -1830,7 +1830,7 @@ func (p *RadioSimProxy) SupplyIccPuk2ForApp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSupplyIccPuk2ForApp, TransactionIRadioSimSupplyIccPuk2ForApp)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSupplyIccPuk2ForApp, TransactionIRadioSimSupplyIccPuk2ForApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimSupplyIccPuk2ForApp, _err)
 	}
@@ -1889,7 +1889,7 @@ func (p *RadioSimProxy) SupplyIccPukForApp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSupplyIccPukForApp, TransactionIRadioSimSupplyIccPukForApp)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSupplyIccPukForApp, TransactionIRadioSimSupplyIccPukForApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimSupplyIccPukForApp, _err)
 	}
@@ -1943,7 +1943,7 @@ func (p *RadioSimProxy) SupplySimDepersonalization(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSupplySimDepersonalization, TransactionIRadioSimSupplySimDepersonalization)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSupplySimDepersonalization, TransactionIRadioSimSupplySimDepersonalization)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimSupplySimDepersonalization, _err)
 	}
@@ -1998,7 +1998,7 @@ func (p *RadioSimProxy) UpdateSimPhonebookRecords(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimUpdateSimPhonebookRecords, TransactionIRadioSimUpdateSimPhonebookRecords)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimUpdateSimPhonebookRecords, TransactionIRadioSimUpdateSimPhonebookRecords)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimUpdateSimPhonebookRecords, _err)
 	}
@@ -2053,7 +2053,7 @@ func (p *RadioSimProxy) IccCloseLogicalChannelWithSessionInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimIccCloseLogicalChannelWithSessionInfo, TransactionIRadioSimIccCloseLogicalChannelWithSessionInfo)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimIccCloseLogicalChannelWithSessionInfo, TransactionIRadioSimIccCloseLogicalChannelWithSessionInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimIccCloseLogicalChannelWithSessionInfo, _err)
 	}

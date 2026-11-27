@@ -345,7 +345,7 @@ func (p *ApplicationThreadProxy) ScheduleReceiver(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadScheduleReceiver, TransactionIApplicationThreadScheduleReceiver)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadScheduleReceiver)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadScheduleReceiver, _err)
 	}
@@ -382,7 +382,9 @@ func (p *ApplicationThreadProxy) ScheduleReceiverList(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if info == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(info)))
 			for _, _item := range info {
 				_data.WriteInt32(1)
@@ -396,7 +398,9 @@ func (p *ApplicationThreadProxy) ScheduleReceiverList(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if info == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(info)))
 					for _, _item := range info {
 						_data.WriteInt32(1)
@@ -409,7 +413,7 @@ func (p *ApplicationThreadProxy) ScheduleReceiverList(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadScheduleReceiverList, TransactionIApplicationThreadScheduleReceiverList)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadScheduleReceiverList)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadScheduleReceiverList, _err)
 	}
@@ -488,7 +492,7 @@ func (p *ApplicationThreadProxy) ScheduleCreateService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadScheduleCreateService, TransactionIApplicationThreadScheduleCreateService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadScheduleCreateService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadScheduleCreateService, _err)
 	}
@@ -540,7 +544,7 @@ func (p *ApplicationThreadProxy) ScheduleStopService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadScheduleStopService, TransactionIApplicationThreadScheduleStopService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadScheduleStopService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadScheduleStopService, _err)
 	}
@@ -694,7 +698,9 @@ func (p *ApplicationThreadProxy) BindApplication(
 		if _err := contentCaptureOptions.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		{
+		if disabledCompatChanges == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(disabledCompatChanges)))
 			for _, _item := range disabledCompatChanges {
 				_data.WriteInt64(_item)
@@ -799,7 +805,9 @@ func (p *ApplicationThreadProxy) BindApplication(
 					return _err
 				}
 			case 23:
-				{
+				if disabledCompatChanges == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(disabledCompatChanges)))
 					for _, _item := range disabledCompatChanges {
 						_data.WriteInt64(_item)
@@ -818,7 +826,7 @@ func (p *ApplicationThreadProxy) BindApplication(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadBindApplication, TransactionIApplicationThreadBindApplication)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadBindApplication)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadBindApplication, _err)
 	}
@@ -854,7 +862,9 @@ func (p *ApplicationThreadProxy) RunIsolatedEntryPoint(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(entryPoint)
-		{
+		if entryPointArgs == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(entryPointArgs)))
 			for _, _item := range entryPointArgs {
 				_data.WriteString16(_item)
@@ -867,7 +877,9 @@ func (p *ApplicationThreadProxy) RunIsolatedEntryPoint(
 			case 0:
 				_data.WriteString16(entryPoint)
 			case 1:
-				{
+				if entryPointArgs == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(entryPointArgs)))
 					for _, _item := range entryPointArgs {
 						_data.WriteString16(_item)
@@ -877,7 +889,7 @@ func (p *ApplicationThreadProxy) RunIsolatedEntryPoint(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadRunIsolatedEntryPoint, TransactionIApplicationThreadRunIsolatedEntryPoint)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadRunIsolatedEntryPoint)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadRunIsolatedEntryPoint, _err)
 	}
@@ -905,7 +917,7 @@ func (p *ApplicationThreadProxy) ScheduleExit(
 	}()
 	_data.WriteInterfaceToken(DescriptorIApplicationThread)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadScheduleExit, TransactionIApplicationThreadScheduleExit)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadScheduleExit)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadScheduleExit, _err)
 	}
@@ -968,7 +980,7 @@ func (p *ApplicationThreadProxy) ScheduleServiceArgs(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadScheduleServiceArgs, TransactionIApplicationThreadScheduleServiceArgs)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadScheduleServiceArgs)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadScheduleServiceArgs, _err)
 	}
@@ -996,7 +1008,7 @@ func (p *ApplicationThreadProxy) UpdateTimeZone(
 	}()
 	_data.WriteInterfaceToken(DescriptorIApplicationThread)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadUpdateTimeZone, TransactionIApplicationThreadUpdateTimeZone)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadUpdateTimeZone)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadUpdateTimeZone, _err)
 	}
@@ -1024,7 +1036,7 @@ func (p *ApplicationThreadProxy) ProcessInBackground(
 	}()
 	_data.WriteInterfaceToken(DescriptorIApplicationThread)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadProcessInBackground, TransactionIApplicationThreadProcessInBackground)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadProcessInBackground)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadProcessInBackground, _err)
 	}
@@ -1102,7 +1114,7 @@ func (p *ApplicationThreadProxy) ScheduleBindService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadScheduleBindService, TransactionIApplicationThreadScheduleBindService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadScheduleBindService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadScheduleBindService, _err)
 	}
@@ -1165,7 +1177,7 @@ func (p *ApplicationThreadProxy) ScheduleUnbindService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadScheduleUnbindService, TransactionIApplicationThreadScheduleUnbindService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadScheduleUnbindService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadScheduleUnbindService, _err)
 	}
@@ -1210,7 +1222,9 @@ func (p *ApplicationThreadProxy) DumpService(
 		if _err := binder.WriteBinderToParcel(ctx, _data, servicetoken, p.Remote.Transport()); _err != nil {
 			return _err
 		}
-		{
+		if args == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(args)))
 			for _, _item := range args {
 				_data.WriteString16(_item)
@@ -1227,7 +1241,9 @@ func (p *ApplicationThreadProxy) DumpService(
 					return _err
 				}
 			case 2:
-				{
+				if args == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(args)))
 					for _, _item := range args {
 						_data.WriteString16(_item)
@@ -1237,7 +1253,7 @@ func (p *ApplicationThreadProxy) DumpService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadDumpService, TransactionIApplicationThreadDumpService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadDumpService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadDumpService, _err)
 	}
@@ -1356,7 +1372,7 @@ func (p *ApplicationThreadProxy) ScheduleRegisteredReceiver(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadScheduleRegisteredReceiver, TransactionIApplicationThreadScheduleRegisteredReceiver)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadScheduleRegisteredReceiver)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadScheduleRegisteredReceiver, _err)
 	}
@@ -1384,7 +1400,7 @@ func (p *ApplicationThreadProxy) ScheduleLowMemory(
 	}()
 	_data.WriteInterfaceToken(DescriptorIApplicationThread)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadScheduleLowMemory, TransactionIApplicationThreadScheduleLowMemory)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadScheduleLowMemory)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadScheduleLowMemory, _err)
 	}
@@ -1444,7 +1460,7 @@ func (p *ApplicationThreadProxy) ProfilerControl(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadProfilerControl, TransactionIApplicationThreadProfilerControl)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadProfilerControl)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadProfilerControl, _err)
 	}
@@ -1488,7 +1504,7 @@ func (p *ApplicationThreadProxy) SetSchedulingGroup(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadSetSchedulingGroup, TransactionIApplicationThreadSetSchedulingGroup)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadSetSchedulingGroup)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadSetSchedulingGroup, _err)
 	}
@@ -1553,7 +1569,7 @@ func (p *ApplicationThreadProxy) ScheduleCreateBackupAgent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadScheduleCreateBackupAgent, TransactionIApplicationThreadScheduleCreateBackupAgent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadScheduleCreateBackupAgent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadScheduleCreateBackupAgent, _err)
 	}
@@ -1608,7 +1624,7 @@ func (p *ApplicationThreadProxy) ScheduleDestroyBackupAgent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadScheduleDestroyBackupAgent, TransactionIApplicationThreadScheduleDestroyBackupAgent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadScheduleDestroyBackupAgent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadScheduleDestroyBackupAgent, _err)
 	}
@@ -1671,7 +1687,7 @@ func (p *ApplicationThreadProxy) ScheduleOnNewSceneTransitionInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadScheduleOnNewSceneTransitionInfo, TransactionIApplicationThreadScheduleOnNewSceneTransitionInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadScheduleOnNewSceneTransitionInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadScheduleOnNewSceneTransitionInfo, _err)
 	}
@@ -1699,7 +1715,7 @@ func (p *ApplicationThreadProxy) ScheduleSuicide(
 	}()
 	_data.WriteInterfaceToken(DescriptorIApplicationThread)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadScheduleSuicide, TransactionIApplicationThreadScheduleSuicide)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadScheduleSuicide)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadScheduleSuicide, _err)
 	}
@@ -1735,7 +1751,9 @@ func (p *ApplicationThreadProxy) DispatchPackageBroadcast(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cmd)
-		{
+		if packages == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(packages)))
 			for _, _item := range packages {
 				_data.WriteString16(_item)
@@ -1748,7 +1766,9 @@ func (p *ApplicationThreadProxy) DispatchPackageBroadcast(
 			case 0:
 				_data.WriteInt32(cmd)
 			case 1:
-				{
+				if packages == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(packages)))
 					for _, _item := range packages {
 						_data.WriteString16(_item)
@@ -1758,7 +1778,7 @@ func (p *ApplicationThreadProxy) DispatchPackageBroadcast(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadDispatchPackageBroadcast, TransactionIApplicationThreadDispatchPackageBroadcast)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadDispatchPackageBroadcast)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadDispatchPackageBroadcast, _err)
 	}
@@ -1822,7 +1842,7 @@ func (p *ApplicationThreadProxy) ScheduleCrash(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadScheduleCrash, TransactionIApplicationThreadScheduleCrash)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadScheduleCrash)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadScheduleCrash, _err)
 	}
@@ -1901,7 +1921,7 @@ func (p *ApplicationThreadProxy) DumpHeap(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadDumpHeap, TransactionIApplicationThreadDumpHeap)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadDumpHeap)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadDumpHeap, _err)
 	}
@@ -1949,7 +1969,9 @@ func (p *ApplicationThreadProxy) DumpActivity(
 			return _err
 		}
 		_data.WriteString16(prefix)
-		{
+		if args == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(args)))
 			for _, _item := range args {
 				_data.WriteString16(_item)
@@ -1968,7 +1990,9 @@ func (p *ApplicationThreadProxy) DumpActivity(
 			case 2:
 				_data.WriteString16(prefix)
 			case 3:
-				{
+				if args == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(args)))
 					for _, _item := range args {
 						_data.WriteString16(_item)
@@ -1978,7 +2002,7 @@ func (p *ApplicationThreadProxy) DumpActivity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadDumpActivity, TransactionIApplicationThreadDumpActivity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadDumpActivity)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadDumpActivity, _err)
 	}
@@ -2037,7 +2061,7 @@ func (p *ApplicationThreadProxy) DumpResources(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadDumpResources, TransactionIApplicationThreadDumpResources)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadDumpResources)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadDumpResources, _err)
 	}
@@ -2065,7 +2089,7 @@ func (p *ApplicationThreadProxy) ClearDnsCache(
 	}()
 	_data.WriteInterfaceToken(DescriptorIApplicationThread)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadClearDnsCache, TransactionIApplicationThreadClearDnsCache)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadClearDnsCache)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadClearDnsCache, _err)
 	}
@@ -2093,7 +2117,7 @@ func (p *ApplicationThreadProxy) UpdateHttpProxy(
 	}()
 	_data.WriteInterfaceToken(DescriptorIApplicationThread)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadUpdateHttpProxy, TransactionIApplicationThreadUpdateHttpProxy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadUpdateHttpProxy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadUpdateHttpProxy, _err)
 	}
@@ -2147,7 +2171,7 @@ func (p *ApplicationThreadProxy) SetCoreSettings(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadSetCoreSettings, TransactionIApplicationThreadSetCoreSettings)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadSetCoreSettings)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadSetCoreSettings, _err)
 	}
@@ -2202,7 +2226,7 @@ func (p *ApplicationThreadProxy) UpdatePackageCompatibilityInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadUpdatePackageCompatibilityInfo, TransactionIApplicationThreadUpdatePackageCompatibilityInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadUpdatePackageCompatibilityInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadUpdatePackageCompatibilityInfo, _err)
 	}
@@ -2246,7 +2270,7 @@ func (p *ApplicationThreadProxy) ScheduleTrimMemory(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadScheduleTrimMemory, TransactionIApplicationThreadScheduleTrimMemory)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadScheduleTrimMemory)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadScheduleTrimMemory, _err)
 	}
@@ -2306,7 +2330,9 @@ func (p *ApplicationThreadProxy) DumpMemInfo(
 		_data.WriteBool(dumpSummaryOnly)
 		_data.WriteBool(dumpUnreachable)
 		_data.WriteBool(dumpAllocatorLogs)
-		{
+		if args == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(args)))
 			for _, _item := range args {
 				_data.WriteString16(_item)
@@ -2336,7 +2362,9 @@ func (p *ApplicationThreadProxy) DumpMemInfo(
 			case 7:
 				_data.WriteBool(dumpAllocatorLogs)
 			case 8:
-				{
+				if args == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(args)))
 					for _, _item := range args {
 						_data.WriteString16(_item)
@@ -2346,7 +2374,7 @@ func (p *ApplicationThreadProxy) DumpMemInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadDumpMemInfo, TransactionIApplicationThreadDumpMemInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadDumpMemInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadDumpMemInfo, _err)
 	}
@@ -2400,7 +2428,9 @@ func (p *ApplicationThreadProxy) DumpMemInfoProto(
 		_data.WriteBool(dumpDalvik)
 		_data.WriteBool(dumpSummaryOnly)
 		_data.WriteBool(dumpUnreachable)
-		{
+		if args == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(args)))
 			for _, _item := range args {
 				_data.WriteString16(_item)
@@ -2426,7 +2456,9 @@ func (p *ApplicationThreadProxy) DumpMemInfoProto(
 			case 5:
 				_data.WriteBool(dumpUnreachable)
 			case 6:
-				{
+				if args == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(args)))
 					for _, _item := range args {
 						_data.WriteString16(_item)
@@ -2436,7 +2468,7 @@ func (p *ApplicationThreadProxy) DumpMemInfoProto(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadDumpMemInfoProto, TransactionIApplicationThreadDumpMemInfoProto)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadDumpMemInfoProto)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadDumpMemInfoProto, _err)
 	}
@@ -2472,7 +2504,9 @@ func (p *ApplicationThreadProxy) DumpGfxInfo(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteParcelFileDescriptor(fd)
-		{
+		if args == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(args)))
 			for _, _item := range args {
 				_data.WriteString16(_item)
@@ -2485,7 +2519,9 @@ func (p *ApplicationThreadProxy) DumpGfxInfo(
 			case 0:
 				_data.WriteParcelFileDescriptor(fd)
 			case 1:
-				{
+				if args == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(args)))
 					for _, _item := range args {
 						_data.WriteString16(_item)
@@ -2495,7 +2531,7 @@ func (p *ApplicationThreadProxy) DumpGfxInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadDumpGfxInfo, TransactionIApplicationThreadDumpGfxInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadDumpGfxInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadDumpGfxInfo, _err)
 	}
@@ -2531,7 +2567,9 @@ func (p *ApplicationThreadProxy) DumpCacheInfo(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteParcelFileDescriptor(fd)
-		{
+		if args == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(args)))
 			for _, _item := range args {
 				_data.WriteString16(_item)
@@ -2544,7 +2582,9 @@ func (p *ApplicationThreadProxy) DumpCacheInfo(
 			case 0:
 				_data.WriteParcelFileDescriptor(fd)
 			case 1:
-				{
+				if args == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(args)))
 					for _, _item := range args {
 						_data.WriteString16(_item)
@@ -2554,7 +2594,7 @@ func (p *ApplicationThreadProxy) DumpCacheInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadDumpCacheInfo, TransactionIApplicationThreadDumpCacheInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadDumpCacheInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadDumpCacheInfo, _err)
 	}
@@ -2599,7 +2639,9 @@ func (p *ApplicationThreadProxy) DumpProvider(
 		if _err := binder.WriteBinderToParcel(ctx, _data, servicetoken, p.Remote.Transport()); _err != nil {
 			return _err
 		}
-		{
+		if args == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(args)))
 			for _, _item := range args {
 				_data.WriteString16(_item)
@@ -2616,7 +2658,9 @@ func (p *ApplicationThreadProxy) DumpProvider(
 					return _err
 				}
 			case 2:
-				{
+				if args == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(args)))
 					for _, _item := range args {
 						_data.WriteString16(_item)
@@ -2626,7 +2670,7 @@ func (p *ApplicationThreadProxy) DumpProvider(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadDumpProvider, TransactionIApplicationThreadDumpProvider)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadDumpProvider)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadDumpProvider, _err)
 	}
@@ -2662,7 +2706,9 @@ func (p *ApplicationThreadProxy) DumpDbInfo(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteParcelFileDescriptor(fd)
-		{
+		if args == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(args)))
 			for _, _item := range args {
 				_data.WriteString16(_item)
@@ -2675,7 +2721,9 @@ func (p *ApplicationThreadProxy) DumpDbInfo(
 			case 0:
 				_data.WriteParcelFileDescriptor(fd)
 			case 1:
-				{
+				if args == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(args)))
 					for _, _item := range args {
 						_data.WriteString16(_item)
@@ -2685,7 +2733,7 @@ func (p *ApplicationThreadProxy) DumpDbInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadDumpDbInfo, TransactionIApplicationThreadDumpDbInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadDumpDbInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadDumpDbInfo, _err)
 	}
@@ -2737,7 +2785,7 @@ func (p *ApplicationThreadProxy) UnstableProviderDied(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadUnstableProviderDied, TransactionIApplicationThreadUnstableProviderDied)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadUnstableProviderDied)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadUnstableProviderDied, _err)
 	}
@@ -2813,7 +2861,7 @@ func (p *ApplicationThreadProxy) RequestAssistContextExtras(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadRequestAssistContextExtras, TransactionIApplicationThreadRequestAssistContextExtras)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadRequestAssistContextExtras)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadRequestAssistContextExtras, _err)
 	}
@@ -2870,7 +2918,7 @@ func (p *ApplicationThreadProxy) ScheduleTranslucentConversionComplete(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadScheduleTranslucentConversionComplete, TransactionIApplicationThreadScheduleTranslucentConversionComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadScheduleTranslucentConversionComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadScheduleTranslucentConversionComplete, _err)
 	}
@@ -2914,7 +2962,7 @@ func (p *ApplicationThreadProxy) SetProcessState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadSetProcessState, TransactionIApplicationThreadSetProcessState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadSetProcessState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadSetProcessState, _err)
 	}
@@ -2964,7 +3012,7 @@ func (p *ApplicationThreadProxy) ScheduleInstallProvider(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadScheduleInstallProvider, TransactionIApplicationThreadScheduleInstallProvider)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadScheduleInstallProvider)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadScheduleInstallProvider, _err)
 	}
@@ -3008,7 +3056,7 @@ func (p *ApplicationThreadProxy) UpdateTimePrefs(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadUpdateTimePrefs, TransactionIApplicationThreadUpdateTimePrefs)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadUpdateTimePrefs)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadUpdateTimePrefs, _err)
 	}
@@ -3060,7 +3108,7 @@ func (p *ApplicationThreadProxy) ScheduleEnterAnimationComplete(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadScheduleEnterAnimationComplete, TransactionIApplicationThreadScheduleEnterAnimationComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadScheduleEnterAnimationComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadScheduleEnterAnimationComplete, _err)
 	}
@@ -3093,26 +3141,18 @@ func (p *ApplicationThreadProxy) NotifyCleartextNetwork(
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if firstPacket == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(firstPacket)
-		}
+		_data.WriteByteArray(firstPacket)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if firstPacket == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(firstPacket)
-				}
+				_data.WriteByteArray(firstPacket)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadNotifyCleartextNetwork, TransactionIApplicationThreadNotifyCleartextNetwork)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadNotifyCleartextNetwork)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadNotifyCleartextNetwork, _err)
 	}
@@ -3140,7 +3180,7 @@ func (p *ApplicationThreadProxy) StartBinderTracking(
 	}()
 	_data.WriteInterfaceToken(DescriptorIApplicationThread)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadStartBinderTracking, TransactionIApplicationThreadStartBinderTracking)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadStartBinderTracking)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadStartBinderTracking, _err)
 	}
@@ -3184,7 +3224,7 @@ func (p *ApplicationThreadProxy) StopBinderTrackingAndDump(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadStopBinderTrackingAndDump, TransactionIApplicationThreadStopBinderTrackingAndDump)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadStopBinderTrackingAndDump)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadStopBinderTrackingAndDump, _err)
 	}
@@ -3245,7 +3285,7 @@ func (p *ApplicationThreadProxy) ScheduleLocalVoiceInteractionStarted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadScheduleLocalVoiceInteractionStarted, TransactionIApplicationThreadScheduleLocalVoiceInteractionStarted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadScheduleLocalVoiceInteractionStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadScheduleLocalVoiceInteractionStarted, _err)
 	}
@@ -3273,7 +3313,7 @@ func (p *ApplicationThreadProxy) HandleTrustStorageUpdate(
 	}()
 	_data.WriteInterfaceToken(DescriptorIApplicationThread)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadHandleTrustStorageUpdate, TransactionIApplicationThreadHandleTrustStorageUpdate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadHandleTrustStorageUpdate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadHandleTrustStorageUpdate, _err)
 	}
@@ -3317,7 +3357,7 @@ func (p *ApplicationThreadProxy) AttachAgent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadAttachAgent, TransactionIApplicationThreadAttachAgent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadAttachAgent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadAttachAgent, _err)
 	}
@@ -3361,7 +3401,7 @@ func (p *ApplicationThreadProxy) AttachStartupAgents(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadAttachStartupAgents, TransactionIApplicationThreadAttachStartupAgents)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadAttachStartupAgents)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadAttachStartupAgents, _err)
 	}
@@ -3411,7 +3451,7 @@ func (p *ApplicationThreadProxy) ScheduleApplicationInfoChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadScheduleApplicationInfoChanged, TransactionIApplicationThreadScheduleApplicationInfoChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadScheduleApplicationInfoChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadScheduleApplicationInfoChanged, _err)
 	}
@@ -3455,7 +3495,7 @@ func (p *ApplicationThreadProxy) SetNetworkBlockSeq(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadSetNetworkBlockSeq, TransactionIApplicationThreadSetNetworkBlockSeq)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadSetNetworkBlockSeq)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadSetNetworkBlockSeq, _err)
 	}
@@ -3505,7 +3545,7 @@ func (p *ApplicationThreadProxy) ScheduleTransaction(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadScheduleTransaction, TransactionIApplicationThreadScheduleTransaction)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadScheduleTransaction)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadScheduleTransaction, _err)
 	}
@@ -3568,7 +3608,7 @@ func (p *ApplicationThreadProxy) ScheduleTaskFragmentTransaction(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadScheduleTaskFragmentTransaction, TransactionIApplicationThreadScheduleTaskFragmentTransaction)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadScheduleTaskFragmentTransaction)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadScheduleTaskFragmentTransaction, _err)
 	}
@@ -3651,7 +3691,7 @@ func (p *ApplicationThreadProxy) RequestDirectActions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadRequestDirectActions, TransactionIApplicationThreadRequestDirectActions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadRequestDirectActions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadRequestDirectActions, _err)
 	}
@@ -3741,7 +3781,7 @@ func (p *ApplicationThreadProxy) PerformDirectAction(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadPerformDirectAction, TransactionIApplicationThreadPerformDirectAction)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadPerformDirectAction)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadPerformDirectAction, _err)
 	}
@@ -3810,7 +3850,7 @@ func (p *ApplicationThreadProxy) NotifyContentProviderPublishStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadNotifyContentProviderPublishStatus, TransactionIApplicationThreadNotifyContentProviderPublishStatus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadNotifyContentProviderPublishStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadNotifyContentProviderPublishStatus, _err)
 	}
@@ -3904,7 +3944,7 @@ func (p *ApplicationThreadProxy) InstrumentWithoutRestart(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadInstrumentWithoutRestart, TransactionIApplicationThreadInstrumentWithoutRestart)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadInstrumentWithoutRestart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadInstrumentWithoutRestart, _err)
 	}
@@ -3963,7 +4003,9 @@ func (p *ApplicationThreadProxy) UpdateUiTranslationState(
 		if _err := targetSpec.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		{
+		if viewIds == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(viewIds)))
 			for _, _item := range viewIds {
 				_data.WriteInt32(1)
@@ -3997,7 +4039,9 @@ func (p *ApplicationThreadProxy) UpdateUiTranslationState(
 					return _err
 				}
 			case 4:
-				{
+				if viewIds == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(viewIds)))
 					for _, _item := range viewIds {
 						_data.WriteInt32(1)
@@ -4015,7 +4059,7 @@ func (p *ApplicationThreadProxy) UpdateUiTranslationState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadUpdateUiTranslationState, TransactionIApplicationThreadUpdateUiTranslationState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadUpdateUiTranslationState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadUpdateUiTranslationState, _err)
 	}
@@ -4072,7 +4116,7 @@ func (p *ApplicationThreadProxy) ScheduleTimeoutService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadScheduleTimeoutService, TransactionIApplicationThreadScheduleTimeoutService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadScheduleTimeoutService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadScheduleTimeoutService, _err)
 	}
@@ -4134,7 +4178,7 @@ func (p *ApplicationThreadProxy) ScheduleTimeoutServiceForType(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadScheduleTimeoutServiceForType, TransactionIApplicationThreadScheduleTimeoutServiceForType)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadScheduleTimeoutServiceForType)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadScheduleTimeoutServiceForType, _err)
 	}
@@ -4188,7 +4232,7 @@ func (p *ApplicationThreadProxy) SchedulePing(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationThread, MethodIApplicationThreadSchedulePing, TransactionIApplicationThreadSchedulePing)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationThread, MethodIApplicationThreadSchedulePing)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationThread, MethodIApplicationThreadSchedulePing, _err)
 	}

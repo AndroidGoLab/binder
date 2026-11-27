@@ -78,7 +78,7 @@ func (p *ClientManagerProxy) RegisterSender(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIClientManager, MethodIClientManagerRegisterSender, TransactionIClientManagerRegisterSender)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIClientManager, MethodIClientManagerRegisterSender, TransactionIClientManagerRegisterSender)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIClientManager, MethodIClientManagerRegisterSender, _err)
 	}
@@ -156,7 +156,7 @@ func (p *ClientManagerProxy) RegisterPassiveSender(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIClientManager, MethodIClientManagerRegisterPassiveSender, TransactionIClientManagerRegisterPassiveSender)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIClientManager, MethodIClientManagerRegisterPassiveSender, TransactionIClientManagerRegisterPassiveSender)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIClientManager, MethodIClientManagerRegisterPassiveSender, _err)
 	}

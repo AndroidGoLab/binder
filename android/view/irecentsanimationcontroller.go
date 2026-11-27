@@ -99,7 +99,7 @@ func (p *RecentsAnimationControllerProxy) ScreenshotTask(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerScreenshotTask, TransactionIRecentsAnimationControllerScreenshotTask)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerScreenshotTask)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerScreenshotTask, _err)
 	}
@@ -186,7 +186,7 @@ func (p *RecentsAnimationControllerProxy) SetFinishTaskTransaction(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetFinishTaskTransaction, TransactionIRecentsAnimationControllerSetFinishTaskTransaction)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetFinishTaskTransaction)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetFinishTaskTransaction, _err)
 	}
@@ -259,7 +259,7 @@ func (p *RecentsAnimationControllerProxy) Finish(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerFinish, TransactionIRecentsAnimationControllerFinish)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerFinish)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerFinish, _err)
 	}
@@ -319,7 +319,7 @@ func (p *RecentsAnimationControllerProxy) SetInputConsumerEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetInputConsumerEnabled, TransactionIRecentsAnimationControllerSetInputConsumerEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetInputConsumerEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetInputConsumerEnabled, _err)
 	}
@@ -374,7 +374,7 @@ func (p *RecentsAnimationControllerProxy) SetAnimationTargetsBehindSystemBars(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetAnimationTargetsBehindSystemBars, TransactionIRecentsAnimationControllerSetAnimationTargetsBehindSystemBars)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetAnimationTargetsBehindSystemBars)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetAnimationTargetsBehindSystemBars, _err)
 	}
@@ -413,7 +413,7 @@ func (p *RecentsAnimationControllerProxy) CleanupScreenshot(
 	}()
 	_data.WriteInterfaceToken(DescriptorIRecentsAnimationController)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerCleanupScreenshot, TransactionIRecentsAnimationControllerCleanupScreenshot)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerCleanupScreenshot)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerCleanupScreenshot, _err)
 	}
@@ -473,7 +473,7 @@ func (p *RecentsAnimationControllerProxy) SetDeferCancelUntilNextTransition(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetDeferCancelUntilNextTransition, TransactionIRecentsAnimationControllerSetDeferCancelUntilNextTransition)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetDeferCancelUntilNextTransition)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetDeferCancelUntilNextTransition, _err)
 	}
@@ -528,7 +528,7 @@ func (p *RecentsAnimationControllerProxy) SetWillFinishToHome(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetWillFinishToHome, TransactionIRecentsAnimationControllerSetWillFinishToHome)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetWillFinishToHome)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetWillFinishToHome, _err)
 	}
@@ -583,7 +583,7 @@ func (p *RecentsAnimationControllerProxy) RemoveTask(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerRemoveTask, TransactionIRecentsAnimationControllerRemoveTask)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerRemoveTask)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerRemoveTask, _err)
 	}
@@ -643,7 +643,7 @@ func (p *RecentsAnimationControllerProxy) DetachNavigationBarFromApp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerDetachNavigationBarFromApp, TransactionIRecentsAnimationControllerDetachNavigationBarFromApp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerDetachNavigationBarFromApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerDetachNavigationBarFromApp, _err)
 	}
@@ -698,7 +698,7 @@ func (p *RecentsAnimationControllerProxy) AnimateNavigationBarToApp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerAnimateNavigationBarToApp, TransactionIRecentsAnimationControllerAnimateNavigationBarToApp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerAnimateNavigationBarToApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerAnimateNavigationBarToApp, _err)
 	}

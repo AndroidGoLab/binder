@@ -22,7 +22,11 @@ func (s *CameraDesc) MarshalParcel(
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteString16(s.Id)
 	p.WriteInt32(s.VendorFlags)
-	p.WriteByteArray(s.Metadata)
+	if s.Metadata == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Metadata)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

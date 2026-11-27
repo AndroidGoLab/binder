@@ -63,7 +63,7 @@ func (p *WeaverProxy) GetConfig(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWeaver)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWeaver, MethodIWeaverGetConfig, TransactionIWeaverGetConfig)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWeaver, MethodIWeaverGetConfig, TransactionIWeaverGetConfig)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWeaver, MethodIWeaverGetConfig, _err)
 	}
@@ -141,7 +141,7 @@ func (p *WeaverProxy) Read(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWeaver, MethodIWeaverRead, TransactionIWeaverRead)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWeaver, MethodIWeaverRead, TransactionIWeaverRead)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWeaver, MethodIWeaverRead, _err)
 	}
@@ -232,7 +232,7 @@ func (p *WeaverProxy) Write(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWeaver, MethodIWeaverWrite, TransactionIWeaverWrite)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWeaver, MethodIWeaverWrite, TransactionIWeaverWrite)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWeaver, MethodIWeaverWrite, _err)
 	}

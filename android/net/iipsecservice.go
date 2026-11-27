@@ -130,7 +130,7 @@ func (p *IpSecServiceProxy) AllocateSecurityParameterIndex(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIpSecService, MethodIIpSecServiceAllocateSecurityParameterIndex, TransactionIIpSecServiceAllocateSecurityParameterIndex)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpSecService, MethodIIpSecServiceAllocateSecurityParameterIndex)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIpSecService, MethodIIpSecServiceAllocateSecurityParameterIndex, _err)
 	}
@@ -200,7 +200,7 @@ func (p *IpSecServiceProxy) ReleaseSecurityParameterIndex(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIpSecService, MethodIIpSecServiceReleaseSecurityParameterIndex, TransactionIIpSecServiceReleaseSecurityParameterIndex)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpSecService, MethodIIpSecServiceReleaseSecurityParameterIndex)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIpSecService, MethodIIpSecServiceReleaseSecurityParameterIndex, _err)
 	}
@@ -268,7 +268,7 @@ func (p *IpSecServiceProxy) OpenUdpEncapsulationSocket(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIpSecService, MethodIIpSecServiceOpenUdpEncapsulationSocket, TransactionIIpSecServiceOpenUdpEncapsulationSocket)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpSecService, MethodIIpSecServiceOpenUdpEncapsulationSocket)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIpSecService, MethodIIpSecServiceOpenUdpEncapsulationSocket, _err)
 	}
@@ -338,7 +338,7 @@ func (p *IpSecServiceProxy) CloseUdpEncapsulationSocket(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIpSecService, MethodIIpSecServiceCloseUdpEncapsulationSocket, TransactionIIpSecServiceCloseUdpEncapsulationSocket)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpSecService, MethodIIpSecServiceCloseUdpEncapsulationSocket)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIpSecService, MethodIIpSecServiceCloseUdpEncapsulationSocket, _err)
 	}
@@ -427,7 +427,7 @@ func (p *IpSecServiceProxy) CreateTunnelInterface(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIpSecService, MethodIIpSecServiceCreateTunnelInterface, TransactionIIpSecServiceCreateTunnelInterface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpSecService, MethodIIpSecServiceCreateTunnelInterface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIpSecService, MethodIIpSecServiceCreateTunnelInterface, _err)
 	}
@@ -510,7 +510,7 @@ func (p *IpSecServiceProxy) AddAddressToTunnelInterface(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIpSecService, MethodIIpSecServiceAddAddressToTunnelInterface, TransactionIIpSecServiceAddAddressToTunnelInterface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpSecService, MethodIIpSecServiceAddAddressToTunnelInterface)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIpSecService, MethodIIpSecServiceAddAddressToTunnelInterface, _err)
 	}
@@ -578,7 +578,7 @@ func (p *IpSecServiceProxy) RemoveAddressFromTunnelInterface(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIpSecService, MethodIIpSecServiceRemoveAddressFromTunnelInterface, TransactionIIpSecServiceRemoveAddressFromTunnelInterface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpSecService, MethodIIpSecServiceRemoveAddressFromTunnelInterface)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIpSecService, MethodIIpSecServiceRemoveAddressFromTunnelInterface, _err)
 	}
@@ -649,7 +649,7 @@ func (p *IpSecServiceProxy) SetNetworkForTunnelInterface(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIpSecService, MethodIIpSecServiceSetNetworkForTunnelInterface, TransactionIIpSecServiceSetNetworkForTunnelInterface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpSecService, MethodIIpSecServiceSetNetworkForTunnelInterface)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIpSecService, MethodIIpSecServiceSetNetworkForTunnelInterface, _err)
 	}
@@ -709,7 +709,7 @@ func (p *IpSecServiceProxy) DeleteTunnelInterface(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIpSecService, MethodIIpSecServiceDeleteTunnelInterface, TransactionIIpSecServiceDeleteTunnelInterface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpSecService, MethodIIpSecServiceDeleteTunnelInterface)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIpSecService, MethodIIpSecServiceDeleteTunnelInterface, _err)
 	}
@@ -785,7 +785,7 @@ func (p *IpSecServiceProxy) CreateTransform(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIpSecService, MethodIIpSecServiceCreateTransform, TransactionIIpSecServiceCreateTransform)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpSecService, MethodIIpSecServiceCreateTransform)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIpSecService, MethodIIpSecServiceCreateTransform, _err)
 	}
@@ -870,7 +870,7 @@ func (p *IpSecServiceProxy) MigrateTransform(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIpSecService, MethodIIpSecServiceMigrateTransform, TransactionIIpSecServiceMigrateTransform)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpSecService, MethodIIpSecServiceMigrateTransform)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIpSecService, MethodIIpSecServiceMigrateTransform, _err)
 	}
@@ -925,7 +925,7 @@ func (p *IpSecServiceProxy) DeleteTransform(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIpSecService, MethodIIpSecServiceDeleteTransform, TransactionIIpSecServiceDeleteTransform)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpSecService, MethodIIpSecServiceDeleteTransform)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIpSecService, MethodIIpSecServiceDeleteTransform, _err)
 	}
@@ -980,7 +980,7 @@ func (p *IpSecServiceProxy) GetTransformState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIpSecService, MethodIIpSecServiceGetTransformState, TransactionIIpSecServiceGetTransformState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpSecService, MethodIIpSecServiceGetTransformState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIpSecService, MethodIIpSecServiceGetTransformState, _err)
 	}
@@ -1055,7 +1055,7 @@ func (p *IpSecServiceProxy) ApplyTransportModeTransform(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIpSecService, MethodIIpSecServiceApplyTransportModeTransform, TransactionIIpSecServiceApplyTransportModeTransform)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpSecService, MethodIIpSecServiceApplyTransportModeTransform)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIpSecService, MethodIIpSecServiceApplyTransportModeTransform, _err)
 	}
@@ -1125,7 +1125,7 @@ func (p *IpSecServiceProxy) ApplyTunnelModeTransform(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIpSecService, MethodIIpSecServiceApplyTunnelModeTransform, TransactionIIpSecServiceApplyTunnelModeTransform)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpSecService, MethodIIpSecServiceApplyTunnelModeTransform)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIpSecService, MethodIIpSecServiceApplyTunnelModeTransform, _err)
 	}
@@ -1180,7 +1180,7 @@ func (p *IpSecServiceProxy) RemoveTransportModeTransforms(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIpSecService, MethodIIpSecServiceRemoveTransportModeTransforms, TransactionIIpSecServiceRemoveTransportModeTransforms)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpSecService, MethodIIpSecServiceRemoveTransportModeTransforms)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIpSecService, MethodIIpSecServiceRemoveTransportModeTransforms, _err)
 	}

@@ -20,7 +20,11 @@ func (s *VendorSpecificData) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteFixedByteArray(s.CharacteristicUuid, 16)
-	p.WriteByteArray(s.OpaqueValue)
+	if s.OpaqueValue == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.OpaqueValue)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

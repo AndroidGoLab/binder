@@ -72,7 +72,7 @@ func (p *StartInstallingUpdateCallbackProxy) OnStartInstallingUpdateError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorStartInstallingUpdateCallback, MethodStartInstallingUpdateCallbackOnStartInstallingUpdateError, TransactionStartInstallingUpdateCallbackOnStartInstallingUpdateError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorStartInstallingUpdateCallback, MethodStartInstallingUpdateCallbackOnStartInstallingUpdateError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorStartInstallingUpdateCallback, MethodStartInstallingUpdateCallbackOnStartInstallingUpdateError, _err)
 	}

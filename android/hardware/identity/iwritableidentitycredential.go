@@ -109,7 +109,7 @@ func (p *WritableIdentityCredentialProxy) GetAttestationCertificate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialGetAttestationCertificate, TransactionIWritableIdentityCredentialGetAttestationCertificate)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialGetAttestationCertificate, TransactionIWritableIdentityCredentialGetAttestationCertificate)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialGetAttestationCertificate, _err)
 	}
@@ -202,7 +202,7 @@ func (p *WritableIdentityCredentialProxy) StartPersonalization(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialStartPersonalization, TransactionIWritableIdentityCredentialStartPersonalization)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialStartPersonalization, TransactionIWritableIdentityCredentialStartPersonalization)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialStartPersonalization, _err)
 	}
@@ -283,7 +283,7 @@ func (p *WritableIdentityCredentialProxy) AddAccessControlProfile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialAddAccessControlProfile, TransactionIWritableIdentityCredentialAddAccessControlProfile)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialAddAccessControlProfile, TransactionIWritableIdentityCredentialAddAccessControlProfile)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialAddAccessControlProfile, _err)
 	}
@@ -373,7 +373,7 @@ func (p *WritableIdentityCredentialProxy) BeginAddEntry(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialBeginAddEntry, TransactionIWritableIdentityCredentialBeginAddEntry)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialBeginAddEntry, TransactionIWritableIdentityCredentialBeginAddEntry)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialBeginAddEntry, _err)
 	}
@@ -436,7 +436,7 @@ func (p *WritableIdentityCredentialProxy) AddEntryValue(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialAddEntryValue, TransactionIWritableIdentityCredentialAddEntryValue)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialAddEntryValue, TransactionIWritableIdentityCredentialAddEntryValue)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialAddEntryValue, _err)
 	}
@@ -487,10 +487,33 @@ func (p *WritableIdentityCredentialProxy) FinishAddingEntries(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWritableIdentityCredential)
-	_data.WriteInt32(int32(len((*credentialData))))
-	_data.WriteInt32(int32(len((*proofOfProvisioningSignature))))
+	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialFinishAddingEntries)
+	_compiledDescs := []string{
+		"[B",
+		"[B",
+	}
+	_sent0 := true
+	_sent1 := true
+	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+		_data.WriteInt32(int32(len((*credentialData))))
+		_data.WriteInt32(int32(len((*proofOfProvisioningSignature))))
+	} else {
+		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent0 = false
+		_sent1 = false
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 0:
+				_sent0 = true
+				_data.WriteInt32(int32(len((*credentialData))))
+			case 1:
+				_sent1 = true
+				_data.WriteInt32(int32(len((*proofOfProvisioningSignature))))
+			}
+		}
+	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialFinishAddingEntries, TransactionIWritableIdentityCredentialFinishAddingEntries)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialFinishAddingEntries, TransactionIWritableIdentityCredentialFinishAddingEntries)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialFinishAddingEntries, _err)
 	}
@@ -514,13 +537,17 @@ func (p *WritableIdentityCredentialProxy) FinishAddingEntries(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	(*credentialData), _err = _reply.ReadByteArray()
-	if _err != nil {
-		return _err
+	if _sent0 {
+		(*credentialData), _err = _reply.ReadByteArray()
+		if _err != nil {
+			return _err
+		}
 	}
-	(*proofOfProvisioningSignature), _err = _reply.ReadByteArray()
-	if _err != nil {
-		return _err
+	if _sent1 {
+		(*proofOfProvisioningSignature), _err = _reply.ReadByteArray()
+		if _err != nil {
+			return _err
+		}
 	}
 
 	return nil
@@ -553,7 +580,7 @@ func (p *WritableIdentityCredentialProxy) SetExpectedProofOfProvisioningSize(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialSetExpectedProofOfProvisioningSize, TransactionIWritableIdentityCredentialSetExpectedProofOfProvisioningSize)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialSetExpectedProofOfProvisioningSize, TransactionIWritableIdentityCredentialSetExpectedProofOfProvisioningSize)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialSetExpectedProofOfProvisioningSize, _err)
 	}
@@ -629,7 +656,7 @@ func (p *WritableIdentityCredentialProxy) SetRemotelyProvisionedAttestationKey(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialSetRemotelyProvisionedAttestationKey, TransactionIWritableIdentityCredentialSetRemotelyProvisionedAttestationKey)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialSetRemotelyProvisionedAttestationKey, TransactionIWritableIdentityCredentialSetRemotelyProvisionedAttestationKey)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWritableIdentityCredential, MethodIWritableIdentityCredentialSetRemotelyProvisionedAttestationKey, _err)
 	}
@@ -704,9 +731,7 @@ func (s *WritableIdentityCredentialStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -845,7 +870,11 @@ func (s *WritableIdentityCredentialStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionIWritableIdentityCredentialFinishAddingEntries:
 		var _arg_credentialData []byte
@@ -881,8 +910,16 @@ func (s *WritableIdentityCredentialStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_arg_credentialData)
-		_reply.WriteByteArray(_arg_proofOfProvisioningSignature)
+		if _arg_credentialData == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_arg_credentialData)
+		}
+		if _arg_proofOfProvisioningSignature == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_arg_proofOfProvisioningSignature)
+		}
 		return _reply, nil
 	case TransactionIWritableIdentityCredentialSetExpectedProofOfProvisioningSize:
 		_arg_expectedProofOfProvisioningSize, _err := _data.ReadInt32()

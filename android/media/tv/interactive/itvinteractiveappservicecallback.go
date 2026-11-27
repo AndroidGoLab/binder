@@ -77,7 +77,7 @@ func (p *TvInteractiveAppServiceCallbackProxy) OnStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppServiceCallback, MethodITvInteractiveAppServiceCallbackOnStateChanged, TransactionITvInteractiveAppServiceCallbackOnStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppServiceCallback, MethodITvInteractiveAppServiceCallbackOnStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppServiceCallback, MethodITvInteractiveAppServiceCallbackOnStateChanged, _err)
 	}

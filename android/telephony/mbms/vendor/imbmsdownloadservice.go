@@ -120,7 +120,7 @@ func (p *MbmsDownloadServiceProxy) Initialize(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceInitialize, TransactionIMbmsDownloadServiceInitialize)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceInitialize)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceInitialize, _err)
 	}
@@ -177,7 +177,9 @@ func (p *MbmsDownloadServiceProxy) RequestUpdateFileServices(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
-		{
+		if serviceClasses == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(serviceClasses)))
 			for _, _item := range serviceClasses {
 				_data.WriteString16(_item)
@@ -190,7 +192,9 @@ func (p *MbmsDownloadServiceProxy) RequestUpdateFileServices(
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
-				{
+				if serviceClasses == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(serviceClasses)))
 					for _, _item := range serviceClasses {
 						_data.WriteString16(_item)
@@ -200,7 +204,7 @@ func (p *MbmsDownloadServiceProxy) RequestUpdateFileServices(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceRequestUpdateFileServices, TransactionIMbmsDownloadServiceRequestUpdateFileServices)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceRequestUpdateFileServices)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceRequestUpdateFileServices, _err)
 	}
@@ -265,7 +269,7 @@ func (p *MbmsDownloadServiceProxy) SetTempFileRootDirectory(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceSetTempFileRootDirectory, TransactionIMbmsDownloadServiceSetTempFileRootDirectory)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceSetTempFileRootDirectory)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceSetTempFileRootDirectory, _err)
 	}
@@ -317,11 +321,7 @@ func (p *MbmsDownloadServiceProxy) AddServiceAnnouncement(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
-		if contents == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(contents)
-		}
+		_data.WriteByteArray(contents)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -329,16 +329,12 @@ func (p *MbmsDownloadServiceProxy) AddServiceAnnouncement(
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
-				if contents == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(contents)
-				}
+				_data.WriteByteArray(contents)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceAddServiceAnnouncement, TransactionIMbmsDownloadServiceAddServiceAnnouncement)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceAddServiceAnnouncement)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceAddServiceAnnouncement, _err)
 	}
@@ -404,7 +400,7 @@ func (p *MbmsDownloadServiceProxy) Download(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceDownload, TransactionIMbmsDownloadServiceDownload)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceDownload)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceDownload, _err)
 	}
@@ -483,7 +479,7 @@ func (p *MbmsDownloadServiceProxy) AddStatusListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceAddStatusListener, TransactionIMbmsDownloadServiceAddStatusListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceAddStatusListener)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceAddStatusListener, _err)
 	}
@@ -567,7 +563,7 @@ func (p *MbmsDownloadServiceProxy) RemoveStatusListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceRemoveStatusListener, TransactionIMbmsDownloadServiceRemoveStatusListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceRemoveStatusListener)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceRemoveStatusListener, _err)
 	}
@@ -651,7 +647,7 @@ func (p *MbmsDownloadServiceProxy) AddProgressListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceAddProgressListener, TransactionIMbmsDownloadServiceAddProgressListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceAddProgressListener)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceAddProgressListener, _err)
 	}
@@ -735,7 +731,7 @@ func (p *MbmsDownloadServiceProxy) RemoveProgressListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceRemoveProgressListener, TransactionIMbmsDownloadServiceRemoveProgressListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceRemoveProgressListener)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceRemoveProgressListener, _err)
 	}
@@ -800,7 +796,7 @@ func (p *MbmsDownloadServiceProxy) ListPendingDownloads(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceListPendingDownloads, TransactionIMbmsDownloadServiceListPendingDownloads)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceListPendingDownloads)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceListPendingDownloads, _err)
 	}
@@ -884,7 +880,7 @@ func (p *MbmsDownloadServiceProxy) CancelDownload(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceCancelDownload, TransactionIMbmsDownloadServiceCancelDownload)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceCancelDownload)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceCancelDownload, _err)
 	}
@@ -961,7 +957,7 @@ func (p *MbmsDownloadServiceProxy) RequestDownloadState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceRequestDownloadState, TransactionIMbmsDownloadServiceRequestDownloadState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceRequestDownloadState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceRequestDownloadState, _err)
 	}
@@ -1027,7 +1023,7 @@ func (p *MbmsDownloadServiceProxy) ResetDownloadKnowledge(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceResetDownloadKnowledge, TransactionIMbmsDownloadServiceResetDownloadKnowledge)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceResetDownloadKnowledge)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceResetDownloadKnowledge, _err)
 	}
@@ -1087,7 +1083,7 @@ func (p *MbmsDownloadServiceProxy) Dispose(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceDispose, TransactionIMbmsDownloadServiceDispose)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceDispose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceDispose, _err)
 	}

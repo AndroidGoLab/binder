@@ -67,7 +67,7 @@ func (p *DirProxy) ReadNextFilenames(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDir, MethodIDirReadNextFilenames, TransactionIDirReadNextFilenames)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDir, MethodIDirReadNextFilenames)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDir, MethodIDirReadNextFilenames, _err)
 	}

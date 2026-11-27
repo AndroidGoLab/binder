@@ -85,7 +85,7 @@ func (p *LocalWallpaperColorConsumerProxy) OnColorsChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocalWallpaperColorConsumer, MethodILocalWallpaperColorConsumerOnColorsChanged, TransactionILocalWallpaperColorConsumerOnColorsChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocalWallpaperColorConsumer, MethodILocalWallpaperColorConsumerOnColorsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocalWallpaperColorConsumer, MethodILocalWallpaperColorConsumerOnColorsChanged, _err)
 	}

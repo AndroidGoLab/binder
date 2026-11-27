@@ -67,7 +67,7 @@ func (p *HdmiControlCallbackProxy) OnComplete(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiControlCallback, MethodIHdmiControlCallbackOnComplete, TransactionIHdmiControlCallbackOnComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiControlCallback, MethodIHdmiControlCallbackOnComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiControlCallback, MethodIHdmiControlCallbackOnComplete, _err)
 	}

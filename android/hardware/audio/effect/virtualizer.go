@@ -90,9 +90,7 @@ func (u *Virtualizer) MarshalParcel(
 	case VirtualizerTagStrengthPm:
 		p.WriteInt32(u.StrengthPm)
 	case VirtualizerTagSpeakerAngles:
-		if u.SpeakerAngles == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.SpeakerAngles)))
 			for _, _item := range u.SpeakerAngles {
 				p.WriteInt32(1)

@@ -106,7 +106,7 @@ func (p *ComponentStoreProxy) CopyBuffer(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComponentStore, MethodIComponentStoreCopyBuffer, TransactionIComponentStoreCopyBuffer)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComponentStore, MethodIComponentStoreCopyBuffer, TransactionIComponentStoreCopyBuffer)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComponentStore, MethodIComponentStoreCopyBuffer, _err)
 	}
@@ -183,7 +183,7 @@ func (p *ComponentStoreProxy) CreateComponent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComponentStore, MethodIComponentStoreCreateComponent, TransactionIComponentStoreCreateComponent)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComponentStore, MethodIComponentStoreCreateComponent, TransactionIComponentStoreCreateComponent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComponentStore, MethodIComponentStoreCreateComponent, _err)
 	}
@@ -255,7 +255,7 @@ func (p *ComponentStoreProxy) CreateInterface(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComponentStore, MethodIComponentStoreCreateInterface, TransactionIComponentStoreCreateInterface)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComponentStore, MethodIComponentStoreCreateInterface, TransactionIComponentStoreCreateInterface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComponentStore, MethodIComponentStoreCreateInterface, _err)
 	}
@@ -311,7 +311,7 @@ func (p *ComponentStoreProxy) GetConfigurable(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIComponentStore)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComponentStore, MethodIComponentStoreGetConfigurable, TransactionIComponentStoreGetConfigurable)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComponentStore, MethodIComponentStoreGetConfigurable, TransactionIComponentStoreGetConfigurable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComponentStore, MethodIComponentStoreGetConfigurable, _err)
 	}
@@ -367,7 +367,7 @@ func (p *ComponentStoreProxy) GetPoolClientManager(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIComponentStore)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComponentStore, MethodIComponentStoreGetPoolClientManager, TransactionIComponentStoreGetPoolClientManager)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComponentStore, MethodIComponentStoreGetPoolClientManager, TransactionIComponentStoreGetPoolClientManager)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComponentStore, MethodIComponentStoreGetPoolClientManager, _err)
 	}
@@ -445,7 +445,7 @@ func (p *ComponentStoreProxy) GetStructDescriptors(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComponentStore, MethodIComponentStoreGetStructDescriptors, TransactionIComponentStoreGetStructDescriptors)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComponentStore, MethodIComponentStoreGetStructDescriptors, TransactionIComponentStoreGetStructDescriptors)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComponentStore, MethodIComponentStoreGetStructDescriptors, _err)
 	}
@@ -507,7 +507,7 @@ func (p *ComponentStoreProxy) ListComponents(
 	}()
 	_data.WriteInterfaceToken(DescriptorIComponentStore)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComponentStore, MethodIComponentStoreListComponents, TransactionIComponentStoreListComponents)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComponentStore, MethodIComponentStoreListComponents, TransactionIComponentStoreListComponents)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComponentStore, MethodIComponentStoreListComponents, _err)
 	}
@@ -573,7 +573,7 @@ func (p *ComponentStoreProxy) CreateInputSurface(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIComponentStore)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComponentStore, MethodIComponentStoreCreateInputSurface, TransactionIComponentStoreCreateInputSurface)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComponentStore, MethodIComponentStoreCreateInputSurface, TransactionIComponentStoreCreateInputSurface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComponentStore, MethodIComponentStoreCreateInputSurface, _err)
 	}
@@ -817,9 +817,7 @@ func (s *ComponentStoreStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -837,9 +835,7 @@ func (s *ComponentStoreStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)

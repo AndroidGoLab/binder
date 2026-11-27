@@ -90,7 +90,7 @@ func (p *LnbProxy) SetCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILnb, MethodILnbSetCallback, TransactionILnbSetCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorILnb, MethodILnbSetCallback, TransactionILnbSetCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILnb, MethodILnbSetCallback, _err)
 	}
@@ -150,7 +150,7 @@ func (p *LnbProxy) SetVoltage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILnb, MethodILnbSetVoltage, TransactionILnbSetVoltage)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorILnb, MethodILnbSetVoltage, TransactionILnbSetVoltage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILnb, MethodILnbSetVoltage, _err)
 	}
@@ -205,7 +205,7 @@ func (p *LnbProxy) SetTone(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILnb, MethodILnbSetTone, TransactionILnbSetTone)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorILnb, MethodILnbSetTone, TransactionILnbSetTone)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILnb, MethodILnbSetTone, _err)
 	}
@@ -260,7 +260,7 @@ func (p *LnbProxy) SetSatellitePosition(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILnb, MethodILnbSetSatellitePosition, TransactionILnbSetSatellitePosition)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorILnb, MethodILnbSetSatellitePosition, TransactionILnbSetSatellitePosition)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILnb, MethodILnbSetSatellitePosition, _err)
 	}
@@ -323,7 +323,7 @@ func (p *LnbProxy) SendDiseqcMessage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILnb, MethodILnbSendDiseqcMessage, TransactionILnbSendDiseqcMessage)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorILnb, MethodILnbSendDiseqcMessage, TransactionILnbSendDiseqcMessage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILnb, MethodILnbSendDiseqcMessage, _err)
 	}
@@ -362,7 +362,7 @@ func (p *LnbProxy) Close(
 	}()
 	_data.WriteInterfaceToken(DescriptorILnb)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILnb, MethodILnbClose, TransactionILnbClose)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorILnb, MethodILnbClose, TransactionILnbClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILnb, MethodILnbClose, _err)
 	}

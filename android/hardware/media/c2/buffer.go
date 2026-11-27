@@ -23,9 +23,7 @@ func (s *Buffer) MarshalParcel(
 	if _err := s.Info.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	if s.Blocks == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Blocks)))
 		for _, _item := range s.Blocks {
 			p.WriteInt32(1)

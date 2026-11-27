@@ -73,9 +73,7 @@ func (s *StkCcUnsolSsResult) MarshalParcel(
 	p.WriteInt32(s.TeleserviceType)
 	p.WriteInt32(s.ServiceClass)
 	p.WriteInt32(int32(s.Result))
-	if s.SsInfo == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.SsInfo)))
 		for _, _item := range s.SsInfo {
 			p.WriteInt32(1)
@@ -84,9 +82,7 @@ func (s *StkCcUnsolSsResult) MarshalParcel(
 			}
 		}
 	}
-	if s.CfData == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.CfData)))
 		for _, _item := range s.CfData {
 			p.WriteInt32(1)

@@ -86,7 +86,7 @@ func (p *InterceptorProxy) CreateSocket(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInterceptor, MethodIInterceptorCreateSocket, TransactionIInterceptorCreateSocket)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIInterceptor, MethodIInterceptorCreateSocket, TransactionIInterceptorCreateSocket)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInterceptor, MethodIInterceptorCreateSocket, _err)
 	}
@@ -157,7 +157,7 @@ func (p *InterceptorProxy) CloseSocket(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInterceptor, MethodIInterceptorCloseSocket, TransactionIInterceptorCloseSocket)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIInterceptor, MethodIInterceptorCloseSocket, TransactionIInterceptorCloseSocket)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInterceptor, MethodIInterceptorCloseSocket, _err)
 	}
@@ -223,7 +223,7 @@ func (p *InterceptorProxy) SubscribeGroup(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInterceptor, MethodIInterceptorSubscribeGroup, TransactionIInterceptorSubscribeGroup)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIInterceptor, MethodIInterceptorSubscribeGroup, TransactionIInterceptorSubscribeGroup)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInterceptor, MethodIInterceptorSubscribeGroup, _err)
 	}
@@ -289,7 +289,7 @@ func (p *InterceptorProxy) UnsubscribeGroup(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInterceptor, MethodIInterceptorUnsubscribeGroup, TransactionIInterceptorUnsubscribeGroup)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIInterceptor, MethodIInterceptorUnsubscribeGroup, TransactionIInterceptorUnsubscribeGroup)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInterceptor, MethodIInterceptorUnsubscribeGroup, _err)
 	}

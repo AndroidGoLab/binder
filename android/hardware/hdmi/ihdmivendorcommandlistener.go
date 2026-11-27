@@ -67,11 +67,7 @@ func (p *HdmiVendorCommandListenerProxy) OnReceived(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(logicalAddress)
 		_data.WriteInt32(destAddress)
-		if operands == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(operands)
-		}
+		_data.WriteByteArray(operands)
 		_data.WriteBool(hasVendorId)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -82,18 +78,14 @@ func (p *HdmiVendorCommandListenerProxy) OnReceived(
 			case 1:
 				_data.WriteInt32(destAddress)
 			case 2:
-				if operands == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(operands)
-				}
+				_data.WriteByteArray(operands)
 			case 3:
 				_data.WriteBool(hasVendorId)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiVendorCommandListener, MethodIHdmiVendorCommandListenerOnReceived, TransactionIHdmiVendorCommandListenerOnReceived)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiVendorCommandListener, MethodIHdmiVendorCommandListenerOnReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiVendorCommandListener, MethodIHdmiVendorCommandListenerOnReceived, _err)
 	}
@@ -142,7 +134,7 @@ func (p *HdmiVendorCommandListenerProxy) OnControlStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiVendorCommandListener, MethodIHdmiVendorCommandListenerOnControlStateChanged, TransactionIHdmiVendorCommandListenerOnControlStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiVendorCommandListener, MethodIHdmiVendorCommandListenerOnControlStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiVendorCommandListener, MethodIHdmiVendorCommandListenerOnControlStateChanged, _err)
 	}

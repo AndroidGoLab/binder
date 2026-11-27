@@ -83,7 +83,7 @@ func (p *RemoteViewsFactoryProxy) OnDataSetChanged(
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteViewsFactory)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryOnDataSetChanged, TransactionIRemoteViewsFactoryOnDataSetChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryOnDataSetChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryOnDataSetChanged, _err)
 	}
@@ -122,7 +122,7 @@ func (p *RemoteViewsFactoryProxy) OnDataSetChangedAsync(
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteViewsFactory)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryOnDataSetChangedAsync, TransactionIRemoteViewsFactoryOnDataSetChangedAsync)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryOnDataSetChangedAsync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryOnDataSetChangedAsync, _err)
 	}
@@ -176,7 +176,7 @@ func (p *RemoteViewsFactoryProxy) OnDestroy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryOnDestroy, TransactionIRemoteViewsFactoryOnDestroy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryOnDestroy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryOnDestroy, _err)
 	}
@@ -204,7 +204,7 @@ func (p *RemoteViewsFactoryProxy) GetCount(
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteViewsFactory)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetCount, TransactionIRemoteViewsFactoryGetCount)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetCount)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetCount, _err)
 	}
@@ -264,7 +264,7 @@ func (p *RemoteViewsFactoryProxy) GetViewAt(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetViewAt, TransactionIRemoteViewsFactoryGetViewAt)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetViewAt)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetViewAt, _err)
 	}
@@ -313,7 +313,7 @@ func (p *RemoteViewsFactoryProxy) GetLoadingView(
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteViewsFactory)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetLoadingView, TransactionIRemoteViewsFactoryGetLoadingView)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetLoadingView)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetLoadingView, _err)
 	}
@@ -362,7 +362,7 @@ func (p *RemoteViewsFactoryProxy) GetViewTypeCount(
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteViewsFactory)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetViewTypeCount, TransactionIRemoteViewsFactoryGetViewTypeCount)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetViewTypeCount)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetViewTypeCount, _err)
 	}
@@ -422,7 +422,7 @@ func (p *RemoteViewsFactoryProxy) GetItemId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetItemId, TransactionIRemoteViewsFactoryGetItemId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetItemId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetItemId, _err)
 	}
@@ -466,7 +466,7 @@ func (p *RemoteViewsFactoryProxy) HasStableIds(
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteViewsFactory)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryHasStableIds, TransactionIRemoteViewsFactoryHasStableIds)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryHasStableIds)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryHasStableIds, _err)
 	}
@@ -510,7 +510,7 @@ func (p *RemoteViewsFactoryProxy) IsCreated(
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteViewsFactory)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryIsCreated, TransactionIRemoteViewsFactoryIsCreated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryIsCreated)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryIsCreated, _err)
 	}
@@ -554,7 +554,7 @@ func (p *RemoteViewsFactoryProxy) GetRemoteCollectionItems(
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteViewsFactory)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetRemoteCollectionItems, TransactionIRemoteViewsFactoryGetRemoteCollectionItems)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetRemoteCollectionItems)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetRemoteCollectionItems, _err)
 	}

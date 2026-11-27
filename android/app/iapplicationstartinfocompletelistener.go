@@ -73,7 +73,7 @@ func (p *ApplicationStartInfoCompleteListenerProxy) OnApplicationStartInfoComple
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApplicationStartInfoCompleteListener, MethodIApplicationStartInfoCompleteListenerOnApplicationStartInfoComplete, TransactionIApplicationStartInfoCompleteListenerOnApplicationStartInfoComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationStartInfoCompleteListener, MethodIApplicationStartInfoCompleteListenerOnApplicationStartInfoComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationStartInfoCompleteListener, MethodIApplicationStartInfoCompleteListenerOnApplicationStartInfoComplete, _err)
 	}

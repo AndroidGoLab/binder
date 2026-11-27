@@ -110,7 +110,7 @@ func (p *MediaBrowserServiceProxy) Connect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaBrowserService, MethodIMediaBrowserServiceConnect, TransactionIMediaBrowserServiceConnect)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaBrowserService, MethodIMediaBrowserServiceConnect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaBrowserService, MethodIMediaBrowserServiceConnect, _err)
 	}
@@ -162,7 +162,7 @@ func (p *MediaBrowserServiceProxy) Disconnect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaBrowserService, MethodIMediaBrowserServiceDisconnect, TransactionIMediaBrowserServiceDisconnect)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaBrowserService, MethodIMediaBrowserServiceDisconnect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaBrowserService, MethodIMediaBrowserServiceDisconnect, _err)
 	}
@@ -219,7 +219,7 @@ func (p *MediaBrowserServiceProxy) AddSubscriptionDeprecated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaBrowserService, MethodIMediaBrowserServiceAddSubscriptionDeprecated, TransactionIMediaBrowserServiceAddSubscriptionDeprecated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaBrowserService, MethodIMediaBrowserServiceAddSubscriptionDeprecated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaBrowserService, MethodIMediaBrowserServiceAddSubscriptionDeprecated, _err)
 	}
@@ -276,7 +276,7 @@ func (p *MediaBrowserServiceProxy) RemoveSubscriptionDeprecated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaBrowserService, MethodIMediaBrowserServiceRemoveSubscriptionDeprecated, TransactionIMediaBrowserServiceRemoveSubscriptionDeprecated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaBrowserService, MethodIMediaBrowserServiceRemoveSubscriptionDeprecated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaBrowserService, MethodIMediaBrowserServiceRemoveSubscriptionDeprecated, _err)
 	}
@@ -344,7 +344,7 @@ func (p *MediaBrowserServiceProxy) GetMediaItem(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaBrowserService, MethodIMediaBrowserServiceGetMediaItem, TransactionIMediaBrowserServiceGetMediaItem)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaBrowserService, MethodIMediaBrowserServiceGetMediaItem)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaBrowserService, MethodIMediaBrowserServiceGetMediaItem, _err)
 	}
@@ -421,7 +421,7 @@ func (p *MediaBrowserServiceProxy) AddSubscription(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaBrowserService, MethodIMediaBrowserServiceAddSubscription, TransactionIMediaBrowserServiceAddSubscription)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaBrowserService, MethodIMediaBrowserServiceAddSubscription)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaBrowserService, MethodIMediaBrowserServiceAddSubscription, _err)
 	}
@@ -487,7 +487,7 @@ func (p *MediaBrowserServiceProxy) RemoveSubscription(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaBrowserService, MethodIMediaBrowserServiceRemoveSubscription, TransactionIMediaBrowserServiceRemoveSubscription)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaBrowserService, MethodIMediaBrowserServiceRemoveSubscription)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaBrowserService, MethodIMediaBrowserServiceRemoveSubscription, _err)
 	}

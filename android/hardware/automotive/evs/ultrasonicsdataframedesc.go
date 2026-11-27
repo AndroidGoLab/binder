@@ -26,11 +26,17 @@ func (s *UltrasonicsDataFrameDesc) MarshalParcel(
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt64(s.TimestampNs)
 	p.WriteInt32(s.Id)
-	p.WriteByteArray(s.TransmittersIdList)
-	p.WriteByteArray(s.ReceiversIdList)
-	if s.ReceiversReadingsCountList == nil {
-		p.WriteInt32(-1)
+	if s.TransmittersIdList == nil {
+		p.WriteInt32(0)
 	} else {
+		p.WriteByteArray(s.TransmittersIdList)
+	}
+	if s.ReceiversIdList == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.ReceiversIdList)
+	}
+	{
 		p.WriteInt32(int32(len(s.ReceiversReadingsCountList)))
 		for _, _item := range s.ReceiversReadingsCountList {
 			p.WriteInt32(_item)

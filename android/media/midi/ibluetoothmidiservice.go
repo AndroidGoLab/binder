@@ -78,7 +78,7 @@ func (p *BluetoothMidiServiceProxy) AddBluetoothDevice(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothMidiService, MethodIBluetoothMidiServiceAddBluetoothDevice, TransactionIBluetoothMidiServiceAddBluetoothDevice)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothMidiService, MethodIBluetoothMidiServiceAddBluetoothDevice)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothMidiService, MethodIBluetoothMidiServiceAddBluetoothDevice, _err)
 	}

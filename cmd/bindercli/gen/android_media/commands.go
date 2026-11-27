@@ -8981,6 +8981,9 @@ func newCmdAndroidMediaIAudioPolicyService_ListAudioPorts() *cobra.Command {
 			flagCount.Value, _ = cmd.Flags().GetInt32("count-value")
 
 			var flagPorts []media.AudioPortFw
+			if _n, _ := cmd.Flags().GetInt32("ports-length"); _n > 0 {
+				flagPorts = make([]media.AudioPortFw, _n)
+			}
 			result, err := svcProxy.ListAudioPorts(ctx, flagRole, flagType_, &flagCount, &flagPorts)
 			if err != nil {
 				return fmt.Errorf("android.media.IAudioPolicyService.ListAudioPorts: %w", err)
@@ -9003,6 +9006,7 @@ func newCmdAndroidMediaIAudioPolicyService_ListAudioPorts() *cobra.Command {
 	cmd.Flags().Int32("type_", 0, "type_ (AudioPortType enum)")
 	_ = cmd.MarkFlagRequired("type_")
 	cmd.Flags().Int32("count-value", 0, "count.Value (int32)")
+	cmd.Flags().Int32("ports-length", 0, "number of ports elements to request (out array)")
 
 	return cmd
 }
@@ -9254,6 +9258,9 @@ func newCmdAndroidMediaIAudioPolicyService_ListAudioPatches() *cobra.Command {
 			flagCount.Value, _ = cmd.Flags().GetInt32("count-value")
 
 			var flagPatches []media.AudioPatchFw
+			if _n, _ := cmd.Flags().GetInt32("patches-length"); _n > 0 {
+				flagPatches = make([]media.AudioPatchFw, _n)
+			}
 			result, err := svcProxy.ListAudioPatches(ctx, &flagCount, &flagPatches)
 			if err != nil {
 				return fmt.Errorf("android.media.IAudioPolicyService.ListAudioPatches: %w", err)
@@ -9272,6 +9279,7 @@ func newCmdAndroidMediaIAudioPolicyService_ListAudioPatches() *cobra.Command {
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Int32("count-value", 0, "count.Value (int32)")
+	cmd.Flags().Int32("patches-length", 0, "number of patches elements to request (out array)")
 
 	return cmd
 }
@@ -10524,7 +10532,13 @@ func newCmdAndroidMediaIAudioPolicyService_GetSurroundFormats() *cobra.Command {
 			flagCount.Value, _ = cmd.Flags().GetInt32("count-value")
 
 			var flagFormats []common.AudioFormatDescription
+			if _n, _ := cmd.Flags().GetInt32("formats-length"); _n > 0 {
+				flagFormats = make([]common.AudioFormatDescription, _n)
+			}
 			var flagFormatsEnabled []bool
+			if _n, _ := cmd.Flags().GetInt32("formats-enabled-length"); _n > 0 {
+				flagFormatsEnabled = make([]bool, _n)
+			}
 			err = svcProxy.GetSurroundFormats(ctx, &flagCount, &flagFormats, &flagFormatsEnabled)
 			if err != nil {
 				return fmt.Errorf("android.media.IAudioPolicyService.GetSurroundFormats: %w", err)
@@ -10544,6 +10558,8 @@ func newCmdAndroidMediaIAudioPolicyService_GetSurroundFormats() *cobra.Command {
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Int32("count-value", 0, "count.Value (int32)")
+	cmd.Flags().Int32("formats-length", 0, "number of formats elements to request (out array)")
+	cmd.Flags().Int32("formats-enabled-length", 0, "number of formatsEnabled elements to request (out array)")
 
 	return cmd
 }
@@ -10578,6 +10594,9 @@ func newCmdAndroidMediaIAudioPolicyService_GetReportedSurroundFormats() *cobra.C
 			flagCount.Value, _ = cmd.Flags().GetInt32("count-value")
 
 			var flagFormats []common.AudioFormatDescription
+			if _n, _ := cmd.Flags().GetInt32("formats-length"); _n > 0 {
+				flagFormats = make([]common.AudioFormatDescription, _n)
+			}
 			err = svcProxy.GetReportedSurroundFormats(ctx, &flagCount, &flagFormats)
 			if err != nil {
 				return fmt.Errorf("android.media.IAudioPolicyService.GetReportedSurroundFormats: %w", err)
@@ -10596,6 +10615,7 @@ func newCmdAndroidMediaIAudioPolicyService_GetReportedSurroundFormats() *cobra.C
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Int32("count-value", 0, "count.Value (int32)")
+	cmd.Flags().Int32("formats-length", 0, "number of formats elements to request (out array)")
 
 	return cmd
 }
@@ -13331,6 +13351,9 @@ func newCmdAndroidMediaIAudioRecord_GetActiveMicrophones() *cobra.Command {
 			svcProxy := media.NewAudioRecordProxy(svc)
 
 			var flagActiveMicrophones []media.MicrophoneInfoFw
+			if _n, _ := cmd.Flags().GetInt32("active-microphones-length"); _n > 0 {
+				flagActiveMicrophones = make([]media.MicrophoneInfoFw, _n)
+			}
 			err = svcProxy.GetActiveMicrophones(ctx, &flagActiveMicrophones)
 			if err != nil {
 				return fmt.Errorf("android.media.IAudioRecord.GetActiveMicrophones: %w", err)
@@ -13347,6 +13370,7 @@ func newCmdAndroidMediaIAudioRecord_GetActiveMicrophones() *cobra.Command {
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("active-microphones-length", 0, "number of activeMicrophones elements to request (out array)")
 
 	return cmd
 }
@@ -29340,6 +29364,9 @@ func newCmdAndroidMediaIEffect_Command() *cobra.Command {
 			}
 
 			var flagResponse []byte
+			if _n, _ := cmd.Flags().GetInt32("response-length"); _n > 0 {
+				flagResponse = make([]byte, _n)
+			}
 			result, err := svcProxy.Command(ctx, flagCmdCode, flagCmdData, flagMaxResponseSize, &flagResponse)
 			if err != nil {
 				return fmt.Errorf("android.media.IEffect.Command: %w", err)
@@ -29362,6 +29389,7 @@ func newCmdAndroidMediaIEffect_Command() *cobra.Command {
 	_ = cmd.MarkFlagRequired("cmdData")
 	cmd.Flags().Int32("maxResponseSize", 0, "maxResponseSize (int32)")
 	_ = cmd.MarkFlagRequired("maxResponseSize")
+	cmd.Flags().Int32("response-length", 0, "number of response elements to request (out array)")
 
 	return cmd
 }

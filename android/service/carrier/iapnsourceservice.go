@@ -68,7 +68,7 @@ func (p *ApnSourceServiceProxy) GetApns(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApnSourceService, MethodIApnSourceServiceGetApns, TransactionIApnSourceServiceGetApns)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApnSourceService, MethodIApnSourceServiceGetApns)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIApnSourceService, MethodIApnSourceServiceGetApns, _err)
 	}

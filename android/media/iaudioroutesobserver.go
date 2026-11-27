@@ -77,7 +77,7 @@ func (p *AudioRoutesObserverProxy) DispatchAudioRoutesChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioRoutesObserver, MethodIAudioRoutesObserverDispatchAudioRoutesChanged, TransactionIAudioRoutesObserverDispatchAudioRoutesChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioRoutesObserver, MethodIAudioRoutesObserverDispatchAudioRoutesChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioRoutesObserver, MethodIAudioRoutesObserverDispatchAudioRoutesChanged, _err)
 	}

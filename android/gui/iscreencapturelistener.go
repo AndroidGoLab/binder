@@ -77,7 +77,7 @@ func (p *ScreenCaptureListenerProxy) OnScreenCaptureCompleted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIScreenCaptureListener, MethodIScreenCaptureListenerOnScreenCaptureCompleted, TransactionIScreenCaptureListenerOnScreenCaptureCompleted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIScreenCaptureListener, MethodIScreenCaptureListenerOnScreenCaptureCompleted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIScreenCaptureListener, MethodIScreenCaptureListenerOnScreenCaptureCompleted, _err)
 	}

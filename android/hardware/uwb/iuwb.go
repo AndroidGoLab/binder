@@ -54,7 +54,7 @@ func (p *UwbProxy) GetChips(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUwb)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUwb, MethodIUwbGetChips, TransactionIUwbGetChips)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUwb, MethodIUwbGetChips, TransactionIUwbGetChips)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUwb, MethodIUwbGetChips, _err)
 	}
@@ -131,7 +131,7 @@ func (p *UwbProxy) GetChip(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUwb, MethodIUwbGetChip, TransactionIUwbGetChip)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUwb, MethodIUwbGetChip, TransactionIUwbGetChip)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUwb, MethodIUwbGetChip, _err)
 	}
@@ -203,9 +203,7 @@ func (s *UwbStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteString16(_item)

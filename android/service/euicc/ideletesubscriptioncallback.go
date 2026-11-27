@@ -67,7 +67,7 @@ func (p *DeleteSubscriptionCallbackProxy) OnComplete(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeleteSubscriptionCallback, MethodIDeleteSubscriptionCallbackOnComplete, TransactionIDeleteSubscriptionCallbackOnComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeleteSubscriptionCallback, MethodIDeleteSubscriptionCallbackOnComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDeleteSubscriptionCallback, MethodIDeleteSubscriptionCallbackOnComplete, _err)
 	}

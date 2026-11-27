@@ -77,7 +77,7 @@ func (p *TimeZoneProviderManagerProxy) OnTimeZoneProviderEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeZoneProviderManager, MethodITimeZoneProviderManagerOnTimeZoneProviderEvent, TransactionITimeZoneProviderManagerOnTimeZoneProviderEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeZoneProviderManager, MethodITimeZoneProviderManagerOnTimeZoneProviderEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITimeZoneProviderManager, MethodITimeZoneProviderManagerOnTimeZoneProviderEvent, _err)
 	}

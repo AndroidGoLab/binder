@@ -24,7 +24,11 @@ func (s *GatekeeperEnrollResponse) MarshalParcel(
 	p.WriteInt32(s.StatusCode)
 	p.WriteInt32(s.TimeoutMs)
 	p.WriteInt64(s.SecureUserId)
-	p.WriteByteArray(s.Data)
+	if s.Data == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Data)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

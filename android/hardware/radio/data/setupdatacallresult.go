@@ -51,9 +51,7 @@ func (s *SetupDataCallResult) MarshalParcel(
 	p.WriteInt32(s.Active)
 	p.WriteInt32(int32(s.Type))
 	p.WriteString16(s.Ifname)
-	if s.Addresses == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Addresses)))
 		for _, _item := range s.Addresses {
 			p.WriteInt32(1)
@@ -62,25 +60,19 @@ func (s *SetupDataCallResult) MarshalParcel(
 			}
 		}
 	}
-	if s.Dnses == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Dnses)))
 		for _, _item := range s.Dnses {
 			p.WriteString16(_item)
 		}
 	}
-	if s.Gateways == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Gateways)))
 		for _, _item := range s.Gateways {
 			p.WriteString16(_item)
 		}
 	}
-	if s.Pcscf == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Pcscf)))
 		for _, _item := range s.Pcscf {
 			p.WriteString16(_item)
@@ -92,9 +84,7 @@ func (s *SetupDataCallResult) MarshalParcel(
 	if _err := s.DefaultQos.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	if s.QosSessions == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.QosSessions)))
 		for _, _item := range s.QosSessions {
 			p.WriteInt32(1)
@@ -113,9 +103,7 @@ func (s *SetupDataCallResult) MarshalParcel(
 			return _err
 		}
 	}
-	if s.TrafficDescriptors == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.TrafficDescriptors)))
 		for _, _item := range s.TrafficDescriptors {
 			p.WriteInt32(1)

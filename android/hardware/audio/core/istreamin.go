@@ -89,7 +89,7 @@ func (p *StreamInProxy) GetStreamCommon(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIStreamIn)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamIn, MethodIStreamInGetStreamCommon, TransactionIStreamInGetStreamCommon)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamIn, MethodIStreamInGetStreamCommon, TransactionIStreamInGetStreamCommon)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamIn, MethodIStreamInGetStreamCommon, _err)
 	}
@@ -141,7 +141,7 @@ func (p *StreamInProxy) GetActiveMicrophones(
 	}()
 	_data.WriteInterfaceToken(DescriptorIStreamIn)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamIn, MethodIStreamInGetActiveMicrophones, TransactionIStreamInGetActiveMicrophones)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamIn, MethodIStreamInGetActiveMicrophones, TransactionIStreamInGetActiveMicrophones)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamIn, MethodIStreamInGetActiveMicrophones, _err)
 	}
@@ -203,7 +203,7 @@ func (p *StreamInProxy) GetMicrophoneDirection(
 	}()
 	_data.WriteInterfaceToken(DescriptorIStreamIn)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamIn, MethodIStreamInGetMicrophoneDirection, TransactionIStreamInGetMicrophoneDirection)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamIn, MethodIStreamInGetMicrophoneDirection, TransactionIStreamInGetMicrophoneDirection)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamIn, MethodIStreamInGetMicrophoneDirection, _err)
 	}
@@ -264,7 +264,7 @@ func (p *StreamInProxy) SetMicrophoneDirection(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamIn, MethodIStreamInSetMicrophoneDirection, TransactionIStreamInSetMicrophoneDirection)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamIn, MethodIStreamInSetMicrophoneDirection, TransactionIStreamInSetMicrophoneDirection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamIn, MethodIStreamInSetMicrophoneDirection, _err)
 	}
@@ -303,7 +303,7 @@ func (p *StreamInProxy) GetMicrophoneFieldDimension(
 	}()
 	_data.WriteInterfaceToken(DescriptorIStreamIn)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamIn, MethodIStreamInGetMicrophoneFieldDimension, TransactionIStreamInGetMicrophoneFieldDimension)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamIn, MethodIStreamInGetMicrophoneFieldDimension, TransactionIStreamInGetMicrophoneFieldDimension)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamIn, MethodIStreamInGetMicrophoneFieldDimension, _err)
 	}
@@ -363,7 +363,7 @@ func (p *StreamInProxy) SetMicrophoneFieldDimension(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamIn, MethodIStreamInSetMicrophoneFieldDimension, TransactionIStreamInSetMicrophoneFieldDimension)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamIn, MethodIStreamInSetMicrophoneFieldDimension, TransactionIStreamInSetMicrophoneFieldDimension)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamIn, MethodIStreamInSetMicrophoneFieldDimension, _err)
 	}
@@ -424,7 +424,7 @@ func (p *StreamInProxy) UpdateMetadata(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamIn, MethodIStreamInUpdateMetadata, TransactionIStreamInUpdateMetadata)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamIn, MethodIStreamInUpdateMetadata, TransactionIStreamInUpdateMetadata)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamIn, MethodIStreamInUpdateMetadata, _err)
 	}
@@ -463,7 +463,7 @@ func (p *StreamInProxy) GetHwGain(
 	}()
 	_data.WriteInterfaceToken(DescriptorIStreamIn)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamIn, MethodIStreamInGetHwGain, TransactionIStreamInGetHwGain)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamIn, MethodIStreamInGetHwGain, TransactionIStreamInGetHwGain)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamIn, MethodIStreamInGetHwGain, _err)
 	}
@@ -546,7 +546,7 @@ func (p *StreamInProxy) SetHwGain(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamIn, MethodIStreamInSetHwGain, TransactionIStreamInSetHwGain)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamIn, MethodIStreamInSetHwGain, TransactionIStreamInSetHwGain)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamIn, MethodIStreamInSetHwGain, _err)
 	}
@@ -628,9 +628,7 @@ func (s *StreamInStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -716,9 +714,7 @@ func (s *StreamInStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteFloat32(_item)

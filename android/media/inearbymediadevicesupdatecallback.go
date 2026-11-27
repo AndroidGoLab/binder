@@ -56,7 +56,9 @@ func (p *NearbyMediaDevicesUpdateCallbackProxy) OnDevicesUpdated(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if nearbyDevices == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(nearbyDevices)))
 			for _, _item := range nearbyDevices {
 				_data.WriteInt32(1)
@@ -70,7 +72,9 @@ func (p *NearbyMediaDevicesUpdateCallbackProxy) OnDevicesUpdated(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if nearbyDevices == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(nearbyDevices)))
 					for _, _item := range nearbyDevices {
 						_data.WriteInt32(1)
@@ -83,7 +87,7 @@ func (p *NearbyMediaDevicesUpdateCallbackProxy) OnDevicesUpdated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINearbyMediaDevicesUpdateCallback, MethodINearbyMediaDevicesUpdateCallbackOnDevicesUpdated, TransactionINearbyMediaDevicesUpdateCallbackOnDevicesUpdated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINearbyMediaDevicesUpdateCallback, MethodINearbyMediaDevicesUpdateCallbackOnDevicesUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINearbyMediaDevicesUpdateCallback, MethodINearbyMediaDevicesUpdateCallbackOnDevicesUpdated, _err)
 	}

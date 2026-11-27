@@ -29,9 +29,7 @@ func (s *ChannelSoudingRawData) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.ProcedureCounter)
-	if s.FrequencyCompensation == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.FrequencyCompensation)))
 		for _, _item := range s.FrequencyCompensation {
 			p.WriteInt32(_item)
@@ -46,7 +44,11 @@ func (s *ChannelSoudingRawData) MarshalParcel(
 	if _err := s.ReflectorData.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	p.WriteByteArray(s.StepChannels)
+	if s.StepChannels == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.StepChannels)
+	}
 	if s.ToaTodInitiator == nil {
 		p.WriteInt32(-1)
 	} else {
@@ -63,9 +65,7 @@ func (s *ChannelSoudingRawData) MarshalParcel(
 			p.WriteInt32(_item)
 		}
 	}
-	if s.StepMode == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.StepMode)))
 		for _, _item := range s.StepMode {
 			p.WritePaddedByte(byte(_item))

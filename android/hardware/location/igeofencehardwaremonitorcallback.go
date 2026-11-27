@@ -73,7 +73,7 @@ func (p *GeofenceHardwareMonitorCallbackProxy) OnMonitoringSystemChange(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGeofenceHardwareMonitorCallback, MethodIGeofenceHardwareMonitorCallbackOnMonitoringSystemChange, TransactionIGeofenceHardwareMonitorCallbackOnMonitoringSystemChange)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGeofenceHardwareMonitorCallback, MethodIGeofenceHardwareMonitorCallbackOnMonitoringSystemChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGeofenceHardwareMonitorCallback, MethodIGeofenceHardwareMonitorCallbackOnMonitoringSystemChange, _err)
 	}

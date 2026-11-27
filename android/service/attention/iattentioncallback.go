@@ -75,7 +75,7 @@ func (p *AttentionCallbackProxy) OnSuccess(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAttentionCallback, MethodIAttentionCallbackOnSuccess, TransactionIAttentionCallbackOnSuccess)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAttentionCallback, MethodIAttentionCallbackOnSuccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAttentionCallback, MethodIAttentionCallbackOnSuccess, _err)
 	}
@@ -119,7 +119,7 @@ func (p *AttentionCallbackProxy) OnFailure(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAttentionCallback, MethodIAttentionCallbackOnFailure, TransactionIAttentionCallbackOnFailure)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAttentionCallback, MethodIAttentionCallbackOnFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAttentionCallback, MethodIAttentionCallbackOnFailure, _err)
 	}

@@ -28,9 +28,7 @@ func (s *AudioHalVolumeGroup) MarshalParcel(
 	p.WriteString16(s.Name)
 	p.WriteInt32(s.MinIndex)
 	p.WriteInt32(s.MaxIndex)
-	if s.VolumeCurves == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.VolumeCurves)))
 		for _, _item := range s.VolumeCurves {
 			p.WriteInt32(1)

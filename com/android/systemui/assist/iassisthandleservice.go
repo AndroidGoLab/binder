@@ -51,7 +51,7 @@ func (p *AssistHandleServiceProxy) RequestAssistHandles(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAssistHandleService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAssistHandleService, MethodIAssistHandleServiceRequestAssistHandles, TransactionIAssistHandleServiceRequestAssistHandles)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAssistHandleService, MethodIAssistHandleServiceRequestAssistHandles)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAssistHandleService, MethodIAssistHandleServiceRequestAssistHandles, _err)
 	}

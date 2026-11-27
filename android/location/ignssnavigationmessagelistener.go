@@ -76,7 +76,7 @@ func (p *GnssNavigationMessageListenerProxy) OnGnssNavigationMessageReceived(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssNavigationMessageListener, MethodIGnssNavigationMessageListenerOnGnssNavigationMessageReceived, TransactionIGnssNavigationMessageListenerOnGnssNavigationMessageReceived)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnssNavigationMessageListener, MethodIGnssNavigationMessageListenerOnGnssNavigationMessageReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssNavigationMessageListener, MethodIGnssNavigationMessageListenerOnGnssNavigationMessageReceived, _err)
 	}
@@ -120,7 +120,7 @@ func (p *GnssNavigationMessageListenerProxy) OnStatusChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssNavigationMessageListener, MethodIGnssNavigationMessageListenerOnStatusChanged, TransactionIGnssNavigationMessageListenerOnStatusChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnssNavigationMessageListener, MethodIGnssNavigationMessageListenerOnStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssNavigationMessageListener, MethodIGnssNavigationMessageListenerOnStatusChanged, _err)
 	}

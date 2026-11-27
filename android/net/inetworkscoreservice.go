@@ -86,7 +86,9 @@ func (p *NetworkScoreServiceProxy) UpdateScores(
 		"[Landroid/net/ScoredNetwork;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if networks == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(networks)))
 			for _, _item := range networks {
 				_data.WriteInt32(1)
@@ -100,7 +102,9 @@ func (p *NetworkScoreServiceProxy) UpdateScores(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if networks == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(networks)))
 					for _, _item := range networks {
 						_data.WriteInt32(1)
@@ -113,7 +117,7 @@ func (p *NetworkScoreServiceProxy) UpdateScores(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkScoreService, MethodINetworkScoreServiceUpdateScores, TransactionINetworkScoreServiceUpdateScores)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkScoreService, MethodINetworkScoreServiceUpdateScores)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkScoreService, MethodINetworkScoreServiceUpdateScores, _err)
 	}
@@ -157,7 +161,7 @@ func (p *NetworkScoreServiceProxy) ClearScores(
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkScoreService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkScoreService, MethodINetworkScoreServiceClearScores, TransactionINetworkScoreServiceClearScores)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkScoreService, MethodINetworkScoreServiceClearScores)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkScoreService, MethodINetworkScoreServiceClearScores, _err)
 	}
@@ -217,7 +221,7 @@ func (p *NetworkScoreServiceProxy) SetActiveScorer(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkScoreService, MethodINetworkScoreServiceSetActiveScorer, TransactionINetworkScoreServiceSetActiveScorer)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkScoreService, MethodINetworkScoreServiceSetActiveScorer)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkScoreService, MethodINetworkScoreServiceSetActiveScorer, _err)
 	}
@@ -261,7 +265,7 @@ func (p *NetworkScoreServiceProxy) DisableScoring(
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkScoreService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkScoreService, MethodINetworkScoreServiceDisableScoring, TransactionINetworkScoreServiceDisableScoring)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkScoreService, MethodINetworkScoreServiceDisableScoring)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkScoreService, MethodINetworkScoreServiceDisableScoring, _err)
 	}
@@ -334,7 +338,7 @@ func (p *NetworkScoreServiceProxy) RegisterNetworkScoreCache(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkScoreService, MethodINetworkScoreServiceRegisterNetworkScoreCache, TransactionINetworkScoreServiceRegisterNetworkScoreCache)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkScoreService, MethodINetworkScoreServiceRegisterNetworkScoreCache)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkScoreService, MethodINetworkScoreServiceRegisterNetworkScoreCache, _err)
 	}
@@ -407,7 +411,7 @@ func (p *NetworkScoreServiceProxy) UnregisterNetworkScoreCache(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkScoreService, MethodINetworkScoreServiceUnregisterNetworkScoreCache, TransactionINetworkScoreServiceUnregisterNetworkScoreCache)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkScoreService, MethodINetworkScoreServiceUnregisterNetworkScoreCache)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkScoreService, MethodINetworkScoreServiceUnregisterNetworkScoreCache, _err)
 	}
@@ -456,7 +460,9 @@ func (p *NetworkScoreServiceProxy) RequestScores(
 		"[Landroid/net/NetworkKey;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if networks == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(networks)))
 			for _, _item := range networks {
 				_data.WriteInt32(1)
@@ -470,7 +476,9 @@ func (p *NetworkScoreServiceProxy) RequestScores(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if networks == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(networks)))
 					for _, _item := range networks {
 						_data.WriteInt32(1)
@@ -483,7 +491,7 @@ func (p *NetworkScoreServiceProxy) RequestScores(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkScoreService, MethodINetworkScoreServiceRequestScores, TransactionINetworkScoreServiceRequestScores)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkScoreService, MethodINetworkScoreServiceRequestScores)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkScoreService, MethodINetworkScoreServiceRequestScores, _err)
 	}
@@ -543,7 +551,7 @@ func (p *NetworkScoreServiceProxy) IsCallerActiveScorer(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkScoreService, MethodINetworkScoreServiceIsCallerActiveScorer, TransactionINetworkScoreServiceIsCallerActiveScorer)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkScoreService, MethodINetworkScoreServiceIsCallerActiveScorer)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkScoreService, MethodINetworkScoreServiceIsCallerActiveScorer, _err)
 	}
@@ -587,7 +595,7 @@ func (p *NetworkScoreServiceProxy) GetActiveScorerPackage(
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkScoreService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkScoreService, MethodINetworkScoreServiceGetActiveScorerPackage, TransactionINetworkScoreServiceGetActiveScorerPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkScoreService, MethodINetworkScoreServiceGetActiveScorerPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkScoreService, MethodINetworkScoreServiceGetActiveScorerPackage, _err)
 	}
@@ -631,7 +639,7 @@ func (p *NetworkScoreServiceProxy) GetActiveScorer(
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkScoreService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkScoreService, MethodINetworkScoreServiceGetActiveScorer, TransactionINetworkScoreServiceGetActiveScorer)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkScoreService, MethodINetworkScoreServiceGetActiveScorer)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkScoreService, MethodINetworkScoreServiceGetActiveScorer, _err)
 	}
@@ -680,7 +688,7 @@ func (p *NetworkScoreServiceProxy) GetAllValidScorers(
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkScoreService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkScoreService, MethodINetworkScoreServiceGetAllValidScorers, TransactionINetworkScoreServiceGetAllValidScorers)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkScoreService, MethodINetworkScoreServiceGetAllValidScorers)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkScoreService, MethodINetworkScoreServiceGetAllValidScorers, _err)
 	}

@@ -80,7 +80,7 @@ func (p *BufferOwnerProxy) OnBufferReleased(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBufferOwner, MethodIBufferOwnerOnBufferReleased, TransactionIBufferOwnerOnBufferReleased)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBufferOwner, MethodIBufferOwnerOnBufferReleased)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBufferOwner, MethodIBufferOwnerOnBufferReleased, _err)
 	}

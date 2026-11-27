@@ -70,11 +70,7 @@ func (p *CellBroadcastServiceProxy) HandleGsmCellBroadcastSms(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(slotId)
-		if message == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(message)
-		}
+		_data.WriteByteArray(message)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -82,16 +78,12 @@ func (p *CellBroadcastServiceProxy) HandleGsmCellBroadcastSms(
 			case 0:
 				_data.WriteInt32(slotId)
 			case 1:
-				if message == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(message)
-				}
+				_data.WriteByteArray(message)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICellBroadcastService, MethodICellBroadcastServiceHandleGsmCellBroadcastSms, TransactionICellBroadcastServiceHandleGsmCellBroadcastSms)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICellBroadcastService, MethodICellBroadcastServiceHandleGsmCellBroadcastSms)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICellBroadcastService, MethodICellBroadcastServiceHandleGsmCellBroadcastSms, _err)
 	}
@@ -129,11 +121,7 @@ func (p *CellBroadcastServiceProxy) HandleCdmaCellBroadcastSms(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(slotId)
-		if bearerData == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(bearerData)
-		}
+		_data.WriteByteArray(bearerData)
 		_data.WriteInt32(serviceCategory)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -142,18 +130,14 @@ func (p *CellBroadcastServiceProxy) HandleCdmaCellBroadcastSms(
 			case 0:
 				_data.WriteInt32(slotId)
 			case 1:
-				if bearerData == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(bearerData)
-				}
+				_data.WriteByteArray(bearerData)
 			case 2:
 				_data.WriteInt32(serviceCategory)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICellBroadcastService, MethodICellBroadcastServiceHandleCdmaCellBroadcastSms, TransactionICellBroadcastServiceHandleCdmaCellBroadcastSms)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICellBroadcastService, MethodICellBroadcastServiceHandleCdmaCellBroadcastSms)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICellBroadcastService, MethodICellBroadcastServiceHandleCdmaCellBroadcastSms, _err)
 	}
@@ -197,7 +181,9 @@ func (p *CellBroadcastServiceProxy) HandleCdmaScpMessage(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(slotId)
-		{
+		if programData == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(programData)))
 			for _, _item := range programData {
 				_data.WriteInt32(1)
@@ -218,7 +204,9 @@ func (p *CellBroadcastServiceProxy) HandleCdmaScpMessage(
 			case 0:
 				_data.WriteInt32(slotId)
 			case 1:
-				{
+				if programData == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(programData)))
 					for _, _item := range programData {
 						_data.WriteInt32(1)
@@ -238,7 +226,7 @@ func (p *CellBroadcastServiceProxy) HandleCdmaScpMessage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICellBroadcastService, MethodICellBroadcastServiceHandleCdmaScpMessage, TransactionICellBroadcastServiceHandleCdmaScpMessage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICellBroadcastService, MethodICellBroadcastServiceHandleCdmaScpMessage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICellBroadcastService, MethodICellBroadcastServiceHandleCdmaScpMessage, _err)
 	}
@@ -286,7 +274,7 @@ func (p *CellBroadcastServiceProxy) GetCellBroadcastAreaInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICellBroadcastService, MethodICellBroadcastServiceGetCellBroadcastAreaInfo, TransactionICellBroadcastServiceGetCellBroadcastAreaInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICellBroadcastService, MethodICellBroadcastServiceGetCellBroadcastAreaInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICellBroadcastService, MethodICellBroadcastServiceGetCellBroadcastAreaInfo, _err)
 	}

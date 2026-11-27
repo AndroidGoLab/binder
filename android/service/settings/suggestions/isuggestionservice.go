@@ -61,7 +61,7 @@ func (p *SuggestionServiceProxy) GetSuggestions(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISuggestionService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISuggestionService, MethodISuggestionServiceGetSuggestions, TransactionISuggestionServiceGetSuggestions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISuggestionService, MethodISuggestionServiceGetSuggestions)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISuggestionService, MethodISuggestionServiceGetSuggestions, _err)
 	}
@@ -154,7 +154,7 @@ func (p *SuggestionServiceProxy) DismissSuggestion(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISuggestionService, MethodISuggestionServiceDismissSuggestion, TransactionISuggestionServiceDismissSuggestion)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISuggestionService, MethodISuggestionServiceDismissSuggestion)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISuggestionService, MethodISuggestionServiceDismissSuggestion, _err)
 	}
@@ -224,7 +224,7 @@ func (p *SuggestionServiceProxy) LaunchSuggestion(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISuggestionService, MethodISuggestionServiceLaunchSuggestion, TransactionISuggestionServiceLaunchSuggestion)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISuggestionService, MethodISuggestionServiceLaunchSuggestion)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISuggestionService, MethodISuggestionServiceLaunchSuggestion, _err)
 	}

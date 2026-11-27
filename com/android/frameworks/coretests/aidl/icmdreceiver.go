@@ -73,7 +73,7 @@ func (p *CmdReceiverProxy) DoSomeWork(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICmdReceiver, MethodICmdReceiverDoSomeWork, TransactionICmdReceiverDoSomeWork)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICmdReceiver, MethodICmdReceiverDoSomeWork)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICmdReceiver, MethodICmdReceiverDoSomeWork, _err)
 	}
@@ -112,7 +112,7 @@ func (p *CmdReceiverProxy) ShowApplicationOverlay(
 	}()
 	_data.WriteInterfaceToken(DescriptorICmdReceiver)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICmdReceiver, MethodICmdReceiverShowApplicationOverlay, TransactionICmdReceiverShowApplicationOverlay)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICmdReceiver, MethodICmdReceiverShowApplicationOverlay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICmdReceiver, MethodICmdReceiverShowApplicationOverlay, _err)
 	}
@@ -151,7 +151,7 @@ func (p *CmdReceiverProxy) FinishHost(
 	}()
 	_data.WriteInterfaceToken(DescriptorICmdReceiver)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICmdReceiver, MethodICmdReceiverFinishHost, TransactionICmdReceiverFinishHost)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICmdReceiver, MethodICmdReceiverFinishHost)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICmdReceiver, MethodICmdReceiverFinishHost, _err)
 	}

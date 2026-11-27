@@ -142,7 +142,7 @@ func (p *SplitScreenProxy) RegisterSplitScreenListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISplitScreen, MethodISplitScreenRegisterSplitScreenListener, TransactionISplitScreenRegisterSplitScreenListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISplitScreen, MethodISplitScreenRegisterSplitScreenListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISplitScreen, MethodISplitScreenRegisterSplitScreenListener, _err)
 	}
@@ -194,7 +194,7 @@ func (p *SplitScreenProxy) UnregisterSplitScreenListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISplitScreen, MethodISplitScreenUnregisterSplitScreenListener, TransactionISplitScreenUnregisterSplitScreenListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISplitScreen, MethodISplitScreenUnregisterSplitScreenListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISplitScreen, MethodISplitScreenUnregisterSplitScreenListener, _err)
 	}
@@ -246,7 +246,7 @@ func (p *SplitScreenProxy) RegisterSplitSelectListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISplitScreen, MethodISplitScreenRegisterSplitSelectListener, TransactionISplitScreenRegisterSplitSelectListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISplitScreen, MethodISplitScreenRegisterSplitSelectListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISplitScreen, MethodISplitScreenRegisterSplitSelectListener, _err)
 	}
@@ -298,7 +298,7 @@ func (p *SplitScreenProxy) UnregisterSplitSelectListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISplitScreen, MethodISplitScreenUnregisterSplitSelectListener, TransactionISplitScreenUnregisterSplitSelectListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISplitScreen, MethodISplitScreenUnregisterSplitSelectListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISplitScreen, MethodISplitScreenUnregisterSplitSelectListener, _err)
 	}
@@ -342,7 +342,7 @@ func (p *SplitScreenProxy) RemoveFromSideStage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISplitScreen, MethodISplitScreenRemoveFromSideStage, TransactionISplitScreenRemoveFromSideStage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISplitScreen, MethodISplitScreenRemoveFromSideStage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISplitScreen, MethodISplitScreenRemoveFromSideStage, _err)
 	}
@@ -386,7 +386,7 @@ func (p *SplitScreenProxy) ExitSplitScreen(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISplitScreen, MethodISplitScreenExitSplitScreen, TransactionISplitScreenExitSplitScreen)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISplitScreen, MethodISplitScreenExitSplitScreen)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISplitScreen, MethodISplitScreenExitSplitScreen, _err)
 	}
@@ -430,7 +430,7 @@ func (p *SplitScreenProxy) ExitSplitScreenOnHide(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISplitScreen, MethodISplitScreenExitSplitScreenOnHide, TransactionISplitScreenExitSplitScreenOnHide)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISplitScreen, MethodISplitScreenExitSplitScreenOnHide)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISplitScreen, MethodISplitScreenExitSplitScreenOnHide, _err)
 	}
@@ -494,7 +494,7 @@ func (p *SplitScreenProxy) StartTask(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISplitScreen, MethodISplitScreenStartTask, TransactionISplitScreenStartTask)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISplitScreen, MethodISplitScreenStartTask)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISplitScreen, MethodISplitScreenStartTask, _err)
 	}
@@ -585,7 +585,7 @@ func (p *SplitScreenProxy) StartShortcut(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISplitScreen, MethodISplitScreenStartShortcut, TransactionISplitScreenStartShortcut)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISplitScreen, MethodISplitScreenStartShortcut)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISplitScreen, MethodISplitScreenStartShortcut, _err)
 	}
@@ -682,7 +682,7 @@ func (p *SplitScreenProxy) StartIntent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISplitScreen, MethodISplitScreenStartIntent, TransactionISplitScreenStartIntent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISplitScreen, MethodISplitScreenStartIntent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISplitScreen, MethodISplitScreenStartIntent, _err)
 	}
@@ -789,7 +789,7 @@ func (p *SplitScreenProxy) StartTasks(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISplitScreen, MethodISplitScreenStartTasks, TransactionISplitScreenStartTasks)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISplitScreen, MethodISplitScreenStartTasks)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISplitScreen, MethodISplitScreenStartTasks, _err)
 	}
@@ -907,7 +907,7 @@ func (p *SplitScreenProxy) StartIntentAndTask(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISplitScreen, MethodISplitScreenStartIntentAndTask, TransactionISplitScreenStartIntentAndTask)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISplitScreen, MethodISplitScreenStartIntentAndTask)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISplitScreen, MethodISplitScreenStartIntentAndTask, _err)
 	}
@@ -1020,7 +1020,7 @@ func (p *SplitScreenProxy) StartShortcutAndTask(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISplitScreen, MethodISplitScreenStartShortcutAndTask, TransactionISplitScreenStartShortcutAndTask)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISplitScreen, MethodISplitScreenStartShortcutAndTask)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISplitScreen, MethodISplitScreenStartShortcutAndTask, _err)
 	}
@@ -1127,7 +1127,7 @@ func (p *SplitScreenProxy) StartTasksWithLegacyTransition(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISplitScreen, MethodISplitScreenStartTasksWithLegacyTransition, TransactionISplitScreenStartTasksWithLegacyTransition)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISplitScreen, MethodISplitScreenStartTasksWithLegacyTransition)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISplitScreen, MethodISplitScreenStartTasksWithLegacyTransition, _err)
 	}
@@ -1245,7 +1245,7 @@ func (p *SplitScreenProxy) StartIntentAndTaskWithLegacyTransition(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISplitScreen, MethodISplitScreenStartIntentAndTaskWithLegacyTransition, TransactionISplitScreenStartIntentAndTaskWithLegacyTransition)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISplitScreen, MethodISplitScreenStartIntentAndTaskWithLegacyTransition)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISplitScreen, MethodISplitScreenStartIntentAndTaskWithLegacyTransition, _err)
 	}
@@ -1358,7 +1358,7 @@ func (p *SplitScreenProxy) StartShortcutAndTaskWithLegacyTransition(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISplitScreen, MethodISplitScreenStartShortcutAndTaskWithLegacyTransition, TransactionISplitScreenStartShortcutAndTaskWithLegacyTransition)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISplitScreen, MethodISplitScreenStartShortcutAndTaskWithLegacyTransition)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISplitScreen, MethodISplitScreenStartShortcutAndTaskWithLegacyTransition, _err)
 	}
@@ -1509,7 +1509,7 @@ func (p *SplitScreenProxy) StartIntentsWithLegacyTransition(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISplitScreen, MethodISplitScreenStartIntentsWithLegacyTransition, TransactionISplitScreenStartIntentsWithLegacyTransition)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISplitScreen, MethodISplitScreenStartIntentsWithLegacyTransition)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISplitScreen, MethodISplitScreenStartIntentsWithLegacyTransition, _err)
 	}
@@ -1660,7 +1660,7 @@ func (p *SplitScreenProxy) StartIntents(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISplitScreen, MethodISplitScreenStartIntents, TransactionISplitScreenStartIntents)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISplitScreen, MethodISplitScreenStartIntents)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISplitScreen, MethodISplitScreenStartIntents, _err)
 	}
@@ -1693,7 +1693,9 @@ func (p *SplitScreenProxy) OnGoingToRecentsLegacy(
 		"[Landroid/view/RemoteAnimationTarget;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if appTargets == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(appTargets)))
 			for _, _item := range appTargets {
 				_data.WriteInt32(1)
@@ -1707,7 +1709,9 @@ func (p *SplitScreenProxy) OnGoingToRecentsLegacy(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if appTargets == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(appTargets)))
 					for _, _item := range appTargets {
 						_data.WriteInt32(1)
@@ -1720,7 +1724,7 @@ func (p *SplitScreenProxy) OnGoingToRecentsLegacy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISplitScreen, MethodISplitScreenOnGoingToRecentsLegacy, TransactionISplitScreenOnGoingToRecentsLegacy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISplitScreen, MethodISplitScreenOnGoingToRecentsLegacy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISplitScreen, MethodISplitScreenOnGoingToRecentsLegacy, _err)
 	}
@@ -1787,7 +1791,9 @@ func (p *SplitScreenProxy) OnStartingSplitLegacy(
 		"[Landroid/view/RemoteAnimationTarget;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if appTargets == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(appTargets)))
 			for _, _item := range appTargets {
 				_data.WriteInt32(1)
@@ -1801,7 +1807,9 @@ func (p *SplitScreenProxy) OnStartingSplitLegacy(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if appTargets == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(appTargets)))
 					for _, _item := range appTargets {
 						_data.WriteInt32(1)
@@ -1814,7 +1822,7 @@ func (p *SplitScreenProxy) OnStartingSplitLegacy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISplitScreen, MethodISplitScreenOnStartingSplitLegacy, TransactionISplitScreenOnStartingSplitLegacy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISplitScreen, MethodISplitScreenOnStartingSplitLegacy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISplitScreen, MethodISplitScreenOnStartingSplitLegacy, _err)
 	}
@@ -1876,7 +1884,7 @@ func (p *SplitScreenProxy) SwitchSplitPosition(
 	}()
 	_data.WriteInterfaceToken(DescriptorISplitScreen)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISplitScreen, MethodISplitScreenSwitchSplitPosition, TransactionISplitScreenSwitchSplitPosition)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISplitScreen, MethodISplitScreenSwitchSplitPosition)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISplitScreen, MethodISplitScreenSwitchSplitPosition, _err)
 	}

@@ -29,7 +29,11 @@ func (s *PhoneCapability) MarshalParcel(
 	p.WritePaddedByte(s.MaxActiveData)
 	p.WritePaddedByte(s.MaxActiveInternetData)
 	p.WriteBool(s.IsInternetLingeringSupported)
-	p.WriteByteArray(s.LogicalModemIds)
+	if s.LogicalModemIds == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.LogicalModemIds)
+	}
 	p.WritePaddedByte(s.MaxActiveVoice)
 
 	parcel.WriteParcelableFooter(p, _headerPos)

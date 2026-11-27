@@ -70,7 +70,7 @@ func (p *NonStandardCertCallbackProxy) GetBlob(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINonStandardCertCallback, MethodINonStandardCertCallbackGetBlob, TransactionINonStandardCertCallbackGetBlob)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorINonStandardCertCallback, MethodINonStandardCertCallbackGetBlob, TransactionINonStandardCertCallbackGetBlob)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINonStandardCertCallback, MethodINonStandardCertCallbackGetBlob, _err)
 	}
@@ -130,7 +130,7 @@ func (p *NonStandardCertCallbackProxy) ListAliases(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINonStandardCertCallback, MethodINonStandardCertCallbackListAliases, TransactionINonStandardCertCallbackListAliases)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorINonStandardCertCallback, MethodINonStandardCertCallbackListAliases, TransactionINonStandardCertCallbackListAliases)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINonStandardCertCallback, MethodINonStandardCertCallbackListAliases, _err)
 	}
@@ -211,7 +211,11 @@ func (s *NonStandardCertCallbackStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionINonStandardCertCallbackListAliases:
 		_arg_prefix, _err := _data.ReadString16()
@@ -225,9 +229,7 @@ func (s *NonStandardCertCallbackStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteString16(_item)

@@ -115,7 +115,7 @@ func (p *RecentsAnimationRunnerProxy) OnAnimationCanceled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecentsAnimationRunner, MethodIRecentsAnimationRunnerOnAnimationCanceled, TransactionIRecentsAnimationRunnerOnAnimationCanceled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentsAnimationRunner, MethodIRecentsAnimationRunnerOnAnimationCanceled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentsAnimationRunner, MethodIRecentsAnimationRunnerOnAnimationCanceled, _err)
 	}
@@ -165,7 +165,9 @@ func (p *RecentsAnimationRunnerProxy) OnAnimationStart(
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(controller), p.Remote.Transport()); _err != nil {
 			return _err
 		}
-		{
+		if apps == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(apps)))
 			for _, _item := range apps {
 				_data.WriteInt32(1)
@@ -174,7 +176,9 @@ func (p *RecentsAnimationRunnerProxy) OnAnimationStart(
 				}
 			}
 		}
-		{
+		if wallpapers == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(wallpapers)))
 			for _, _item := range wallpapers {
 				_data.WriteInt32(1)
@@ -204,7 +208,9 @@ func (p *RecentsAnimationRunnerProxy) OnAnimationStart(
 					return _err
 				}
 			case 1:
-				{
+				if apps == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(apps)))
 					for _, _item := range apps {
 						_data.WriteInt32(1)
@@ -214,7 +220,9 @@ func (p *RecentsAnimationRunnerProxy) OnAnimationStart(
 					}
 				}
 			case 2:
-				{
+				if wallpapers == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(wallpapers)))
 					for _, _item := range wallpapers {
 						_data.WriteInt32(1)
@@ -242,7 +250,7 @@ func (p *RecentsAnimationRunnerProxy) OnAnimationStart(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecentsAnimationRunner, MethodIRecentsAnimationRunnerOnAnimationStart, TransactionIRecentsAnimationRunnerOnAnimationStart)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentsAnimationRunner, MethodIRecentsAnimationRunnerOnAnimationStart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentsAnimationRunner, MethodIRecentsAnimationRunnerOnAnimationStart, _err)
 	}
@@ -275,7 +283,9 @@ func (p *RecentsAnimationRunnerProxy) OnTasksAppeared(
 		"[Landroid/view/RemoteAnimationTarget;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if app == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(app)))
 			for _, _item := range app {
 				_data.WriteInt32(1)
@@ -289,7 +299,9 @@ func (p *RecentsAnimationRunnerProxy) OnTasksAppeared(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if app == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(app)))
 					for _, _item := range app {
 						_data.WriteInt32(1)
@@ -302,7 +314,7 @@ func (p *RecentsAnimationRunnerProxy) OnTasksAppeared(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecentsAnimationRunner, MethodIRecentsAnimationRunnerOnTasksAppeared, TransactionIRecentsAnimationRunnerOnTasksAppeared)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentsAnimationRunner, MethodIRecentsAnimationRunnerOnTasksAppeared)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentsAnimationRunner, MethodIRecentsAnimationRunnerOnTasksAppeared, _err)
 	}

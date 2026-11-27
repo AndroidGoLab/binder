@@ -91,7 +91,7 @@ func (p *CallScreeningAdapterProxy) OnScreeningResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallScreeningAdapter, MethodICallScreeningAdapterOnScreeningResponse, TransactionICallScreeningAdapterOnScreeningResponse)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallScreeningAdapter, MethodICallScreeningAdapterOnScreeningResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallScreeningAdapter, MethodICallScreeningAdapterOnScreeningResponse, _err)
 	}

@@ -57,7 +57,7 @@ func (p *UnfoldTransitionListenerProxy) OnTransitionStarted(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUnfoldTransitionListener)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUnfoldTransitionListener, MethodIUnfoldTransitionListenerOnTransitionStarted, TransactionIUnfoldTransitionListenerOnTransitionStarted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUnfoldTransitionListener, MethodIUnfoldTransitionListenerOnTransitionStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUnfoldTransitionListener, MethodIUnfoldTransitionListenerOnTransitionStarted, _err)
 	}
@@ -101,7 +101,7 @@ func (p *UnfoldTransitionListenerProxy) OnTransitionProgress(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUnfoldTransitionListener, MethodIUnfoldTransitionListenerOnTransitionProgress, TransactionIUnfoldTransitionListenerOnTransitionProgress)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUnfoldTransitionListener, MethodIUnfoldTransitionListenerOnTransitionProgress)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUnfoldTransitionListener, MethodIUnfoldTransitionListenerOnTransitionProgress, _err)
 	}
@@ -129,7 +129,7 @@ func (p *UnfoldTransitionListenerProxy) OnTransitionFinished(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUnfoldTransitionListener)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUnfoldTransitionListener, MethodIUnfoldTransitionListenerOnTransitionFinished, TransactionIUnfoldTransitionListenerOnTransitionFinished)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUnfoldTransitionListener, MethodIUnfoldTransitionListenerOnTransitionFinished)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUnfoldTransitionListener, MethodIUnfoldTransitionListenerOnTransitionFinished, _err)
 	}

@@ -72,9 +72,7 @@ func (u *PresetReverb) MarshalParcel(
 			return _err
 		}
 	case PresetReverbTagSupportedPresets:
-		if u.SupportedPresets == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.SupportedPresets)))
 			for _, _item := range u.SupportedPresets {
 				p.WriteInt32(int32(_item))

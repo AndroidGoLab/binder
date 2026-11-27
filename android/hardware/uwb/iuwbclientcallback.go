@@ -78,7 +78,7 @@ func (p *UwbClientCallbackProxy) OnUciMessage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUwbClientCallback, MethodIUwbClientCallbackOnUciMessage, TransactionIUwbClientCallbackOnUciMessage)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUwbClientCallback, MethodIUwbClientCallbackOnUciMessage, TransactionIUwbClientCallbackOnUciMessage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUwbClientCallback, MethodIUwbClientCallbackOnUciMessage, _err)
 	}
@@ -127,7 +127,7 @@ func (p *UwbClientCallbackProxy) OnHalEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUwbClientCallback, MethodIUwbClientCallbackOnHalEvent, TransactionIUwbClientCallbackOnHalEvent)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUwbClientCallback, MethodIUwbClientCallbackOnHalEvent, TransactionIUwbClientCallbackOnHalEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUwbClientCallback, MethodIUwbClientCallbackOnHalEvent, _err)
 	}

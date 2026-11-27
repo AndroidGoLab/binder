@@ -72,7 +72,7 @@ func (p *StickyModifierStateListenerProxy) OnStickyModifierStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStickyModifierStateListener, MethodIStickyModifierStateListenerOnStickyModifierStateChanged, TransactionIStickyModifierStateListenerOnStickyModifierStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStickyModifierStateListener, MethodIStickyModifierStateListenerOnStickyModifierStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStickyModifierStateListener, MethodIStickyModifierStateListenerOnStickyModifierStateChanged, _err)
 	}

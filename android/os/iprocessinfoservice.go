@@ -61,9 +61,13 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesFromPids(
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIProcessInfoService, MethodIProcessInfoServiceGetProcessStatesFromPids)
 	_compiledDescs := []string{
 		"[I",
+		"[I",
 	}
+	_sent1 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if pids == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(pids)))
 			for _, _item := range pids {
 				_data.WriteInt32(_item)
@@ -72,21 +76,26 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesFromPids(
 		_data.WriteInt32(int32(len((*states))))
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent1 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if pids == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(pids)))
 					for _, _item := range pids {
 						_data.WriteInt32(_item)
 					}
 				}
+			case 1:
+				_sent1 = true
+				_data.WriteInt32(int32(len((*states))))
 			}
 		}
-		_data.WriteInt32(int32(len((*states))))
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProcessInfoService, MethodIProcessInfoServiceGetProcessStatesFromPids, TransactionIProcessInfoServiceGetProcessStatesFromPids)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProcessInfoService, MethodIProcessInfoServiceGetProcessStatesFromPids)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProcessInfoService, MethodIProcessInfoServiceGetProcessStatesFromPids, _err)
 	}
@@ -110,19 +119,21 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesFromPids(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_outCount0, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _err
-	}
-	if _outCount0 > 1000000 {
-		return fmt.Errorf("array count too large: %d", _outCount0)
-	}
-	if _outCount0 >= 0 {
-		(*states) = make([]int32, _outCount0)
-		for _i := int32(0); _i < _outCount0; _i++ {
-			(*states)[_i], _err = _reply.ReadInt32()
-			if _err != nil {
-				return _err
+	if _sent1 {
+		_outCount0, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _err
+		}
+		if _outCount0 > 1000000 {
+			return fmt.Errorf("array count too large: %d", _outCount0)
+		}
+		if _outCount0 >= 0 {
+			(*states) = make([]int32, _outCount0)
+			for _i := int32(0); _i < _outCount0; _i++ {
+				(*states)[_i], _err = _reply.ReadInt32()
+				if _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -152,9 +163,15 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesAndOomScoresFromPids(
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIProcessInfoService, MethodIProcessInfoServiceGetProcessStatesAndOomScoresFromPids)
 	_compiledDescs := []string{
 		"[I",
+		"[I",
+		"[I",
 	}
+	_sent1 := true
+	_sent2 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if pids == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(pids)))
 			for _, _item := range pids {
 				_data.WriteInt32(_item)
@@ -164,22 +181,30 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesAndOomScoresFromPids(
 		_data.WriteInt32(int32(len((*scores))))
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent1 = false
+		_sent2 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if pids == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(pids)))
 					for _, _item := range pids {
 						_data.WriteInt32(_item)
 					}
 				}
+			case 1:
+				_sent1 = true
+				_data.WriteInt32(int32(len((*states))))
+			case 2:
+				_sent2 = true
+				_data.WriteInt32(int32(len((*scores))))
 			}
 		}
-		_data.WriteInt32(int32(len((*states))))
-		_data.WriteInt32(int32(len((*scores))))
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProcessInfoService, MethodIProcessInfoServiceGetProcessStatesAndOomScoresFromPids, TransactionIProcessInfoServiceGetProcessStatesAndOomScoresFromPids)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProcessInfoService, MethodIProcessInfoServiceGetProcessStatesAndOomScoresFromPids)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProcessInfoService, MethodIProcessInfoServiceGetProcessStatesAndOomScoresFromPids, _err)
 	}
@@ -203,35 +228,39 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesAndOomScoresFromPids(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_outCount0, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _err
-	}
-	if _outCount0 > 1000000 {
-		return fmt.Errorf("array count too large: %d", _outCount0)
-	}
-	if _outCount0 >= 0 {
-		(*states) = make([]int32, _outCount0)
-		for _i := int32(0); _i < _outCount0; _i++ {
-			(*states)[_i], _err = _reply.ReadInt32()
-			if _err != nil {
-				return _err
+	if _sent1 {
+		_outCount0, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _err
+		}
+		if _outCount0 > 1000000 {
+			return fmt.Errorf("array count too large: %d", _outCount0)
+		}
+		if _outCount0 >= 0 {
+			(*states) = make([]int32, _outCount0)
+			for _i := int32(0); _i < _outCount0; _i++ {
+				(*states)[_i], _err = _reply.ReadInt32()
+				if _err != nil {
+					return _err
+				}
 			}
 		}
 	}
-	_outCount1, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _err
-	}
-	if _outCount1 > 1000000 {
-		return fmt.Errorf("array count too large: %d", _outCount1)
-	}
-	if _outCount1 >= 0 {
-		(*scores) = make([]int32, _outCount1)
-		for _i := int32(0); _i < _outCount1; _i++ {
-			(*scores)[_i], _err = _reply.ReadInt32()
-			if _err != nil {
-				return _err
+	if _sent2 {
+		_outCount1, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _err
+		}
+		if _outCount1 > 1000000 {
+			return fmt.Errorf("array count too large: %d", _outCount1)
+		}
+		if _outCount1 >= 0 {
+			(*scores) = make([]int32, _outCount1)
+			for _i := int32(0); _i < _outCount1; _i++ {
+				(*scores)[_i], _err = _reply.ReadInt32()
+				if _err != nil {
+					return _err
+				}
 			}
 		}
 	}

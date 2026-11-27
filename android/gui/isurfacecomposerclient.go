@@ -129,7 +129,7 @@ func (p *SurfaceComposerClientProxy) CreateSurface(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposerClient, MethodISurfaceComposerClientCreateSurface, TransactionISurfaceComposerClientCreateSurface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposerClient, MethodISurfaceComposerClientCreateSurface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposerClient, MethodISurfaceComposerClientCreateSurface, _err)
 	}
@@ -207,7 +207,7 @@ func (p *SurfaceComposerClientProxy) ClearLayerFrameStats(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposerClient, MethodISurfaceComposerClientClearLayerFrameStats, TransactionISurfaceComposerClientClearLayerFrameStats)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposerClient, MethodISurfaceComposerClientClearLayerFrameStats)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposerClient, MethodISurfaceComposerClientClearLayerFrameStats, _err)
 	}
@@ -275,7 +275,7 @@ func (p *SurfaceComposerClientProxy) GetLayerFrameStats(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposerClient, MethodISurfaceComposerClientGetLayerFrameStats, TransactionISurfaceComposerClientGetLayerFrameStats)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposerClient, MethodISurfaceComposerClientGetLayerFrameStats)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposerClient, MethodISurfaceComposerClientGetLayerFrameStats, _err)
 	}
@@ -353,7 +353,7 @@ func (p *SurfaceComposerClientProxy) MirrorSurface(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposerClient, MethodISurfaceComposerClientMirrorSurface, TransactionISurfaceComposerClientMirrorSurface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposerClient, MethodISurfaceComposerClientMirrorSurface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposerClient, MethodISurfaceComposerClientMirrorSurface, _err)
 	}
@@ -427,7 +427,7 @@ func (p *SurfaceComposerClientProxy) MirrorDisplay(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposerClient, MethodISurfaceComposerClientMirrorDisplay, TransactionISurfaceComposerClientMirrorDisplay)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposerClient, MethodISurfaceComposerClientMirrorDisplay)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposerClient, MethodISurfaceComposerClientMirrorDisplay, _err)
 	}
@@ -481,7 +481,7 @@ func (p *SurfaceComposerClientProxy) GetSchedulingPolicy(
 	}()
 	_data.WriteInterfaceToken(DescriptorISurfaceComposerClient)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposerClient, MethodISurfaceComposerClientGetSchedulingPolicy, TransactionISurfaceComposerClientGetSchedulingPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposerClient, MethodISurfaceComposerClientGetSchedulingPolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposerClient, MethodISurfaceComposerClientGetSchedulingPolicy, _err)
 	}

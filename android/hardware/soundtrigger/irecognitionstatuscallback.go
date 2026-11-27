@@ -94,7 +94,7 @@ func (p *RecognitionStatusCallbackProxy) OnKeyphraseDetected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnKeyphraseDetected, TransactionIRecognitionStatusCallbackOnKeyphraseDetected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnKeyphraseDetected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnKeyphraseDetected, _err)
 	}
@@ -144,7 +144,7 @@ func (p *RecognitionStatusCallbackProxy) OnGenericSoundTriggerDetected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnGenericSoundTriggerDetected, TransactionIRecognitionStatusCallbackOnGenericSoundTriggerDetected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnGenericSoundTriggerDetected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnGenericSoundTriggerDetected, _err)
 	}
@@ -172,7 +172,7 @@ func (p *RecognitionStatusCallbackProxy) OnRecognitionPaused(
 	}()
 	_data.WriteInterfaceToken(DescriptorIRecognitionStatusCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnRecognitionPaused, TransactionIRecognitionStatusCallbackOnRecognitionPaused)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnRecognitionPaused)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnRecognitionPaused, _err)
 	}
@@ -200,7 +200,7 @@ func (p *RecognitionStatusCallbackProxy) OnRecognitionResumed(
 	}()
 	_data.WriteInterfaceToken(DescriptorIRecognitionStatusCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnRecognitionResumed, TransactionIRecognitionStatusCallbackOnRecognitionResumed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnRecognitionResumed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnRecognitionResumed, _err)
 	}
@@ -228,7 +228,7 @@ func (p *RecognitionStatusCallbackProxy) OnPreempted(
 	}()
 	_data.WriteInterfaceToken(DescriptorIRecognitionStatusCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnPreempted, TransactionIRecognitionStatusCallbackOnPreempted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnPreempted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnPreempted, _err)
 	}
@@ -256,7 +256,7 @@ func (p *RecognitionStatusCallbackProxy) OnModuleDied(
 	}()
 	_data.WriteInterfaceToken(DescriptorIRecognitionStatusCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnModuleDied, TransactionIRecognitionStatusCallbackOnModuleDied)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnModuleDied)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnModuleDied, _err)
 	}
@@ -300,7 +300,7 @@ func (p *RecognitionStatusCallbackProxy) OnResumeFailed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnResumeFailed, TransactionIRecognitionStatusCallbackOnResumeFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnResumeFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnResumeFailed, _err)
 	}
@@ -344,7 +344,7 @@ func (p *RecognitionStatusCallbackProxy) OnPauseFailed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnPauseFailed, TransactionIRecognitionStatusCallbackOnPauseFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnPauseFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnPauseFailed, _err)
 	}

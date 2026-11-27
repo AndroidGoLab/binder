@@ -77,7 +77,7 @@ func (p *CallForwardingInfoCallbackProxy) OnCallForwardingInfoAvailable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallForwardingInfoCallback, MethodICallForwardingInfoCallbackOnCallForwardingInfoAvailable, TransactionICallForwardingInfoCallbackOnCallForwardingInfoAvailable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallForwardingInfoCallback, MethodICallForwardingInfoCallbackOnCallForwardingInfoAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallForwardingInfoCallback, MethodICallForwardingInfoCallbackOnCallForwardingInfoAvailable, _err)
 	}
@@ -121,7 +121,7 @@ func (p *CallForwardingInfoCallbackProxy) OnError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallForwardingInfoCallback, MethodICallForwardingInfoCallbackOnError, TransactionICallForwardingInfoCallbackOnError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallForwardingInfoCallback, MethodICallForwardingInfoCallbackOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallForwardingInfoCallback, MethodICallForwardingInfoCallbackOnError, _err)
 	}

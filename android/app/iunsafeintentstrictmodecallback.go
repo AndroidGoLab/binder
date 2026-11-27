@@ -78,7 +78,7 @@ func (p *UnsafeIntentStrictModeCallbackProxy) OnImplicitIntentMatchedInternalCom
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUnsafeIntentStrictModeCallback, MethodIUnsafeIntentStrictModeCallbackOnImplicitIntentMatchedInternalComponent, TransactionIUnsafeIntentStrictModeCallbackOnImplicitIntentMatchedInternalComponent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUnsafeIntentStrictModeCallback, MethodIUnsafeIntentStrictModeCallbackOnImplicitIntentMatchedInternalComponent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUnsafeIntentStrictModeCallback, MethodIUnsafeIntentStrictModeCallbackOnImplicitIntentMatchedInternalComponent, _err)
 	}

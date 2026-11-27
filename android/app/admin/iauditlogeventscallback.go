@@ -56,7 +56,9 @@ func (p *AuditLogEventsCallbackProxy) OnNewAuditLogEvents(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if events == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(events)))
 			for _, _item := range events {
 				_data.WriteInt32(1)
@@ -70,7 +72,9 @@ func (p *AuditLogEventsCallbackProxy) OnNewAuditLogEvents(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if events == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(events)))
 					for _, _item := range events {
 						_data.WriteInt32(1)
@@ -83,7 +87,7 @@ func (p *AuditLogEventsCallbackProxy) OnNewAuditLogEvents(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAuditLogEventsCallback, MethodIAuditLogEventsCallbackOnNewAuditLogEvents, TransactionIAuditLogEventsCallbackOnNewAuditLogEvents)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAuditLogEventsCallback, MethodIAuditLogEventsCallbackOnNewAuditLogEvents)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAuditLogEventsCallback, MethodIAuditLogEventsCallbackOnNewAuditLogEvents, _err)
 	}

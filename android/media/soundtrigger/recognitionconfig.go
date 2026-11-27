@@ -22,9 +22,7 @@ func (s *RecognitionConfig) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteBool(s.CaptureRequested)
-	if s.PhraseRecognitionExtras == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.PhraseRecognitionExtras)))
 		for _, _item := range s.PhraseRecognitionExtras {
 			p.WriteInt32(1)
@@ -34,7 +32,11 @@ func (s *RecognitionConfig) MarshalParcel(
 		}
 	}
 	p.WriteInt32(s.AudioCapabilities)
-	p.WriteByteArray(s.Data)
+	if s.Data == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Data)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

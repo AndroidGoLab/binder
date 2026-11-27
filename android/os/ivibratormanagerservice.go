@@ -75,7 +75,7 @@ func (p *VibratorManagerServiceProxy) GetVibratorIds(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVibratorManagerService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibratorManagerService, MethodIVibratorManagerServiceGetVibratorIds, TransactionIVibratorManagerServiceGetVibratorIds)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVibratorManagerService, MethodIVibratorManagerServiceGetVibratorIds)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVibratorManagerService, MethodIVibratorManagerServiceGetVibratorIds, _err)
 	}
@@ -148,7 +148,7 @@ func (p *VibratorManagerServiceProxy) GetVibratorInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibratorManagerService, MethodIVibratorManagerServiceGetVibratorInfo, TransactionIVibratorManagerServiceGetVibratorInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVibratorManagerService, MethodIVibratorManagerServiceGetVibratorInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVibratorManagerService, MethodIVibratorManagerServiceGetVibratorInfo, _err)
 	}
@@ -213,7 +213,7 @@ func (p *VibratorManagerServiceProxy) IsVibrating(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibratorManagerService, MethodIVibratorManagerServiceIsVibrating, TransactionIVibratorManagerServiceIsVibrating)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVibratorManagerService, MethodIVibratorManagerServiceIsVibrating)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVibratorManagerService, MethodIVibratorManagerServiceIsVibrating, _err)
 	}
@@ -286,7 +286,7 @@ func (p *VibratorManagerServiceProxy) RegisterVibratorStateListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibratorManagerService, MethodIVibratorManagerServiceRegisterVibratorStateListener, TransactionIVibratorManagerServiceRegisterVibratorStateListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVibratorManagerService, MethodIVibratorManagerServiceRegisterVibratorStateListener)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVibratorManagerService, MethodIVibratorManagerServiceRegisterVibratorStateListener, _err)
 	}
@@ -364,7 +364,7 @@ func (p *VibratorManagerServiceProxy) UnregisterVibratorStateListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibratorManagerService, MethodIVibratorManagerServiceUnregisterVibratorStateListener, TransactionIVibratorManagerServiceUnregisterVibratorStateListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVibratorManagerService, MethodIVibratorManagerServiceUnregisterVibratorStateListener)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVibratorManagerService, MethodIVibratorManagerServiceUnregisterVibratorStateListener, _err)
 	}
@@ -461,7 +461,7 @@ func (p *VibratorManagerServiceProxy) SetAlwaysOnEffect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibratorManagerService, MethodIVibratorManagerServiceSetAlwaysOnEffect, TransactionIVibratorManagerServiceSetAlwaysOnEffect)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVibratorManagerService, MethodIVibratorManagerServiceSetAlwaysOnEffect)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVibratorManagerService, MethodIVibratorManagerServiceSetAlwaysOnEffect, _err)
 	}
@@ -571,7 +571,7 @@ func (p *VibratorManagerServiceProxy) Vibrate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibratorManagerService, MethodIVibratorManagerServiceVibrate, TransactionIVibratorManagerServiceVibrate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVibratorManagerService, MethodIVibratorManagerServiceVibrate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVibratorManagerService, MethodIVibratorManagerServiceVibrate, _err)
 	}
@@ -644,7 +644,7 @@ func (p *VibratorManagerServiceProxy) CancelVibrate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibratorManagerService, MethodIVibratorManagerServiceCancelVibrate, TransactionIVibratorManagerServiceCancelVibrate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVibratorManagerService, MethodIVibratorManagerServiceCancelVibrate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVibratorManagerService, MethodIVibratorManagerServiceCancelVibrate, _err)
 	}
@@ -734,7 +734,7 @@ func (p *VibratorManagerServiceProxy) PerformHapticFeedback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibratorManagerService, MethodIVibratorManagerServicePerformHapticFeedback, TransactionIVibratorManagerServicePerformHapticFeedback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVibratorManagerService, MethodIVibratorManagerServicePerformHapticFeedback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVibratorManagerService, MethodIVibratorManagerServicePerformHapticFeedback, _err)
 	}

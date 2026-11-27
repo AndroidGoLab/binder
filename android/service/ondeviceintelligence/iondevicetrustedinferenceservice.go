@@ -89,7 +89,7 @@ func (p *OnDeviceTrustedInferenceServiceProxy) RegisterRemoteStorageService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnDeviceTrustedInferenceService, MethodIOnDeviceTrustedInferenceServiceRegisterRemoteStorageService, TransactionIOnDeviceTrustedInferenceServiceRegisterRemoteStorageService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnDeviceTrustedInferenceService, MethodIOnDeviceTrustedInferenceServiceRegisterRemoteStorageService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnDeviceTrustedInferenceService, MethodIOnDeviceTrustedInferenceServiceRegisterRemoteStorageService, _err)
 	}
@@ -172,7 +172,7 @@ func (p *OnDeviceTrustedInferenceServiceProxy) RequestTokenCount(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnDeviceTrustedInferenceService, MethodIOnDeviceTrustedInferenceServiceRequestTokenCount, TransactionIOnDeviceTrustedInferenceServiceRequestTokenCount)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnDeviceTrustedInferenceService, MethodIOnDeviceTrustedInferenceServiceRequestTokenCount)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnDeviceTrustedInferenceService, MethodIOnDeviceTrustedInferenceServiceRequestTokenCount, _err)
 	}
@@ -269,7 +269,7 @@ func (p *OnDeviceTrustedInferenceServiceProxy) ProcessRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnDeviceTrustedInferenceService, MethodIOnDeviceTrustedInferenceServiceProcessRequest, TransactionIOnDeviceTrustedInferenceServiceProcessRequest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnDeviceTrustedInferenceService, MethodIOnDeviceTrustedInferenceServiceProcessRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnDeviceTrustedInferenceService, MethodIOnDeviceTrustedInferenceServiceProcessRequest, _err)
 	}
@@ -366,7 +366,7 @@ func (p *OnDeviceTrustedInferenceServiceProxy) ProcessRequestStreaming(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnDeviceTrustedInferenceService, MethodIOnDeviceTrustedInferenceServiceProcessRequestStreaming, TransactionIOnDeviceTrustedInferenceServiceProcessRequestStreaming)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnDeviceTrustedInferenceService, MethodIOnDeviceTrustedInferenceServiceProcessRequestStreaming)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnDeviceTrustedInferenceService, MethodIOnDeviceTrustedInferenceServiceProcessRequestStreaming, _err)
 	}
@@ -429,7 +429,7 @@ func (p *OnDeviceTrustedInferenceServiceProxy) UpdateProcessingState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnDeviceTrustedInferenceService, MethodIOnDeviceTrustedInferenceServiceUpdateProcessingState, TransactionIOnDeviceTrustedInferenceServiceUpdateProcessingState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnDeviceTrustedInferenceService, MethodIOnDeviceTrustedInferenceServiceUpdateProcessingState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnDeviceTrustedInferenceService, MethodIOnDeviceTrustedInferenceServiceUpdateProcessingState, _err)
 	}

@@ -56,7 +56,9 @@ func (p *VoiceActionCheckCallbackProxy) OnComplete(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if voiceActions == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(voiceActions)))
 			for _, _item := range voiceActions {
 				_data.WriteString16(_item)
@@ -67,7 +69,9 @@ func (p *VoiceActionCheckCallbackProxy) OnComplete(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if voiceActions == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(voiceActions)))
 					for _, _item := range voiceActions {
 						_data.WriteString16(_item)
@@ -77,7 +81,7 @@ func (p *VoiceActionCheckCallbackProxy) OnComplete(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceActionCheckCallback, MethodIVoiceActionCheckCallbackOnComplete, TransactionIVoiceActionCheckCallbackOnComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceActionCheckCallback, MethodIVoiceActionCheckCallbackOnComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceActionCheckCallback, MethodIVoiceActionCheckCallbackOnComplete, _err)
 	}

@@ -27,16 +27,22 @@ func (s *DecryptArgs) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteBool(s.Secure)
-	p.WriteByteArray(s.KeyId)
-	p.WriteByteArray(s.Iv)
+	if s.KeyId == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.KeyId)
+	}
+	if s.Iv == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Iv)
+	}
 	p.WriteInt32(int32(s.Mode))
 	p.WriteInt32(1) // non-null indicator
 	if _err := s.Pattern.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	if s.SubSamples == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.SubSamples)))
 		for _, _item := range s.SubSamples {
 			p.WriteInt32(1)

@@ -164,9 +164,7 @@ func (u *Parameter) MarshalParcel(
 			return _err
 		}
 	case ParameterTagDeviceDescription:
-		if u.DeviceDescription == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.DeviceDescription)))
 			for _, _item := range u.DeviceDescription {
 				p.WriteInt32(1)

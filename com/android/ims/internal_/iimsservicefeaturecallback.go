@@ -92,7 +92,7 @@ func (p *ImsServiceFeatureCallbackProxy) ImsFeatureCreated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsServiceFeatureCallback, MethodIImsServiceFeatureCallbackImsFeatureCreated, TransactionIImsServiceFeatureCallbackImsFeatureCreated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsServiceFeatureCallback, MethodIImsServiceFeatureCallbackImsFeatureCreated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsServiceFeatureCallback, MethodIImsServiceFeatureCallbackImsFeatureCreated, _err)
 	}
@@ -136,7 +136,7 @@ func (p *ImsServiceFeatureCallbackProxy) ImsFeatureRemoved(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsServiceFeatureCallback, MethodIImsServiceFeatureCallbackImsFeatureRemoved, TransactionIImsServiceFeatureCallbackImsFeatureRemoved)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsServiceFeatureCallback, MethodIImsServiceFeatureCallbackImsFeatureRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsServiceFeatureCallback, MethodIImsServiceFeatureCallbackImsFeatureRemoved, _err)
 	}
@@ -185,7 +185,7 @@ func (p *ImsServiceFeatureCallbackProxy) ImsStatusChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsServiceFeatureCallback, MethodIImsServiceFeatureCallbackImsStatusChanged, TransactionIImsServiceFeatureCallbackImsStatusChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsServiceFeatureCallback, MethodIImsServiceFeatureCallbackImsStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsServiceFeatureCallback, MethodIImsServiceFeatureCallbackImsStatusChanged, _err)
 	}
@@ -229,7 +229,7 @@ func (p *ImsServiceFeatureCallbackProxy) UpdateCapabilities(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsServiceFeatureCallback, MethodIImsServiceFeatureCallbackUpdateCapabilities, TransactionIImsServiceFeatureCallbackUpdateCapabilities)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsServiceFeatureCallback, MethodIImsServiceFeatureCallbackUpdateCapabilities)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsServiceFeatureCallback, MethodIImsServiceFeatureCallbackUpdateCapabilities, _err)
 	}

@@ -90,7 +90,7 @@ func (p *SystemGestureExclusionListenerProxy) OnSystemGestureExclusionChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemGestureExclusionListener, MethodISystemGestureExclusionListenerOnSystemGestureExclusionChanged, TransactionISystemGestureExclusionListenerOnSystemGestureExclusionChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemGestureExclusionListener, MethodISystemGestureExclusionListenerOnSystemGestureExclusionChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISystemGestureExclusionListener, MethodISystemGestureExclusionListenerOnSystemGestureExclusionChanged, _err)
 	}

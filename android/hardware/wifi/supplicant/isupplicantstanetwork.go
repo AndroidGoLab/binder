@@ -349,7 +349,7 @@ func (p *SupplicantStaNetworkProxy) Disable(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkDisable, TransactionISupplicantStaNetworkDisable)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkDisable, TransactionISupplicantStaNetworkDisable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkDisable, _err)
 	}
@@ -404,7 +404,7 @@ func (p *SupplicantStaNetworkProxy) Enable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkEnable, TransactionISupplicantStaNetworkEnable)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkEnable, TransactionISupplicantStaNetworkEnable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkEnable, _err)
 	}
@@ -459,7 +459,7 @@ func (p *SupplicantStaNetworkProxy) EnableSaePkOnlyMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkEnableSaePkOnlyMode, TransactionISupplicantStaNetworkEnableSaePkOnlyMode)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkEnableSaePkOnlyMode, TransactionISupplicantStaNetworkEnableSaePkOnlyMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkEnableSaePkOnlyMode, _err)
 	}
@@ -498,7 +498,7 @@ func (p *SupplicantStaNetworkProxy) EnableSuiteBEapOpenSslCiphers(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkEnableSuiteBEapOpenSslCiphers, TransactionISupplicantStaNetworkEnableSuiteBEapOpenSslCiphers)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkEnableSuiteBEapOpenSslCiphers, TransactionISupplicantStaNetworkEnableSuiteBEapOpenSslCiphers)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkEnableSuiteBEapOpenSslCiphers, _err)
 	}
@@ -553,7 +553,7 @@ func (p *SupplicantStaNetworkProxy) EnableTlsSuiteBEapPhase1Param(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkEnableTlsSuiteBEapPhase1Param, TransactionISupplicantStaNetworkEnableTlsSuiteBEapPhase1Param)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkEnableTlsSuiteBEapPhase1Param, TransactionISupplicantStaNetworkEnableTlsSuiteBEapPhase1Param)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkEnableTlsSuiteBEapPhase1Param, _err)
 	}
@@ -592,7 +592,7 @@ func (p *SupplicantStaNetworkProxy) GetAuthAlg(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetAuthAlg, TransactionISupplicantStaNetworkGetAuthAlg)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetAuthAlg, TransactionISupplicantStaNetworkGetAuthAlg)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetAuthAlg, _err)
 	}
@@ -637,7 +637,7 @@ func (p *SupplicantStaNetworkProxy) GetBssid(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetBssid, TransactionISupplicantStaNetworkGetBssid)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetBssid, TransactionISupplicantStaNetworkGetBssid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetBssid, _err)
 	}
@@ -681,7 +681,7 @@ func (p *SupplicantStaNetworkProxy) GetEapAltSubjectMatch(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetEapAltSubjectMatch, TransactionISupplicantStaNetworkGetEapAltSubjectMatch)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetEapAltSubjectMatch, TransactionISupplicantStaNetworkGetEapAltSubjectMatch)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetEapAltSubjectMatch, _err)
 	}
@@ -725,7 +725,7 @@ func (p *SupplicantStaNetworkProxy) GetEapAnonymousIdentity(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetEapAnonymousIdentity, TransactionISupplicantStaNetworkGetEapAnonymousIdentity)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetEapAnonymousIdentity, TransactionISupplicantStaNetworkGetEapAnonymousIdentity)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetEapAnonymousIdentity, _err)
 	}
@@ -769,7 +769,7 @@ func (p *SupplicantStaNetworkProxy) GetEapCACert(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetEapCACert, TransactionISupplicantStaNetworkGetEapCACert)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetEapCACert, TransactionISupplicantStaNetworkGetEapCACert)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetEapCACert, _err)
 	}
@@ -813,7 +813,7 @@ func (p *SupplicantStaNetworkProxy) GetEapCAPath(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetEapCAPath, TransactionISupplicantStaNetworkGetEapCAPath)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetEapCAPath, TransactionISupplicantStaNetworkGetEapCAPath)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetEapCAPath, _err)
 	}
@@ -857,7 +857,7 @@ func (p *SupplicantStaNetworkProxy) GetEapClientCert(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetEapClientCert, TransactionISupplicantStaNetworkGetEapClientCert)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetEapClientCert, TransactionISupplicantStaNetworkGetEapClientCert)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetEapClientCert, _err)
 	}
@@ -901,7 +901,7 @@ func (p *SupplicantStaNetworkProxy) GetEapDomainSuffixMatch(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetEapDomainSuffixMatch, TransactionISupplicantStaNetworkGetEapDomainSuffixMatch)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetEapDomainSuffixMatch, TransactionISupplicantStaNetworkGetEapDomainSuffixMatch)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetEapDomainSuffixMatch, _err)
 	}
@@ -945,7 +945,7 @@ func (p *SupplicantStaNetworkProxy) GetEapEngine(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetEapEngine, TransactionISupplicantStaNetworkGetEapEngine)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetEapEngine, TransactionISupplicantStaNetworkGetEapEngine)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetEapEngine, _err)
 	}
@@ -989,7 +989,7 @@ func (p *SupplicantStaNetworkProxy) GetEapEngineId(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetEapEngineId, TransactionISupplicantStaNetworkGetEapEngineId)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetEapEngineId, TransactionISupplicantStaNetworkGetEapEngineId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetEapEngineId, _err)
 	}
@@ -1033,7 +1033,7 @@ func (p *SupplicantStaNetworkProxy) GetEapIdentity(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetEapIdentity, TransactionISupplicantStaNetworkGetEapIdentity)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetEapIdentity, TransactionISupplicantStaNetworkGetEapIdentity)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetEapIdentity, _err)
 	}
@@ -1077,7 +1077,7 @@ func (p *SupplicantStaNetworkProxy) GetEapMethod(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetEapMethod, TransactionISupplicantStaNetworkGetEapMethod)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetEapMethod, TransactionISupplicantStaNetworkGetEapMethod)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetEapMethod, _err)
 	}
@@ -1122,7 +1122,7 @@ func (p *SupplicantStaNetworkProxy) GetEapPassword(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetEapPassword, TransactionISupplicantStaNetworkGetEapPassword)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetEapPassword, TransactionISupplicantStaNetworkGetEapPassword)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetEapPassword, _err)
 	}
@@ -1166,7 +1166,7 @@ func (p *SupplicantStaNetworkProxy) GetEapPhase2Method(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetEapPhase2Method, TransactionISupplicantStaNetworkGetEapPhase2Method)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetEapPhase2Method, TransactionISupplicantStaNetworkGetEapPhase2Method)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetEapPhase2Method, _err)
 	}
@@ -1211,7 +1211,7 @@ func (p *SupplicantStaNetworkProxy) GetEapPrivateKeyId(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetEapPrivateKeyId, TransactionISupplicantStaNetworkGetEapPrivateKeyId)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetEapPrivateKeyId, TransactionISupplicantStaNetworkGetEapPrivateKeyId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetEapPrivateKeyId, _err)
 	}
@@ -1255,7 +1255,7 @@ func (p *SupplicantStaNetworkProxy) GetEapSubjectMatch(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetEapSubjectMatch, TransactionISupplicantStaNetworkGetEapSubjectMatch)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetEapSubjectMatch, TransactionISupplicantStaNetworkGetEapSubjectMatch)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetEapSubjectMatch, _err)
 	}
@@ -1299,7 +1299,7 @@ func (p *SupplicantStaNetworkProxy) GetEdmg(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetEdmg, TransactionISupplicantStaNetworkGetEdmg)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetEdmg, TransactionISupplicantStaNetworkGetEdmg)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetEdmg, _err)
 	}
@@ -1343,7 +1343,7 @@ func (p *SupplicantStaNetworkProxy) GetGroupCipher(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetGroupCipher, TransactionISupplicantStaNetworkGetGroupCipher)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetGroupCipher, TransactionISupplicantStaNetworkGetGroupCipher)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetGroupCipher, _err)
 	}
@@ -1388,7 +1388,7 @@ func (p *SupplicantStaNetworkProxy) GetGroupMgmtCipher(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetGroupMgmtCipher, TransactionISupplicantStaNetworkGetGroupMgmtCipher)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetGroupMgmtCipher, TransactionISupplicantStaNetworkGetGroupMgmtCipher)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetGroupMgmtCipher, _err)
 	}
@@ -1433,7 +1433,7 @@ func (p *SupplicantStaNetworkProxy) GetId(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetId, TransactionISupplicantStaNetworkGetId)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetId, TransactionISupplicantStaNetworkGetId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetId, _err)
 	}
@@ -1477,7 +1477,7 @@ func (p *SupplicantStaNetworkProxy) GetIdStr(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetIdStr, TransactionISupplicantStaNetworkGetIdStr)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetIdStr, TransactionISupplicantStaNetworkGetIdStr)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetIdStr, _err)
 	}
@@ -1521,7 +1521,7 @@ func (p *SupplicantStaNetworkProxy) GetInterfaceName(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetInterfaceName, TransactionISupplicantStaNetworkGetInterfaceName)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetInterfaceName, TransactionISupplicantStaNetworkGetInterfaceName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetInterfaceName, _err)
 	}
@@ -1565,7 +1565,7 @@ func (p *SupplicantStaNetworkProxy) GetKeyMgmt(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetKeyMgmt, TransactionISupplicantStaNetworkGetKeyMgmt)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetKeyMgmt, TransactionISupplicantStaNetworkGetKeyMgmt)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetKeyMgmt, _err)
 	}
@@ -1610,7 +1610,7 @@ func (p *SupplicantStaNetworkProxy) GetOcsp(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetOcsp, TransactionISupplicantStaNetworkGetOcsp)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetOcsp, TransactionISupplicantStaNetworkGetOcsp)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetOcsp, _err)
 	}
@@ -1655,7 +1655,7 @@ func (p *SupplicantStaNetworkProxy) GetPairwiseCipher(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetPairwiseCipher, TransactionISupplicantStaNetworkGetPairwiseCipher)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetPairwiseCipher, TransactionISupplicantStaNetworkGetPairwiseCipher)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetPairwiseCipher, _err)
 	}
@@ -1700,7 +1700,7 @@ func (p *SupplicantStaNetworkProxy) GetProto(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetProto, TransactionISupplicantStaNetworkGetProto)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetProto, TransactionISupplicantStaNetworkGetProto)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetProto, _err)
 	}
@@ -1745,7 +1745,7 @@ func (p *SupplicantStaNetworkProxy) GetPsk(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetPsk, TransactionISupplicantStaNetworkGetPsk)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetPsk, TransactionISupplicantStaNetworkGetPsk)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetPsk, _err)
 	}
@@ -1789,7 +1789,7 @@ func (p *SupplicantStaNetworkProxy) GetPskPassphrase(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetPskPassphrase, TransactionISupplicantStaNetworkGetPskPassphrase)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetPskPassphrase, TransactionISupplicantStaNetworkGetPskPassphrase)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetPskPassphrase, _err)
 	}
@@ -1833,7 +1833,7 @@ func (p *SupplicantStaNetworkProxy) GetRequirePmf(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetRequirePmf, TransactionISupplicantStaNetworkGetRequirePmf)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetRequirePmf, TransactionISupplicantStaNetworkGetRequirePmf)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetRequirePmf, _err)
 	}
@@ -1877,7 +1877,7 @@ func (p *SupplicantStaNetworkProxy) GetSaePassword(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetSaePassword, TransactionISupplicantStaNetworkGetSaePassword)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetSaePassword, TransactionISupplicantStaNetworkGetSaePassword)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetSaePassword, _err)
 	}
@@ -1921,7 +1921,7 @@ func (p *SupplicantStaNetworkProxy) GetSaePasswordId(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetSaePasswordId, TransactionISupplicantStaNetworkGetSaePasswordId)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetSaePasswordId, TransactionISupplicantStaNetworkGetSaePasswordId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetSaePasswordId, _err)
 	}
@@ -1965,7 +1965,7 @@ func (p *SupplicantStaNetworkProxy) GetScanSsid(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetScanSsid, TransactionISupplicantStaNetworkGetScanSsid)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetScanSsid, TransactionISupplicantStaNetworkGetScanSsid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetScanSsid, _err)
 	}
@@ -2009,7 +2009,7 @@ func (p *SupplicantStaNetworkProxy) GetSsid(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetSsid, TransactionISupplicantStaNetworkGetSsid)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetSsid, TransactionISupplicantStaNetworkGetSsid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetSsid, _err)
 	}
@@ -2053,7 +2053,7 @@ func (p *SupplicantStaNetworkProxy) GetType(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetType, TransactionISupplicantStaNetworkGetType)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetType, TransactionISupplicantStaNetworkGetType)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetType, _err)
 	}
@@ -2098,7 +2098,7 @@ func (p *SupplicantStaNetworkProxy) GetWapiCertSuite(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetWapiCertSuite, TransactionISupplicantStaNetworkGetWapiCertSuite)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetWapiCertSuite, TransactionISupplicantStaNetworkGetWapiCertSuite)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetWapiCertSuite, _err)
 	}
@@ -2158,7 +2158,7 @@ func (p *SupplicantStaNetworkProxy) GetWepKey(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetWepKey, TransactionISupplicantStaNetworkGetWepKey)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetWepKey, TransactionISupplicantStaNetworkGetWepKey)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetWepKey, _err)
 	}
@@ -2202,7 +2202,7 @@ func (p *SupplicantStaNetworkProxy) GetWepTxKeyIdx(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetWepTxKeyIdx, TransactionISupplicantStaNetworkGetWepTxKeyIdx)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetWepTxKeyIdx, TransactionISupplicantStaNetworkGetWepTxKeyIdx)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetWepTxKeyIdx, _err)
 	}
@@ -2246,7 +2246,7 @@ func (p *SupplicantStaNetworkProxy) GetWpsNfcConfigurationToken(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetWpsNfcConfigurationToken, TransactionISupplicantStaNetworkGetWpsNfcConfigurationToken)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetWpsNfcConfigurationToken, TransactionISupplicantStaNetworkGetWpsNfcConfigurationToken)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkGetWpsNfcConfigurationToken, _err)
 	}
@@ -2314,7 +2314,7 @@ func (p *SupplicantStaNetworkProxy) RegisterCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkRegisterCallback, TransactionISupplicantStaNetworkRegisterCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkRegisterCallback, TransactionISupplicantStaNetworkRegisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkRegisterCallback, _err)
 	}
@@ -2358,7 +2358,7 @@ func (p *SupplicantStaNetworkProxy) Select(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSelect, TransactionISupplicantStaNetworkSelect)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSelect, TransactionISupplicantStaNetworkSelect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSelect, _err)
 	}
@@ -2434,7 +2434,7 @@ func (p *SupplicantStaNetworkProxy) SendNetworkEapIdentityResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSendNetworkEapIdentityResponse, TransactionISupplicantStaNetworkSendNetworkEapIdentityResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSendNetworkEapIdentityResponse, TransactionISupplicantStaNetworkSendNetworkEapIdentityResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSendNetworkEapIdentityResponse, _err)
 	}
@@ -2473,7 +2473,7 @@ func (p *SupplicantStaNetworkProxy) SendNetworkEapSimGsmAuthFailure(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSendNetworkEapSimGsmAuthFailure, TransactionISupplicantStaNetworkSendNetworkEapSimGsmAuthFailure)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSendNetworkEapSimGsmAuthFailure, TransactionISupplicantStaNetworkSendNetworkEapSimGsmAuthFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSendNetworkEapSimGsmAuthFailure, _err)
 	}
@@ -2544,7 +2544,7 @@ func (p *SupplicantStaNetworkProxy) SendNetworkEapSimGsmAuthResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSendNetworkEapSimGsmAuthResponse, TransactionISupplicantStaNetworkSendNetworkEapSimGsmAuthResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSendNetworkEapSimGsmAuthResponse, TransactionISupplicantStaNetworkSendNetworkEapSimGsmAuthResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSendNetworkEapSimGsmAuthResponse, _err)
 	}
@@ -2583,7 +2583,7 @@ func (p *SupplicantStaNetworkProxy) SendNetworkEapSimUmtsAuthFailure(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSendNetworkEapSimUmtsAuthFailure, TransactionISupplicantStaNetworkSendNetworkEapSimUmtsAuthFailure)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSendNetworkEapSimUmtsAuthFailure, TransactionISupplicantStaNetworkSendNetworkEapSimUmtsAuthFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSendNetworkEapSimUmtsAuthFailure, _err)
 	}
@@ -2644,7 +2644,7 @@ func (p *SupplicantStaNetworkProxy) SendNetworkEapSimUmtsAuthResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSendNetworkEapSimUmtsAuthResponse, TransactionISupplicantStaNetworkSendNetworkEapSimUmtsAuthResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSendNetworkEapSimUmtsAuthResponse, TransactionISupplicantStaNetworkSendNetworkEapSimUmtsAuthResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSendNetworkEapSimUmtsAuthResponse, _err)
 	}
@@ -2707,7 +2707,7 @@ func (p *SupplicantStaNetworkProxy) SendNetworkEapSimUmtsAutsResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSendNetworkEapSimUmtsAutsResponse, TransactionISupplicantStaNetworkSendNetworkEapSimUmtsAutsResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSendNetworkEapSimUmtsAutsResponse, TransactionISupplicantStaNetworkSendNetworkEapSimUmtsAutsResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSendNetworkEapSimUmtsAutsResponse, _err)
 	}
@@ -2762,7 +2762,7 @@ func (p *SupplicantStaNetworkProxy) SetAuthAlg(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetAuthAlg, TransactionISupplicantStaNetworkSetAuthAlg)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetAuthAlg, TransactionISupplicantStaNetworkSetAuthAlg)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetAuthAlg, _err)
 	}
@@ -2825,7 +2825,7 @@ func (p *SupplicantStaNetworkProxy) SetBssid(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetBssid, TransactionISupplicantStaNetworkSetBssid)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetBssid, TransactionISupplicantStaNetworkSetBssid)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetBssid, _err)
 	}
@@ -2886,7 +2886,7 @@ func (p *SupplicantStaNetworkProxy) SetDppKeys(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetDppKeys, TransactionISupplicantStaNetworkSetDppKeys)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetDppKeys, TransactionISupplicantStaNetworkSetDppKeys)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetDppKeys, _err)
 	}
@@ -2941,7 +2941,7 @@ func (p *SupplicantStaNetworkProxy) SetEapAltSubjectMatch(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetEapAltSubjectMatch, TransactionISupplicantStaNetworkSetEapAltSubjectMatch)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetEapAltSubjectMatch, TransactionISupplicantStaNetworkSetEapAltSubjectMatch)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetEapAltSubjectMatch, _err)
 	}
@@ -3004,7 +3004,7 @@ func (p *SupplicantStaNetworkProxy) SetEapAnonymousIdentity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetEapAnonymousIdentity, TransactionISupplicantStaNetworkSetEapAnonymousIdentity)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetEapAnonymousIdentity, TransactionISupplicantStaNetworkSetEapAnonymousIdentity)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetEapAnonymousIdentity, _err)
 	}
@@ -3059,7 +3059,7 @@ func (p *SupplicantStaNetworkProxy) SetEapCACert(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetEapCACert, TransactionISupplicantStaNetworkSetEapCACert)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetEapCACert, TransactionISupplicantStaNetworkSetEapCACert)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetEapCACert, _err)
 	}
@@ -3114,7 +3114,7 @@ func (p *SupplicantStaNetworkProxy) SetEapCAPath(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetEapCAPath, TransactionISupplicantStaNetworkSetEapCAPath)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetEapCAPath, TransactionISupplicantStaNetworkSetEapCAPath)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetEapCAPath, _err)
 	}
@@ -3169,7 +3169,7 @@ func (p *SupplicantStaNetworkProxy) SetEapClientCert(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetEapClientCert, TransactionISupplicantStaNetworkSetEapClientCert)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetEapClientCert, TransactionISupplicantStaNetworkSetEapClientCert)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetEapClientCert, _err)
 	}
@@ -3224,7 +3224,7 @@ func (p *SupplicantStaNetworkProxy) SetEapDomainSuffixMatch(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetEapDomainSuffixMatch, TransactionISupplicantStaNetworkSetEapDomainSuffixMatch)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetEapDomainSuffixMatch, TransactionISupplicantStaNetworkSetEapDomainSuffixMatch)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetEapDomainSuffixMatch, _err)
 	}
@@ -3287,7 +3287,7 @@ func (p *SupplicantStaNetworkProxy) SetEapEncryptedImsiIdentity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetEapEncryptedImsiIdentity, TransactionISupplicantStaNetworkSetEapEncryptedImsiIdentity)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetEapEncryptedImsiIdentity, TransactionISupplicantStaNetworkSetEapEncryptedImsiIdentity)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetEapEncryptedImsiIdentity, _err)
 	}
@@ -3342,7 +3342,7 @@ func (p *SupplicantStaNetworkProxy) SetEapEngine(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetEapEngine, TransactionISupplicantStaNetworkSetEapEngine)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetEapEngine, TransactionISupplicantStaNetworkSetEapEngine)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetEapEngine, _err)
 	}
@@ -3397,7 +3397,7 @@ func (p *SupplicantStaNetworkProxy) SetEapEngineID(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetEapEngineID, TransactionISupplicantStaNetworkSetEapEngineID)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetEapEngineID, TransactionISupplicantStaNetworkSetEapEngineID)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetEapEngineID, _err)
 	}
@@ -3452,7 +3452,7 @@ func (p *SupplicantStaNetworkProxy) SetEapErp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetEapErp, TransactionISupplicantStaNetworkSetEapErp)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetEapErp, TransactionISupplicantStaNetworkSetEapErp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetEapErp, _err)
 	}
@@ -3515,7 +3515,7 @@ func (p *SupplicantStaNetworkProxy) SetEapIdentity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetEapIdentity, TransactionISupplicantStaNetworkSetEapIdentity)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetEapIdentity, TransactionISupplicantStaNetworkSetEapIdentity)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetEapIdentity, _err)
 	}
@@ -3570,7 +3570,7 @@ func (p *SupplicantStaNetworkProxy) SetEapMethod(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetEapMethod, TransactionISupplicantStaNetworkSetEapMethod)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetEapMethod, TransactionISupplicantStaNetworkSetEapMethod)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetEapMethod, _err)
 	}
@@ -3633,7 +3633,7 @@ func (p *SupplicantStaNetworkProxy) SetEapPassword(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetEapPassword, TransactionISupplicantStaNetworkSetEapPassword)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetEapPassword, TransactionISupplicantStaNetworkSetEapPassword)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetEapPassword, _err)
 	}
@@ -3688,7 +3688,7 @@ func (p *SupplicantStaNetworkProxy) SetEapPhase2Method(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetEapPhase2Method, TransactionISupplicantStaNetworkSetEapPhase2Method)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetEapPhase2Method, TransactionISupplicantStaNetworkSetEapPhase2Method)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetEapPhase2Method, _err)
 	}
@@ -3743,7 +3743,7 @@ func (p *SupplicantStaNetworkProxy) SetEapPrivateKeyId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetEapPrivateKeyId, TransactionISupplicantStaNetworkSetEapPrivateKeyId)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetEapPrivateKeyId, TransactionISupplicantStaNetworkSetEapPrivateKeyId)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetEapPrivateKeyId, _err)
 	}
@@ -3798,7 +3798,7 @@ func (p *SupplicantStaNetworkProxy) SetEapSubjectMatch(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetEapSubjectMatch, TransactionISupplicantStaNetworkSetEapSubjectMatch)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetEapSubjectMatch, TransactionISupplicantStaNetworkSetEapSubjectMatch)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetEapSubjectMatch, _err)
 	}
@@ -3853,7 +3853,7 @@ func (p *SupplicantStaNetworkProxy) SetEdmg(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetEdmg, TransactionISupplicantStaNetworkSetEdmg)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetEdmg, TransactionISupplicantStaNetworkSetEdmg)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetEdmg, _err)
 	}
@@ -3908,7 +3908,7 @@ func (p *SupplicantStaNetworkProxy) SetGroupCipher(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetGroupCipher, TransactionISupplicantStaNetworkSetGroupCipher)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetGroupCipher, TransactionISupplicantStaNetworkSetGroupCipher)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetGroupCipher, _err)
 	}
@@ -3963,7 +3963,7 @@ func (p *SupplicantStaNetworkProxy) SetGroupMgmtCipher(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetGroupMgmtCipher, TransactionISupplicantStaNetworkSetGroupMgmtCipher)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetGroupMgmtCipher, TransactionISupplicantStaNetworkSetGroupMgmtCipher)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetGroupMgmtCipher, _err)
 	}
@@ -4018,7 +4018,7 @@ func (p *SupplicantStaNetworkProxy) SetIdStr(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetIdStr, TransactionISupplicantStaNetworkSetIdStr)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetIdStr, TransactionISupplicantStaNetworkSetIdStr)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetIdStr, _err)
 	}
@@ -4073,7 +4073,7 @@ func (p *SupplicantStaNetworkProxy) SetKeyMgmt(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetKeyMgmt, TransactionISupplicantStaNetworkSetKeyMgmt)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetKeyMgmt, TransactionISupplicantStaNetworkSetKeyMgmt)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetKeyMgmt, _err)
 	}
@@ -4128,7 +4128,7 @@ func (p *SupplicantStaNetworkProxy) SetOcsp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetOcsp, TransactionISupplicantStaNetworkSetOcsp)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetOcsp, TransactionISupplicantStaNetworkSetOcsp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetOcsp, _err)
 	}
@@ -4183,7 +4183,7 @@ func (p *SupplicantStaNetworkProxy) SetPairwiseCipher(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetPairwiseCipher, TransactionISupplicantStaNetworkSetPairwiseCipher)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetPairwiseCipher, TransactionISupplicantStaNetworkSetPairwiseCipher)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetPairwiseCipher, _err)
 	}
@@ -4246,7 +4246,7 @@ func (p *SupplicantStaNetworkProxy) SetPmkCache(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetPmkCache, TransactionISupplicantStaNetworkSetPmkCache)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetPmkCache, TransactionISupplicantStaNetworkSetPmkCache)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetPmkCache, _err)
 	}
@@ -4301,7 +4301,7 @@ func (p *SupplicantStaNetworkProxy) SetProactiveKeyCaching(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetProactiveKeyCaching, TransactionISupplicantStaNetworkSetProactiveKeyCaching)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetProactiveKeyCaching, TransactionISupplicantStaNetworkSetProactiveKeyCaching)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetProactiveKeyCaching, _err)
 	}
@@ -4356,7 +4356,7 @@ func (p *SupplicantStaNetworkProxy) SetProto(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetProto, TransactionISupplicantStaNetworkSetProto)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetProto, TransactionISupplicantStaNetworkSetProto)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetProto, _err)
 	}
@@ -4419,7 +4419,7 @@ func (p *SupplicantStaNetworkProxy) SetPsk(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetPsk, TransactionISupplicantStaNetworkSetPsk)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetPsk, TransactionISupplicantStaNetworkSetPsk)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetPsk, _err)
 	}
@@ -4474,7 +4474,7 @@ func (p *SupplicantStaNetworkProxy) SetPskPassphrase(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetPskPassphrase, TransactionISupplicantStaNetworkSetPskPassphrase)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetPskPassphrase, TransactionISupplicantStaNetworkSetPskPassphrase)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetPskPassphrase, _err)
 	}
@@ -4529,7 +4529,7 @@ func (p *SupplicantStaNetworkProxy) SetRequirePmf(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetRequirePmf, TransactionISupplicantStaNetworkSetRequirePmf)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetRequirePmf, TransactionISupplicantStaNetworkSetRequirePmf)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetRequirePmf, _err)
 	}
@@ -4584,7 +4584,7 @@ func (p *SupplicantStaNetworkProxy) SetSaeH2eMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetSaeH2eMode, TransactionISupplicantStaNetworkSetSaeH2eMode)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetSaeH2eMode, TransactionISupplicantStaNetworkSetSaeH2eMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetSaeH2eMode, _err)
 	}
@@ -4639,7 +4639,7 @@ func (p *SupplicantStaNetworkProxy) SetSaePassword(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetSaePassword, TransactionISupplicantStaNetworkSetSaePassword)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetSaePassword, TransactionISupplicantStaNetworkSetSaePassword)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetSaePassword, _err)
 	}
@@ -4694,7 +4694,7 @@ func (p *SupplicantStaNetworkProxy) SetSaePasswordId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetSaePasswordId, TransactionISupplicantStaNetworkSetSaePasswordId)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetSaePasswordId, TransactionISupplicantStaNetworkSetSaePasswordId)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetSaePasswordId, _err)
 	}
@@ -4749,7 +4749,7 @@ func (p *SupplicantStaNetworkProxy) SetScanSsid(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetScanSsid, TransactionISupplicantStaNetworkSetScanSsid)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetScanSsid, TransactionISupplicantStaNetworkSetScanSsid)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetScanSsid, _err)
 	}
@@ -4812,7 +4812,7 @@ func (p *SupplicantStaNetworkProxy) SetSsid(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetSsid, TransactionISupplicantStaNetworkSetSsid)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetSsid, TransactionISupplicantStaNetworkSetSsid)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetSsid, _err)
 	}
@@ -4867,7 +4867,7 @@ func (p *SupplicantStaNetworkProxy) SetUpdateIdentifier(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetUpdateIdentifier, TransactionISupplicantStaNetworkSetUpdateIdentifier)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetUpdateIdentifier, TransactionISupplicantStaNetworkSetUpdateIdentifier)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetUpdateIdentifier, _err)
 	}
@@ -4922,7 +4922,7 @@ func (p *SupplicantStaNetworkProxy) SetWapiCertSuite(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetWapiCertSuite, TransactionISupplicantStaNetworkSetWapiCertSuite)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetWapiCertSuite, TransactionISupplicantStaNetworkSetWapiCertSuite)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetWapiCertSuite, _err)
 	}
@@ -4990,7 +4990,7 @@ func (p *SupplicantStaNetworkProxy) SetWepKey(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetWepKey, TransactionISupplicantStaNetworkSetWepKey)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetWepKey, TransactionISupplicantStaNetworkSetWepKey)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetWepKey, _err)
 	}
@@ -5045,7 +5045,7 @@ func (p *SupplicantStaNetworkProxy) SetWepTxKeyIdx(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetWepTxKeyIdx, TransactionISupplicantStaNetworkSetWepTxKeyIdx)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetWepTxKeyIdx, TransactionISupplicantStaNetworkSetWepTxKeyIdx)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetWepTxKeyIdx, _err)
 	}
@@ -5108,7 +5108,7 @@ func (p *SupplicantStaNetworkProxy) SetRoamingConsortiumSelection(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetRoamingConsortiumSelection, TransactionISupplicantStaNetworkSetRoamingConsortiumSelection)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetRoamingConsortiumSelection, TransactionISupplicantStaNetworkSetRoamingConsortiumSelection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetRoamingConsortiumSelection, _err)
 	}
@@ -5163,7 +5163,7 @@ func (p *SupplicantStaNetworkProxy) SetMinimumTlsVersionEapPhase1Param(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetMinimumTlsVersionEapPhase1Param, TransactionISupplicantStaNetworkSetMinimumTlsVersionEapPhase1Param)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetMinimumTlsVersionEapPhase1Param, TransactionISupplicantStaNetworkSetMinimumTlsVersionEapPhase1Param)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetMinimumTlsVersionEapPhase1Param, _err)
 	}
@@ -5218,7 +5218,7 @@ func (p *SupplicantStaNetworkProxy) SetStrictConservativePeerMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetStrictConservativePeerMode, TransactionISupplicantStaNetworkSetStrictConservativePeerMode)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetStrictConservativePeerMode, TransactionISupplicantStaNetworkSetStrictConservativePeerMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetStrictConservativePeerMode, _err)
 	}
@@ -5257,7 +5257,7 @@ func (p *SupplicantStaNetworkProxy) DisableEht(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkDisableEht, TransactionISupplicantStaNetworkDisableEht)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkDisableEht, TransactionISupplicantStaNetworkDisableEht)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkDisableEht, _err)
 	}
@@ -5328,7 +5328,7 @@ func (p *SupplicantStaNetworkProxy) SetVendorData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetVendorData, TransactionISupplicantStaNetworkSetVendorData)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetVendorData, TransactionISupplicantStaNetworkSetVendorData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkSetVendorData, _err)
 	}
@@ -5454,7 +5454,11 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetEapAltSubjectMatch:
 		_result, _err := s.Impl.GetEapAltSubjectMatch(ctx)
@@ -5474,7 +5478,11 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetEapCACert:
 		_result, _err := s.Impl.GetEapCACert(ctx)
@@ -5544,7 +5552,11 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetEapMethod:
 		_result, _err := s.Impl.GetEapMethod(ctx)
@@ -5564,7 +5576,11 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetEapPhase2Method:
 		_result, _err := s.Impl.GetEapPhase2Method(ctx)
@@ -5704,7 +5720,11 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetPskPassphrase:
 		_result, _err := s.Impl.GetPskPassphrase(ctx)
@@ -5764,7 +5784,11 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetType:
 		_result, _err := s.Impl.GetType(ctx)
@@ -5798,7 +5822,11 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionISupplicantStaNetworkGetWepTxKeyIdx:
 		_result, _err := s.Impl.GetWepTxKeyIdx(ctx)
@@ -5818,7 +5846,11 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionISupplicantStaNetworkRegisterCallback:
 		var _arg_callback ISupplicantStaNetworkCallback

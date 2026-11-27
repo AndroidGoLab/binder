@@ -25,9 +25,7 @@ func (s *Announcement) MarshalParcel(
 		return _err
 	}
 	p.WritePaddedByte(byte(s.Type))
-	if s.VendorInfo == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.VendorInfo)))
 		for _, _item := range s.VendorInfo {
 			p.WriteInt32(1)

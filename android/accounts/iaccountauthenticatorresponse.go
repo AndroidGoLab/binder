@@ -84,7 +84,7 @@ func (p *AccountAuthenticatorResponseProxy) OnResult(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountAuthenticatorResponse, MethodIAccountAuthenticatorResponseOnResult, TransactionIAccountAuthenticatorResponseOnResult)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountAuthenticatorResponse, MethodIAccountAuthenticatorResponseOnResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountAuthenticatorResponse, MethodIAccountAuthenticatorResponseOnResult, _err)
 	}
@@ -112,7 +112,7 @@ func (p *AccountAuthenticatorResponseProxy) OnRequestContinued(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccountAuthenticatorResponse)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountAuthenticatorResponse, MethodIAccountAuthenticatorResponseOnRequestContinued, TransactionIAccountAuthenticatorResponseOnRequestContinued)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountAuthenticatorResponse, MethodIAccountAuthenticatorResponseOnRequestContinued)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountAuthenticatorResponse, MethodIAccountAuthenticatorResponseOnRequestContinued, _err)
 	}
@@ -161,7 +161,7 @@ func (p *AccountAuthenticatorResponseProxy) OnError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountAuthenticatorResponse, MethodIAccountAuthenticatorResponseOnError, TransactionIAccountAuthenticatorResponseOnError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountAuthenticatorResponse, MethodIAccountAuthenticatorResponseOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountAuthenticatorResponse, MethodIAccountAuthenticatorResponseOnError, _err)
 	}

@@ -300,7 +300,7 @@ func (p *TelecomServiceProxy) ShowInCallScreen(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceShowInCallScreen, TransactionITelecomServiceShowInCallScreen)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceShowInCallScreen)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceShowInCallScreen, _err)
 	}
@@ -364,7 +364,7 @@ func (p *TelecomServiceProxy) GetDefaultOutgoingPhoneAccount(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceGetDefaultOutgoingPhoneAccount, TransactionITelecomServiceGetDefaultOutgoingPhoneAccount)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceGetDefaultOutgoingPhoneAccount)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceGetDefaultOutgoingPhoneAccount, _err)
 	}
@@ -429,7 +429,7 @@ func (p *TelecomServiceProxy) GetUserSelectedOutgoingPhoneAccount(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceGetUserSelectedOutgoingPhoneAccount, TransactionITelecomServiceGetUserSelectedOutgoingPhoneAccount)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceGetUserSelectedOutgoingPhoneAccount)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceGetUserSelectedOutgoingPhoneAccount, _err)
 	}
@@ -500,7 +500,7 @@ func (p *TelecomServiceProxy) SetUserSelectedOutgoingPhoneAccount(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceSetUserSelectedOutgoingPhoneAccount, TransactionITelecomServiceSetUserSelectedOutgoingPhoneAccount)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceSetUserSelectedOutgoingPhoneAccount)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceSetUserSelectedOutgoingPhoneAccount, _err)
 	}
@@ -569,7 +569,7 @@ func (p *TelecomServiceProxy) GetCallCapablePhoneAccounts(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceGetCallCapablePhoneAccounts, TransactionITelecomServiceGetCallCapablePhoneAccounts)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceGetCallCapablePhoneAccounts)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceGetCallCapablePhoneAccounts, _err)
 	}
@@ -638,7 +638,7 @@ func (p *TelecomServiceProxy) GetSelfManagedPhoneAccounts(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceGetSelfManagedPhoneAccounts, TransactionITelecomServiceGetSelfManagedPhoneAccounts)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceGetSelfManagedPhoneAccounts)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceGetSelfManagedPhoneAccounts, _err)
 	}
@@ -707,7 +707,7 @@ func (p *TelecomServiceProxy) GetOwnSelfManagedPhoneAccounts(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceGetOwnSelfManagedPhoneAccounts, TransactionITelecomServiceGetOwnSelfManagedPhoneAccounts)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceGetOwnSelfManagedPhoneAccounts)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceGetOwnSelfManagedPhoneAccounts, _err)
 	}
@@ -777,7 +777,7 @@ func (p *TelecomServiceProxy) GetPhoneAccountsSupportingScheme(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceGetPhoneAccountsSupportingScheme, TransactionITelecomServiceGetPhoneAccountsSupportingScheme)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceGetPhoneAccountsSupportingScheme)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceGetPhoneAccountsSupportingScheme, _err)
 	}
@@ -842,7 +842,7 @@ func (p *TelecomServiceProxy) GetPhoneAccountsForPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceGetPhoneAccountsForPackage, TransactionITelecomServiceGetPhoneAccountsForPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceGetPhoneAccountsForPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceGetPhoneAccountsForPackage, _err)
 	}
@@ -918,7 +918,7 @@ func (p *TelecomServiceProxy) GetPhoneAccount(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceGetPhoneAccount, TransactionITelecomServiceGetPhoneAccount)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceGetPhoneAccount)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceGetPhoneAccount, _err)
 	}
@@ -987,7 +987,7 @@ func (p *TelecomServiceProxy) GetRegisteredPhoneAccounts(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceGetRegisteredPhoneAccounts, TransactionITelecomServiceGetRegisteredPhoneAccounts)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceGetRegisteredPhoneAccounts)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceGetRegisteredPhoneAccounts, _err)
 	}
@@ -1036,7 +1036,7 @@ func (p *TelecomServiceProxy) GetAllPhoneAccountsCount(
 	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceGetAllPhoneAccountsCount, TransactionITelecomServiceGetAllPhoneAccountsCount)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceGetAllPhoneAccountsCount)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceGetAllPhoneAccountsCount, _err)
 	}
@@ -1080,7 +1080,7 @@ func (p *TelecomServiceProxy) GetAllPhoneAccounts(
 	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceGetAllPhoneAccounts, TransactionITelecomServiceGetAllPhoneAccounts)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceGetAllPhoneAccounts)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceGetAllPhoneAccounts, _err)
 	}
@@ -1129,7 +1129,7 @@ func (p *TelecomServiceProxy) GetAllPhoneAccountHandles(
 	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceGetAllPhoneAccountHandles, TransactionITelecomServiceGetAllPhoneAccountHandles)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceGetAllPhoneAccountHandles)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceGetAllPhoneAccountHandles, _err)
 	}
@@ -1199,7 +1199,7 @@ func (p *TelecomServiceProxy) GetSimCallManager(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceGetSimCallManager, TransactionITelecomServiceGetSimCallManager)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceGetSimCallManager)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceGetSimCallManager, _err)
 	}
@@ -1268,7 +1268,7 @@ func (p *TelecomServiceProxy) GetSimCallManagerForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceGetSimCallManagerForUser, TransactionITelecomServiceGetSimCallManagerForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceGetSimCallManagerForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceGetSimCallManagerForUser, _err)
 	}
@@ -1344,7 +1344,7 @@ func (p *TelecomServiceProxy) RegisterPhoneAccount(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceRegisterPhoneAccount, TransactionITelecomServiceRegisterPhoneAccount)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceRegisterPhoneAccount)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceRegisterPhoneAccount, _err)
 	}
@@ -1410,7 +1410,7 @@ func (p *TelecomServiceProxy) UnregisterPhoneAccount(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceUnregisterPhoneAccount, TransactionITelecomServiceUnregisterPhoneAccount)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceUnregisterPhoneAccount)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceUnregisterPhoneAccount, _err)
 	}
@@ -1465,7 +1465,7 @@ func (p *TelecomServiceProxy) ClearAccounts(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceClearAccounts, TransactionITelecomServiceClearAccounts)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceClearAccounts)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceClearAccounts, _err)
 	}
@@ -1540,7 +1540,7 @@ func (p *TelecomServiceProxy) IsVoiceMailNumber(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceIsVoiceMailNumber, TransactionITelecomServiceIsVoiceMailNumber)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceIsVoiceMailNumber)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceIsVoiceMailNumber, _err)
 	}
@@ -1615,7 +1615,7 @@ func (p *TelecomServiceProxy) GetVoiceMailNumber(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceGetVoiceMailNumber, TransactionITelecomServiceGetVoiceMailNumber)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceGetVoiceMailNumber)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceGetVoiceMailNumber, _err)
 	}
@@ -1690,7 +1690,7 @@ func (p *TelecomServiceProxy) GetLine1Number(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceGetLine1Number, TransactionITelecomServiceGetLine1Number)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceGetLine1Number)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceGetLine1Number, _err)
 	}
@@ -1734,7 +1734,7 @@ func (p *TelecomServiceProxy) GetDefaultPhoneApp(
 	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceGetDefaultPhoneApp, TransactionITelecomServiceGetDefaultPhoneApp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceGetDefaultPhoneApp)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceGetDefaultPhoneApp, _err)
 	}
@@ -1799,7 +1799,7 @@ func (p *TelecomServiceProxy) GetDefaultDialerPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceGetDefaultDialerPackage, TransactionITelecomServiceGetDefaultDialerPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceGetDefaultDialerPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceGetDefaultDialerPackage, _err)
 	}
@@ -1859,7 +1859,7 @@ func (p *TelecomServiceProxy) GetDefaultDialerPackageForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceGetDefaultDialerPackageForUser, TransactionITelecomServiceGetDefaultDialerPackageForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceGetDefaultDialerPackageForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceGetDefaultDialerPackageForUser, _err)
 	}
@@ -1919,7 +1919,7 @@ func (p *TelecomServiceProxy) GetSystemDialerPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceGetSystemDialerPackage, TransactionITelecomServiceGetSystemDialerPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceGetSystemDialerPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceGetSystemDialerPackage, _err)
 	}
@@ -1963,7 +1963,7 @@ func (p *TelecomServiceProxy) DumpCallAnalytics(
 	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceDumpCallAnalytics, TransactionITelecomServiceDumpCallAnalytics)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceDumpCallAnalytics)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceDumpCallAnalytics, _err)
 	}
@@ -2028,7 +2028,7 @@ func (p *TelecomServiceProxy) SilenceRinger(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceSilenceRinger, TransactionITelecomServiceSilenceRinger)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceSilenceRinger)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceSilenceRinger, _err)
 	}
@@ -2087,7 +2087,7 @@ func (p *TelecomServiceProxy) IsInCall(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceIsInCall, TransactionITelecomServiceIsInCall)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceIsInCall)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceIsInCall, _err)
 	}
@@ -2147,7 +2147,7 @@ func (p *TelecomServiceProxy) HasManageOngoingCallsPermission(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceHasManageOngoingCallsPermission, TransactionITelecomServiceHasManageOngoingCallsPermission)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceHasManageOngoingCallsPermission)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceHasManageOngoingCallsPermission, _err)
 	}
@@ -2211,7 +2211,7 @@ func (p *TelecomServiceProxy) IsInManagedCall(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceIsInManagedCall, TransactionITelecomServiceIsInManagedCall)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceIsInManagedCall)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceIsInManagedCall, _err)
 	}
@@ -2271,7 +2271,7 @@ func (p *TelecomServiceProxy) IsRinging(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceIsRinging, TransactionITelecomServiceIsRinging)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceIsRinging)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceIsRinging, _err)
 	}
@@ -2315,7 +2315,7 @@ func (p *TelecomServiceProxy) GetCallState(
 	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceGetCallState, TransactionITelecomServiceGetCallState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceGetCallState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceGetCallState, _err)
 	}
@@ -2379,7 +2379,7 @@ func (p *TelecomServiceProxy) GetCallStateUsingPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceGetCallStateUsingPackage, TransactionITelecomServiceGetCallStateUsingPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceGetCallStateUsingPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceGetCallStateUsingPackage, _err)
 	}
@@ -2439,7 +2439,7 @@ func (p *TelecomServiceProxy) EndCall(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceEndCall, TransactionITelecomServiceEndCall)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceEndCall)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceEndCall, _err)
 	}
@@ -2499,7 +2499,7 @@ func (p *TelecomServiceProxy) AcceptRingingCall(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceAcceptRingingCall, TransactionITelecomServiceAcceptRingingCall)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceAcceptRingingCall)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceAcceptRingingCall, _err)
 	}
@@ -2559,7 +2559,7 @@ func (p *TelecomServiceProxy) AcceptRingingCallWithVideoState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceAcceptRingingCallWithVideoState, TransactionITelecomServiceAcceptRingingCallWithVideoState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceAcceptRingingCallWithVideoState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceAcceptRingingCallWithVideoState, _err)
 	}
@@ -2614,7 +2614,7 @@ func (p *TelecomServiceProxy) CancelMissedCallsNotification(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceCancelMissedCallsNotification, TransactionITelecomServiceCancelMissedCallsNotification)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceCancelMissedCallsNotification)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceCancelMissedCallsNotification, _err)
 	}
@@ -2674,7 +2674,7 @@ func (p *TelecomServiceProxy) HandlePinMmi(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceHandlePinMmi, TransactionITelecomServiceHandlePinMmi)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceHandlePinMmi)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceHandlePinMmi, _err)
 	}
@@ -2750,7 +2750,7 @@ func (p *TelecomServiceProxy) HandlePinMmiForPhoneAccount(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceHandlePinMmiForPhoneAccount, TransactionITelecomServiceHandlePinMmiForPhoneAccount)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceHandlePinMmiForPhoneAccount)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceHandlePinMmiForPhoneAccount, _err)
 	}
@@ -2821,7 +2821,7 @@ func (p *TelecomServiceProxy) GetAdnUriForPhoneAccount(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceGetAdnUriForPhoneAccount, TransactionITelecomServiceGetAdnUriForPhoneAccount)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceGetAdnUriForPhoneAccount)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceGetAdnUriForPhoneAccount, _err)
 	}
@@ -2890,7 +2890,7 @@ func (p *TelecomServiceProxy) IsTtySupported(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceIsTtySupported, TransactionITelecomServiceIsTtySupported)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceIsTtySupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceIsTtySupported, _err)
 	}
@@ -2954,7 +2954,7 @@ func (p *TelecomServiceProxy) GetCurrentTtyMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceGetCurrentTtyMode, TransactionITelecomServiceGetCurrentTtyMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceGetCurrentTtyMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceGetCurrentTtyMode, _err)
 	}
@@ -3040,7 +3040,7 @@ func (p *TelecomServiceProxy) AddNewIncomingCall(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceAddNewIncomingCall, TransactionITelecomServiceAddNewIncomingCall)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceAddNewIncomingCall)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceAddNewIncomingCall, _err)
 	}
@@ -3126,7 +3126,7 @@ func (p *TelecomServiceProxy) AddNewIncomingConference(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceAddNewIncomingConference, TransactionITelecomServiceAddNewIncomingConference)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceAddNewIncomingConference)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceAddNewIncomingConference, _err)
 	}
@@ -3207,7 +3207,7 @@ func (p *TelecomServiceProxy) AddNewUnknownCall(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceAddNewUnknownCall, TransactionITelecomServiceAddNewUnknownCall)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceAddNewUnknownCall)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceAddNewUnknownCall, _err)
 	}
@@ -3264,7 +3264,9 @@ func (p *TelecomServiceProxy) StartConference(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if participants == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(participants)))
 			for _, _item := range participants {
 				_data.WriteInt32(1)
@@ -3283,7 +3285,9 @@ func (p *TelecomServiceProxy) StartConference(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if participants == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(participants)))
 					for _, _item := range participants {
 						_data.WriteInt32(1)
@@ -3303,7 +3307,7 @@ func (p *TelecomServiceProxy) StartConference(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceStartConference, TransactionITelecomServiceStartConference)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceStartConference)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceStartConference, _err)
 	}
@@ -3393,7 +3397,7 @@ func (p *TelecomServiceProxy) PlaceCall(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServicePlaceCall, TransactionITelecomServicePlaceCall)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServicePlaceCall)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServicePlaceCall, _err)
 	}
@@ -3464,7 +3468,7 @@ func (p *TelecomServiceProxy) EnablePhoneAccount(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceEnablePhoneAccount, TransactionITelecomServiceEnablePhoneAccount)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceEnablePhoneAccount)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceEnablePhoneAccount, _err)
 	}
@@ -3524,7 +3528,7 @@ func (p *TelecomServiceProxy) SetDefaultDialer(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceSetDefaultDialer, TransactionITelecomServiceSetDefaultDialer)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceSetDefaultDialer)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceSetDefaultDialer, _err)
 	}
@@ -3568,7 +3572,7 @@ func (p *TelecomServiceProxy) StopBlockSuppression(
 	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceStopBlockSuppression, TransactionITelecomServiceStopBlockSuppression)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceStopBlockSuppression)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceStopBlockSuppression, _err)
 	}
@@ -3627,7 +3631,7 @@ func (p *TelecomServiceProxy) CreateManageBlockedNumbersIntent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceCreateManageBlockedNumbersIntent, TransactionITelecomServiceCreateManageBlockedNumbersIntent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceCreateManageBlockedNumbersIntent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceCreateManageBlockedNumbersIntent, _err)
 	}
@@ -3701,7 +3705,7 @@ func (p *TelecomServiceProxy) CreateLaunchEmergencyDialerIntent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceCreateLaunchEmergencyDialerIntent, TransactionITelecomServiceCreateLaunchEmergencyDialerIntent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceCreateLaunchEmergencyDialerIntent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceCreateLaunchEmergencyDialerIntent, _err)
 	}
@@ -3782,7 +3786,7 @@ func (p *TelecomServiceProxy) IsIncomingCallPermitted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceIsIncomingCallPermitted, TransactionITelecomServiceIsIncomingCallPermitted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceIsIncomingCallPermitted)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceIsIncomingCallPermitted, _err)
 	}
@@ -3853,7 +3857,7 @@ func (p *TelecomServiceProxy) IsOutgoingCallPermitted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceIsOutgoingCallPermitted, TransactionITelecomServiceIsOutgoingCallPermitted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceIsOutgoingCallPermitted)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceIsOutgoingCallPermitted, _err)
 	}
@@ -3897,7 +3901,7 @@ func (p *TelecomServiceProxy) WaitOnHandlers(
 	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceWaitOnHandlers, TransactionITelecomServiceWaitOnHandlers)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceWaitOnHandlers)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceWaitOnHandlers, _err)
 	}
@@ -3979,7 +3983,7 @@ func (p *TelecomServiceProxy) AcceptHandover(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceAcceptHandover, TransactionITelecomServiceAcceptHandover)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceAcceptHandover)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceAcceptHandover, _err)
 	}
@@ -4034,7 +4038,7 @@ func (p *TelecomServiceProxy) SetTestEmergencyPhoneAccountPackageNameFilter(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceSetTestEmergencyPhoneAccountPackageNameFilter, TransactionITelecomServiceSetTestEmergencyPhoneAccountPackageNameFilter)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceSetTestEmergencyPhoneAccountPackageNameFilter)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceSetTestEmergencyPhoneAccountPackageNameFilter, _err)
 	}
@@ -4073,7 +4077,7 @@ func (p *TelecomServiceProxy) IsInEmergencyCall(
 	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceIsInEmergencyCall, TransactionITelecomServiceIsInEmergencyCall)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceIsInEmergencyCall)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceIsInEmergencyCall, _err)
 	}
@@ -4148,7 +4152,7 @@ func (p *TelecomServiceProxy) HandleCallIntent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceHandleCallIntent, TransactionITelecomServiceHandleCallIntent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceHandleCallIntent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceHandleCallIntent, _err)
 	}
@@ -4192,7 +4196,7 @@ func (p *TelecomServiceProxy) CleanupStuckCalls(
 	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceCleanupStuckCalls, TransactionITelecomServiceCleanupStuckCalls)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceCleanupStuckCalls)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceCleanupStuckCalls, _err)
 	}
@@ -4231,7 +4235,7 @@ func (p *TelecomServiceProxy) CleanupOrphanPhoneAccounts(
 	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceCleanupOrphanPhoneAccounts, TransactionITelecomServiceCleanupOrphanPhoneAccounts)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceCleanupOrphanPhoneAccounts)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceCleanupOrphanPhoneAccounts, _err)
 	}
@@ -4291,7 +4295,7 @@ func (p *TelecomServiceProxy) IsNonUiInCallServiceBound(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceIsNonUiInCallServiceBound, TransactionITelecomServiceIsNonUiInCallServiceBound)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceIsNonUiInCallServiceBound)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceIsNonUiInCallServiceBound, _err)
 	}
@@ -4335,7 +4339,7 @@ func (p *TelecomServiceProxy) ResetCarMode(
 	}()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceResetCarMode, TransactionITelecomServiceResetCarMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceResetCarMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceResetCarMode, _err)
 	}
@@ -4390,7 +4394,7 @@ func (p *TelecomServiceProxy) SetTestDefaultCallRedirectionApp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceSetTestDefaultCallRedirectionApp, TransactionITelecomServiceSetTestDefaultCallRedirectionApp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceSetTestDefaultCallRedirectionApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceSetTestDefaultCallRedirectionApp, _err)
 	}
@@ -4445,7 +4449,7 @@ func (p *TelecomServiceProxy) RequestLogMark(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceRequestLogMark, TransactionITelecomServiceRequestLogMark)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceRequestLogMark)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceRequestLogMark, _err)
 	}
@@ -4500,7 +4504,7 @@ func (p *TelecomServiceProxy) SetTestPhoneAcctSuggestionComponent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceSetTestPhoneAcctSuggestionComponent, TransactionITelecomServiceSetTestPhoneAcctSuggestionComponent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceSetTestPhoneAcctSuggestionComponent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceSetTestPhoneAcctSuggestionComponent, _err)
 	}
@@ -4555,7 +4559,7 @@ func (p *TelecomServiceProxy) SetTestDefaultCallScreeningApp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceSetTestDefaultCallScreeningApp, TransactionITelecomServiceSetTestDefaultCallScreeningApp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceSetTestDefaultCallScreeningApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceSetTestDefaultCallScreeningApp, _err)
 	}
@@ -4615,7 +4619,7 @@ func (p *TelecomServiceProxy) AddOrRemoveTestCallCompanionApp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceAddOrRemoveTestCallCompanionApp, TransactionITelecomServiceAddOrRemoveTestCallCompanionApp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceAddOrRemoveTestCallCompanionApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceAddOrRemoveTestCallCompanionApp, _err)
 	}
@@ -4676,7 +4680,7 @@ func (p *TelecomServiceProxy) SetSystemDialer(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceSetSystemDialer, TransactionITelecomServiceSetSystemDialer)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceSetSystemDialer)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceSetSystemDialer, _err)
 	}
@@ -4731,7 +4735,7 @@ func (p *TelecomServiceProxy) SetTestDefaultDialer(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceSetTestDefaultDialer, TransactionITelecomServiceSetTestDefaultDialer)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceSetTestDefaultDialer)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceSetTestDefaultDialer, _err)
 	}
@@ -4786,7 +4790,7 @@ func (p *TelecomServiceProxy) SetTestCallDiagnosticService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceSetTestCallDiagnosticService, TransactionITelecomServiceSetTestCallDiagnosticService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceSetTestCallDiagnosticService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceSetTestCallDiagnosticService, _err)
 	}
@@ -4862,7 +4866,7 @@ func (p *TelecomServiceProxy) IsInSelfManagedCall(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceIsInSelfManagedCall, TransactionITelecomServiceIsInSelfManagedCall)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceIsInSelfManagedCall)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceIsInSelfManagedCall, _err)
 	}
@@ -4951,7 +4955,7 @@ func (p *TelecomServiceProxy) AddCall(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomService, MethodITelecomServiceAddCall, TransactionITelecomServiceAddCall)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomService, MethodITelecomServiceAddCall)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomService, MethodITelecomServiceAddCall, _err)
 	}

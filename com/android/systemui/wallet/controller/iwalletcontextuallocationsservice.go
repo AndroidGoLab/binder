@@ -78,7 +78,7 @@ func (p *WalletContextualLocationsServiceProxy) AddWalletCardsUpdatedListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWalletContextualLocationsService, MethodIWalletContextualLocationsServiceAddWalletCardsUpdatedListener, TransactionIWalletContextualLocationsServiceAddWalletCardsUpdatedListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWalletContextualLocationsService, MethodIWalletContextualLocationsServiceAddWalletCardsUpdatedListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWalletContextualLocationsService, MethodIWalletContextualLocationsServiceAddWalletCardsUpdatedListener, _err)
 	}
@@ -127,7 +127,9 @@ func (p *WalletContextualLocationsServiceProxy) OnWalletContextualLocationsState
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if storeLocations == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(storeLocations)))
 			for _, _item := range storeLocations {
 				_data.WriteString16(_item)
@@ -138,7 +140,9 @@ func (p *WalletContextualLocationsServiceProxy) OnWalletContextualLocationsState
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if storeLocations == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(storeLocations)))
 					for _, _item := range storeLocations {
 						_data.WriteString16(_item)
@@ -148,7 +152,7 @@ func (p *WalletContextualLocationsServiceProxy) OnWalletContextualLocationsState
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWalletContextualLocationsService, MethodIWalletContextualLocationsServiceOnWalletContextualLocationsStateUpdated, TransactionIWalletContextualLocationsServiceOnWalletContextualLocationsStateUpdated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWalletContextualLocationsService, MethodIWalletContextualLocationsServiceOnWalletContextualLocationsStateUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWalletContextualLocationsService, MethodIWalletContextualLocationsServiceOnWalletContextualLocationsStateUpdated, _err)
 	}

@@ -268,7 +268,7 @@ func (p *InputManagerProxy) GetVelocityTrackerStrategy(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerGetVelocityTrackerStrategy, TransactionIInputManagerGetVelocityTrackerStrategy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerGetVelocityTrackerStrategy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerGetVelocityTrackerStrategy, _err)
 	}
@@ -332,7 +332,7 @@ func (p *InputManagerProxy) GetInputDevice(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerGetInputDevice, TransactionIInputManagerGetInputDevice)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerGetInputDevice)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerGetInputDevice, _err)
 	}
@@ -386,7 +386,7 @@ func (p *InputManagerProxy) GetInputDeviceIds(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerGetInputDeviceIds, TransactionIInputManagerGetInputDeviceIds)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerGetInputDeviceIds)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerGetInputDeviceIds, _err)
 	}
@@ -459,7 +459,7 @@ func (p *InputManagerProxy) IsInputDeviceEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerIsInputDeviceEnabled, TransactionIInputManagerIsInputDeviceEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerIsInputDeviceEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerIsInputDeviceEnabled, _err)
 	}
@@ -519,7 +519,7 @@ func (p *InputManagerProxy) EnableInputDevice(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerEnableInputDevice, TransactionIInputManagerEnableInputDevice)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerEnableInputDevice)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerEnableInputDevice, _err)
 	}
@@ -574,7 +574,7 @@ func (p *InputManagerProxy) DisableInputDevice(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerDisableInputDevice, TransactionIInputManagerDisableInputDevice)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerDisableInputDevice)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerDisableInputDevice, _err)
 	}
@@ -624,11 +624,15 @@ func (p *InputManagerProxy) HasKeys(
 		"I",
 		"I",
 		"[I",
+		"[Z",
 	}
+	_sent3 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(deviceId)
 		_data.WriteInt32(sourceMask)
-		{
+		if keyCodes == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(keyCodes)))
 			for _, _item := range keyCodes {
 				_data.WriteInt32(_item)
@@ -637,6 +641,7 @@ func (p *InputManagerProxy) HasKeys(
 		_data.WriteInt32(int32(len((*keyExists))))
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent3 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
@@ -644,18 +649,22 @@ func (p *InputManagerProxy) HasKeys(
 			case 1:
 				_data.WriteInt32(sourceMask)
 			case 2:
-				{
+				if keyCodes == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(keyCodes)))
 					for _, _item := range keyCodes {
 						_data.WriteInt32(_item)
 					}
 				}
+			case 3:
+				_sent3 = true
+				_data.WriteInt32(int32(len((*keyExists))))
 			}
 		}
-		_data.WriteInt32(int32(len((*keyExists))))
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerHasKeys, TransactionIInputManagerHasKeys)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerHasKeys)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerHasKeys, _err)
 	}
@@ -684,19 +693,21 @@ func (p *InputManagerProxy) HasKeys(
 	if _err != nil {
 		return _result, _err
 	}
-	_outCount0, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _outCount0 > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _outCount0)
-	}
-	if _outCount0 >= 0 {
-		(*keyExists) = make([]bool, _outCount0)
-		for _i := int32(0); _i < _outCount0; _i++ {
-			(*keyExists)[_i], _err = _reply.ReadBool()
-			if _err != nil {
-				return _result, _err
+	if _sent3 {
+		_outCount0, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _result, _err
+		}
+		if _outCount0 > 1000000 {
+			return _result, fmt.Errorf("array count too large: %d", _outCount0)
+		}
+		if _outCount0 >= 0 {
+			(*keyExists) = make([]bool, _outCount0)
+			for _i := int32(0); _i < _outCount0; _i++ {
+				(*keyExists)[_i], _err = _reply.ReadBool()
+				if _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -736,7 +747,7 @@ func (p *InputManagerProxy) GetKeyCodeForKeyLocation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerGetKeyCodeForKeyLocation, TransactionIInputManagerGetKeyCodeForKeyLocation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerGetKeyCodeForKeyLocation)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerGetKeyCodeForKeyLocation, _err)
 	}
@@ -800,7 +811,7 @@ func (p *InputManagerProxy) GetKeyCharacterMap(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerGetKeyCharacterMap, TransactionIInputManagerGetKeyCharacterMap)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerGetKeyCharacterMap)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerGetKeyCharacterMap, _err)
 	}
@@ -854,7 +865,7 @@ func (p *InputManagerProxy) GetMousePointerSpeed(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerGetMousePointerSpeed, TransactionIInputManagerGetMousePointerSpeed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerGetMousePointerSpeed)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerGetMousePointerSpeed, _err)
 	}
@@ -914,7 +925,7 @@ func (p *InputManagerProxy) TryPointerSpeed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerTryPointerSpeed, TransactionIInputManagerTryPointerSpeed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerTryPointerSpeed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerTryPointerSpeed, _err)
 	}
@@ -980,7 +991,7 @@ func (p *InputManagerProxy) InjectInputEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerInjectInputEvent, TransactionIInputManagerInjectInputEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerInjectInputEvent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerInjectInputEvent, _err)
 	}
@@ -1056,7 +1067,7 @@ func (p *InputManagerProxy) InjectInputEventToTarget(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerInjectInputEventToTarget, TransactionIInputManagerInjectInputEventToTarget)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerInjectInputEventToTarget)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerInjectInputEventToTarget, _err)
 	}
@@ -1122,7 +1133,7 @@ func (p *InputManagerProxy) VerifyInputEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerVerifyInputEvent, TransactionIInputManagerVerifyInputEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerVerifyInputEvent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerVerifyInputEvent, _err)
 	}
@@ -1192,7 +1203,7 @@ func (p *InputManagerProxy) GetTouchCalibrationForInputDevice(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerGetTouchCalibrationForInputDevice, TransactionIInputManagerGetTouchCalibrationForInputDevice)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerGetTouchCalibrationForInputDevice)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerGetTouchCalibrationForInputDevice, _err)
 	}
@@ -1273,7 +1284,7 @@ func (p *InputManagerProxy) SetTouchCalibrationForInputDevice(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerSetTouchCalibrationForInputDevice, TransactionIInputManagerSetTouchCalibrationForInputDevice)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerSetTouchCalibrationForInputDevice)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerSetTouchCalibrationForInputDevice, _err)
 	}
@@ -1312,7 +1323,7 @@ func (p *InputManagerProxy) GetKeyboardLayouts(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerGetKeyboardLayouts, TransactionIInputManagerGetKeyboardLayouts)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerGetKeyboardLayouts)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerGetKeyboardLayouts, _err)
 	}
@@ -1396,7 +1407,7 @@ func (p *InputManagerProxy) GetKeyboardLayoutsForInputDevice(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerGetKeyboardLayoutsForInputDevice, TransactionIInputManagerGetKeyboardLayoutsForInputDevice)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerGetKeyboardLayoutsForInputDevice)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerGetKeyboardLayoutsForInputDevice, _err)
 	}
@@ -1474,7 +1485,7 @@ func (p *InputManagerProxy) GetKeyboardLayout(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerGetKeyboardLayout, TransactionIInputManagerGetKeyboardLayout)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerGetKeyboardLayout)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerGetKeyboardLayout, _err)
 	}
@@ -1545,7 +1556,7 @@ func (p *InputManagerProxy) GetCurrentKeyboardLayoutForInputDevice(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerGetCurrentKeyboardLayoutForInputDevice, TransactionIInputManagerGetCurrentKeyboardLayoutForInputDevice)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerGetCurrentKeyboardLayoutForInputDevice)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerGetCurrentKeyboardLayoutForInputDevice, _err)
 	}
@@ -1616,7 +1627,7 @@ func (p *InputManagerProxy) SetCurrentKeyboardLayoutForInputDevice(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerSetCurrentKeyboardLayoutForInputDevice, TransactionIInputManagerSetCurrentKeyboardLayoutForInputDevice)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerSetCurrentKeyboardLayoutForInputDevice)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerSetCurrentKeyboardLayoutForInputDevice, _err)
 	}
@@ -1677,7 +1688,7 @@ func (p *InputManagerProxy) GetEnabledKeyboardLayoutsForInputDevice(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerGetEnabledKeyboardLayoutsForInputDevice, TransactionIInputManagerGetEnabledKeyboardLayoutsForInputDevice)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerGetEnabledKeyboardLayoutsForInputDevice)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerGetEnabledKeyboardLayoutsForInputDevice, _err)
 	}
@@ -1761,7 +1772,7 @@ func (p *InputManagerProxy) AddKeyboardLayoutForInputDevice(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerAddKeyboardLayoutForInputDevice, TransactionIInputManagerAddKeyboardLayoutForInputDevice)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerAddKeyboardLayoutForInputDevice)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerAddKeyboardLayoutForInputDevice, _err)
 	}
@@ -1827,7 +1838,7 @@ func (p *InputManagerProxy) RemoveKeyboardLayoutForInputDevice(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerRemoveKeyboardLayoutForInputDevice, TransactionIInputManagerRemoveKeyboardLayoutForInputDevice)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerRemoveKeyboardLayoutForInputDevice)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerRemoveKeyboardLayoutForInputDevice, _err)
 	}
@@ -1919,7 +1930,7 @@ func (p *InputManagerProxy) GetKeyboardLayoutForInputDevice(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerGetKeyboardLayoutForInputDevice, TransactionIInputManagerGetKeyboardLayoutForInputDevice)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerGetKeyboardLayoutForInputDevice)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerGetKeyboardLayoutForInputDevice, _err)
 	}
@@ -2031,7 +2042,7 @@ func (p *InputManagerProxy) SetKeyboardLayoutForInputDevice(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerSetKeyboardLayoutForInputDevice, TransactionIInputManagerSetKeyboardLayoutForInputDevice)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerSetKeyboardLayoutForInputDevice)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerSetKeyboardLayoutForInputDevice, _err)
 	}
@@ -2128,7 +2139,7 @@ func (p *InputManagerProxy) GetKeyboardLayoutListForInputDevice(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerGetKeyboardLayoutListForInputDevice, TransactionIInputManagerGetKeyboardLayoutListForInputDevice)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerGetKeyboardLayoutListForInputDevice)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerGetKeyboardLayoutListForInputDevice, _err)
 	}
@@ -2216,7 +2227,7 @@ func (p *InputManagerProxy) RemapModifierKey(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerRemapModifierKey, TransactionIInputManagerRemapModifierKey)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerRemapModifierKey)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerRemapModifierKey, _err)
 	}
@@ -2255,7 +2266,7 @@ func (p *InputManagerProxy) ClearAllModifierKeyRemappings(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerClearAllModifierKeyRemappings, TransactionIInputManagerClearAllModifierKeyRemappings)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerClearAllModifierKeyRemappings)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerClearAllModifierKeyRemappings, _err)
 	}
@@ -2294,7 +2305,7 @@ func (p *InputManagerProxy) GetModifierKeyRemapping(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerGetModifierKeyRemapping, TransactionIInputManagerGetModifierKeyRemapping)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerGetModifierKeyRemapping)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerGetModifierKeyRemapping, _err)
 	}
@@ -2378,7 +2389,7 @@ func (p *InputManagerProxy) RegisterInputDevicesChangedListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerRegisterInputDevicesChangedListener, TransactionIInputManagerRegisterInputDevicesChangedListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerRegisterInputDevicesChangedListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerRegisterInputDevicesChangedListener, _err)
 	}
@@ -2422,7 +2433,7 @@ func (p *InputManagerProxy) IsInTabletMode(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerIsInTabletMode, TransactionIInputManagerIsInTabletMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerIsInTabletMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerIsInTabletMode, _err)
 	}
@@ -2490,7 +2501,7 @@ func (p *InputManagerProxy) RegisterTabletModeChangedListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerRegisterTabletModeChangedListener, TransactionIInputManagerRegisterTabletModeChangedListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerRegisterTabletModeChangedListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerRegisterTabletModeChangedListener, _err)
 	}
@@ -2534,7 +2545,7 @@ func (p *InputManagerProxy) IsMicMuted(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerIsMicMuted, TransactionIInputManagerIsMicMuted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerIsMicMuted)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerIsMicMuted, _err)
 	}
@@ -2618,7 +2629,7 @@ func (p *InputManagerProxy) Vibrate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerVibrate, TransactionIInputManagerVibrate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerVibrate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerVibrate, _err)
 	}
@@ -2702,7 +2713,7 @@ func (p *InputManagerProxy) VibrateCombined(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerVibrateCombined, TransactionIInputManagerVibrateCombined)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerVibrateCombined)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerVibrateCombined, _err)
 	}
@@ -2775,7 +2786,7 @@ func (p *InputManagerProxy) CancelVibrate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerCancelVibrate, TransactionIInputManagerCancelVibrate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerCancelVibrate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerCancelVibrate, _err)
 	}
@@ -2835,7 +2846,7 @@ func (p *InputManagerProxy) GetVibratorIds(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerGetVibratorIds, TransactionIInputManagerGetVibratorIds)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerGetVibratorIds)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerGetVibratorIds, _err)
 	}
@@ -2908,7 +2919,7 @@ func (p *InputManagerProxy) IsVibrating(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerIsVibrating, TransactionIInputManagerIsVibrating)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerIsVibrating)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerIsVibrating, _err)
 	}
@@ -2981,7 +2992,7 @@ func (p *InputManagerProxy) RegisterVibratorStateListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerRegisterVibratorStateListener, TransactionIInputManagerRegisterVibratorStateListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerRegisterVibratorStateListener)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerRegisterVibratorStateListener, _err)
 	}
@@ -3059,7 +3070,7 @@ func (p *InputManagerProxy) UnregisterVibratorStateListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerUnregisterVibratorStateListener, TransactionIInputManagerUnregisterVibratorStateListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerUnregisterVibratorStateListener)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerUnregisterVibratorStateListener, _err)
 	}
@@ -3124,7 +3135,7 @@ func (p *InputManagerProxy) GetBatteryState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerGetBatteryState, TransactionIInputManagerGetBatteryState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerGetBatteryState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerGetBatteryState, _err)
 	}
@@ -3189,7 +3200,7 @@ func (p *InputManagerProxy) SetPointerIconType(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerSetPointerIconType, TransactionIInputManagerSetPointerIconType)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerSetPointerIconType)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerSetPointerIconType, _err)
 	}
@@ -3250,7 +3261,7 @@ func (p *InputManagerProxy) SetCustomPointerIcon(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerSetCustomPointerIcon, TransactionIInputManagerSetCustomPointerIcon)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerSetCustomPointerIcon)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerSetCustomPointerIcon, _err)
 	}
@@ -3339,7 +3350,7 @@ func (p *InputManagerProxy) SetPointerIcon(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerSetPointerIcon, TransactionIInputManagerSetPointerIcon)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerSetPointerIcon)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerSetPointerIcon, _err)
 	}
@@ -3417,7 +3428,7 @@ func (p *InputManagerProxy) RequestPointerCapture(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerRequestPointerCapture, TransactionIInputManagerRequestPointerCapture)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerRequestPointerCapture)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerRequestPointerCapture, _err)
 	}
@@ -3479,7 +3490,7 @@ func (p *InputManagerProxy) MonitorGestureInput(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerMonitorGestureInput, TransactionIInputManagerMonitorGestureInput)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerMonitorGestureInput)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerMonitorGestureInput, _err)
 	}
@@ -3554,7 +3565,7 @@ func (p *InputManagerProxy) AddPortAssociation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerAddPortAssociation, TransactionIInputManagerAddPortAssociation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerAddPortAssociation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerAddPortAssociation, _err)
 	}
@@ -3609,7 +3620,7 @@ func (p *InputManagerProxy) RemovePortAssociation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerRemovePortAssociation, TransactionIInputManagerRemovePortAssociation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerRemovePortAssociation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerRemovePortAssociation, _err)
 	}
@@ -3669,7 +3680,7 @@ func (p *InputManagerProxy) AddUniqueIdAssociation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerAddUniqueIdAssociation, TransactionIInputManagerAddUniqueIdAssociation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerAddUniqueIdAssociation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerAddUniqueIdAssociation, _err)
 	}
@@ -3724,7 +3735,7 @@ func (p *InputManagerProxy) RemoveUniqueIdAssociation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerRemoveUniqueIdAssociation, TransactionIInputManagerRemoveUniqueIdAssociation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerRemoveUniqueIdAssociation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerRemoveUniqueIdAssociation, _err)
 	}
@@ -3779,7 +3790,7 @@ func (p *InputManagerProxy) GetSensorList(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerGetSensorList, TransactionIInputManagerGetSensorList)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerGetSensorList)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerGetSensorList, _err)
 	}
@@ -3865,7 +3876,7 @@ func (p *InputManagerProxy) RegisterSensorListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerRegisterSensorListener, TransactionIInputManagerRegisterSensorListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerRegisterSensorListener)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerRegisterSensorListener, _err)
 	}
@@ -3938,7 +3949,7 @@ func (p *InputManagerProxy) UnregisterSensorListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerUnregisterSensorListener, TransactionIInputManagerUnregisterSensorListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerUnregisterSensorListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerUnregisterSensorListener, _err)
 	}
@@ -4013,7 +4024,7 @@ func (p *InputManagerProxy) EnableSensor(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerEnableSensor, TransactionIInputManagerEnableSensor)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerEnableSensor)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerEnableSensor, _err)
 	}
@@ -4078,7 +4089,7 @@ func (p *InputManagerProxy) DisableSensor(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerDisableSensor, TransactionIInputManagerDisableSensor)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerDisableSensor)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerDisableSensor, _err)
 	}
@@ -4138,7 +4149,7 @@ func (p *InputManagerProxy) FlushSensor(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerFlushSensor, TransactionIInputManagerFlushSensor)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerFlushSensor)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerFlushSensor, _err)
 	}
@@ -4198,7 +4209,7 @@ func (p *InputManagerProxy) GetLights(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerGetLights, TransactionIInputManagerGetLights)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerGetLights)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerGetLights, _err)
 	}
@@ -4281,7 +4292,7 @@ func (p *InputManagerProxy) GetLightState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerGetLightState, TransactionIInputManagerGetLightState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerGetLightState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerGetLightState, _err)
 	}
@@ -4346,13 +4357,17 @@ func (p *InputManagerProxy) SetLightStates(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(deviceId)
-		{
+		if lightIds == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(lightIds)))
 			for _, _item := range lightIds {
 				_data.WriteInt32(_item)
 			}
 		}
-		{
+		if states == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(states)))
 			for _, _item := range states {
 				_data.WriteInt32(1)
@@ -4371,14 +4386,18 @@ func (p *InputManagerProxy) SetLightStates(
 			case 0:
 				_data.WriteInt32(deviceId)
 			case 1:
-				{
+				if lightIds == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(lightIds)))
 					for _, _item := range lightIds {
 						_data.WriteInt32(_item)
 					}
 				}
 			case 2:
-				{
+				if states == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(states)))
 					for _, _item := range states {
 						_data.WriteInt32(1)
@@ -4395,7 +4414,7 @@ func (p *InputManagerProxy) SetLightStates(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerSetLightStates, TransactionIInputManagerSetLightStates)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerSetLightStates)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerSetLightStates, _err)
 	}
@@ -4473,7 +4492,7 @@ func (p *InputManagerProxy) OpenLightSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerOpenLightSession, TransactionIInputManagerOpenLightSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerOpenLightSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerOpenLightSession, _err)
 	}
@@ -4546,7 +4565,7 @@ func (p *InputManagerProxy) CloseLightSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerCloseLightSession, TransactionIInputManagerCloseLightSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerCloseLightSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerCloseLightSession, _err)
 	}
@@ -4590,7 +4609,7 @@ func (p *InputManagerProxy) CancelCurrentTouch(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerCancelCurrentTouch, TransactionIInputManagerCancelCurrentTouch)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerCancelCurrentTouch)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerCancelCurrentTouch, _err)
 	}
@@ -4658,7 +4677,7 @@ func (p *InputManagerProxy) RegisterBatteryListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerRegisterBatteryListener, TransactionIInputManagerRegisterBatteryListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerRegisterBatteryListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerRegisterBatteryListener, _err)
 	}
@@ -4731,7 +4750,7 @@ func (p *InputManagerProxy) UnregisterBatteryListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerUnregisterBatteryListener, TransactionIInputManagerUnregisterBatteryListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerUnregisterBatteryListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerUnregisterBatteryListener, _err)
 	}
@@ -4791,7 +4810,7 @@ func (p *InputManagerProxy) GetInputDeviceBluetoothAddress(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerGetInputDeviceBluetoothAddress, TransactionIInputManagerGetInputDeviceBluetoothAddress)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerGetInputDeviceBluetoothAddress)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerGetInputDeviceBluetoothAddress, _err)
 	}
@@ -4859,7 +4878,7 @@ func (p *InputManagerProxy) PilferPointers(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerPilferPointers, TransactionIInputManagerPilferPointers)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerPilferPointers)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerPilferPointers, _err)
 	}
@@ -4927,7 +4946,7 @@ func (p *InputManagerProxy) RegisterKeyboardBacklightListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerRegisterKeyboardBacklightListener, TransactionIInputManagerRegisterKeyboardBacklightListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerRegisterKeyboardBacklightListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerRegisterKeyboardBacklightListener, _err)
 	}
@@ -4995,7 +5014,7 @@ func (p *InputManagerProxy) UnregisterKeyboardBacklightListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerUnregisterKeyboardBacklightListener, TransactionIInputManagerUnregisterKeyboardBacklightListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerUnregisterKeyboardBacklightListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerUnregisterKeyboardBacklightListener, _err)
 	}
@@ -5055,7 +5074,7 @@ func (p *InputManagerProxy) GetHostUsiVersionFromDisplayConfig(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerGetHostUsiVersionFromDisplayConfig, TransactionIInputManagerGetHostUsiVersionFromDisplayConfig)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerGetHostUsiVersionFromDisplayConfig)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerGetHostUsiVersionFromDisplayConfig, _err)
 	}
@@ -5128,7 +5147,7 @@ func (p *InputManagerProxy) RegisterStickyModifierStateListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerRegisterStickyModifierStateListener, TransactionIInputManagerRegisterStickyModifierStateListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerRegisterStickyModifierStateListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerRegisterStickyModifierStateListener, _err)
 	}
@@ -5196,7 +5215,7 @@ func (p *InputManagerProxy) UnregisterStickyModifierStateListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputManager, MethodIInputManagerUnregisterStickyModifierStateListener, TransactionIInputManagerUnregisterStickyModifierStateListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerUnregisterStickyModifierStateListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerUnregisterStickyModifierStateListener, _err)
 	}

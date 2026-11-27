@@ -110,7 +110,7 @@ func (p *RecognitionServiceProxy) StartListening(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecognitionService, MethodIRecognitionServiceStartListening, TransactionIRecognitionServiceStartListening)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionService, MethodIRecognitionServiceStartListening)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionService, MethodIRecognitionServiceStartListening, _err)
 	}
@@ -162,7 +162,7 @@ func (p *RecognitionServiceProxy) StopListening(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecognitionService, MethodIRecognitionServiceStopListening, TransactionIRecognitionServiceStopListening)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionService, MethodIRecognitionServiceStopListening)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionService, MethodIRecognitionServiceStopListening, _err)
 	}
@@ -219,7 +219,7 @@ func (p *RecognitionServiceProxy) Cancel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecognitionService, MethodIRecognitionServiceCancel, TransactionIRecognitionServiceCancel)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionService, MethodIRecognitionServiceCancel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionService, MethodIRecognitionServiceCancel, _err)
 	}
@@ -293,7 +293,7 @@ func (p *RecognitionServiceProxy) CheckRecognitionSupport(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecognitionService, MethodIRecognitionServiceCheckRecognitionSupport, TransactionIRecognitionServiceCheckRecognitionSupport)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionService, MethodIRecognitionServiceCheckRecognitionSupport)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionService, MethodIRecognitionServiceCheckRecognitionSupport, _err)
 	}
@@ -367,7 +367,7 @@ func (p *RecognitionServiceProxy) TriggerModelDownload(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecognitionService, MethodIRecognitionServiceTriggerModelDownload, TransactionIRecognitionServiceTriggerModelDownload)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionService, MethodIRecognitionServiceTriggerModelDownload)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionService, MethodIRecognitionServiceTriggerModelDownload, _err)
 	}

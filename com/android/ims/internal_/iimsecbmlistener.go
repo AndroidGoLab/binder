@@ -54,7 +54,7 @@ func (p *ImsEcbmListenerProxy) EnteredECBM(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsEcbmListener)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsEcbmListener, MethodIImsEcbmListenerEnteredECBM, TransactionIImsEcbmListenerEnteredECBM)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsEcbmListener, MethodIImsEcbmListenerEnteredECBM)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsEcbmListener, MethodIImsEcbmListenerEnteredECBM, _err)
 	}
@@ -82,7 +82,7 @@ func (p *ImsEcbmListenerProxy) ExitedECBM(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsEcbmListener)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsEcbmListener, MethodIImsEcbmListenerExitedECBM, TransactionIImsEcbmListenerExitedECBM)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsEcbmListener, MethodIImsEcbmListenerExitedECBM)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsEcbmListener, MethodIImsEcbmListenerExitedECBM, _err)
 	}

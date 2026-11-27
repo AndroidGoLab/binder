@@ -78,7 +78,7 @@ func (p *UserVisibleJobObserverProxy) OnUserVisibleJobStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserVisibleJobObserver, MethodIUserVisibleJobObserverOnUserVisibleJobStateChanged, TransactionIUserVisibleJobObserverOnUserVisibleJobStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserVisibleJobObserver, MethodIUserVisibleJobObserverOnUserVisibleJobStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUserVisibleJobObserver, MethodIUserVisibleJobObserverOnUserVisibleJobStateChanged, _err)
 	}

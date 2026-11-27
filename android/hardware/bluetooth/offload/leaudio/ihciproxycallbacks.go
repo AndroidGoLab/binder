@@ -84,7 +84,7 @@ func (p *HciProxyCallbacksProxy) StartStream(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHciProxyCallbacks, MethodIHciProxyCallbacksStartStream, TransactionIHciProxyCallbacksStartStream)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHciProxyCallbacks, MethodIHciProxyCallbacksStartStream)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHciProxyCallbacks, MethodIHciProxyCallbacksStartStream, _err)
 	}
@@ -128,7 +128,7 @@ func (p *HciProxyCallbacksProxy) StopStream(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHciProxyCallbacks, MethodIHciProxyCallbacksStopStream, TransactionIHciProxyCallbacksStopStream)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHciProxyCallbacks, MethodIHciProxyCallbacksStopStream)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHciProxyCallbacks, MethodIHciProxyCallbacksStopStream, _err)
 	}
@@ -187,7 +187,7 @@ func (p *HciProxyCallbacksProxy) LinkFeedback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHciProxyCallbacks, MethodIHciProxyCallbacksLinkFeedback, TransactionIHciProxyCallbacksLinkFeedback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHciProxyCallbacks, MethodIHciProxyCallbacksLinkFeedback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHciProxyCallbacks, MethodIHciProxyCallbacksLinkFeedback, _err)
 	}

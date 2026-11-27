@@ -130,7 +130,7 @@ func (p *SystemUiProxyProxy) StartScreenPinning(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemUiProxy, MethodISystemUiProxyStartScreenPinning, TransactionISystemUiProxyStartScreenPinning)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemUiProxy, MethodISystemUiProxyStartScreenPinning)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISystemUiProxy, MethodISystemUiProxyStartScreenPinning, _err)
 	}
@@ -174,7 +174,7 @@ func (p *SystemUiProxyProxy) OnOverviewShown(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemUiProxy, MethodISystemUiProxyOnOverviewShown, TransactionISystemUiProxyOnOverviewShown)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemUiProxy, MethodISystemUiProxyOnOverviewShown)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISystemUiProxy, MethodISystemUiProxyOnOverviewShown, _err)
 	}
@@ -224,7 +224,7 @@ func (p *SystemUiProxyProxy) OnStatusBarTouchEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemUiProxy, MethodISystemUiProxyOnStatusBarTouchEvent, TransactionISystemUiProxyOnStatusBarTouchEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemUiProxy, MethodISystemUiProxyOnStatusBarTouchEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISystemUiProxy, MethodISystemUiProxyOnStatusBarTouchEvent, _err)
 	}
@@ -268,7 +268,7 @@ func (p *SystemUiProxyProxy) OnAssistantProgress(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemUiProxy, MethodISystemUiProxyOnAssistantProgress, TransactionISystemUiProxyOnAssistantProgress)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemUiProxy, MethodISystemUiProxyOnAssistantProgress)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISystemUiProxy, MethodISystemUiProxyOnAssistantProgress, _err)
 	}
@@ -312,7 +312,7 @@ func (p *SystemUiProxyProxy) OnAssistantGestureCompletion(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemUiProxy, MethodISystemUiProxyOnAssistantGestureCompletion, TransactionISystemUiProxyOnAssistantGestureCompletion)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemUiProxy, MethodISystemUiProxyOnAssistantGestureCompletion)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISystemUiProxy, MethodISystemUiProxyOnAssistantGestureCompletion, _err)
 	}
@@ -366,7 +366,7 @@ func (p *SystemUiProxyProxy) StartAssistant(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemUiProxy, MethodISystemUiProxyStartAssistant, TransactionISystemUiProxyStartAssistant)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemUiProxy, MethodISystemUiProxyStartAssistant)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISystemUiProxy, MethodISystemUiProxyStartAssistant, _err)
 	}
@@ -399,7 +399,9 @@ func (p *SystemUiProxyProxy) SetAssistantOverridesRequested(
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if invocationTypes == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(invocationTypes)))
 			for _, _item := range invocationTypes {
 				_data.WriteInt32(_item)
@@ -410,7 +412,9 @@ func (p *SystemUiProxyProxy) SetAssistantOverridesRequested(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if invocationTypes == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(invocationTypes)))
 					for _, _item := range invocationTypes {
 						_data.WriteInt32(_item)
@@ -420,7 +424,7 @@ func (p *SystemUiProxyProxy) SetAssistantOverridesRequested(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemUiProxy, MethodISystemUiProxySetAssistantOverridesRequested, TransactionISystemUiProxySetAssistantOverridesRequested)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemUiProxy, MethodISystemUiProxySetAssistantOverridesRequested)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISystemUiProxy, MethodISystemUiProxySetAssistantOverridesRequested, _err)
 	}
@@ -464,7 +468,7 @@ func (p *SystemUiProxyProxy) NotifyAccessibilityButtonClicked(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemUiProxy, MethodISystemUiProxyNotifyAccessibilityButtonClicked, TransactionISystemUiProxyNotifyAccessibilityButtonClicked)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemUiProxy, MethodISystemUiProxyNotifyAccessibilityButtonClicked)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISystemUiProxy, MethodISystemUiProxyNotifyAccessibilityButtonClicked, _err)
 	}
@@ -492,7 +496,7 @@ func (p *SystemUiProxyProxy) NotifyAccessibilityButtonLongClicked(
 	}()
 	_data.WriteInterfaceToken(DescriptorISystemUiProxy)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemUiProxy, MethodISystemUiProxyNotifyAccessibilityButtonLongClicked, TransactionISystemUiProxyNotifyAccessibilityButtonLongClicked)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemUiProxy, MethodISystemUiProxyNotifyAccessibilityButtonLongClicked)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISystemUiProxy, MethodISystemUiProxyNotifyAccessibilityButtonLongClicked, _err)
 	}
@@ -520,7 +524,7 @@ func (p *SystemUiProxyProxy) StopScreenPinning(
 	}()
 	_data.WriteInterfaceToken(DescriptorISystemUiProxy)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemUiProxy, MethodISystemUiProxyStopScreenPinning, TransactionISystemUiProxyStopScreenPinning)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemUiProxy, MethodISystemUiProxyStopScreenPinning)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISystemUiProxy, MethodISystemUiProxyStopScreenPinning, _err)
 	}
@@ -564,7 +568,7 @@ func (p *SystemUiProxyProxy) NotifyPrioritizedRotation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemUiProxy, MethodISystemUiProxyNotifyPrioritizedRotation, TransactionISystemUiProxyNotifyPrioritizedRotation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemUiProxy, MethodISystemUiProxyNotifyPrioritizedRotation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISystemUiProxy, MethodISystemUiProxyNotifyPrioritizedRotation, _err)
 	}
@@ -592,7 +596,7 @@ func (p *SystemUiProxyProxy) ExpandNotificationPanel(
 	}()
 	_data.WriteInterfaceToken(DescriptorISystemUiProxy)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemUiProxy, MethodISystemUiProxyExpandNotificationPanel, TransactionISystemUiProxyExpandNotificationPanel)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemUiProxy, MethodISystemUiProxyExpandNotificationPanel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISystemUiProxy, MethodISystemUiProxyExpandNotificationPanel, _err)
 	}
@@ -620,7 +624,7 @@ func (p *SystemUiProxyProxy) OnBackPressed(
 	}()
 	_data.WriteInterfaceToken(DescriptorISystemUiProxy)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemUiProxy, MethodISystemUiProxyOnBackPressed, TransactionISystemUiProxyOnBackPressed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemUiProxy, MethodISystemUiProxyOnBackPressed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISystemUiProxy, MethodISystemUiProxyOnBackPressed, _err)
 	}
@@ -664,7 +668,7 @@ func (p *SystemUiProxyProxy) SetHomeRotationEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemUiProxy, MethodISystemUiProxySetHomeRotationEnabled, TransactionISystemUiProxySetHomeRotationEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemUiProxy, MethodISystemUiProxySetHomeRotationEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISystemUiProxy, MethodISystemUiProxySetHomeRotationEnabled, _err)
 	}
@@ -713,7 +717,7 @@ func (p *SystemUiProxyProxy) NotifyTaskbarStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemUiProxy, MethodISystemUiProxyNotifyTaskbarStatus, TransactionISystemUiProxyNotifyTaskbarStatus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemUiProxy, MethodISystemUiProxyNotifyTaskbarStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISystemUiProxy, MethodISystemUiProxyNotifyTaskbarStatus, _err)
 	}
@@ -757,7 +761,7 @@ func (p *SystemUiProxyProxy) NotifyTaskbarAutohideSuspend(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemUiProxy, MethodISystemUiProxyNotifyTaskbarAutohideSuspend, TransactionISystemUiProxyNotifyTaskbarAutohideSuspend)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemUiProxy, MethodISystemUiProxyNotifyTaskbarAutohideSuspend)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISystemUiProxy, MethodISystemUiProxyNotifyTaskbarAutohideSuspend, _err)
 	}
@@ -785,7 +789,7 @@ func (p *SystemUiProxyProxy) OnImeSwitcherPressed(
 	}()
 	_data.WriteInterfaceToken(DescriptorISystemUiProxy)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemUiProxy, MethodISystemUiProxyOnImeSwitcherPressed, TransactionISystemUiProxyOnImeSwitcherPressed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemUiProxy, MethodISystemUiProxyOnImeSwitcherPressed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISystemUiProxy, MethodISystemUiProxyOnImeSwitcherPressed, _err)
 	}
@@ -813,7 +817,7 @@ func (p *SystemUiProxyProxy) ToggleNotificationPanel(
 	}()
 	_data.WriteInterfaceToken(DescriptorISystemUiProxy)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemUiProxy, MethodISystemUiProxyToggleNotificationPanel, TransactionISystemUiProxyToggleNotificationPanel)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemUiProxy, MethodISystemUiProxyToggleNotificationPanel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISystemUiProxy, MethodISystemUiProxyToggleNotificationPanel, _err)
 	}
@@ -863,7 +867,7 @@ func (p *SystemUiProxyProxy) TakeScreenshot(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemUiProxy, MethodISystemUiProxyTakeScreenshot, TransactionISystemUiProxyTakeScreenshot)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemUiProxy, MethodISystemUiProxyTakeScreenshot)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISystemUiProxy, MethodISystemUiProxyTakeScreenshot, _err)
 	}
@@ -913,7 +917,7 @@ func (p *SystemUiProxyProxy) OnStatusBarTrackpadEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemUiProxy, MethodISystemUiProxyOnStatusBarTrackpadEvent, TransactionISystemUiProxyOnStatusBarTrackpadEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemUiProxy, MethodISystemUiProxyOnStatusBarTrackpadEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISystemUiProxy, MethodISystemUiProxyOnStatusBarTrackpadEvent, _err)
 	}
@@ -967,7 +971,7 @@ func (p *SystemUiProxyProxy) AnimateNavBarLongPress(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemUiProxy, MethodISystemUiProxyAnimateNavBarLongPress, TransactionISystemUiProxyAnimateNavBarLongPress)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemUiProxy, MethodISystemUiProxyAnimateNavBarLongPress)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISystemUiProxy, MethodISystemUiProxyAnimateNavBarLongPress, _err)
 	}

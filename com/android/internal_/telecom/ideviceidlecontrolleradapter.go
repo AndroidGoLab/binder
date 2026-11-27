@@ -82,7 +82,7 @@ func (p *DeviceIdleControllerAdapterProxy) ExemptAppTemporarilyForEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceIdleControllerAdapter, MethodIDeviceIdleControllerAdapterExemptAppTemporarilyForEvent, TransactionIDeviceIdleControllerAdapterExemptAppTemporarilyForEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleControllerAdapter, MethodIDeviceIdleControllerAdapterExemptAppTemporarilyForEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleControllerAdapter, MethodIDeviceIdleControllerAdapterExemptAppTemporarilyForEvent, _err)
 	}

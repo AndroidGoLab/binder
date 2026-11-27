@@ -90,7 +90,7 @@ func (p *RadioImsIndicationProxy) OnConnectionSetupFailure(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioImsIndication, MethodIRadioImsIndicationOnConnectionSetupFailure, TransactionIRadioImsIndicationOnConnectionSetupFailure)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioImsIndication, MethodIRadioImsIndicationOnConnectionSetupFailure, TransactionIRadioImsIndicationOnConnectionSetupFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioImsIndication, MethodIRadioImsIndicationOnConnectionSetupFailure, _err)
 	}
@@ -149,7 +149,7 @@ func (p *RadioImsIndicationProxy) NotifyAnbr(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioImsIndication, MethodIRadioImsIndicationNotifyAnbr, TransactionIRadioImsIndicationNotifyAnbr)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioImsIndication, MethodIRadioImsIndicationNotifyAnbr, TransactionIRadioImsIndicationNotifyAnbr)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioImsIndication, MethodIRadioImsIndicationNotifyAnbr, _err)
 	}
@@ -198,7 +198,7 @@ func (p *RadioImsIndicationProxy) TriggerImsDeregistration(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioImsIndication, MethodIRadioImsIndicationTriggerImsDeregistration, TransactionIRadioImsIndicationTriggerImsDeregistration)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioImsIndication, MethodIRadioImsIndicationTriggerImsDeregistration, TransactionIRadioImsIndicationTriggerImsDeregistration)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioImsIndication, MethodIRadioImsIndicationTriggerImsDeregistration, _err)
 	}

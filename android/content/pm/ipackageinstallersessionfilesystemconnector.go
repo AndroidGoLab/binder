@@ -82,7 +82,7 @@ func (p *PackageInstallerSessionFileSystemConnectorProxy) WriteData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSessionFileSystemConnector, MethodIPackageInstallerSessionFileSystemConnectorWriteData, TransactionIPackageInstallerSessionFileSystemConnectorWriteData)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSessionFileSystemConnector, MethodIPackageInstallerSessionFileSystemConnectorWriteData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSessionFileSystemConnector, MethodIPackageInstallerSessionFileSystemConnectorWriteData, _err)
 	}

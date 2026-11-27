@@ -70,7 +70,7 @@ func (p *VirtualDeviceListenerProxy) OnVirtualDeviceCreated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDeviceListener, MethodIVirtualDeviceListenerOnVirtualDeviceCreated, TransactionIVirtualDeviceListenerOnVirtualDeviceCreated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDeviceListener, MethodIVirtualDeviceListenerOnVirtualDeviceCreated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDeviceListener, MethodIVirtualDeviceListenerOnVirtualDeviceCreated, _err)
 	}
@@ -114,7 +114,7 @@ func (p *VirtualDeviceListenerProxy) OnVirtualDeviceClosed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDeviceListener, MethodIVirtualDeviceListenerOnVirtualDeviceClosed, TransactionIVirtualDeviceListenerOnVirtualDeviceClosed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDeviceListener, MethodIVirtualDeviceListenerOnVirtualDeviceClosed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDeviceListener, MethodIVirtualDeviceListenerOnVirtualDeviceClosed, _err)
 	}

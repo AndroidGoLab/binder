@@ -27,9 +27,7 @@ func (s *DisplayRequest) MarshalParcel(
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt64(s.Display)
 	p.WriteInt32(s.Mask)
-	if s.LayerRequests == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.LayerRequests)))
 		for _, _item := range s.LayerRequests {
 			p.WriteInt32(1)

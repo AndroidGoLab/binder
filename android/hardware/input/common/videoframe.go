@@ -21,9 +21,7 @@ func (s *VideoFrame) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.Data == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Data)))
 		for _, _item := range s.Data {
 			p.WriteInt32(int32(_item))

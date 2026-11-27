@@ -89,7 +89,7 @@ func (p *ImageProcessorImplProxy) OnNextImageAvailable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageProcessorImpl, MethodIImageProcessorImplOnNextImageAvailable, TransactionIImageProcessorImplOnNextImageAvailable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageProcessorImpl, MethodIImageProcessorImplOnNextImageAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImageProcessorImpl, MethodIImageProcessorImplOnNextImageAvailable, _err)
 	}

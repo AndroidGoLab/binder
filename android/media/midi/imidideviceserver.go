@@ -98,7 +98,7 @@ func (p *MidiDeviceServerProxy) OpenInputPort(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMidiDeviceServer, MethodIMidiDeviceServerOpenInputPort, TransactionIMidiDeviceServerOpenInputPort)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMidiDeviceServer, MethodIMidiDeviceServerOpenInputPort)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMidiDeviceServer, MethodIMidiDeviceServerOpenInputPort, _err)
 	}
@@ -176,7 +176,7 @@ func (p *MidiDeviceServerProxy) OpenOutputPort(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMidiDeviceServer, MethodIMidiDeviceServerOpenOutputPort, TransactionIMidiDeviceServerOpenOutputPort)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMidiDeviceServer, MethodIMidiDeviceServerOpenOutputPort)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMidiDeviceServer, MethodIMidiDeviceServerOpenOutputPort, _err)
 	}
@@ -249,7 +249,7 @@ func (p *MidiDeviceServerProxy) ClosePort(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMidiDeviceServer, MethodIMidiDeviceServerClosePort, TransactionIMidiDeviceServerClosePort)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMidiDeviceServer, MethodIMidiDeviceServerClosePort)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMidiDeviceServer, MethodIMidiDeviceServerClosePort, _err)
 	}
@@ -293,7 +293,7 @@ func (p *MidiDeviceServerProxy) CloseDevice(
 	}()
 	_data.WriteInterfaceToken(DescriptorIMidiDeviceServer)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMidiDeviceServer, MethodIMidiDeviceServerCloseDevice, TransactionIMidiDeviceServerCloseDevice)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMidiDeviceServer, MethodIMidiDeviceServerCloseDevice)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMidiDeviceServer, MethodIMidiDeviceServerCloseDevice, _err)
 	}
@@ -355,7 +355,7 @@ func (p *MidiDeviceServerProxy) ConnectPorts(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMidiDeviceServer, MethodIMidiDeviceServerConnectPorts, TransactionIMidiDeviceServerConnectPorts)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMidiDeviceServer, MethodIMidiDeviceServerConnectPorts)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMidiDeviceServer, MethodIMidiDeviceServerConnectPorts, _err)
 	}
@@ -404,7 +404,7 @@ func (p *MidiDeviceServerProxy) GetDeviceInfo(
 	}()
 	_data.WriteInterfaceToken(DescriptorIMidiDeviceServer)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMidiDeviceServer, MethodIMidiDeviceServerGetDeviceInfo, TransactionIMidiDeviceServerGetDeviceInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMidiDeviceServer, MethodIMidiDeviceServerGetDeviceInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMidiDeviceServer, MethodIMidiDeviceServerGetDeviceInfo, _err)
 	}
@@ -475,7 +475,7 @@ func (p *MidiDeviceServerProxy) SetDeviceInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMidiDeviceServer, MethodIMidiDeviceServerSetDeviceInfo, TransactionIMidiDeviceServerSetDeviceInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMidiDeviceServer, MethodIMidiDeviceServerSetDeviceInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMidiDeviceServer, MethodIMidiDeviceServerSetDeviceInfo, _err)
 	}

@@ -23,9 +23,7 @@ func (s *CarrierRestrictions) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.AllowedCarriers == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.AllowedCarriers)))
 		for _, _item := range s.AllowedCarriers {
 			p.WriteInt32(1)
@@ -34,9 +32,7 @@ func (s *CarrierRestrictions) MarshalParcel(
 			}
 		}
 	}
-	if s.ExcludedCarriers == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.ExcludedCarriers)))
 		for _, _item := range s.ExcludedCarriers {
 			p.WriteInt32(1)
@@ -47,9 +43,7 @@ func (s *CarrierRestrictions) MarshalParcel(
 	}
 	p.WriteBool(s.AllowedCarriersPrioritized)
 	p.WriteInt32(int32(s.Status))
-	if s.AllowedCarrierInfoList == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.AllowedCarrierInfoList)))
 		for _, _item := range s.AllowedCarrierInfoList {
 			p.WriteInt32(1)
@@ -58,9 +52,7 @@ func (s *CarrierRestrictions) MarshalParcel(
 			}
 		}
 	}
-	if s.ExcludedCarrierInfoList == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.ExcludedCarrierInfoList)))
 		for _, _item := range s.ExcludedCarrierInfoList {
 			p.WriteInt32(1)

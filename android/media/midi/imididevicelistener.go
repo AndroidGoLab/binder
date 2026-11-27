@@ -79,7 +79,7 @@ func (p *MidiDeviceListenerProxy) OnDeviceAdded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMidiDeviceListener, MethodIMidiDeviceListenerOnDeviceAdded, TransactionIMidiDeviceListenerOnDeviceAdded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMidiDeviceListener, MethodIMidiDeviceListenerOnDeviceAdded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMidiDeviceListener, MethodIMidiDeviceListenerOnDeviceAdded, _err)
 	}
@@ -129,7 +129,7 @@ func (p *MidiDeviceListenerProxy) OnDeviceRemoved(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMidiDeviceListener, MethodIMidiDeviceListenerOnDeviceRemoved, TransactionIMidiDeviceListenerOnDeviceRemoved)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMidiDeviceListener, MethodIMidiDeviceListenerOnDeviceRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMidiDeviceListener, MethodIMidiDeviceListenerOnDeviceRemoved, _err)
 	}
@@ -179,7 +179,7 @@ func (p *MidiDeviceListenerProxy) OnDeviceStatusChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMidiDeviceListener, MethodIMidiDeviceListenerOnDeviceStatusChanged, TransactionIMidiDeviceListenerOnDeviceStatusChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMidiDeviceListener, MethodIMidiDeviceListenerOnDeviceStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMidiDeviceListener, MethodIMidiDeviceListenerOnDeviceStatusChanged, _err)
 	}

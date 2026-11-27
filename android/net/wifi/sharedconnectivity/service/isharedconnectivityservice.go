@@ -106,7 +106,7 @@ func (p *SharedConnectivityServiceProxy) RegisterCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISharedConnectivityService, MethodISharedConnectivityServiceRegisterCallback, TransactionISharedConnectivityServiceRegisterCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISharedConnectivityService, MethodISharedConnectivityServiceRegisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISharedConnectivityService, MethodISharedConnectivityServiceRegisterCallback, _err)
 	}
@@ -174,7 +174,7 @@ func (p *SharedConnectivityServiceProxy) UnregisterCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISharedConnectivityService, MethodISharedConnectivityServiceUnregisterCallback, TransactionISharedConnectivityServiceUnregisterCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISharedConnectivityService, MethodISharedConnectivityServiceUnregisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISharedConnectivityService, MethodISharedConnectivityServiceUnregisterCallback, _err)
 	}
@@ -237,7 +237,7 @@ func (p *SharedConnectivityServiceProxy) ConnectHotspotNetwork(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISharedConnectivityService, MethodISharedConnectivityServiceConnectHotspotNetwork, TransactionISharedConnectivityServiceConnectHotspotNetwork)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISharedConnectivityService, MethodISharedConnectivityServiceConnectHotspotNetwork)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISharedConnectivityService, MethodISharedConnectivityServiceConnectHotspotNetwork, _err)
 	}
@@ -295,7 +295,7 @@ func (p *SharedConnectivityServiceProxy) DisconnectHotspotNetwork(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISharedConnectivityService, MethodISharedConnectivityServiceDisconnectHotspotNetwork, TransactionISharedConnectivityServiceDisconnectHotspotNetwork)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISharedConnectivityService, MethodISharedConnectivityServiceDisconnectHotspotNetwork)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISharedConnectivityService, MethodISharedConnectivityServiceDisconnectHotspotNetwork, _err)
 	}
@@ -353,7 +353,7 @@ func (p *SharedConnectivityServiceProxy) ConnectKnownNetwork(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISharedConnectivityService, MethodISharedConnectivityServiceConnectKnownNetwork, TransactionISharedConnectivityServiceConnectKnownNetwork)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISharedConnectivityService, MethodISharedConnectivityServiceConnectKnownNetwork)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISharedConnectivityService, MethodISharedConnectivityServiceConnectKnownNetwork, _err)
 	}
@@ -411,7 +411,7 @@ func (p *SharedConnectivityServiceProxy) ForgetKnownNetwork(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISharedConnectivityService, MethodISharedConnectivityServiceForgetKnownNetwork, TransactionISharedConnectivityServiceForgetKnownNetwork)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISharedConnectivityService, MethodISharedConnectivityServiceForgetKnownNetwork)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISharedConnectivityService, MethodISharedConnectivityServiceForgetKnownNetwork, _err)
 	}
@@ -450,7 +450,7 @@ func (p *SharedConnectivityServiceProxy) GetHotspotNetworks(
 	}()
 	_data.WriteInterfaceToken(DescriptorISharedConnectivityService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISharedConnectivityService, MethodISharedConnectivityServiceGetHotspotNetworks, TransactionISharedConnectivityServiceGetHotspotNetworks)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISharedConnectivityService, MethodISharedConnectivityServiceGetHotspotNetworks)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISharedConnectivityService, MethodISharedConnectivityServiceGetHotspotNetworks, _err)
 	}
@@ -502,7 +502,7 @@ func (p *SharedConnectivityServiceProxy) GetKnownNetworks(
 	}()
 	_data.WriteInterfaceToken(DescriptorISharedConnectivityService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISharedConnectivityService, MethodISharedConnectivityServiceGetKnownNetworks, TransactionISharedConnectivityServiceGetKnownNetworks)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISharedConnectivityService, MethodISharedConnectivityServiceGetKnownNetworks)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISharedConnectivityService, MethodISharedConnectivityServiceGetKnownNetworks, _err)
 	}
@@ -554,7 +554,7 @@ func (p *SharedConnectivityServiceProxy) GetSettingsState(
 	}()
 	_data.WriteInterfaceToken(DescriptorISharedConnectivityService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISharedConnectivityService, MethodISharedConnectivityServiceGetSettingsState, TransactionISharedConnectivityServiceGetSettingsState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISharedConnectivityService, MethodISharedConnectivityServiceGetSettingsState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISharedConnectivityService, MethodISharedConnectivityServiceGetSettingsState, _err)
 	}
@@ -603,7 +603,7 @@ func (p *SharedConnectivityServiceProxy) GetHotspotNetworkConnectionStatus(
 	}()
 	_data.WriteInterfaceToken(DescriptorISharedConnectivityService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISharedConnectivityService, MethodISharedConnectivityServiceGetHotspotNetworkConnectionStatus, TransactionISharedConnectivityServiceGetHotspotNetworkConnectionStatus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISharedConnectivityService, MethodISharedConnectivityServiceGetHotspotNetworkConnectionStatus)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISharedConnectivityService, MethodISharedConnectivityServiceGetHotspotNetworkConnectionStatus, _err)
 	}
@@ -652,7 +652,7 @@ func (p *SharedConnectivityServiceProxy) GetKnownNetworkConnectionStatus(
 	}()
 	_data.WriteInterfaceToken(DescriptorISharedConnectivityService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISharedConnectivityService, MethodISharedConnectivityServiceGetKnownNetworkConnectionStatus, TransactionISharedConnectivityServiceGetKnownNetworkConnectionStatus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISharedConnectivityService, MethodISharedConnectivityServiceGetKnownNetworkConnectionStatus)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISharedConnectivityService, MethodISharedConnectivityServiceGetKnownNetworkConnectionStatus, _err)
 	}

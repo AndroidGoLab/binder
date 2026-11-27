@@ -95,7 +95,7 @@ func (p *MusicRecognitionServiceProxy) OnAudioStreamStarted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMusicRecognitionService, MethodIMusicRecognitionServiceOnAudioStreamStarted, TransactionIMusicRecognitionServiceOnAudioStreamStarted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMusicRecognitionService, MethodIMusicRecognitionServiceOnAudioStreamStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMusicRecognitionService, MethodIMusicRecognitionServiceOnAudioStreamStarted, _err)
 	}
@@ -147,7 +147,7 @@ func (p *MusicRecognitionServiceProxy) GetAttributionTag(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMusicRecognitionService, MethodIMusicRecognitionServiceGetAttributionTag, TransactionIMusicRecognitionServiceGetAttributionTag)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMusicRecognitionService, MethodIMusicRecognitionServiceGetAttributionTag)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMusicRecognitionService, MethodIMusicRecognitionServiceGetAttributionTag, _err)
 	}

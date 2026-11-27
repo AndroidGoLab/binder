@@ -76,7 +76,7 @@ func (p *SystemSuspendProxy) AcquireWakeLock(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemSuspend, MethodISystemSuspendAcquireWakeLock, TransactionISystemSuspendAcquireWakeLock)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISystemSuspend, MethodISystemSuspendAcquireWakeLock, TransactionISystemSuspendAcquireWakeLock)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISystemSuspend, MethodISystemSuspendAcquireWakeLock, _err)
 	}

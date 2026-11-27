@@ -46,9 +46,21 @@ func (s *NfcConfig) MarshalParcel(
 	p.WritePaddedByte(s.OffHostESEPipeId)
 	p.WritePaddedByte(s.OffHostSIMPipeId)
 	p.WriteInt32(s.MaxIsoDepTransceiveLength)
-	p.WriteByteArray(s.HostAllowlist)
-	p.WriteByteArray(s.OffHostRouteUicc)
-	p.WriteByteArray(s.OffHostRouteEse)
+	if s.HostAllowlist == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.HostAllowlist)
+	}
+	if s.OffHostRouteUicc == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.OffHostRouteUicc)
+	}
+	if s.OffHostRouteEse == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.OffHostRouteEse)
+	}
 	p.WritePaddedByte(s.DefaultIsoDepRoute)
 
 	parcel.WriteParcelableFooter(p, _headerPos)

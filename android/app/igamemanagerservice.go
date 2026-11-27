@@ -117,7 +117,7 @@ func (p *GameManagerServiceProxy) GetGameMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGameManagerService, MethodIGameManagerServiceGetGameMode, TransactionIGameManagerServiceGetGameMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameManagerService, MethodIGameManagerServiceGetGameMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGameManagerService, MethodIGameManagerServiceGetGameMode, _err)
 	}
@@ -187,7 +187,7 @@ func (p *GameManagerServiceProxy) SetGameMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGameManagerService, MethodIGameManagerServiceSetGameMode, TransactionIGameManagerServiceSetGameMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameManagerService, MethodIGameManagerServiceSetGameMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGameManagerService, MethodIGameManagerServiceSetGameMode, _err)
 	}
@@ -247,7 +247,7 @@ func (p *GameManagerServiceProxy) GetAvailableGameModes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGameManagerService, MethodIGameManagerServiceGetAvailableGameModes, TransactionIGameManagerServiceGetAvailableGameModes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameManagerService, MethodIGameManagerServiceGetAvailableGameModes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGameManagerService, MethodIGameManagerServiceGetAvailableGameModes, _err)
 	}
@@ -325,7 +325,7 @@ func (p *GameManagerServiceProxy) IsAngleEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGameManagerService, MethodIGameManagerServiceIsAngleEnabled, TransactionIGameManagerServiceIsAngleEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameManagerService, MethodIGameManagerServiceIsAngleEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGameManagerService, MethodIGameManagerServiceIsAngleEnabled, _err)
 	}
@@ -390,7 +390,7 @@ func (p *GameManagerServiceProxy) NotifyGraphicsEnvironmentSetup(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGameManagerService, MethodIGameManagerServiceNotifyGraphicsEnvironmentSetup, TransactionIGameManagerServiceNotifyGraphicsEnvironmentSetup)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameManagerService, MethodIGameManagerServiceNotifyGraphicsEnvironmentSetup)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGameManagerService, MethodIGameManagerServiceNotifyGraphicsEnvironmentSetup, _err)
 	}
@@ -461,7 +461,7 @@ func (p *GameManagerServiceProxy) SetGameState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGameManagerService, MethodIGameManagerServiceSetGameState, TransactionIGameManagerServiceSetGameState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameManagerService, MethodIGameManagerServiceSetGameState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGameManagerService, MethodIGameManagerServiceSetGameState, _err)
 	}
@@ -521,7 +521,7 @@ func (p *GameManagerServiceProxy) GetGameModeInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGameManagerService, MethodIGameManagerServiceGetGameModeInfo, TransactionIGameManagerServiceGetGameModeInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameManagerService, MethodIGameManagerServiceGetGameModeInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGameManagerService, MethodIGameManagerServiceGetGameModeInfo, _err)
 	}
@@ -586,7 +586,7 @@ func (p *GameManagerServiceProxy) SetGameServiceProvider(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGameManagerService, MethodIGameManagerServiceSetGameServiceProvider, TransactionIGameManagerServiceSetGameServiceProvider)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameManagerService, MethodIGameManagerServiceSetGameServiceProvider)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGameManagerService, MethodIGameManagerServiceSetGameServiceProvider, _err)
 	}
@@ -656,7 +656,7 @@ func (p *GameManagerServiceProxy) UpdateResolutionScalingFactor(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGameManagerService, MethodIGameManagerServiceUpdateResolutionScalingFactor, TransactionIGameManagerServiceUpdateResolutionScalingFactor)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameManagerService, MethodIGameManagerServiceUpdateResolutionScalingFactor)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGameManagerService, MethodIGameManagerServiceUpdateResolutionScalingFactor, _err)
 	}
@@ -721,7 +721,7 @@ func (p *GameManagerServiceProxy) GetResolutionScalingFactor(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGameManagerService, MethodIGameManagerServiceGetResolutionScalingFactor, TransactionIGameManagerServiceGetResolutionScalingFactor)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameManagerService, MethodIGameManagerServiceGetResolutionScalingFactor)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGameManagerService, MethodIGameManagerServiceGetResolutionScalingFactor, _err)
 	}
@@ -797,7 +797,7 @@ func (p *GameManagerServiceProxy) UpdateCustomGameModeConfiguration(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGameManagerService, MethodIGameManagerServiceUpdateCustomGameModeConfiguration, TransactionIGameManagerServiceUpdateCustomGameModeConfiguration)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameManagerService, MethodIGameManagerServiceUpdateCustomGameModeConfiguration)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGameManagerService, MethodIGameManagerServiceUpdateCustomGameModeConfiguration, _err)
 	}
@@ -860,7 +860,7 @@ func (p *GameManagerServiceProxy) AddGameModeListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGameManagerService, MethodIGameManagerServiceAddGameModeListener, TransactionIGameManagerServiceAddGameModeListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameManagerService, MethodIGameManagerServiceAddGameModeListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGameManagerService, MethodIGameManagerServiceAddGameModeListener, _err)
 	}
@@ -928,7 +928,7 @@ func (p *GameManagerServiceProxy) RemoveGameModeListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGameManagerService, MethodIGameManagerServiceRemoveGameModeListener, TransactionIGameManagerServiceRemoveGameModeListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameManagerService, MethodIGameManagerServiceRemoveGameModeListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGameManagerService, MethodIGameManagerServiceRemoveGameModeListener, _err)
 	}
@@ -996,7 +996,7 @@ func (p *GameManagerServiceProxy) AddGameStateListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGameManagerService, MethodIGameManagerServiceAddGameStateListener, TransactionIGameManagerServiceAddGameStateListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameManagerService, MethodIGameManagerServiceAddGameStateListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGameManagerService, MethodIGameManagerServiceAddGameStateListener, _err)
 	}
@@ -1064,7 +1064,7 @@ func (p *GameManagerServiceProxy) RemoveGameStateListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGameManagerService, MethodIGameManagerServiceRemoveGameStateListener, TransactionIGameManagerServiceRemoveGameStateListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameManagerService, MethodIGameManagerServiceRemoveGameStateListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGameManagerService, MethodIGameManagerServiceRemoveGameStateListener, _err)
 	}
@@ -1124,7 +1124,7 @@ func (p *GameManagerServiceProxy) ToggleGameDefaultFrameRate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGameManagerService, MethodIGameManagerServiceToggleGameDefaultFrameRate, TransactionIGameManagerServiceToggleGameDefaultFrameRate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameManagerService, MethodIGameManagerServiceToggleGameDefaultFrameRate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGameManagerService, MethodIGameManagerServiceToggleGameDefaultFrameRate, _err)
 	}

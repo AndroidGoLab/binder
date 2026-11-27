@@ -84,7 +84,7 @@ func (p *AssociationRequestCallbackProxy) OnAssociationPending(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAssociationRequestCallback, MethodIAssociationRequestCallbackOnAssociationPending, TransactionIAssociationRequestCallbackOnAssociationPending)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAssociationRequestCallback, MethodIAssociationRequestCallbackOnAssociationPending)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAssociationRequestCallback, MethodIAssociationRequestCallbackOnAssociationPending, _err)
 	}
@@ -134,7 +134,7 @@ func (p *AssociationRequestCallbackProxy) OnAssociationCreated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAssociationRequestCallback, MethodIAssociationRequestCallbackOnAssociationCreated, TransactionIAssociationRequestCallbackOnAssociationCreated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAssociationRequestCallback, MethodIAssociationRequestCallbackOnAssociationCreated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAssociationRequestCallback, MethodIAssociationRequestCallbackOnAssociationCreated, _err)
 	}
@@ -182,7 +182,7 @@ func (p *AssociationRequestCallbackProxy) OnFailure(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAssociationRequestCallback, MethodIAssociationRequestCallbackOnFailure, TransactionIAssociationRequestCallbackOnFailure)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAssociationRequestCallback, MethodIAssociationRequestCallbackOnFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAssociationRequestCallback, MethodIAssociationRequestCallbackOnFailure, _err)
 	}

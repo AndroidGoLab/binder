@@ -113,7 +113,7 @@ func (p *DynamicSystemServiceProxy) StartInstallation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceStartInstallation, TransactionIDynamicSystemServiceStartInstallation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceStartInstallation)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDynamicSystemService, MethodIDynamicSystemServiceStartInstallation, _err)
 	}
@@ -183,7 +183,7 @@ func (p *DynamicSystemServiceProxy) CreatePartition(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceCreatePartition, TransactionIDynamicSystemServiceCreatePartition)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceCreatePartition)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDynamicSystemService, MethodIDynamicSystemServiceCreatePartition, _err)
 	}
@@ -227,7 +227,7 @@ func (p *DynamicSystemServiceProxy) ClosePartition(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceClosePartition, TransactionIDynamicSystemServiceClosePartition)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceClosePartition)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDynamicSystemService, MethodIDynamicSystemServiceClosePartition, _err)
 	}
@@ -271,7 +271,7 @@ func (p *DynamicSystemServiceProxy) FinishInstallation(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceFinishInstallation, TransactionIDynamicSystemServiceFinishInstallation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceFinishInstallation)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDynamicSystemService, MethodIDynamicSystemServiceFinishInstallation, _err)
 	}
@@ -315,7 +315,7 @@ func (p *DynamicSystemServiceProxy) GetInstallationProgress(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceGetInstallationProgress, TransactionIDynamicSystemServiceGetInstallationProgress)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceGetInstallationProgress)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDynamicSystemService, MethodIDynamicSystemServiceGetInstallationProgress, _err)
 	}
@@ -364,7 +364,7 @@ func (p *DynamicSystemServiceProxy) Abort(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceAbort, TransactionIDynamicSystemServiceAbort)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceAbort)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDynamicSystemService, MethodIDynamicSystemServiceAbort, _err)
 	}
@@ -408,7 +408,7 @@ func (p *DynamicSystemServiceProxy) IsInUse(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceIsInUse, TransactionIDynamicSystemServiceIsInUse)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceIsInUse)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDynamicSystemService, MethodIDynamicSystemServiceIsInUse, _err)
 	}
@@ -452,7 +452,7 @@ func (p *DynamicSystemServiceProxy) IsInstalled(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceIsInstalled, TransactionIDynamicSystemServiceIsInstalled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceIsInstalled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDynamicSystemService, MethodIDynamicSystemServiceIsInstalled, _err)
 	}
@@ -496,7 +496,7 @@ func (p *DynamicSystemServiceProxy) IsEnabled(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceIsEnabled, TransactionIDynamicSystemServiceIsEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceIsEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDynamicSystemService, MethodIDynamicSystemServiceIsEnabled, _err)
 	}
@@ -540,7 +540,7 @@ func (p *DynamicSystemServiceProxy) Remove(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceRemove, TransactionIDynamicSystemServiceRemove)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceRemove)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDynamicSystemService, MethodIDynamicSystemServiceRemove, _err)
 	}
@@ -605,7 +605,7 @@ func (p *DynamicSystemServiceProxy) SetEnable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceSetEnable, TransactionIDynamicSystemServiceSetEnable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceSetEnable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDynamicSystemService, MethodIDynamicSystemServiceSetEnable, _err)
 	}
@@ -670,7 +670,7 @@ func (p *DynamicSystemServiceProxy) SetAshmem(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceSetAshmem, TransactionIDynamicSystemServiceSetAshmem)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceSetAshmem)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDynamicSystemService, MethodIDynamicSystemServiceSetAshmem, _err)
 	}
@@ -730,7 +730,7 @@ func (p *DynamicSystemServiceProxy) SubmitFromAshmem(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceSubmitFromAshmem, TransactionIDynamicSystemServiceSubmitFromAshmem)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceSubmitFromAshmem)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDynamicSystemService, MethodIDynamicSystemServiceSubmitFromAshmem, _err)
 	}
@@ -777,8 +777,24 @@ func (p *DynamicSystemServiceProxy) GetAvbPublicKey(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
+	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceGetAvbPublicKey)
+	_compiledDescs := []string{
+		"Landroid/gsi/AvbPublicKey;",
+	}
+	_sent0 := true
+	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	} else {
+		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent0 = false
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 0:
+				_sent0 = true
+			}
+		}
+	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceGetAvbPublicKey, TransactionIDynamicSystemServiceGetAvbPublicKey)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceGetAvbPublicKey)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDynamicSystemService, MethodIDynamicSystemServiceGetAvbPublicKey, _err)
 	}
@@ -807,14 +823,16 @@ func (p *DynamicSystemServiceProxy) GetAvbPublicKey(
 	if _err != nil {
 		return _result, _err
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*dst).UnmarshalParcel(_reply); _err != nil {
+	if _sent0 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*dst).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -833,7 +851,7 @@ func (p *DynamicSystemServiceProxy) SuggestScratchSize(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceSuggestScratchSize, TransactionIDynamicSystemServiceSuggestScratchSize)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceSuggestScratchSize)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDynamicSystemService, MethodIDynamicSystemServiceSuggestScratchSize, _err)
 	}
@@ -877,7 +895,7 @@ func (p *DynamicSystemServiceProxy) GetActiveDsuSlot(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceGetActiveDsuSlot, TransactionIDynamicSystemServiceGetActiveDsuSlot)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceGetActiveDsuSlot)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDynamicSystemService, MethodIDynamicSystemServiceGetActiveDsuSlot, _err)
 	}

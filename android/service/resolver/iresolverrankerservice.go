@@ -65,7 +65,9 @@ func (p *ResolverRankerServiceProxy) Predict(
 		"Landroid/service/resolver/IResolverRankerResult;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if targets == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(targets)))
 			for _, _item := range targets {
 				_data.WriteInt32(1)
@@ -82,7 +84,9 @@ func (p *ResolverRankerServiceProxy) Predict(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if targets == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(targets)))
 					for _, _item := range targets {
 						_data.WriteInt32(1)
@@ -99,7 +103,7 @@ func (p *ResolverRankerServiceProxy) Predict(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIResolverRankerService, MethodIResolverRankerServicePredict, TransactionIResolverRankerServicePredict)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIResolverRankerService, MethodIResolverRankerServicePredict)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIResolverRankerService, MethodIResolverRankerServicePredict, _err)
 	}
@@ -134,7 +138,9 @@ func (p *ResolverRankerServiceProxy) Train(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if targets == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(targets)))
 			for _, _item := range targets {
 				_data.WriteInt32(1)
@@ -149,7 +155,9 @@ func (p *ResolverRankerServiceProxy) Train(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if targets == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(targets)))
 					for _, _item := range targets {
 						_data.WriteInt32(1)
@@ -164,7 +172,7 @@ func (p *ResolverRankerServiceProxy) Train(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIResolverRankerService, MethodIResolverRankerServiceTrain, TransactionIResolverRankerServiceTrain)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIResolverRankerService, MethodIResolverRankerServiceTrain)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIResolverRankerService, MethodIResolverRankerServiceTrain, _err)
 	}

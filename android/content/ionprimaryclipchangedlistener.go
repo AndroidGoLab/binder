@@ -51,7 +51,7 @@ func (p *OnPrimaryClipChangedListenerProxy) DispatchPrimaryClipChanged(
 	}()
 	_data.WriteInterfaceToken(DescriptorIOnPrimaryClipChangedListener)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnPrimaryClipChangedListener, MethodIOnPrimaryClipChangedListenerDispatchPrimaryClipChanged, TransactionIOnPrimaryClipChangedListenerDispatchPrimaryClipChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnPrimaryClipChangedListener, MethodIOnPrimaryClipChangedListenerDispatchPrimaryClipChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnPrimaryClipChangedListener, MethodIOnPrimaryClipChangedListenerDispatchPrimaryClipChanged, _err)
 	}

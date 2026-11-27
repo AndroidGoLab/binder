@@ -102,7 +102,7 @@ func (p *BluetoothAudioProviderProxy) EndSession(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothAudioProvider)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderEndSession, TransactionIBluetoothAudioProviderEndSession)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderEndSession, TransactionIBluetoothAudioProviderEndSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderEndSession, _err)
 	}
@@ -191,7 +191,7 @@ func (p *BluetoothAudioProviderProxy) StartSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderStartSession, TransactionIBluetoothAudioProviderStartSession)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderStartSession, TransactionIBluetoothAudioProviderStartSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderStartSession, _err)
 	}
@@ -261,7 +261,7 @@ func (p *BluetoothAudioProviderProxy) StreamStarted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderStreamStarted, TransactionIBluetoothAudioProviderStreamStarted)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderStreamStarted, TransactionIBluetoothAudioProviderStreamStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderStreamStarted, _err)
 	}
@@ -316,7 +316,7 @@ func (p *BluetoothAudioProviderProxy) StreamSuspended(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderStreamSuspended, TransactionIBluetoothAudioProviderStreamSuspended)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderStreamSuspended, TransactionIBluetoothAudioProviderStreamSuspended)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderStreamSuspended, _err)
 	}
@@ -377,7 +377,7 @@ func (p *BluetoothAudioProviderProxy) UpdateAudioConfiguration(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderUpdateAudioConfiguration, TransactionIBluetoothAudioProviderUpdateAudioConfiguration)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderUpdateAudioConfiguration, TransactionIBluetoothAudioProviderUpdateAudioConfiguration)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderUpdateAudioConfiguration, _err)
 	}
@@ -432,7 +432,7 @@ func (p *BluetoothAudioProviderProxy) SetLowLatencyModeAllowed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderSetLowLatencyModeAllowed, TransactionIBluetoothAudioProviderSetLowLatencyModeAllowed)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderSetLowLatencyModeAllowed, TransactionIBluetoothAudioProviderSetLowLatencyModeAllowed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderSetLowLatencyModeAllowed, _err)
 	}
@@ -480,7 +480,9 @@ func (p *BluetoothAudioProviderProxy) ParseA2dpConfiguration(
 	_compiledDescs := []string{
 		"Landroid/hardware/bluetooth/audio/CodecId;",
 		"[B",
+		"Landroid/hardware/bluetooth/audio/CodecParameters;",
 	}
+	_sent2 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := codecId.MarshalParcel(ctx, _data); _err != nil {
@@ -493,6 +495,7 @@ func (p *BluetoothAudioProviderProxy) ParseA2dpConfiguration(
 		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent2 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
@@ -506,11 +509,13 @@ func (p *BluetoothAudioProviderProxy) ParseA2dpConfiguration(
 				} else {
 					_data.WriteByteArray(configuration)
 				}
+			case 2:
+				_sent2 = true
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderParseA2dpConfiguration, TransactionIBluetoothAudioProviderParseA2dpConfiguration)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderParseA2dpConfiguration, TransactionIBluetoothAudioProviderParseA2dpConfiguration)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderParseA2dpConfiguration, _err)
 	}
@@ -540,14 +545,16 @@ func (p *BluetoothAudioProviderProxy) ParseA2dpConfiguration(
 		return _result, _err
 	}
 	_result = A2dpStatus(_raw)
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*codecParameters).UnmarshalParcel(_reply); _err != nil {
+	if _sent2 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*codecParameters).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -609,7 +616,7 @@ func (p *BluetoothAudioProviderProxy) GetA2dpConfiguration(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderGetA2dpConfiguration, TransactionIBluetoothAudioProviderGetA2dpConfiguration)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderGetA2dpConfiguration, TransactionIBluetoothAudioProviderGetA2dpConfiguration)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderGetA2dpConfiguration, _err)
 	}
@@ -685,7 +692,7 @@ func (p *BluetoothAudioProviderProxy) SetCodecPriority(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderSetCodecPriority, TransactionIBluetoothAudioProviderSetCodecPriority)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderSetCodecPriority, TransactionIBluetoothAudioProviderSetCodecPriority)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderSetCodecPriority, _err)
 	}
@@ -806,7 +813,7 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioAseConfiguration(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderGetLeAudioAseConfiguration, TransactionIBluetoothAudioProviderGetLeAudioAseConfiguration)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderGetLeAudioAseConfiguration, TransactionIBluetoothAudioProviderGetLeAudioAseConfiguration)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderGetLeAudioAseConfiguration, _err)
 	}
@@ -890,7 +897,7 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioAseQosConfiguration(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderGetLeAudioAseQosConfiguration, TransactionIBluetoothAudioProviderGetLeAudioAseQosConfiguration)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderGetLeAudioAseQosConfiguration, TransactionIBluetoothAudioProviderGetLeAudioAseQosConfiguration)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderGetLeAudioAseQosConfiguration, _err)
 	}
@@ -988,7 +995,7 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioAseDatapathConfiguration(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderGetLeAudioAseDatapathConfiguration, TransactionIBluetoothAudioProviderGetLeAudioAseDatapathConfiguration)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderGetLeAudioAseDatapathConfiguration, TransactionIBluetoothAudioProviderGetLeAudioAseDatapathConfiguration)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderGetLeAudioAseDatapathConfiguration, _err)
 	}
@@ -1088,7 +1095,7 @@ func (p *BluetoothAudioProviderProxy) OnSinkAseMetadataChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderOnSinkAseMetadataChanged, TransactionIBluetoothAudioProviderOnSinkAseMetadataChanged)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderOnSinkAseMetadataChanged, TransactionIBluetoothAudioProviderOnSinkAseMetadataChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderOnSinkAseMetadataChanged, _err)
 	}
@@ -1178,7 +1185,7 @@ func (p *BluetoothAudioProviderProxy) OnSourceAseMetadataChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderOnSourceAseMetadataChanged, TransactionIBluetoothAudioProviderOnSourceAseMetadataChanged)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderOnSourceAseMetadataChanged, TransactionIBluetoothAudioProviderOnSourceAseMetadataChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderOnSourceAseMetadataChanged, _err)
 	}
@@ -1264,7 +1271,7 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioBroadcastConfiguration(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderGetLeAudioBroadcastConfiguration, TransactionIBluetoothAudioProviderGetLeAudioBroadcastConfiguration)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderGetLeAudioBroadcastConfiguration, TransactionIBluetoothAudioProviderGetLeAudioBroadcastConfiguration)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderGetLeAudioBroadcastConfiguration, _err)
 	}
@@ -1356,7 +1363,7 @@ func (p *BluetoothAudioProviderProxy) GetLeAudioBroadcastDatapathConfiguration(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderGetLeAudioBroadcastDatapathConfiguration, TransactionIBluetoothAudioProviderGetLeAudioBroadcastDatapathConfiguration)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderGetLeAudioBroadcastDatapathConfiguration, TransactionIBluetoothAudioProviderGetLeAudioBroadcastDatapathConfiguration)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAudioProvider, MethodIBluetoothAudioProviderGetLeAudioBroadcastDatapathConfiguration, _err)
 	}
@@ -1743,9 +1750,7 @@ func (s *BluetoothAudioProviderStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)

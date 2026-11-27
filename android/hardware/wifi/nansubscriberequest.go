@@ -37,9 +37,7 @@ func (s *NanSubscribeRequest) MarshalParcel(
 	p.WriteBool(s.SrfRespondIfInAddressSet)
 	p.WriteBool(s.ShouldUseSrf)
 	p.WriteBool(s.IsSsiRequiredForMatch)
-	if s.IntfAddr == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.IntfAddr)))
 		for _, _item := range s.IntfAddr {
 			p.WriteInt32(1)

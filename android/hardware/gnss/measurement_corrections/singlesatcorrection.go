@@ -42,9 +42,7 @@ func (s *SingleSatCorrection) MarshalParcel(
 	p.WriteFloat32(s.CombinedExcessPathLengthMeters)
 	p.WriteFloat32(s.CombinedExcessPathLengthUncertaintyMeters)
 	p.WriteFloat32(s.CombinedAttenuationDb)
-	if s.ExcessPathInfos == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.ExcessPathInfos)))
 		for _, _item := range s.ExcessPathInfos {
 			p.WriteInt32(1)

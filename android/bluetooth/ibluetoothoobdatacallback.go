@@ -81,7 +81,7 @@ func (p *BluetoothOobDataCallbackProxy) OnOobData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothOobDataCallback, MethodIBluetoothOobDataCallbackOnOobData, TransactionIBluetoothOobDataCallbackOnOobData)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothOobDataCallback, MethodIBluetoothOobDataCallbackOnOobData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothOobDataCallback, MethodIBluetoothOobDataCallbackOnOobData, _err)
 	}
@@ -125,7 +125,7 @@ func (p *BluetoothOobDataCallbackProxy) OnError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothOobDataCallback, MethodIBluetoothOobDataCallbackOnError, TransactionIBluetoothOobDataCallbackOnError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothOobDataCallback, MethodIBluetoothOobDataCallbackOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothOobDataCallback, MethodIBluetoothOobDataCallbackOnError, _err)
 	}

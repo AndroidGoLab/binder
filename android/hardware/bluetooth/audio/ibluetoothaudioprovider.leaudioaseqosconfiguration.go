@@ -25,9 +25,7 @@ func (s *IBluetoothAudioProviderLeAudioAseQosConfiguration) MarshalParcel(
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.SduIntervalUs)
 	p.WritePaddedByte(byte(s.Framing))
-	if s.Phy == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Phy)))
 		for _, _item := range s.Phy {
 			p.WritePaddedByte(byte(_item))

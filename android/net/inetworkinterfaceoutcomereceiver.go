@@ -70,7 +70,7 @@ func (p *NetworkInterfaceOutcomeReceiverProxy) OnResult(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkInterfaceOutcomeReceiver, MethodINetworkInterfaceOutcomeReceiverOnResult, TransactionINetworkInterfaceOutcomeReceiverOnResult)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkInterfaceOutcomeReceiver, MethodINetworkInterfaceOutcomeReceiverOnResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkInterfaceOutcomeReceiver, MethodINetworkInterfaceOutcomeReceiverOnResult, _err)
 	}
@@ -117,7 +117,7 @@ func (p *NetworkInterfaceOutcomeReceiverProxy) OnError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkInterfaceOutcomeReceiver, MethodINetworkInterfaceOutcomeReceiverOnError, TransactionINetworkInterfaceOutcomeReceiverOnError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkInterfaceOutcomeReceiver, MethodINetworkInterfaceOutcomeReceiverOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkInterfaceOutcomeReceiver, MethodINetworkInterfaceOutcomeReceiverOnError, _err)
 	}

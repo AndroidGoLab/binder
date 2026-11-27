@@ -58,13 +58,17 @@ func (p *TrustedPresentationListenerProxy) OnTrustedPresentationChanged(
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if enteredTrustedStateIds == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(enteredTrustedStateIds)))
 			for _, _item := range enteredTrustedStateIds {
 				_data.WriteInt32(_item)
 			}
 		}
-		{
+		if exitedTrustedStateIds == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(exitedTrustedStateIds)))
 			for _, _item := range exitedTrustedStateIds {
 				_data.WriteInt32(_item)
@@ -75,14 +79,18 @@ func (p *TrustedPresentationListenerProxy) OnTrustedPresentationChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if enteredTrustedStateIds == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(enteredTrustedStateIds)))
 					for _, _item := range enteredTrustedStateIds {
 						_data.WriteInt32(_item)
 					}
 				}
 			case 1:
-				{
+				if exitedTrustedStateIds == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(exitedTrustedStateIds)))
 					for _, _item := range exitedTrustedStateIds {
 						_data.WriteInt32(_item)
@@ -92,7 +100,7 @@ func (p *TrustedPresentationListenerProxy) OnTrustedPresentationChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustedPresentationListener, MethodITrustedPresentationListenerOnTrustedPresentationChanged, TransactionITrustedPresentationListenerOnTrustedPresentationChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustedPresentationListener, MethodITrustedPresentationListenerOnTrustedPresentationChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustedPresentationListener, MethodITrustedPresentationListenerOnTrustedPresentationChanged, _err)
 	}

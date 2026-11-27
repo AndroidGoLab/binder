@@ -110,7 +110,7 @@ func (p *GraphicBufferSourceProxy) Configure(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceConfigure, TransactionIGraphicBufferSourceConfigure)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceConfigure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceConfigure, _err)
 	}
@@ -175,7 +175,7 @@ func (p *GraphicBufferSourceProxy) SetSuspend(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetSuspend, TransactionIGraphicBufferSourceSetSuspend)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetSuspend)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetSuspend, _err)
 	}
@@ -230,7 +230,7 @@ func (p *GraphicBufferSourceProxy) SetRepeatPreviousFrameDelayUs(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetRepeatPreviousFrameDelayUs, TransactionIGraphicBufferSourceSetRepeatPreviousFrameDelayUs)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetRepeatPreviousFrameDelayUs)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetRepeatPreviousFrameDelayUs, _err)
 	}
@@ -285,7 +285,7 @@ func (p *GraphicBufferSourceProxy) SetMaxFps(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetMaxFps, TransactionIGraphicBufferSourceSetMaxFps)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetMaxFps)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetMaxFps, _err)
 	}
@@ -345,7 +345,7 @@ func (p *GraphicBufferSourceProxy) SetTimeLapseConfig(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetTimeLapseConfig, TransactionIGraphicBufferSourceSetTimeLapseConfig)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetTimeLapseConfig)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetTimeLapseConfig, _err)
 	}
@@ -400,7 +400,7 @@ func (p *GraphicBufferSourceProxy) SetStartTimeUs(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetStartTimeUs, TransactionIGraphicBufferSourceSetStartTimeUs)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetStartTimeUs)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetStartTimeUs, _err)
 	}
@@ -455,7 +455,7 @@ func (p *GraphicBufferSourceProxy) SetStopTimeUs(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetStopTimeUs, TransactionIGraphicBufferSourceSetStopTimeUs)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetStopTimeUs)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetStopTimeUs, _err)
 	}
@@ -494,7 +494,7 @@ func (p *GraphicBufferSourceProxy) GetStopTimeOffsetUs(
 	}()
 	_data.WriteInterfaceToken(DescriptorIGraphicBufferSource)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceGetStopTimeOffsetUs, TransactionIGraphicBufferSourceGetStopTimeOffsetUs)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceGetStopTimeOffsetUs)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceGetStopTimeOffsetUs, _err)
 	}
@@ -554,7 +554,7 @@ func (p *GraphicBufferSourceProxy) SetColorAspects(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetColorAspects, TransactionIGraphicBufferSourceSetColorAspects)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetColorAspects)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetColorAspects, _err)
 	}
@@ -609,7 +609,7 @@ func (p *GraphicBufferSourceProxy) SetTimeOffsetUs(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetTimeOffsetUs, TransactionIGraphicBufferSourceSetTimeOffsetUs)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetTimeOffsetUs)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetTimeOffsetUs, _err)
 	}
@@ -648,7 +648,7 @@ func (p *GraphicBufferSourceProxy) SignalEndOfInputStream(
 	}()
 	_data.WriteInterfaceToken(DescriptorIGraphicBufferSource)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSignalEndOfInputStream, TransactionIGraphicBufferSourceSignalEndOfInputStream)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSignalEndOfInputStream)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSignalEndOfInputStream, _err)
 	}

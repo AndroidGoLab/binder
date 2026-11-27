@@ -54,7 +54,7 @@ func (p *SerialManagerProxy) GetSerialPorts(
 	}()
 	_data.WriteInterfaceToken(DescriptorISerialManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISerialManager, MethodISerialManagerGetSerialPorts, TransactionISerialManagerGetSerialPorts)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISerialManager, MethodISerialManagerGetSerialPorts)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISerialManager, MethodISerialManagerGetSerialPorts, _err)
 	}
@@ -127,7 +127,7 @@ func (p *SerialManagerProxy) OpenSerialPort(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISerialManager, MethodISerialManagerOpenSerialPort, TransactionISerialManagerOpenSerialPort)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISerialManager, MethodISerialManagerOpenSerialPort)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISerialManager, MethodISerialManagerOpenSerialPort, _err)
 	}

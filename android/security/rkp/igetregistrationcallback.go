@@ -81,7 +81,7 @@ func (p *GetRegistrationCallbackProxy) OnSuccess(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGetRegistrationCallback, MethodIGetRegistrationCallbackOnSuccess, TransactionIGetRegistrationCallbackOnSuccess)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGetRegistrationCallback, MethodIGetRegistrationCallbackOnSuccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGetRegistrationCallback, MethodIGetRegistrationCallbackOnSuccess, _err)
 	}
@@ -109,7 +109,7 @@ func (p *GetRegistrationCallbackProxy) OnCancel(
 	}()
 	_data.WriteInterfaceToken(DescriptorIGetRegistrationCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGetRegistrationCallback, MethodIGetRegistrationCallbackOnCancel, TransactionIGetRegistrationCallbackOnCancel)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGetRegistrationCallback, MethodIGetRegistrationCallbackOnCancel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGetRegistrationCallback, MethodIGetRegistrationCallbackOnCancel, _err)
 	}
@@ -153,7 +153,7 @@ func (p *GetRegistrationCallbackProxy) OnError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGetRegistrationCallback, MethodIGetRegistrationCallbackOnError, TransactionIGetRegistrationCallbackOnError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGetRegistrationCallback, MethodIGetRegistrationCallbackOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGetRegistrationCallback, MethodIGetRegistrationCallbackOnError, _err)
 	}

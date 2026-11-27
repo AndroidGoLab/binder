@@ -84,7 +84,7 @@ func (p *DisplayWindowListenerProxy) OnDisplayAdded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayWindowListener, MethodIDisplayWindowListenerOnDisplayAdded, TransactionIDisplayWindowListenerOnDisplayAdded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayWindowListener, MethodIDisplayWindowListenerOnDisplayAdded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayWindowListener, MethodIDisplayWindowListenerOnDisplayAdded, _err)
 	}
@@ -139,7 +139,7 @@ func (p *DisplayWindowListenerProxy) OnDisplayConfigurationChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayWindowListener, MethodIDisplayWindowListenerOnDisplayConfigurationChanged, TransactionIDisplayWindowListenerOnDisplayConfigurationChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayWindowListener, MethodIDisplayWindowListenerOnDisplayConfigurationChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayWindowListener, MethodIDisplayWindowListenerOnDisplayConfigurationChanged, _err)
 	}
@@ -183,7 +183,7 @@ func (p *DisplayWindowListenerProxy) OnDisplayRemoved(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayWindowListener, MethodIDisplayWindowListenerOnDisplayRemoved, TransactionIDisplayWindowListenerOnDisplayRemoved)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayWindowListener, MethodIDisplayWindowListenerOnDisplayRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayWindowListener, MethodIDisplayWindowListenerOnDisplayRemoved, _err)
 	}
@@ -232,7 +232,7 @@ func (p *DisplayWindowListenerProxy) OnFixedRotationStarted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayWindowListener, MethodIDisplayWindowListenerOnFixedRotationStarted, TransactionIDisplayWindowListenerOnFixedRotationStarted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayWindowListener, MethodIDisplayWindowListenerOnFixedRotationStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayWindowListener, MethodIDisplayWindowListenerOnFixedRotationStarted, _err)
 	}
@@ -276,7 +276,7 @@ func (p *DisplayWindowListenerProxy) OnFixedRotationFinished(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayWindowListener, MethodIDisplayWindowListenerOnFixedRotationFinished, TransactionIDisplayWindowListenerOnFixedRotationFinished)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayWindowListener, MethodIDisplayWindowListenerOnFixedRotationFinished)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayWindowListener, MethodIDisplayWindowListenerOnFixedRotationFinished, _err)
 	}
@@ -314,7 +314,9 @@ func (p *DisplayWindowListenerProxy) OnKeepClearAreasChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
-		{
+		if restricted == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(restricted)))
 			for _, _item := range restricted {
 				_data.WriteInt32(1)
@@ -323,7 +325,9 @@ func (p *DisplayWindowListenerProxy) OnKeepClearAreasChanged(
 				}
 			}
 		}
-		{
+		if unrestricted == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(unrestricted)))
 			for _, _item := range unrestricted {
 				_data.WriteInt32(1)
@@ -339,7 +343,9 @@ func (p *DisplayWindowListenerProxy) OnKeepClearAreasChanged(
 			case 0:
 				_data.WriteInt32(displayId)
 			case 1:
-				{
+				if restricted == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(restricted)))
 					for _, _item := range restricted {
 						_data.WriteInt32(1)
@@ -349,7 +355,9 @@ func (p *DisplayWindowListenerProxy) OnKeepClearAreasChanged(
 					}
 				}
 			case 2:
-				{
+				if unrestricted == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(unrestricted)))
 					for _, _item := range unrestricted {
 						_data.WriteInt32(1)
@@ -362,7 +370,7 @@ func (p *DisplayWindowListenerProxy) OnKeepClearAreasChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayWindowListener, MethodIDisplayWindowListenerOnKeepClearAreasChanged, TransactionIDisplayWindowListenerOnKeepClearAreasChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayWindowListener, MethodIDisplayWindowListenerOnKeepClearAreasChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayWindowListener, MethodIDisplayWindowListenerOnKeepClearAreasChanged, _err)
 	}

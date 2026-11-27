@@ -591,6 +591,9 @@ func newCmdAndroidHardwareInputIInputManager_HasKeys() *cobra.Command {
 			}
 
 			var flagKeyExists []bool
+			if _n, _ := cmd.Flags().GetInt32("key-exists-length"); _n > 0 {
+				flagKeyExists = make([]bool, _n)
+			}
 			result, err := svcProxy.HasKeys(ctx, flagDeviceId, flagSourceMask, flagKeyCodes, &flagKeyExists)
 			if err != nil {
 				return fmt.Errorf("android.hardware.input.IInputManager.HasKeys: %w", err)
@@ -613,6 +616,7 @@ func newCmdAndroidHardwareInputIInputManager_HasKeys() *cobra.Command {
 	_ = cmd.MarkFlagRequired("sourceMask")
 	cmd.Flags().String("keyCodes", "", "keyCodes (comma-separated int32)")
 	_ = cmd.MarkFlagRequired("keyCodes")
+	cmd.Flags().Int32("key-exists-length", 0, "number of keyExists elements to request (out array)")
 
 	return cmd
 }

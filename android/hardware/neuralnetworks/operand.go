@@ -25,9 +25,7 @@ func (s *Operand) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(int32(s.Type))
-	if s.Dimensions == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Dimensions)))
 		for _, _item := range s.Dimensions {
 			p.WriteInt32(_item)

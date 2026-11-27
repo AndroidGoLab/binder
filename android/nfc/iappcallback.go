@@ -77,7 +77,7 @@ func (p *AppCallbackProxy) OnTagDiscovered(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppCallback, MethodIAppCallbackOnTagDiscovered, TransactionIAppCallbackOnTagDiscovered)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppCallback, MethodIAppCallbackOnTagDiscovered)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppCallback, MethodIAppCallbackOnTagDiscovered, _err)
 	}

@@ -57,7 +57,9 @@ func (p *ImsExternalCallStateListenerProxy) OnImsExternalCallStateUpdate(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if externalCallDialogs == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(externalCallDialogs)))
 			for _, _item := range externalCallDialogs {
 				_data.WriteInt32(1)
@@ -71,7 +73,9 @@ func (p *ImsExternalCallStateListenerProxy) OnImsExternalCallStateUpdate(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if externalCallDialogs == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(externalCallDialogs)))
 					for _, _item := range externalCallDialogs {
 						_data.WriteInt32(1)
@@ -84,7 +88,7 @@ func (p *ImsExternalCallStateListenerProxy) OnImsExternalCallStateUpdate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsExternalCallStateListener, MethodIImsExternalCallStateListenerOnImsExternalCallStateUpdate, TransactionIImsExternalCallStateListenerOnImsExternalCallStateUpdate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsExternalCallStateListener, MethodIImsExternalCallStateListenerOnImsExternalCallStateUpdate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsExternalCallStateListener, MethodIImsExternalCallStateListenerOnImsExternalCallStateUpdate, _err)
 	}

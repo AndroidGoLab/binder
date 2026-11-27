@@ -75,7 +75,7 @@ func (p *AuthSecretProxy) SetPrimaryUserCredential(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAuthSecret, MethodIAuthSecretSetPrimaryUserCredential, TransactionIAuthSecretSetPrimaryUserCredential)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIAuthSecret, MethodIAuthSecretSetPrimaryUserCredential, TransactionIAuthSecretSetPrimaryUserCredential)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAuthSecret, MethodIAuthSecretSetPrimaryUserCredential, _err)
 	}

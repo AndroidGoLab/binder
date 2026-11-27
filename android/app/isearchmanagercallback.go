@@ -54,7 +54,7 @@ func (p *SearchManagerCallbackProxy) OnDismiss(
 	}()
 	_data.WriteInterfaceToken(DescriptorISearchManagerCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISearchManagerCallback, MethodISearchManagerCallbackOnDismiss, TransactionISearchManagerCallbackOnDismiss)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISearchManagerCallback, MethodISearchManagerCallbackOnDismiss)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISearchManagerCallback, MethodISearchManagerCallbackOnDismiss, _err)
 	}
@@ -82,7 +82,7 @@ func (p *SearchManagerCallbackProxy) OnCancel(
 	}()
 	_data.WriteInterfaceToken(DescriptorISearchManagerCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISearchManagerCallback, MethodISearchManagerCallbackOnCancel, TransactionISearchManagerCallbackOnCancel)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISearchManagerCallback, MethodISearchManagerCallbackOnCancel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISearchManagerCallback, MethodISearchManagerCallbackOnCancel, _err)
 	}

@@ -89,7 +89,7 @@ func (p *JobServiceProxy) StartJob(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIJobService, MethodIJobServiceStartJob, TransactionIJobServiceStartJob)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobService, MethodIJobServiceStartJob)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIJobService, MethodIJobServiceStartJob, _err)
 	}
@@ -143,7 +143,7 @@ func (p *JobServiceProxy) StopJob(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIJobService, MethodIJobServiceStopJob, TransactionIJobServiceStopJob)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobService, MethodIJobServiceStopJob)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIJobService, MethodIJobServiceStopJob, _err)
 	}
@@ -197,7 +197,7 @@ func (p *JobServiceProxy) OnNetworkChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIJobService, MethodIJobServiceOnNetworkChanged, TransactionIJobServiceOnNetworkChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobService, MethodIJobServiceOnNetworkChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIJobService, MethodIJobServiceOnNetworkChanged, _err)
 	}
@@ -262,7 +262,7 @@ func (p *JobServiceProxy) GetTransferredDownloadBytes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIJobService, MethodIJobServiceGetTransferredDownloadBytes, TransactionIJobServiceGetTransferredDownloadBytes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobService, MethodIJobServiceGetTransferredDownloadBytes)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIJobService, MethodIJobServiceGetTransferredDownloadBytes, _err)
 	}
@@ -327,7 +327,7 @@ func (p *JobServiceProxy) GetTransferredUploadBytes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIJobService, MethodIJobServiceGetTransferredUploadBytes, TransactionIJobServiceGetTransferredUploadBytes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobService, MethodIJobServiceGetTransferredUploadBytes)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIJobService, MethodIJobServiceGetTransferredUploadBytes, _err)
 	}

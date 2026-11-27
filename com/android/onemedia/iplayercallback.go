@@ -74,7 +74,7 @@ func (p *PlayerCallbackProxy) OnSessionChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlayerCallback, MethodIPlayerCallbackOnSessionChanged, TransactionIPlayerCallbackOnSessionChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlayerCallback, MethodIPlayerCallbackOnSessionChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlayerCallback, MethodIPlayerCallbackOnSessionChanged, _err)
 	}

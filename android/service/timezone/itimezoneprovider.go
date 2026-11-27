@@ -88,7 +88,7 @@ func (p *TimeZoneProviderProxy) StartUpdates(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeZoneProvider, MethodITimeZoneProviderStartUpdates, TransactionITimeZoneProviderStartUpdates)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeZoneProvider, MethodITimeZoneProviderStartUpdates)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITimeZoneProvider, MethodITimeZoneProviderStartUpdates, _err)
 	}
@@ -116,7 +116,7 @@ func (p *TimeZoneProviderProxy) StopUpdates(
 	}()
 	_data.WriteInterfaceToken(DescriptorITimeZoneProvider)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeZoneProvider, MethodITimeZoneProviderStopUpdates, TransactionITimeZoneProviderStopUpdates)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeZoneProvider, MethodITimeZoneProviderStopUpdates)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITimeZoneProvider, MethodITimeZoneProviderStopUpdates, _err)
 	}

@@ -202,7 +202,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnAnqpQueryDone(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnAnqpQueryDone, TransactionISupplicantStaIfaceCallbackOnAnqpQueryDone)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnAnqpQueryDone, TransactionISupplicantStaIfaceCallbackOnAnqpQueryDone)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnAnqpQueryDone, _err)
 	}
@@ -252,7 +252,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnAssociationRejected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnAssociationRejected, TransactionISupplicantStaIfaceCallbackOnAssociationRejected)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnAssociationRejected, TransactionISupplicantStaIfaceCallbackOnAssociationRejected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnAssociationRejected, _err)
 	}
@@ -304,7 +304,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnAuthenticationTimeout(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnAuthenticationTimeout, TransactionISupplicantStaIfaceCallbackOnAuthenticationTimeout)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnAuthenticationTimeout, TransactionISupplicantStaIfaceCallbackOnAuthenticationTimeout)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnAuthenticationTimeout, _err)
 	}
@@ -366,7 +366,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnAuxiliarySupplicantEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnAuxiliarySupplicantEvent, TransactionISupplicantStaIfaceCallbackOnAuxiliarySupplicantEvent)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnAuxiliarySupplicantEvent, TransactionISupplicantStaIfaceCallbackOnAuxiliarySupplicantEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnAuxiliarySupplicantEvent, _err)
 	}
@@ -416,7 +416,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnBssTmHandlingDone(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnBssTmHandlingDone, TransactionISupplicantStaIfaceCallbackOnBssTmHandlingDone)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnBssTmHandlingDone, TransactionISupplicantStaIfaceCallbackOnBssTmHandlingDone)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnBssTmHandlingDone, _err)
 	}
@@ -473,7 +473,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnBssidChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnBssidChanged, TransactionISupplicantStaIfaceCallbackOnBssidChanged)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnBssidChanged, TransactionISupplicantStaIfaceCallbackOnBssidChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnBssidChanged, _err)
 	}
@@ -535,7 +535,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnDisconnected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDisconnected, TransactionISupplicantStaIfaceCallbackOnDisconnected)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDisconnected, TransactionISupplicantStaIfaceCallbackOnDisconnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDisconnected, _err)
 	}
@@ -604,7 +604,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnDppFailure(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDppFailure, TransactionISupplicantStaIfaceCallbackOnDppFailure)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDppFailure, TransactionISupplicantStaIfaceCallbackOnDppFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDppFailure, _err)
 	}
@@ -648,7 +648,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnDppProgress(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDppProgress, TransactionISupplicantStaIfaceCallbackOnDppProgress)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDppProgress, TransactionISupplicantStaIfaceCallbackOnDppProgress)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDppProgress, _err)
 	}
@@ -692,7 +692,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnDppSuccess(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDppSuccess, TransactionISupplicantStaIfaceCallbackOnDppSuccess)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDppSuccess, TransactionISupplicantStaIfaceCallbackOnDppSuccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDppSuccess, _err)
 	}
@@ -778,7 +778,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnDppSuccessConfigReceived(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDppSuccessConfigReceived, TransactionISupplicantStaIfaceCallbackOnDppSuccessConfigReceived)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDppSuccessConfigReceived, TransactionISupplicantStaIfaceCallbackOnDppSuccessConfigReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDppSuccessConfigReceived, _err)
 	}
@@ -806,7 +806,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnDppSuccessConfigSent(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaIfaceCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDppSuccessConfigSent, TransactionISupplicantStaIfaceCallbackOnDppSuccessConfigSent)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDppSuccessConfigSent, TransactionISupplicantStaIfaceCallbackOnDppSuccessConfigSent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDppSuccessConfigSent, _err)
 	}
@@ -863,7 +863,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnEapFailure(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnEapFailure, TransactionISupplicantStaIfaceCallbackOnEapFailure)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnEapFailure, TransactionISupplicantStaIfaceCallbackOnEapFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnEapFailure, _err)
 	}
@@ -907,7 +907,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnExtRadioWorkStart(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnExtRadioWorkStart, TransactionISupplicantStaIfaceCallbackOnExtRadioWorkStart)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnExtRadioWorkStart, TransactionISupplicantStaIfaceCallbackOnExtRadioWorkStart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnExtRadioWorkStart, _err)
 	}
@@ -951,7 +951,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnExtRadioWorkTimeout(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnExtRadioWorkTimeout, TransactionISupplicantStaIfaceCallbackOnExtRadioWorkTimeout)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnExtRadioWorkTimeout, TransactionISupplicantStaIfaceCallbackOnExtRadioWorkTimeout)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnExtRadioWorkTimeout, _err)
 	}
@@ -1018,7 +1018,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnHs20DeauthImminentNotice(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnHs20DeauthImminentNotice, TransactionISupplicantStaIfaceCallbackOnHs20DeauthImminentNotice)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnHs20DeauthImminentNotice, TransactionISupplicantStaIfaceCallbackOnHs20DeauthImminentNotice)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnHs20DeauthImminentNotice, _err)
 	}
@@ -1088,7 +1088,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnHs20IconQueryDone(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnHs20IconQueryDone, TransactionISupplicantStaIfaceCallbackOnHs20IconQueryDone)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnHs20IconQueryDone, TransactionISupplicantStaIfaceCallbackOnHs20IconQueryDone)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnHs20IconQueryDone, _err)
 	}
@@ -1150,7 +1150,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnHs20SubscriptionRemediation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnHs20SubscriptionRemediation, TransactionISupplicantStaIfaceCallbackOnHs20SubscriptionRemediation)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnHs20SubscriptionRemediation, TransactionISupplicantStaIfaceCallbackOnHs20SubscriptionRemediation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnHs20SubscriptionRemediation, _err)
 	}
@@ -1207,7 +1207,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnHs20TermsAndConditionsAcceptanceRequ
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnHs20TermsAndConditionsAcceptanceRequestedNotification, TransactionISupplicantStaIfaceCallbackOnHs20TermsAndConditionsAcceptanceRequestedNotification)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnHs20TermsAndConditionsAcceptanceRequestedNotification, TransactionISupplicantStaIfaceCallbackOnHs20TermsAndConditionsAcceptanceRequestedNotification)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnHs20TermsAndConditionsAcceptanceRequestedNotification, _err)
 	}
@@ -1251,7 +1251,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnNetworkAdded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnNetworkAdded, TransactionISupplicantStaIfaceCallbackOnNetworkAdded)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnNetworkAdded, TransactionISupplicantStaIfaceCallbackOnNetworkAdded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnNetworkAdded, _err)
 	}
@@ -1303,7 +1303,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnNetworkNotFound(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnNetworkNotFound, TransactionISupplicantStaIfaceCallbackOnNetworkNotFound)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnNetworkNotFound, TransactionISupplicantStaIfaceCallbackOnNetworkNotFound)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnNetworkNotFound, _err)
 	}
@@ -1347,7 +1347,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnNetworkRemoved(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnNetworkRemoved, TransactionISupplicantStaIfaceCallbackOnNetworkRemoved)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnNetworkRemoved, TransactionISupplicantStaIfaceCallbackOnNetworkRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnNetworkRemoved, _err)
 	}
@@ -1404,7 +1404,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnPmkCacheAdded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnPmkCacheAdded, TransactionISupplicantStaIfaceCallbackOnPmkCacheAdded)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnPmkCacheAdded, TransactionISupplicantStaIfaceCallbackOnPmkCacheAdded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnPmkCacheAdded, _err)
 	}
@@ -1484,7 +1484,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnStateChanged, TransactionISupplicantStaIfaceCallbackOnStateChanged)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnStateChanged, TransactionISupplicantStaIfaceCallbackOnStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnStateChanged, _err)
 	}
@@ -1546,7 +1546,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnWpsEventFail(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnWpsEventFail, TransactionISupplicantStaIfaceCallbackOnWpsEventFail)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnWpsEventFail, TransactionISupplicantStaIfaceCallbackOnWpsEventFail)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnWpsEventFail, _err)
 	}
@@ -1574,7 +1574,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnWpsEventPbcOverlap(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaIfaceCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnWpsEventPbcOverlap, TransactionISupplicantStaIfaceCallbackOnWpsEventPbcOverlap)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnWpsEventPbcOverlap, TransactionISupplicantStaIfaceCallbackOnWpsEventPbcOverlap)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnWpsEventPbcOverlap, _err)
 	}
@@ -1602,7 +1602,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnWpsEventSuccess(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaIfaceCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnWpsEventSuccess, TransactionISupplicantStaIfaceCallbackOnWpsEventSuccess)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnWpsEventSuccess, TransactionISupplicantStaIfaceCallbackOnWpsEventSuccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnWpsEventSuccess, _err)
 	}
@@ -1630,7 +1630,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnQosPolicyReset(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaIfaceCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnQosPolicyReset, TransactionISupplicantStaIfaceCallbackOnQosPolicyReset)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnQosPolicyReset, TransactionISupplicantStaIfaceCallbackOnQosPolicyReset)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnQosPolicyReset, _err)
 	}
@@ -1695,7 +1695,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnQosPolicyRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnQosPolicyRequest, TransactionISupplicantStaIfaceCallbackOnQosPolicyRequest)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnQosPolicyRequest, TransactionISupplicantStaIfaceCallbackOnQosPolicyRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnQosPolicyRequest, _err)
 	}
@@ -1739,7 +1739,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnMloLinksInfoChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnMloLinksInfoChanged, TransactionISupplicantStaIfaceCallbackOnMloLinksInfoChanged)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnMloLinksInfoChanged, TransactionISupplicantStaIfaceCallbackOnMloLinksInfoChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnMloLinksInfoChanged, _err)
 	}
@@ -1789,7 +1789,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnDppConfigReceived(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDppConfigReceived, TransactionISupplicantStaIfaceCallbackOnDppConfigReceived)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDppConfigReceived, TransactionISupplicantStaIfaceCallbackOnDppConfigReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDppConfigReceived, _err)
 	}
@@ -1833,7 +1833,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnDppConnectionStatusResultSent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDppConnectionStatusResultSent, TransactionISupplicantStaIfaceCallbackOnDppConnectionStatusResultSent)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDppConnectionStatusResultSent, TransactionISupplicantStaIfaceCallbackOnDppConnectionStatusResultSent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnDppConnectionStatusResultSent, _err)
 	}
@@ -1877,7 +1877,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnBssFrequencyChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnBssFrequencyChanged, TransactionISupplicantStaIfaceCallbackOnBssFrequencyChanged)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnBssFrequencyChanged, TransactionISupplicantStaIfaceCallbackOnBssFrequencyChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnBssFrequencyChanged, _err)
 	}
@@ -1927,7 +1927,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnSupplicantStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnSupplicantStateChanged, TransactionISupplicantStaIfaceCallbackOnSupplicantStateChanged)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnSupplicantStateChanged, TransactionISupplicantStaIfaceCallbackOnSupplicantStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnSupplicantStateChanged, _err)
 	}
@@ -1987,7 +1987,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnQosPolicyResponseForScs(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnQosPolicyResponseForScs, TransactionISupplicantStaIfaceCallbackOnQosPolicyResponseForScs)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnQosPolicyResponseForScs, TransactionISupplicantStaIfaceCallbackOnQosPolicyResponseForScs)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnQosPolicyResponseForScs, _err)
 	}
@@ -2037,7 +2037,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnPmkSaCacheAdded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnPmkSaCacheAdded, TransactionISupplicantStaIfaceCallbackOnPmkSaCacheAdded)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnPmkSaCacheAdded, TransactionISupplicantStaIfaceCallbackOnPmkSaCacheAdded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaIfaceCallback, MethodISupplicantStaIfaceCallbackOnPmkSaCacheAdded, _err)
 	}

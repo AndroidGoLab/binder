@@ -78,7 +78,7 @@ func (p *TransientNotificationProxy) Show(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITransientNotification, MethodITransientNotificationShow, TransactionITransientNotificationShow)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITransientNotification, MethodITransientNotificationShow)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITransientNotification, MethodITransientNotificationShow, _err)
 	}
@@ -106,7 +106,7 @@ func (p *TransientNotificationProxy) Hide(
 	}()
 	_data.WriteInterfaceToken(DescriptorITransientNotification)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITransientNotification, MethodITransientNotificationHide, TransactionITransientNotificationHide)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITransientNotification, MethodITransientNotificationHide)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITransientNotification, MethodITransientNotificationHide, _err)
 	}

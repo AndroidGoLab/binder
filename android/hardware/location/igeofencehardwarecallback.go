@@ -106,7 +106,7 @@ func (p *GeofenceHardwareCallbackProxy) OnGeofenceTransition(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGeofenceHardwareCallback, MethodIGeofenceHardwareCallbackOnGeofenceTransition, TransactionIGeofenceHardwareCallbackOnGeofenceTransition)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGeofenceHardwareCallback, MethodIGeofenceHardwareCallbackOnGeofenceTransition)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGeofenceHardwareCallback, MethodIGeofenceHardwareCallbackOnGeofenceTransition, _err)
 	}
@@ -155,7 +155,7 @@ func (p *GeofenceHardwareCallbackProxy) OnGeofenceAdd(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGeofenceHardwareCallback, MethodIGeofenceHardwareCallbackOnGeofenceAdd, TransactionIGeofenceHardwareCallbackOnGeofenceAdd)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGeofenceHardwareCallback, MethodIGeofenceHardwareCallbackOnGeofenceAdd)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGeofenceHardwareCallback, MethodIGeofenceHardwareCallbackOnGeofenceAdd, _err)
 	}
@@ -204,7 +204,7 @@ func (p *GeofenceHardwareCallbackProxy) OnGeofenceRemove(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGeofenceHardwareCallback, MethodIGeofenceHardwareCallbackOnGeofenceRemove, TransactionIGeofenceHardwareCallbackOnGeofenceRemove)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGeofenceHardwareCallback, MethodIGeofenceHardwareCallbackOnGeofenceRemove)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGeofenceHardwareCallback, MethodIGeofenceHardwareCallbackOnGeofenceRemove, _err)
 	}
@@ -253,7 +253,7 @@ func (p *GeofenceHardwareCallbackProxy) OnGeofencePause(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGeofenceHardwareCallback, MethodIGeofenceHardwareCallbackOnGeofencePause, TransactionIGeofenceHardwareCallbackOnGeofencePause)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGeofenceHardwareCallback, MethodIGeofenceHardwareCallbackOnGeofencePause)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGeofenceHardwareCallback, MethodIGeofenceHardwareCallbackOnGeofencePause, _err)
 	}
@@ -302,7 +302,7 @@ func (p *GeofenceHardwareCallbackProxy) OnGeofenceResume(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGeofenceHardwareCallback, MethodIGeofenceHardwareCallbackOnGeofenceResume, TransactionIGeofenceHardwareCallbackOnGeofenceResume)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGeofenceHardwareCallback, MethodIGeofenceHardwareCallbackOnGeofenceResume)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGeofenceHardwareCallback, MethodIGeofenceHardwareCallbackOnGeofenceResume, _err)
 	}

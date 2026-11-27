@@ -98,7 +98,7 @@ func (p *ArtManagerProxy) SnapshotRuntimeProfile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIArtManager, MethodIArtManagerSnapshotRuntimeProfile, TransactionIArtManagerSnapshotRuntimeProfile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIArtManager, MethodIArtManagerSnapshotRuntimeProfile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIArtManager, MethodIArtManagerSnapshotRuntimeProfile, _err)
 	}
@@ -163,7 +163,7 @@ func (p *ArtManagerProxy) IsRuntimeProfilingEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIArtManager, MethodIArtManagerIsRuntimeProfilingEnabled, TransactionIArtManagerIsRuntimeProfilingEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIArtManager, MethodIArtManagerIsRuntimeProfilingEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIArtManager, MethodIArtManagerIsRuntimeProfilingEnabled, _err)
 	}

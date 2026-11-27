@@ -122,7 +122,7 @@ func (p *HealthProxy) RegisterCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHealth, MethodIHealthRegisterCallback, TransactionIHealthRegisterCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHealth, MethodIHealthRegisterCallback, TransactionIHealthRegisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHealth, MethodIHealthRegisterCallback, _err)
 	}
@@ -190,7 +190,7 @@ func (p *HealthProxy) UnregisterCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHealth, MethodIHealthUnregisterCallback, TransactionIHealthUnregisterCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHealth, MethodIHealthUnregisterCallback, TransactionIHealthUnregisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHealth, MethodIHealthUnregisterCallback, _err)
 	}
@@ -234,7 +234,7 @@ func (p *HealthProxy) Update(
 	}()
 	_data.WriteInterfaceToken(DescriptorIHealth)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHealth, MethodIHealthUpdate, TransactionIHealthUpdate)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHealth, MethodIHealthUpdate, TransactionIHealthUpdate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHealth, MethodIHealthUpdate, _err)
 	}
@@ -273,7 +273,7 @@ func (p *HealthProxy) GetChargeCounterUah(
 	}()
 	_data.WriteInterfaceToken(DescriptorIHealth)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetChargeCounterUah, TransactionIHealthGetChargeCounterUah)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetChargeCounterUah, TransactionIHealthGetChargeCounterUah)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHealth, MethodIHealthGetChargeCounterUah, _err)
 	}
@@ -317,7 +317,7 @@ func (p *HealthProxy) GetCurrentNowMicroamps(
 	}()
 	_data.WriteInterfaceToken(DescriptorIHealth)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetCurrentNowMicroamps, TransactionIHealthGetCurrentNowMicroamps)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetCurrentNowMicroamps, TransactionIHealthGetCurrentNowMicroamps)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHealth, MethodIHealthGetCurrentNowMicroamps, _err)
 	}
@@ -361,7 +361,7 @@ func (p *HealthProxy) GetCurrentAverageMicroamps(
 	}()
 	_data.WriteInterfaceToken(DescriptorIHealth)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetCurrentAverageMicroamps, TransactionIHealthGetCurrentAverageMicroamps)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetCurrentAverageMicroamps, TransactionIHealthGetCurrentAverageMicroamps)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHealth, MethodIHealthGetCurrentAverageMicroamps, _err)
 	}
@@ -405,7 +405,7 @@ func (p *HealthProxy) GetCapacity(
 	}()
 	_data.WriteInterfaceToken(DescriptorIHealth)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetCapacity, TransactionIHealthGetCapacity)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetCapacity, TransactionIHealthGetCapacity)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHealth, MethodIHealthGetCapacity, _err)
 	}
@@ -449,7 +449,7 @@ func (p *HealthProxy) GetEnergyCounterNwh(
 	}()
 	_data.WriteInterfaceToken(DescriptorIHealth)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetEnergyCounterNwh, TransactionIHealthGetEnergyCounterNwh)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetEnergyCounterNwh, TransactionIHealthGetEnergyCounterNwh)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHealth, MethodIHealthGetEnergyCounterNwh, _err)
 	}
@@ -493,7 +493,7 @@ func (p *HealthProxy) GetChargeStatus(
 	}()
 	_data.WriteInterfaceToken(DescriptorIHealth)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetChargeStatus, TransactionIHealthGetChargeStatus)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetChargeStatus, TransactionIHealthGetChargeStatus)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHealth, MethodIHealthGetChargeStatus, _err)
 	}
@@ -538,7 +538,7 @@ func (p *HealthProxy) GetStorageInfo(
 	}()
 	_data.WriteInterfaceToken(DescriptorIHealth)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetStorageInfo, TransactionIHealthGetStorageInfo)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetStorageInfo, TransactionIHealthGetStorageInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHealth, MethodIHealthGetStorageInfo, _err)
 	}
@@ -600,7 +600,7 @@ func (p *HealthProxy) GetDiskStats(
 	}()
 	_data.WriteInterfaceToken(DescriptorIHealth)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetDiskStats, TransactionIHealthGetDiskStats)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetDiskStats, TransactionIHealthGetDiskStats)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHealth, MethodIHealthGetDiskStats, _err)
 	}
@@ -662,7 +662,7 @@ func (p *HealthProxy) GetHealthInfo(
 	}()
 	_data.WriteInterfaceToken(DescriptorIHealth)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetHealthInfo, TransactionIHealthGetHealthInfo)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetHealthInfo, TransactionIHealthGetHealthInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHealth, MethodIHealthGetHealthInfo, _err)
 	}
@@ -727,7 +727,7 @@ func (p *HealthProxy) SetChargingPolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHealth, MethodIHealthSetChargingPolicy, TransactionIHealthSetChargingPolicy)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHealth, MethodIHealthSetChargingPolicy, TransactionIHealthSetChargingPolicy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHealth, MethodIHealthSetChargingPolicy, _err)
 	}
@@ -766,7 +766,7 @@ func (p *HealthProxy) GetChargingPolicy(
 	}()
 	_data.WriteInterfaceToken(DescriptorIHealth)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetChargingPolicy, TransactionIHealthGetChargingPolicy)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetChargingPolicy, TransactionIHealthGetChargingPolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHealth, MethodIHealthGetChargingPolicy, _err)
 	}
@@ -811,7 +811,7 @@ func (p *HealthProxy) GetBatteryHealthData(
 	}()
 	_data.WriteInterfaceToken(DescriptorIHealth)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetBatteryHealthData, TransactionIHealthGetBatteryHealthData)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetBatteryHealthData, TransactionIHealthGetBatteryHealthData)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHealth, MethodIHealthGetBatteryHealthData, _err)
 	}
@@ -1009,9 +1009,7 @@ func (s *HealthStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -1029,9 +1027,7 @@ func (s *HealthStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)

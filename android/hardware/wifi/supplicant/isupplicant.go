@@ -114,7 +114,7 @@ func (p *SupplicantProxy) AddP2pInterface(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantAddP2pInterface, TransactionISupplicantAddP2pInterface)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantAddP2pInterface, TransactionISupplicantAddP2pInterface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicant, MethodISupplicantAddP2pInterface, _err)
 	}
@@ -186,7 +186,7 @@ func (p *SupplicantProxy) AddStaInterface(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantAddStaInterface, TransactionISupplicantAddStaInterface)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantAddStaInterface, TransactionISupplicantAddStaInterface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicant, MethodISupplicantAddStaInterface, _err)
 	}
@@ -238,7 +238,7 @@ func (p *SupplicantProxy) GetDebugLevel(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicant)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantGetDebugLevel, TransactionISupplicantGetDebugLevel)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantGetDebugLevel, TransactionISupplicantGetDebugLevel)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicant, MethodISupplicantGetDebugLevel, _err)
 	}
@@ -303,7 +303,7 @@ func (p *SupplicantProxy) GetP2pInterface(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantGetP2pInterface, TransactionISupplicantGetP2pInterface)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantGetP2pInterface, TransactionISupplicantGetP2pInterface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicant, MethodISupplicantGetP2pInterface, _err)
 	}
@@ -375,7 +375,7 @@ func (p *SupplicantProxy) GetStaInterface(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantGetStaInterface, TransactionISupplicantGetStaInterface)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantGetStaInterface, TransactionISupplicantGetStaInterface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicant, MethodISupplicantGetStaInterface, _err)
 	}
@@ -427,7 +427,7 @@ func (p *SupplicantProxy) IsDebugShowKeysEnabled(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicant)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantIsDebugShowKeysEnabled, TransactionISupplicantIsDebugShowKeysEnabled)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantIsDebugShowKeysEnabled, TransactionISupplicantIsDebugShowKeysEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicant, MethodISupplicantIsDebugShowKeysEnabled, _err)
 	}
@@ -471,7 +471,7 @@ func (p *SupplicantProxy) IsDebugShowTimestampEnabled(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicant)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantIsDebugShowTimestampEnabled, TransactionISupplicantIsDebugShowTimestampEnabled)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantIsDebugShowTimestampEnabled, TransactionISupplicantIsDebugShowTimestampEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicant, MethodISupplicantIsDebugShowTimestampEnabled, _err)
 	}
@@ -515,7 +515,7 @@ func (p *SupplicantProxy) ListInterfaces(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicant)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantListInterfaces, TransactionISupplicantListInterfaces)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantListInterfaces, TransactionISupplicantListInterfaces)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicant, MethodISupplicantListInterfaces, _err)
 	}
@@ -601,7 +601,7 @@ func (p *SupplicantProxy) RegisterCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantRegisterCallback, TransactionISupplicantRegisterCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantRegisterCallback, TransactionISupplicantRegisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicant, MethodISupplicantRegisterCallback, _err)
 	}
@@ -667,7 +667,7 @@ func (p *SupplicantProxy) RemoveInterface(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantRemoveInterface, TransactionISupplicantRemoveInterface)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantRemoveInterface, TransactionISupplicantRemoveInterface)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicant, MethodISupplicantRemoveInterface, _err)
 	}
@@ -722,7 +722,7 @@ func (p *SupplicantProxy) SetConcurrencyPriority(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantSetConcurrencyPriority, TransactionISupplicantSetConcurrencyPriority)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantSetConcurrencyPriority, TransactionISupplicantSetConcurrencyPriority)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicant, MethodISupplicantSetConcurrencyPriority, _err)
 	}
@@ -787,7 +787,7 @@ func (p *SupplicantProxy) SetDebugParams(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantSetDebugParams, TransactionISupplicantSetDebugParams)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantSetDebugParams, TransactionISupplicantSetDebugParams)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicant, MethodISupplicantSetDebugParams, _err)
 	}
@@ -826,7 +826,7 @@ func (p *SupplicantProxy) Terminate(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicant)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantTerminate, TransactionISupplicantTerminate)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantTerminate, TransactionISupplicantTerminate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicant, MethodISupplicantTerminate, _err)
 	}
@@ -878,7 +878,7 @@ func (p *SupplicantProxy) RegisterNonStandardCertCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantRegisterNonStandardCertCallback, TransactionISupplicantRegisterNonStandardCertCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantRegisterNonStandardCertCallback, TransactionISupplicantRegisterNonStandardCertCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicant, MethodISupplicantRegisterNonStandardCertCallback, _err)
 	}
@@ -1080,9 +1080,7 @@ func (s *SupplicantStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)

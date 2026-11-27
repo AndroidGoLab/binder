@@ -31,7 +31,11 @@ func (s *ScheduleInfo) MarshalParcel(
 	p.WriteString16(s.ClientId)
 	p.WriteString16(s.ScheduleId)
 	p.WriteInt32(int32(s.TaskType))
-	p.WriteByteArray(s.TaskData)
+	if s.TaskData == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.TaskData)
+	}
 	p.WriteInt32(s.Count)
 	p.WriteInt64(s.StartTimeInEpochSeconds)
 	p.WriteInt64(s.PeriodicInSeconds)

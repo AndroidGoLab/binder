@@ -95,7 +95,7 @@ func (p *RecoverySystemProxy) AllocateSpaceForUpdate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecoverySystem, MethodIRecoverySystemAllocateSpaceForUpdate, TransactionIRecoverySystemAllocateSpaceForUpdate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecoverySystem, MethodIRecoverySystemAllocateSpaceForUpdate)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRecoverySystem, MethodIRecoverySystemAllocateSpaceForUpdate, _err)
 	}
@@ -168,7 +168,7 @@ func (p *RecoverySystemProxy) Uncrypt(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecoverySystem, MethodIRecoverySystemUncrypt, TransactionIRecoverySystemUncrypt)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecoverySystem, MethodIRecoverySystemUncrypt)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRecoverySystem, MethodIRecoverySystemUncrypt, _err)
 	}
@@ -233,7 +233,7 @@ func (p *RecoverySystemProxy) SetupBcb(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecoverySystem, MethodIRecoverySystemSetupBcb, TransactionIRecoverySystemSetupBcb)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecoverySystem, MethodIRecoverySystemSetupBcb)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRecoverySystem, MethodIRecoverySystemSetupBcb, _err)
 	}
@@ -277,7 +277,7 @@ func (p *RecoverySystemProxy) ClearBcb(
 	}()
 	_data.WriteInterfaceToken(DescriptorIRecoverySystem)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecoverySystem, MethodIRecoverySystemClearBcb, TransactionIRecoverySystemClearBcb)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecoverySystem, MethodIRecoverySystemClearBcb)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRecoverySystem, MethodIRecoverySystemClearBcb, _err)
 	}
@@ -337,7 +337,7 @@ func (p *RecoverySystemProxy) RebootRecoveryWithCommand(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecoverySystem, MethodIRecoverySystemRebootRecoveryWithCommand, TransactionIRecoverySystemRebootRecoveryWithCommand)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecoverySystem, MethodIRecoverySystemRebootRecoveryWithCommand)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecoverySystem, MethodIRecoverySystemRebootRecoveryWithCommand, _err)
 	}
@@ -407,7 +407,7 @@ func (p *RecoverySystemProxy) RequestLskf(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecoverySystem, MethodIRecoverySystemRequestLskf, TransactionIRecoverySystemRequestLskf)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecoverySystem, MethodIRecoverySystemRequestLskf)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRecoverySystem, MethodIRecoverySystemRequestLskf, _err)
 	}
@@ -472,7 +472,7 @@ func (p *RecoverySystemProxy) ClearLskf(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecoverySystem, MethodIRecoverySystemClearLskf, TransactionIRecoverySystemClearLskf)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecoverySystem, MethodIRecoverySystemClearLskf)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRecoverySystem, MethodIRecoverySystemClearLskf, _err)
 	}
@@ -532,7 +532,7 @@ func (p *RecoverySystemProxy) IsLskfCaptured(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecoverySystem, MethodIRecoverySystemIsLskfCaptured, TransactionIRecoverySystemIsLskfCaptured)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecoverySystem, MethodIRecoverySystemIsLskfCaptured)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRecoverySystem, MethodIRecoverySystemIsLskfCaptured, _err)
 	}
@@ -597,7 +597,7 @@ func (p *RecoverySystemProxy) RebootWithLskfAssumeSlotSwitch(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecoverySystem, MethodIRecoverySystemRebootWithLskfAssumeSlotSwitch, TransactionIRecoverySystemRebootWithLskfAssumeSlotSwitch)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecoverySystem, MethodIRecoverySystemRebootWithLskfAssumeSlotSwitch)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRecoverySystem, MethodIRecoverySystemRebootWithLskfAssumeSlotSwitch, _err)
 	}
@@ -667,7 +667,7 @@ func (p *RecoverySystemProxy) RebootWithLskf(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecoverySystem, MethodIRecoverySystemRebootWithLskf, TransactionIRecoverySystemRebootWithLskf)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecoverySystem, MethodIRecoverySystemRebootWithLskf)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRecoverySystem, MethodIRecoverySystemRebootWithLskf, _err)
 	}

@@ -51,7 +51,7 @@ func (p *VoiceInteractorRequestProxy) Cancel(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractorRequest)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractorRequest, MethodIVoiceInteractorRequestCancel, TransactionIVoiceInteractorRequestCancel)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractorRequest, MethodIVoiceInteractorRequestCancel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractorRequest, MethodIVoiceInteractorRequestCancel, _err)
 	}

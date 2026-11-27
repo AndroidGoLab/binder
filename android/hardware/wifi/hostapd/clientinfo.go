@@ -23,7 +23,11 @@ func (s *ClientInfo) MarshalParcel(
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteString16(s.IfaceName)
 	p.WriteString16(s.ApIfaceInstance)
-	p.WriteByteArray(s.ClientAddress)
+	if s.ClientAddress == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.ClientAddress)
+	}
 	p.WriteBool(s.IsConnected)
 
 	parcel.WriteParcelableFooter(p, _headerPos)

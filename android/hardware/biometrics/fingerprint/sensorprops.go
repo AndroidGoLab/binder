@@ -31,9 +31,7 @@ func (s *SensorProps) MarshalParcel(
 		return _err
 	}
 	p.WritePaddedByte(byte(s.SensorType))
-	if s.SensorLocations == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.SensorLocations)))
 		for _, _item := range s.SensorLocations {
 			p.WriteInt32(1)

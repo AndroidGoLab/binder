@@ -126,7 +126,7 @@ func (p *NetworkAgentProxy) OnRegistered(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkAgent, MethodINetworkAgentOnRegistered, TransactionINetworkAgentOnRegistered)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgent, MethodINetworkAgentOnRegistered)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgent, MethodINetworkAgentOnRegistered, _err)
 	}
@@ -154,7 +154,7 @@ func (p *NetworkAgentProxy) OnDisconnected(
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkAgent)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkAgent, MethodINetworkAgentOnDisconnected, TransactionINetworkAgentOnDisconnected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgent, MethodINetworkAgentOnDisconnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgent, MethodINetworkAgentOnDisconnected, _err)
 	}
@@ -182,7 +182,7 @@ func (p *NetworkAgentProxy) OnBandwidthUpdateRequested(
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkAgent)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkAgent, MethodINetworkAgentOnBandwidthUpdateRequested, TransactionINetworkAgentOnBandwidthUpdateRequested)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgent, MethodINetworkAgentOnBandwidthUpdateRequested)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgent, MethodINetworkAgentOnBandwidthUpdateRequested, _err)
 	}
@@ -231,7 +231,7 @@ func (p *NetworkAgentProxy) OnValidationStatusChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkAgent, MethodINetworkAgentOnValidationStatusChanged, TransactionINetworkAgentOnValidationStatusChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgent, MethodINetworkAgentOnValidationStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgent, MethodINetworkAgentOnValidationStatusChanged, _err)
 	}
@@ -275,7 +275,7 @@ func (p *NetworkAgentProxy) OnSaveAcceptUnvalidated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkAgent, MethodINetworkAgentOnSaveAcceptUnvalidated, TransactionINetworkAgentOnSaveAcceptUnvalidated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgent, MethodINetworkAgentOnSaveAcceptUnvalidated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgent, MethodINetworkAgentOnSaveAcceptUnvalidated, _err)
 	}
@@ -332,7 +332,7 @@ func (p *NetworkAgentProxy) OnStartNattSocketKeepalive(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkAgent, MethodINetworkAgentOnStartNattSocketKeepalive, TransactionINetworkAgentOnStartNattSocketKeepalive)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgent, MethodINetworkAgentOnStartNattSocketKeepalive)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgent, MethodINetworkAgentOnStartNattSocketKeepalive, _err)
 	}
@@ -389,7 +389,7 @@ func (p *NetworkAgentProxy) OnStartTcpSocketKeepalive(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkAgent, MethodINetworkAgentOnStartTcpSocketKeepalive, TransactionINetworkAgentOnStartTcpSocketKeepalive)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgent, MethodINetworkAgentOnStartTcpSocketKeepalive)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgent, MethodINetworkAgentOnStartTcpSocketKeepalive, _err)
 	}
@@ -433,7 +433,7 @@ func (p *NetworkAgentProxy) OnStopSocketKeepalive(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkAgent, MethodINetworkAgentOnStopSocketKeepalive, TransactionINetworkAgentOnStopSocketKeepalive)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgent, MethodINetworkAgentOnStopSocketKeepalive)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgent, MethodINetworkAgentOnStopSocketKeepalive, _err)
 	}
@@ -466,7 +466,9 @@ func (p *NetworkAgentProxy) OnSignalStrengthThresholdsUpdated(
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if thresholds == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(thresholds)))
 			for _, _item := range thresholds {
 				_data.WriteInt32(_item)
@@ -477,7 +479,9 @@ func (p *NetworkAgentProxy) OnSignalStrengthThresholdsUpdated(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if thresholds == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(thresholds)))
 					for _, _item := range thresholds {
 						_data.WriteInt32(_item)
@@ -487,7 +491,7 @@ func (p *NetworkAgentProxy) OnSignalStrengthThresholdsUpdated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkAgent, MethodINetworkAgentOnSignalStrengthThresholdsUpdated, TransactionINetworkAgentOnSignalStrengthThresholdsUpdated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgent, MethodINetworkAgentOnSignalStrengthThresholdsUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgent, MethodINetworkAgentOnSignalStrengthThresholdsUpdated, _err)
 	}
@@ -515,7 +519,7 @@ func (p *NetworkAgentProxy) OnPreventAutomaticReconnect(
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkAgent)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkAgent, MethodINetworkAgentOnPreventAutomaticReconnect, TransactionINetworkAgentOnPreventAutomaticReconnect)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgent, MethodINetworkAgentOnPreventAutomaticReconnect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgent, MethodINetworkAgentOnPreventAutomaticReconnect, _err)
 	}
@@ -567,7 +571,7 @@ func (p *NetworkAgentProxy) OnAddNattKeepalivePacketFilter(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkAgent, MethodINetworkAgentOnAddNattKeepalivePacketFilter, TransactionINetworkAgentOnAddNattKeepalivePacketFilter)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgent, MethodINetworkAgentOnAddNattKeepalivePacketFilter)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgent, MethodINetworkAgentOnAddNattKeepalivePacketFilter, _err)
 	}
@@ -619,7 +623,7 @@ func (p *NetworkAgentProxy) OnAddTcpKeepalivePacketFilter(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkAgent, MethodINetworkAgentOnAddTcpKeepalivePacketFilter, TransactionINetworkAgentOnAddTcpKeepalivePacketFilter)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgent, MethodINetworkAgentOnAddTcpKeepalivePacketFilter)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgent, MethodINetworkAgentOnAddTcpKeepalivePacketFilter, _err)
 	}
@@ -663,7 +667,7 @@ func (p *NetworkAgentProxy) OnRemoveKeepalivePacketFilter(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkAgent, MethodINetworkAgentOnRemoveKeepalivePacketFilter, TransactionINetworkAgentOnRemoveKeepalivePacketFilter)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgent, MethodINetworkAgentOnRemoveKeepalivePacketFilter)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgent, MethodINetworkAgentOnRemoveKeepalivePacketFilter, _err)
 	}
@@ -715,7 +719,7 @@ func (p *NetworkAgentProxy) OnQosFilterCallbackRegistered(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkAgent, MethodINetworkAgentOnQosFilterCallbackRegistered, TransactionINetworkAgentOnQosFilterCallbackRegistered)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgent, MethodINetworkAgentOnQosFilterCallbackRegistered)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgent, MethodINetworkAgentOnQosFilterCallbackRegistered, _err)
 	}
@@ -759,7 +763,7 @@ func (p *NetworkAgentProxy) OnQosCallbackUnregistered(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkAgent, MethodINetworkAgentOnQosCallbackUnregistered, TransactionINetworkAgentOnQosCallbackUnregistered)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgent, MethodINetworkAgentOnQosCallbackUnregistered)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgent, MethodINetworkAgentOnQosCallbackUnregistered, _err)
 	}
@@ -787,7 +791,7 @@ func (p *NetworkAgentProxy) OnNetworkCreated(
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkAgent)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkAgent, MethodINetworkAgentOnNetworkCreated, TransactionINetworkAgentOnNetworkCreated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgent, MethodINetworkAgentOnNetworkCreated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgent, MethodINetworkAgentOnNetworkCreated, _err)
 	}
@@ -815,7 +819,7 @@ func (p *NetworkAgentProxy) OnNetworkDestroyed(
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkAgent)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkAgent, MethodINetworkAgentOnNetworkDestroyed, TransactionINetworkAgentOnNetworkDestroyed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgent, MethodINetworkAgentOnNetworkDestroyed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgent, MethodINetworkAgentOnNetworkDestroyed, _err)
 	}
@@ -864,7 +868,7 @@ func (p *NetworkAgentProxy) OnDscpPolicyStatusUpdated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkAgent, MethodINetworkAgentOnDscpPolicyStatusUpdated, TransactionINetworkAgentOnDscpPolicyStatusUpdated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgent, MethodINetworkAgentOnDscpPolicyStatusUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgent, MethodINetworkAgentOnDscpPolicyStatusUpdated, _err)
 	}

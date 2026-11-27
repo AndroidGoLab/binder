@@ -35,8 +35,16 @@ func (s *NanInitiateDataPathRequest) MarshalParcel(
 	if _err := s.SecurityConfig.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	p.WriteByteArray(s.AppInfo)
-	p.WriteByteArray(s.ServiceNameOutOfBand)
+	if s.AppInfo == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.AppInfo)
+	}
+	if s.ServiceNameOutOfBand == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.ServiceNameOutOfBand)
+	}
 	p.WritePaddedByte(s.DiscoverySessionId)
 
 	parcel.WriteParcelableFooter(p, _headerPos)

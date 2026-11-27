@@ -201,7 +201,7 @@ func (p *ModuleProxy) SetModuleDebug(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIModule, MethodIModuleSetModuleDebug, TransactionIModuleSetModuleDebug)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleSetModuleDebug, TransactionIModuleSetModuleDebug)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIModule, MethodIModuleSetModuleDebug, _err)
 	}
@@ -244,7 +244,7 @@ func (p *ModuleProxy) GetTelephony(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIModule)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIModule, MethodIModuleGetTelephony, TransactionIModuleGetTelephony)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleGetTelephony, TransactionIModuleGetTelephony)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIModule, MethodIModuleGetTelephony, _err)
 	}
@@ -300,7 +300,7 @@ func (p *ModuleProxy) GetBluetooth(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIModule)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIModule, MethodIModuleGetBluetooth, TransactionIModuleGetBluetooth)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleGetBluetooth, TransactionIModuleGetBluetooth)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIModule, MethodIModuleGetBluetooth, _err)
 	}
@@ -356,7 +356,7 @@ func (p *ModuleProxy) GetBluetoothA2dp(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIModule)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIModule, MethodIModuleGetBluetoothA2dp, TransactionIModuleGetBluetoothA2dp)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleGetBluetoothA2dp, TransactionIModuleGetBluetoothA2dp)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIModule, MethodIModuleGetBluetoothA2dp, _err)
 	}
@@ -412,7 +412,7 @@ func (p *ModuleProxy) GetBluetoothLe(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIModule)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIModule, MethodIModuleGetBluetoothLe, TransactionIModuleGetBluetoothLe)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleGetBluetoothLe, TransactionIModuleGetBluetoothLe)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIModule, MethodIModuleGetBluetoothLe, _err)
 	}
@@ -486,7 +486,7 @@ func (p *ModuleProxy) ConnectExternalDevice(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIModule, MethodIModuleConnectExternalDevice, TransactionIModuleConnectExternalDevice)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleConnectExternalDevice, TransactionIModuleConnectExternalDevice)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIModule, MethodIModuleConnectExternalDevice, _err)
 	}
@@ -551,7 +551,7 @@ func (p *ModuleProxy) DisconnectExternalDevice(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIModule, MethodIModuleDisconnectExternalDevice, TransactionIModuleDisconnectExternalDevice)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleDisconnectExternalDevice, TransactionIModuleDisconnectExternalDevice)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIModule, MethodIModuleDisconnectExternalDevice, _err)
 	}
@@ -590,7 +590,7 @@ func (p *ModuleProxy) GetAudioPatches(
 	}()
 	_data.WriteInterfaceToken(DescriptorIModule)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIModule, MethodIModuleGetAudioPatches, TransactionIModuleGetAudioPatches)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleGetAudioPatches, TransactionIModuleGetAudioPatches)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIModule, MethodIModuleGetAudioPatches, _err)
 	}
@@ -668,7 +668,7 @@ func (p *ModuleProxy) GetAudioPort(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIModule, MethodIModuleGetAudioPort, TransactionIModuleGetAudioPort)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleGetAudioPort, TransactionIModuleGetAudioPort)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIModule, MethodIModuleGetAudioPort, _err)
 	}
@@ -717,7 +717,7 @@ func (p *ModuleProxy) GetAudioPortConfigs(
 	}()
 	_data.WriteInterfaceToken(DescriptorIModule)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIModule, MethodIModuleGetAudioPortConfigs, TransactionIModuleGetAudioPortConfigs)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleGetAudioPortConfigs, TransactionIModuleGetAudioPortConfigs)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIModule, MethodIModuleGetAudioPortConfigs, _err)
 	}
@@ -779,7 +779,7 @@ func (p *ModuleProxy) GetAudioPorts(
 	}()
 	_data.WriteInterfaceToken(DescriptorIModule)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIModule, MethodIModuleGetAudioPorts, TransactionIModuleGetAudioPorts)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleGetAudioPorts, TransactionIModuleGetAudioPorts)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIModule, MethodIModuleGetAudioPorts, _err)
 	}
@@ -841,7 +841,7 @@ func (p *ModuleProxy) GetAudioRoutes(
 	}()
 	_data.WriteInterfaceToken(DescriptorIModule)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIModule, MethodIModuleGetAudioRoutes, TransactionIModuleGetAudioRoutes)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleGetAudioRoutes, TransactionIModuleGetAudioRoutes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIModule, MethodIModuleGetAudioRoutes, _err)
 	}
@@ -919,7 +919,7 @@ func (p *ModuleProxy) GetAudioRoutesForAudioPort(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIModule, MethodIModuleGetAudioRoutesForAudioPort, TransactionIModuleGetAudioRoutesForAudioPort)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleGetAudioRoutesForAudioPort, TransactionIModuleGetAudioRoutesForAudioPort)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIModule, MethodIModuleGetAudioRoutesForAudioPort, _err)
 	}
@@ -1007,7 +1007,7 @@ func (p *ModuleProxy) OpenInputStream(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIModule, MethodIModuleOpenInputStream, TransactionIModuleOpenInputStream)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleOpenInputStream, TransactionIModuleOpenInputStream)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIModule, MethodIModuleOpenInputStream, _err)
 	}
@@ -1087,7 +1087,7 @@ func (p *ModuleProxy) OpenOutputStream(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIModule, MethodIModuleOpenOutputStream, TransactionIModuleOpenOutputStream)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleOpenOutputStream, TransactionIModuleOpenOutputStream)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIModule, MethodIModuleOpenOutputStream, _err)
 	}
@@ -1141,7 +1141,7 @@ func (p *ModuleProxy) GetSupportedPlaybackRateFactors(
 	}()
 	_data.WriteInterfaceToken(DescriptorIModule)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIModule, MethodIModuleGetSupportedPlaybackRateFactors, TransactionIModuleGetSupportedPlaybackRateFactors)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleGetSupportedPlaybackRateFactors, TransactionIModuleGetSupportedPlaybackRateFactors)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIModule, MethodIModuleGetSupportedPlaybackRateFactors, _err)
 	}
@@ -1212,7 +1212,7 @@ func (p *ModuleProxy) SetAudioPatch(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIModule, MethodIModuleSetAudioPatch, TransactionIModuleSetAudioPatch)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleSetAudioPatch, TransactionIModuleSetAudioPatch)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIModule, MethodIModuleSetAudioPatch, _err)
 	}
@@ -1268,7 +1268,9 @@ func (p *ModuleProxy) SetAudioPortConfig(
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIModule, MethodIModuleSetAudioPortConfig)
 	_compiledDescs := []string{
 		"Landroid/media/audio/common/AudioPortConfig;",
+		"Landroid/media/audio/common/AudioPortConfig;",
 	}
+	_sent1 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := requested.MarshalParcel(ctx, _data); _err != nil {
@@ -1276,6 +1278,7 @@ func (p *ModuleProxy) SetAudioPortConfig(
 		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent1 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
@@ -1283,11 +1286,13 @@ func (p *ModuleProxy) SetAudioPortConfig(
 				if _err := requested.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
+			case 1:
+				_sent1 = true
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIModule, MethodIModuleSetAudioPortConfig, TransactionIModuleSetAudioPortConfig)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleSetAudioPortConfig, TransactionIModuleSetAudioPortConfig)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIModule, MethodIModuleSetAudioPortConfig, _err)
 	}
@@ -1316,14 +1321,16 @@ func (p *ModuleProxy) SetAudioPortConfig(
 	if _err != nil {
 		return _result, _err
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*suggested).UnmarshalParcel(_reply); _err != nil {
+	if _sent1 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*suggested).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -1358,7 +1365,7 @@ func (p *ModuleProxy) ResetAudioPatch(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIModule, MethodIModuleResetAudioPatch, TransactionIModuleResetAudioPatch)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleResetAudioPatch, TransactionIModuleResetAudioPatch)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIModule, MethodIModuleResetAudioPatch, _err)
 	}
@@ -1413,7 +1420,7 @@ func (p *ModuleProxy) ResetAudioPortConfig(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIModule, MethodIModuleResetAudioPortConfig, TransactionIModuleResetAudioPortConfig)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleResetAudioPortConfig, TransactionIModuleResetAudioPortConfig)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIModule, MethodIModuleResetAudioPortConfig, _err)
 	}
@@ -1452,7 +1459,7 @@ func (p *ModuleProxy) GetMasterMute(
 	}()
 	_data.WriteInterfaceToken(DescriptorIModule)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIModule, MethodIModuleGetMasterMute, TransactionIModuleGetMasterMute)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleGetMasterMute, TransactionIModuleGetMasterMute)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIModule, MethodIModuleGetMasterMute, _err)
 	}
@@ -1512,7 +1519,7 @@ func (p *ModuleProxy) SetMasterMute(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIModule, MethodIModuleSetMasterMute, TransactionIModuleSetMasterMute)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleSetMasterMute, TransactionIModuleSetMasterMute)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIModule, MethodIModuleSetMasterMute, _err)
 	}
@@ -1551,7 +1558,7 @@ func (p *ModuleProxy) GetMasterVolume(
 	}()
 	_data.WriteInterfaceToken(DescriptorIModule)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIModule, MethodIModuleGetMasterVolume, TransactionIModuleGetMasterVolume)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleGetMasterVolume, TransactionIModuleGetMasterVolume)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIModule, MethodIModuleGetMasterVolume, _err)
 	}
@@ -1611,7 +1618,7 @@ func (p *ModuleProxy) SetMasterVolume(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIModule, MethodIModuleSetMasterVolume, TransactionIModuleSetMasterVolume)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleSetMasterVolume, TransactionIModuleSetMasterVolume)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIModule, MethodIModuleSetMasterVolume, _err)
 	}
@@ -1650,7 +1657,7 @@ func (p *ModuleProxy) GetMicMute(
 	}()
 	_data.WriteInterfaceToken(DescriptorIModule)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIModule, MethodIModuleGetMicMute, TransactionIModuleGetMicMute)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleGetMicMute, TransactionIModuleGetMicMute)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIModule, MethodIModuleGetMicMute, _err)
 	}
@@ -1710,7 +1717,7 @@ func (p *ModuleProxy) SetMicMute(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIModule, MethodIModuleSetMicMute, TransactionIModuleSetMicMute)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleSetMicMute, TransactionIModuleSetMicMute)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIModule, MethodIModuleSetMicMute, _err)
 	}
@@ -1749,7 +1756,7 @@ func (p *ModuleProxy) GetMicrophones(
 	}()
 	_data.WriteInterfaceToken(DescriptorIModule)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIModule, MethodIModuleGetMicrophones, TransactionIModuleGetMicrophones)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleGetMicrophones, TransactionIModuleGetMicrophones)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIModule, MethodIModuleGetMicrophones, _err)
 	}
@@ -1827,7 +1834,7 @@ func (p *ModuleProxy) UpdateAudioMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIModule, MethodIModuleUpdateAudioMode, TransactionIModuleUpdateAudioMode)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleUpdateAudioMode, TransactionIModuleUpdateAudioMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIModule, MethodIModuleUpdateAudioMode, _err)
 	}
@@ -1882,7 +1889,7 @@ func (p *ModuleProxy) UpdateScreenRotation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIModule, MethodIModuleUpdateScreenRotation, TransactionIModuleUpdateScreenRotation)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleUpdateScreenRotation, TransactionIModuleUpdateScreenRotation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIModule, MethodIModuleUpdateScreenRotation, _err)
 	}
@@ -1937,7 +1944,7 @@ func (p *ModuleProxy) UpdateScreenState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIModule, MethodIModuleUpdateScreenState, TransactionIModuleUpdateScreenState)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleUpdateScreenState, TransactionIModuleUpdateScreenState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIModule, MethodIModuleUpdateScreenState, _err)
 	}
@@ -1980,7 +1987,7 @@ func (p *ModuleProxy) GetSoundDose(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIModule)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIModule, MethodIModuleGetSoundDose, TransactionIModuleGetSoundDose)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleGetSoundDose, TransactionIModuleGetSoundDose)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIModule, MethodIModuleGetSoundDose, _err)
 	}
@@ -2032,7 +2039,7 @@ func (p *ModuleProxy) GenerateHwAvSyncId(
 	}()
 	_data.WriteInterfaceToken(DescriptorIModule)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIModule, MethodIModuleGenerateHwAvSyncId, TransactionIModuleGenerateHwAvSyncId)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleGenerateHwAvSyncId, TransactionIModuleGenerateHwAvSyncId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIModule, MethodIModuleGenerateHwAvSyncId, _err)
 	}
@@ -2102,7 +2109,7 @@ func (p *ModuleProxy) GetVendorParameters(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIModule, MethodIModuleGetVendorParameters, TransactionIModuleGetVendorParameters)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleGetVendorParameters, TransactionIModuleGetVendorParameters)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIModule, MethodIModuleGetVendorParameters, _err)
 	}
@@ -2201,7 +2208,7 @@ func (p *ModuleProxy) SetVendorParameters(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIModule, MethodIModuleSetVendorParameters, TransactionIModuleSetVendorParameters)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleSetVendorParameters, TransactionIModuleSetVendorParameters)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIModule, MethodIModuleSetVendorParameters, _err)
 	}
@@ -2269,7 +2276,7 @@ func (p *ModuleProxy) AddDeviceEffect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIModule, MethodIModuleAddDeviceEffect, TransactionIModuleAddDeviceEffect)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleAddDeviceEffect, TransactionIModuleAddDeviceEffect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIModule, MethodIModuleAddDeviceEffect, _err)
 	}
@@ -2342,7 +2349,7 @@ func (p *ModuleProxy) RemoveDeviceEffect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIModule, MethodIModuleRemoveDeviceEffect, TransactionIModuleRemoveDeviceEffect)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleRemoveDeviceEffect, TransactionIModuleRemoveDeviceEffect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIModule, MethodIModuleRemoveDeviceEffect, _err)
 	}
@@ -2402,7 +2409,7 @@ func (p *ModuleProxy) GetMmapPolicyInfos(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIModule, MethodIModuleGetMmapPolicyInfos, TransactionIModuleGetMmapPolicyInfos)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleGetMmapPolicyInfos, TransactionIModuleGetMmapPolicyInfos)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIModule, MethodIModuleGetMmapPolicyInfos, _err)
 	}
@@ -2464,7 +2471,7 @@ func (p *ModuleProxy) SupportsVariableLatency(
 	}()
 	_data.WriteInterfaceToken(DescriptorIModule)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIModule, MethodIModuleSupportsVariableLatency, TransactionIModuleSupportsVariableLatency)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleSupportsVariableLatency, TransactionIModuleSupportsVariableLatency)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIModule, MethodIModuleSupportsVariableLatency, _err)
 	}
@@ -2508,7 +2515,7 @@ func (p *ModuleProxy) GetAAudioMixerBurstCount(
 	}()
 	_data.WriteInterfaceToken(DescriptorIModule)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIModule, MethodIModuleGetAAudioMixerBurstCount, TransactionIModuleGetAAudioMixerBurstCount)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleGetAAudioMixerBurstCount, TransactionIModuleGetAAudioMixerBurstCount)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIModule, MethodIModuleGetAAudioMixerBurstCount, _err)
 	}
@@ -2552,7 +2559,7 @@ func (p *ModuleProxy) GetAAudioHardwareBurstMinUsec(
 	}()
 	_data.WriteInterfaceToken(DescriptorIModule)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIModule, MethodIModuleGetAAudioHardwareBurstMinUsec, TransactionIModuleGetAAudioHardwareBurstMinUsec)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModuleGetAAudioHardwareBurstMinUsec, TransactionIModuleGetAAudioHardwareBurstMinUsec)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIModule, MethodIModuleGetAAudioHardwareBurstMinUsec, _err)
 	}
@@ -2612,7 +2619,7 @@ func (p *ModuleProxy) PrepareToDisconnectExternalDevice(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIModule, MethodIModulePrepareToDisconnectExternalDevice, TransactionIModulePrepareToDisconnectExternalDevice)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIModule, MethodIModulePrepareToDisconnectExternalDevice, TransactionIModulePrepareToDisconnectExternalDevice)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIModule, MethodIModulePrepareToDisconnectExternalDevice, _err)
 	}
@@ -2822,9 +2829,7 @@ func (s *ModuleStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -2859,9 +2864,7 @@ func (s *ModuleStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -2879,9 +2882,7 @@ func (s *ModuleStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -2899,9 +2900,7 @@ func (s *ModuleStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -2923,9 +2922,7 @@ func (s *ModuleStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -3175,9 +3172,7 @@ func (s *ModuleStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -3288,9 +3283,7 @@ func (s *ModuleStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -3418,9 +3411,7 @@ func (s *ModuleStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)

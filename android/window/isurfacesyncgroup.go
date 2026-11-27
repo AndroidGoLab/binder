@@ -83,7 +83,7 @@ func (p *SurfaceSyncGroupProxy) OnAddedToSyncGroup(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceSyncGroup, MethodISurfaceSyncGroupOnAddedToSyncGroup, TransactionISurfaceSyncGroupOnAddedToSyncGroup)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceSyncGroup, MethodISurfaceSyncGroupOnAddedToSyncGroup)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceSyncGroup, MethodISurfaceSyncGroupOnAddedToSyncGroup, _err)
 	}
@@ -161,7 +161,7 @@ func (p *SurfaceSyncGroupProxy) AddToSync(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceSyncGroup, MethodISurfaceSyncGroupAddToSync, TransactionISurfaceSyncGroupAddToSync)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceSyncGroup, MethodISurfaceSyncGroupAddToSync)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceSyncGroup, MethodISurfaceSyncGroupAddToSync, _err)
 	}

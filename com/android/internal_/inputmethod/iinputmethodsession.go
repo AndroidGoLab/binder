@@ -115,7 +115,7 @@ func (p *InputMethodSessionProxy) UpdateExtractedText(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodSession, MethodIInputMethodSessionUpdateExtractedText, TransactionIInputMethodSessionUpdateExtractedText)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodSession, MethodIInputMethodSessionUpdateExtractedText)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodSession, MethodIInputMethodSessionUpdateExtractedText, _err)
 	}
@@ -184,7 +184,7 @@ func (p *InputMethodSessionProxy) UpdateSelection(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodSession, MethodIInputMethodSessionUpdateSelection, TransactionIInputMethodSessionUpdateSelection)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodSession, MethodIInputMethodSessionUpdateSelection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodSession, MethodIInputMethodSessionUpdateSelection, _err)
 	}
@@ -228,7 +228,7 @@ func (p *InputMethodSessionProxy) ViewClicked(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodSession, MethodIInputMethodSessionViewClicked, TransactionIInputMethodSessionViewClicked)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodSession, MethodIInputMethodSessionViewClicked)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodSession, MethodIInputMethodSessionViewClicked, _err)
 	}
@@ -278,7 +278,7 @@ func (p *InputMethodSessionProxy) UpdateCursor(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodSession, MethodIInputMethodSessionUpdateCursor, TransactionIInputMethodSessionUpdateCursor)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodSession, MethodIInputMethodSessionUpdateCursor)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodSession, MethodIInputMethodSessionUpdateCursor, _err)
 	}
@@ -315,7 +315,9 @@ func (p *InputMethodSessionProxy) DisplayCompletions(
 		"[Landroid/view/inputmethod/CompletionInfo;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if completions == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(completions)))
 			for _, _item := range completions {
 				_data.WriteInt32(1)
@@ -329,7 +331,9 @@ func (p *InputMethodSessionProxy) DisplayCompletions(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if completions == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(completions)))
 					for _, _item := range completions {
 						_data.WriteInt32(1)
@@ -342,7 +346,7 @@ func (p *InputMethodSessionProxy) DisplayCompletions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodSession, MethodIInputMethodSessionDisplayCompletions, TransactionIInputMethodSessionDisplayCompletions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodSession, MethodIInputMethodSessionDisplayCompletions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodSession, MethodIInputMethodSessionDisplayCompletions, _err)
 	}
@@ -401,7 +405,7 @@ func (p *InputMethodSessionProxy) AppPrivateCommand(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodSession, MethodIInputMethodSessionAppPrivateCommand, TransactionIInputMethodSessionAppPrivateCommand)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodSession, MethodIInputMethodSessionAppPrivateCommand)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodSession, MethodIInputMethodSessionAppPrivateCommand, _err)
 	}
@@ -429,7 +433,7 @@ func (p *InputMethodSessionProxy) FinishSession(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputMethodSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodSession, MethodIInputMethodSessionFinishSession, TransactionIInputMethodSessionFinishSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodSession, MethodIInputMethodSessionFinishSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodSession, MethodIInputMethodSessionFinishSession, _err)
 	}
@@ -483,7 +487,7 @@ func (p *InputMethodSessionProxy) UpdateCursorAnchorInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodSession, MethodIInputMethodSessionUpdateCursorAnchorInfo, TransactionIInputMethodSessionUpdateCursorAnchorInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodSession, MethodIInputMethodSessionUpdateCursorAnchorInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodSession, MethodIInputMethodSessionUpdateCursorAnchorInfo, _err)
 	}
@@ -511,7 +515,7 @@ func (p *InputMethodSessionProxy) RemoveImeSurface(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputMethodSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodSession, MethodIInputMethodSessionRemoveImeSurface, TransactionIInputMethodSessionRemoveImeSurface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodSession, MethodIInputMethodSessionRemoveImeSurface)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodSession, MethodIInputMethodSessionRemoveImeSurface, _err)
 	}
@@ -539,7 +543,7 @@ func (p *InputMethodSessionProxy) FinishInput(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputMethodSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodSession, MethodIInputMethodSessionFinishInput, TransactionIInputMethodSessionFinishInput)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodSession, MethodIInputMethodSessionFinishInput)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodSession, MethodIInputMethodSessionFinishInput, _err)
 	}
@@ -607,7 +611,7 @@ func (p *InputMethodSessionProxy) InvalidateInput(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodSession, MethodIInputMethodSessionInvalidateInput, TransactionIInputMethodSessionInvalidateInput)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodSession, MethodIInputMethodSessionInvalidateInput)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodSession, MethodIInputMethodSessionInvalidateInput, _err)
 	}

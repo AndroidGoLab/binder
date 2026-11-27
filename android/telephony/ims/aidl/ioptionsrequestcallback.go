@@ -82,7 +82,7 @@ func (p *OptionsRequestCallbackProxy) RespondToCapabilityRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOptionsRequestCallback, MethodIOptionsRequestCallbackRespondToCapabilityRequest, TransactionIOptionsRequestCallbackRespondToCapabilityRequest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOptionsRequestCallback, MethodIOptionsRequestCallbackRespondToCapabilityRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOptionsRequestCallback, MethodIOptionsRequestCallbackRespondToCapabilityRequest, _err)
 	}
@@ -131,7 +131,7 @@ func (p *OptionsRequestCallbackProxy) RespondToCapabilityRequestWithError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOptionsRequestCallback, MethodIOptionsRequestCallbackRespondToCapabilityRequestWithError, TransactionIOptionsRequestCallbackRespondToCapabilityRequestWithError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOptionsRequestCallback, MethodIOptionsRequestCallbackRespondToCapabilityRequestWithError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOptionsRequestCallback, MethodIOptionsRequestCallbackRespondToCapabilityRequestWithError, _err)
 	}

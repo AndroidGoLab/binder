@@ -111,7 +111,7 @@ func (p *VideoProviderProxy) AddVideoCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVideoProvider, MethodIVideoProviderAddVideoCallback, TransactionIVideoProviderAddVideoCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVideoProvider, MethodIVideoProviderAddVideoCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVideoProvider, MethodIVideoProviderAddVideoCallback, _err)
 	}
@@ -163,7 +163,7 @@ func (p *VideoProviderProxy) RemoveVideoCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVideoProvider, MethodIVideoProviderRemoveVideoCallback, TransactionIVideoProviderRemoveVideoCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVideoProvider, MethodIVideoProviderRemoveVideoCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVideoProvider, MethodIVideoProviderRemoveVideoCallback, _err)
 	}
@@ -217,7 +217,7 @@ func (p *VideoProviderProxy) SetCamera(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVideoProvider, MethodIVideoProviderSetCamera, TransactionIVideoProviderSetCamera)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVideoProvider, MethodIVideoProviderSetCamera)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVideoProvider, MethodIVideoProviderSetCamera, _err)
 	}
@@ -267,7 +267,7 @@ func (p *VideoProviderProxy) SetPreviewSurface(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVideoProvider, MethodIVideoProviderSetPreviewSurface, TransactionIVideoProviderSetPreviewSurface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVideoProvider, MethodIVideoProviderSetPreviewSurface)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVideoProvider, MethodIVideoProviderSetPreviewSurface, _err)
 	}
@@ -317,7 +317,7 @@ func (p *VideoProviderProxy) SetDisplaySurface(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVideoProvider, MethodIVideoProviderSetDisplaySurface, TransactionIVideoProviderSetDisplaySurface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVideoProvider, MethodIVideoProviderSetDisplaySurface)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVideoProvider, MethodIVideoProviderSetDisplaySurface, _err)
 	}
@@ -361,7 +361,7 @@ func (p *VideoProviderProxy) SetDeviceOrientation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVideoProvider, MethodIVideoProviderSetDeviceOrientation, TransactionIVideoProviderSetDeviceOrientation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVideoProvider, MethodIVideoProviderSetDeviceOrientation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVideoProvider, MethodIVideoProviderSetDeviceOrientation, _err)
 	}
@@ -405,7 +405,7 @@ func (p *VideoProviderProxy) SetZoom(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVideoProvider, MethodIVideoProviderSetZoom, TransactionIVideoProviderSetZoom)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVideoProvider, MethodIVideoProviderSetZoom)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVideoProvider, MethodIVideoProviderSetZoom, _err)
 	}
@@ -466,7 +466,7 @@ func (p *VideoProviderProxy) SendSessionModifyRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVideoProvider, MethodIVideoProviderSendSessionModifyRequest, TransactionIVideoProviderSendSessionModifyRequest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVideoProvider, MethodIVideoProviderSendSessionModifyRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVideoProvider, MethodIVideoProviderSendSessionModifyRequest, _err)
 	}
@@ -516,7 +516,7 @@ func (p *VideoProviderProxy) SendSessionModifyResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVideoProvider, MethodIVideoProviderSendSessionModifyResponse, TransactionIVideoProviderSendSessionModifyResponse)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVideoProvider, MethodIVideoProviderSendSessionModifyResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVideoProvider, MethodIVideoProviderSendSessionModifyResponse, _err)
 	}
@@ -544,7 +544,7 @@ func (p *VideoProviderProxy) RequestCameraCapabilities(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVideoProvider)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVideoProvider, MethodIVideoProviderRequestCameraCapabilities, TransactionIVideoProviderRequestCameraCapabilities)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVideoProvider, MethodIVideoProviderRequestCameraCapabilities)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVideoProvider, MethodIVideoProviderRequestCameraCapabilities, _err)
 	}
@@ -572,7 +572,7 @@ func (p *VideoProviderProxy) RequestCallDataUsage(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVideoProvider)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVideoProvider, MethodIVideoProviderRequestCallDataUsage, TransactionIVideoProviderRequestCallDataUsage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVideoProvider, MethodIVideoProviderRequestCallDataUsage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVideoProvider, MethodIVideoProviderRequestCallDataUsage, _err)
 	}
@@ -622,7 +622,7 @@ func (p *VideoProviderProxy) SetPauseImage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVideoProvider, MethodIVideoProviderSetPauseImage, TransactionIVideoProviderSetPauseImage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVideoProvider, MethodIVideoProviderSetPauseImage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVideoProvider, MethodIVideoProviderSetPauseImage, _err)
 	}

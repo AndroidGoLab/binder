@@ -100,7 +100,7 @@ func (p *IncidentManagerProxy) ReportIncident(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentManager, MethodIIncidentManagerReportIncident, TransactionIIncidentManagerReportIncident)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentManager, MethodIIncidentManagerReportIncident)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentManager, MethodIIncidentManagerReportIncident, _err)
 	}
@@ -168,7 +168,7 @@ func (p *IncidentManagerProxy) ReportIncidentToStream(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentManager, MethodIIncidentManagerReportIncidentToStream, TransactionIIncidentManagerReportIncidentToStream)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentManager, MethodIIncidentManagerReportIncidentToStream)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentManager, MethodIIncidentManagerReportIncidentToStream, _err)
 	}
@@ -225,7 +225,7 @@ func (p *IncidentManagerProxy) ReportIncidentToDumpstate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentManager, MethodIIncidentManagerReportIncidentToDumpstate, TransactionIIncidentManagerReportIncidentToDumpstate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentManager, MethodIIncidentManagerReportIncidentToDumpstate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentManager, MethodIIncidentManagerReportIncidentToDumpstate, _err)
 	}
@@ -287,7 +287,7 @@ func (p *IncidentManagerProxy) RegisterSection(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentManager, MethodIIncidentManagerRegisterSection, TransactionIIncidentManagerRegisterSection)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentManager, MethodIIncidentManagerRegisterSection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentManager, MethodIIncidentManagerRegisterSection, _err)
 	}
@@ -331,7 +331,7 @@ func (p *IncidentManagerProxy) UnregisterSection(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentManager, MethodIIncidentManagerUnregisterSection, TransactionIIncidentManagerUnregisterSection)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentManager, MethodIIncidentManagerUnregisterSection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentManager, MethodIIncidentManagerUnregisterSection, _err)
 	}
@@ -359,7 +359,7 @@ func (p *IncidentManagerProxy) SystemRunning(
 	}()
 	_data.WriteInterfaceToken(DescriptorIIncidentManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentManager, MethodIIncidentManagerSystemRunning, TransactionIIncidentManagerSystemRunning)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentManager, MethodIIncidentManagerSystemRunning)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentManager, MethodIIncidentManagerSystemRunning, _err)
 	}
@@ -408,7 +408,7 @@ func (p *IncidentManagerProxy) GetIncidentReportList(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentManager, MethodIIncidentManagerGetIncidentReportList, TransactionIIncidentManagerGetIncidentReportList)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentManager, MethodIIncidentManagerGetIncidentReportList)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentManager, MethodIIncidentManagerGetIncidentReportList, _err)
 	}
@@ -491,7 +491,7 @@ func (p *IncidentManagerProxy) GetIncidentReport(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentManager, MethodIIncidentManagerGetIncidentReport, TransactionIIncidentManagerGetIncidentReport)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentManager, MethodIIncidentManagerGetIncidentReport)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentManager, MethodIIncidentManagerGetIncidentReport, _err)
 	}
@@ -566,7 +566,7 @@ func (p *IncidentManagerProxy) DeleteIncidentReports(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentManager, MethodIIncidentManagerDeleteIncidentReports, TransactionIIncidentManagerDeleteIncidentReports)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentManager, MethodIIncidentManagerDeleteIncidentReports)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentManager, MethodIIncidentManagerDeleteIncidentReports, _err)
 	}
@@ -621,7 +621,7 @@ func (p *IncidentManagerProxy) DeleteAllIncidentReports(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentManager, MethodIIncidentManagerDeleteAllIncidentReports, TransactionIIncidentManagerDeleteAllIncidentReports)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentManager, MethodIIncidentManagerDeleteAllIncidentReports)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentManager, MethodIIncidentManagerDeleteAllIncidentReports, _err)
 	}

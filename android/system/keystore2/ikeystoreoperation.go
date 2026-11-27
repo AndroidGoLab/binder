@@ -84,7 +84,7 @@ func (p *KeystoreOperationProxy) UpdateAad(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeystoreOperation, MethodIKeystoreOperationUpdateAad, TransactionIKeystoreOperationUpdateAad)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeystoreOperation, MethodIKeystoreOperationUpdateAad, TransactionIKeystoreOperationUpdateAad)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreOperation, MethodIKeystoreOperationUpdateAad, _err)
 	}
@@ -147,7 +147,7 @@ func (p *KeystoreOperationProxy) Update(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeystoreOperation, MethodIKeystoreOperationUpdate, TransactionIKeystoreOperationUpdate)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeystoreOperation, MethodIKeystoreOperationUpdate, TransactionIKeystoreOperationUpdate)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreOperation, MethodIKeystoreOperationUpdate, _err)
 	}
@@ -212,7 +212,7 @@ func (p *KeystoreOperationProxy) Finish(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeystoreOperation, MethodIKeystoreOperationFinish, TransactionIKeystoreOperationFinish)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeystoreOperation, MethodIKeystoreOperationFinish, TransactionIKeystoreOperationFinish)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreOperation, MethodIKeystoreOperationFinish, _err)
 	}
@@ -256,7 +256,7 @@ func (p *KeystoreOperationProxy) Abort(
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeystoreOperation)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeystoreOperation, MethodIKeystoreOperationAbort, TransactionIKeystoreOperationAbort)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeystoreOperation, MethodIKeystoreOperationAbort, TransactionIKeystoreOperationAbort)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreOperation, MethodIKeystoreOperationAbort, _err)
 	}
@@ -340,7 +340,11 @@ func (s *KeystoreOperationStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionIKeystoreOperationFinish:
 		var _arg_input []byte
@@ -366,7 +370,11 @@ func (s *KeystoreOperationStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionIKeystoreOperationAbort:
 		_err := s.Impl.Abort(ctx)

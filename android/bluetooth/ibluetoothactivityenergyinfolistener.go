@@ -73,7 +73,7 @@ func (p *BluetoothActivityEnergyInfoListenerProxy) OnBluetoothActivityEnergyInfo
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothActivityEnergyInfoListener, MethodIBluetoothActivityEnergyInfoListenerOnBluetoothActivityEnergyInfoAvailable, TransactionIBluetoothActivityEnergyInfoListenerOnBluetoothActivityEnergyInfoAvailable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothActivityEnergyInfoListener, MethodIBluetoothActivityEnergyInfoListenerOnBluetoothActivityEnergyInfoAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothActivityEnergyInfoListener, MethodIBluetoothActivityEnergyInfoListenerOnBluetoothActivityEnergyInfoAvailable, _err)
 	}

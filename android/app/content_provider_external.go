@@ -17,10 +17,10 @@ import (
 // misread. Model that chain, then drop this method for the generated one.
 //
 // The holder is the last value of the reply: ProviderInfo, then the
-// provider binder, the connection binder and two booleans
-// (ContentProviderHolder.writeToParcel). The tail is therefore decoded from
-// the end, anchored on the parcel's object table, and must end exactly at
-// the end of the reply.
+// provider binder, the connection binder and at least two int32s
+// (ContentProviderHolder.writeToParcel; Android 16 QPR1 adds a third). The
+// tail is therefore decoded from the end, anchored on the parcel's object
+// table, and must end at the end of the reply in whole int32s.
 func (p *ActivityManagerProxy) GetContentProviderExternalBinder(
 	ctx context.Context,
 	name string,
@@ -47,7 +47,7 @@ func (p *ActivityManagerProxy) GetContentProviderExternalBinder(
 	}
 	data.WriteString16(tag)
 
-	code, err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityManager, MethodIActivityManagerGetContentProviderExternal, TransactionIActivityManagerGetContentProviderExternal)
+	code, err := p.Remote.ResolveCode(ctx, DescriptorIActivityManager, MethodIActivityManagerGetContentProviderExternal)
 	if err != nil {
 		return nil, fmt.Errorf("resolving %s: %w", op, err)
 	}

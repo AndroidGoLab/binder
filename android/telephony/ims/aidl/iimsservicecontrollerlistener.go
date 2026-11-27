@@ -74,7 +74,7 @@ func (p *ImsServiceControllerListenerProxy) OnUpdateSupportedImsFeatures(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsServiceControllerListener, MethodIImsServiceControllerListenerOnUpdateSupportedImsFeatures, TransactionIImsServiceControllerListenerOnUpdateSupportedImsFeatures)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsServiceControllerListener, MethodIImsServiceControllerListenerOnUpdateSupportedImsFeatures)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsServiceControllerListener, MethodIImsServiceControllerListenerOnUpdateSupportedImsFeatures, _err)
 	}

@@ -54,7 +54,7 @@ func (p *VisualQueryRecognitionStatusListenerProxy) OnStartPerceiving(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVisualQueryRecognitionStatusListener)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVisualQueryRecognitionStatusListener, MethodIVisualQueryRecognitionStatusListenerOnStartPerceiving, TransactionIVisualQueryRecognitionStatusListenerOnStartPerceiving)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVisualQueryRecognitionStatusListener, MethodIVisualQueryRecognitionStatusListenerOnStartPerceiving)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVisualQueryRecognitionStatusListener, MethodIVisualQueryRecognitionStatusListenerOnStartPerceiving, _err)
 	}
@@ -82,7 +82,7 @@ func (p *VisualQueryRecognitionStatusListenerProxy) OnStopPerceiving(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVisualQueryRecognitionStatusListener)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVisualQueryRecognitionStatusListener, MethodIVisualQueryRecognitionStatusListenerOnStopPerceiving, TransactionIVisualQueryRecognitionStatusListenerOnStopPerceiving)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVisualQueryRecognitionStatusListener, MethodIVisualQueryRecognitionStatusListenerOnStopPerceiving)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVisualQueryRecognitionStatusListener, MethodIVisualQueryRecognitionStatusListenerOnStopPerceiving, _err)
 	}

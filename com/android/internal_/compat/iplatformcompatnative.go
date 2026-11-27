@@ -86,7 +86,7 @@ func (p *PlatformCompatNativeProxy) ReportChangeByPackageName(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompatNative, MethodIPlatformCompatNativeReportChangeByPackageName, TransactionIPlatformCompatNativeReportChangeByPackageName)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompatNative, MethodIPlatformCompatNativeReportChangeByPackageName)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompatNative, MethodIPlatformCompatNativeReportChangeByPackageName, _err)
 	}
@@ -146,7 +146,7 @@ func (p *PlatformCompatNativeProxy) ReportChangeByUid(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompatNative, MethodIPlatformCompatNativeReportChangeByUid, TransactionIPlatformCompatNativeReportChangeByUid)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompatNative, MethodIPlatformCompatNativeReportChangeByUid)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompatNative, MethodIPlatformCompatNativeReportChangeByUid, _err)
 	}
@@ -211,7 +211,7 @@ func (p *PlatformCompatNativeProxy) IsChangeEnabledByPackageName(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompatNative, MethodIPlatformCompatNativeIsChangeEnabledByPackageName, TransactionIPlatformCompatNativeIsChangeEnabledByPackageName)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompatNative, MethodIPlatformCompatNativeIsChangeEnabledByPackageName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompatNative, MethodIPlatformCompatNativeIsChangeEnabledByPackageName, _err)
 	}
@@ -276,7 +276,7 @@ func (p *PlatformCompatNativeProxy) IsChangeEnabledByUid(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlatformCompatNative, MethodIPlatformCompatNativeIsChangeEnabledByUid, TransactionIPlatformCompatNativeIsChangeEnabledByUid)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompatNative, MethodIPlatformCompatNativeIsChangeEnabledByUid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompatNative, MethodIPlatformCompatNativeIsChangeEnabledByUid, _err)
 	}

@@ -368,7 +368,7 @@ func (p *BatteryStatsProxy) NoteStartSensor(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteStartSensor, TransactionIBatteryStatsNoteStartSensor)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStartSensor)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteStartSensor, _err)
 	}
@@ -428,7 +428,7 @@ func (p *BatteryStatsProxy) NoteStopSensor(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteStopSensor, TransactionIBatteryStatsNoteStopSensor)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStopSensor)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteStopSensor, _err)
 	}
@@ -483,7 +483,7 @@ func (p *BatteryStatsProxy) NoteStartVideo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteStartVideo, TransactionIBatteryStatsNoteStartVideo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStartVideo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteStartVideo, _err)
 	}
@@ -538,7 +538,7 @@ func (p *BatteryStatsProxy) NoteStopVideo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteStopVideo, TransactionIBatteryStatsNoteStopVideo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStopVideo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteStopVideo, _err)
 	}
@@ -593,7 +593,7 @@ func (p *BatteryStatsProxy) NoteStartAudio(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteStartAudio, TransactionIBatteryStatsNoteStartAudio)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStartAudio)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteStartAudio, _err)
 	}
@@ -637,7 +637,7 @@ func (p *BatteryStatsProxy) NoteStopAudio(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteStopAudio, TransactionIBatteryStatsNoteStopAudio)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStopAudio)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteStopAudio, _err)
 	}
@@ -665,7 +665,7 @@ func (p *BatteryStatsProxy) NoteResetVideo(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteResetVideo, TransactionIBatteryStatsNoteResetVideo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteResetVideo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteResetVideo, _err)
 	}
@@ -704,7 +704,7 @@ func (p *BatteryStatsProxy) NoteResetAudio(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteResetAudio, TransactionIBatteryStatsNoteResetAudio)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteResetAudio)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteResetAudio, _err)
 	}
@@ -748,7 +748,7 @@ func (p *BatteryStatsProxy) NoteFlashlightOn(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteFlashlightOn, TransactionIBatteryStatsNoteFlashlightOn)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteFlashlightOn)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteFlashlightOn, _err)
 	}
@@ -803,7 +803,7 @@ func (p *BatteryStatsProxy) NoteFlashlightOff(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteFlashlightOff, TransactionIBatteryStatsNoteFlashlightOff)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteFlashlightOff)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteFlashlightOff, _err)
 	}
@@ -858,7 +858,7 @@ func (p *BatteryStatsProxy) NoteStartCamera(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteStartCamera, TransactionIBatteryStatsNoteStartCamera)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStartCamera)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteStartCamera, _err)
 	}
@@ -913,7 +913,7 @@ func (p *BatteryStatsProxy) NoteStopCamera(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteStopCamera, TransactionIBatteryStatsNoteStopCamera)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStopCamera)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteStopCamera, _err)
 	}
@@ -952,7 +952,7 @@ func (p *BatteryStatsProxy) NoteResetCamera(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteResetCamera, TransactionIBatteryStatsNoteResetCamera)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteResetCamera)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteResetCamera, _err)
 	}
@@ -991,7 +991,7 @@ func (p *BatteryStatsProxy) NoteResetFlashlight(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteResetFlashlight, TransactionIBatteryStatsNoteResetFlashlight)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteResetFlashlight)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteResetFlashlight, _err)
 	}
@@ -1056,7 +1056,7 @@ func (p *BatteryStatsProxy) NoteWakeupSensorEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteWakeupSensorEvent, TransactionIBatteryStatsNoteWakeupSensorEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWakeupSensorEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWakeupSensorEvent, _err)
 	}
@@ -1100,7 +1100,9 @@ func (p *BatteryStatsProxy) GetBatteryUsageStats(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if queries == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(queries)))
 			for _, _item := range queries {
 				_data.WriteInt32(1)
@@ -1114,7 +1116,9 @@ func (p *BatteryStatsProxy) GetBatteryUsageStats(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if queries == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(queries)))
 					for _, _item := range queries {
 						_data.WriteInt32(1)
@@ -1127,7 +1131,7 @@ func (p *BatteryStatsProxy) GetBatteryUsageStats(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsGetBatteryUsageStats, TransactionIBatteryStatsGetBatteryUsageStats)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsGetBatteryUsageStats)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsGetBatteryUsageStats, _err)
 	}
@@ -1189,7 +1193,7 @@ func (p *BatteryStatsProxy) IsCharging(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsIsCharging, TransactionIBatteryStatsIsCharging)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsIsCharging)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsIsCharging, _err)
 	}
@@ -1233,7 +1237,7 @@ func (p *BatteryStatsProxy) ComputeBatteryTimeRemaining(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsComputeBatteryTimeRemaining, TransactionIBatteryStatsComputeBatteryTimeRemaining)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsComputeBatteryTimeRemaining)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsComputeBatteryTimeRemaining, _err)
 	}
@@ -1277,7 +1281,7 @@ func (p *BatteryStatsProxy) ComputeChargeTimeRemaining(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsComputeChargeTimeRemaining, TransactionIBatteryStatsComputeChargeTimeRemaining)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsComputeChargeTimeRemaining)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsComputeChargeTimeRemaining, _err)
 	}
@@ -1321,7 +1325,7 @@ func (p *BatteryStatsProxy) ComputeBatteryScreenOffRealtimeMs(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsComputeBatteryScreenOffRealtimeMs, TransactionIBatteryStatsComputeBatteryScreenOffRealtimeMs)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsComputeBatteryScreenOffRealtimeMs)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsComputeBatteryScreenOffRealtimeMs, _err)
 	}
@@ -1365,7 +1369,7 @@ func (p *BatteryStatsProxy) GetScreenOffDischargeMah(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsGetScreenOffDischargeMah, TransactionIBatteryStatsGetScreenOffDischargeMah)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsGetScreenOffDischargeMah)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsGetScreenOffDischargeMah, _err)
 	}
@@ -1435,7 +1439,7 @@ func (p *BatteryStatsProxy) NoteEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteEvent, TransactionIBatteryStatsNoteEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteEvent, _err)
 	}
@@ -1495,7 +1499,7 @@ func (p *BatteryStatsProxy) NoteSyncStart(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteSyncStart, TransactionIBatteryStatsNoteSyncStart)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteSyncStart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteSyncStart, _err)
 	}
@@ -1555,7 +1559,7 @@ func (p *BatteryStatsProxy) NoteSyncFinish(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteSyncFinish, TransactionIBatteryStatsNoteSyncFinish)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteSyncFinish)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteSyncFinish, _err)
 	}
@@ -1615,7 +1619,7 @@ func (p *BatteryStatsProxy) NoteJobStart(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteJobStart, TransactionIBatteryStatsNoteJobStart)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteJobStart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteJobStart, _err)
 	}
@@ -1680,7 +1684,7 @@ func (p *BatteryStatsProxy) NoteJobFinish(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteJobFinish, TransactionIBatteryStatsNoteJobFinish)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteJobFinish)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteJobFinish, _err)
 	}
@@ -1760,7 +1764,7 @@ func (p *BatteryStatsProxy) NoteStartWakelock(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteStartWakelock, TransactionIBatteryStatsNoteStartWakelock)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStartWakelock)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteStartWakelock, _err)
 	}
@@ -1835,7 +1839,7 @@ func (p *BatteryStatsProxy) NoteStopWakelock(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteStopWakelock, TransactionIBatteryStatsNoteStopWakelock)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStopWakelock)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteStopWakelock, _err)
 	}
@@ -1921,7 +1925,7 @@ func (p *BatteryStatsProxy) NoteStartWakelockFromSource(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteStartWakelockFromSource, TransactionIBatteryStatsNoteStartWakelockFromSource)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStartWakelockFromSource)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteStartWakelockFromSource, _err)
 	}
@@ -2038,7 +2042,7 @@ func (p *BatteryStatsProxy) NoteChangeWakelockFromSource(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteChangeWakelockFromSource, TransactionIBatteryStatsNoteChangeWakelockFromSource)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteChangeWakelockFromSource)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteChangeWakelockFromSource, _err)
 	}
@@ -2119,7 +2123,7 @@ func (p *BatteryStatsProxy) NoteStopWakelockFromSource(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteStopWakelockFromSource, TransactionIBatteryStatsNoteStopWakelockFromSource)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStopWakelockFromSource)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteStopWakelockFromSource, _err)
 	}
@@ -2184,7 +2188,7 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockStart(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteLongPartialWakelockStart, TransactionIBatteryStatsNoteLongPartialWakelockStart)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteLongPartialWakelockStart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteLongPartialWakelockStart, _err)
 	}
@@ -2255,7 +2259,7 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockStartFromSource(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteLongPartialWakelockStartFromSource, TransactionIBatteryStatsNoteLongPartialWakelockStartFromSource)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteLongPartialWakelockStartFromSource)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteLongPartialWakelockStartFromSource, _err)
 	}
@@ -2320,7 +2324,7 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockFinish(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteLongPartialWakelockFinish, TransactionIBatteryStatsNoteLongPartialWakelockFinish)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteLongPartialWakelockFinish)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteLongPartialWakelockFinish, _err)
 	}
@@ -2391,7 +2395,7 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockFinishFromSource(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteLongPartialWakelockFinishFromSource, TransactionIBatteryStatsNoteLongPartialWakelockFinishFromSource)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteLongPartialWakelockFinishFromSource)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteLongPartialWakelockFinishFromSource, _err)
 	}
@@ -2451,7 +2455,7 @@ func (p *BatteryStatsProxy) NoteVibratorOn(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteVibratorOn, TransactionIBatteryStatsNoteVibratorOn)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteVibratorOn)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteVibratorOn, _err)
 	}
@@ -2506,7 +2510,7 @@ func (p *BatteryStatsProxy) NoteVibratorOff(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteVibratorOff, TransactionIBatteryStatsNoteVibratorOff)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteVibratorOff)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteVibratorOff, _err)
 	}
@@ -2578,7 +2582,7 @@ func (p *BatteryStatsProxy) NoteGpsChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteGpsChanged, TransactionIBatteryStatsNoteGpsChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteGpsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteGpsChanged, _err)
 	}
@@ -2633,7 +2637,7 @@ func (p *BatteryStatsProxy) NoteGpsSignalQuality(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteGpsSignalQuality, TransactionIBatteryStatsNoteGpsSignalQuality)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteGpsSignalQuality)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteGpsSignalQuality, _err)
 	}
@@ -2688,7 +2692,7 @@ func (p *BatteryStatsProxy) NoteScreenState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteScreenState, TransactionIBatteryStatsNoteScreenState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteScreenState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteScreenState, _err)
 	}
@@ -2743,7 +2747,7 @@ func (p *BatteryStatsProxy) NoteScreenBrightness(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteScreenBrightness, TransactionIBatteryStatsNoteScreenBrightness)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteScreenBrightness)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteScreenBrightness, _err)
 	}
@@ -2803,7 +2807,7 @@ func (p *BatteryStatsProxy) NoteUserActivity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteUserActivity, TransactionIBatteryStatsNoteUserActivity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteUserActivity)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteUserActivity, _err)
 	}
@@ -2863,7 +2867,7 @@ func (p *BatteryStatsProxy) NoteWakeUp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteWakeUp, TransactionIBatteryStatsNoteWakeUp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWakeUp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWakeUp, _err)
 	}
@@ -2918,7 +2922,7 @@ func (p *BatteryStatsProxy) NoteInteractive(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteInteractive, TransactionIBatteryStatsNoteInteractive)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteInteractive)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteInteractive, _err)
 	}
@@ -2978,7 +2982,7 @@ func (p *BatteryStatsProxy) NoteConnectivityChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteConnectivityChanged, TransactionIBatteryStatsNoteConnectivityChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteConnectivityChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteConnectivityChanged, _err)
 	}
@@ -3043,7 +3047,7 @@ func (p *BatteryStatsProxy) NoteMobileRadioPowerState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteMobileRadioPowerState, TransactionIBatteryStatsNoteMobileRadioPowerState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteMobileRadioPowerState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteMobileRadioPowerState, _err)
 	}
@@ -3082,7 +3086,7 @@ func (p *BatteryStatsProxy) NotePhoneOn(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneOn, TransactionIBatteryStatsNotePhoneOn)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneOn)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneOn, _err)
 	}
@@ -3121,7 +3125,7 @@ func (p *BatteryStatsProxy) NotePhoneOff(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneOff, TransactionIBatteryStatsNotePhoneOff)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneOff)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneOff, _err)
 	}
@@ -3182,7 +3186,7 @@ func (p *BatteryStatsProxy) NotePhoneSignalStrength(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneSignalStrength, TransactionIBatteryStatsNotePhoneSignalStrength)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneSignalStrength)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneSignalStrength, _err)
 	}
@@ -3257,7 +3261,7 @@ func (p *BatteryStatsProxy) NotePhoneDataConnectionState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneDataConnectionState, TransactionIBatteryStatsNotePhoneDataConnectionState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneDataConnectionState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneDataConnectionState, _err)
 	}
@@ -3312,7 +3316,7 @@ func (p *BatteryStatsProxy) NotePhoneState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneState, TransactionIBatteryStatsNotePhoneState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneState, _err)
 	}
@@ -3351,7 +3355,7 @@ func (p *BatteryStatsProxy) NoteWifiOn(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiOn, TransactionIBatteryStatsNoteWifiOn)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiOn)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiOn, _err)
 	}
@@ -3390,7 +3394,7 @@ func (p *BatteryStatsProxy) NoteWifiOff(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiOff, TransactionIBatteryStatsNoteWifiOff)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiOff)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiOff, _err)
 	}
@@ -3451,7 +3455,7 @@ func (p *BatteryStatsProxy) NoteWifiRunning(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiRunning, TransactionIBatteryStatsNoteWifiRunning)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiRunning)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiRunning, _err)
 	}
@@ -3523,7 +3527,7 @@ func (p *BatteryStatsProxy) NoteWifiRunningChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiRunningChanged, TransactionIBatteryStatsNoteWifiRunningChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiRunningChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiRunningChanged, _err)
 	}
@@ -3584,7 +3588,7 @@ func (p *BatteryStatsProxy) NoteWifiStopped(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiStopped, TransactionIBatteryStatsNoteWifiStopped)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiStopped)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiStopped, _err)
 	}
@@ -3644,7 +3648,7 @@ func (p *BatteryStatsProxy) NoteWifiState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiState, TransactionIBatteryStatsNoteWifiState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiState, _err)
 	}
@@ -3704,7 +3708,7 @@ func (p *BatteryStatsProxy) NoteWifiSupplicantStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiSupplicantStateChanged, TransactionIBatteryStatsNoteWifiSupplicantStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiSupplicantStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiSupplicantStateChanged, _err)
 	}
@@ -3759,7 +3763,7 @@ func (p *BatteryStatsProxy) NoteWifiRssiChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiRssiChanged, TransactionIBatteryStatsNoteWifiRssiChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiRssiChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiRssiChanged, _err)
 	}
@@ -3814,7 +3818,7 @@ func (p *BatteryStatsProxy) NoteFullWifiLockAcquired(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteFullWifiLockAcquired, TransactionIBatteryStatsNoteFullWifiLockAcquired)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteFullWifiLockAcquired)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteFullWifiLockAcquired, _err)
 	}
@@ -3869,7 +3873,7 @@ func (p *BatteryStatsProxy) NoteFullWifiLockReleased(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteFullWifiLockReleased, TransactionIBatteryStatsNoteFullWifiLockReleased)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteFullWifiLockReleased)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteFullWifiLockReleased, _err)
 	}
@@ -3924,7 +3928,7 @@ func (p *BatteryStatsProxy) NoteWifiScanStarted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiScanStarted, TransactionIBatteryStatsNoteWifiScanStarted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiScanStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiScanStarted, _err)
 	}
@@ -3979,7 +3983,7 @@ func (p *BatteryStatsProxy) NoteWifiScanStopped(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiScanStopped, TransactionIBatteryStatsNoteWifiScanStopped)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiScanStopped)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiScanStopped, _err)
 	}
@@ -4034,7 +4038,7 @@ func (p *BatteryStatsProxy) NoteWifiMulticastEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiMulticastEnabled, TransactionIBatteryStatsNoteWifiMulticastEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiMulticastEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiMulticastEnabled, _err)
 	}
@@ -4089,7 +4093,7 @@ func (p *BatteryStatsProxy) NoteWifiMulticastDisabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiMulticastDisabled, TransactionIBatteryStatsNoteWifiMulticastDisabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiMulticastDisabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiMulticastDisabled, _err)
 	}
@@ -4150,7 +4154,7 @@ func (p *BatteryStatsProxy) NoteFullWifiLockAcquiredFromSource(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteFullWifiLockAcquiredFromSource, TransactionIBatteryStatsNoteFullWifiLockAcquiredFromSource)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteFullWifiLockAcquiredFromSource)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteFullWifiLockAcquiredFromSource, _err)
 	}
@@ -4211,7 +4215,7 @@ func (p *BatteryStatsProxy) NoteFullWifiLockReleasedFromSource(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteFullWifiLockReleasedFromSource, TransactionIBatteryStatsNoteFullWifiLockReleasedFromSource)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteFullWifiLockReleasedFromSource)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteFullWifiLockReleasedFromSource, _err)
 	}
@@ -4272,7 +4276,7 @@ func (p *BatteryStatsProxy) NoteWifiScanStartedFromSource(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiScanStartedFromSource, TransactionIBatteryStatsNoteWifiScanStartedFromSource)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiScanStartedFromSource)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiScanStartedFromSource, _err)
 	}
@@ -4333,7 +4337,7 @@ func (p *BatteryStatsProxy) NoteWifiScanStoppedFromSource(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiScanStoppedFromSource, TransactionIBatteryStatsNoteWifiScanStoppedFromSource)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiScanStoppedFromSource)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiScanStoppedFromSource, _err)
 	}
@@ -4399,7 +4403,7 @@ func (p *BatteryStatsProxy) NoteWifiBatchedScanStartedFromSource(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiBatchedScanStartedFromSource, TransactionIBatteryStatsNoteWifiBatchedScanStartedFromSource)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiBatchedScanStartedFromSource)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiBatchedScanStartedFromSource, _err)
 	}
@@ -4460,7 +4464,7 @@ func (p *BatteryStatsProxy) NoteWifiBatchedScanStoppedFromSource(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiBatchedScanStoppedFromSource, TransactionIBatteryStatsNoteWifiBatchedScanStoppedFromSource)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiBatchedScanStoppedFromSource)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiBatchedScanStoppedFromSource, _err)
 	}
@@ -4525,7 +4529,7 @@ func (p *BatteryStatsProxy) NoteWifiRadioPowerState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiRadioPowerState, TransactionIBatteryStatsNoteWifiRadioPowerState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiRadioPowerState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiRadioPowerState, _err)
 	}
@@ -4572,7 +4576,9 @@ func (p *BatteryStatsProxy) NoteNetworkInterfaceForTransports(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(iface)
-		{
+		if transportTypes == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(transportTypes)))
 			for _, _item := range transportTypes {
 				_data.WriteInt32(_item)
@@ -4585,7 +4591,9 @@ func (p *BatteryStatsProxy) NoteNetworkInterfaceForTransports(
 			case 0:
 				_data.WriteString16(iface)
 			case 1:
-				{
+				if transportTypes == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(transportTypes)))
 					for _, _item := range transportTypes {
 						_data.WriteInt32(_item)
@@ -4595,7 +4603,7 @@ func (p *BatteryStatsProxy) NoteNetworkInterfaceForTransports(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteNetworkInterfaceForTransports, TransactionIBatteryStatsNoteNetworkInterfaceForTransports)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteNetworkInterfaceForTransports)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteNetworkInterfaceForTransports, _err)
 	}
@@ -4634,7 +4642,7 @@ func (p *BatteryStatsProxy) NoteNetworkStatsEnabled(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteNetworkStatsEnabled, TransactionIBatteryStatsNoteNetworkStatsEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteNetworkStatsEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteNetworkStatsEnabled, _err)
 	}
@@ -4699,7 +4707,7 @@ func (p *BatteryStatsProxy) NoteDeviceIdleMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteDeviceIdleMode, TransactionIBatteryStatsNoteDeviceIdleMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteDeviceIdleMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteDeviceIdleMode, _err)
 	}
@@ -4794,7 +4802,7 @@ func (p *BatteryStatsProxy) SetBatteryState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsSetBatteryState, TransactionIBatteryStatsSetBatteryState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsSetBatteryState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsSetBatteryState, _err)
 	}
@@ -4833,7 +4841,7 @@ func (p *BatteryStatsProxy) GetAwakeTimeBattery(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsGetAwakeTimeBattery, TransactionIBatteryStatsGetAwakeTimeBattery)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsGetAwakeTimeBattery)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsGetAwakeTimeBattery, _err)
 	}
@@ -4877,7 +4885,7 @@ func (p *BatteryStatsProxy) GetAwakeTimePlugged(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsGetAwakeTimePlugged, TransactionIBatteryStatsGetAwakeTimePlugged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsGetAwakeTimePlugged)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsGetAwakeTimePlugged, _err)
 	}
@@ -4948,7 +4956,7 @@ func (p *BatteryStatsProxy) NoteBleScanStarted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteBleScanStarted, TransactionIBatteryStatsNoteBleScanStarted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteBleScanStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteBleScanStarted, _err)
 	}
@@ -5014,7 +5022,7 @@ func (p *BatteryStatsProxy) NoteBleScanStopped(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteBleScanStopped, TransactionIBatteryStatsNoteBleScanStopped)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteBleScanStopped)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteBleScanStopped, _err)
 	}
@@ -5053,7 +5061,7 @@ func (p *BatteryStatsProxy) NoteBleScanReset(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteBleScanReset, TransactionIBatteryStatsNoteBleScanReset)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteBleScanReset)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteBleScanReset, _err)
 	}
@@ -5119,7 +5127,7 @@ func (p *BatteryStatsProxy) NoteBleScanResults(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteBleScanResults, TransactionIBatteryStatsNoteBleScanResults)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteBleScanResults)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteBleScanResults, _err)
 	}
@@ -5158,7 +5166,7 @@ func (p *BatteryStatsProxy) GetCellularBatteryStats(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsGetCellularBatteryStats, TransactionIBatteryStatsGetCellularBatteryStats)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsGetCellularBatteryStats)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsGetCellularBatteryStats, _err)
 	}
@@ -5207,7 +5215,7 @@ func (p *BatteryStatsProxy) GetWifiBatteryStats(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsGetWifiBatteryStats, TransactionIBatteryStatsGetWifiBatteryStats)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsGetWifiBatteryStats)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsGetWifiBatteryStats, _err)
 	}
@@ -5256,7 +5264,7 @@ func (p *BatteryStatsProxy) GetGpsBatteryStats(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsGetGpsBatteryStats, TransactionIBatteryStatsGetGpsBatteryStats)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsGetGpsBatteryStats)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsGetGpsBatteryStats, _err)
 	}
@@ -5305,7 +5313,7 @@ func (p *BatteryStatsProxy) GetWakeLockStats(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsGetWakeLockStats, TransactionIBatteryStatsGetWakeLockStats)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsGetWakeLockStats)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsGetWakeLockStats, _err)
 	}
@@ -5354,7 +5362,7 @@ func (p *BatteryStatsProxy) GetBluetoothBatteryStats(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsGetBluetoothBatteryStats, TransactionIBatteryStatsGetBluetoothBatteryStats)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsGetBluetoothBatteryStats)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsGetBluetoothBatteryStats, _err)
 	}
@@ -5419,7 +5427,7 @@ func (p *BatteryStatsProxy) TakeUidSnapshot(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsTakeUidSnapshot, TransactionIBatteryStatsTakeUidSnapshot)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsTakeUidSnapshot)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsTakeUidSnapshot, _err)
 	}
@@ -5473,7 +5481,9 @@ func (p *BatteryStatsProxy) TakeUidSnapshots(
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if uid == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(uid)))
 			for _, _item := range uid {
 				_data.WriteInt32(_item)
@@ -5484,7 +5494,9 @@ func (p *BatteryStatsProxy) TakeUidSnapshots(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if uid == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(uid)))
 					for _, _item := range uid {
 						_data.WriteInt32(_item)
@@ -5494,7 +5506,7 @@ func (p *BatteryStatsProxy) TakeUidSnapshots(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsTakeUidSnapshots, TransactionIBatteryStatsTakeUidSnapshots)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsTakeUidSnapshots)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsTakeUidSnapshots, _err)
 	}
@@ -5578,7 +5590,7 @@ func (p *BatteryStatsProxy) NoteBluetoothControllerActivity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteBluetoothControllerActivity, TransactionIBatteryStatsNoteBluetoothControllerActivity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteBluetoothControllerActivity)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteBluetoothControllerActivity, _err)
 	}
@@ -5628,7 +5640,7 @@ func (p *BatteryStatsProxy) NoteModemControllerActivity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteModemControllerActivity, TransactionIBatteryStatsNoteModemControllerActivity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteModemControllerActivity)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteModemControllerActivity, _err)
 	}
@@ -5678,7 +5690,7 @@ func (p *BatteryStatsProxy) NoteWifiControllerActivity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiControllerActivity, TransactionIBatteryStatsNoteWifiControllerActivity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiControllerActivity)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiControllerActivity, _err)
 	}
@@ -5722,7 +5734,7 @@ func (p *BatteryStatsProxy) SetChargingStateUpdateDelayMillis(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsSetChargingStateUpdateDelayMillis, TransactionIBatteryStatsSetChargingStateUpdateDelayMillis)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsSetChargingStateUpdateDelayMillis)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsSetChargingStateUpdateDelayMillis, _err)
 	}
@@ -5787,7 +5799,7 @@ func (p *BatteryStatsProxy) SetChargerAcOnline(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsSetChargerAcOnline, TransactionIBatteryStatsSetChargerAcOnline)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsSetChargerAcOnline)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsSetChargerAcOnline, _err)
 	}
@@ -5847,7 +5859,7 @@ func (p *BatteryStatsProxy) SetBatteryLevel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsSetBatteryLevel, TransactionIBatteryStatsSetBatteryLevel)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsSetBatteryLevel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsSetBatteryLevel, _err)
 	}
@@ -5902,7 +5914,7 @@ func (p *BatteryStatsProxy) UnplugBattery(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsUnplugBattery, TransactionIBatteryStatsUnplugBattery)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsUnplugBattery)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsUnplugBattery, _err)
 	}
@@ -5957,7 +5969,7 @@ func (p *BatteryStatsProxy) ResetBattery(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsResetBattery, TransactionIBatteryStatsResetBattery)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsResetBattery)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsResetBattery, _err)
 	}
@@ -5996,7 +6008,7 @@ func (p *BatteryStatsProxy) SuspendBatteryInput(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBatteryStats, MethodIBatteryStatsSuspendBatteryInput, TransactionIBatteryStatsSuspendBatteryInput)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsSuspendBatteryInput)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsSuspendBatteryInput, _err)
 	}

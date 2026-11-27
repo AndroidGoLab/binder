@@ -22,17 +22,13 @@ func (s *ExposureParameters) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.AnalogGain == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.AnalogGain)))
 		for _, _item := range s.AnalogGain {
 			p.WriteFloat32(_item)
 		}
 	}
-	if s.DigitalGain == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.DigitalGain)))
 		for _, _item := range s.DigitalGain {
 			p.WriteFloat32(_item)

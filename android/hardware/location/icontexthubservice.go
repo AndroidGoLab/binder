@@ -127,7 +127,7 @@ func (p *ContextHubServiceProxy) RegisterCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHubService, MethodIContextHubServiceRegisterCallback, TransactionIContextHubServiceRegisterCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContextHubService, MethodIContextHubServiceRegisterCallback)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHubService, MethodIContextHubServiceRegisterCallback, _err)
 	}
@@ -176,7 +176,7 @@ func (p *ContextHubServiceProxy) GetContextHubHandles(
 	}()
 	_data.WriteInterfaceToken(DescriptorIContextHubService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHubService, MethodIContextHubServiceGetContextHubHandles, TransactionIContextHubServiceGetContextHubHandles)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContextHubService, MethodIContextHubServiceGetContextHubHandles)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHubService, MethodIContextHubServiceGetContextHubHandles, _err)
 	}
@@ -249,7 +249,7 @@ func (p *ContextHubServiceProxy) GetContextHubInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHubService, MethodIContextHubServiceGetContextHubInfo, TransactionIContextHubServiceGetContextHubInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContextHubService, MethodIContextHubServiceGetContextHubInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHubService, MethodIContextHubServiceGetContextHubInfo, _err)
 	}
@@ -325,7 +325,7 @@ func (p *ContextHubServiceProxy) LoadNanoApp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHubService, MethodIContextHubServiceLoadNanoApp, TransactionIContextHubServiceLoadNanoApp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContextHubService, MethodIContextHubServiceLoadNanoApp)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHubService, MethodIContextHubServiceLoadNanoApp, _err)
 	}
@@ -385,7 +385,7 @@ func (p *ContextHubServiceProxy) UnloadNanoApp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHubService, MethodIContextHubServiceUnloadNanoApp, TransactionIContextHubServiceUnloadNanoApp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContextHubService, MethodIContextHubServiceUnloadNanoApp)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHubService, MethodIContextHubServiceUnloadNanoApp, _err)
 	}
@@ -445,7 +445,7 @@ func (p *ContextHubServiceProxy) GetNanoAppInstanceInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHubService, MethodIContextHubServiceGetNanoAppInstanceInfo, TransactionIContextHubServiceGetNanoAppInstanceInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContextHubService, MethodIContextHubServiceGetNanoAppInstanceInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHubService, MethodIContextHubServiceGetNanoAppInstanceInfo, _err)
 	}
@@ -521,7 +521,7 @@ func (p *ContextHubServiceProxy) FindNanoAppOnHub(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHubService, MethodIContextHubServiceFindNanoAppOnHub, TransactionIContextHubServiceFindNanoAppOnHub)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContextHubService, MethodIContextHubServiceFindNanoAppOnHub)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHubService, MethodIContextHubServiceFindNanoAppOnHub, _err)
 	}
@@ -610,7 +610,7 @@ func (p *ContextHubServiceProxy) SendMessage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHubService, MethodIContextHubServiceSendMessage, TransactionIContextHubServiceSendMessage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContextHubService, MethodIContextHubServiceSendMessage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHubService, MethodIContextHubServiceSendMessage, _err)
 	}
@@ -693,7 +693,7 @@ func (p *ContextHubServiceProxy) CreateClient(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHubService, MethodIContextHubServiceCreateClient, TransactionIContextHubServiceCreateClient)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContextHubService, MethodIContextHubServiceCreateClient)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHubService, MethodIContextHubServiceCreateClient, _err)
 	}
@@ -786,7 +786,7 @@ func (p *ContextHubServiceProxy) CreatePendingIntentClient(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHubService, MethodIContextHubServiceCreatePendingIntentClient, TransactionIContextHubServiceCreatePendingIntentClient)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContextHubService, MethodIContextHubServiceCreatePendingIntentClient)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHubService, MethodIContextHubServiceCreatePendingIntentClient, _err)
 	}
@@ -838,7 +838,7 @@ func (p *ContextHubServiceProxy) GetContextHubs(
 	}()
 	_data.WriteInterfaceToken(DescriptorIContextHubService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHubService, MethodIContextHubServiceGetContextHubs, TransactionIContextHubServiceGetContextHubs)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContextHubService, MethodIContextHubServiceGetContextHubs)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHubService, MethodIContextHubServiceGetContextHubs, _err)
 	}
@@ -940,7 +940,7 @@ func (p *ContextHubServiceProxy) LoadNanoAppOnHub(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHubService, MethodIContextHubServiceLoadNanoAppOnHub, TransactionIContextHubServiceLoadNanoAppOnHub)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContextHubService, MethodIContextHubServiceLoadNanoAppOnHub)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHubService, MethodIContextHubServiceLoadNanoAppOnHub, _err)
 	}
@@ -1018,7 +1018,7 @@ func (p *ContextHubServiceProxy) UnloadNanoAppFromHub(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHubService, MethodIContextHubServiceUnloadNanoAppFromHub, TransactionIContextHubServiceUnloadNanoAppFromHub)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContextHubService, MethodIContextHubServiceUnloadNanoAppFromHub)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHubService, MethodIContextHubServiceUnloadNanoAppFromHub, _err)
 	}
@@ -1096,7 +1096,7 @@ func (p *ContextHubServiceProxy) EnableNanoApp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHubService, MethodIContextHubServiceEnableNanoApp, TransactionIContextHubServiceEnableNanoApp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContextHubService, MethodIContextHubServiceEnableNanoApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHubService, MethodIContextHubServiceEnableNanoApp, _err)
 	}
@@ -1174,7 +1174,7 @@ func (p *ContextHubServiceProxy) DisableNanoApp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHubService, MethodIContextHubServiceDisableNanoApp, TransactionIContextHubServiceDisableNanoApp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContextHubService, MethodIContextHubServiceDisableNanoApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHubService, MethodIContextHubServiceDisableNanoApp, _err)
 	}
@@ -1247,7 +1247,7 @@ func (p *ContextHubServiceProxy) QueryNanoApps(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHubService, MethodIContextHubServiceQueryNanoApps, TransactionIContextHubServiceQueryNanoApps)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContextHubService, MethodIContextHubServiceQueryNanoApps)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHubService, MethodIContextHubServiceQueryNanoApps, _err)
 	}
@@ -1313,7 +1313,7 @@ func (p *ContextHubServiceProxy) GetPreloadedNanoAppIds(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHubService, MethodIContextHubServiceGetPreloadedNanoAppIds, TransactionIContextHubServiceGetPreloadedNanoAppIds)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContextHubService, MethodIContextHubServiceGetPreloadedNanoAppIds)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHubService, MethodIContextHubServiceGetPreloadedNanoAppIds, _err)
 	}
@@ -1386,7 +1386,7 @@ func (p *ContextHubServiceProxy) SetTestMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHubService, MethodIContextHubServiceSetTestMode, TransactionIContextHubServiceSetTestMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContextHubService, MethodIContextHubServiceSetTestMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHubService, MethodIContextHubServiceSetTestMode, _err)
 	}

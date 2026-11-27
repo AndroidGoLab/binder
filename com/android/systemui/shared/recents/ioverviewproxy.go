@@ -120,7 +120,7 @@ func (p *OverviewProxyProxy) OnActiveNavBarRegionChanges(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOverviewProxy, MethodIOverviewProxyOnActiveNavBarRegionChanges, TransactionIOverviewProxyOnActiveNavBarRegionChanges)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnActiveNavBarRegionChanges)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOverviewProxy, MethodIOverviewProxyOnActiveNavBarRegionChanges, _err)
 	}
@@ -174,7 +174,7 @@ func (p *OverviewProxyProxy) OnInitialize(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOverviewProxy, MethodIOverviewProxyOnInitialize, TransactionIOverviewProxyOnInitialize)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnInitialize)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOverviewProxy, MethodIOverviewProxyOnInitialize, _err)
 	}
@@ -202,7 +202,7 @@ func (p *OverviewProxyProxy) OnOverviewToggle(
 	}()
 	_data.WriteInterfaceToken(DescriptorIOverviewProxy)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOverviewProxy, MethodIOverviewProxyOnOverviewToggle, TransactionIOverviewProxyOnOverviewToggle)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnOverviewToggle)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOverviewProxy, MethodIOverviewProxyOnOverviewToggle, _err)
 	}
@@ -246,7 +246,7 @@ func (p *OverviewProxyProxy) OnOverviewShown(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOverviewProxy, MethodIOverviewProxyOnOverviewShown, TransactionIOverviewProxyOnOverviewShown)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnOverviewShown)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOverviewProxy, MethodIOverviewProxyOnOverviewShown, _err)
 	}
@@ -295,7 +295,7 @@ func (p *OverviewProxyProxy) OnOverviewHidden(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOverviewProxy, MethodIOverviewProxyOnOverviewHidden, TransactionIOverviewProxyOnOverviewHidden)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnOverviewHidden)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOverviewProxy, MethodIOverviewProxyOnOverviewHidden, _err)
 	}
@@ -344,7 +344,7 @@ func (p *OverviewProxyProxy) OnAssistantAvailable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOverviewProxy, MethodIOverviewProxyOnAssistantAvailable, TransactionIOverviewProxyOnAssistantAvailable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnAssistantAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOverviewProxy, MethodIOverviewProxyOnAssistantAvailable, _err)
 	}
@@ -388,7 +388,7 @@ func (p *OverviewProxyProxy) OnAssistantVisibilityChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOverviewProxy, MethodIOverviewProxyOnAssistantVisibilityChanged, TransactionIOverviewProxyOnAssistantVisibilityChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnAssistantVisibilityChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOverviewProxy, MethodIOverviewProxyOnAssistantVisibilityChanged, _err)
 	}
@@ -432,7 +432,7 @@ func (p *OverviewProxyProxy) OnAssistantOverrideInvoked(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOverviewProxy, MethodIOverviewProxyOnAssistantOverrideInvoked, TransactionIOverviewProxyOnAssistantOverrideInvoked)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnAssistantOverrideInvoked)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOverviewProxy, MethodIOverviewProxyOnAssistantOverrideInvoked, _err)
 	}
@@ -476,7 +476,7 @@ func (p *OverviewProxyProxy) OnSystemUiStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOverviewProxy, MethodIOverviewProxyOnSystemUiStateChanged, TransactionIOverviewProxyOnSystemUiStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnSystemUiStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOverviewProxy, MethodIOverviewProxyOnSystemUiStateChanged, _err)
 	}
@@ -525,7 +525,7 @@ func (p *OverviewProxyProxy) OnRotationProposal(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOverviewProxy, MethodIOverviewProxyOnRotationProposal, TransactionIOverviewProxyOnRotationProposal)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnRotationProposal)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOverviewProxy, MethodIOverviewProxyOnRotationProposal, _err)
 	}
@@ -584,7 +584,7 @@ func (p *OverviewProxyProxy) Disable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOverviewProxy, MethodIOverviewProxyDisable, TransactionIOverviewProxyDisable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverviewProxy, MethodIOverviewProxyDisable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOverviewProxy, MethodIOverviewProxyDisable, _err)
 	}
@@ -633,7 +633,7 @@ func (p *OverviewProxyProxy) OnSystemBarAttributesChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOverviewProxy, MethodIOverviewProxyOnSystemBarAttributesChanged, TransactionIOverviewProxyOnSystemBarAttributesChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnSystemBarAttributesChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOverviewProxy, MethodIOverviewProxyOnSystemBarAttributesChanged, _err)
 	}
@@ -677,7 +677,7 @@ func (p *OverviewProxyProxy) OnNavButtonsDarkIntensityChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOverviewProxy, MethodIOverviewProxyOnNavButtonsDarkIntensityChanged, TransactionIOverviewProxyOnNavButtonsDarkIntensityChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnNavButtonsDarkIntensityChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOverviewProxy, MethodIOverviewProxyOnNavButtonsDarkIntensityChanged, _err)
 	}
@@ -726,7 +726,7 @@ func (p *OverviewProxyProxy) OnNavigationBarLumaSamplingEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOverviewProxy, MethodIOverviewProxyOnNavigationBarLumaSamplingEnabled, TransactionIOverviewProxyOnNavigationBarLumaSamplingEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnNavigationBarLumaSamplingEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOverviewProxy, MethodIOverviewProxyOnNavigationBarLumaSamplingEnabled, _err)
 	}
@@ -770,7 +770,7 @@ func (p *OverviewProxyProxy) EnterStageSplitFromRunningApp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOverviewProxy, MethodIOverviewProxyEnterStageSplitFromRunningApp, TransactionIOverviewProxyEnterStageSplitFromRunningApp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverviewProxy, MethodIOverviewProxyEnterStageSplitFromRunningApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOverviewProxy, MethodIOverviewProxyEnterStageSplitFromRunningApp, _err)
 	}
@@ -798,7 +798,7 @@ func (p *OverviewProxyProxy) OnTaskbarToggled(
 	}()
 	_data.WriteInterfaceToken(DescriptorIOverviewProxy)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOverviewProxy, MethodIOverviewProxyOnTaskbarToggled, TransactionIOverviewProxyOnTaskbarToggled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnTaskbarToggled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOverviewProxy, MethodIOverviewProxyOnTaskbarToggled, _err)
 	}

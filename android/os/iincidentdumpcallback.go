@@ -67,7 +67,7 @@ func (p *IncidentDumpCallbackProxy) OnDumpSection(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentDumpCallback, MethodIIncidentDumpCallbackOnDumpSection, TransactionIIncidentDumpCallbackOnDumpSection)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentDumpCallback, MethodIIncidentDumpCallbackOnDumpSection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentDumpCallback, MethodIIncidentDumpCallbackOnDumpSection, _err)
 	}

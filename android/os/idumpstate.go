@@ -90,7 +90,7 @@ func (p *DumpstateProxy) PreDumpUiData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDumpstate, MethodIDumpstatePreDumpUiData, TransactionIDumpstatePreDumpUiData)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDumpstate, MethodIDumpstatePreDumpUiData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDumpstate, MethodIDumpstatePreDumpUiData, _err)
 	}
@@ -187,7 +187,7 @@ func (p *DumpstateProxy) StartBugreport(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDumpstate, MethodIDumpstateStartBugreport, TransactionIDumpstateStartBugreport)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDumpstate, MethodIDumpstateStartBugreport)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDumpstate, MethodIDumpstateStartBugreport, _err)
 	}
@@ -251,7 +251,7 @@ func (p *DumpstateProxy) CancelBugreport(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDumpstate, MethodIDumpstateCancelBugreport, TransactionIDumpstateCancelBugreport)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDumpstate, MethodIDumpstateCancelBugreport)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDumpstate, MethodIDumpstateCancelBugreport, _err)
 	}
@@ -342,7 +342,7 @@ func (p *DumpstateProxy) RetrieveBugreport(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDumpstate, MethodIDumpstateRetrieveBugreport, TransactionIDumpstateRetrieveBugreport)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDumpstate, MethodIDumpstateRetrieveBugreport)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDumpstate, MethodIDumpstateRetrieveBugreport, _err)
 	}

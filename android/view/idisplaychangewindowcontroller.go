@@ -102,7 +102,7 @@ func (p *DisplayChangeWindowControllerProxy) OnDisplayChange(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayChangeWindowController, MethodIDisplayChangeWindowControllerOnDisplayChange, TransactionIDisplayChangeWindowControllerOnDisplayChange)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayChangeWindowController, MethodIDisplayChangeWindowControllerOnDisplayChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayChangeWindowController, MethodIDisplayChangeWindowControllerOnDisplayChange, _err)
 	}

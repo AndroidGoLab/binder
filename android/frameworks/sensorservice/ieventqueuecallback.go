@@ -74,7 +74,7 @@ func (p *EventQueueCallbackProxy) OnEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEventQueueCallback, MethodIEventQueueCallbackOnEvent, TransactionIEventQueueCallbackOnEvent)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEventQueueCallback, MethodIEventQueueCallbackOnEvent, TransactionIEventQueueCallbackOnEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEventQueueCallback, MethodIEventQueueCallbackOnEvent, _err)
 	}

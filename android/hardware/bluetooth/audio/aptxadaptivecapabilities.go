@@ -26,26 +26,24 @@ func (s *AptxAdaptiveCapabilities) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.SampleRateHz == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.SampleRateHz)))
 		for _, _item := range s.SampleRateHz {
 			p.WriteInt32(_item)
 		}
 	}
-	if s.ChannelMode == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.ChannelMode)))
 		for _, _item := range s.ChannelMode {
 			p.WriteInt32(int32(_item))
 		}
 	}
-	p.WriteByteArray(s.BitsPerSample)
-	if s.AptxMode == nil {
-		p.WriteInt32(-1)
+	if s.BitsPerSample == nil {
+		p.WriteInt32(0)
 	} else {
+		p.WriteByteArray(s.BitsPerSample)
+	}
+	{
 		p.WriteInt32(int32(len(s.AptxMode)))
 		for _, _item := range s.AptxMode {
 			p.WriteInt32(int32(_item))
@@ -61,7 +59,11 @@ func (s *AptxAdaptiveCapabilities) MarshalParcel(
 	}
 	p.WriteInt32(int32(s.InputMode))
 	p.WriteInt32(s.InputFadeDurationMs)
-	p.WriteByteArray(s.AptxAdaptiveConfigStream)
+	if s.AptxAdaptiveConfigStream == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.AptxAdaptiveConfigStream)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

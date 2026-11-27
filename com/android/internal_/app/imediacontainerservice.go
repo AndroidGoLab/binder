@@ -92,7 +92,7 @@ func (p *MediaContainerServiceProxy) CopyPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaContainerService, MethodIMediaContainerServiceCopyPackage, TransactionIMediaContainerServiceCopyPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaContainerService, MethodIMediaContainerServiceCopyPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaContainerService, MethodIMediaContainerServiceCopyPackage, _err)
 	}
@@ -167,7 +167,7 @@ func (p *MediaContainerServiceProxy) GetMinimalPackageInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaContainerService, MethodIMediaContainerServiceGetMinimalPackageInfo, TransactionIMediaContainerServiceGetMinimalPackageInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaContainerService, MethodIMediaContainerServiceGetMinimalPackageInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaContainerService, MethodIMediaContainerServiceGetMinimalPackageInfo, _err)
 	}
@@ -232,7 +232,7 @@ func (p *MediaContainerServiceProxy) GetObbInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaContainerService, MethodIMediaContainerServiceGetObbInfo, TransactionIMediaContainerServiceGetObbInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaContainerService, MethodIMediaContainerServiceGetObbInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaContainerService, MethodIMediaContainerServiceGetObbInfo, _err)
 	}
@@ -302,7 +302,7 @@ func (p *MediaContainerServiceProxy) CalculateInstalledSize(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaContainerService, MethodIMediaContainerServiceCalculateInstalledSize, TransactionIMediaContainerServiceCalculateInstalledSize)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaContainerService, MethodIMediaContainerServiceCalculateInstalledSize)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaContainerService, MethodIMediaContainerServiceCalculateInstalledSize, _err)
 	}

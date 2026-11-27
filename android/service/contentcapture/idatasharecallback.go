@@ -78,7 +78,7 @@ func (p *DataShareCallbackProxy) Accept(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataShareCallback, MethodIDataShareCallbackAccept, TransactionIDataShareCallbackAccept)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataShareCallback, MethodIDataShareCallbackAccept)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataShareCallback, MethodIDataShareCallbackAccept, _err)
 	}
@@ -106,7 +106,7 @@ func (p *DataShareCallbackProxy) Reject(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDataShareCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataShareCallback, MethodIDataShareCallbackReject, TransactionIDataShareCallbackReject)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataShareCallback, MethodIDataShareCallbackReject)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataShareCallback, MethodIDataShareCallbackReject, _err)
 	}

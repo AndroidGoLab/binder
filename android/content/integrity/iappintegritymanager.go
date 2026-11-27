@@ -107,7 +107,7 @@ func (p *AppIntegrityManagerProxy) UpdateRuleSet(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppIntegrityManager, MethodIAppIntegrityManagerUpdateRuleSet, TransactionIAppIntegrityManagerUpdateRuleSet)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppIntegrityManager, MethodIAppIntegrityManagerUpdateRuleSet)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppIntegrityManager, MethodIAppIntegrityManagerUpdateRuleSet, _err)
 	}
@@ -151,7 +151,7 @@ func (p *AppIntegrityManagerProxy) GetCurrentRuleSetVersion(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAppIntegrityManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppIntegrityManager, MethodIAppIntegrityManagerGetCurrentRuleSetVersion, TransactionIAppIntegrityManagerGetCurrentRuleSetVersion)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppIntegrityManager, MethodIAppIntegrityManagerGetCurrentRuleSetVersion)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppIntegrityManager, MethodIAppIntegrityManagerGetCurrentRuleSetVersion, _err)
 	}
@@ -195,7 +195,7 @@ func (p *AppIntegrityManagerProxy) GetCurrentRuleSetProvider(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAppIntegrityManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppIntegrityManager, MethodIAppIntegrityManagerGetCurrentRuleSetProvider, TransactionIAppIntegrityManagerGetCurrentRuleSetProvider)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppIntegrityManager, MethodIAppIntegrityManagerGetCurrentRuleSetProvider)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppIntegrityManager, MethodIAppIntegrityManagerGetCurrentRuleSetProvider, _err)
 	}
@@ -239,7 +239,7 @@ func (p *AppIntegrityManagerProxy) GetCurrentRules(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAppIntegrityManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppIntegrityManager, MethodIAppIntegrityManagerGetCurrentRules, TransactionIAppIntegrityManagerGetCurrentRules)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppIntegrityManager, MethodIAppIntegrityManagerGetCurrentRules)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppIntegrityManager, MethodIAppIntegrityManagerGetCurrentRules, _err)
 	}
@@ -288,7 +288,7 @@ func (p *AppIntegrityManagerProxy) GetWhitelistedRuleProviders(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAppIntegrityManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppIntegrityManager, MethodIAppIntegrityManagerGetWhitelistedRuleProviders, TransactionIAppIntegrityManagerGetWhitelistedRuleProviders)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppIntegrityManager, MethodIAppIntegrityManagerGetWhitelistedRuleProviders)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppIntegrityManager, MethodIAppIntegrityManagerGetWhitelistedRuleProviders, _err)
 	}

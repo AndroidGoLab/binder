@@ -76,7 +76,7 @@ func (p *EvsUltrasonicsArrayStreamProxy) DeliverDataFrame(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsUltrasonicsArrayStream, MethodIEvsUltrasonicsArrayStreamDeliverDataFrame, TransactionIEvsUltrasonicsArrayStreamDeliverDataFrame)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsUltrasonicsArrayStream, MethodIEvsUltrasonicsArrayStreamDeliverDataFrame, TransactionIEvsUltrasonicsArrayStreamDeliverDataFrame)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsUltrasonicsArrayStream, MethodIEvsUltrasonicsArrayStreamDeliverDataFrame, _err)
 	}
@@ -126,7 +126,7 @@ func (p *EvsUltrasonicsArrayStreamProxy) Notify(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsUltrasonicsArrayStream, MethodIEvsUltrasonicsArrayStreamNotify, TransactionIEvsUltrasonicsArrayStreamNotify)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsUltrasonicsArrayStream, MethodIEvsUltrasonicsArrayStreamNotify, TransactionIEvsUltrasonicsArrayStreamNotify)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsUltrasonicsArrayStream, MethodIEvsUltrasonicsArrayStreamNotify, _err)
 	}

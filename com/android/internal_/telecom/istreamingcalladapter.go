@@ -67,7 +67,7 @@ func (p *StreamingCallAdapterProxy) SetStreamingState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamingCallAdapter, MethodIStreamingCallAdapterSetStreamingState, TransactionIStreamingCallAdapterSetStreamingState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStreamingCallAdapter, MethodIStreamingCallAdapterSetStreamingState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamingCallAdapter, MethodIStreamingCallAdapterSetStreamingState, _err)
 	}

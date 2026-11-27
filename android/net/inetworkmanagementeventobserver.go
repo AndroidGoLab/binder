@@ -102,7 +102,7 @@ func (p *NetworkManagementEventObserverProxy) InterfaceStatusChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceStatusChanged, TransactionINetworkManagementEventObserverInterfaceStatusChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceStatusChanged, _err)
 	}
@@ -151,7 +151,7 @@ func (p *NetworkManagementEventObserverProxy) InterfaceLinkStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceLinkStateChanged, TransactionINetworkManagementEventObserverInterfaceLinkStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceLinkStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceLinkStateChanged, _err)
 	}
@@ -195,7 +195,7 @@ func (p *NetworkManagementEventObserverProxy) InterfaceAdded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceAdded, TransactionINetworkManagementEventObserverInterfaceAdded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceAdded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceAdded, _err)
 	}
@@ -239,7 +239,7 @@ func (p *NetworkManagementEventObserverProxy) InterfaceRemoved(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceRemoved, TransactionINetworkManagementEventObserverInterfaceRemoved)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceRemoved, _err)
 	}
@@ -291,7 +291,7 @@ func (p *NetworkManagementEventObserverProxy) AddressUpdated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverAddressUpdated, TransactionINetworkManagementEventObserverAddressUpdated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverAddressUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverAddressUpdated, _err)
 	}
@@ -343,7 +343,7 @@ func (p *NetworkManagementEventObserverProxy) AddressRemoved(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverAddressRemoved, TransactionINetworkManagementEventObserverAddressRemoved)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverAddressRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverAddressRemoved, _err)
 	}
@@ -392,7 +392,7 @@ func (p *NetworkManagementEventObserverProxy) LimitReached(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverLimitReached, TransactionINetworkManagementEventObserverLimitReached)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverLimitReached)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverLimitReached, _err)
 	}
@@ -451,7 +451,7 @@ func (p *NetworkManagementEventObserverProxy) InterfaceClassDataActivityChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceClassDataActivityChanged, TransactionINetworkManagementEventObserverInterfaceClassDataActivityChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceClassDataActivityChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceClassDataActivityChanged, _err)
 	}
@@ -490,7 +490,9 @@ func (p *NetworkManagementEventObserverProxy) InterfaceDnsServerInfo(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(iface)
 		_data.WriteInt64(lifetime)
-		{
+		if servers == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(servers)))
 			for _, _item := range servers {
 				_data.WriteString16(_item)
@@ -505,7 +507,9 @@ func (p *NetworkManagementEventObserverProxy) InterfaceDnsServerInfo(
 			case 1:
 				_data.WriteInt64(lifetime)
 			case 2:
-				{
+				if servers == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(servers)))
 					for _, _item := range servers {
 						_data.WriteString16(_item)
@@ -515,7 +519,7 @@ func (p *NetworkManagementEventObserverProxy) InterfaceDnsServerInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceDnsServerInfo, TransactionINetworkManagementEventObserverInterfaceDnsServerInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceDnsServerInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceDnsServerInfo, _err)
 	}
@@ -562,7 +566,7 @@ func (p *NetworkManagementEventObserverProxy) RouteUpdated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverRouteUpdated, TransactionINetworkManagementEventObserverRouteUpdated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverRouteUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverRouteUpdated, _err)
 	}
@@ -609,7 +613,7 @@ func (p *NetworkManagementEventObserverProxy) RouteRemoved(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverRouteRemoved, TransactionINetworkManagementEventObserverRouteRemoved)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverRouteRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverRouteRemoved, _err)
 	}

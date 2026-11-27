@@ -67,7 +67,7 @@ func (p *HomeTransitionListenerProxy) OnHomeVisibilityChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHomeTransitionListener, MethodIHomeTransitionListenerOnHomeVisibilityChanged, TransactionIHomeTransitionListenerOnHomeVisibilityChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHomeTransitionListener, MethodIHomeTransitionListenerOnHomeVisibilityChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHomeTransitionListener, MethodIHomeTransitionListenerOnHomeVisibilityChanged, _err)
 	}

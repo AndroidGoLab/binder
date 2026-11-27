@@ -27,9 +27,7 @@ func (s *UserIdentificationGetRequest) MarshalParcel(
 		return _err
 	}
 	p.WriteInt32(s.NumberAssociationTypes)
-	if s.AssociationTypes == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.AssociationTypes)))
 		for _, _item := range s.AssociationTypes {
 			p.WriteInt32(int32(_item))

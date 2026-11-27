@@ -108,7 +108,7 @@ func (p *DataServiceProxy) CreateDataServiceProvider(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataService, MethodIDataServiceCreateDataServiceProvider, TransactionIDataServiceCreateDataServiceProvider)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataService, MethodIDataServiceCreateDataServiceProvider)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataService, MethodIDataServiceCreateDataServiceProvider, _err)
 	}
@@ -152,7 +152,7 @@ func (p *DataServiceProxy) RemoveDataServiceProvider(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataService, MethodIDataServiceRemoveDataServiceProvider, TransactionIDataServiceRemoveDataServiceProvider)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataService, MethodIDataServiceRemoveDataServiceProvider)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataService, MethodIDataServiceRemoveDataServiceProvider, _err)
 	}
@@ -280,7 +280,7 @@ func (p *DataServiceProxy) SetupDataCall(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataService, MethodIDataServiceSetupDataCall, TransactionIDataServiceSetupDataCall)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataService, MethodIDataServiceSetupDataCall)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataService, MethodIDataServiceSetupDataCall, _err)
 	}
@@ -347,7 +347,7 @@ func (p *DataServiceProxy) DeactivateDataCall(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataService, MethodIDataServiceDeactivateDataCall, TransactionIDataServiceDeactivateDataCall)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataService, MethodIDataServiceDeactivateDataCall)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataService, MethodIDataServiceDeactivateDataCall, _err)
 	}
@@ -420,7 +420,7 @@ func (p *DataServiceProxy) SetInitialAttachApn(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataService, MethodIDataServiceSetInitialAttachApn, TransactionIDataServiceSetInitialAttachApn)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataService, MethodIDataServiceSetInitialAttachApn)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataService, MethodIDataServiceSetInitialAttachApn, _err)
 	}
@@ -464,7 +464,9 @@ func (p *DataServiceProxy) SetDataProfile(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(slotId)
-		{
+		if dps == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(dps)))
 			for _, _item := range dps {
 				_data.WriteInt32(1)
@@ -484,7 +486,9 @@ func (p *DataServiceProxy) SetDataProfile(
 			case 0:
 				_data.WriteInt32(slotId)
 			case 1:
-				{
+				if dps == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(dps)))
 					for _, _item := range dps {
 						_data.WriteInt32(1)
@@ -503,7 +507,7 @@ func (p *DataServiceProxy) SetDataProfile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataService, MethodIDataServiceSetDataProfile, TransactionIDataServiceSetDataProfile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataService, MethodIDataServiceSetDataProfile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataService, MethodIDataServiceSetDataProfile, _err)
 	}
@@ -560,7 +564,7 @@ func (p *DataServiceProxy) RequestDataCallList(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataService, MethodIDataServiceRequestDataCallList, TransactionIDataServiceRequestDataCallList)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataService, MethodIDataServiceRequestDataCallList)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataService, MethodIDataServiceRequestDataCallList, _err)
 	}
@@ -617,7 +621,7 @@ func (p *DataServiceProxy) RegisterForDataCallListChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataService, MethodIDataServiceRegisterForDataCallListChanged, TransactionIDataServiceRegisterForDataCallListChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataService, MethodIDataServiceRegisterForDataCallListChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataService, MethodIDataServiceRegisterForDataCallListChanged, _err)
 	}
@@ -674,7 +678,7 @@ func (p *DataServiceProxy) UnregisterForDataCallListChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataService, MethodIDataServiceUnregisterForDataCallListChanged, TransactionIDataServiceUnregisterForDataCallListChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataService, MethodIDataServiceUnregisterForDataCallListChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataService, MethodIDataServiceUnregisterForDataCallListChanged, _err)
 	}
@@ -736,7 +740,7 @@ func (p *DataServiceProxy) StartHandover(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataService, MethodIDataServiceStartHandover, TransactionIDataServiceStartHandover)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataService, MethodIDataServiceStartHandover)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataService, MethodIDataServiceStartHandover, _err)
 	}
@@ -798,7 +802,7 @@ func (p *DataServiceProxy) CancelHandover(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataService, MethodIDataServiceCancelHandover, TransactionIDataServiceCancelHandover)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataService, MethodIDataServiceCancelHandover)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataService, MethodIDataServiceCancelHandover, _err)
 	}
@@ -855,7 +859,7 @@ func (p *DataServiceProxy) RegisterForUnthrottleApn(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataService, MethodIDataServiceRegisterForUnthrottleApn, TransactionIDataServiceRegisterForUnthrottleApn)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataService, MethodIDataServiceRegisterForUnthrottleApn)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataService, MethodIDataServiceRegisterForUnthrottleApn, _err)
 	}
@@ -912,7 +916,7 @@ func (p *DataServiceProxy) UnregisterForUnthrottleApn(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataService, MethodIDataServiceUnregisterForUnthrottleApn, TransactionIDataServiceUnregisterForUnthrottleApn)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataService, MethodIDataServiceUnregisterForUnthrottleApn)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataService, MethodIDataServiceUnregisterForUnthrottleApn, _err)
 	}
@@ -974,7 +978,7 @@ func (p *DataServiceProxy) RequestNetworkValidation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataService, MethodIDataServiceRequestNetworkValidation, TransactionIDataServiceRequestNetworkValidation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataService, MethodIDataServiceRequestNetworkValidation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataService, MethodIDataServiceRequestNetworkValidation, _err)
 	}

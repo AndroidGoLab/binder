@@ -268,18 +268,14 @@ func (u *FrontendScanMessage) MarshalParcel(
 	case FrontendScanMessageTagProgressPercent:
 		p.WriteInt32(u.ProgressPercent)
 	case FrontendScanMessageTagFrequencies:
-		if u.Frequencies == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.Frequencies)))
 			for _, _item := range u.Frequencies {
 				p.WriteInt64(_item)
 			}
 		}
 	case FrontendScanMessageTagSymbolRates:
-		if u.SymbolRates == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.SymbolRates)))
 			for _, _item := range u.SymbolRates {
 				p.WriteInt32(_item)
@@ -290,27 +286,21 @@ func (u *FrontendScanMessage) MarshalParcel(
 	case FrontendScanMessageTagAnalogType:
 		p.WriteInt32(int32(u.AnalogType))
 	case FrontendScanMessageTagPlpIds:
-		if u.PlpIds == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.PlpIds)))
 			for _, _item := range u.PlpIds {
 				p.WriteInt32(_item)
 			}
 		}
 	case FrontendScanMessageTagGroupIds:
-		if u.GroupIds == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.GroupIds)))
 			for _, _item := range u.GroupIds {
 				p.WriteInt32(_item)
 			}
 		}
 	case FrontendScanMessageTagInputStreamIds:
-		if u.InputStreamIds == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.InputStreamIds)))
 			for _, _item := range u.InputStreamIds {
 				p.WriteInt32(_item)
@@ -322,9 +312,7 @@ func (u *FrontendScanMessage) MarshalParcel(
 			return _err
 		}
 	case FrontendScanMessageTagAtsc3PlpInfos:
-		if u.Atsc3PlpInfos == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.Atsc3PlpInfos)))
 			for _, _item := range u.Atsc3PlpInfos {
 				p.WriteInt32(1)
@@ -343,9 +331,7 @@ func (u *FrontendScanMessage) MarshalParcel(
 	case FrontendScanMessageTagIsHighPriority:
 		p.WriteBool(u.IsHighPriority)
 	case FrontendScanMessageTagDvbtCellIds:
-		if u.DvbtCellIds == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.DvbtCellIds)))
 			for _, _item := range u.DvbtCellIds {
 				p.WriteInt32(_item)

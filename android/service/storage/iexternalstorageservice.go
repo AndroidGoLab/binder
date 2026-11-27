@@ -116,7 +116,7 @@ func (p *ExternalStorageServiceProxy) StartSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIExternalStorageService, MethodIExternalStorageServiceStartSession, TransactionIExternalStorageServiceStartSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIExternalStorageService, MethodIExternalStorageServiceStartSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIExternalStorageService, MethodIExternalStorageServiceStartSession, _err)
 	}
@@ -175,7 +175,7 @@ func (p *ExternalStorageServiceProxy) EndSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIExternalStorageService, MethodIExternalStorageServiceEndSession, TransactionIExternalStorageServiceEndSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIExternalStorageService, MethodIExternalStorageServiceEndSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIExternalStorageService, MethodIExternalStorageServiceEndSession, _err)
 	}
@@ -245,7 +245,7 @@ func (p *ExternalStorageServiceProxy) NotifyVolumeStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIExternalStorageService, MethodIExternalStorageServiceNotifyVolumeStateChanged, TransactionIExternalStorageServiceNotifyVolumeStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIExternalStorageService, MethodIExternalStorageServiceNotifyVolumeStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIExternalStorageService, MethodIExternalStorageServiceNotifyVolumeStateChanged, _err)
 	}
@@ -314,7 +314,7 @@ func (p *ExternalStorageServiceProxy) FreeCache(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIExternalStorageService, MethodIExternalStorageServiceFreeCache, TransactionIExternalStorageServiceFreeCache)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIExternalStorageService, MethodIExternalStorageServiceFreeCache)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIExternalStorageService, MethodIExternalStorageServiceFreeCache, _err)
 	}
@@ -373,7 +373,7 @@ func (p *ExternalStorageServiceProxy) NotifyAnrDelayStarted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIExternalStorageService, MethodIExternalStorageServiceNotifyAnrDelayStarted, TransactionIExternalStorageServiceNotifyAnrDelayStarted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIExternalStorageService, MethodIExternalStorageServiceNotifyAnrDelayStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIExternalStorageService, MethodIExternalStorageServiceNotifyAnrDelayStarted, _err)
 	}

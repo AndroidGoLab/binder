@@ -69,7 +69,9 @@ func (p *LocationListenerProxy) OnLocationChanged(
 		"Landroid/os/IRemoteCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if locations == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(locations)))
 			for _, _item := range locations {
 				_data.WriteInt32(1)
@@ -86,7 +88,9 @@ func (p *LocationListenerProxy) OnLocationChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if locations == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(locations)))
 					for _, _item := range locations {
 						_data.WriteInt32(1)
@@ -103,7 +107,7 @@ func (p *LocationListenerProxy) OnLocationChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationListener, MethodILocationListenerOnLocationChanged, TransactionILocationListenerOnLocationChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationListener, MethodILocationListenerOnLocationChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationListener, MethodILocationListenerOnLocationChanged, _err)
 	}
@@ -152,7 +156,7 @@ func (p *LocationListenerProxy) OnProviderEnabledChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationListener, MethodILocationListenerOnProviderEnabledChanged, TransactionILocationListenerOnProviderEnabledChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationListener, MethodILocationListenerOnProviderEnabledChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationListener, MethodILocationListenerOnProviderEnabledChanged, _err)
 	}
@@ -196,7 +200,7 @@ func (p *LocationListenerProxy) OnFlushComplete(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationListener, MethodILocationListenerOnFlushComplete, TransactionILocationListenerOnFlushComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationListener, MethodILocationListenerOnFlushComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationListener, MethodILocationListenerOnFlushComplete, _err)
 	}

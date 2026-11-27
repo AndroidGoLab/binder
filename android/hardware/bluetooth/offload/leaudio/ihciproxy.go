@@ -78,7 +78,7 @@ func (p *HciProxyProxy) RegisterCallbacks(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHciProxy, MethodIHciProxyRegisterCallbacks, TransactionIHciProxyRegisterCallbacks)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHciProxy, MethodIHciProxyRegisterCallbacks)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHciProxy, MethodIHciProxyRegisterCallbacks, _err)
 	}
@@ -133,11 +133,7 @@ func (p *HciProxyProxy) SendPacket(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(handle)
 		_data.WriteInt32(sequence_number)
-		if data == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(data)
-		}
+		_data.WriteByteArray(data)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -147,16 +143,12 @@ func (p *HciProxyProxy) SendPacket(
 			case 1:
 				_data.WriteInt32(sequence_number)
 			case 2:
-				if data == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(data)
-				}
+				_data.WriteByteArray(data)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHciProxy, MethodIHciProxySendPacket, TransactionIHciProxySendPacket)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHciProxy, MethodIHciProxySendPacket)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHciProxy, MethodIHciProxySendPacket, _err)
 	}

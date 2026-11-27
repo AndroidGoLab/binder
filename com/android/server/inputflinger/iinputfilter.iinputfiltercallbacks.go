@@ -79,7 +79,7 @@ func (p *InputFilterIInputFilterCallbacksProxy) SendKeyEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputFilterIInputFilterCallbacks, MethodIInputFilterIInputFilterCallbacksSendKeyEvent, TransactionIInputFilterIInputFilterCallbacksSendKeyEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputFilterIInputFilterCallbacks, MethodIInputFilterIInputFilterCallbacksSendKeyEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputFilterIInputFilterCallbacks, MethodIInputFilterIInputFilterCallbacksSendKeyEvent, _err)
 	}
@@ -139,7 +139,7 @@ func (p *InputFilterIInputFilterCallbacksProxy) OnModifierStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputFilterIInputFilterCallbacks, MethodIInputFilterIInputFilterCallbacksOnModifierStateChanged, TransactionIInputFilterIInputFilterCallbacksOnModifierStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputFilterIInputFilterCallbacks, MethodIInputFilterIInputFilterCallbacksOnModifierStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputFilterIInputFilterCallbacks, MethodIInputFilterIInputFilterCallbacksOnModifierStateChanged, _err)
 	}
@@ -202,7 +202,7 @@ func (p *InputFilterIInputFilterCallbacksProxy) CreateInputFilterThread(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputFilterIInputFilterCallbacks, MethodIInputFilterIInputFilterCallbacksCreateInputFilterThread, TransactionIInputFilterIInputFilterCallbacksCreateInputFilterThread)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputFilterIInputFilterCallbacks, MethodIInputFilterIInputFilterCallbacksCreateInputFilterThread)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputFilterIInputFilterCallbacks, MethodIInputFilterIInputFilterCallbacksCreateInputFilterThread, _err)
 	}

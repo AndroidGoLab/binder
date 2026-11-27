@@ -67,7 +67,7 @@ func (p *UiModeManagerCallbackProxy) NotifyContrastChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManagerCallback, MethodIUiModeManagerCallbackNotifyContrastChanged, TransactionIUiModeManagerCallbackNotifyContrastChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManagerCallback, MethodIUiModeManagerCallbackNotifyContrastChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManagerCallback, MethodIUiModeManagerCallbackNotifyContrastChanged, _err)
 	}

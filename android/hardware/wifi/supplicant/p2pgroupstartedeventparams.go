@@ -32,9 +32,17 @@ func (s *P2pGroupStartedEventParams) MarshalParcel(
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteString16(s.GroupInterfaceName)
 	p.WriteBool(s.IsGroupOwner)
-	p.WriteByteArray(s.Ssid)
+	if s.Ssid == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Ssid)
+	}
 	p.WriteInt32(s.FrequencyMHz)
-	p.WriteByteArray(s.Psk)
+	if s.Psk == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Psk)
+	}
 	p.WriteString16(s.Passphrase)
 	p.WriteBool(s.IsPersistent)
 	p.WriteFixedByteArray(s.GoDeviceAddress, 6)

@@ -26,9 +26,7 @@ func (s *RadioAccessSpecifier) MarshalParcel(
 	if _err := s.Bands.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	if s.Channels == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Channels)))
 		for _, _item := range s.Channels {
 			p.WriteInt32(_item)

@@ -74,7 +74,7 @@ func (p *InlineSuggestionsRequestCallbackProxy) OnInlineSuggestionsUnsupported(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInlineSuggestionsRequestCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInlineSuggestionsRequestCallback, MethodIInlineSuggestionsRequestCallbackOnInlineSuggestionsUnsupported, TransactionIInlineSuggestionsRequestCallbackOnInlineSuggestionsUnsupported)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInlineSuggestionsRequestCallback, MethodIInlineSuggestionsRequestCallbackOnInlineSuggestionsUnsupported)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInlineSuggestionsRequestCallback, MethodIInlineSuggestionsRequestCallbackOnInlineSuggestionsUnsupported, _err)
 	}
@@ -137,7 +137,7 @@ func (p *InlineSuggestionsRequestCallbackProxy) OnInlineSuggestionsRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInlineSuggestionsRequestCallback, MethodIInlineSuggestionsRequestCallbackOnInlineSuggestionsRequest, TransactionIInlineSuggestionsRequestCallbackOnInlineSuggestionsRequest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInlineSuggestionsRequestCallback, MethodIInlineSuggestionsRequestCallbackOnInlineSuggestionsRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInlineSuggestionsRequestCallback, MethodIInlineSuggestionsRequestCallbackOnInlineSuggestionsRequest, _err)
 	}
@@ -187,7 +187,7 @@ func (p *InlineSuggestionsRequestCallbackProxy) OnInputMethodStartInput(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInlineSuggestionsRequestCallback, MethodIInlineSuggestionsRequestCallbackOnInputMethodStartInput, TransactionIInlineSuggestionsRequestCallbackOnInputMethodStartInput)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInlineSuggestionsRequestCallback, MethodIInlineSuggestionsRequestCallbackOnInputMethodStartInput)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInlineSuggestionsRequestCallback, MethodIInlineSuggestionsRequestCallbackOnInputMethodStartInput, _err)
 	}
@@ -231,7 +231,7 @@ func (p *InlineSuggestionsRequestCallbackProxy) OnInputMethodShowInputRequested(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInlineSuggestionsRequestCallback, MethodIInlineSuggestionsRequestCallbackOnInputMethodShowInputRequested, TransactionIInlineSuggestionsRequestCallbackOnInputMethodShowInputRequested)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInlineSuggestionsRequestCallback, MethodIInlineSuggestionsRequestCallbackOnInputMethodShowInputRequested)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInlineSuggestionsRequestCallback, MethodIInlineSuggestionsRequestCallbackOnInputMethodShowInputRequested, _err)
 	}
@@ -259,7 +259,7 @@ func (p *InlineSuggestionsRequestCallbackProxy) OnInputMethodStartInputView(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInlineSuggestionsRequestCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInlineSuggestionsRequestCallback, MethodIInlineSuggestionsRequestCallbackOnInputMethodStartInputView, TransactionIInlineSuggestionsRequestCallbackOnInputMethodStartInputView)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInlineSuggestionsRequestCallback, MethodIInlineSuggestionsRequestCallbackOnInputMethodStartInputView)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInlineSuggestionsRequestCallback, MethodIInlineSuggestionsRequestCallbackOnInputMethodStartInputView, _err)
 	}
@@ -287,7 +287,7 @@ func (p *InlineSuggestionsRequestCallbackProxy) OnInputMethodFinishInputView(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInlineSuggestionsRequestCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInlineSuggestionsRequestCallback, MethodIInlineSuggestionsRequestCallbackOnInputMethodFinishInputView, TransactionIInlineSuggestionsRequestCallbackOnInputMethodFinishInputView)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInlineSuggestionsRequestCallback, MethodIInlineSuggestionsRequestCallbackOnInputMethodFinishInputView)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInlineSuggestionsRequestCallback, MethodIInlineSuggestionsRequestCallbackOnInputMethodFinishInputView, _err)
 	}
@@ -315,7 +315,7 @@ func (p *InlineSuggestionsRequestCallbackProxy) OnInputMethodFinishInput(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInlineSuggestionsRequestCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInlineSuggestionsRequestCallback, MethodIInlineSuggestionsRequestCallbackOnInputMethodFinishInput, TransactionIInlineSuggestionsRequestCallbackOnInputMethodFinishInput)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInlineSuggestionsRequestCallback, MethodIInlineSuggestionsRequestCallbackOnInputMethodFinishInput)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInlineSuggestionsRequestCallback, MethodIInlineSuggestionsRequestCallbackOnInputMethodFinishInput, _err)
 	}
@@ -343,7 +343,7 @@ func (p *InlineSuggestionsRequestCallbackProxy) OnInlineSuggestionsSessionInvali
 	}()
 	_data.WriteInterfaceToken(DescriptorIInlineSuggestionsRequestCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInlineSuggestionsRequestCallback, MethodIInlineSuggestionsRequestCallbackOnInlineSuggestionsSessionInvalidated, TransactionIInlineSuggestionsRequestCallbackOnInlineSuggestionsSessionInvalidated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInlineSuggestionsRequestCallback, MethodIInlineSuggestionsRequestCallbackOnInlineSuggestionsSessionInvalidated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInlineSuggestionsRequestCallback, MethodIInlineSuggestionsRequestCallbackOnInlineSuggestionsSessionInvalidated, _err)
 	}

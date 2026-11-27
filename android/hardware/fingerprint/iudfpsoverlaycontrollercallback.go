@@ -51,7 +51,7 @@ func (p *UdfpsOverlayControllerCallbackProxy) OnUserCanceled(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUdfpsOverlayControllerCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUdfpsOverlayControllerCallback, MethodIUdfpsOverlayControllerCallbackOnUserCanceled, TransactionIUdfpsOverlayControllerCallbackOnUserCanceled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUdfpsOverlayControllerCallback, MethodIUdfpsOverlayControllerCallbackOnUserCanceled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUdfpsOverlayControllerCallback, MethodIUdfpsOverlayControllerCallbackOnUserCanceled, _err)
 	}

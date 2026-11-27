@@ -168,7 +168,7 @@ func (p *PackageInstallerSessionProxy) SetClientProgress(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionSetClientProgress, TransactionIPackageInstallerSessionSetClientProgress)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionSetClientProgress)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionSetClientProgress, _err)
 	}
@@ -223,7 +223,7 @@ func (p *PackageInstallerSessionProxy) AddClientProgress(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionAddClientProgress, TransactionIPackageInstallerSessionAddClientProgress)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionAddClientProgress)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionAddClientProgress, _err)
 	}
@@ -262,7 +262,7 @@ func (p *PackageInstallerSessionProxy) GetNames(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetNames, TransactionIPackageInstallerSessionGetNames)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetNames)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetNames, _err)
 	}
@@ -345,7 +345,7 @@ func (p *PackageInstallerSessionProxy) OpenWrite(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionOpenWrite, TransactionIPackageInstallerSessionOpenWrite)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionOpenWrite)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionOpenWrite, _err)
 	}
@@ -405,7 +405,7 @@ func (p *PackageInstallerSessionProxy) OpenRead(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionOpenRead, TransactionIPackageInstallerSessionOpenRead)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionOpenRead)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionOpenRead, _err)
 	}
@@ -480,7 +480,7 @@ func (p *PackageInstallerSessionProxy) Write(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionWrite, TransactionIPackageInstallerSessionWrite)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionWrite)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionWrite, _err)
 	}
@@ -535,7 +535,7 @@ func (p *PackageInstallerSessionProxy) StageViaHardLink(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionStageViaHardLink, TransactionIPackageInstallerSessionStageViaHardLink)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionStageViaHardLink)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionStageViaHardLink, _err)
 	}
@@ -584,7 +584,9 @@ func (p *PackageInstallerSessionProxy) SetChecksums(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(name)
-		{
+		if checksums == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(checksums)))
 			for _, _item := range checksums {
 				_data.WriteInt32(1)
@@ -593,11 +595,7 @@ func (p *PackageInstallerSessionProxy) SetChecksums(
 				}
 			}
 		}
-		if signature == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(signature)
-		}
+		_data.WriteByteArray(signature)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -605,7 +603,9 @@ func (p *PackageInstallerSessionProxy) SetChecksums(
 			case 0:
 				_data.WriteString16(name)
 			case 1:
-				{
+				if checksums == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(checksums)))
 					for _, _item := range checksums {
 						_data.WriteInt32(1)
@@ -615,16 +615,12 @@ func (p *PackageInstallerSessionProxy) SetChecksums(
 					}
 				}
 			case 2:
-				if signature == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(signature)
-				}
+				_data.WriteByteArray(signature)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionSetChecksums, TransactionIPackageInstallerSessionSetChecksums)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionSetChecksums)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionSetChecksums, _err)
 	}
@@ -683,7 +679,9 @@ func (p *PackageInstallerSessionProxy) RequestChecksums(
 		_data.WriteString16(name)
 		_data.WriteInt32(optional)
 		_data.WriteInt32(required)
-		{
+		if trustedInstallers == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(trustedInstallers)))
 		}
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(onChecksumsReadyListener), p.Remote.Transport()); _err != nil {
@@ -700,7 +698,9 @@ func (p *PackageInstallerSessionProxy) RequestChecksums(
 			case 2:
 				_data.WriteInt32(required)
 			case 3:
-				{
+				if trustedInstallers == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(trustedInstallers)))
 				}
 			case 4:
@@ -711,7 +711,7 @@ func (p *PackageInstallerSessionProxy) RequestChecksums(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRequestChecksums, TransactionIPackageInstallerSessionRequestChecksums)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRequestChecksums)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRequestChecksums, _err)
 	}
@@ -771,7 +771,7 @@ func (p *PackageInstallerSessionProxy) RemoveSplit(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRemoveSplit, TransactionIPackageInstallerSessionRemoveSplit)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRemoveSplit)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRemoveSplit, _err)
 	}
@@ -810,7 +810,7 @@ func (p *PackageInstallerSessionProxy) Close(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionClose, TransactionIPackageInstallerSessionClose)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionClose, _err)
 	}
@@ -880,7 +880,7 @@ func (p *PackageInstallerSessionProxy) Commit(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionCommit, TransactionIPackageInstallerSessionCommit)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionCommit)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionCommit, _err)
 	}
@@ -940,7 +940,7 @@ func (p *PackageInstallerSessionProxy) Transfer(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionTransfer, TransactionIPackageInstallerSessionTransfer)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionTransfer)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionTransfer, _err)
 	}
@@ -979,7 +979,7 @@ func (p *PackageInstallerSessionProxy) Abandon(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionAbandon, TransactionIPackageInstallerSessionAbandon)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionAbandon)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionAbandon, _err)
 	}
@@ -1018,7 +1018,7 @@ func (p *PackageInstallerSessionProxy) Seal(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionSeal, TransactionIPackageInstallerSessionSeal)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionSeal)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionSeal, _err)
 	}
@@ -1057,7 +1057,7 @@ func (p *PackageInstallerSessionProxy) FetchPackageNames(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionFetchPackageNames, TransactionIPackageInstallerSessionFetchPackageNames)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionFetchPackageNames)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionFetchPackageNames, _err)
 	}
@@ -1114,7 +1114,7 @@ func (p *PackageInstallerSessionProxy) GetDataLoaderParams(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetDataLoaderParams, TransactionIPackageInstallerSessionGetDataLoaderParams)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetDataLoaderParams)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetDataLoaderParams, _err)
 	}
@@ -1179,16 +1179,8 @@ func (p *PackageInstallerSessionProxy) AddFile(
 		_data.WriteInt32(location)
 		_data.WriteString16(name)
 		_data.WriteInt64(lengthBytes)
-		if metadata == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(metadata)
-		}
-		if signature == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(signature)
-		}
+		_data.WriteByteArray(metadata)
+		_data.WriteByteArray(signature)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -1200,22 +1192,14 @@ func (p *PackageInstallerSessionProxy) AddFile(
 			case 2:
 				_data.WriteInt64(lengthBytes)
 			case 3:
-				if metadata == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(metadata)
-				}
+				_data.WriteByteArray(metadata)
 			case 4:
-				if signature == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(signature)
-				}
+				_data.WriteByteArray(signature)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionAddFile, TransactionIPackageInstallerSessionAddFile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionAddFile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionAddFile, _err)
 	}
@@ -1275,7 +1259,7 @@ func (p *PackageInstallerSessionProxy) RemoveFile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRemoveFile, TransactionIPackageInstallerSessionRemoveFile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRemoveFile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRemoveFile, _err)
 	}
@@ -1314,7 +1298,7 @@ func (p *PackageInstallerSessionProxy) IsMultiPackage(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionIsMultiPackage, TransactionIPackageInstallerSessionIsMultiPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionIsMultiPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionIsMultiPackage, _err)
 	}
@@ -1358,7 +1342,7 @@ func (p *PackageInstallerSessionProxy) GetChildSessionIds(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetChildSessionIds, TransactionIPackageInstallerSessionGetChildSessionIds)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetChildSessionIds)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetChildSessionIds, _err)
 	}
@@ -1431,7 +1415,7 @@ func (p *PackageInstallerSessionProxy) AddChildSessionId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionAddChildSessionId, TransactionIPackageInstallerSessionAddChildSessionId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionAddChildSessionId)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionAddChildSessionId, _err)
 	}
@@ -1486,7 +1470,7 @@ func (p *PackageInstallerSessionProxy) RemoveChildSessionId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRemoveChildSessionId, TransactionIPackageInstallerSessionRemoveChildSessionId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRemoveChildSessionId)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRemoveChildSessionId, _err)
 	}
@@ -1525,7 +1509,7 @@ func (p *PackageInstallerSessionProxy) GetParentSessionId(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetParentSessionId, TransactionIPackageInstallerSessionGetParentSessionId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetParentSessionId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetParentSessionId, _err)
 	}
@@ -1569,7 +1553,7 @@ func (p *PackageInstallerSessionProxy) IsStaged(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionIsStaged, TransactionIPackageInstallerSessionIsStaged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionIsStaged)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionIsStaged, _err)
 	}
@@ -1613,7 +1597,7 @@ func (p *PackageInstallerSessionProxy) GetInstallFlags(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetInstallFlags, TransactionIPackageInstallerSessionGetInstallFlags)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetInstallFlags)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetInstallFlags, _err)
 	}
@@ -1694,7 +1678,7 @@ func (p *PackageInstallerSessionProxy) RequestUserPreapproval(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRequestUserPreapproval, TransactionIPackageInstallerSessionRequestUserPreapproval)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRequestUserPreapproval)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRequestUserPreapproval, _err)
 	}
@@ -1738,7 +1722,7 @@ func (p *PackageInstallerSessionProxy) IsApplicationEnabledSettingPersistent(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionIsApplicationEnabledSettingPersistent, TransactionIPackageInstallerSessionIsApplicationEnabledSettingPersistent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionIsApplicationEnabledSettingPersistent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionIsApplicationEnabledSettingPersistent, _err)
 	}
@@ -1782,7 +1766,7 @@ func (p *PackageInstallerSessionProxy) IsRequestUpdateOwnership(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionIsRequestUpdateOwnership, TransactionIPackageInstallerSessionIsRequestUpdateOwnership)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionIsRequestUpdateOwnership)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionIsRequestUpdateOwnership, _err)
 	}
@@ -1826,7 +1810,7 @@ func (p *PackageInstallerSessionProxy) GetAppMetadataFd(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetAppMetadataFd, TransactionIPackageInstallerSessionGetAppMetadataFd)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetAppMetadataFd)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetAppMetadataFd, _err)
 	}
@@ -1870,7 +1854,7 @@ func (p *PackageInstallerSessionProxy) OpenWriteAppMetadata(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionOpenWriteAppMetadata, TransactionIPackageInstallerSessionOpenWriteAppMetadata)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionOpenWriteAppMetadata)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionOpenWriteAppMetadata, _err)
 	}
@@ -1914,7 +1898,7 @@ func (p *PackageInstallerSessionProxy) RemoveAppMetadata(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRemoveAppMetadata, TransactionIPackageInstallerSessionRemoveAppMetadata)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRemoveAppMetadata)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRemoveAppMetadata, _err)
 	}
@@ -1975,7 +1959,7 @@ func (p *PackageInstallerSessionProxy) SetPreVerifiedDomains(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionSetPreVerifiedDomains, TransactionIPackageInstallerSessionSetPreVerifiedDomains)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionSetPreVerifiedDomains)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionSetPreVerifiedDomains, _err)
 	}
@@ -2014,7 +1998,7 @@ func (p *PackageInstallerSessionProxy) GetPreVerifiedDomains(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetPreVerifiedDomains, TransactionIPackageInstallerSessionGetPreVerifiedDomains)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetPreVerifiedDomains)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetPreVerifiedDomains, _err)
 	}

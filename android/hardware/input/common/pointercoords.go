@@ -20,9 +20,7 @@ func (s *PointerCoords) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt64(s.Bits)
-	if s.Values == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Values)))
 		for _, _item := range s.Values {
 			p.WriteFloat32(_item)

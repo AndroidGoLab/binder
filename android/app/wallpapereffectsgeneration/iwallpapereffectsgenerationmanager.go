@@ -89,7 +89,7 @@ func (p *WallpaperEffectsGenerationManagerProxy) GenerateCinematicEffect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperEffectsGenerationManager, MethodIWallpaperEffectsGenerationManagerGenerateCinematicEffect, TransactionIWallpaperEffectsGenerationManagerGenerateCinematicEffect)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperEffectsGenerationManager, MethodIWallpaperEffectsGenerationManagerGenerateCinematicEffect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperEffectsGenerationManager, MethodIWallpaperEffectsGenerationManagerGenerateCinematicEffect, _err)
 	}
@@ -139,7 +139,7 @@ func (p *WallpaperEffectsGenerationManagerProxy) ReturnCinematicEffectResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperEffectsGenerationManager, MethodIWallpaperEffectsGenerationManagerReturnCinematicEffectResponse, TransactionIWallpaperEffectsGenerationManagerReturnCinematicEffectResponse)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperEffectsGenerationManager, MethodIWallpaperEffectsGenerationManagerReturnCinematicEffectResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperEffectsGenerationManager, MethodIWallpaperEffectsGenerationManagerReturnCinematicEffectResponse, _err)
 	}

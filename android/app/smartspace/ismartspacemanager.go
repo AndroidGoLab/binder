@@ -112,7 +112,7 @@ func (p *SmartspaceManagerProxy) CreateSmartspaceSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISmartspaceManager, MethodISmartspaceManagerCreateSmartspaceSession, TransactionISmartspaceManagerCreateSmartspaceSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISmartspaceManager, MethodISmartspaceManagerCreateSmartspaceSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISmartspaceManager, MethodISmartspaceManagerCreateSmartspaceSession, _err)
 	}
@@ -173,7 +173,7 @@ func (p *SmartspaceManagerProxy) NotifySmartspaceEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISmartspaceManager, MethodISmartspaceManagerNotifySmartspaceEvent, TransactionISmartspaceManagerNotifySmartspaceEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISmartspaceManager, MethodISmartspaceManagerNotifySmartspaceEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISmartspaceManager, MethodISmartspaceManagerNotifySmartspaceEvent, _err)
 	}
@@ -223,7 +223,7 @@ func (p *SmartspaceManagerProxy) RequestSmartspaceUpdate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISmartspaceManager, MethodISmartspaceManagerRequestSmartspaceUpdate, TransactionISmartspaceManagerRequestSmartspaceUpdate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISmartspaceManager, MethodISmartspaceManagerRequestSmartspaceUpdate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISmartspaceManager, MethodISmartspaceManagerRequestSmartspaceUpdate, _err)
 	}
@@ -286,7 +286,7 @@ func (p *SmartspaceManagerProxy) RegisterSmartspaceUpdates(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISmartspaceManager, MethodISmartspaceManagerRegisterSmartspaceUpdates, TransactionISmartspaceManagerRegisterSmartspaceUpdates)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISmartspaceManager, MethodISmartspaceManagerRegisterSmartspaceUpdates)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISmartspaceManager, MethodISmartspaceManagerRegisterSmartspaceUpdates, _err)
 	}
@@ -349,7 +349,7 @@ func (p *SmartspaceManagerProxy) UnregisterSmartspaceUpdates(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISmartspaceManager, MethodISmartspaceManagerUnregisterSmartspaceUpdates, TransactionISmartspaceManagerUnregisterSmartspaceUpdates)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISmartspaceManager, MethodISmartspaceManagerUnregisterSmartspaceUpdates)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISmartspaceManager, MethodISmartspaceManagerUnregisterSmartspaceUpdates, _err)
 	}
@@ -399,7 +399,7 @@ func (p *SmartspaceManagerProxy) DestroySmartspaceSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISmartspaceManager, MethodISmartspaceManagerDestroySmartspaceSession, TransactionISmartspaceManagerDestroySmartspaceSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISmartspaceManager, MethodISmartspaceManagerDestroySmartspaceSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISmartspaceManager, MethodISmartspaceManagerDestroySmartspaceSession, _err)
 	}

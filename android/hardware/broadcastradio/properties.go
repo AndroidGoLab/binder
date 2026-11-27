@@ -27,17 +27,13 @@ func (s *Properties) MarshalParcel(
 	p.WriteString16(s.Product)
 	p.WriteString16(s.Version)
 	p.WriteString16(s.Serial)
-	if s.SupportedIdentifierTypes == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.SupportedIdentifierTypes)))
 		for _, _item := range s.SupportedIdentifierTypes {
 			p.WriteInt32(int32(_item))
 		}
 	}
-	if s.VendorInfo == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.VendorInfo)))
 		for _, _item := range s.VendorInfo {
 			p.WriteInt32(1)

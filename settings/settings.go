@@ -2,11 +2,14 @@
 // without the Java runtime or the `settings` shell tool.
 //
 // Reads go through IActivityManager.getContentProviderExternal("settings")
-// and IContentProvider.call(GET_<table>).
+// and IContentProvider.call(GET_<table>). getContentProviderExternal needs
+// ACCESS_CONTENT_PROVIDERS_EXTERNALLY, which the shell (uid 2000) and root
+// callers have; app processes read settings through ContentResolver.
 package settings
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"os"
 
@@ -62,7 +65,7 @@ func NewClient(
 
 	provider, err := am.GetContentProviderExternalBinder(ctx, authority, token, clientTag)
 	if err != nil {
-		return nil, err
+		return nil, errors.Join(err, token.Release(ctx))
 	}
 	return &Client{
 		am:       am,
@@ -71,12 +74,16 @@ func NewClient(
 	}, nil
 }
 
-// Close releases the external provider reference.
+// Close releases the external provider reference and the client token.
 func (c *Client) Close(ctx context.Context) error {
+	var errs []error
 	if err := c.am.RemoveContentProviderExternal(ctx, authority, c.token); err != nil {
-		return fmt.Errorf("removeContentProviderExternal(%q): %w", authority, err)
+		errs = append(errs, fmt.Errorf("removeContentProviderExternal(%q): %w", authority, err))
 	}
-	return nil
+	if err := c.token.Release(ctx); err != nil {
+		errs = append(errs, fmt.Errorf("releasing token: %w", err))
+	}
+	return errors.Join(errs...)
 }
 
 // Get returns the value of the named setting; ok is false when it is unset.

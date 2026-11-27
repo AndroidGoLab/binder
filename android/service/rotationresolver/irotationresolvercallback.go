@@ -82,7 +82,7 @@ func (p *RotationResolverCallbackProxy) OnCancellable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRotationResolverCallback, MethodIRotationResolverCallbackOnCancellable, TransactionIRotationResolverCallbackOnCancellable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRotationResolverCallback, MethodIRotationResolverCallbackOnCancellable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRotationResolverCallback, MethodIRotationResolverCallbackOnCancellable, _err)
 	}
@@ -126,7 +126,7 @@ func (p *RotationResolverCallbackProxy) OnSuccess(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRotationResolverCallback, MethodIRotationResolverCallbackOnSuccess, TransactionIRotationResolverCallbackOnSuccess)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRotationResolverCallback, MethodIRotationResolverCallbackOnSuccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRotationResolverCallback, MethodIRotationResolverCallbackOnSuccess, _err)
 	}
@@ -170,7 +170,7 @@ func (p *RotationResolverCallbackProxy) OnFailure(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRotationResolverCallback, MethodIRotationResolverCallbackOnFailure, TransactionIRotationResolverCallbackOnFailure)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRotationResolverCallback, MethodIRotationResolverCallbackOnFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRotationResolverCallback, MethodIRotationResolverCallbackOnFailure, _err)
 	}

@@ -51,7 +51,7 @@ func (p *DragAndDropProxy) IsReadyToHandleDrag(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDragAndDrop)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDragAndDrop, MethodIDragAndDropIsReadyToHandleDrag, TransactionIDragAndDropIsReadyToHandleDrag)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDragAndDrop, MethodIDragAndDropIsReadyToHandleDrag)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDragAndDrop, MethodIDragAndDropIsReadyToHandleDrag, _err)
 	}

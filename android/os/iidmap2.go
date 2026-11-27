@@ -99,7 +99,7 @@ func (p *Idmap2Proxy) GetIdmapPath(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdmap2, MethodIIdmap2GetIdmapPath, TransactionIIdmap2GetIdmapPath)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIdmap2, MethodIIdmap2GetIdmapPath)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdmap2, MethodIIdmap2GetIdmapPath, _err)
 	}
@@ -164,7 +164,7 @@ func (p *Idmap2Proxy) RemoveIdmap(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdmap2, MethodIIdmap2RemoveIdmap, TransactionIIdmap2RemoveIdmap)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIdmap2, MethodIIdmap2RemoveIdmap)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdmap2, MethodIIdmap2RemoveIdmap, _err)
 	}
@@ -249,7 +249,7 @@ func (p *Idmap2Proxy) VerifyIdmap(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdmap2, MethodIIdmap2VerifyIdmap, TransactionIIdmap2VerifyIdmap)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIdmap2, MethodIIdmap2VerifyIdmap)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdmap2, MethodIIdmap2VerifyIdmap, _err)
 	}
@@ -334,7 +334,7 @@ func (p *Idmap2Proxy) CreateIdmap(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdmap2, MethodIIdmap2CreateIdmap, TransactionIIdmap2CreateIdmap)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIdmap2, MethodIIdmap2CreateIdmap)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdmap2, MethodIIdmap2CreateIdmap, _err)
 	}
@@ -400,7 +400,7 @@ func (p *Idmap2Proxy) CreateFabricatedOverlay(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdmap2, MethodIIdmap2CreateFabricatedOverlay, TransactionIIdmap2CreateFabricatedOverlay)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIdmap2, MethodIIdmap2CreateFabricatedOverlay)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdmap2, MethodIIdmap2CreateFabricatedOverlay, _err)
 	}
@@ -465,7 +465,7 @@ func (p *Idmap2Proxy) DeleteFabricatedOverlay(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdmap2, MethodIIdmap2DeleteFabricatedOverlay, TransactionIIdmap2DeleteFabricatedOverlay)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIdmap2, MethodIIdmap2DeleteFabricatedOverlay)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdmap2, MethodIIdmap2DeleteFabricatedOverlay, _err)
 	}
@@ -509,7 +509,7 @@ func (p *Idmap2Proxy) AcquireFabricatedOverlayIterator(
 	}()
 	_data.WriteInterfaceToken(DescriptorIIdmap2)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdmap2, MethodIIdmap2AcquireFabricatedOverlayIterator, TransactionIIdmap2AcquireFabricatedOverlayIterator)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIdmap2, MethodIIdmap2AcquireFabricatedOverlayIterator)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdmap2, MethodIIdmap2AcquireFabricatedOverlayIterator, _err)
 	}
@@ -569,7 +569,7 @@ func (p *Idmap2Proxy) ReleaseFabricatedOverlayIterator(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdmap2, MethodIIdmap2ReleaseFabricatedOverlayIterator, TransactionIIdmap2ReleaseFabricatedOverlayIterator)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIdmap2, MethodIIdmap2ReleaseFabricatedOverlayIterator)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIdmap2, MethodIIdmap2ReleaseFabricatedOverlayIterator, _err)
 	}
@@ -624,7 +624,7 @@ func (p *Idmap2Proxy) NextFabricatedOverlayInfos(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdmap2, MethodIIdmap2NextFabricatedOverlayInfos, TransactionIIdmap2NextFabricatedOverlayInfos)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIdmap2, MethodIIdmap2NextFabricatedOverlayInfos)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdmap2, MethodIIdmap2NextFabricatedOverlayInfos, _err)
 	}
@@ -702,7 +702,7 @@ func (p *Idmap2Proxy) DumpIdmap(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdmap2, MethodIIdmap2DumpIdmap, TransactionIIdmap2DumpIdmap)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIdmap2, MethodIIdmap2DumpIdmap)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdmap2, MethodIIdmap2DumpIdmap, _err)
 	}

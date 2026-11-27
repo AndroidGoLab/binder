@@ -161,7 +161,7 @@ func (p *TvInputSessionProxy) Release(
 	}()
 	_data.WriteInterfaceToken(DescriptorITvInputSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSession, MethodITvInputSessionRelease, TransactionITvInputSessionRelease)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSession, MethodITvInputSessionRelease)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSession, MethodITvInputSessionRelease, _err)
 	}
@@ -205,7 +205,7 @@ func (p *TvInputSessionProxy) SetMain(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSession, MethodITvInputSessionSetMain, TransactionITvInputSessionSetMain)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSession, MethodITvInputSessionSetMain)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSession, MethodITvInputSessionSetMain, _err)
 	}
@@ -255,7 +255,7 @@ func (p *TvInputSessionProxy) SetSurface(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSession, MethodITvInputSessionSetSurface, TransactionITvInputSessionSetSurface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSession, MethodITvInputSessionSetSurface)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSession, MethodITvInputSessionSetSurface, _err)
 	}
@@ -309,7 +309,7 @@ func (p *TvInputSessionProxy) DispatchSurfaceChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSession, MethodITvInputSessionDispatchSurfaceChanged, TransactionITvInputSessionDispatchSurfaceChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSession, MethodITvInputSessionDispatchSurfaceChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSession, MethodITvInputSessionDispatchSurfaceChanged, _err)
 	}
@@ -353,7 +353,7 @@ func (p *TvInputSessionProxy) SetVolume(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSession, MethodITvInputSessionSetVolume, TransactionITvInputSessionSetVolume)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSession, MethodITvInputSessionSetVolume)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSession, MethodITvInputSessionSetVolume, _err)
 	}
@@ -418,7 +418,7 @@ func (p *TvInputSessionProxy) Tune(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSession, MethodITvInputSessionTune, TransactionITvInputSessionTune)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSession, MethodITvInputSessionTune)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSession, MethodITvInputSessionTune, _err)
 	}
@@ -462,7 +462,7 @@ func (p *TvInputSessionProxy) SetCaptionEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSession, MethodITvInputSessionSetCaptionEnabled, TransactionITvInputSessionSetCaptionEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSession, MethodITvInputSessionSetCaptionEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSession, MethodITvInputSessionSetCaptionEnabled, _err)
 	}
@@ -511,7 +511,7 @@ func (p *TvInputSessionProxy) SelectAudioPresentation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSession, MethodITvInputSessionSelectAudioPresentation, TransactionITvInputSessionSelectAudioPresentation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSession, MethodITvInputSessionSelectAudioPresentation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSession, MethodITvInputSessionSelectAudioPresentation, _err)
 	}
@@ -560,7 +560,7 @@ func (p *TvInputSessionProxy) SelectTrack(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSession, MethodITvInputSessionSelectTrack, TransactionITvInputSessionSelectTrack)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSession, MethodITvInputSessionSelectTrack)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSession, MethodITvInputSessionSelectTrack, _err)
 	}
@@ -604,7 +604,7 @@ func (p *TvInputSessionProxy) SetInteractiveAppNotificationEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSession, MethodITvInputSessionSetInteractiveAppNotificationEnabled, TransactionITvInputSessionSetInteractiveAppNotificationEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSession, MethodITvInputSessionSetInteractiveAppNotificationEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSession, MethodITvInputSessionSetInteractiveAppNotificationEnabled, _err)
 	}
@@ -663,7 +663,7 @@ func (p *TvInputSessionProxy) AppPrivateCommand(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSession, MethodITvInputSessionAppPrivateCommand, TransactionITvInputSessionAppPrivateCommand)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSession, MethodITvInputSessionAppPrivateCommand)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSession, MethodITvInputSessionAppPrivateCommand, _err)
 	}
@@ -726,7 +726,7 @@ func (p *TvInputSessionProxy) CreateOverlayView(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSession, MethodITvInputSessionCreateOverlayView, TransactionITvInputSessionCreateOverlayView)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSession, MethodITvInputSessionCreateOverlayView)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSession, MethodITvInputSessionCreateOverlayView, _err)
 	}
@@ -776,7 +776,7 @@ func (p *TvInputSessionProxy) RelayoutOverlayView(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSession, MethodITvInputSessionRelayoutOverlayView, TransactionITvInputSessionRelayoutOverlayView)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSession, MethodITvInputSessionRelayoutOverlayView)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSession, MethodITvInputSessionRelayoutOverlayView, _err)
 	}
@@ -804,7 +804,7 @@ func (p *TvInputSessionProxy) RemoveOverlayView(
 	}()
 	_data.WriteInterfaceToken(DescriptorITvInputSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSession, MethodITvInputSessionRemoveOverlayView, TransactionITvInputSessionRemoveOverlayView)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSession, MethodITvInputSessionRemoveOverlayView)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSession, MethodITvInputSessionRemoveOverlayView, _err)
 	}
@@ -848,7 +848,7 @@ func (p *TvInputSessionProxy) UnblockContent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSession, MethodITvInputSessionUnblockContent, TransactionITvInputSessionUnblockContent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSession, MethodITvInputSessionUnblockContent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSession, MethodITvInputSessionUnblockContent, _err)
 	}
@@ -898,7 +898,7 @@ func (p *TvInputSessionProxy) TimeShiftPlay(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSession, MethodITvInputSessionTimeShiftPlay, TransactionITvInputSessionTimeShiftPlay)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSession, MethodITvInputSessionTimeShiftPlay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSession, MethodITvInputSessionTimeShiftPlay, _err)
 	}
@@ -926,7 +926,7 @@ func (p *TvInputSessionProxy) TimeShiftPause(
 	}()
 	_data.WriteInterfaceToken(DescriptorITvInputSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSession, MethodITvInputSessionTimeShiftPause, TransactionITvInputSessionTimeShiftPause)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSession, MethodITvInputSessionTimeShiftPause)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSession, MethodITvInputSessionTimeShiftPause, _err)
 	}
@@ -954,7 +954,7 @@ func (p *TvInputSessionProxy) TimeShiftResume(
 	}()
 	_data.WriteInterfaceToken(DescriptorITvInputSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSession, MethodITvInputSessionTimeShiftResume, TransactionITvInputSessionTimeShiftResume)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSession, MethodITvInputSessionTimeShiftResume)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSession, MethodITvInputSessionTimeShiftResume, _err)
 	}
@@ -998,7 +998,7 @@ func (p *TvInputSessionProxy) TimeShiftSeekTo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSession, MethodITvInputSessionTimeShiftSeekTo, TransactionITvInputSessionTimeShiftSeekTo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSession, MethodITvInputSessionTimeShiftSeekTo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSession, MethodITvInputSessionTimeShiftSeekTo, _err)
 	}
@@ -1048,7 +1048,7 @@ func (p *TvInputSessionProxy) TimeShiftSetPlaybackParams(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSession, MethodITvInputSessionTimeShiftSetPlaybackParams, TransactionITvInputSessionTimeShiftSetPlaybackParams)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSession, MethodITvInputSessionTimeShiftSetPlaybackParams)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSession, MethodITvInputSessionTimeShiftSetPlaybackParams, _err)
 	}
@@ -1092,7 +1092,7 @@ func (p *TvInputSessionProxy) TimeShiftSetMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSession, MethodITvInputSessionTimeShiftSetMode, TransactionITvInputSessionTimeShiftSetMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSession, MethodITvInputSessionTimeShiftSetMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSession, MethodITvInputSessionTimeShiftSetMode, _err)
 	}
@@ -1136,7 +1136,7 @@ func (p *TvInputSessionProxy) TimeShiftEnablePositionTracking(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSession, MethodITvInputSessionTimeShiftEnablePositionTracking, TransactionITvInputSessionTimeShiftEnablePositionTracking)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSession, MethodITvInputSessionTimeShiftEnablePositionTracking)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSession, MethodITvInputSessionTimeShiftEnablePositionTracking, _err)
 	}
@@ -1164,7 +1164,7 @@ func (p *TvInputSessionProxy) ResumePlayback(
 	}()
 	_data.WriteInterfaceToken(DescriptorITvInputSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSession, MethodITvInputSessionResumePlayback, TransactionITvInputSessionResumePlayback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSession, MethodITvInputSessionResumePlayback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSession, MethodITvInputSessionResumePlayback, _err)
 	}
@@ -1208,7 +1208,7 @@ func (p *TvInputSessionProxy) StopPlayback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSession, MethodITvInputSessionStopPlayback, TransactionITvInputSessionStopPlayback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSession, MethodITvInputSessionStopPlayback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSession, MethodITvInputSessionStopPlayback, _err)
 	}
@@ -1273,7 +1273,7 @@ func (p *TvInputSessionProxy) StartRecording(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSession, MethodITvInputSessionStartRecording, TransactionITvInputSessionStartRecording)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSession, MethodITvInputSessionStartRecording)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSession, MethodITvInputSessionStartRecording, _err)
 	}
@@ -1301,7 +1301,7 @@ func (p *TvInputSessionProxy) StopRecording(
 	}()
 	_data.WriteInterfaceToken(DescriptorITvInputSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSession, MethodITvInputSessionStopRecording, TransactionITvInputSessionStopRecording)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSession, MethodITvInputSessionStopRecording)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSession, MethodITvInputSessionStopRecording, _err)
 	}
@@ -1355,7 +1355,7 @@ func (p *TvInputSessionProxy) PauseRecording(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSession, MethodITvInputSessionPauseRecording, TransactionITvInputSessionPauseRecording)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSession, MethodITvInputSessionPauseRecording)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSession, MethodITvInputSessionPauseRecording, _err)
 	}
@@ -1409,7 +1409,7 @@ func (p *TvInputSessionProxy) ResumeRecording(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSession, MethodITvInputSessionResumeRecording, TransactionITvInputSessionResumeRecording)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSession, MethodITvInputSessionResumeRecording)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSession, MethodITvInputSessionResumeRecording, _err)
 	}
@@ -1459,7 +1459,7 @@ func (p *TvInputSessionProxy) RequestBroadcastInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSession, MethodITvInputSessionRequestBroadcastInfo, TransactionITvInputSessionRequestBroadcastInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSession, MethodITvInputSessionRequestBroadcastInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSession, MethodITvInputSessionRequestBroadcastInfo, _err)
 	}
@@ -1503,7 +1503,7 @@ func (p *TvInputSessionProxy) RemoveBroadcastInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSession, MethodITvInputSessionRemoveBroadcastInfo, TransactionITvInputSessionRemoveBroadcastInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSession, MethodITvInputSessionRemoveBroadcastInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSession, MethodITvInputSessionRemoveBroadcastInfo, _err)
 	}
@@ -1553,7 +1553,7 @@ func (p *TvInputSessionProxy) RequestAd(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSession, MethodITvInputSessionRequestAd, TransactionITvInputSessionRequestAd)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSession, MethodITvInputSessionRequestAd)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSession, MethodITvInputSessionRequestAd, _err)
 	}
@@ -1603,7 +1603,7 @@ func (p *TvInputSessionProxy) NotifyAdBufferReady(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSession, MethodITvInputSessionNotifyAdBufferReady, TransactionITvInputSessionNotifyAdBufferReady)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSession, MethodITvInputSessionNotifyAdBufferReady)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSession, MethodITvInputSessionNotifyAdBufferReady, _err)
 	}
@@ -1662,7 +1662,7 @@ func (p *TvInputSessionProxy) NotifyTvMessage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSession, MethodITvInputSessionNotifyTvMessage, TransactionITvInputSessionNotifyTvMessage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSession, MethodITvInputSessionNotifyTvMessage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSession, MethodITvInputSessionNotifyTvMessage, _err)
 	}
@@ -1711,7 +1711,7 @@ func (p *TvInputSessionProxy) SetTvMessageEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSession, MethodITvInputSessionSetTvMessageEnabled, TransactionITvInputSessionSetTvMessageEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSession, MethodITvInputSessionSetTvMessageEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSession, MethodITvInputSessionSetTvMessageEnabled, _err)
 	}
@@ -1755,7 +1755,7 @@ func (p *TvInputSessionProxy) SetVideoFrozen(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSession, MethodITvInputSessionSetVideoFrozen, TransactionITvInputSessionSetVideoFrozen)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSession, MethodITvInputSessionSetVideoFrozen)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSession, MethodITvInputSessionSetVideoFrozen, _err)
 	}
@@ -1814,7 +1814,7 @@ func (p *TvInputSessionProxy) NotifyTvAdSessionData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSession, MethodITvInputSessionNotifyTvAdSessionData, TransactionITvInputSessionNotifyTvAdSessionData)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSession, MethodITvInputSessionNotifyTvAdSessionData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSession, MethodITvInputSessionNotifyTvAdSessionData, _err)
 	}

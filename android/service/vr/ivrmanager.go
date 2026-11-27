@@ -106,7 +106,7 @@ func (p *VrManagerProxy) RegisterListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVrManager, MethodIVrManagerRegisterListener, TransactionIVrManagerRegisterListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVrManager, MethodIVrManagerRegisterListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVrManager, MethodIVrManagerRegisterListener, _err)
 	}
@@ -174,7 +174,7 @@ func (p *VrManagerProxy) UnregisterListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVrManager, MethodIVrManagerUnregisterListener, TransactionIVrManagerUnregisterListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVrManager, MethodIVrManagerUnregisterListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVrManager, MethodIVrManagerUnregisterListener, _err)
 	}
@@ -242,7 +242,7 @@ func (p *VrManagerProxy) RegisterPersistentVrStateListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVrManager, MethodIVrManagerRegisterPersistentVrStateListener, TransactionIVrManagerRegisterPersistentVrStateListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVrManager, MethodIVrManagerRegisterPersistentVrStateListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVrManager, MethodIVrManagerRegisterPersistentVrStateListener, _err)
 	}
@@ -310,7 +310,7 @@ func (p *VrManagerProxy) UnregisterPersistentVrStateListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVrManager, MethodIVrManagerUnregisterPersistentVrStateListener, TransactionIVrManagerUnregisterPersistentVrStateListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVrManager, MethodIVrManagerUnregisterPersistentVrStateListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVrManager, MethodIVrManagerUnregisterPersistentVrStateListener, _err)
 	}
@@ -354,7 +354,7 @@ func (p *VrManagerProxy) GetVrModeState(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVrManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVrManager, MethodIVrManagerGetVrModeState, TransactionIVrManagerGetVrModeState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVrManager, MethodIVrManagerGetVrModeState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVrManager, MethodIVrManagerGetVrModeState, _err)
 	}
@@ -398,7 +398,7 @@ func (p *VrManagerProxy) GetPersistentVrModeEnabled(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVrManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVrManager, MethodIVrManagerGetPersistentVrModeEnabled, TransactionIVrManagerGetPersistentVrModeEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVrManager, MethodIVrManagerGetPersistentVrModeEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVrManager, MethodIVrManagerGetPersistentVrModeEnabled, _err)
 	}
@@ -458,7 +458,7 @@ func (p *VrManagerProxy) SetPersistentVrModeEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVrManager, MethodIVrManagerSetPersistentVrModeEnabled, TransactionIVrManagerSetPersistentVrModeEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVrManager, MethodIVrManagerSetPersistentVrModeEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVrManager, MethodIVrManagerSetPersistentVrModeEnabled, _err)
 	}
@@ -519,7 +519,7 @@ func (p *VrManagerProxy) SetVr2dDisplayProperties(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVrManager, MethodIVrManagerSetVr2dDisplayProperties, TransactionIVrManagerSetVr2dDisplayProperties)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVrManager, MethodIVrManagerSetVr2dDisplayProperties)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVrManager, MethodIVrManagerSetVr2dDisplayProperties, _err)
 	}
@@ -558,7 +558,7 @@ func (p *VrManagerProxy) GetVr2dDisplayId(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVrManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVrManager, MethodIVrManagerGetVr2dDisplayId, TransactionIVrManagerGetVr2dDisplayId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVrManager, MethodIVrManagerGetVr2dDisplayId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVrManager, MethodIVrManagerGetVr2dDisplayId, _err)
 	}
@@ -618,7 +618,7 @@ func (p *VrManagerProxy) SetAndBindCompositor(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVrManager, MethodIVrManagerSetAndBindCompositor, TransactionIVrManagerSetAndBindCompositor)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVrManager, MethodIVrManagerSetAndBindCompositor)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVrManager, MethodIVrManagerSetAndBindCompositor, _err)
 	}
@@ -673,7 +673,7 @@ func (p *VrManagerProxy) SetStandbyEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVrManager, MethodIVrManagerSetStandbyEnabled, TransactionIVrManagerSetStandbyEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVrManager, MethodIVrManagerSetStandbyEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVrManager, MethodIVrManagerSetStandbyEnabled, _err)
 	}

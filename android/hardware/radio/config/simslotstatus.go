@@ -25,9 +25,7 @@ func (s *SimSlotStatus) MarshalParcel(
 	p.WriteInt32(s.CardState)
 	p.WriteString16(s.Atr)
 	p.WriteString16(s.Eid)
-	if s.PortInfo == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.PortInfo)))
 		for _, _item := range s.PortInfo {
 			p.WriteInt32(1)

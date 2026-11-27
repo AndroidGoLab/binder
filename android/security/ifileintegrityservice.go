@@ -61,7 +61,7 @@ func (p *FileIntegrityServiceProxy) IsApkVeritySupported(
 	}()
 	_data.WriteInterfaceToken(DescriptorIFileIntegrityService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFileIntegrityService, MethodIFileIntegrityServiceIsApkVeritySupported, TransactionIFileIntegrityServiceIsApkVeritySupported)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFileIntegrityService, MethodIFileIntegrityServiceIsApkVeritySupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFileIntegrityService, MethodIFileIntegrityServiceIsApkVeritySupported, _err)
 	}
@@ -112,29 +112,21 @@ func (p *FileIntegrityServiceProxy) IsAppSourceCertificateTrusted(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if certificateBytes == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(certificateBytes)
-		}
+		_data.WriteByteArray(certificateBytes)
 		_data.WriteString16(packageName)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if certificateBytes == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(certificateBytes)
-				}
+				_data.WriteByteArray(certificateBytes)
 			case 1:
 				_data.WriteString16(packageName)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFileIntegrityService, MethodIFileIntegrityServiceIsAppSourceCertificateTrusted, TransactionIFileIntegrityServiceIsAppSourceCertificateTrusted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFileIntegrityService, MethodIFileIntegrityServiceIsAppSourceCertificateTrusted)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFileIntegrityService, MethodIFileIntegrityServiceIsAppSourceCertificateTrusted, _err)
 	}
@@ -198,7 +190,7 @@ func (p *FileIntegrityServiceProxy) CreateAuthToken(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFileIntegrityService, MethodIFileIntegrityServiceCreateAuthToken, TransactionIFileIntegrityServiceCreateAuthToken)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFileIntegrityService, MethodIFileIntegrityServiceCreateAuthToken)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFileIntegrityService, MethodIFileIntegrityServiceCreateAuthToken, _err)
 	}
@@ -284,7 +276,7 @@ func (p *FileIntegrityServiceProxy) SetupFsverity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFileIntegrityService, MethodIFileIntegrityServiceSetupFsverity, TransactionIFileIntegrityServiceSetupFsverity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFileIntegrityService, MethodIFileIntegrityServiceSetupFsverity)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFileIntegrityService, MethodIFileIntegrityServiceSetupFsverity, _err)
 	}

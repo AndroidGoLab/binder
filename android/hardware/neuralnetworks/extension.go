@@ -20,9 +20,7 @@ func (s *Extension) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteString16(s.Name)
-	if s.OperandTypes == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.OperandTypes)))
 		for _, _item := range s.OperandTypes {
 			p.WriteInt32(1)

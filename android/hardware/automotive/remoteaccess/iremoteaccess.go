@@ -87,7 +87,7 @@ func (p *RemoteAccessProxy) GetVehicleId(
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteAccess)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessGetVehicleId, TransactionIRemoteAccessGetVehicleId)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessGetVehicleId, TransactionIRemoteAccessGetVehicleId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteAccess, MethodIRemoteAccessGetVehicleId, _err)
 	}
@@ -131,7 +131,7 @@ func (p *RemoteAccessProxy) GetWakeupServiceName(
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteAccess)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessGetWakeupServiceName, TransactionIRemoteAccessGetWakeupServiceName)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessGetWakeupServiceName, TransactionIRemoteAccessGetWakeupServiceName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteAccess, MethodIRemoteAccessGetWakeupServiceName, _err)
 	}
@@ -175,7 +175,7 @@ func (p *RemoteAccessProxy) GetProcessorId(
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteAccess)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessGetProcessorId, TransactionIRemoteAccessGetProcessorId)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessGetProcessorId, TransactionIRemoteAccessGetProcessorId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteAccess, MethodIRemoteAccessGetProcessorId, _err)
 	}
@@ -243,7 +243,7 @@ func (p *RemoteAccessProxy) SetRemoteTaskCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessSetRemoteTaskCallback, TransactionIRemoteAccessSetRemoteTaskCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessSetRemoteTaskCallback, TransactionIRemoteAccessSetRemoteTaskCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteAccess, MethodIRemoteAccessSetRemoteTaskCallback, _err)
 	}
@@ -287,7 +287,7 @@ func (p *RemoteAccessProxy) ClearRemoteTaskCallback(
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteAccess)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessClearRemoteTaskCallback, TransactionIRemoteAccessClearRemoteTaskCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessClearRemoteTaskCallback, TransactionIRemoteAccessClearRemoteTaskCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteAccess, MethodIRemoteAccessClearRemoteTaskCallback, _err)
 	}
@@ -348,7 +348,7 @@ func (p *RemoteAccessProxy) NotifyApStateChange(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessNotifyApStateChange, TransactionIRemoteAccessNotifyApStateChange)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessNotifyApStateChange, TransactionIRemoteAccessNotifyApStateChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteAccess, MethodIRemoteAccessNotifyApStateChange, _err)
 	}
@@ -387,7 +387,7 @@ func (p *RemoteAccessProxy) IsTaskScheduleSupported(
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteAccess)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessIsTaskScheduleSupported, TransactionIRemoteAccessIsTaskScheduleSupported)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessIsTaskScheduleSupported, TransactionIRemoteAccessIsTaskScheduleSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteAccess, MethodIRemoteAccessIsTaskScheduleSupported, _err)
 	}
@@ -431,7 +431,7 @@ func (p *RemoteAccessProxy) GetSupportedTaskTypesForScheduling(
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteAccess)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessGetSupportedTaskTypesForScheduling, TransactionIRemoteAccessGetSupportedTaskTypesForScheduling)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessGetSupportedTaskTypesForScheduling, TransactionIRemoteAccessGetSupportedTaskTypesForScheduling)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteAccess, MethodIRemoteAccessGetSupportedTaskTypesForScheduling, _err)
 	}
@@ -511,7 +511,7 @@ func (p *RemoteAccessProxy) ScheduleTask(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessScheduleTask, TransactionIRemoteAccessScheduleTask)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessScheduleTask, TransactionIRemoteAccessScheduleTask)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteAccess, MethodIRemoteAccessScheduleTask, _err)
 	}
@@ -571,7 +571,7 @@ func (p *RemoteAccessProxy) UnscheduleTask(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessUnscheduleTask, TransactionIRemoteAccessUnscheduleTask)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessUnscheduleTask, TransactionIRemoteAccessUnscheduleTask)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteAccess, MethodIRemoteAccessUnscheduleTask, _err)
 	}
@@ -626,7 +626,7 @@ func (p *RemoteAccessProxy) UnscheduleAllTasks(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessUnscheduleAllTasks, TransactionIRemoteAccessUnscheduleAllTasks)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessUnscheduleAllTasks, TransactionIRemoteAccessUnscheduleAllTasks)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteAccess, MethodIRemoteAccessUnscheduleAllTasks, _err)
 	}
@@ -686,7 +686,7 @@ func (p *RemoteAccessProxy) IsTaskScheduled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessIsTaskScheduled, TransactionIRemoteAccessIsTaskScheduled)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessIsTaskScheduled, TransactionIRemoteAccessIsTaskScheduled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteAccess, MethodIRemoteAccessIsTaskScheduled, _err)
 	}
@@ -746,7 +746,7 @@ func (p *RemoteAccessProxy) GetAllPendingScheduledTasks(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessGetAllPendingScheduledTasks, TransactionIRemoteAccessGetAllPendingScheduledTasks)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessGetAllPendingScheduledTasks, TransactionIRemoteAccessGetAllPendingScheduledTasks)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteAccess, MethodIRemoteAccessGetAllPendingScheduledTasks, _err)
 	}
@@ -928,9 +928,7 @@ func (s *RemoteAccessStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(int32(_item))
@@ -1018,9 +1016,7 @@ func (s *RemoteAccessStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)

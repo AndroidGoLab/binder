@@ -51,7 +51,7 @@ func (p *SurfaceSyncGroupCompletedListenerProxy) OnSurfaceSyncGroupComplete(
 	}()
 	_data.WriteInterfaceToken(DescriptorISurfaceSyncGroupCompletedListener)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceSyncGroupCompletedListener, MethodISurfaceSyncGroupCompletedListenerOnSurfaceSyncGroupComplete, TransactionISurfaceSyncGroupCompletedListenerOnSurfaceSyncGroupComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceSyncGroupCompletedListener, MethodISurfaceSyncGroupCompletedListenerOnSurfaceSyncGroupComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceSyncGroupCompletedListener, MethodISurfaceSyncGroupCompletedListenerOnSurfaceSyncGroupComplete, _err)
 	}

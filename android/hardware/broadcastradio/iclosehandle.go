@@ -51,7 +51,7 @@ func (p *CloseHandleProxy) Close(
 	}()
 	_data.WriteInterfaceToken(DescriptorICloseHandle)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICloseHandle, MethodICloseHandleClose, TransactionICloseHandleClose)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICloseHandle, MethodICloseHandleClose, TransactionICloseHandleClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICloseHandle, MethodICloseHandleClose, _err)
 	}

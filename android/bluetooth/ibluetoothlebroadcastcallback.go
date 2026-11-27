@@ -96,7 +96,7 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastStarted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnBroadcastStarted, TransactionIBluetoothLeBroadcastCallbackOnBroadcastStarted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnBroadcastStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnBroadcastStarted, _err)
 	}
@@ -140,7 +140,7 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastStartFailed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnBroadcastStartFailed, TransactionIBluetoothLeBroadcastCallbackOnBroadcastStartFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnBroadcastStartFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnBroadcastStartFailed, _err)
 	}
@@ -189,7 +189,7 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastStopped(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnBroadcastStopped, TransactionIBluetoothLeBroadcastCallbackOnBroadcastStopped)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnBroadcastStopped)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnBroadcastStopped, _err)
 	}
@@ -233,7 +233,7 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastStopFailed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnBroadcastStopFailed, TransactionIBluetoothLeBroadcastCallbackOnBroadcastStopFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnBroadcastStopFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnBroadcastStopFailed, _err)
 	}
@@ -282,7 +282,7 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnPlaybackStarted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnPlaybackStarted, TransactionIBluetoothLeBroadcastCallbackOnPlaybackStarted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnPlaybackStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnPlaybackStarted, _err)
 	}
@@ -331,7 +331,7 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnPlaybackStopped(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnPlaybackStopped, TransactionIBluetoothLeBroadcastCallbackOnPlaybackStopped)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnPlaybackStopped)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnPlaybackStopped, _err)
 	}
@@ -380,7 +380,7 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastUpdated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnBroadcastUpdated, TransactionIBluetoothLeBroadcastCallbackOnBroadcastUpdated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnBroadcastUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnBroadcastUpdated, _err)
 	}
@@ -429,7 +429,7 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastUpdateFailed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnBroadcastUpdateFailed, TransactionIBluetoothLeBroadcastCallbackOnBroadcastUpdateFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnBroadcastUpdateFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnBroadcastUpdateFailed, _err)
 	}
@@ -484,7 +484,7 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastMetadataChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnBroadcastMetadataChanged, TransactionIBluetoothLeBroadcastCallbackOnBroadcastMetadataChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnBroadcastMetadataChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnBroadcastMetadataChanged, _err)
 	}

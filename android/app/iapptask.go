@@ -65,7 +65,7 @@ func (p *AppTaskProxy) FinishAndRemoveTask(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAppTask)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppTask, MethodIAppTaskFinishAndRemoveTask, TransactionIAppTaskFinishAndRemoveTask)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppTask, MethodIAppTaskFinishAndRemoveTask)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppTask, MethodIAppTaskFinishAndRemoveTask, _err)
 	}
@@ -104,7 +104,7 @@ func (p *AppTaskProxy) GetTaskInfo(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAppTask)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppTask, MethodIAppTaskGetTaskInfo, TransactionIAppTaskGetTaskInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppTask, MethodIAppTaskGetTaskInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppTask, MethodIAppTaskGetTaskInfo, _err)
 	}
@@ -182,7 +182,7 @@ func (p *AppTaskProxy) MoveToFront(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppTask, MethodIAppTaskMoveToFront, TransactionIAppTaskMoveToFront)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppTask, MethodIAppTaskMoveToFront)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppTask, MethodIAppTaskMoveToFront, _err)
 	}
@@ -286,7 +286,7 @@ func (p *AppTaskProxy) StartActivity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppTask, MethodIAppTaskStartActivity, TransactionIAppTaskStartActivity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppTask, MethodIAppTaskStartActivity)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppTask, MethodIAppTaskStartActivity, _err)
 	}
@@ -351,7 +351,7 @@ func (p *AppTaskProxy) SetExcludeFromRecents(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppTask, MethodIAppTaskSetExcludeFromRecents, TransactionIAppTaskSetExcludeFromRecents)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppTask, MethodIAppTaskSetExcludeFromRecents)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppTask, MethodIAppTaskSetExcludeFromRecents, _err)
 	}

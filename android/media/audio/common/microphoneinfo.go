@@ -49,9 +49,7 @@ func (s *MicrophoneInfo) MarshalParcel(
 		}
 	}
 	p.WriteInt32(int32(s.Directionality))
-	if s.FrequencyResponse == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.FrequencyResponse)))
 		for _, _item := range s.FrequencyResponse {
 			p.WriteInt32(1)

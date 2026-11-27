@@ -62,9 +62,7 @@ func (s *ProgramInfo) MarshalParcel(
 	}
 	p.WriteInt32(s.InfoFlags)
 	p.WriteInt32(s.SignalQuality)
-	if s.Metadata == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Metadata)))
 		for _, _item := range s.Metadata {
 			p.WriteInt32(1)
@@ -73,9 +71,7 @@ func (s *ProgramInfo) MarshalParcel(
 			}
 		}
 	}
-	if s.VendorInfo == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.VendorInfo)))
 		for _, _item := range s.VendorInfo {
 			p.WriteInt32(1)

@@ -23,33 +23,25 @@ func (s *CarPowerPolicy) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteString16(s.PolicyId)
-	if s.EnabledComponents == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.EnabledComponents)))
 		for _, _item := range s.EnabledComponents {
 			p.WriteInt32(int32(_item))
 		}
 	}
-	if s.DisabledComponents == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.DisabledComponents)))
 		for _, _item := range s.DisabledComponents {
 			p.WriteInt32(int32(_item))
 		}
 	}
-	if s.EnabledCustomComponents == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.EnabledCustomComponents)))
 		for _, _item := range s.EnabledCustomComponents {
 			p.WriteInt32(_item)
 		}
 	}
-	if s.DisabledCustomComponents == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.DisabledCustomComponents)))
 		for _, _item := range s.DisabledCustomComponents {
 			p.WriteInt32(_item)

@@ -40,9 +40,7 @@ func (s *NanConfigRequest) MarshalParcel(
 	p.WritePaddedByte(s.NumberOfSubscribeServiceIdsInBeacon)
 	p.WriteInt32(int32(s.RssiWindowSize))
 	p.WriteInt32(s.MacAddressRandomizationIntervalSec)
-	if s.BandSpecificConfig == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.BandSpecificConfig)))
 		for _, _item := range s.BandSpecificConfig {
 			p.WriteInt32(1)

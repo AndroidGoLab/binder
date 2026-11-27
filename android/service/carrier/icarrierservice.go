@@ -94,7 +94,7 @@ func (p *CarrierServiceProxy) GetCarrierConfig(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarrierService, MethodICarrierServiceGetCarrierConfig, TransactionICarrierServiceGetCarrierConfig)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierService, MethodICarrierServiceGetCarrierConfig)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierService, MethodICarrierServiceGetCarrierConfig, _err)
 	}

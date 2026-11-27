@@ -86,7 +86,7 @@ func (p *PackageMoveObserverProxy) OnCreated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageMoveObserver, MethodIPackageMoveObserverOnCreated, TransactionIPackageMoveObserverOnCreated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageMoveObserver, MethodIPackageMoveObserverOnCreated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageMoveObserver, MethodIPackageMoveObserverOnCreated, _err)
 	}
@@ -140,7 +140,7 @@ func (p *PackageMoveObserverProxy) OnStatusChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageMoveObserver, MethodIPackageMoveObserverOnStatusChanged, TransactionIPackageMoveObserverOnStatusChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageMoveObserver, MethodIPackageMoveObserverOnStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageMoveObserver, MethodIPackageMoveObserverOnStatusChanged, _err)
 	}

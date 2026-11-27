@@ -100,7 +100,7 @@ func (p *HdmiCecProxy) AddLogicalAddress(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiCec, MethodIHdmiCecAddLogicalAddress, TransactionIHdmiCecAddLogicalAddress)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHdmiCec, MethodIHdmiCecAddLogicalAddress, TransactionIHdmiCecAddLogicalAddress)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiCec, MethodIHdmiCecAddLogicalAddress, _err)
 	}
@@ -145,7 +145,7 @@ func (p *HdmiCecProxy) ClearLogicalAddress(
 	}()
 	_data.WriteInterfaceToken(DescriptorIHdmiCec)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiCec, MethodIHdmiCecClearLogicalAddress, TransactionIHdmiCecClearLogicalAddress)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHdmiCec, MethodIHdmiCecClearLogicalAddress, TransactionIHdmiCecClearLogicalAddress)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiCec, MethodIHdmiCecClearLogicalAddress, _err)
 	}
@@ -205,7 +205,7 @@ func (p *HdmiCecProxy) EnableAudioReturnChannel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiCec, MethodIHdmiCecEnableAudioReturnChannel, TransactionIHdmiCecEnableAudioReturnChannel)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHdmiCec, MethodIHdmiCecEnableAudioReturnChannel, TransactionIHdmiCecEnableAudioReturnChannel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiCec, MethodIHdmiCecEnableAudioReturnChannel, _err)
 	}
@@ -244,7 +244,7 @@ func (p *HdmiCecProxy) GetCecVersion(
 	}()
 	_data.WriteInterfaceToken(DescriptorIHdmiCec)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiCec, MethodIHdmiCecGetCecVersion, TransactionIHdmiCecGetCecVersion)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHdmiCec, MethodIHdmiCecGetCecVersion, TransactionIHdmiCecGetCecVersion)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiCec, MethodIHdmiCecGetCecVersion, _err)
 	}
@@ -288,7 +288,7 @@ func (p *HdmiCecProxy) GetPhysicalAddress(
 	}()
 	_data.WriteInterfaceToken(DescriptorIHdmiCec)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiCec, MethodIHdmiCecGetPhysicalAddress, TransactionIHdmiCecGetPhysicalAddress)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHdmiCec, MethodIHdmiCecGetPhysicalAddress, TransactionIHdmiCecGetPhysicalAddress)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiCec, MethodIHdmiCecGetPhysicalAddress, _err)
 	}
@@ -332,7 +332,7 @@ func (p *HdmiCecProxy) GetVendorId(
 	}()
 	_data.WriteInterfaceToken(DescriptorIHdmiCec)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiCec, MethodIHdmiCecGetVendorId, TransactionIHdmiCecGetVendorId)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHdmiCec, MethodIHdmiCecGetVendorId, TransactionIHdmiCecGetVendorId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiCec, MethodIHdmiCecGetVendorId, _err)
 	}
@@ -398,7 +398,7 @@ func (p *HdmiCecProxy) SendMessage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiCec, MethodIHdmiCecSendMessage, TransactionIHdmiCecSendMessage)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHdmiCec, MethodIHdmiCecSendMessage, TransactionIHdmiCecSendMessage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiCec, MethodIHdmiCecSendMessage, _err)
 	}
@@ -467,7 +467,7 @@ func (p *HdmiCecProxy) SetCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiCec, MethodIHdmiCecSetCallback, TransactionIHdmiCecSetCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHdmiCec, MethodIHdmiCecSetCallback, TransactionIHdmiCecSetCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiCec, MethodIHdmiCecSetCallback, _err)
 	}
@@ -527,7 +527,7 @@ func (p *HdmiCecProxy) SetLanguage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiCec, MethodIHdmiCecSetLanguage, TransactionIHdmiCecSetLanguage)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHdmiCec, MethodIHdmiCecSetLanguage, TransactionIHdmiCecSetLanguage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiCec, MethodIHdmiCecSetLanguage, _err)
 	}
@@ -582,7 +582,7 @@ func (p *HdmiCecProxy) EnableWakeupByOtp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiCec, MethodIHdmiCecEnableWakeupByOtp, TransactionIHdmiCecEnableWakeupByOtp)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHdmiCec, MethodIHdmiCecEnableWakeupByOtp, TransactionIHdmiCecEnableWakeupByOtp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiCec, MethodIHdmiCecEnableWakeupByOtp, _err)
 	}
@@ -637,7 +637,7 @@ func (p *HdmiCecProxy) EnableCec(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiCec, MethodIHdmiCecEnableCec, TransactionIHdmiCecEnableCec)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHdmiCec, MethodIHdmiCecEnableCec, TransactionIHdmiCecEnableCec)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiCec, MethodIHdmiCecEnableCec, _err)
 	}
@@ -692,7 +692,7 @@ func (p *HdmiCecProxy) EnableSystemCecControl(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiCec, MethodIHdmiCecEnableSystemCecControl, TransactionIHdmiCecEnableSystemCecControl)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHdmiCec, MethodIHdmiCecEnableSystemCecControl, TransactionIHdmiCecEnableSystemCecControl)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiCec, MethodIHdmiCecEnableSystemCecControl, _err)
 	}

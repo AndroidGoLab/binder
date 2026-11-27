@@ -25,8 +25,16 @@ func (s *AssociationRejectionData) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	p.WriteByteArray(s.Ssid)
-	p.WriteByteArray(s.Bssid)
+	if s.Ssid == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Ssid)
+	}
+	if s.Bssid == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Bssid)
+	}
 	p.WriteInt32(int32(s.StatusCode))
 	p.WriteBool(s.TimedOut)
 	p.WriteBool(s.IsMboAssocDisallowedReasonCodePresent)

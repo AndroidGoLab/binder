@@ -84,7 +84,7 @@ func (p *AugmentedAutofillServiceProxy) OnConnected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAugmentedAutofillService, MethodIAugmentedAutofillServiceOnConnected, TransactionIAugmentedAutofillServiceOnConnected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAugmentedAutofillService, MethodIAugmentedAutofillServiceOnConnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAugmentedAutofillService, MethodIAugmentedAutofillServiceOnConnected, _err)
 	}
@@ -112,7 +112,7 @@ func (p *AugmentedAutofillServiceProxy) OnDisconnected(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAugmentedAutofillService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAugmentedAutofillService, MethodIAugmentedAutofillServiceOnDisconnected, TransactionIAugmentedAutofillServiceOnDisconnected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAugmentedAutofillService, MethodIAugmentedAutofillServiceOnDisconnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAugmentedAutofillService, MethodIAugmentedAutofillServiceOnDisconnected, _err)
 	}
@@ -232,7 +232,7 @@ func (p *AugmentedAutofillServiceProxy) OnFillRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAugmentedAutofillService, MethodIAugmentedAutofillServiceOnFillRequest, TransactionIAugmentedAutofillServiceOnFillRequest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAugmentedAutofillService, MethodIAugmentedAutofillServiceOnFillRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAugmentedAutofillService, MethodIAugmentedAutofillServiceOnFillRequest, _err)
 	}
@@ -260,7 +260,7 @@ func (p *AugmentedAutofillServiceProxy) OnDestroyAllFillWindowsRequest(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAugmentedAutofillService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAugmentedAutofillService, MethodIAugmentedAutofillServiceOnDestroyAllFillWindowsRequest, TransactionIAugmentedAutofillServiceOnDestroyAllFillWindowsRequest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAugmentedAutofillService, MethodIAugmentedAutofillServiceOnDestroyAllFillWindowsRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAugmentedAutofillService, MethodIAugmentedAutofillServiceOnDestroyAllFillWindowsRequest, _err)
 	}

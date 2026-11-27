@@ -60,7 +60,9 @@ func (p *SpellCheckerSessionListenerProxy) OnGetSuggestions(
 		"[Landroid/view/textservice/SuggestionsInfo;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if results == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(results)))
 			for _, _item := range results {
 				_data.WriteInt32(1)
@@ -74,7 +76,9 @@ func (p *SpellCheckerSessionListenerProxy) OnGetSuggestions(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if results == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(results)))
 					for _, _item := range results {
 						_data.WriteInt32(1)
@@ -87,7 +91,7 @@ func (p *SpellCheckerSessionListenerProxy) OnGetSuggestions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISpellCheckerSessionListener, MethodISpellCheckerSessionListenerOnGetSuggestions, TransactionISpellCheckerSessionListenerOnGetSuggestions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpellCheckerSessionListener, MethodISpellCheckerSessionListenerOnGetSuggestions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpellCheckerSessionListener, MethodISpellCheckerSessionListenerOnGetSuggestions, _err)
 	}
@@ -120,7 +124,9 @@ func (p *SpellCheckerSessionListenerProxy) OnGetSentenceSuggestions(
 		"[Landroid/view/textservice/SentenceSuggestionsInfo;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if result == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(result)))
 			for _, _item := range result {
 				_data.WriteInt32(1)
@@ -134,7 +140,9 @@ func (p *SpellCheckerSessionListenerProxy) OnGetSentenceSuggestions(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if result == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(result)))
 					for _, _item := range result {
 						_data.WriteInt32(1)
@@ -147,7 +155,7 @@ func (p *SpellCheckerSessionListenerProxy) OnGetSentenceSuggestions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISpellCheckerSessionListener, MethodISpellCheckerSessionListenerOnGetSentenceSuggestions, TransactionISpellCheckerSessionListenerOnGetSentenceSuggestions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpellCheckerSessionListener, MethodISpellCheckerSessionListenerOnGetSentenceSuggestions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpellCheckerSessionListener, MethodISpellCheckerSessionListenerOnGetSentenceSuggestions, _err)
 	}

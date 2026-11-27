@@ -67,7 +67,7 @@ func (p *RetainSubscriptionsForFactoryResetCallbackProxy) OnComplete(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRetainSubscriptionsForFactoryResetCallback, MethodIRetainSubscriptionsForFactoryResetCallbackOnComplete, TransactionIRetainSubscriptionsForFactoryResetCallbackOnComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRetainSubscriptionsForFactoryResetCallback, MethodIRetainSubscriptionsForFactoryResetCallbackOnComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRetainSubscriptionsForFactoryResetCallback, MethodIRetainSubscriptionsForFactoryResetCallbackOnComplete, _err)
 	}

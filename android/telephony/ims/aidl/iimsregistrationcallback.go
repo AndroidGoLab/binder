@@ -90,7 +90,7 @@ func (p *ImsRegistrationCallbackProxy) OnRegistered(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnRegistered, TransactionIImsRegistrationCallbackOnRegistered)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnRegistered)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnRegistered, _err)
 	}
@@ -140,7 +140,7 @@ func (p *ImsRegistrationCallbackProxy) OnRegistering(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnRegistering, TransactionIImsRegistrationCallbackOnRegistering)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnRegistering)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnRegistering, _err)
 	}
@@ -200,7 +200,7 @@ func (p *ImsRegistrationCallbackProxy) OnDeregistered(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnDeregistered, TransactionIImsRegistrationCallbackOnDeregistered)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnDeregistered)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnDeregistered, _err)
 	}
@@ -271,7 +271,7 @@ func (p *ImsRegistrationCallbackProxy) OnDeregisteredWithDetails(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnDeregisteredWithDetails, TransactionIImsRegistrationCallbackOnDeregisteredWithDetails)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnDeregisteredWithDetails)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnDeregisteredWithDetails, _err)
 	}
@@ -326,7 +326,7 @@ func (p *ImsRegistrationCallbackProxy) OnTechnologyChangeFailed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnTechnologyChangeFailed, TransactionIImsRegistrationCallbackOnTechnologyChangeFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnTechnologyChangeFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnTechnologyChangeFailed, _err)
 	}
@@ -359,7 +359,9 @@ func (p *ImsRegistrationCallbackProxy) OnSubscriberAssociatedUriChanged(
 		"[Landroid/net/Uri;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if uris == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(uris)))
 			for _, _item := range uris {
 				_data.WriteInt32(1)
@@ -373,7 +375,9 @@ func (p *ImsRegistrationCallbackProxy) OnSubscriberAssociatedUriChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if uris == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(uris)))
 					for _, _item := range uris {
 						_data.WriteInt32(1)
@@ -386,7 +390,7 @@ func (p *ImsRegistrationCallbackProxy) OnSubscriberAssociatedUriChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnSubscriberAssociatedUriChanged, TransactionIImsRegistrationCallbackOnSubscriberAssociatedUriChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnSubscriberAssociatedUriChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnSubscriberAssociatedUriChanged, _err)
 	}

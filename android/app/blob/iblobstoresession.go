@@ -105,7 +105,7 @@ func (p *BlobStoreSessionProxy) OpenWrite(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBlobStoreSession, MethodIBlobStoreSessionOpenWrite, TransactionIBlobStoreSessionOpenWrite)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobStoreSession, MethodIBlobStoreSessionOpenWrite)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobStoreSession, MethodIBlobStoreSessionOpenWrite, _err)
 	}
@@ -149,7 +149,7 @@ func (p *BlobStoreSessionProxy) OpenRead(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBlobStoreSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBlobStoreSession, MethodIBlobStoreSessionOpenRead, TransactionIBlobStoreSessionOpenRead)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobStoreSession, MethodIBlobStoreSessionOpenRead)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobStoreSession, MethodIBlobStoreSessionOpenRead, _err)
 	}
@@ -201,11 +201,7 @@ func (p *BlobStoreSessionProxy) AllowPackageAccess(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
-		if certificate == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(certificate)
-		}
+		_data.WriteByteArray(certificate)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -213,16 +209,12 @@ func (p *BlobStoreSessionProxy) AllowPackageAccess(
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
-				if certificate == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(certificate)
-				}
+				_data.WriteByteArray(certificate)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBlobStoreSession, MethodIBlobStoreSessionAllowPackageAccess, TransactionIBlobStoreSessionAllowPackageAccess)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobStoreSession, MethodIBlobStoreSessionAllowPackageAccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobStoreSession, MethodIBlobStoreSessionAllowPackageAccess, _err)
 	}
@@ -261,7 +253,7 @@ func (p *BlobStoreSessionProxy) AllowSameSignatureAccess(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBlobStoreSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBlobStoreSession, MethodIBlobStoreSessionAllowSameSignatureAccess, TransactionIBlobStoreSessionAllowSameSignatureAccess)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobStoreSession, MethodIBlobStoreSessionAllowSameSignatureAccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobStoreSession, MethodIBlobStoreSessionAllowSameSignatureAccess, _err)
 	}
@@ -300,7 +292,7 @@ func (p *BlobStoreSessionProxy) AllowPublicAccess(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBlobStoreSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBlobStoreSession, MethodIBlobStoreSessionAllowPublicAccess, TransactionIBlobStoreSessionAllowPublicAccess)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobStoreSession, MethodIBlobStoreSessionAllowPublicAccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobStoreSession, MethodIBlobStoreSessionAllowPublicAccess, _err)
 	}
@@ -347,11 +339,7 @@ func (p *BlobStoreSessionProxy) IsPackageAccessAllowed(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
-		if certificate == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(certificate)
-		}
+		_data.WriteByteArray(certificate)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -359,16 +347,12 @@ func (p *BlobStoreSessionProxy) IsPackageAccessAllowed(
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
-				if certificate == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(certificate)
-				}
+				_data.WriteByteArray(certificate)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBlobStoreSession, MethodIBlobStoreSessionIsPackageAccessAllowed, TransactionIBlobStoreSessionIsPackageAccessAllowed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobStoreSession, MethodIBlobStoreSessionIsPackageAccessAllowed)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobStoreSession, MethodIBlobStoreSessionIsPackageAccessAllowed, _err)
 	}
@@ -412,7 +396,7 @@ func (p *BlobStoreSessionProxy) IsSameSignatureAccessAllowed(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBlobStoreSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBlobStoreSession, MethodIBlobStoreSessionIsSameSignatureAccessAllowed, TransactionIBlobStoreSessionIsSameSignatureAccessAllowed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobStoreSession, MethodIBlobStoreSessionIsSameSignatureAccessAllowed)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobStoreSession, MethodIBlobStoreSessionIsSameSignatureAccessAllowed, _err)
 	}
@@ -456,7 +440,7 @@ func (p *BlobStoreSessionProxy) IsPublicAccessAllowed(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBlobStoreSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBlobStoreSession, MethodIBlobStoreSessionIsPublicAccessAllowed, TransactionIBlobStoreSessionIsPublicAccessAllowed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobStoreSession, MethodIBlobStoreSessionIsPublicAccessAllowed)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobStoreSession, MethodIBlobStoreSessionIsPublicAccessAllowed, _err)
 	}
@@ -500,7 +484,7 @@ func (p *BlobStoreSessionProxy) GetSize(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBlobStoreSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBlobStoreSession, MethodIBlobStoreSessionGetSize, TransactionIBlobStoreSessionGetSize)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobStoreSession, MethodIBlobStoreSessionGetSize)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobStoreSession, MethodIBlobStoreSessionGetSize, _err)
 	}
@@ -544,7 +528,7 @@ func (p *BlobStoreSessionProxy) Close(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBlobStoreSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBlobStoreSession, MethodIBlobStoreSessionClose, TransactionIBlobStoreSessionClose)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobStoreSession, MethodIBlobStoreSessionClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobStoreSession, MethodIBlobStoreSessionClose, _err)
 	}
@@ -583,7 +567,7 @@ func (p *BlobStoreSessionProxy) Abandon(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBlobStoreSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBlobStoreSession, MethodIBlobStoreSessionAbandon, TransactionIBlobStoreSessionAbandon)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobStoreSession, MethodIBlobStoreSessionAbandon)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobStoreSession, MethodIBlobStoreSessionAbandon, _err)
 	}
@@ -646,7 +630,7 @@ func (p *BlobStoreSessionProxy) Commit(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBlobStoreSession, MethodIBlobStoreSessionCommit, TransactionIBlobStoreSessionCommit)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobStoreSession, MethodIBlobStoreSessionCommit)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobStoreSession, MethodIBlobStoreSessionCommit, _err)
 	}

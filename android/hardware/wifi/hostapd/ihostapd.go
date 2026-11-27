@@ -99,7 +99,7 @@ func (p *HostapdProxy) AddAccessPoint(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHostapd, MethodIHostapdAddAccessPoint, TransactionIHostapdAddAccessPoint)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHostapd, MethodIHostapdAddAccessPoint, TransactionIHostapdAddAccessPoint)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHostapd, MethodIHostapdAddAccessPoint, _err)
 	}
@@ -172,7 +172,7 @@ func (p *HostapdProxy) ForceClientDisconnect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHostapd, MethodIHostapdForceClientDisconnect, TransactionIHostapdForceClientDisconnect)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHostapd, MethodIHostapdForceClientDisconnect, TransactionIHostapdForceClientDisconnect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHostapd, MethodIHostapdForceClientDisconnect, _err)
 	}
@@ -235,7 +235,7 @@ func (p *HostapdProxy) RegisterCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHostapd, MethodIHostapdRegisterCallback, TransactionIHostapdRegisterCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHostapd, MethodIHostapdRegisterCallback, TransactionIHostapdRegisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHostapd, MethodIHostapdRegisterCallback, _err)
 	}
@@ -295,7 +295,7 @@ func (p *HostapdProxy) RemoveAccessPoint(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHostapd, MethodIHostapdRemoveAccessPoint, TransactionIHostapdRemoveAccessPoint)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHostapd, MethodIHostapdRemoveAccessPoint, TransactionIHostapdRemoveAccessPoint)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHostapd, MethodIHostapdRemoveAccessPoint, _err)
 	}
@@ -350,7 +350,7 @@ func (p *HostapdProxy) SetDebugParams(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHostapd, MethodIHostapdSetDebugParams, TransactionIHostapdSetDebugParams)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHostapd, MethodIHostapdSetDebugParams, TransactionIHostapdSetDebugParams)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHostapd, MethodIHostapdSetDebugParams, _err)
 	}
@@ -389,7 +389,7 @@ func (p *HostapdProxy) Terminate(
 	}()
 	_data.WriteInterfaceToken(DescriptorIHostapd)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHostapd, MethodIHostapdTerminate, TransactionIHostapdTerminate)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHostapd, MethodIHostapdTerminate, TransactionIHostapdTerminate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHostapd, MethodIHostapdTerminate, _err)
 	}

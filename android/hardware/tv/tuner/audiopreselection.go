@@ -25,9 +25,7 @@ func (s *AudioPreselection) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.PreselectionId)
-	if s.Labels == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Labels)))
 		for _, _item := range s.Labels {
 			p.WriteInt32(1)

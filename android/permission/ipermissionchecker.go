@@ -120,7 +120,7 @@ func (p *PermissionCheckerProxy) CheckPermission(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionChecker, MethodIPermissionCheckerCheckPermission, TransactionIPermissionCheckerCheckPermission)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionChecker, MethodIPermissionCheckerCheckPermission)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionChecker, MethodIPermissionCheckerCheckPermission, _err)
 	}
@@ -205,7 +205,7 @@ func (p *PermissionCheckerProxy) FinishDataDelivery(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionChecker, MethodIPermissionCheckerFinishDataDelivery, TransactionIPermissionCheckerFinishDataDelivery)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionChecker, MethodIPermissionCheckerFinishDataDelivery)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionChecker, MethodIPermissionCheckerFinishDataDelivery, _err)
 	}
@@ -295,7 +295,7 @@ func (p *PermissionCheckerProxy) CheckOp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionChecker, MethodIPermissionCheckerCheckOp, TransactionIPermissionCheckerCheckOp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionChecker, MethodIPermissionCheckerCheckOp)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionChecker, MethodIPermissionCheckerCheckOp, _err)
 	}

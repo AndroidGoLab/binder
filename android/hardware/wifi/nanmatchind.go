@@ -39,9 +39,21 @@ func (s *NanMatchInd) MarshalParcel(
 	p.WritePaddedByte(s.DiscoverySessionId)
 	p.WriteInt32(s.PeerId)
 	p.WriteFixedByteArray(s.Addr, 6)
-	p.WriteByteArray(s.ServiceSpecificInfo)
-	p.WriteByteArray(s.ExtendedServiceSpecificInfo)
-	p.WriteByteArray(s.MatchFilter)
+	if s.ServiceSpecificInfo == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.ServiceSpecificInfo)
+	}
+	if s.ExtendedServiceSpecificInfo == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.ExtendedServiceSpecificInfo)
+	}
+	if s.MatchFilter == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.MatchFilter)
+	}
 	p.WriteBool(s.MatchOccurredInBeaconFlag)
 	p.WriteBool(s.OutOfResourceFlag)
 	p.WritePaddedByte(s.RssiValue)
@@ -50,7 +62,11 @@ func (s *NanMatchInd) MarshalParcel(
 	p.WriteBool(s.PeerRequiresRanging)
 	p.WriteInt32(s.RangingMeasurementInMm)
 	p.WriteInt32(s.RangingIndicationType)
-	p.WriteByteArray(s.Scid)
+	if s.Scid == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Scid)
+	}
 	p.WriteInt32(1) // non-null indicator
 	if _err := s.PeerPairingConfig.MarshalParcel(ctx, p); _err != nil {
 		return _err

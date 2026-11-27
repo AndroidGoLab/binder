@@ -89,7 +89,7 @@ func (p *MidiManagerProxy) GetDevices(
 	}()
 	_data.WriteInterfaceToken(DescriptorIMidiManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMidiManager, MethodIMidiManagerGetDevices, TransactionIMidiManagerGetDevices)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMidiManager, MethodIMidiManagerGetDevices)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMidiManager, MethodIMidiManagerGetDevices, _err)
 	}
@@ -167,7 +167,7 @@ func (p *MidiManagerProxy) GetDevicesForTransport(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMidiManager, MethodIMidiManagerGetDevicesForTransport, TransactionIMidiManagerGetDevicesForTransport)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMidiManager, MethodIMidiManagerGetDevicesForTransport)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMidiManager, MethodIMidiManagerGetDevicesForTransport, _err)
 	}
@@ -262,7 +262,7 @@ func (p *MidiManagerProxy) RegisterListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMidiManager, MethodIMidiManagerRegisterListener, TransactionIMidiManagerRegisterListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMidiManager, MethodIMidiManagerRegisterListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMidiManager, MethodIMidiManagerRegisterListener, _err)
 	}
@@ -339,7 +339,7 @@ func (p *MidiManagerProxy) UnregisterListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMidiManager, MethodIMidiManagerUnregisterListener, TransactionIMidiManagerUnregisterListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMidiManager, MethodIMidiManagerUnregisterListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMidiManager, MethodIMidiManagerUnregisterListener, _err)
 	}
@@ -427,7 +427,7 @@ func (p *MidiManagerProxy) OpenDevice(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMidiManager, MethodIMidiManagerOpenDevice, TransactionIMidiManagerOpenDevice)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMidiManager, MethodIMidiManagerOpenDevice)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMidiManager, MethodIMidiManagerOpenDevice, _err)
 	}
@@ -515,7 +515,7 @@ func (p *MidiManagerProxy) OpenBluetoothDevice(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMidiManager, MethodIMidiManagerOpenBluetoothDevice, TransactionIMidiManagerOpenBluetoothDevice)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMidiManager, MethodIMidiManagerOpenBluetoothDevice)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMidiManager, MethodIMidiManagerOpenBluetoothDevice, _err)
 	}
@@ -592,7 +592,7 @@ func (p *MidiManagerProxy) CloseDevice(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMidiManager, MethodIMidiManagerCloseDevice, TransactionIMidiManagerCloseDevice)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMidiManager, MethodIMidiManagerCloseDevice)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMidiManager, MethodIMidiManagerCloseDevice, _err)
 	}
@@ -664,13 +664,17 @@ func (p *MidiManagerProxy) RegisterDeviceServer(
 		}
 		_data.WriteInt32(numInputPorts)
 		_data.WriteInt32(numOutputPorts)
-		{
+		if inputPortNames == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(inputPortNames)))
 			for _, _item := range inputPortNames {
 				_data.WriteString16(_item)
 			}
 		}
-		{
+		if outputPortNames == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(outputPortNames)))
 			for _, _item := range outputPortNames {
 				_data.WriteString16(_item)
@@ -695,14 +699,18 @@ func (p *MidiManagerProxy) RegisterDeviceServer(
 			case 2:
 				_data.WriteInt32(numOutputPorts)
 			case 3:
-				{
+				if inputPortNames == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(inputPortNames)))
 					for _, _item := range inputPortNames {
 						_data.WriteString16(_item)
 					}
 				}
 			case 4:
-				{
+				if outputPortNames == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(outputPortNames)))
 					for _, _item := range outputPortNames {
 						_data.WriteString16(_item)
@@ -721,7 +729,7 @@ func (p *MidiManagerProxy) RegisterDeviceServer(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMidiManager, MethodIMidiManagerRegisterDeviceServer, TransactionIMidiManagerRegisterDeviceServer)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMidiManager, MethodIMidiManagerRegisterDeviceServer)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMidiManager, MethodIMidiManagerRegisterDeviceServer, _err)
 	}
@@ -799,7 +807,7 @@ func (p *MidiManagerProxy) UnregisterDeviceServer(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMidiManager, MethodIMidiManagerUnregisterDeviceServer, TransactionIMidiManagerUnregisterDeviceServer)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMidiManager, MethodIMidiManagerUnregisterDeviceServer)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMidiManager, MethodIMidiManagerUnregisterDeviceServer, _err)
 	}
@@ -864,7 +872,7 @@ func (p *MidiManagerProxy) GetServiceDeviceInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMidiManager, MethodIMidiManagerGetServiceDeviceInfo, TransactionIMidiManagerGetServiceDeviceInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMidiManager, MethodIMidiManagerGetServiceDeviceInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMidiManager, MethodIMidiManagerGetServiceDeviceInfo, _err)
 	}
@@ -935,7 +943,7 @@ func (p *MidiManagerProxy) GetDeviceStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMidiManager, MethodIMidiManagerGetDeviceStatus, TransactionIMidiManagerGetDeviceStatus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMidiManager, MethodIMidiManagerGetDeviceStatus)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMidiManager, MethodIMidiManagerGetDeviceStatus, _err)
 	}
@@ -1019,7 +1027,7 @@ func (p *MidiManagerProxy) SetDeviceStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMidiManager, MethodIMidiManagerSetDeviceStatus, TransactionIMidiManagerSetDeviceStatus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMidiManager, MethodIMidiManagerSetDeviceStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMidiManager, MethodIMidiManagerSetDeviceStatus, _err)
 	}
@@ -1097,7 +1105,7 @@ func (p *MidiManagerProxy) UpdateTotalBytes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMidiManager, MethodIMidiManagerUpdateTotalBytes, TransactionIMidiManagerUpdateTotalBytes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMidiManager, MethodIMidiManagerUpdateTotalBytes)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMidiManager, MethodIMidiManagerUpdateTotalBytes, _err)
 	}

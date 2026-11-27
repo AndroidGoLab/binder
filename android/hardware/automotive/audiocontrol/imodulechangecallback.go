@@ -84,7 +84,7 @@ func (p *ModuleChangeCallbackProxy) OnAudioPortsChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIModuleChangeCallback, MethodIModuleChangeCallbackOnAudioPortsChanged, TransactionIModuleChangeCallbackOnAudioPortsChanged)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIModuleChangeCallback, MethodIModuleChangeCallbackOnAudioPortsChanged, TransactionIModuleChangeCallbackOnAudioPortsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIModuleChangeCallback, MethodIModuleChangeCallbackOnAudioPortsChanged, _err)
 	}

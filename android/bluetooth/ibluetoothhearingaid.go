@@ -135,7 +135,7 @@ func (p *BluetoothHearingAidProxy) Connect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHearingAid, MethodIBluetoothHearingAidConnect, TransactionIBluetoothHearingAidConnect)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHearingAid, MethodIBluetoothHearingAidConnect)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHearingAid, MethodIBluetoothHearingAidConnect, _err)
 	}
@@ -221,7 +221,7 @@ func (p *BluetoothHearingAidProxy) Disconnect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHearingAid, MethodIBluetoothHearingAidDisconnect, TransactionIBluetoothHearingAidDisconnect)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHearingAid, MethodIBluetoothHearingAidDisconnect)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHearingAid, MethodIBluetoothHearingAidDisconnect, _err)
 	}
@@ -296,7 +296,7 @@ func (p *BluetoothHearingAidProxy) GetConnectedDevices(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHearingAid, MethodIBluetoothHearingAidGetConnectedDevices, TransactionIBluetoothHearingAidGetConnectedDevices)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHearingAid, MethodIBluetoothHearingAidGetConnectedDevices)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHearingAid, MethodIBluetoothHearingAidGetConnectedDevices, _err)
 	}
@@ -374,7 +374,9 @@ func (p *BluetoothHearingAidProxy) GetDevicesMatchingConnectionStates(
 		"Landroid/content/AttributionSource;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if states == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(states)))
 			for _, _item := range states {
 				_data.WriteInt32(_item)
@@ -389,7 +391,9 @@ func (p *BluetoothHearingAidProxy) GetDevicesMatchingConnectionStates(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if states == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(states)))
 					for _, _item := range states {
 						_data.WriteInt32(_item)
@@ -404,7 +408,7 @@ func (p *BluetoothHearingAidProxy) GetDevicesMatchingConnectionStates(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHearingAid, MethodIBluetoothHearingAidGetDevicesMatchingConnectionStates, TransactionIBluetoothHearingAidGetDevicesMatchingConnectionStates)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHearingAid, MethodIBluetoothHearingAidGetDevicesMatchingConnectionStates)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHearingAid, MethodIBluetoothHearingAidGetDevicesMatchingConnectionStates, _err)
 	}
@@ -508,7 +512,7 @@ func (p *BluetoothHearingAidProxy) GetConnectionState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHearingAid, MethodIBluetoothHearingAidGetConnectionState, TransactionIBluetoothHearingAidGetConnectionState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHearingAid, MethodIBluetoothHearingAidGetConnectionState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHearingAid, MethodIBluetoothHearingAidGetConnectionState, _err)
 	}
@@ -594,7 +598,7 @@ func (p *BluetoothHearingAidProxy) SetActiveDevice(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHearingAid, MethodIBluetoothHearingAidSetActiveDevice, TransactionIBluetoothHearingAidSetActiveDevice)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHearingAid, MethodIBluetoothHearingAidSetActiveDevice)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHearingAid, MethodIBluetoothHearingAidSetActiveDevice, _err)
 	}
@@ -669,7 +673,7 @@ func (p *BluetoothHearingAidProxy) GetActiveDevices(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHearingAid, MethodIBluetoothHearingAidGetActiveDevices, TransactionIBluetoothHearingAidGetActiveDevices)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHearingAid, MethodIBluetoothHearingAidGetActiveDevices)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHearingAid, MethodIBluetoothHearingAidGetActiveDevices, _err)
 	}
@@ -778,7 +782,7 @@ func (p *BluetoothHearingAidProxy) SetConnectionPolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHearingAid, MethodIBluetoothHearingAidSetConnectionPolicy, TransactionIBluetoothHearingAidSetConnectionPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHearingAid, MethodIBluetoothHearingAidSetConnectionPolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHearingAid, MethodIBluetoothHearingAidSetConnectionPolicy, _err)
 	}
@@ -864,7 +868,7 @@ func (p *BluetoothHearingAidProxy) GetConnectionPolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHearingAid, MethodIBluetoothHearingAidGetConnectionPolicy, TransactionIBluetoothHearingAidGetConnectionPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHearingAid, MethodIBluetoothHearingAidGetConnectionPolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHearingAid, MethodIBluetoothHearingAidGetConnectionPolicy, _err)
 	}
@@ -944,7 +948,7 @@ func (p *BluetoothHearingAidProxy) SetVolume(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHearingAid, MethodIBluetoothHearingAidSetVolume, TransactionIBluetoothHearingAidSetVolume)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHearingAid, MethodIBluetoothHearingAidSetVolume)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHearingAid, MethodIBluetoothHearingAidSetVolume, _err)
 	}
@@ -1025,7 +1029,7 @@ func (p *BluetoothHearingAidProxy) GetHiSyncId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHearingAid, MethodIBluetoothHearingAidGetHiSyncId, TransactionIBluetoothHearingAidGetHiSyncId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHearingAid, MethodIBluetoothHearingAidGetHiSyncId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHearingAid, MethodIBluetoothHearingAidGetHiSyncId, _err)
 	}
@@ -1111,7 +1115,7 @@ func (p *BluetoothHearingAidProxy) GetDeviceSide(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHearingAid, MethodIBluetoothHearingAidGetDeviceSide, TransactionIBluetoothHearingAidGetDeviceSide)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHearingAid, MethodIBluetoothHearingAidGetDeviceSide)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHearingAid, MethodIBluetoothHearingAidGetDeviceSide, _err)
 	}
@@ -1197,7 +1201,7 @@ func (p *BluetoothHearingAidProxy) GetDeviceMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHearingAid, MethodIBluetoothHearingAidGetDeviceMode, TransactionIBluetoothHearingAidGetDeviceMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHearingAid, MethodIBluetoothHearingAidGetDeviceMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHearingAid, MethodIBluetoothHearingAidGetDeviceMode, _err)
 	}
@@ -1283,7 +1287,7 @@ func (p *BluetoothHearingAidProxy) GetAdvertisementServiceData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHearingAid, MethodIBluetoothHearingAidGetAdvertisementServiceData, TransactionIBluetoothHearingAidGetAdvertisementServiceData)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHearingAid, MethodIBluetoothHearingAidGetAdvertisementServiceData)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHearingAid, MethodIBluetoothHearingAidGetAdvertisementServiceData, _err)
 	}

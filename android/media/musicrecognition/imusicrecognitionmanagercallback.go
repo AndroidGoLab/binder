@@ -96,7 +96,7 @@ func (p *MusicRecognitionManagerCallbackProxy) OnRecognitionSucceeded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMusicRecognitionManagerCallback, MethodIMusicRecognitionManagerCallbackOnRecognitionSucceeded, TransactionIMusicRecognitionManagerCallbackOnRecognitionSucceeded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMusicRecognitionManagerCallback, MethodIMusicRecognitionManagerCallbackOnRecognitionSucceeded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMusicRecognitionManagerCallback, MethodIMusicRecognitionManagerCallbackOnRecognitionSucceeded, _err)
 	}
@@ -140,7 +140,7 @@ func (p *MusicRecognitionManagerCallbackProxy) OnRecognitionFailed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMusicRecognitionManagerCallback, MethodIMusicRecognitionManagerCallbackOnRecognitionFailed, TransactionIMusicRecognitionManagerCallbackOnRecognitionFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMusicRecognitionManagerCallback, MethodIMusicRecognitionManagerCallbackOnRecognitionFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMusicRecognitionManagerCallback, MethodIMusicRecognitionManagerCallbackOnRecognitionFailed, _err)
 	}
@@ -168,7 +168,7 @@ func (p *MusicRecognitionManagerCallbackProxy) OnAudioStreamClosed(
 	}()
 	_data.WriteInterfaceToken(DescriptorIMusicRecognitionManagerCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMusicRecognitionManagerCallback, MethodIMusicRecognitionManagerCallbackOnAudioStreamClosed, TransactionIMusicRecognitionManagerCallbackOnAudioStreamClosed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMusicRecognitionManagerCallback, MethodIMusicRecognitionManagerCallbackOnAudioStreamClosed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMusicRecognitionManagerCallback, MethodIMusicRecognitionManagerCallbackOnAudioStreamClosed, _err)
 	}

@@ -85,7 +85,7 @@ func (p *SchedulingPolicyServiceProxy) RequestPriority(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISchedulingPolicyService, MethodISchedulingPolicyServiceRequestPriority, TransactionISchedulingPolicyServiceRequestPriority)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISchedulingPolicyService, MethodISchedulingPolicyServiceRequestPriority)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISchedulingPolicyService, MethodISchedulingPolicyServiceRequestPriority, _err)
 	}
@@ -158,7 +158,7 @@ func (p *SchedulingPolicyServiceProxy) RequestCpusetBoost(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISchedulingPolicyService, MethodISchedulingPolicyServiceRequestCpusetBoost, TransactionISchedulingPolicyServiceRequestCpusetBoost)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISchedulingPolicyService, MethodISchedulingPolicyServiceRequestCpusetBoost)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISchedulingPolicyService, MethodISchedulingPolicyServiceRequestCpusetBoost, _err)
 	}

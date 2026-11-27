@@ -71,7 +71,7 @@ func (p *NativeSpatializerCallbackProxy) OnLevelChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINativeSpatializerCallback, MethodINativeSpatializerCallbackOnLevelChanged, TransactionINativeSpatializerCallbackOnLevelChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINativeSpatializerCallback, MethodINativeSpatializerCallbackOnLevelChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINativeSpatializerCallback, MethodINativeSpatializerCallbackOnLevelChanged, _err)
 	}
@@ -115,7 +115,7 @@ func (p *NativeSpatializerCallbackProxy) OnOutputChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINativeSpatializerCallback, MethodINativeSpatializerCallbackOnOutputChanged, TransactionINativeSpatializerCallbackOnOutputChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINativeSpatializerCallback, MethodINativeSpatializerCallbackOnOutputChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINativeSpatializerCallback, MethodINativeSpatializerCallbackOnOutputChanged, _err)
 	}

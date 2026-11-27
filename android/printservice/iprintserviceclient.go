@@ -84,7 +84,7 @@ func (p *PrintServiceClientProxy) GetPrintJobInfos(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPrintServiceClient)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintServiceClient, MethodIPrintServiceClientGetPrintJobInfos, TransactionIPrintServiceClientGetPrintJobInfos)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintServiceClient, MethodIPrintServiceClientGetPrintJobInfos)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintServiceClient, MethodIPrintServiceClientGetPrintJobInfos, _err)
 	}
@@ -168,7 +168,7 @@ func (p *PrintServiceClientProxy) GetPrintJobInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintServiceClient, MethodIPrintServiceClientGetPrintJobInfo, TransactionIPrintServiceClientGetPrintJobInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintServiceClient, MethodIPrintServiceClientGetPrintJobInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintServiceClient, MethodIPrintServiceClientGetPrintJobInfo, _err)
 	}
@@ -249,7 +249,7 @@ func (p *PrintServiceClientProxy) SetPrintJobState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintServiceClient, MethodIPrintServiceClientSetPrintJobState, TransactionIPrintServiceClientSetPrintJobState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintServiceClient, MethodIPrintServiceClientSetPrintJobState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintServiceClient, MethodIPrintServiceClientSetPrintJobState, _err)
 	}
@@ -320,7 +320,7 @@ func (p *PrintServiceClientProxy) SetPrintJobTag(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintServiceClient, MethodIPrintServiceClientSetPrintJobTag, TransactionIPrintServiceClientSetPrintJobTag)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintServiceClient, MethodIPrintServiceClientSetPrintJobTag)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintServiceClient, MethodIPrintServiceClientSetPrintJobTag, _err)
 	}
@@ -391,7 +391,7 @@ func (p *PrintServiceClientProxy) WritePrintJobData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintServiceClient, MethodIPrintServiceClientWritePrintJobData, TransactionIPrintServiceClientWritePrintJobData)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintServiceClient, MethodIPrintServiceClientWritePrintJobData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintServiceClient, MethodIPrintServiceClientWritePrintJobData, _err)
 	}
@@ -446,7 +446,7 @@ func (p *PrintServiceClientProxy) SetProgress(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintServiceClient, MethodIPrintServiceClientSetProgress, TransactionIPrintServiceClientSetProgress)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintServiceClient, MethodIPrintServiceClientSetProgress)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintServiceClient, MethodIPrintServiceClientSetProgress, _err)
 	}
@@ -516,7 +516,7 @@ func (p *PrintServiceClientProxy) SetStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintServiceClient, MethodIPrintServiceClientSetStatus, TransactionIPrintServiceClientSetStatus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintServiceClient, MethodIPrintServiceClientSetStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintServiceClient, MethodIPrintServiceClientSetStatus, _err)
 	}
@@ -596,7 +596,7 @@ func (p *PrintServiceClientProxy) SetStatusRes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintServiceClient, MethodIPrintServiceClientSetStatusRes, TransactionIPrintServiceClientSetStatusRes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintServiceClient, MethodIPrintServiceClientSetStatusRes)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintServiceClient, MethodIPrintServiceClientSetStatusRes, _err)
 	}
@@ -662,7 +662,7 @@ func (p *PrintServiceClientProxy) OnPrintersAdded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintServiceClient, MethodIPrintServiceClientOnPrintersAdded, TransactionIPrintServiceClientOnPrintersAdded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintServiceClient, MethodIPrintServiceClientOnPrintersAdded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintServiceClient, MethodIPrintServiceClientOnPrintersAdded, _err)
 	}
@@ -723,7 +723,7 @@ func (p *PrintServiceClientProxy) OnPrintersRemoved(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintServiceClient, MethodIPrintServiceClientOnPrintersRemoved, TransactionIPrintServiceClientOnPrintersRemoved)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintServiceClient, MethodIPrintServiceClientOnPrintersRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintServiceClient, MethodIPrintServiceClientOnPrintersRemoved, _err)
 	}
@@ -795,7 +795,7 @@ func (p *PrintServiceClientProxy) OnCustomPrinterIconLoaded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintServiceClient, MethodIPrintServiceClientOnCustomPrinterIconLoaded, TransactionIPrintServiceClientOnCustomPrinterIconLoaded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintServiceClient, MethodIPrintServiceClientOnCustomPrinterIconLoaded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintServiceClient, MethodIPrintServiceClientOnCustomPrinterIconLoaded, _err)
 	}

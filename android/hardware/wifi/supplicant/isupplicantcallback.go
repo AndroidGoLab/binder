@@ -70,7 +70,7 @@ func (p *SupplicantCallbackProxy) OnInterfaceCreated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantCallback, MethodISupplicantCallbackOnInterfaceCreated, TransactionISupplicantCallbackOnInterfaceCreated)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantCallback, MethodISupplicantCallbackOnInterfaceCreated, TransactionISupplicantCallbackOnInterfaceCreated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantCallback, MethodISupplicantCallbackOnInterfaceCreated, _err)
 	}
@@ -114,7 +114,7 @@ func (p *SupplicantCallbackProxy) OnInterfaceRemoved(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantCallback, MethodISupplicantCallbackOnInterfaceRemoved, TransactionISupplicantCallbackOnInterfaceRemoved)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantCallback, MethodISupplicantCallbackOnInterfaceRemoved, TransactionISupplicantCallbackOnInterfaceRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantCallback, MethodISupplicantCallbackOnInterfaceRemoved, _err)
 	}

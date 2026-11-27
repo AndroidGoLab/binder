@@ -101,7 +101,7 @@ func (p *RequestProcessorImplProxy) SetImageProcessor(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRequestProcessorImpl, MethodIRequestProcessorImplSetImageProcessor, TransactionIRequestProcessorImplSetImageProcessor)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRequestProcessorImpl, MethodIRequestProcessorImplSetImageProcessor)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRequestProcessorImpl, MethodIRequestProcessorImplSetImageProcessor, _err)
 	}
@@ -180,7 +180,7 @@ func (p *RequestProcessorImplProxy) Submit(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRequestProcessorImpl, MethodIRequestProcessorImplSubmit, TransactionIRequestProcessorImplSubmit)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRequestProcessorImpl, MethodIRequestProcessorImplSubmit)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRequestProcessorImpl, MethodIRequestProcessorImplSubmit, _err)
 	}
@@ -240,7 +240,9 @@ func (p *RequestProcessorImplProxy) SubmitBurst(
 		"Landroid/hardware/camera2/extension/IRequestCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if requests == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(requests)))
 			for _, _item := range requests {
 				_data.WriteInt32(1)
@@ -257,7 +259,9 @@ func (p *RequestProcessorImplProxy) SubmitBurst(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if requests == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(requests)))
 					for _, _item := range requests {
 						_data.WriteInt32(1)
@@ -274,7 +278,7 @@ func (p *RequestProcessorImplProxy) SubmitBurst(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRequestProcessorImpl, MethodIRequestProcessorImplSubmitBurst, TransactionIRequestProcessorImplSubmitBurst)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRequestProcessorImpl, MethodIRequestProcessorImplSubmitBurst)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRequestProcessorImpl, MethodIRequestProcessorImplSubmitBurst, _err)
 	}
@@ -358,7 +362,7 @@ func (p *RequestProcessorImplProxy) SetRepeating(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRequestProcessorImpl, MethodIRequestProcessorImplSetRepeating, TransactionIRequestProcessorImplSetRepeating)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRequestProcessorImpl, MethodIRequestProcessorImplSetRepeating)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRequestProcessorImpl, MethodIRequestProcessorImplSetRepeating, _err)
 	}
@@ -407,7 +411,7 @@ func (p *RequestProcessorImplProxy) AbortCaptures(
 	}()
 	_data.WriteInterfaceToken(DescriptorIRequestProcessorImpl)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRequestProcessorImpl, MethodIRequestProcessorImplAbortCaptures, TransactionIRequestProcessorImplAbortCaptures)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRequestProcessorImpl, MethodIRequestProcessorImplAbortCaptures)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRequestProcessorImpl, MethodIRequestProcessorImplAbortCaptures, _err)
 	}
@@ -446,7 +450,7 @@ func (p *RequestProcessorImplProxy) StopRepeating(
 	}()
 	_data.WriteInterfaceToken(DescriptorIRequestProcessorImpl)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRequestProcessorImpl, MethodIRequestProcessorImplStopRepeating, TransactionIRequestProcessorImplStopRepeating)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRequestProcessorImpl, MethodIRequestProcessorImplStopRepeating)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRequestProcessorImpl, MethodIRequestProcessorImplStopRepeating, _err)
 	}

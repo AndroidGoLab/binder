@@ -51,7 +51,7 @@ func (p *AcknowledgeEventProxy) EventReceived(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAcknowledgeEvent)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAcknowledgeEvent, MethodIAcknowledgeEventEventReceived, TransactionIAcknowledgeEventEventReceived)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAcknowledgeEvent, MethodIAcknowledgeEventEventReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAcknowledgeEvent, MethodIAcknowledgeEventEventReceived, _err)
 	}

@@ -84,7 +84,7 @@ func (p *BackupObserverProxy) OnUpdate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupObserver, MethodIBackupObserverOnUpdate, TransactionIBackupObserverOnUpdate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupObserver, MethodIBackupObserverOnUpdate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupObserver, MethodIBackupObserverOnUpdate, _err)
 	}
@@ -133,7 +133,7 @@ func (p *BackupObserverProxy) OnResult(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupObserver, MethodIBackupObserverOnResult, TransactionIBackupObserverOnResult)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupObserver, MethodIBackupObserverOnResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupObserver, MethodIBackupObserverOnResult, _err)
 	}
@@ -177,7 +177,7 @@ func (p *BackupObserverProxy) BackupFinished(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupObserver, MethodIBackupObserverBackupFinished, TransactionIBackupObserverBackupFinished)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupObserver, MethodIBackupObserverBackupFinished)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupObserver, MethodIBackupObserverBackupFinished, _err)
 	}

@@ -81,7 +81,7 @@ func (p *ThermalProxy) GetCoolingDevices(
 	}()
 	_data.WriteInterfaceToken(DescriptorIThermal)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIThermal, MethodIThermalGetCoolingDevices, TransactionIThermalGetCoolingDevices)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIThermal, MethodIThermalGetCoolingDevices, TransactionIThermalGetCoolingDevices)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIThermal, MethodIThermalGetCoolingDevices, _err)
 	}
@@ -159,7 +159,7 @@ func (p *ThermalProxy) GetCoolingDevicesWithType(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIThermal, MethodIThermalGetCoolingDevicesWithType, TransactionIThermalGetCoolingDevicesWithType)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIThermal, MethodIThermalGetCoolingDevicesWithType, TransactionIThermalGetCoolingDevicesWithType)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIThermal, MethodIThermalGetCoolingDevicesWithType, _err)
 	}
@@ -221,7 +221,7 @@ func (p *ThermalProxy) GetTemperatures(
 	}()
 	_data.WriteInterfaceToken(DescriptorIThermal)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIThermal, MethodIThermalGetTemperatures, TransactionIThermalGetTemperatures)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIThermal, MethodIThermalGetTemperatures, TransactionIThermalGetTemperatures)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIThermal, MethodIThermalGetTemperatures, _err)
 	}
@@ -299,7 +299,7 @@ func (p *ThermalProxy) GetTemperaturesWithType(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIThermal, MethodIThermalGetTemperaturesWithType, TransactionIThermalGetTemperaturesWithType)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIThermal, MethodIThermalGetTemperaturesWithType, TransactionIThermalGetTemperaturesWithType)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIThermal, MethodIThermalGetTemperaturesWithType, _err)
 	}
@@ -361,7 +361,7 @@ func (p *ThermalProxy) GetTemperatureThresholds(
 	}()
 	_data.WriteInterfaceToken(DescriptorIThermal)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIThermal, MethodIThermalGetTemperatureThresholds, TransactionIThermalGetTemperatureThresholds)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIThermal, MethodIThermalGetTemperatureThresholds, TransactionIThermalGetTemperatureThresholds)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIThermal, MethodIThermalGetTemperatureThresholds, _err)
 	}
@@ -439,7 +439,7 @@ func (p *ThermalProxy) GetTemperatureThresholdsWithType(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIThermal, MethodIThermalGetTemperatureThresholdsWithType, TransactionIThermalGetTemperatureThresholdsWithType)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIThermal, MethodIThermalGetTemperatureThresholdsWithType, TransactionIThermalGetTemperatureThresholdsWithType)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIThermal, MethodIThermalGetTemperatureThresholdsWithType, _err)
 	}
@@ -525,7 +525,7 @@ func (p *ThermalProxy) RegisterThermalChangedCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIThermal, MethodIThermalRegisterThermalChangedCallback, TransactionIThermalRegisterThermalChangedCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIThermal, MethodIThermalRegisterThermalChangedCallback, TransactionIThermalRegisterThermalChangedCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIThermal, MethodIThermalRegisterThermalChangedCallback, _err)
 	}
@@ -598,7 +598,7 @@ func (p *ThermalProxy) RegisterThermalChangedCallbackWithType(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIThermal, MethodIThermalRegisterThermalChangedCallbackWithType, TransactionIThermalRegisterThermalChangedCallbackWithType)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIThermal, MethodIThermalRegisterThermalChangedCallbackWithType, TransactionIThermalRegisterThermalChangedCallbackWithType)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIThermal, MethodIThermalRegisterThermalChangedCallbackWithType, _err)
 	}
@@ -666,7 +666,7 @@ func (p *ThermalProxy) UnregisterThermalChangedCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIThermal, MethodIThermalUnregisterThermalChangedCallback, TransactionIThermalUnregisterThermalChangedCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIThermal, MethodIThermalUnregisterThermalChangedCallback, TransactionIThermalUnregisterThermalChangedCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIThermal, MethodIThermalUnregisterThermalChangedCallback, _err)
 	}
@@ -739,7 +739,7 @@ func (p *ThermalProxy) RegisterCoolingDeviceChangedCallbackWithType(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIThermal, MethodIThermalRegisterCoolingDeviceChangedCallbackWithType, TransactionIThermalRegisterCoolingDeviceChangedCallbackWithType)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIThermal, MethodIThermalRegisterCoolingDeviceChangedCallbackWithType, TransactionIThermalRegisterCoolingDeviceChangedCallbackWithType)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIThermal, MethodIThermalRegisterCoolingDeviceChangedCallbackWithType, _err)
 	}
@@ -807,7 +807,7 @@ func (p *ThermalProxy) UnregisterCoolingDeviceChangedCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIThermal, MethodIThermalUnregisterCoolingDeviceChangedCallback, TransactionIThermalUnregisterCoolingDeviceChangedCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIThermal, MethodIThermalUnregisterCoolingDeviceChangedCallback, TransactionIThermalUnregisterCoolingDeviceChangedCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIThermal, MethodIThermalUnregisterCoolingDeviceChangedCallback, _err)
 	}
@@ -871,9 +871,7 @@ func (s *ThermalStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -896,9 +894,7 @@ func (s *ThermalStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -916,9 +912,7 @@ func (s *ThermalStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -941,9 +935,7 @@ func (s *ThermalStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -961,9 +953,7 @@ func (s *ThermalStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -986,9 +976,7 @@ func (s *ThermalStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)

@@ -108,7 +108,7 @@ func (p *UriGrantsManagerProxy) TakePersistableUriPermission(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUriGrantsManager, MethodIUriGrantsManagerTakePersistableUriPermission, TransactionIUriGrantsManagerTakePersistableUriPermission)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUriGrantsManager, MethodIUriGrantsManagerTakePersistableUriPermission)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUriGrantsManager, MethodIUriGrantsManagerTakePersistableUriPermission, _err)
 	}
@@ -184,7 +184,7 @@ func (p *UriGrantsManagerProxy) ReleasePersistableUriPermission(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUriGrantsManager, MethodIUriGrantsManagerReleasePersistableUriPermission, TransactionIUriGrantsManagerReleasePersistableUriPermission)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUriGrantsManager, MethodIUriGrantsManagerReleasePersistableUriPermission)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUriGrantsManager, MethodIUriGrantsManagerReleasePersistableUriPermission, _err)
 	}
@@ -283,7 +283,7 @@ func (p *UriGrantsManagerProxy) GrantUriPermissionFromOwner(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUriGrantsManager, MethodIUriGrantsManagerGrantUriPermissionFromOwner, TransactionIUriGrantsManagerGrantUriPermissionFromOwner)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUriGrantsManager, MethodIUriGrantsManagerGrantUriPermissionFromOwner)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUriGrantsManager, MethodIUriGrantsManagerGrantUriPermissionFromOwner, _err)
 	}
@@ -348,7 +348,7 @@ func (p *UriGrantsManagerProxy) GetGrantedUriPermissions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUriGrantsManager, MethodIUriGrantsManagerGetGrantedUriPermissions, TransactionIUriGrantsManagerGetGrantedUriPermissions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUriGrantsManager, MethodIUriGrantsManagerGetGrantedUriPermissions)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUriGrantsManager, MethodIUriGrantsManagerGetGrantedUriPermissions, _err)
 	}
@@ -418,7 +418,7 @@ func (p *UriGrantsManagerProxy) ClearGrantedUriPermissions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUriGrantsManager, MethodIUriGrantsManagerClearGrantedUriPermissions, TransactionIUriGrantsManagerClearGrantedUriPermissions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUriGrantsManager, MethodIUriGrantsManagerClearGrantedUriPermissions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUriGrantsManager, MethodIUriGrantsManagerClearGrantedUriPermissions, _err)
 	}
@@ -483,7 +483,7 @@ func (p *UriGrantsManagerProxy) GetUriPermissions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUriGrantsManager, MethodIUriGrantsManagerGetUriPermissions, TransactionIUriGrantsManagerGetUriPermissions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUriGrantsManager, MethodIUriGrantsManagerGetUriPermissions)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUriGrantsManager, MethodIUriGrantsManagerGetUriPermissions, _err)
 	}
@@ -574,7 +574,7 @@ func (p *UriGrantsManagerProxy) CheckGrantUriPermission_ignoreNonSystem(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUriGrantsManager, MethodIUriGrantsManagerCheckGrantUriPermission_ignoreNonSystem, TransactionIUriGrantsManagerCheckGrantUriPermission_ignoreNonSystem)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUriGrantsManager, MethodIUriGrantsManagerCheckGrantUriPermission_ignoreNonSystem)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUriGrantsManager, MethodIUriGrantsManagerCheckGrantUriPermission_ignoreNonSystem, _err)
 	}

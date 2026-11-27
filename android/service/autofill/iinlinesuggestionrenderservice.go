@@ -127,7 +127,7 @@ func (p *InlineSuggestionRenderServiceProxy) RenderSuggestion(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInlineSuggestionRenderService, MethodIInlineSuggestionRenderServiceRenderSuggestion, TransactionIInlineSuggestionRenderServiceRenderSuggestion)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInlineSuggestionRenderService, MethodIInlineSuggestionRenderServiceRenderSuggestion)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInlineSuggestionRenderService, MethodIInlineSuggestionRenderServiceRenderSuggestion, _err)
 	}
@@ -181,7 +181,7 @@ func (p *InlineSuggestionRenderServiceProxy) GetInlineSuggestionsRendererInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInlineSuggestionRenderService, MethodIInlineSuggestionRenderServiceGetInlineSuggestionsRendererInfo, TransactionIInlineSuggestionRenderServiceGetInlineSuggestionsRendererInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInlineSuggestionRenderService, MethodIInlineSuggestionRenderServiceGetInlineSuggestionsRendererInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInlineSuggestionRenderService, MethodIInlineSuggestionRenderServiceGetInlineSuggestionsRendererInfo, _err)
 	}
@@ -230,7 +230,7 @@ func (p *InlineSuggestionRenderServiceProxy) DestroySuggestionViews(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInlineSuggestionRenderService, MethodIInlineSuggestionRenderServiceDestroySuggestionViews, TransactionIInlineSuggestionRenderServiceDestroySuggestionViews)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInlineSuggestionRenderService, MethodIInlineSuggestionRenderServiceDestroySuggestionViews)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInlineSuggestionRenderService, MethodIInlineSuggestionRenderServiceDestroySuggestionViews, _err)
 	}

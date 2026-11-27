@@ -73,7 +73,7 @@ func (p *CinematicEffectListenerProxy) OnCinematicEffectGenerated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICinematicEffectListener, MethodICinematicEffectListenerOnCinematicEffectGenerated, TransactionICinematicEffectListenerOnCinematicEffectGenerated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICinematicEffectListener, MethodICinematicEffectListenerOnCinematicEffectGenerated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICinematicEffectListener, MethodICinematicEffectListenerOnCinematicEffectGenerated, _err)
 	}

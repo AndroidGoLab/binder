@@ -75,7 +75,7 @@ func (p *InputFlingerRustProxy) CreateInputFilter(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputFlingerRust, MethodIInputFlingerRustCreateInputFilter, TransactionIInputFlingerRustCreateInputFilter)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputFlingerRust, MethodIInputFlingerRustCreateInputFilter)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputFlingerRust, MethodIInputFlingerRustCreateInputFilter, _err)
 	}

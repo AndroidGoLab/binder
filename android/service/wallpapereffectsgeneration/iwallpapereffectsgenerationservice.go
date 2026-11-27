@@ -74,7 +74,7 @@ func (p *WallpaperEffectsGenerationServiceProxy) OnGenerateCinematicEffect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperEffectsGenerationService, MethodIWallpaperEffectsGenerationServiceOnGenerateCinematicEffect, TransactionIWallpaperEffectsGenerationServiceOnGenerateCinematicEffect)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperEffectsGenerationService, MethodIWallpaperEffectsGenerationServiceOnGenerateCinematicEffect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperEffectsGenerationService, MethodIWallpaperEffectsGenerationServiceOnGenerateCinematicEffect, _err)
 	}

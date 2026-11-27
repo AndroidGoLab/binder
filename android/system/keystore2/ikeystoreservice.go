@@ -96,7 +96,7 @@ func (p *KeystoreServiceProxy) GetSecurityLevel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeystoreService, MethodIKeystoreServiceGetSecurityLevel, TransactionIKeystoreServiceGetSecurityLevel)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeystoreService, MethodIKeystoreServiceGetSecurityLevel, TransactionIKeystoreServiceGetSecurityLevel)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreService, MethodIKeystoreServiceGetSecurityLevel, _err)
 	}
@@ -174,7 +174,7 @@ func (p *KeystoreServiceProxy) GetKeyEntry(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeystoreService, MethodIKeystoreServiceGetKeyEntry, TransactionIKeystoreServiceGetKeyEntry)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeystoreService, MethodIKeystoreServiceGetKeyEntry, TransactionIKeystoreServiceGetKeyEntry)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreService, MethodIKeystoreServiceGetKeyEntry, _err)
 	}
@@ -260,7 +260,7 @@ func (p *KeystoreServiceProxy) UpdateSubcomponent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeystoreService, MethodIKeystoreServiceUpdateSubcomponent, TransactionIKeystoreServiceUpdateSubcomponent)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeystoreService, MethodIKeystoreServiceUpdateSubcomponent, TransactionIKeystoreServiceUpdateSubcomponent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreService, MethodIKeystoreServiceUpdateSubcomponent, _err)
 	}
@@ -320,7 +320,7 @@ func (p *KeystoreServiceProxy) ListEntries(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeystoreService, MethodIKeystoreServiceListEntries, TransactionIKeystoreServiceListEntries)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeystoreService, MethodIKeystoreServiceListEntries, TransactionIKeystoreServiceListEntries)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreService, MethodIKeystoreServiceListEntries, _err)
 	}
@@ -404,7 +404,7 @@ func (p *KeystoreServiceProxy) DeleteKey(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeystoreService, MethodIKeystoreServiceDeleteKey, TransactionIKeystoreServiceDeleteKey)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeystoreService, MethodIKeystoreServiceDeleteKey, TransactionIKeystoreServiceDeleteKey)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreService, MethodIKeystoreServiceDeleteKey, _err)
 	}
@@ -475,7 +475,7 @@ func (p *KeystoreServiceProxy) Grant(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeystoreService, MethodIKeystoreServiceGrant, TransactionIKeystoreServiceGrant)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeystoreService, MethodIKeystoreServiceGrant, TransactionIKeystoreServiceGrant)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreService, MethodIKeystoreServiceGrant, _err)
 	}
@@ -551,7 +551,7 @@ func (p *KeystoreServiceProxy) Ungrant(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeystoreService, MethodIKeystoreServiceUngrant, TransactionIKeystoreServiceUngrant)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeystoreService, MethodIKeystoreServiceUngrant, TransactionIKeystoreServiceUngrant)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreService, MethodIKeystoreServiceUngrant, _err)
 	}
@@ -611,7 +611,7 @@ func (p *KeystoreServiceProxy) GetNumberOfEntries(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeystoreService, MethodIKeystoreServiceGetNumberOfEntries, TransactionIKeystoreServiceGetNumberOfEntries)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeystoreService, MethodIKeystoreServiceGetNumberOfEntries, TransactionIKeystoreServiceGetNumberOfEntries)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreService, MethodIKeystoreServiceGetNumberOfEntries, _err)
 	}
@@ -681,7 +681,7 @@ func (p *KeystoreServiceProxy) ListEntriesBatched(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeystoreService, MethodIKeystoreServiceListEntriesBatched, TransactionIKeystoreServiceListEntriesBatched)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeystoreService, MethodIKeystoreServiceListEntriesBatched, TransactionIKeystoreServiceListEntriesBatched)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreService, MethodIKeystoreServiceListEntriesBatched, _err)
 	}
@@ -873,9 +873,7 @@ func (s *KeystoreServiceStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -1004,9 +1002,7 @@ func (s *KeystoreServiceStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)

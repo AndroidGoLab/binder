@@ -23,9 +23,7 @@ func (s *TvMessageEvent) MarshalParcel(
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(int32(s.Type))
 	p.WriteInt32(s.StreamId)
-	if s.Messages == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Messages)))
 		for _, _item := range s.Messages {
 			p.WriteInt32(1)

@@ -86,7 +86,7 @@ func (p *WifiProxy) GetChip(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifi, MethodIWifiGetChip, TransactionIWifiGetChip)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifi, MethodIWifiGetChip, TransactionIWifiGetChip)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWifi, MethodIWifiGetChip, _err)
 	}
@@ -138,7 +138,7 @@ func (p *WifiProxy) GetChipIds(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifi)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifi, MethodIWifiGetChipIds, TransactionIWifiGetChipIds)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifi, MethodIWifiGetChipIds, TransactionIWifiGetChipIds)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWifi, MethodIWifiGetChipIds, _err)
 	}
@@ -195,7 +195,7 @@ func (p *WifiProxy) IsStarted(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifi)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifi, MethodIWifiIsStarted, TransactionIWifiIsStarted)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifi, MethodIWifiIsStarted, TransactionIWifiIsStarted)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWifi, MethodIWifiIsStarted, _err)
 	}
@@ -263,7 +263,7 @@ func (p *WifiProxy) RegisterEventCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifi, MethodIWifiRegisterEventCallback, TransactionIWifiRegisterEventCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifi, MethodIWifiRegisterEventCallback, TransactionIWifiRegisterEventCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifi, MethodIWifiRegisterEventCallback, _err)
 	}
@@ -307,7 +307,7 @@ func (p *WifiProxy) Start(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifi)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifi, MethodIWifiStart, TransactionIWifiStart)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifi, MethodIWifiStart, TransactionIWifiStart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifi, MethodIWifiStart, _err)
 	}
@@ -346,7 +346,7 @@ func (p *WifiProxy) Stop(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifi)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifi, MethodIWifiStop, TransactionIWifiStop)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifi, MethodIWifiStop, TransactionIWifiStop)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifi, MethodIWifiStop, _err)
 	}
@@ -432,9 +432,7 @@ func (s *WifiStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(_item)

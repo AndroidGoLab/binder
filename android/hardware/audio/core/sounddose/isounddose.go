@@ -78,7 +78,7 @@ func (p *SoundDoseProxy) SetOutputRs2UpperBound(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundDose, MethodISoundDoseSetOutputRs2UpperBound, TransactionISoundDoseSetOutputRs2UpperBound)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISoundDose, MethodISoundDoseSetOutputRs2UpperBound, TransactionISoundDoseSetOutputRs2UpperBound)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundDose, MethodISoundDoseSetOutputRs2UpperBound, _err)
 	}
@@ -117,7 +117,7 @@ func (p *SoundDoseProxy) GetOutputRs2UpperBound(
 	}()
 	_data.WriteInterfaceToken(DescriptorISoundDose)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundDose, MethodISoundDoseGetOutputRs2UpperBound, TransactionISoundDoseGetOutputRs2UpperBound)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISoundDose, MethodISoundDoseGetOutputRs2UpperBound, TransactionISoundDoseGetOutputRs2UpperBound)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISoundDose, MethodISoundDoseGetOutputRs2UpperBound, _err)
 	}
@@ -185,7 +185,7 @@ func (p *SoundDoseProxy) RegisterSoundDoseCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundDose, MethodISoundDoseRegisterSoundDoseCallback, TransactionISoundDoseRegisterSoundDoseCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISoundDose, MethodISoundDoseRegisterSoundDoseCallback, TransactionISoundDoseRegisterSoundDoseCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundDose, MethodISoundDoseRegisterSoundDoseCallback, _err)
 	}

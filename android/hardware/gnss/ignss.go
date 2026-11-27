@@ -158,7 +158,7 @@ func (p *GnssProxy) SetCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssSetCallback, TransactionIGnssSetCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnss, MethodIGnssSetCallback, TransactionIGnssSetCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssSetCallback, _err)
 	}
@@ -202,7 +202,7 @@ func (p *GnssProxy) Close(
 	}()
 	_data.WriteInterfaceToken(DescriptorIGnss)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssClose, TransactionIGnssClose)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnss, MethodIGnssClose, TransactionIGnssClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssClose, _err)
 	}
@@ -245,7 +245,7 @@ func (p *GnssProxy) GetExtensionPsds(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIGnss)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionPsds, TransactionIGnssGetExtensionPsds)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionPsds, TransactionIGnssGetExtensionPsds)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssGetExtensionPsds, _err)
 	}
@@ -301,7 +301,7 @@ func (p *GnssProxy) GetExtensionGnssConfiguration(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIGnss)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionGnssConfiguration, TransactionIGnssGetExtensionGnssConfiguration)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionGnssConfiguration, TransactionIGnssGetExtensionGnssConfiguration)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssGetExtensionGnssConfiguration, _err)
 	}
@@ -357,7 +357,7 @@ func (p *GnssProxy) GetExtensionGnssMeasurement(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIGnss)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionGnssMeasurement, TransactionIGnssGetExtensionGnssMeasurement)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionGnssMeasurement, TransactionIGnssGetExtensionGnssMeasurement)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssGetExtensionGnssMeasurement, _err)
 	}
@@ -413,7 +413,7 @@ func (p *GnssProxy) GetExtensionGnssPowerIndication(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIGnss)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionGnssPowerIndication, TransactionIGnssGetExtensionGnssPowerIndication)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionGnssPowerIndication, TransactionIGnssGetExtensionGnssPowerIndication)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssGetExtensionGnssPowerIndication, _err)
 	}
@@ -469,7 +469,7 @@ func (p *GnssProxy) GetExtensionGnssBatching(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIGnss)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionGnssBatching, TransactionIGnssGetExtensionGnssBatching)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionGnssBatching, TransactionIGnssGetExtensionGnssBatching)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssGetExtensionGnssBatching, _err)
 	}
@@ -525,7 +525,7 @@ func (p *GnssProxy) GetExtensionGnssGeofence(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIGnss)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionGnssGeofence, TransactionIGnssGetExtensionGnssGeofence)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionGnssGeofence, TransactionIGnssGetExtensionGnssGeofence)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssGetExtensionGnssGeofence, _err)
 	}
@@ -581,7 +581,7 @@ func (p *GnssProxy) GetExtensionGnssNavigationMessage(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIGnss)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionGnssNavigationMessage, TransactionIGnssGetExtensionGnssNavigationMessage)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionGnssNavigationMessage, TransactionIGnssGetExtensionGnssNavigationMessage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssGetExtensionGnssNavigationMessage, _err)
 	}
@@ -637,7 +637,7 @@ func (p *GnssProxy) GetExtensionAGnss(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIGnss)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionAGnss, TransactionIGnssGetExtensionAGnss)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionAGnss, TransactionIGnssGetExtensionAGnss)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssGetExtensionAGnss, _err)
 	}
@@ -693,7 +693,7 @@ func (p *GnssProxy) GetExtensionAGnssRil(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIGnss)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionAGnssRil, TransactionIGnssGetExtensionAGnssRil)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionAGnssRil, TransactionIGnssGetExtensionAGnssRil)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssGetExtensionAGnssRil, _err)
 	}
@@ -749,7 +749,7 @@ func (p *GnssProxy) GetExtensionGnssDebug(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIGnss)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionGnssDebug, TransactionIGnssGetExtensionGnssDebug)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionGnssDebug, TransactionIGnssGetExtensionGnssDebug)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssGetExtensionGnssDebug, _err)
 	}
@@ -805,7 +805,7 @@ func (p *GnssProxy) GetExtensionGnssVisibilityControl(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIGnss)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionGnssVisibilityControl, TransactionIGnssGetExtensionGnssVisibilityControl)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionGnssVisibilityControl, TransactionIGnssGetExtensionGnssVisibilityControl)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssGetExtensionGnssVisibilityControl, _err)
 	}
@@ -857,7 +857,7 @@ func (p *GnssProxy) Start(
 	}()
 	_data.WriteInterfaceToken(DescriptorIGnss)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssStart, TransactionIGnssStart)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnss, MethodIGnssStart, TransactionIGnssStart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssStart, _err)
 	}
@@ -896,7 +896,7 @@ func (p *GnssProxy) Stop(
 	}()
 	_data.WriteInterfaceToken(DescriptorIGnss)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssStop, TransactionIGnssStop)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnss, MethodIGnssStop, TransactionIGnssStop)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssStop, _err)
 	}
@@ -961,7 +961,7 @@ func (p *GnssProxy) InjectTime(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssInjectTime, TransactionIGnssInjectTime)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnss, MethodIGnssInjectTime, TransactionIGnssInjectTime)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssInjectTime, _err)
 	}
@@ -1022,7 +1022,7 @@ func (p *GnssProxy) InjectLocation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssInjectLocation, TransactionIGnssInjectLocation)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnss, MethodIGnssInjectLocation, TransactionIGnssInjectLocation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssInjectLocation, _err)
 	}
@@ -1083,7 +1083,7 @@ func (p *GnssProxy) InjectBestLocation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssInjectBestLocation, TransactionIGnssInjectBestLocation)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnss, MethodIGnssInjectBestLocation, TransactionIGnssInjectBestLocation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssInjectBestLocation, _err)
 	}
@@ -1138,7 +1138,7 @@ func (p *GnssProxy) DeleteAidingData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssDeleteAidingData, TransactionIGnssDeleteAidingData)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnss, MethodIGnssDeleteAidingData, TransactionIGnssDeleteAidingData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssDeleteAidingData, _err)
 	}
@@ -1199,7 +1199,7 @@ func (p *GnssProxy) SetPositionMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssSetPositionMode, TransactionIGnssSetPositionMode)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnss, MethodIGnssSetPositionMode, TransactionIGnssSetPositionMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssSetPositionMode, _err)
 	}
@@ -1242,7 +1242,7 @@ func (p *GnssProxy) GetExtensionGnssAntennaInfo(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIGnss)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionGnssAntennaInfo, TransactionIGnssGetExtensionGnssAntennaInfo)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionGnssAntennaInfo, TransactionIGnssGetExtensionGnssAntennaInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssGetExtensionGnssAntennaInfo, _err)
 	}
@@ -1298,7 +1298,7 @@ func (p *GnssProxy) GetExtensionMeasurementCorrections(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIGnss)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionMeasurementCorrections, TransactionIGnssGetExtensionMeasurementCorrections)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnss, MethodIGnssGetExtensionMeasurementCorrections, TransactionIGnssGetExtensionMeasurementCorrections)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssGetExtensionMeasurementCorrections, _err)
 	}
@@ -1350,7 +1350,7 @@ func (p *GnssProxy) StartSvStatus(
 	}()
 	_data.WriteInterfaceToken(DescriptorIGnss)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssStartSvStatus, TransactionIGnssStartSvStatus)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnss, MethodIGnssStartSvStatus, TransactionIGnssStartSvStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssStartSvStatus, _err)
 	}
@@ -1389,7 +1389,7 @@ func (p *GnssProxy) StopSvStatus(
 	}()
 	_data.WriteInterfaceToken(DescriptorIGnss)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssStopSvStatus, TransactionIGnssStopSvStatus)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnss, MethodIGnssStopSvStatus, TransactionIGnssStopSvStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssStopSvStatus, _err)
 	}
@@ -1428,7 +1428,7 @@ func (p *GnssProxy) StartNmea(
 	}()
 	_data.WriteInterfaceToken(DescriptorIGnss)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssStartNmea, TransactionIGnssStartNmea)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnss, MethodIGnssStartNmea, TransactionIGnssStartNmea)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssStartNmea, _err)
 	}
@@ -1467,7 +1467,7 @@ func (p *GnssProxy) StopNmea(
 	}()
 	_data.WriteInterfaceToken(DescriptorIGnss)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnss, MethodIGnssStopNmea, TransactionIGnssStopNmea)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnss, MethodIGnssStopNmea, TransactionIGnssStopNmea)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnss, MethodIGnssStopNmea, _err)
 	}

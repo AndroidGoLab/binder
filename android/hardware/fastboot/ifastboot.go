@@ -86,7 +86,7 @@ func (p *FastbootProxy) DoOemCommand(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFastboot, MethodIFastbootDoOemCommand, TransactionIFastbootDoOemCommand)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFastboot, MethodIFastbootDoOemCommand, TransactionIFastbootDoOemCommand)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFastboot, MethodIFastbootDoOemCommand, _err)
 	}
@@ -130,7 +130,7 @@ func (p *FastbootProxy) DoOemSpecificErase(
 	}()
 	_data.WriteInterfaceToken(DescriptorIFastboot)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFastboot, MethodIFastbootDoOemSpecificErase, TransactionIFastbootDoOemSpecificErase)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFastboot, MethodIFastbootDoOemSpecificErase, TransactionIFastbootDoOemSpecificErase)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFastboot, MethodIFastbootDoOemSpecificErase, _err)
 	}
@@ -169,7 +169,7 @@ func (p *FastbootProxy) GetBatteryVoltageFlashingThreshold(
 	}()
 	_data.WriteInterfaceToken(DescriptorIFastboot)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFastboot, MethodIFastbootGetBatteryVoltageFlashingThreshold, TransactionIFastbootGetBatteryVoltageFlashingThreshold)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFastboot, MethodIFastbootGetBatteryVoltageFlashingThreshold, TransactionIFastbootGetBatteryVoltageFlashingThreshold)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFastboot, MethodIFastbootGetBatteryVoltageFlashingThreshold, _err)
 	}
@@ -213,7 +213,7 @@ func (p *FastbootProxy) GetOffModeChargeState(
 	}()
 	_data.WriteInterfaceToken(DescriptorIFastboot)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFastboot, MethodIFastbootGetOffModeChargeState, TransactionIFastbootGetOffModeChargeState)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFastboot, MethodIFastbootGetOffModeChargeState, TransactionIFastbootGetOffModeChargeState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFastboot, MethodIFastbootGetOffModeChargeState, _err)
 	}
@@ -273,7 +273,7 @@ func (p *FastbootProxy) GetPartitionType(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFastboot, MethodIFastbootGetPartitionType, TransactionIFastbootGetPartitionType)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFastboot, MethodIFastbootGetPartitionType, TransactionIFastbootGetPartitionType)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFastboot, MethodIFastbootGetPartitionType, _err)
 	}
@@ -318,7 +318,7 @@ func (p *FastbootProxy) GetVariant(
 	}()
 	_data.WriteInterfaceToken(DescriptorIFastboot)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFastboot, MethodIFastbootGetVariant, TransactionIFastbootGetVariant)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFastboot, MethodIFastbootGetVariant, TransactionIFastbootGetVariant)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFastboot, MethodIFastbootGetVariant, _err)
 	}

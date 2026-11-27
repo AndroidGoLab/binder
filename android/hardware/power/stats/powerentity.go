@@ -22,9 +22,7 @@ func (s *PowerEntity) MarshalParcel(
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.Id)
 	p.WriteString16(s.Name)
-	if s.States == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.States)))
 		for _, _item := range s.States {
 			p.WriteInt32(1)

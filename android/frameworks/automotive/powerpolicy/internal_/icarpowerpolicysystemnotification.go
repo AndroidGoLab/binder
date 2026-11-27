@@ -57,7 +57,7 @@ func (p *CarPowerPolicySystemNotificationProxy) NotifyCarServiceReady(
 	}()
 	_data.WriteInterfaceToken(DescriptorICarPowerPolicySystemNotification)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarPowerPolicySystemNotification, MethodICarPowerPolicySystemNotificationNotifyCarServiceReady, TransactionICarPowerPolicySystemNotificationNotifyCarServiceReady)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICarPowerPolicySystemNotification, MethodICarPowerPolicySystemNotificationNotifyCarServiceReady, TransactionICarPowerPolicySystemNotificationNotifyCarServiceReady)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICarPowerPolicySystemNotification, MethodICarPowerPolicySystemNotificationNotifyCarServiceReady, _err)
 	}
@@ -127,7 +127,7 @@ func (p *CarPowerPolicySystemNotificationProxy) NotifyPowerPolicyChange(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarPowerPolicySystemNotification, MethodICarPowerPolicySystemNotificationNotifyPowerPolicyChange, TransactionICarPowerPolicySystemNotificationNotifyPowerPolicyChange)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICarPowerPolicySystemNotification, MethodICarPowerPolicySystemNotificationNotifyPowerPolicyChange, TransactionICarPowerPolicySystemNotificationNotifyPowerPolicyChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarPowerPolicySystemNotification, MethodICarPowerPolicySystemNotificationNotifyPowerPolicyChange, _err)
 	}
@@ -212,7 +212,7 @@ func (p *CarPowerPolicySystemNotificationProxy) NotifyPowerPolicyDefinition(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarPowerPolicySystemNotification, MethodICarPowerPolicySystemNotificationNotifyPowerPolicyDefinition, TransactionICarPowerPolicySystemNotificationNotifyPowerPolicyDefinition)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICarPowerPolicySystemNotification, MethodICarPowerPolicySystemNotificationNotifyPowerPolicyDefinition, TransactionICarPowerPolicySystemNotificationNotifyPowerPolicyDefinition)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarPowerPolicySystemNotification, MethodICarPowerPolicySystemNotificationNotifyPowerPolicyDefinition, _err)
 	}

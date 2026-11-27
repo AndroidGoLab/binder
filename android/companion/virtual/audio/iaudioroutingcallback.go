@@ -56,7 +56,9 @@ func (p *AudioRoutingCallbackProxy) OnAppsNeedingAudioRoutingChanged(
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if appUids == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(appUids)))
 			for _, _item := range appUids {
 				_data.WriteInt32(_item)
@@ -67,7 +69,9 @@ func (p *AudioRoutingCallbackProxy) OnAppsNeedingAudioRoutingChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if appUids == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(appUids)))
 					for _, _item := range appUids {
 						_data.WriteInt32(_item)
@@ -77,7 +81,7 @@ func (p *AudioRoutingCallbackProxy) OnAppsNeedingAudioRoutingChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioRoutingCallback, MethodIAudioRoutingCallbackOnAppsNeedingAudioRoutingChanged, TransactionIAudioRoutingCallbackOnAppsNeedingAudioRoutingChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioRoutingCallback, MethodIAudioRoutingCallbackOnAppsNeedingAudioRoutingChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioRoutingCallback, MethodIAudioRoutingCallbackOnAppsNeedingAudioRoutingChanged, _err)
 	}

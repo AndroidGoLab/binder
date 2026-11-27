@@ -78,7 +78,7 @@ func (p *SupplicantP2pNetworkProxy) GetBssid(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetBssid, TransactionISupplicantP2pNetworkGetBssid)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetBssid, TransactionISupplicantP2pNetworkGetBssid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetBssid, _err)
 	}
@@ -122,7 +122,7 @@ func (p *SupplicantP2pNetworkProxy) GetClientList(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetClientList, TransactionISupplicantP2pNetworkGetClientList)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetClientList, TransactionISupplicantP2pNetworkGetClientList)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetClientList, _err)
 	}
@@ -184,7 +184,7 @@ func (p *SupplicantP2pNetworkProxy) GetId(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetId, TransactionISupplicantP2pNetworkGetId)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetId, TransactionISupplicantP2pNetworkGetId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetId, _err)
 	}
@@ -228,7 +228,7 @@ func (p *SupplicantP2pNetworkProxy) GetInterfaceName(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetInterfaceName, TransactionISupplicantP2pNetworkGetInterfaceName)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetInterfaceName, TransactionISupplicantP2pNetworkGetInterfaceName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetInterfaceName, _err)
 	}
@@ -272,7 +272,7 @@ func (p *SupplicantP2pNetworkProxy) GetSsid(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetSsid, TransactionISupplicantP2pNetworkGetSsid)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetSsid, TransactionISupplicantP2pNetworkGetSsid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetSsid, _err)
 	}
@@ -316,7 +316,7 @@ func (p *SupplicantP2pNetworkProxy) GetType(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetType, TransactionISupplicantP2pNetworkGetType)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetType, TransactionISupplicantP2pNetworkGetType)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetType, _err)
 	}
@@ -361,7 +361,7 @@ func (p *SupplicantP2pNetworkProxy) IsCurrent(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkIsCurrent, TransactionISupplicantP2pNetworkIsCurrent)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkIsCurrent, TransactionISupplicantP2pNetworkIsCurrent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkIsCurrent, _err)
 	}
@@ -405,7 +405,7 @@ func (p *SupplicantP2pNetworkProxy) IsGroupOwner(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkIsGroupOwner, TransactionISupplicantP2pNetworkIsGroupOwner)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkIsGroupOwner, TransactionISupplicantP2pNetworkIsGroupOwner)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkIsGroupOwner, _err)
 	}
@@ -449,7 +449,7 @@ func (p *SupplicantP2pNetworkProxy) IsPersistent(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pNetwork)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkIsPersistent, TransactionISupplicantP2pNetworkIsPersistent)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkIsPersistent, TransactionISupplicantP2pNetworkIsPersistent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkIsPersistent, _err)
 	}
@@ -525,7 +525,7 @@ func (p *SupplicantP2pNetworkProxy) SetClientList(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkSetClientList, TransactionISupplicantP2pNetworkSetClientList)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkSetClientList, TransactionISupplicantP2pNetworkSetClientList)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkSetClientList, _err)
 	}
@@ -584,7 +584,11 @@ func (s *SupplicantP2pNetworkStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionISupplicantP2pNetworkGetClientList:
 		_result, _err := s.Impl.GetClientList(ctx)
@@ -594,9 +598,7 @@ func (s *SupplicantP2pNetworkStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -634,7 +636,11 @@ func (s *SupplicantP2pNetworkStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionISupplicantP2pNetworkGetType:
 		_result, _err := s.Impl.GetType(ctx)

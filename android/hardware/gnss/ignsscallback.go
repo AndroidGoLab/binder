@@ -116,7 +116,7 @@ func (p *GnssCallbackProxy) GnssSetCapabilitiesCb(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssCallback, MethodIGnssCallbackGnssSetCapabilitiesCb, TransactionIGnssCallbackGnssSetCapabilitiesCb)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssCallback, MethodIGnssCallbackGnssSetCapabilitiesCb, TransactionIGnssCallbackGnssSetCapabilitiesCb)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssCallback, MethodIGnssCallbackGnssSetCapabilitiesCb, _err)
 	}
@@ -171,7 +171,7 @@ func (p *GnssCallbackProxy) GnssStatusCb(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssCallback, MethodIGnssCallbackGnssStatusCb, TransactionIGnssCallbackGnssStatusCb)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssCallback, MethodIGnssCallbackGnssStatusCb, TransactionIGnssCallbackGnssStatusCb)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssCallback, MethodIGnssCallbackGnssStatusCb, _err)
 	}
@@ -242,7 +242,7 @@ func (p *GnssCallbackProxy) GnssSvStatusCb(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssCallback, MethodIGnssCallbackGnssSvStatusCb, TransactionIGnssCallbackGnssSvStatusCb)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssCallback, MethodIGnssCallbackGnssSvStatusCb, TransactionIGnssCallbackGnssSvStatusCb)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssCallback, MethodIGnssCallbackGnssSvStatusCb, _err)
 	}
@@ -303,7 +303,7 @@ func (p *GnssCallbackProxy) GnssLocationCb(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssCallback, MethodIGnssCallbackGnssLocationCb, TransactionIGnssCallbackGnssLocationCb)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssCallback, MethodIGnssCallbackGnssLocationCb, TransactionIGnssCallbackGnssLocationCb)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssCallback, MethodIGnssCallbackGnssLocationCb, _err)
 	}
@@ -363,7 +363,7 @@ func (p *GnssCallbackProxy) GnssNmeaCb(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssCallback, MethodIGnssCallbackGnssNmeaCb, TransactionIGnssCallbackGnssNmeaCb)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssCallback, MethodIGnssCallbackGnssNmeaCb, TransactionIGnssCallbackGnssNmeaCb)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssCallback, MethodIGnssCallbackGnssNmeaCb, _err)
 	}
@@ -402,7 +402,7 @@ func (p *GnssCallbackProxy) GnssAcquireWakelockCb(
 	}()
 	_data.WriteInterfaceToken(DescriptorIGnssCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssCallback, MethodIGnssCallbackGnssAcquireWakelockCb, TransactionIGnssCallbackGnssAcquireWakelockCb)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssCallback, MethodIGnssCallbackGnssAcquireWakelockCb, TransactionIGnssCallbackGnssAcquireWakelockCb)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssCallback, MethodIGnssCallbackGnssAcquireWakelockCb, _err)
 	}
@@ -441,7 +441,7 @@ func (p *GnssCallbackProxy) GnssReleaseWakelockCb(
 	}()
 	_data.WriteInterfaceToken(DescriptorIGnssCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssCallback, MethodIGnssCallbackGnssReleaseWakelockCb, TransactionIGnssCallbackGnssReleaseWakelockCb)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssCallback, MethodIGnssCallbackGnssReleaseWakelockCb, TransactionIGnssCallbackGnssReleaseWakelockCb)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssCallback, MethodIGnssCallbackGnssReleaseWakelockCb, _err)
 	}
@@ -502,7 +502,7 @@ func (p *GnssCallbackProxy) GnssSetSystemInfoCb(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssCallback, MethodIGnssCallbackGnssSetSystemInfoCb, TransactionIGnssCallbackGnssSetSystemInfoCb)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssCallback, MethodIGnssCallbackGnssSetSystemInfoCb, TransactionIGnssCallbackGnssSetSystemInfoCb)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssCallback, MethodIGnssCallbackGnssSetSystemInfoCb, _err)
 	}
@@ -541,7 +541,7 @@ func (p *GnssCallbackProxy) GnssRequestTimeCb(
 	}()
 	_data.WriteInterfaceToken(DescriptorIGnssCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssCallback, MethodIGnssCallbackGnssRequestTimeCb, TransactionIGnssCallbackGnssRequestTimeCb)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssCallback, MethodIGnssCallbackGnssRequestTimeCb, TransactionIGnssCallbackGnssRequestTimeCb)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssCallback, MethodIGnssCallbackGnssRequestTimeCb, _err)
 	}
@@ -601,7 +601,7 @@ func (p *GnssCallbackProxy) GnssRequestLocationCb(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssCallback, MethodIGnssCallbackGnssRequestLocationCb, TransactionIGnssCallbackGnssRequestLocationCb)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssCallback, MethodIGnssCallbackGnssRequestLocationCb, TransactionIGnssCallbackGnssRequestLocationCb)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssCallback, MethodIGnssCallbackGnssRequestLocationCb, _err)
 	}
@@ -672,7 +672,7 @@ func (p *GnssCallbackProxy) GnssSetSignalTypeCapabilitiesCb(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssCallback, MethodIGnssCallbackGnssSetSignalTypeCapabilitiesCb, TransactionIGnssCallbackGnssSetSignalTypeCapabilitiesCb)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssCallback, MethodIGnssCallbackGnssSetSignalTypeCapabilitiesCb, TransactionIGnssCallbackGnssSetSignalTypeCapabilitiesCb)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssCallback, MethodIGnssCallbackGnssSetSignalTypeCapabilitiesCb, _err)
 	}

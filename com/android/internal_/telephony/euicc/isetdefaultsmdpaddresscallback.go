@@ -67,7 +67,7 @@ func (p *SetDefaultSmdpAddressCallbackProxy) OnComplete(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISetDefaultSmdpAddressCallback, MethodISetDefaultSmdpAddressCallbackOnComplete, TransactionISetDefaultSmdpAddressCallbackOnComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISetDefaultSmdpAddressCallback, MethodISetDefaultSmdpAddressCallbackOnComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISetDefaultSmdpAddressCallback, MethodISetDefaultSmdpAddressCallbackOnComplete, _err)
 	}

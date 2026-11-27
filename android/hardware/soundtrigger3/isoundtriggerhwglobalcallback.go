@@ -51,7 +51,7 @@ func (p *SoundTriggerHwGlobalCallbackProxy) OnResourcesAvailable(
 	}()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerHwGlobalCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerHwGlobalCallback, MethodISoundTriggerHwGlobalCallbackOnResourcesAvailable, TransactionISoundTriggerHwGlobalCallbackOnResourcesAvailable)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISoundTriggerHwGlobalCallback, MethodISoundTriggerHwGlobalCallbackOnResourcesAvailable, TransactionISoundTriggerHwGlobalCallbackOnResourcesAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerHwGlobalCallback, MethodISoundTriggerHwGlobalCallbackOnResourcesAvailable, _err)
 	}

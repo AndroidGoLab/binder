@@ -123,7 +123,7 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnKeyphraseDetected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnKeyphraseDetected, TransactionIHotwordRecognitionStatusCallbackOnKeyphraseDetected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnKeyphraseDetected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnKeyphraseDetected, _err)
 	}
@@ -173,7 +173,7 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnKeyphraseDetectedFromExternalS
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnKeyphraseDetectedFromExternalSource, TransactionIHotwordRecognitionStatusCallbackOnKeyphraseDetectedFromExternalSource)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnKeyphraseDetectedFromExternalSource)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnKeyphraseDetectedFromExternalSource, _err)
 	}
@@ -223,7 +223,7 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnGenericSoundTriggerDetected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnGenericSoundTriggerDetected, TransactionIHotwordRecognitionStatusCallbackOnGenericSoundTriggerDetected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnGenericSoundTriggerDetected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnGenericSoundTriggerDetected, _err)
 	}
@@ -273,7 +273,7 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnRejected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnRejected, TransactionIHotwordRecognitionStatusCallbackOnRejected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnRejected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnRejected, _err)
 	}
@@ -323,7 +323,7 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnHotwordDetectionServiceFailure
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnHotwordDetectionServiceFailure, TransactionIHotwordRecognitionStatusCallbackOnHotwordDetectionServiceFailure)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnHotwordDetectionServiceFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnHotwordDetectionServiceFailure, _err)
 	}
@@ -373,7 +373,7 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnVisualQueryDetectionServiceFai
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnVisualQueryDetectionServiceFailure, TransactionIHotwordRecognitionStatusCallbackOnVisualQueryDetectionServiceFailure)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnVisualQueryDetectionServiceFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnVisualQueryDetectionServiceFailure, _err)
 	}
@@ -423,7 +423,7 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnSoundTriggerFailure(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnSoundTriggerFailure, TransactionIHotwordRecognitionStatusCallbackOnSoundTriggerFailure)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnSoundTriggerFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnSoundTriggerFailure, _err)
 	}
@@ -467,7 +467,7 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnUnknownFailure(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnUnknownFailure, TransactionIHotwordRecognitionStatusCallbackOnUnknownFailure)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnUnknownFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnUnknownFailure, _err)
 	}
@@ -495,7 +495,7 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnRecognitionPaused(
 	}()
 	_data.WriteInterfaceToken(DescriptorIHotwordRecognitionStatusCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnRecognitionPaused, TransactionIHotwordRecognitionStatusCallbackOnRecognitionPaused)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnRecognitionPaused)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnRecognitionPaused, _err)
 	}
@@ -523,7 +523,7 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnRecognitionResumed(
 	}()
 	_data.WriteInterfaceToken(DescriptorIHotwordRecognitionStatusCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnRecognitionResumed, TransactionIHotwordRecognitionStatusCallbackOnRecognitionResumed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnRecognitionResumed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnRecognitionResumed, _err)
 	}
@@ -567,7 +567,7 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnStatusReported(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnStatusReported, TransactionIHotwordRecognitionStatusCallbackOnStatusReported)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnStatusReported)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnStatusReported, _err)
 	}
@@ -595,7 +595,7 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnProcessRestarted(
 	}()
 	_data.WriteInterfaceToken(DescriptorIHotwordRecognitionStatusCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnProcessRestarted, TransactionIHotwordRecognitionStatusCallbackOnProcessRestarted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnProcessRestarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnProcessRestarted, _err)
 	}
@@ -650,7 +650,7 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnOpenFile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnOpenFile, TransactionIHotwordRecognitionStatusCallbackOnOpenFile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnOpenFile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnOpenFile, _err)
 	}

@@ -70,7 +70,7 @@ func (p *BufferSubscriptionProxy) Request(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBufferSubscription, MethodIBufferSubscriptionRequest, TransactionIBufferSubscriptionRequest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBufferSubscription, MethodIBufferSubscriptionRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBufferSubscription, MethodIBufferSubscriptionRequest, _err)
 	}
@@ -98,7 +98,7 @@ func (p *BufferSubscriptionProxy) Cancel(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBufferSubscription)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBufferSubscription, MethodIBufferSubscriptionCancel, TransactionIBufferSubscriptionCancel)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBufferSubscription, MethodIBufferSubscriptionCancel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBufferSubscription, MethodIBufferSubscriptionCancel, _err)
 	}

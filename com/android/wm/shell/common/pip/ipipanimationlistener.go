@@ -57,7 +57,7 @@ func (p *PipAnimationListenerProxy) OnPipAnimationStarted(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPipAnimationListener)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPipAnimationListener, MethodIPipAnimationListenerOnPipAnimationStarted, TransactionIPipAnimationListenerOnPipAnimationStarted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPipAnimationListener, MethodIPipAnimationListenerOnPipAnimationStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPipAnimationListener, MethodIPipAnimationListenerOnPipAnimationStarted, _err)
 	}
@@ -106,7 +106,7 @@ func (p *PipAnimationListenerProxy) OnPipResourceDimensionsChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPipAnimationListener, MethodIPipAnimationListenerOnPipResourceDimensionsChanged, TransactionIPipAnimationListenerOnPipResourceDimensionsChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPipAnimationListener, MethodIPipAnimationListenerOnPipResourceDimensionsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPipAnimationListener, MethodIPipAnimationListenerOnPipResourceDimensionsChanged, _err)
 	}
@@ -134,7 +134,7 @@ func (p *PipAnimationListenerProxy) OnExpandPip(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPipAnimationListener)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPipAnimationListener, MethodIPipAnimationListenerOnExpandPip, TransactionIPipAnimationListenerOnExpandPip)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPipAnimationListener, MethodIPipAnimationListenerOnExpandPip)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPipAnimationListener, MethodIPipAnimationListenerOnExpandPip, _err)
 	}

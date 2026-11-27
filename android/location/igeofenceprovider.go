@@ -76,7 +76,7 @@ func (p *GeofenceProviderProxy) SetGeofenceHardware(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGeofenceProvider, MethodIGeofenceProviderSetGeofenceHardware, TransactionIGeofenceProviderSetGeofenceHardware)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGeofenceProvider, MethodIGeofenceProviderSetGeofenceHardware)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGeofenceProvider, MethodIGeofenceProviderSetGeofenceHardware, _err)
 	}

@@ -78,7 +78,7 @@ func (p *ImsEcbmProxy) SetListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsEcbm, MethodIImsEcbmSetListener, TransactionIImsEcbmSetListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsEcbm, MethodIImsEcbmSetListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsEcbm, MethodIImsEcbmSetListener, _err)
 	}
@@ -122,7 +122,7 @@ func (p *ImsEcbmProxy) ExitEmergencyCallbackMode(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsEcbm)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsEcbm, MethodIImsEcbmExitEmergencyCallbackMode, TransactionIImsEcbmExitEmergencyCallbackMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsEcbm, MethodIImsEcbmExitEmergencyCallbackMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsEcbm, MethodIImsEcbmExitEmergencyCallbackMode, _err)
 	}

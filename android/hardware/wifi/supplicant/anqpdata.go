@@ -24,13 +24,41 @@ func (s *AnqpData) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	p.WriteByteArray(s.VenueName)
-	p.WriteByteArray(s.RoamingConsortium)
-	p.WriteByteArray(s.IpAddrTypeAvailability)
-	p.WriteByteArray(s.NaiRealm)
-	p.WriteByteArray(s.Anqp3gppCellularNetwork)
-	p.WriteByteArray(s.DomainName)
-	p.WriteByteArray(s.VenueUrl)
+	if s.VenueName == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.VenueName)
+	}
+	if s.RoamingConsortium == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.RoamingConsortium)
+	}
+	if s.IpAddrTypeAvailability == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.IpAddrTypeAvailability)
+	}
+	if s.NaiRealm == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.NaiRealm)
+	}
+	if s.Anqp3gppCellularNetwork == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Anqp3gppCellularNetwork)
+	}
+	if s.DomainName == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.DomainName)
+	}
+	if s.VenueUrl == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.VenueUrl)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

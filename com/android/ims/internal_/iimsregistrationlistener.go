@@ -86,7 +86,7 @@ func (p *ImsRegistrationListenerProxy) RegistrationConnected(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsRegistrationListener)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationConnected, TransactionIImsRegistrationListenerRegistrationConnected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationConnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationConnected, _err)
 	}
@@ -114,7 +114,7 @@ func (p *ImsRegistrationListenerProxy) RegistrationProgressing(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsRegistrationListener)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationProgressing, TransactionIImsRegistrationListenerRegistrationProgressing)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationProgressing)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationProgressing, _err)
 	}
@@ -158,7 +158,7 @@ func (p *ImsRegistrationListenerProxy) RegistrationConnectedWithRadioTech(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationConnectedWithRadioTech, TransactionIImsRegistrationListenerRegistrationConnectedWithRadioTech)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationConnectedWithRadioTech)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationConnectedWithRadioTech, _err)
 	}
@@ -202,7 +202,7 @@ func (p *ImsRegistrationListenerProxy) RegistrationProgressingWithRadioTech(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationProgressingWithRadioTech, TransactionIImsRegistrationListenerRegistrationProgressingWithRadioTech)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationProgressingWithRadioTech)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationProgressingWithRadioTech, _err)
 	}
@@ -252,7 +252,7 @@ func (p *ImsRegistrationListenerProxy) RegistrationDisconnected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationDisconnected, TransactionIImsRegistrationListenerRegistrationDisconnected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationDisconnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationDisconnected, _err)
 	}
@@ -280,7 +280,7 @@ func (p *ImsRegistrationListenerProxy) RegistrationResumed(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsRegistrationListener)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationResumed, TransactionIImsRegistrationListenerRegistrationResumed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationResumed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationResumed, _err)
 	}
@@ -308,7 +308,7 @@ func (p *ImsRegistrationListenerProxy) RegistrationSuspended(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsRegistrationListener)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationSuspended, TransactionIImsRegistrationListenerRegistrationSuspended)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationSuspended)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationSuspended, _err)
 	}
@@ -357,7 +357,7 @@ func (p *ImsRegistrationListenerProxy) RegistrationServiceCapabilityChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationServiceCapabilityChanged, TransactionIImsRegistrationListenerRegistrationServiceCapabilityChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationServiceCapabilityChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationServiceCapabilityChanged, _err)
 	}
@@ -395,13 +395,17 @@ func (p *ImsRegistrationListenerProxy) RegistrationFeatureCapabilityChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serviceClass)
-		{
+		if enabledFeatures == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(enabledFeatures)))
 			for _, _item := range enabledFeatures {
 				_data.WriteInt32(_item)
 			}
 		}
-		{
+		if disabledFeatures == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(disabledFeatures)))
 			for _, _item := range disabledFeatures {
 				_data.WriteInt32(_item)
@@ -414,14 +418,18 @@ func (p *ImsRegistrationListenerProxy) RegistrationFeatureCapabilityChanged(
 			case 0:
 				_data.WriteInt32(serviceClass)
 			case 1:
-				{
+				if enabledFeatures == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(enabledFeatures)))
 					for _, _item := range enabledFeatures {
 						_data.WriteInt32(_item)
 					}
 				}
 			case 2:
-				{
+				if disabledFeatures == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(disabledFeatures)))
 					for _, _item := range disabledFeatures {
 						_data.WriteInt32(_item)
@@ -431,7 +439,7 @@ func (p *ImsRegistrationListenerProxy) RegistrationFeatureCapabilityChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationFeatureCapabilityChanged, TransactionIImsRegistrationListenerRegistrationFeatureCapabilityChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationFeatureCapabilityChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationFeatureCapabilityChanged, _err)
 	}
@@ -475,7 +483,7 @@ func (p *ImsRegistrationListenerProxy) VoiceMessageCountUpdate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerVoiceMessageCountUpdate, TransactionIImsRegistrationListenerVoiceMessageCountUpdate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerVoiceMessageCountUpdate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerVoiceMessageCountUpdate, _err)
 	}
@@ -508,7 +516,9 @@ func (p *ImsRegistrationListenerProxy) RegistrationAssociatedUriChanged(
 		"[Landroid/net/Uri;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if uris == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(uris)))
 			for _, _item := range uris {
 				_data.WriteInt32(1)
@@ -522,7 +532,9 @@ func (p *ImsRegistrationListenerProxy) RegistrationAssociatedUriChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if uris == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(uris)))
 					for _, _item := range uris {
 						_data.WriteInt32(1)
@@ -535,7 +547,7 @@ func (p *ImsRegistrationListenerProxy) RegistrationAssociatedUriChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationAssociatedUriChanged, TransactionIImsRegistrationListenerRegistrationAssociatedUriChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationAssociatedUriChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationAssociatedUriChanged, _err)
 	}
@@ -590,7 +602,7 @@ func (p *ImsRegistrationListenerProxy) RegistrationChangeFailed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationChangeFailed, TransactionIImsRegistrationListenerRegistrationChangeFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationChangeFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationChangeFailed, _err)
 	}

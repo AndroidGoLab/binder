@@ -84,7 +84,7 @@ func (p *BluetoothManagerCallbackProxy) OnBluetoothServiceUp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothManagerCallback, MethodIBluetoothManagerCallbackOnBluetoothServiceUp, TransactionIBluetoothManagerCallbackOnBluetoothServiceUp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothManagerCallback, MethodIBluetoothManagerCallbackOnBluetoothServiceUp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothManagerCallback, MethodIBluetoothManagerCallbackOnBluetoothServiceUp, _err)
 	}
@@ -112,7 +112,7 @@ func (p *BluetoothManagerCallbackProxy) OnBluetoothServiceDown(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothManagerCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothManagerCallback, MethodIBluetoothManagerCallbackOnBluetoothServiceDown, TransactionIBluetoothManagerCallbackOnBluetoothServiceDown)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothManagerCallback, MethodIBluetoothManagerCallbackOnBluetoothServiceDown)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothManagerCallback, MethodIBluetoothManagerCallbackOnBluetoothServiceDown, _err)
 	}
@@ -140,7 +140,7 @@ func (p *BluetoothManagerCallbackProxy) OnBluetoothOn(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothManagerCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothManagerCallback, MethodIBluetoothManagerCallbackOnBluetoothOn, TransactionIBluetoothManagerCallbackOnBluetoothOn)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothManagerCallback, MethodIBluetoothManagerCallbackOnBluetoothOn)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothManagerCallback, MethodIBluetoothManagerCallbackOnBluetoothOn, _err)
 	}
@@ -168,7 +168,7 @@ func (p *BluetoothManagerCallbackProxy) OnBluetoothOff(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothManagerCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothManagerCallback, MethodIBluetoothManagerCallbackOnBluetoothOff, TransactionIBluetoothManagerCallbackOnBluetoothOff)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothManagerCallback, MethodIBluetoothManagerCallbackOnBluetoothOff)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothManagerCallback, MethodIBluetoothManagerCallbackOnBluetoothOff, _err)
 	}

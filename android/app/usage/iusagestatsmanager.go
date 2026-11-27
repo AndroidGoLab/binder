@@ -203,7 +203,7 @@ func (p *UsageStatsManagerProxy) QueryUsageStats(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryUsageStats, TransactionIUsageStatsManagerQueryUsageStats)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryUsageStats)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryUsageStats, _err)
 	}
@@ -283,7 +283,7 @@ func (p *UsageStatsManagerProxy) QueryConfigurationStats(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryConfigurationStats, TransactionIUsageStatsManagerQueryConfigurationStats)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryConfigurationStats)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryConfigurationStats, _err)
 	}
@@ -363,7 +363,7 @@ func (p *UsageStatsManagerProxy) QueryEventStats(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryEventStats, TransactionIUsageStatsManagerQueryEventStats)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryEventStats)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryEventStats, _err)
 	}
@@ -438,7 +438,7 @@ func (p *UsageStatsManagerProxy) QueryEvents(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryEvents, TransactionIUsageStatsManagerQueryEvents)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryEvents)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryEvents, _err)
 	}
@@ -513,7 +513,7 @@ func (p *UsageStatsManagerProxy) QueryEventsForPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryEventsForPackage, TransactionIUsageStatsManagerQueryEventsForPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryEventsForPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryEventsForPackage, _err)
 	}
@@ -592,7 +592,7 @@ func (p *UsageStatsManagerProxy) QueryEventsForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryEventsForUser, TransactionIUsageStatsManagerQueryEventsForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryEventsForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryEventsForUser, _err)
 	}
@@ -676,7 +676,7 @@ func (p *UsageStatsManagerProxy) QueryEventsForPackageForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryEventsForPackageForUser, TransactionIUsageStatsManagerQueryEventsForPackageForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryEventsForPackageForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryEventsForPackageForUser, _err)
 	}
@@ -752,7 +752,7 @@ func (p *UsageStatsManagerProxy) QueryEventsWithFilter(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryEventsWithFilter, TransactionIUsageStatsManagerQueryEventsWithFilter)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryEventsWithFilter)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryEventsWithFilter, _err)
 	}
@@ -827,7 +827,7 @@ func (p *UsageStatsManagerProxy) SetAppInactive(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsageStatsManager, MethodIUsageStatsManagerSetAppInactive, TransactionIUsageStatsManagerSetAppInactive)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerSetAppInactive)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerSetAppInactive, _err)
 	}
@@ -866,7 +866,7 @@ func (p *UsageStatsManagerProxy) IsAppStandbyEnabled(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsageStatsManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsageStatsManager, MethodIUsageStatsManagerIsAppStandbyEnabled, TransactionIUsageStatsManagerIsAppStandbyEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerIsAppStandbyEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerIsAppStandbyEnabled, _err)
 	}
@@ -935,7 +935,7 @@ func (p *UsageStatsManagerProxy) IsAppInactive(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsageStatsManager, MethodIUsageStatsManagerIsAppInactive, TransactionIUsageStatsManagerIsAppInactive)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerIsAppInactive)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerIsAppInactive, _err)
 	}
@@ -979,7 +979,7 @@ func (p *UsageStatsManagerProxy) OnCarrierPrivilegedAppsChanged(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsageStatsManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsageStatsManager, MethodIUsageStatsManagerOnCarrierPrivilegedAppsChanged, TransactionIUsageStatsManagerOnCarrierPrivilegedAppsChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerOnCarrierPrivilegedAppsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerOnCarrierPrivilegedAppsChanged, _err)
 	}
@@ -1034,7 +1034,9 @@ func (p *UsageStatsManagerProxy) ReportChooserSelection(
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(contentType)
-		{
+		if annotations == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(annotations)))
 			for _, _item := range annotations {
 				_data.WriteString16(_item)
@@ -1052,7 +1054,9 @@ func (p *UsageStatsManagerProxy) ReportChooserSelection(
 			case 2:
 				_data.WriteString16(contentType)
 			case 3:
-				{
+				if annotations == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(annotations)))
 					for _, _item := range annotations {
 						_data.WriteString16(_item)
@@ -1064,7 +1068,7 @@ func (p *UsageStatsManagerProxy) ReportChooserSelection(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsageStatsManager, MethodIUsageStatsManagerReportChooserSelection, TransactionIUsageStatsManagerReportChooserSelection)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerReportChooserSelection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerReportChooserSelection, _err)
 	}
@@ -1128,7 +1132,7 @@ func (p *UsageStatsManagerProxy) GetAppStandbyBucket(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsageStatsManager, MethodIUsageStatsManagerGetAppStandbyBucket, TransactionIUsageStatsManagerGetAppStandbyBucket)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerGetAppStandbyBucket)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerGetAppStandbyBucket, _err)
 	}
@@ -1198,7 +1202,7 @@ func (p *UsageStatsManagerProxy) SetAppStandbyBucket(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsageStatsManager, MethodIUsageStatsManagerSetAppStandbyBucket, TransactionIUsageStatsManagerSetAppStandbyBucket)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerSetAppStandbyBucket)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerSetAppStandbyBucket, _err)
 	}
@@ -1257,7 +1261,7 @@ func (p *UsageStatsManagerProxy) GetAppStandbyBuckets(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsageStatsManager, MethodIUsageStatsManagerGetAppStandbyBuckets, TransactionIUsageStatsManagerGetAppStandbyBuckets)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerGetAppStandbyBuckets)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerGetAppStandbyBuckets, _err)
 	}
@@ -1333,7 +1337,7 @@ func (p *UsageStatsManagerProxy) SetAppStandbyBuckets(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsageStatsManager, MethodIUsageStatsManagerSetAppStandbyBuckets, TransactionIUsageStatsManagerSetAppStandbyBuckets)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerSetAppStandbyBuckets)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerSetAppStandbyBuckets, _err)
 	}
@@ -1397,7 +1401,7 @@ func (p *UsageStatsManagerProxy) GetAppMinStandbyBucket(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsageStatsManager, MethodIUsageStatsManagerGetAppMinStandbyBucket, TransactionIUsageStatsManagerGetAppMinStandbyBucket)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerGetAppMinStandbyBucket)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerGetAppMinStandbyBucket, _err)
 	}
@@ -1467,7 +1471,7 @@ func (p *UsageStatsManagerProxy) SetEstimatedLaunchTime(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsageStatsManager, MethodIUsageStatsManagerSetEstimatedLaunchTime, TransactionIUsageStatsManagerSetEstimatedLaunchTime)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerSetEstimatedLaunchTime)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerSetEstimatedLaunchTime, _err)
 	}
@@ -1533,7 +1537,7 @@ func (p *UsageStatsManagerProxy) SetEstimatedLaunchTimes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsageStatsManager, MethodIUsageStatsManagerSetEstimatedLaunchTimes, TransactionIUsageStatsManagerSetEstimatedLaunchTimes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerSetEstimatedLaunchTimes)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerSetEstimatedLaunchTimes, _err)
 	}
@@ -1590,7 +1594,9 @@ func (p *UsageStatsManagerProxy) RegisterAppUsageObserver(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(observerId)
-		{
+		if packages == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(packages)))
 			for _, _item := range packages {
 				_data.WriteString16(_item)
@@ -1609,7 +1615,9 @@ func (p *UsageStatsManagerProxy) RegisterAppUsageObserver(
 			case 0:
 				_data.WriteInt32(observerId)
 			case 1:
-				{
+				if packages == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(packages)))
 					for _, _item := range packages {
 						_data.WriteString16(_item)
@@ -1628,7 +1636,7 @@ func (p *UsageStatsManagerProxy) RegisterAppUsageObserver(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsageStatsManager, MethodIUsageStatsManagerRegisterAppUsageObserver, TransactionIUsageStatsManagerRegisterAppUsageObserver)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerRegisterAppUsageObserver)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerRegisterAppUsageObserver, _err)
 	}
@@ -1693,7 +1701,7 @@ func (p *UsageStatsManagerProxy) UnregisterAppUsageObserver(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsageStatsManager, MethodIUsageStatsManagerUnregisterAppUsageObserver, TransactionIUsageStatsManagerUnregisterAppUsageObserver)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerUnregisterAppUsageObserver)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerUnregisterAppUsageObserver, _err)
 	}
@@ -1754,7 +1762,9 @@ func (p *UsageStatsManagerProxy) RegisterUsageSessionObserver(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionObserverId)
-		{
+		if observed == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(observed)))
 			for _, _item := range observed {
 				_data.WriteString16(_item)
@@ -1778,7 +1788,9 @@ func (p *UsageStatsManagerProxy) RegisterUsageSessionObserver(
 			case 0:
 				_data.WriteInt32(sessionObserverId)
 			case 1:
-				{
+				if observed == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(observed)))
 					for _, _item := range observed {
 						_data.WriteString16(_item)
@@ -1804,7 +1816,7 @@ func (p *UsageStatsManagerProxy) RegisterUsageSessionObserver(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsageStatsManager, MethodIUsageStatsManagerRegisterUsageSessionObserver, TransactionIUsageStatsManagerRegisterUsageSessionObserver)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerRegisterUsageSessionObserver)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerRegisterUsageSessionObserver, _err)
 	}
@@ -1869,7 +1881,7 @@ func (p *UsageStatsManagerProxy) UnregisterUsageSessionObserver(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsageStatsManager, MethodIUsageStatsManagerUnregisterUsageSessionObserver, TransactionIUsageStatsManagerUnregisterUsageSessionObserver)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerUnregisterUsageSessionObserver)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerUnregisterUsageSessionObserver, _err)
 	}
@@ -1928,7 +1940,9 @@ func (p *UsageStatsManagerProxy) RegisterAppUsageLimitObserver(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(observerId)
-		{
+		if packages == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(packages)))
 			for _, _item := range packages {
 				_data.WriteString16(_item)
@@ -1948,7 +1962,9 @@ func (p *UsageStatsManagerProxy) RegisterAppUsageLimitObserver(
 			case 0:
 				_data.WriteInt32(observerId)
 			case 1:
-				{
+				if packages == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(packages)))
 					for _, _item := range packages {
 						_data.WriteString16(_item)
@@ -1969,7 +1985,7 @@ func (p *UsageStatsManagerProxy) RegisterAppUsageLimitObserver(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsageStatsManager, MethodIUsageStatsManagerRegisterAppUsageLimitObserver, TransactionIUsageStatsManagerRegisterAppUsageLimitObserver)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerRegisterAppUsageLimitObserver)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerRegisterAppUsageLimitObserver, _err)
 	}
@@ -2034,7 +2050,7 @@ func (p *UsageStatsManagerProxy) UnregisterAppUsageLimitObserver(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsageStatsManager, MethodIUsageStatsManagerUnregisterAppUsageLimitObserver, TransactionIUsageStatsManagerUnregisterAppUsageLimitObserver)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerUnregisterAppUsageLimitObserver)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerUnregisterAppUsageLimitObserver, _err)
 	}
@@ -2107,7 +2123,7 @@ func (p *UsageStatsManagerProxy) ReportUsageStart(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsageStatsManager, MethodIUsageStatsManagerReportUsageStart, TransactionIUsageStatsManagerReportUsageStart)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerReportUsageStart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerReportUsageStart, _err)
 	}
@@ -2190,7 +2206,7 @@ func (p *UsageStatsManagerProxy) ReportPastUsageStart(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsageStatsManager, MethodIUsageStatsManagerReportPastUsageStart, TransactionIUsageStatsManagerReportPastUsageStart)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerReportPastUsageStart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerReportPastUsageStart, _err)
 	}
@@ -2268,7 +2284,7 @@ func (p *UsageStatsManagerProxy) ReportUsageStop(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsageStatsManager, MethodIUsageStatsManagerReportUsageStop, TransactionIUsageStatsManagerReportUsageStop)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerReportUsageStop)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerReportUsageStop, _err)
 	}
@@ -2333,7 +2349,7 @@ func (p *UsageStatsManagerProxy) ReportUserInteraction(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsageStatsManager, MethodIUsageStatsManagerReportUserInteraction, TransactionIUsageStatsManagerReportUserInteraction)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerReportUserInteraction)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerReportUserInteraction, _err)
 	}
@@ -2404,7 +2420,7 @@ func (p *UsageStatsManagerProxy) ReportUserInteractionWithBundle(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsageStatsManager, MethodIUsageStatsManagerReportUserInteractionWithBundle, TransactionIUsageStatsManagerReportUserInteractionWithBundle)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerReportUserInteractionWithBundle)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerReportUserInteractionWithBundle, _err)
 	}
@@ -2443,7 +2459,7 @@ func (p *UsageStatsManagerProxy) GetUsageSource(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsageStatsManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsageStatsManager, MethodIUsageStatsManagerGetUsageSource, TransactionIUsageStatsManagerGetUsageSource)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerGetUsageSource)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerGetUsageSource, _err)
 	}
@@ -2487,7 +2503,7 @@ func (p *UsageStatsManagerProxy) ForceUsageSourceSettingRead(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsageStatsManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsageStatsManager, MethodIUsageStatsManagerForceUsageSourceSettingRead, TransactionIUsageStatsManagerForceUsageSourceSettingRead)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerForceUsageSourceSettingRead)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerForceUsageSourceSettingRead, _err)
 	}
@@ -2547,7 +2563,7 @@ func (p *UsageStatsManagerProxy) GetLastTimeAnyComponentUsed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsageStatsManager, MethodIUsageStatsManagerGetLastTimeAnyComponentUsed, TransactionIUsageStatsManagerGetLastTimeAnyComponentUsed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerGetLastTimeAnyComponentUsed)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerGetLastTimeAnyComponentUsed, _err)
 	}
@@ -2621,7 +2637,7 @@ func (p *UsageStatsManagerProxy) QueryBroadcastResponseStats(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryBroadcastResponseStats, TransactionIUsageStatsManagerQueryBroadcastResponseStats)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryBroadcastResponseStats)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryBroadcastResponseStats, _err)
 	}
@@ -2700,7 +2716,7 @@ func (p *UsageStatsManagerProxy) ClearBroadcastResponseStats(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsageStatsManager, MethodIUsageStatsManagerClearBroadcastResponseStats, TransactionIUsageStatsManagerClearBroadcastResponseStats)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerClearBroadcastResponseStats)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerClearBroadcastResponseStats, _err)
 	}
@@ -2759,7 +2775,7 @@ func (p *UsageStatsManagerProxy) ClearBroadcastEvents(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsageStatsManager, MethodIUsageStatsManagerClearBroadcastEvents, TransactionIUsageStatsManagerClearBroadcastEvents)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerClearBroadcastEvents)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerClearBroadcastEvents, _err)
 	}
@@ -2819,7 +2835,7 @@ func (p *UsageStatsManagerProxy) IsPackageExemptedFromBroadcastResponseStats(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsageStatsManager, MethodIUsageStatsManagerIsPackageExemptedFromBroadcastResponseStats, TransactionIUsageStatsManagerIsPackageExemptedFromBroadcastResponseStats)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerIsPackageExemptedFromBroadcastResponseStats)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerIsPackageExemptedFromBroadcastResponseStats, _err)
 	}
@@ -2879,7 +2895,7 @@ func (p *UsageStatsManagerProxy) GetAppStandbyConstant(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsageStatsManager, MethodIUsageStatsManagerGetAppStandbyConstant, TransactionIUsageStatsManagerGetAppStandbyConstant)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerGetAppStandbyConstant)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerGetAppStandbyConstant, _err)
 	}

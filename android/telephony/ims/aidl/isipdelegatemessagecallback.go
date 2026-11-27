@@ -80,7 +80,7 @@ func (p *SipDelegateMessageCallbackProxy) OnMessageReceived(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISipDelegateMessageCallback, MethodISipDelegateMessageCallbackOnMessageReceived, TransactionISipDelegateMessageCallbackOnMessageReceived)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISipDelegateMessageCallback, MethodISipDelegateMessageCallbackOnMessageReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISipDelegateMessageCallback, MethodISipDelegateMessageCallbackOnMessageReceived, _err)
 	}
@@ -124,7 +124,7 @@ func (p *SipDelegateMessageCallbackProxy) OnMessageSent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISipDelegateMessageCallback, MethodISipDelegateMessageCallbackOnMessageSent, TransactionISipDelegateMessageCallbackOnMessageSent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISipDelegateMessageCallback, MethodISipDelegateMessageCallbackOnMessageSent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISipDelegateMessageCallback, MethodISipDelegateMessageCallbackOnMessageSent, _err)
 	}
@@ -173,7 +173,7 @@ func (p *SipDelegateMessageCallbackProxy) OnMessageSendFailure(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISipDelegateMessageCallback, MethodISipDelegateMessageCallbackOnMessageSendFailure, TransactionISipDelegateMessageCallbackOnMessageSendFailure)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISipDelegateMessageCallback, MethodISipDelegateMessageCallbackOnMessageSendFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISipDelegateMessageCallback, MethodISipDelegateMessageCallbackOnMessageSendFailure, _err)
 	}

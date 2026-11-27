@@ -93,7 +93,7 @@ func (p *AdapterProxy) OffToBleOn(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdapter, MethodIAdapterOffToBleOn, TransactionIAdapterOffToBleOn)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdapter, MethodIAdapterOffToBleOn)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdapter, MethodIAdapterOffToBleOn, _err)
 	}
@@ -121,7 +121,7 @@ func (p *AdapterProxy) OnToBleOn(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdapter)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdapter, MethodIAdapterOnToBleOn, TransactionIAdapterOnToBleOn)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdapter, MethodIAdapterOnToBleOn)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdapter, MethodIAdapterOnToBleOn, _err)
 	}
@@ -149,7 +149,7 @@ func (p *AdapterProxy) BleOnToOn(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdapter)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdapter, MethodIAdapterBleOnToOn, TransactionIAdapterBleOnToOn)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdapter, MethodIAdapterBleOnToOn)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdapter, MethodIAdapterBleOnToOn, _err)
 	}
@@ -177,7 +177,7 @@ func (p *AdapterProxy) BleOnToOff(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdapter)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdapter, MethodIAdapterBleOnToOff, TransactionIAdapterBleOnToOff)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdapter, MethodIAdapterBleOnToOff)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdapter, MethodIAdapterBleOnToOff, _err)
 	}
@@ -229,7 +229,7 @@ func (p *AdapterProxy) RegisterCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdapter, MethodIAdapterRegisterCallback, TransactionIAdapterRegisterCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdapter, MethodIAdapterRegisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdapter, MethodIAdapterRegisterCallback, _err)
 	}
@@ -281,7 +281,7 @@ func (p *AdapterProxy) UnregisterCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdapter, MethodIAdapterUnregisterCallback, TransactionIAdapterUnregisterCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdapter, MethodIAdapterUnregisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdapter, MethodIAdapterUnregisterCallback, _err)
 	}
@@ -309,7 +309,7 @@ func (p *AdapterProxy) UnregAllGattClient(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdapter)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdapter, MethodIAdapterUnregAllGattClient, TransactionIAdapterUnregAllGattClient)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdapter, MethodIAdapterUnregAllGattClient)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdapter, MethodIAdapterUnregAllGattClient, _err)
 	}
@@ -337,7 +337,7 @@ func (p *AdapterProxy) KillBluetoothProcess(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdapter)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdapter, MethodIAdapterKillBluetoothProcess, TransactionIAdapterKillBluetoothProcess)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdapter, MethodIAdapterKillBluetoothProcess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdapter, MethodIAdapterKillBluetoothProcess, _err)
 	}

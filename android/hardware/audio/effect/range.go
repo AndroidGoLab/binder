@@ -277,9 +277,7 @@ func (u *Range) MarshalParcel(
 
 	switch u.Tag {
 	case RangeTagVendorExtension:
-		if u.VendorExtension == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.VendorExtension)))
 			for _, _item := range u.VendorExtension {
 				p.WriteInt32(1)
@@ -289,9 +287,7 @@ func (u *Range) MarshalParcel(
 			}
 		}
 	case RangeTagAcousticEchoCanceler:
-		if u.AcousticEchoCanceler == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.AcousticEchoCanceler)))
 			for _, _item := range u.AcousticEchoCanceler {
 				p.WriteInt32(1)
@@ -301,9 +297,7 @@ func (u *Range) MarshalParcel(
 			}
 		}
 	case RangeTagAutomaticGainControlV1:
-		if u.AutomaticGainControlV1 == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.AutomaticGainControlV1)))
 			for _, _item := range u.AutomaticGainControlV1 {
 				p.WriteInt32(1)
@@ -313,9 +307,7 @@ func (u *Range) MarshalParcel(
 			}
 		}
 	case RangeTagAutomaticGainControlV2:
-		if u.AutomaticGainControlV2 == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.AutomaticGainControlV2)))
 			for _, _item := range u.AutomaticGainControlV2 {
 				p.WriteInt32(1)
@@ -325,9 +317,7 @@ func (u *Range) MarshalParcel(
 			}
 		}
 	case RangeTagBassBoost:
-		if u.BassBoost == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.BassBoost)))
 			for _, _item := range u.BassBoost {
 				p.WriteInt32(1)
@@ -337,9 +327,7 @@ func (u *Range) MarshalParcel(
 			}
 		}
 	case RangeTagDownmix:
-		if u.Downmix == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.Downmix)))
 			for _, _item := range u.Downmix {
 				p.WriteInt32(1)
@@ -349,9 +337,7 @@ func (u *Range) MarshalParcel(
 			}
 		}
 	case RangeTagDynamicsProcessing:
-		if u.DynamicsProcessing == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.DynamicsProcessing)))
 			for _, _item := range u.DynamicsProcessing {
 				p.WriteInt32(1)
@@ -361,9 +347,7 @@ func (u *Range) MarshalParcel(
 			}
 		}
 	case RangeTagEnvironmentalReverb:
-		if u.EnvironmentalReverb == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.EnvironmentalReverb)))
 			for _, _item := range u.EnvironmentalReverb {
 				p.WriteInt32(1)
@@ -373,9 +357,7 @@ func (u *Range) MarshalParcel(
 			}
 		}
 	case RangeTagEqualizer:
-		if u.Equalizer == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.Equalizer)))
 			for _, _item := range u.Equalizer {
 				p.WriteInt32(1)
@@ -385,9 +367,7 @@ func (u *Range) MarshalParcel(
 			}
 		}
 	case RangeTagHapticGenerator:
-		if u.HapticGenerator == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.HapticGenerator)))
 			for _, _item := range u.HapticGenerator {
 				p.WriteInt32(1)
@@ -397,9 +377,7 @@ func (u *Range) MarshalParcel(
 			}
 		}
 	case RangeTagLoudnessEnhancer:
-		if u.LoudnessEnhancer == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.LoudnessEnhancer)))
 			for _, _item := range u.LoudnessEnhancer {
 				p.WriteInt32(1)
@@ -409,9 +387,7 @@ func (u *Range) MarshalParcel(
 			}
 		}
 	case RangeTagNoiseSuppression:
-		if u.NoiseSuppression == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.NoiseSuppression)))
 			for _, _item := range u.NoiseSuppression {
 				p.WriteInt32(1)
@@ -421,9 +397,7 @@ func (u *Range) MarshalParcel(
 			}
 		}
 	case RangeTagPresetReverb:
-		if u.PresetReverb == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.PresetReverb)))
 			for _, _item := range u.PresetReverb {
 				p.WriteInt32(1)
@@ -433,9 +407,7 @@ func (u *Range) MarshalParcel(
 			}
 		}
 	case RangeTagVirtualizer:
-		if u.Virtualizer == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.Virtualizer)))
 			for _, _item := range u.Virtualizer {
 				p.WriteInt32(1)
@@ -445,9 +417,7 @@ func (u *Range) MarshalParcel(
 			}
 		}
 	case RangeTagVisualizer:
-		if u.Visualizer == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.Visualizer)))
 			for _, _item := range u.Visualizer {
 				p.WriteInt32(1)
@@ -457,9 +427,7 @@ func (u *Range) MarshalParcel(
 			}
 		}
 	case RangeTagVolume:
-		if u.Volume == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.Volume)))
 			for _, _item := range u.Volume {
 				p.WriteInt32(1)
@@ -469,9 +437,7 @@ func (u *Range) MarshalParcel(
 			}
 		}
 	case RangeTagSpatializer:
-		if u.Spatializer == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.Spatializer)))
 			for _, _item := range u.Spatializer {
 				p.WriteInt32(1)

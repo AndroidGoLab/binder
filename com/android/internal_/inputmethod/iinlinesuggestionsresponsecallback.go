@@ -86,7 +86,7 @@ func (p *InlineSuggestionsResponseCallbackProxy) OnInlineSuggestionsResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInlineSuggestionsResponseCallback, MethodIInlineSuggestionsResponseCallbackOnInlineSuggestionsResponse, TransactionIInlineSuggestionsResponseCallbackOnInlineSuggestionsResponse)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInlineSuggestionsResponseCallback, MethodIInlineSuggestionsResponseCallbackOnInlineSuggestionsResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInlineSuggestionsResponseCallback, MethodIInlineSuggestionsResponseCallbackOnInlineSuggestionsResponse, _err)
 	}

@@ -20,9 +20,7 @@ func (s *MicrophoneDynamicInfo) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteString16(s.Id)
-	if s.ChannelMapping == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.ChannelMapping)))
 		for _, _item := range s.ChannelMapping {
 			p.WriteInt32(int32(_item))

@@ -85,7 +85,7 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameterIds(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHalAdapterVendorExtension, MethodIHalAdapterVendorExtensionParseVendorParameterIds, TransactionIHalAdapterVendorExtensionParseVendorParameterIds)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHalAdapterVendorExtension, MethodIHalAdapterVendorExtensionParseVendorParameterIds)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHalAdapterVendorExtension, MethodIHalAdapterVendorExtensionParseVendorParameterIds, _err)
 	}
@@ -155,7 +155,11 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameters(
 	_compiledDescs := []string{
 		"I",
 		"Ljava/lang/String;",
+		"[Landroid/hardware/audio/core/VendorParameter;",
+		"[Landroid/hardware/audio/core/VendorParameter;",
 	}
+	_sent2 := true
+	_sent3 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(scope))
 		_data.WriteString16(rawKeysAndValues)
@@ -163,19 +167,25 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameters(
 		_data.WriteInt32(int32(len((*asyncParameters))))
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent2 = false
+		_sent3 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(int32(scope))
 			case 1:
 				_data.WriteString16(rawKeysAndValues)
+			case 2:
+				_sent2 = true
+				_data.WriteInt32(int32(len((*syncParameters))))
+			case 3:
+				_sent3 = true
+				_data.WriteInt32(int32(len((*asyncParameters))))
 			}
 		}
-		_data.WriteInt32(int32(len((*syncParameters))))
-		_data.WriteInt32(int32(len((*asyncParameters))))
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHalAdapterVendorExtension, MethodIHalAdapterVendorExtensionParseVendorParameters, TransactionIHalAdapterVendorExtensionParseVendorParameters)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHalAdapterVendorExtension, MethodIHalAdapterVendorExtensionParseVendorParameters)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHalAdapterVendorExtension, MethodIHalAdapterVendorExtensionParseVendorParameters, _err)
 	}
@@ -199,39 +209,43 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameters(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_outCount0, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _err
-	}
-	if _outCount0 > 1000000 {
-		return fmt.Errorf("array count too large: %d", _outCount0)
-	}
-	if _outCount0 >= 0 {
-		(*syncParameters) = make([]core.VendorParameter, _outCount0)
-		for _i := int32(0); _i < _outCount0; _i++ {
-			if _, _err = _reply.ReadInt32(); _err != nil {
-				return _err
-			}
-			if _err = (*syncParameters)[_i].UnmarshalParcel(_reply); _err != nil {
-				return _err
+	if _sent2 {
+		_outCount0, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _err
+		}
+		if _outCount0 > 1000000 {
+			return fmt.Errorf("array count too large: %d", _outCount0)
+		}
+		if _outCount0 >= 0 {
+			(*syncParameters) = make([]core.VendorParameter, _outCount0)
+			for _i := int32(0); _i < _outCount0; _i++ {
+				if _, _err = _reply.ReadInt32(); _err != nil {
+					return _err
+				}
+				if _err = (*syncParameters)[_i].UnmarshalParcel(_reply); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
-	_outCount1, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _err
-	}
-	if _outCount1 > 1000000 {
-		return fmt.Errorf("array count too large: %d", _outCount1)
-	}
-	if _outCount1 >= 0 {
-		(*asyncParameters) = make([]core.VendorParameter, _outCount1)
-		for _i := int32(0); _i < _outCount1; _i++ {
-			if _, _err = _reply.ReadInt32(); _err != nil {
-				return _err
-			}
-			if _err = (*asyncParameters)[_i].UnmarshalParcel(_reply); _err != nil {
-				return _err
+	if _sent3 {
+		_outCount1, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _err
+		}
+		if _outCount1 > 1000000 {
+			return fmt.Errorf("array count too large: %d", _outCount1)
+		}
+		if _outCount1 >= 0 {
+			(*asyncParameters) = make([]core.VendorParameter, _outCount1)
+			for _i := int32(0); _i < _outCount1; _i++ {
+				if _, _err = _reply.ReadInt32(); _err != nil {
+					return _err
+				}
+				if _err = (*asyncParameters)[_i].UnmarshalParcel(_reply); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -266,7 +280,7 @@ func (p *HalAdapterVendorExtensionProxy) ParseBluetoothA2dpReconfigureOffload(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHalAdapterVendorExtension, MethodIHalAdapterVendorExtensionParseBluetoothA2dpReconfigureOffload, TransactionIHalAdapterVendorExtensionParseBluetoothA2dpReconfigureOffload)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHalAdapterVendorExtension, MethodIHalAdapterVendorExtensionParseBluetoothA2dpReconfigureOffload)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHalAdapterVendorExtension, MethodIHalAdapterVendorExtensionParseBluetoothA2dpReconfigureOffload, _err)
 	}
@@ -344,7 +358,7 @@ func (p *HalAdapterVendorExtensionProxy) ParseBluetoothLeReconfigureOffload(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHalAdapterVendorExtension, MethodIHalAdapterVendorExtensionParseBluetoothLeReconfigureOffload, TransactionIHalAdapterVendorExtensionParseBluetoothLeReconfigureOffload)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHalAdapterVendorExtension, MethodIHalAdapterVendorExtensionParseBluetoothLeReconfigureOffload)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHalAdapterVendorExtension, MethodIHalAdapterVendorExtensionParseBluetoothLeReconfigureOffload, _err)
 	}
@@ -414,7 +428,9 @@ func (p *HalAdapterVendorExtensionProxy) ProcessVendorParameters(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(scope))
-		{
+		if parameters == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(parameters)))
 			for _, _item := range parameters {
 				_data.WriteInt32(1)
@@ -430,7 +446,9 @@ func (p *HalAdapterVendorExtensionProxy) ProcessVendorParameters(
 			case 0:
 				_data.WriteInt32(int32(scope))
 			case 1:
-				{
+				if parameters == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(parameters)))
 					for _, _item := range parameters {
 						_data.WriteInt32(1)
@@ -443,7 +461,7 @@ func (p *HalAdapterVendorExtensionProxy) ProcessVendorParameters(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHalAdapterVendorExtension, MethodIHalAdapterVendorExtensionProcessVendorParameters, TransactionIHalAdapterVendorExtensionProcessVendorParameters)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHalAdapterVendorExtension, MethodIHalAdapterVendorExtensionProcessVendorParameters)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHalAdapterVendorExtension, MethodIHalAdapterVendorExtensionProcessVendorParameters, _err)
 	}

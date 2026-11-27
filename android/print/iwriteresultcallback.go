@@ -90,7 +90,7 @@ func (p *WriteResultCallbackProxy) OnWriteStarted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWriteResultCallback, MethodIWriteResultCallbackOnWriteStarted, TransactionIWriteResultCallbackOnWriteStarted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWriteResultCallback, MethodIWriteResultCallbackOnWriteStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWriteResultCallback, MethodIWriteResultCallbackOnWriteStarted, _err)
 	}
@@ -125,7 +125,9 @@ func (p *WriteResultCallbackProxy) OnWriteFinished(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if pages == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(pages)))
 			for _, _item := range pages {
 				_data.WriteInt32(1)
@@ -140,7 +142,9 @@ func (p *WriteResultCallbackProxy) OnWriteFinished(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if pages == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(pages)))
 					for _, _item := range pages {
 						_data.WriteInt32(1)
@@ -155,7 +159,7 @@ func (p *WriteResultCallbackProxy) OnWriteFinished(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWriteResultCallback, MethodIWriteResultCallbackOnWriteFinished, TransactionIWriteResultCallbackOnWriteFinished)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWriteResultCallback, MethodIWriteResultCallbackOnWriteFinished)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWriteResultCallback, MethodIWriteResultCallbackOnWriteFinished, _err)
 	}
@@ -208,7 +212,7 @@ func (p *WriteResultCallbackProxy) OnWriteFailed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWriteResultCallback, MethodIWriteResultCallbackOnWriteFailed, TransactionIWriteResultCallbackOnWriteFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWriteResultCallback, MethodIWriteResultCallbackOnWriteFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWriteResultCallback, MethodIWriteResultCallbackOnWriteFailed, _err)
 	}
@@ -252,7 +256,7 @@ func (p *WriteResultCallbackProxy) OnWriteCanceled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWriteResultCallback, MethodIWriteResultCallbackOnWriteCanceled, TransactionIWriteResultCallbackOnWriteCanceled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWriteResultCallback, MethodIWriteResultCallbackOnWriteCanceled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWriteResultCallback, MethodIWriteResultCallbackOnWriteCanceled, _err)
 	}

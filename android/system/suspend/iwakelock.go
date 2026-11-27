@@ -51,7 +51,7 @@ func (p *WakeLockProxy) Release(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWakeLock)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWakeLock, MethodIWakeLockRelease, TransactionIWakeLockRelease)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWakeLock, MethodIWakeLockRelease, TransactionIWakeLockRelease)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWakeLock, MethodIWakeLockRelease, _err)
 	}

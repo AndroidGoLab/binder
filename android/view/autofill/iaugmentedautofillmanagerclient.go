@@ -90,7 +90,7 @@ func (p *AugmentedAutofillManagerClientProxy) GetViewCoordinates(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAugmentedAutofillManagerClient, MethodIAugmentedAutofillManagerClientGetViewCoordinates, TransactionIAugmentedAutofillManagerClientGetViewCoordinates)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAugmentedAutofillManagerClient, MethodIAugmentedAutofillManagerClientGetViewCoordinates)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAugmentedAutofillManagerClient, MethodIAugmentedAutofillManagerClientGetViewCoordinates, _err)
 	}
@@ -161,7 +161,7 @@ func (p *AugmentedAutofillManagerClientProxy) GetViewNodeParcelable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAugmentedAutofillManagerClient, MethodIAugmentedAutofillManagerClientGetViewNodeParcelable, TransactionIAugmentedAutofillManagerClientGetViewNodeParcelable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAugmentedAutofillManagerClient, MethodIAugmentedAutofillManagerClientGetViewNodeParcelable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAugmentedAutofillManagerClient, MethodIAugmentedAutofillManagerClientGetViewNodeParcelable, _err)
 	}
@@ -222,7 +222,9 @@ func (p *AugmentedAutofillManagerClientProxy) Autofill(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionId)
-		{
+		if ids == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(ids)))
 			for _, _item := range ids {
 				_data.WriteInt32(1)
@@ -231,7 +233,9 @@ func (p *AugmentedAutofillManagerClientProxy) Autofill(
 				}
 			}
 		}
-		{
+		if values == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(values)))
 			for _, _item := range values {
 				_data.WriteInt32(1)
@@ -248,7 +252,9 @@ func (p *AugmentedAutofillManagerClientProxy) Autofill(
 			case 0:
 				_data.WriteInt32(sessionId)
 			case 1:
-				{
+				if ids == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(ids)))
 					for _, _item := range ids {
 						_data.WriteInt32(1)
@@ -258,7 +264,9 @@ func (p *AugmentedAutofillManagerClientProxy) Autofill(
 					}
 				}
 			case 2:
-				{
+				if values == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(values)))
 					for _, _item := range values {
 						_data.WriteInt32(1)
@@ -273,7 +281,7 @@ func (p *AugmentedAutofillManagerClientProxy) Autofill(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAugmentedAutofillManagerClient, MethodIAugmentedAutofillManagerClientAutofill, TransactionIAugmentedAutofillManagerClientAutofill)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAugmentedAutofillManagerClient, MethodIAugmentedAutofillManagerClientAutofill)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAugmentedAutofillManagerClient, MethodIAugmentedAutofillManagerClientAutofill, _err)
 	}
@@ -373,7 +381,7 @@ func (p *AugmentedAutofillManagerClientProxy) RequestShowFillUi(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAugmentedAutofillManagerClient, MethodIAugmentedAutofillManagerClientRequestShowFillUi, TransactionIAugmentedAutofillManagerClientRequestShowFillUi)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAugmentedAutofillManagerClient, MethodIAugmentedAutofillManagerClientRequestShowFillUi)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAugmentedAutofillManagerClient, MethodIAugmentedAutofillManagerClientRequestShowFillUi, _err)
 	}
@@ -444,7 +452,7 @@ func (p *AugmentedAutofillManagerClientProxy) RequestHideFillUi(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAugmentedAutofillManagerClient, MethodIAugmentedAutofillManagerClientRequestHideFillUi, TransactionIAugmentedAutofillManagerClientRequestHideFillUi)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAugmentedAutofillManagerClient, MethodIAugmentedAutofillManagerClientRequestHideFillUi)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAugmentedAutofillManagerClient, MethodIAugmentedAutofillManagerClientRequestHideFillUi, _err)
 	}
@@ -510,7 +518,7 @@ func (p *AugmentedAutofillManagerClientProxy) RequestAutofill(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAugmentedAutofillManagerClient, MethodIAugmentedAutofillManagerClientRequestAutofill, TransactionIAugmentedAutofillManagerClientRequestAutofill)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAugmentedAutofillManagerClient, MethodIAugmentedAutofillManagerClientRequestAutofill)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAugmentedAutofillManagerClient, MethodIAugmentedAutofillManagerClientRequestAutofill, _err)
 	}

@@ -22,9 +22,7 @@ func (s *CfData) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.CfInfo == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.CfInfo)))
 		for _, _item := range s.CfInfo {
 			p.WriteInt32(1)

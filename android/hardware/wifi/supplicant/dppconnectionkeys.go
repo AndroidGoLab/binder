@@ -20,9 +20,21 @@ func (s *DppConnectionKeys) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	p.WriteByteArray(s.Connector)
-	p.WriteByteArray(s.CSign)
-	p.WriteByteArray(s.NetAccessKey)
+	if s.Connector == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Connector)
+	}
+	if s.CSign == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.CSign)
+	}
+	if s.NetAccessKey == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.NetAccessKey)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

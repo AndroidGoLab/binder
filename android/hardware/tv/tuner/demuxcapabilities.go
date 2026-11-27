@@ -41,9 +41,7 @@ func (s *DemuxCapabilities) MarshalParcel(
 	p.WriteInt32(s.NumPcrFilter)
 	p.WriteInt64(s.NumBytesInSectionFilter)
 	p.WriteInt32(s.FilterCaps)
-	if s.LinkCaps == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.LinkCaps)))
 		for _, _item := range s.LinkCaps {
 			p.WriteInt32(_item)

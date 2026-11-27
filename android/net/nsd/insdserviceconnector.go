@@ -105,7 +105,7 @@ func (p *NsdServiceConnectorProxy) RegisterService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINsdServiceConnector, MethodINsdServiceConnectorRegisterService, TransactionINsdServiceConnectorRegisterService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdServiceConnector, MethodINsdServiceConnectorRegisterService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdServiceConnector, MethodINsdServiceConnectorRegisterService, _err)
 	}
@@ -160,7 +160,7 @@ func (p *NsdServiceConnectorProxy) UnregisterService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINsdServiceConnector, MethodINsdServiceConnectorUnregisterService, TransactionINsdServiceConnectorUnregisterService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdServiceConnector, MethodINsdServiceConnectorUnregisterService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdServiceConnector, MethodINsdServiceConnectorUnregisterService, _err)
 	}
@@ -223,7 +223,7 @@ func (p *NsdServiceConnectorProxy) DiscoverServices(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINsdServiceConnector, MethodINsdServiceConnectorDiscoverServices, TransactionINsdServiceConnectorDiscoverServices)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdServiceConnector, MethodINsdServiceConnectorDiscoverServices)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdServiceConnector, MethodINsdServiceConnectorDiscoverServices, _err)
 	}
@@ -278,7 +278,7 @@ func (p *NsdServiceConnectorProxy) StopDiscovery(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINsdServiceConnector, MethodINsdServiceConnectorStopDiscovery, TransactionINsdServiceConnectorStopDiscovery)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdServiceConnector, MethodINsdServiceConnectorStopDiscovery)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdServiceConnector, MethodINsdServiceConnectorStopDiscovery, _err)
 	}
@@ -341,7 +341,7 @@ func (p *NsdServiceConnectorProxy) ResolveService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINsdServiceConnector, MethodINsdServiceConnectorResolveService, TransactionINsdServiceConnectorResolveService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdServiceConnector, MethodINsdServiceConnectorResolveService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdServiceConnector, MethodINsdServiceConnectorResolveService, _err)
 	}
@@ -380,7 +380,7 @@ func (p *NsdServiceConnectorProxy) StartDaemon(
 	}()
 	_data.WriteInterfaceToken(DescriptorINsdServiceConnector)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINsdServiceConnector, MethodINsdServiceConnectorStartDaemon, TransactionINsdServiceConnectorStartDaemon)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdServiceConnector, MethodINsdServiceConnectorStartDaemon)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdServiceConnector, MethodINsdServiceConnectorStartDaemon, _err)
 	}
@@ -435,7 +435,7 @@ func (p *NsdServiceConnectorProxy) StopResolution(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINsdServiceConnector, MethodINsdServiceConnectorStopResolution, TransactionINsdServiceConnectorStopResolution)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdServiceConnector, MethodINsdServiceConnectorStopResolution)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdServiceConnector, MethodINsdServiceConnectorStopResolution, _err)
 	}
@@ -498,7 +498,7 @@ func (p *NsdServiceConnectorProxy) RegisterServiceInfoCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINsdServiceConnector, MethodINsdServiceConnectorRegisterServiceInfoCallback, TransactionINsdServiceConnectorRegisterServiceInfoCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdServiceConnector, MethodINsdServiceConnectorRegisterServiceInfoCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdServiceConnector, MethodINsdServiceConnectorRegisterServiceInfoCallback, _err)
 	}
@@ -553,7 +553,7 @@ func (p *NsdServiceConnectorProxy) UnregisterServiceInfoCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINsdServiceConnector, MethodINsdServiceConnectorUnregisterServiceInfoCallback, TransactionINsdServiceConnectorUnregisterServiceInfoCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdServiceConnector, MethodINsdServiceConnectorUnregisterServiceInfoCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdServiceConnector, MethodINsdServiceConnectorUnregisterServiceInfoCallback, _err)
 	}
@@ -631,7 +631,7 @@ func (p *NsdServiceConnectorProxy) RegisterOffloadEngine(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINsdServiceConnector, MethodINsdServiceConnectorRegisterOffloadEngine, TransactionINsdServiceConnectorRegisterOffloadEngine)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdServiceConnector, MethodINsdServiceConnectorRegisterOffloadEngine)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdServiceConnector, MethodINsdServiceConnectorRegisterOffloadEngine, _err)
 	}
@@ -699,7 +699,7 @@ func (p *NsdServiceConnectorProxy) UnregisterOffloadEngine(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINsdServiceConnector, MethodINsdServiceConnectorUnregisterOffloadEngine, TransactionINsdServiceConnectorUnregisterOffloadEngine)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdServiceConnector, MethodINsdServiceConnectorUnregisterOffloadEngine)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdServiceConnector, MethodINsdServiceConnectorUnregisterOffloadEngine, _err)
 	}

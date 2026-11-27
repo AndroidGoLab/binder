@@ -78,7 +78,7 @@ func (p *BackupManagerMonitorProxy) OnEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManagerMonitor, MethodIBackupManagerMonitorOnEvent, TransactionIBackupManagerMonitorOnEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManagerMonitor, MethodIBackupManagerMonitorOnEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManagerMonitor, MethodIBackupManagerMonitorOnEvent, _err)
 	}

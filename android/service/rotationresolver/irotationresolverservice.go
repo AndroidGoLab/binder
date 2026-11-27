@@ -86,7 +86,7 @@ func (p *RotationResolverServiceProxy) ResolveRotation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRotationResolverService, MethodIRotationResolverServiceResolveRotation, TransactionIRotationResolverServiceResolveRotation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRotationResolverService, MethodIRotationResolverServiceResolveRotation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRotationResolverService, MethodIRotationResolverServiceResolveRotation, _err)
 	}

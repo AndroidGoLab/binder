@@ -97,7 +97,7 @@ func (p *WapPushManagerProxy) ProcessMessage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWapPushManager, MethodIWapPushManagerProcessMessage, TransactionIWapPushManagerProcessMessage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWapPushManager, MethodIWapPushManagerProcessMessage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWapPushManager, MethodIWapPushManagerProcessMessage, _err)
 	}
@@ -192,7 +192,7 @@ func (p *WapPushManagerProxy) AddPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWapPushManager, MethodIWapPushManagerAddPackage, TransactionIWapPushManagerAddPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWapPushManager, MethodIWapPushManagerAddPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWapPushManager, MethodIWapPushManagerAddPackage, _err)
 	}
@@ -282,7 +282,7 @@ func (p *WapPushManagerProxy) UpdatePackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWapPushManager, MethodIWapPushManagerUpdatePackage, TransactionIWapPushManagerUpdatePackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWapPushManager, MethodIWapPushManagerUpdatePackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWapPushManager, MethodIWapPushManagerUpdatePackage, _err)
 	}
@@ -357,7 +357,7 @@ func (p *WapPushManagerProxy) DeletePackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWapPushManager, MethodIWapPushManagerDeletePackage, TransactionIWapPushManagerDeletePackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWapPushManager, MethodIWapPushManagerDeletePackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWapPushManager, MethodIWapPushManagerDeletePackage, _err)
 	}

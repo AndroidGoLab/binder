@@ -136,7 +136,7 @@ func (p *AuthServiceProxy) CreateTestSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAuthService, MethodIAuthServiceCreateTestSession, TransactionIAuthServiceCreateTestSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAuthService, MethodIAuthServiceCreateTestSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAuthService, MethodIAuthServiceCreateTestSession, _err)
 	}
@@ -204,7 +204,7 @@ func (p *AuthServiceProxy) GetSensorProperties(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAuthService, MethodIAuthServiceGetSensorProperties, TransactionIAuthServiceGetSensorProperties)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAuthService, MethodIAuthServiceGetSensorProperties)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAuthService, MethodIAuthServiceGetSensorProperties, _err)
 	}
@@ -266,7 +266,7 @@ func (p *AuthServiceProxy) GetUiPackage(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAuthService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAuthService, MethodIAuthServiceGetUiPackage, TransactionIAuthServiceGetUiPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAuthService, MethodIAuthServiceGetUiPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAuthService, MethodIAuthServiceGetUiPackage, _err)
 	}
@@ -368,7 +368,7 @@ func (p *AuthServiceProxy) Authenticate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAuthService, MethodIAuthServiceAuthenticate, TransactionIAuthServiceAuthenticate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAuthService, MethodIAuthServiceAuthenticate)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAuthService, MethodIAuthServiceAuthenticate, _err)
 	}
@@ -451,7 +451,7 @@ func (p *AuthServiceProxy) CancelAuthentication(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAuthService, MethodIAuthServiceCancelAuthentication, TransactionIAuthServiceCancelAuthentication)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAuthService, MethodIAuthServiceCancelAuthentication)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAuthService, MethodIAuthServiceCancelAuthentication, _err)
 	}
@@ -520,7 +520,7 @@ func (p *AuthServiceProxy) CanAuthenticate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAuthService, MethodIAuthServiceCanAuthenticate, TransactionIAuthServiceCanAuthenticate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAuthService, MethodIAuthServiceCanAuthenticate)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAuthService, MethodIAuthServiceCanAuthenticate, _err)
 	}
@@ -585,7 +585,7 @@ func (p *AuthServiceProxy) GetLastAuthenticationTime(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAuthService, MethodIAuthServiceGetLastAuthenticationTime, TransactionIAuthServiceGetLastAuthenticationTime)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAuthService, MethodIAuthServiceGetLastAuthenticationTime)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAuthService, MethodIAuthServiceGetLastAuthenticationTime, _err)
 	}
@@ -649,7 +649,7 @@ func (p *AuthServiceProxy) HasEnrolledBiometrics(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAuthService, MethodIAuthServiceHasEnrolledBiometrics, TransactionIAuthServiceHasEnrolledBiometrics)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAuthService, MethodIAuthServiceHasEnrolledBiometrics)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAuthService, MethodIAuthServiceHasEnrolledBiometrics, _err)
 	}
@@ -717,7 +717,7 @@ func (p *AuthServiceProxy) RegisterEnabledOnKeyguardCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAuthService, MethodIAuthServiceRegisterEnabledOnKeyguardCallback, TransactionIAuthServiceRegisterEnabledOnKeyguardCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAuthService, MethodIAuthServiceRegisterEnabledOnKeyguardCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAuthService, MethodIAuthServiceRegisterEnabledOnKeyguardCallback, _err)
 	}
@@ -785,7 +785,7 @@ func (p *AuthServiceProxy) RegisterAuthenticationStateListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAuthService, MethodIAuthServiceRegisterAuthenticationStateListener, TransactionIAuthServiceRegisterAuthenticationStateListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAuthService, MethodIAuthServiceRegisterAuthenticationStateListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAuthService, MethodIAuthServiceRegisterAuthenticationStateListener, _err)
 	}
@@ -853,7 +853,7 @@ func (p *AuthServiceProxy) UnregisterAuthenticationStateListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAuthService, MethodIAuthServiceUnregisterAuthenticationStateListener, TransactionIAuthServiceUnregisterAuthenticationStateListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAuthService, MethodIAuthServiceUnregisterAuthenticationStateListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAuthService, MethodIAuthServiceUnregisterAuthenticationStateListener, _err)
 	}
@@ -931,7 +931,7 @@ func (p *AuthServiceProxy) InvalidateAuthenticatorIds(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAuthService, MethodIAuthServiceInvalidateAuthenticatorIds, TransactionIAuthServiceInvalidateAuthenticatorIds)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAuthService, MethodIAuthServiceInvalidateAuthenticatorIds)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAuthService, MethodIAuthServiceInvalidateAuthenticatorIds, _err)
 	}
@@ -991,7 +991,7 @@ func (p *AuthServiceProxy) GetAuthenticatorIds(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAuthService, MethodIAuthServiceGetAuthenticatorIds, TransactionIAuthServiceGetAuthenticatorIds)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAuthService, MethodIAuthServiceGetAuthenticatorIds)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAuthService, MethodIAuthServiceGetAuthenticatorIds, _err)
 	}
@@ -1070,11 +1070,7 @@ func (p *AuthServiceProxy) ResetLockoutTimeBound(
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(fromSensorId)
 		_data.WriteInt32(_identity.UserID)
-		if hardwareAuthToken == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(hardwareAuthToken)
-		}
+		_data.WriteByteArray(hardwareAuthToken)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -1090,16 +1086,12 @@ func (p *AuthServiceProxy) ResetLockoutTimeBound(
 			case 3:
 				_data.WriteInt32(_identity.UserID)
 			case 4:
-				if hardwareAuthToken == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(hardwareAuthToken)
-				}
+				_data.WriteByteArray(hardwareAuthToken)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAuthService, MethodIAuthServiceResetLockoutTimeBound, TransactionIAuthServiceResetLockoutTimeBound)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAuthService, MethodIAuthServiceResetLockoutTimeBound)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAuthService, MethodIAuthServiceResetLockoutTimeBound, _err)
 	}
@@ -1151,11 +1143,7 @@ func (p *AuthServiceProxy) ResetLockout(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
-		if hardwareAuthToken == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(hardwareAuthToken)
-		}
+		_data.WriteByteArray(hardwareAuthToken)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -1163,16 +1151,12 @@ func (p *AuthServiceProxy) ResetLockout(
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			case 1:
-				if hardwareAuthToken == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(hardwareAuthToken)
-				}
+				_data.WriteByteArray(hardwareAuthToken)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAuthService, MethodIAuthServiceResetLockout, TransactionIAuthServiceResetLockout)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAuthService, MethodIAuthServiceResetLockout)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAuthService, MethodIAuthServiceResetLockout, _err)
 	}
@@ -1240,7 +1224,7 @@ func (p *AuthServiceProxy) GetButtonLabel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAuthService, MethodIAuthServiceGetButtonLabel, TransactionIAuthServiceGetButtonLabel)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAuthService, MethodIAuthServiceGetButtonLabel)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAuthService, MethodIAuthServiceGetButtonLabel, _err)
 	}
@@ -1318,7 +1302,7 @@ func (p *AuthServiceProxy) GetPromptMessage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAuthService, MethodIAuthServiceGetPromptMessage, TransactionIAuthServiceGetPromptMessage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAuthService, MethodIAuthServiceGetPromptMessage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAuthService, MethodIAuthServiceGetPromptMessage, _err)
 	}
@@ -1396,7 +1380,7 @@ func (p *AuthServiceProxy) GetSettingName(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAuthService, MethodIAuthServiceGetSettingName, TransactionIAuthServiceGetSettingName)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAuthService, MethodIAuthServiceGetSettingName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAuthService, MethodIAuthServiceGetSettingName, _err)
 	}

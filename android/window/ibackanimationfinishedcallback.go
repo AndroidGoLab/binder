@@ -67,7 +67,7 @@ func (p *BackAnimationFinishedCallbackProxy) OnAnimationFinished(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackAnimationFinishedCallback, MethodIBackAnimationFinishedCallbackOnAnimationFinished, TransactionIBackAnimationFinishedCallbackOnAnimationFinished)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackAnimationFinishedCallback, MethodIBackAnimationFinishedCallbackOnAnimationFinished)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackAnimationFinishedCallback, MethodIBackAnimationFinishedCallbackOnAnimationFinished, _err)
 	}

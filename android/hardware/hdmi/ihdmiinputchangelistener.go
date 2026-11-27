@@ -73,7 +73,7 @@ func (p *HdmiInputChangeListenerProxy) OnChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiInputChangeListener, MethodIHdmiInputChangeListenerOnChanged, TransactionIHdmiInputChangeListenerOnChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiInputChangeListener, MethodIHdmiInputChangeListenerOnChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiInputChangeListener, MethodIHdmiInputChangeListenerOnChanged, _err)
 	}

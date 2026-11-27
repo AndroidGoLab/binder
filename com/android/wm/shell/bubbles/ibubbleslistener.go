@@ -78,7 +78,7 @@ func (p *BubblesListenerProxy) OnBubbleStateChange(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBubblesListener, MethodIBubblesListenerOnBubbleStateChange, TransactionIBubblesListenerOnBubbleStateChange)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBubblesListener, MethodIBubblesListenerOnBubbleStateChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBubblesListener, MethodIBubblesListenerOnBubbleStateChange, _err)
 	}

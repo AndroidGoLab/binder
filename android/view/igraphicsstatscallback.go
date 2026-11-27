@@ -51,7 +51,7 @@ func (p *GraphicsStatsCallbackProxy) OnRotateGraphicsStatsBuffer(
 	}()
 	_data.WriteInterfaceToken(DescriptorIGraphicsStatsCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGraphicsStatsCallback, MethodIGraphicsStatsCallbackOnRotateGraphicsStatsBuffer, TransactionIGraphicsStatsCallbackOnRotateGraphicsStatsBuffer)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGraphicsStatsCallback, MethodIGraphicsStatsCallbackOnRotateGraphicsStatsBuffer)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGraphicsStatsCallback, MethodIGraphicsStatsCallbackOnRotateGraphicsStatsBuffer, _err)
 	}

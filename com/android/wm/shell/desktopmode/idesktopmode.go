@@ -98,7 +98,7 @@ func (p *DesktopModeProxy) ShowDesktopApps(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDesktopMode, MethodIDesktopModeShowDesktopApps, TransactionIDesktopModeShowDesktopApps)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDesktopMode, MethodIDesktopModeShowDesktopApps)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDesktopMode, MethodIDesktopModeShowDesktopApps, _err)
 	}
@@ -153,7 +153,7 @@ func (p *DesktopModeProxy) StashDesktopApps(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDesktopMode, MethodIDesktopModeStashDesktopApps, TransactionIDesktopModeStashDesktopApps)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDesktopMode, MethodIDesktopModeStashDesktopApps)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDesktopMode, MethodIDesktopModeStashDesktopApps, _err)
 	}
@@ -208,7 +208,7 @@ func (p *DesktopModeProxy) HideStashedDesktopApps(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDesktopMode, MethodIDesktopModeHideStashedDesktopApps, TransactionIDesktopModeHideStashedDesktopApps)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDesktopMode, MethodIDesktopModeHideStashedDesktopApps)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDesktopMode, MethodIDesktopModeHideStashedDesktopApps, _err)
 	}
@@ -263,7 +263,7 @@ func (p *DesktopModeProxy) ShowDesktopApp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDesktopMode, MethodIDesktopModeShowDesktopApp, TransactionIDesktopModeShowDesktopApp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDesktopMode, MethodIDesktopModeShowDesktopApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDesktopMode, MethodIDesktopModeShowDesktopApp, _err)
 	}
@@ -307,7 +307,7 @@ func (p *DesktopModeProxy) GetVisibleTaskCount(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDesktopMode, MethodIDesktopModeGetVisibleTaskCount, TransactionIDesktopModeGetVisibleTaskCount)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDesktopMode, MethodIDesktopModeGetVisibleTaskCount)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDesktopMode, MethodIDesktopModeGetVisibleTaskCount, _err)
 	}
@@ -373,7 +373,7 @@ func (p *DesktopModeProxy) OnDesktopSplitSelectAnimComplete(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDesktopMode, MethodIDesktopModeOnDesktopSplitSelectAnimComplete, TransactionIDesktopModeOnDesktopSplitSelectAnimComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDesktopMode, MethodIDesktopModeOnDesktopSplitSelectAnimComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDesktopMode, MethodIDesktopModeOnDesktopSplitSelectAnimComplete, _err)
 	}
@@ -425,7 +425,7 @@ func (p *DesktopModeProxy) SetTaskListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDesktopMode, MethodIDesktopModeSetTaskListener, TransactionIDesktopModeSetTaskListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDesktopMode, MethodIDesktopModeSetTaskListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDesktopMode, MethodIDesktopModeSetTaskListener, _err)
 	}

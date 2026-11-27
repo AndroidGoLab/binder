@@ -74,7 +74,7 @@ func (p *GetEuiccInfoCallbackProxy) OnSuccess(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGetEuiccInfoCallback, MethodIGetEuiccInfoCallbackOnSuccess, TransactionIGetEuiccInfoCallbackOnSuccess)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGetEuiccInfoCallback, MethodIGetEuiccInfoCallbackOnSuccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGetEuiccInfoCallback, MethodIGetEuiccInfoCallbackOnSuccess, _err)
 	}

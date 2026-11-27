@@ -113,7 +113,7 @@ func (p *BluetoothA2dpSinkProxy) Connect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothA2dpSink, MethodIBluetoothA2dpSinkConnect, TransactionIBluetoothA2dpSinkConnect)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothA2dpSink, MethodIBluetoothA2dpSinkConnect)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothA2dpSink, MethodIBluetoothA2dpSinkConnect, _err)
 	}
@@ -199,7 +199,7 @@ func (p *BluetoothA2dpSinkProxy) Disconnect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothA2dpSink, MethodIBluetoothA2dpSinkDisconnect, TransactionIBluetoothA2dpSinkDisconnect)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothA2dpSink, MethodIBluetoothA2dpSinkDisconnect)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothA2dpSink, MethodIBluetoothA2dpSinkDisconnect, _err)
 	}
@@ -274,7 +274,7 @@ func (p *BluetoothA2dpSinkProxy) GetConnectedDevices(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothA2dpSink, MethodIBluetoothA2dpSinkGetConnectedDevices, TransactionIBluetoothA2dpSinkGetConnectedDevices)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothA2dpSink, MethodIBluetoothA2dpSinkGetConnectedDevices)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothA2dpSink, MethodIBluetoothA2dpSinkGetConnectedDevices, _err)
 	}
@@ -352,7 +352,9 @@ func (p *BluetoothA2dpSinkProxy) GetDevicesMatchingConnectionStates(
 		"Landroid/content/AttributionSource;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if states == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(states)))
 			for _, _item := range states {
 				_data.WriteInt32(_item)
@@ -367,7 +369,9 @@ func (p *BluetoothA2dpSinkProxy) GetDevicesMatchingConnectionStates(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if states == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(states)))
 					for _, _item := range states {
 						_data.WriteInt32(_item)
@@ -382,7 +386,7 @@ func (p *BluetoothA2dpSinkProxy) GetDevicesMatchingConnectionStates(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothA2dpSink, MethodIBluetoothA2dpSinkGetDevicesMatchingConnectionStates, TransactionIBluetoothA2dpSinkGetDevicesMatchingConnectionStates)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothA2dpSink, MethodIBluetoothA2dpSinkGetDevicesMatchingConnectionStates)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothA2dpSink, MethodIBluetoothA2dpSinkGetDevicesMatchingConnectionStates, _err)
 	}
@@ -486,7 +490,7 @@ func (p *BluetoothA2dpSinkProxy) GetConnectionState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothA2dpSink, MethodIBluetoothA2dpSinkGetConnectionState, TransactionIBluetoothA2dpSinkGetConnectionState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothA2dpSink, MethodIBluetoothA2dpSinkGetConnectionState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothA2dpSink, MethodIBluetoothA2dpSinkGetConnectionState, _err)
 	}
@@ -572,7 +576,7 @@ func (p *BluetoothA2dpSinkProxy) GetAudioConfig(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothA2dpSink, MethodIBluetoothA2dpSinkGetAudioConfig, TransactionIBluetoothA2dpSinkGetAudioConfig)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothA2dpSink, MethodIBluetoothA2dpSinkGetAudioConfig)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothA2dpSink, MethodIBluetoothA2dpSinkGetAudioConfig, _err)
 	}
@@ -668,7 +672,7 @@ func (p *BluetoothA2dpSinkProxy) SetConnectionPolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothA2dpSink, MethodIBluetoothA2dpSinkSetConnectionPolicy, TransactionIBluetoothA2dpSinkSetConnectionPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothA2dpSink, MethodIBluetoothA2dpSinkSetConnectionPolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothA2dpSink, MethodIBluetoothA2dpSinkSetConnectionPolicy, _err)
 	}
@@ -754,7 +758,7 @@ func (p *BluetoothA2dpSinkProxy) GetConnectionPolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothA2dpSink, MethodIBluetoothA2dpSinkGetConnectionPolicy, TransactionIBluetoothA2dpSinkGetConnectionPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothA2dpSink, MethodIBluetoothA2dpSinkGetConnectionPolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothA2dpSink, MethodIBluetoothA2dpSinkGetConnectionPolicy, _err)
 	}
@@ -840,7 +844,7 @@ func (p *BluetoothA2dpSinkProxy) IsA2dpPlaying(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothA2dpSink, MethodIBluetoothA2dpSinkIsA2dpPlaying, TransactionIBluetoothA2dpSinkIsA2dpPlaying)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothA2dpSink, MethodIBluetoothA2dpSinkIsA2dpPlaying)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothA2dpSink, MethodIBluetoothA2dpSinkIsA2dpPlaying, _err)
 	}

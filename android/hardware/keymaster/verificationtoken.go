@@ -27,7 +27,11 @@ func (s *VerificationToken) MarshalParcel(
 		return _err
 	}
 	p.WriteInt32(int32(s.SecurityLevel))
-	p.WriteByteArray(s.Mac)
+	if s.Mac == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Mac)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

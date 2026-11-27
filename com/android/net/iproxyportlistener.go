@@ -67,7 +67,7 @@ func (p *ProxyPortListenerProxy) SetProxyPort(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProxyPortListener, MethodIProxyPortListenerSetProxyPort, TransactionIProxyPortListenerSetProxyPort)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProxyPortListener, MethodIProxyPortListenerSetProxyPort)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProxyPortListener, MethodIProxyPortListenerSetProxyPort, _err)
 	}

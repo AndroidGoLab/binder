@@ -75,7 +75,7 @@ func (p *SidefpsControllerProxy) Show(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISidefpsController, MethodISidefpsControllerShow, TransactionISidefpsControllerShow)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISidefpsController, MethodISidefpsControllerShow)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISidefpsController, MethodISidefpsControllerShow, _err)
 	}
@@ -119,7 +119,7 @@ func (p *SidefpsControllerProxy) Hide(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISidefpsController, MethodISidefpsControllerHide, TransactionISidefpsControllerHide)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISidefpsController, MethodISidefpsControllerHide)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISidefpsController, MethodISidefpsControllerHide, _err)
 	}

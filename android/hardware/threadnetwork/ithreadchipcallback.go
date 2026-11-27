@@ -75,7 +75,7 @@ func (p *ThreadChipCallbackProxy) OnReceiveSpinelFrame(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIThreadChipCallback, MethodIThreadChipCallbackOnReceiveSpinelFrame, TransactionIThreadChipCallbackOnReceiveSpinelFrame)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIThreadChipCallback, MethodIThreadChipCallbackOnReceiveSpinelFrame, TransactionIThreadChipCallbackOnReceiveSpinelFrame)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIThreadChipCallback, MethodIThreadChipCallbackOnReceiveSpinelFrame, _err)
 	}

@@ -241,7 +241,7 @@ func (p *DisplayManagerProxy) GetDisplayInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerGetDisplayInfo, TransactionIDisplayManagerGetDisplayInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetDisplayInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerGetDisplayInfo, _err)
 	}
@@ -306,7 +306,7 @@ func (p *DisplayManagerProxy) GetDisplayIds(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerGetDisplayIds, TransactionIDisplayManagerGetDisplayIds)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetDisplayIds)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerGetDisplayIds, _err)
 	}
@@ -384,7 +384,7 @@ func (p *DisplayManagerProxy) IsUidPresentOnDisplay(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerIsUidPresentOnDisplay, TransactionIDisplayManagerIsUidPresentOnDisplay)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerIsUidPresentOnDisplay)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerIsUidPresentOnDisplay, _err)
 	}
@@ -452,7 +452,7 @@ func (p *DisplayManagerProxy) RegisterCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerRegisterCallback, TransactionIDisplayManagerRegisterCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerRegisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerRegisterCallback, _err)
 	}
@@ -525,7 +525,7 @@ func (p *DisplayManagerProxy) RegisterCallbackWithEventMask(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerRegisterCallbackWithEventMask, TransactionIDisplayManagerRegisterCallbackWithEventMask)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerRegisterCallbackWithEventMask)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerRegisterCallbackWithEventMask, _err)
 	}
@@ -569,7 +569,7 @@ func (p *DisplayManagerProxy) StartWifiDisplayScan(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerStartWifiDisplayScan, TransactionIDisplayManagerStartWifiDisplayScan)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerStartWifiDisplayScan)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerStartWifiDisplayScan, _err)
 	}
@@ -608,7 +608,7 @@ func (p *DisplayManagerProxy) StopWifiDisplayScan(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerStopWifiDisplayScan, TransactionIDisplayManagerStopWifiDisplayScan)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerStopWifiDisplayScan)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerStopWifiDisplayScan, _err)
 	}
@@ -663,7 +663,7 @@ func (p *DisplayManagerProxy) ConnectWifiDisplay(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerConnectWifiDisplay, TransactionIDisplayManagerConnectWifiDisplay)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerConnectWifiDisplay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerConnectWifiDisplay, _err)
 	}
@@ -702,7 +702,7 @@ func (p *DisplayManagerProxy) DisconnectWifiDisplay(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerDisconnectWifiDisplay, TransactionIDisplayManagerDisconnectWifiDisplay)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerDisconnectWifiDisplay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerDisconnectWifiDisplay, _err)
 	}
@@ -762,7 +762,7 @@ func (p *DisplayManagerProxy) RenameWifiDisplay(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerRenameWifiDisplay, TransactionIDisplayManagerRenameWifiDisplay)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerRenameWifiDisplay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerRenameWifiDisplay, _err)
 	}
@@ -817,7 +817,7 @@ func (p *DisplayManagerProxy) ForgetWifiDisplay(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerForgetWifiDisplay, TransactionIDisplayManagerForgetWifiDisplay)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerForgetWifiDisplay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerForgetWifiDisplay, _err)
 	}
@@ -856,7 +856,7 @@ func (p *DisplayManagerProxy) PauseWifiDisplay(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerPauseWifiDisplay, TransactionIDisplayManagerPauseWifiDisplay)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerPauseWifiDisplay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerPauseWifiDisplay, _err)
 	}
@@ -895,7 +895,7 @@ func (p *DisplayManagerProxy) ResumeWifiDisplay(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerResumeWifiDisplay, TransactionIDisplayManagerResumeWifiDisplay)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerResumeWifiDisplay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerResumeWifiDisplay, _err)
 	}
@@ -934,7 +934,7 @@ func (p *DisplayManagerProxy) GetWifiDisplayStatus(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerGetWifiDisplayStatus, TransactionIDisplayManagerGetWifiDisplayStatus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetWifiDisplayStatus)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerGetWifiDisplayStatus, _err)
 	}
@@ -988,7 +988,9 @@ func (p *DisplayManagerProxy) SetUserDisabledHdrTypes(
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if userDisabledTypes == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(userDisabledTypes)))
 			for _, _item := range userDisabledTypes {
 				_data.WriteInt32(_item)
@@ -999,7 +1001,9 @@ func (p *DisplayManagerProxy) SetUserDisabledHdrTypes(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if userDisabledTypes == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(userDisabledTypes)))
 					for _, _item := range userDisabledTypes {
 						_data.WriteInt32(_item)
@@ -1009,7 +1013,7 @@ func (p *DisplayManagerProxy) SetUserDisabledHdrTypes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerSetUserDisabledHdrTypes, TransactionIDisplayManagerSetUserDisabledHdrTypes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerSetUserDisabledHdrTypes)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerSetUserDisabledHdrTypes, _err)
 	}
@@ -1064,7 +1068,7 @@ func (p *DisplayManagerProxy) SetAreUserDisabledHdrTypesAllowed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerSetAreUserDisabledHdrTypesAllowed, TransactionIDisplayManagerSetAreUserDisabledHdrTypesAllowed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerSetAreUserDisabledHdrTypesAllowed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerSetAreUserDisabledHdrTypesAllowed, _err)
 	}
@@ -1103,7 +1107,7 @@ func (p *DisplayManagerProxy) AreUserDisabledHdrTypesAllowed(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerAreUserDisabledHdrTypesAllowed, TransactionIDisplayManagerAreUserDisabledHdrTypesAllowed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerAreUserDisabledHdrTypesAllowed)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerAreUserDisabledHdrTypesAllowed, _err)
 	}
@@ -1147,7 +1151,7 @@ func (p *DisplayManagerProxy) GetUserDisabledHdrTypes(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerGetUserDisabledHdrTypes, TransactionIDisplayManagerGetUserDisabledHdrTypes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetUserDisabledHdrTypes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerGetUserDisabledHdrTypes, _err)
 	}
@@ -1212,7 +1216,9 @@ func (p *DisplayManagerProxy) OverrideHdrTypes(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
-		{
+		if modes == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(modes)))
 			for _, _item := range modes {
 				_data.WriteInt32(_item)
@@ -1225,7 +1231,9 @@ func (p *DisplayManagerProxy) OverrideHdrTypes(
 			case 0:
 				_data.WriteInt32(displayId)
 			case 1:
-				{
+				if modes == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(modes)))
 					for _, _item := range modes {
 						_data.WriteInt32(_item)
@@ -1235,7 +1243,7 @@ func (p *DisplayManagerProxy) OverrideHdrTypes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerOverrideHdrTypes, TransactionIDisplayManagerOverrideHdrTypes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerOverrideHdrTypes)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerOverrideHdrTypes, _err)
 	}
@@ -1295,7 +1303,7 @@ func (p *DisplayManagerProxy) RequestColorMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerRequestColorMode, TransactionIDisplayManagerRequestColorMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerRequestColorMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerRequestColorMode, _err)
 	}
@@ -1383,7 +1391,7 @@ func (p *DisplayManagerProxy) CreateVirtualDisplay(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerCreateVirtualDisplay, TransactionIDisplayManagerCreateVirtualDisplay)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerCreateVirtualDisplay)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerCreateVirtualDisplay, _err)
 	}
@@ -1471,7 +1479,7 @@ func (p *DisplayManagerProxy) ResizeVirtualDisplay(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerResizeVirtualDisplay, TransactionIDisplayManagerResizeVirtualDisplay)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerResizeVirtualDisplay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerResizeVirtualDisplay, _err)
 	}
@@ -1550,7 +1558,7 @@ func (p *DisplayManagerProxy) SetVirtualDisplaySurface(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerSetVirtualDisplaySurface, TransactionIDisplayManagerSetVirtualDisplaySurface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerSetVirtualDisplaySurface)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerSetVirtualDisplaySurface, _err)
 	}
@@ -1618,7 +1626,7 @@ func (p *DisplayManagerProxy) ReleaseVirtualDisplay(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerReleaseVirtualDisplay, TransactionIDisplayManagerReleaseVirtualDisplay)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerReleaseVirtualDisplay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerReleaseVirtualDisplay, _err)
 	}
@@ -1691,7 +1699,7 @@ func (p *DisplayManagerProxy) SetVirtualDisplayState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerSetVirtualDisplayState, TransactionIDisplayManagerSetVirtualDisplayState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerSetVirtualDisplayState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerSetVirtualDisplayState, _err)
 	}
@@ -1735,7 +1743,7 @@ func (p *DisplayManagerProxy) GetStableDisplaySize(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerGetStableDisplaySize, TransactionIDisplayManagerGetStableDisplaySize)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetStableDisplaySize)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerGetStableDisplaySize, _err)
 	}
@@ -1800,7 +1808,7 @@ func (p *DisplayManagerProxy) GetBrightnessEvents(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerGetBrightnessEvents, TransactionIDisplayManagerGetBrightnessEvents)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetBrightnessEvents)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerGetBrightnessEvents, _err)
 	}
@@ -1849,7 +1857,7 @@ func (p *DisplayManagerProxy) GetAmbientBrightnessStats(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerGetAmbientBrightnessStats, TransactionIDisplayManagerGetAmbientBrightnessStats)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetAmbientBrightnessStats)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerGetAmbientBrightnessStats, _err)
 	}
@@ -1930,7 +1938,7 @@ func (p *DisplayManagerProxy) SetBrightnessConfigurationForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerSetBrightnessConfigurationForUser, TransactionIDisplayManagerSetBrightnessConfigurationForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerSetBrightnessConfigurationForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerSetBrightnessConfigurationForUser, _err)
 	}
@@ -2006,7 +2014,7 @@ func (p *DisplayManagerProxy) SetBrightnessConfigurationForDisplay(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerSetBrightnessConfigurationForDisplay, TransactionIDisplayManagerSetBrightnessConfigurationForDisplay)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerSetBrightnessConfigurationForDisplay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerSetBrightnessConfigurationForDisplay, _err)
 	}
@@ -2066,7 +2074,7 @@ func (p *DisplayManagerProxy) GetBrightnessConfigurationForDisplay(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerGetBrightnessConfigurationForDisplay, TransactionIDisplayManagerGetBrightnessConfigurationForDisplay)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetBrightnessConfigurationForDisplay)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerGetBrightnessConfigurationForDisplay, _err)
 	}
@@ -2131,7 +2139,7 @@ func (p *DisplayManagerProxy) GetBrightnessConfigurationForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerGetBrightnessConfigurationForUser, TransactionIDisplayManagerGetBrightnessConfigurationForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetBrightnessConfigurationForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerGetBrightnessConfigurationForUser, _err)
 	}
@@ -2180,7 +2188,7 @@ func (p *DisplayManagerProxy) GetDefaultBrightnessConfiguration(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerGetDefaultBrightnessConfiguration, TransactionIDisplayManagerGetDefaultBrightnessConfiguration)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetDefaultBrightnessConfiguration)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerGetDefaultBrightnessConfiguration, _err)
 	}
@@ -2245,7 +2253,7 @@ func (p *DisplayManagerProxy) IsMinimalPostProcessingRequested(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerIsMinimalPostProcessingRequested, TransactionIDisplayManagerIsMinimalPostProcessingRequested)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerIsMinimalPostProcessingRequested)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerIsMinimalPostProcessingRequested, _err)
 	}
@@ -2310,7 +2318,7 @@ func (p *DisplayManagerProxy) SetTemporaryBrightness(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerSetTemporaryBrightness, TransactionIDisplayManagerSetTemporaryBrightness)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerSetTemporaryBrightness)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerSetTemporaryBrightness, _err)
 	}
@@ -2370,7 +2378,7 @@ func (p *DisplayManagerProxy) SetBrightness(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerSetBrightness, TransactionIDisplayManagerSetBrightness)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerSetBrightness)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerSetBrightness, _err)
 	}
@@ -2425,7 +2433,7 @@ func (p *DisplayManagerProxy) GetBrightness(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerGetBrightness, TransactionIDisplayManagerGetBrightness)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetBrightness)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerGetBrightness, _err)
 	}
@@ -2485,7 +2493,7 @@ func (p *DisplayManagerProxy) SetTemporaryAutoBrightnessAdjustment(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerSetTemporaryAutoBrightnessAdjustment, TransactionIDisplayManagerSetTemporaryAutoBrightnessAdjustment)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerSetTemporaryAutoBrightnessAdjustment)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerSetTemporaryAutoBrightnessAdjustment, _err)
 	}
@@ -2524,7 +2532,7 @@ func (p *DisplayManagerProxy) GetMinimumBrightnessCurve(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerGetMinimumBrightnessCurve, TransactionIDisplayManagerGetMinimumBrightnessCurve)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetMinimumBrightnessCurve)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerGetMinimumBrightnessCurve, _err)
 	}
@@ -2589,7 +2597,7 @@ func (p *DisplayManagerProxy) GetBrightnessInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerGetBrightnessInfo, TransactionIDisplayManagerGetBrightnessInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetBrightnessInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerGetBrightnessInfo, _err)
 	}
@@ -2638,7 +2646,7 @@ func (p *DisplayManagerProxy) GetPreferredWideGamutColorSpaceId(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerGetPreferredWideGamutColorSpaceId, TransactionIDisplayManagerGetPreferredWideGamutColorSpaceId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetPreferredWideGamutColorSpaceId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerGetPreferredWideGamutColorSpaceId, _err)
 	}
@@ -2717,7 +2725,7 @@ func (p *DisplayManagerProxy) SetUserPreferredDisplayMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerSetUserPreferredDisplayMode, TransactionIDisplayManagerSetUserPreferredDisplayMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerSetUserPreferredDisplayMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerSetUserPreferredDisplayMode, _err)
 	}
@@ -2772,7 +2780,7 @@ func (p *DisplayManagerProxy) GetUserPreferredDisplayMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerGetUserPreferredDisplayMode, TransactionIDisplayManagerGetUserPreferredDisplayMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetUserPreferredDisplayMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerGetUserPreferredDisplayMode, _err)
 	}
@@ -2839,7 +2847,7 @@ func (p *DisplayManagerProxy) GetSystemPreferredDisplayMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerGetSystemPreferredDisplayMode, TransactionIDisplayManagerGetSystemPreferredDisplayMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetSystemPreferredDisplayMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerGetSystemPreferredDisplayMode, _err)
 	}
@@ -2912,7 +2920,7 @@ func (p *DisplayManagerProxy) SetHdrConversionMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerSetHdrConversionMode, TransactionIDisplayManagerSetHdrConversionMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerSetHdrConversionMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerSetHdrConversionMode, _err)
 	}
@@ -2951,7 +2959,7 @@ func (p *DisplayManagerProxy) GetHdrConversionModeSetting(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerGetHdrConversionModeSetting, TransactionIDisplayManagerGetHdrConversionModeSetting)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetHdrConversionModeSetting)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerGetHdrConversionModeSetting, _err)
 	}
@@ -3000,7 +3008,7 @@ func (p *DisplayManagerProxy) GetHdrConversionMode(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerGetHdrConversionMode, TransactionIDisplayManagerGetHdrConversionMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetHdrConversionMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerGetHdrConversionMode, _err)
 	}
@@ -3049,7 +3057,7 @@ func (p *DisplayManagerProxy) GetSupportedHdrOutputTypes(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerGetSupportedHdrOutputTypes, TransactionIDisplayManagerGetSupportedHdrOutputTypes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetSupportedHdrOutputTypes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerGetSupportedHdrOutputTypes, _err)
 	}
@@ -3122,7 +3130,7 @@ func (p *DisplayManagerProxy) SetShouldAlwaysRespectAppRequestedMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerSetShouldAlwaysRespectAppRequestedMode, TransactionIDisplayManagerSetShouldAlwaysRespectAppRequestedMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerSetShouldAlwaysRespectAppRequestedMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerSetShouldAlwaysRespectAppRequestedMode, _err)
 	}
@@ -3161,7 +3169,7 @@ func (p *DisplayManagerProxy) ShouldAlwaysRespectAppRequestedMode(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerShouldAlwaysRespectAppRequestedMode, TransactionIDisplayManagerShouldAlwaysRespectAppRequestedMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerShouldAlwaysRespectAppRequestedMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerShouldAlwaysRespectAppRequestedMode, _err)
 	}
@@ -3221,7 +3229,7 @@ func (p *DisplayManagerProxy) SetRefreshRateSwitchingType(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerSetRefreshRateSwitchingType, TransactionIDisplayManagerSetRefreshRateSwitchingType)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerSetRefreshRateSwitchingType)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerSetRefreshRateSwitchingType, _err)
 	}
@@ -3260,7 +3268,7 @@ func (p *DisplayManagerProxy) GetRefreshRateSwitchingType(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerGetRefreshRateSwitchingType, TransactionIDisplayManagerGetRefreshRateSwitchingType)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetRefreshRateSwitchingType)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerGetRefreshRateSwitchingType, _err)
 	}
@@ -3320,7 +3328,7 @@ func (p *DisplayManagerProxy) GetDisplayDecorationSupport(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerGetDisplayDecorationSupport, TransactionIDisplayManagerGetDisplayDecorationSupport)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetDisplayDecorationSupport)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerGetDisplayDecorationSupport, _err)
 	}
@@ -3398,7 +3406,7 @@ func (p *DisplayManagerProxy) SetDisplayIdToMirror(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerSetDisplayIdToMirror, TransactionIDisplayManagerSetDisplayIdToMirror)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerSetDisplayIdToMirror)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerSetDisplayIdToMirror, _err)
 	}
@@ -3442,7 +3450,7 @@ func (p *DisplayManagerProxy) GetOverlaySupport(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerGetOverlaySupport, TransactionIDisplayManagerGetOverlaySupport)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerGetOverlaySupport)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerGetOverlaySupport, _err)
 	}
@@ -3507,7 +3515,7 @@ func (p *DisplayManagerProxy) EnableConnectedDisplay(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerEnableConnectedDisplay, TransactionIDisplayManagerEnableConnectedDisplay)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerEnableConnectedDisplay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerEnableConnectedDisplay, _err)
 	}
@@ -3562,7 +3570,7 @@ func (p *DisplayManagerProxy) DisableConnectedDisplay(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManager, MethodIDisplayManagerDisableConnectedDisplay, TransactionIDisplayManagerDisableConnectedDisplay)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManager, MethodIDisplayManagerDisableConnectedDisplay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManager, MethodIDisplayManagerDisableConnectedDisplay, _err)
 	}

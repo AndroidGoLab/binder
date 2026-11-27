@@ -69,7 +69,7 @@ func (p *RemotelyProvisionedComponentProxy) GetHardwareInfo(
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemotelyProvisionedComponent)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemotelyProvisionedComponent, MethodIRemotelyProvisionedComponentGetHardwareInfo, TransactionIRemotelyProvisionedComponentGetHardwareInfo)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRemotelyProvisionedComponent, MethodIRemotelyProvisionedComponentGetHardwareInfo, TransactionIRemotelyProvisionedComponentGetHardwareInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemotelyProvisionedComponent, MethodIRemotelyProvisionedComponentGetHardwareInfo, _err)
 	}
@@ -125,20 +125,25 @@ func (p *RemotelyProvisionedComponentProxy) GenerateEcdsaP256KeyPair(
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemotelyProvisionedComponent, MethodIRemotelyProvisionedComponentGenerateEcdsaP256KeyPair)
 	_compiledDescs := []string{
 		"Z",
+		"Landroid/hardware/security/keymint/MacedPublicKey;",
 	}
+	_sent1 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(testMode)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent1 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteBool(testMode)
+			case 1:
+				_sent1 = true
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemotelyProvisionedComponent, MethodIRemotelyProvisionedComponentGenerateEcdsaP256KeyPair, TransactionIRemotelyProvisionedComponentGenerateEcdsaP256KeyPair)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRemotelyProvisionedComponent, MethodIRemotelyProvisionedComponentGenerateEcdsaP256KeyPair, TransactionIRemotelyProvisionedComponentGenerateEcdsaP256KeyPair)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemotelyProvisionedComponent, MethodIRemotelyProvisionedComponentGenerateEcdsaP256KeyPair, _err)
 	}
@@ -167,14 +172,16 @@ func (p *RemotelyProvisionedComponentProxy) GenerateEcdsaP256KeyPair(
 	if _err != nil {
 		return _result, _err
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*macedPublicKey).UnmarshalParcel(_reply); _err != nil {
+	if _sent1 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*macedPublicKey).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -210,7 +217,11 @@ func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequest(
 		"[Landroid/hardware/security/keymint/MacedPublicKey;",
 		"[B",
 		"[B",
+		"Landroid/hardware/security/keymint/DeviceInfo;",
+		"Landroid/hardware/security/keymint/ProtectedData;",
 	}
+	_sent4 := true
+	_sent5 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(testMode)
 		{
@@ -234,6 +245,8 @@ func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequest(
 		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent4 = false
+		_sent5 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
@@ -260,11 +273,15 @@ func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequest(
 				} else {
 					_data.WriteByteArray(challenge)
 				}
+			case 4:
+				_sent4 = true
+			case 5:
+				_sent5 = true
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemotelyProvisionedComponent, MethodIRemotelyProvisionedComponentGenerateCertificateRequest, TransactionIRemotelyProvisionedComponentGenerateCertificateRequest)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRemotelyProvisionedComponent, MethodIRemotelyProvisionedComponentGenerateCertificateRequest, TransactionIRemotelyProvisionedComponentGenerateCertificateRequest)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemotelyProvisionedComponent, MethodIRemotelyProvisionedComponentGenerateCertificateRequest, _err)
 	}
@@ -293,25 +310,29 @@ func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequest(
 	if _err != nil {
 		return _result, _err
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*deviceInfo).UnmarshalParcel(_reply); _err != nil {
+	if _sent4 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*deviceInfo).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*protectedData).UnmarshalParcel(_reply); _err != nil {
+	if _sent5 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*protectedData).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -375,7 +396,7 @@ func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequestV2(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemotelyProvisionedComponent, MethodIRemotelyProvisionedComponentGenerateCertificateRequestV2, TransactionIRemotelyProvisionedComponentGenerateCertificateRequestV2)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRemotelyProvisionedComponent, MethodIRemotelyProvisionedComponentGenerateCertificateRequestV2, TransactionIRemotelyProvisionedComponentGenerateCertificateRequestV2)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemotelyProvisionedComponent, MethodIRemotelyProvisionedComponentGenerateCertificateRequestV2, _err)
 	}
@@ -457,7 +478,11 @@ func (s *RemotelyProvisionedComponentStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		_reply.WriteInt32(1)
 		if _err := _arg_macedPublicKey.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
@@ -517,7 +542,11 @@ func (s *RemotelyProvisionedComponentStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		_reply.WriteInt32(1)
 		if _err := _arg_deviceInfo.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
@@ -567,7 +596,11 @@ func (s *RemotelyProvisionedComponentStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

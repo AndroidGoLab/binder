@@ -57,7 +57,7 @@ func (p *CountryDetectorProxy) DetectCountry(
 	}()
 	_data.WriteInterfaceToken(DescriptorICountryDetector)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICountryDetector, MethodICountryDetectorDetectCountry, TransactionICountryDetectorDetectCountry)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICountryDetector, MethodICountryDetectorDetectCountry)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICountryDetector, MethodICountryDetectorDetectCountry, _err)
 	}
@@ -130,7 +130,7 @@ func (p *CountryDetectorProxy) AddCountryListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICountryDetector, MethodICountryDetectorAddCountryListener, TransactionICountryDetectorAddCountryListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICountryDetector, MethodICountryDetectorAddCountryListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICountryDetector, MethodICountryDetectorAddCountryListener, _err)
 	}
@@ -198,7 +198,7 @@ func (p *CountryDetectorProxy) RemoveCountryListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICountryDetector, MethodICountryDetectorRemoveCountryListener, TransactionICountryDetectorRemoveCountryListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICountryDetector, MethodICountryDetectorRemoveCountryListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICountryDetector, MethodICountryDetectorRemoveCountryListener, _err)
 	}

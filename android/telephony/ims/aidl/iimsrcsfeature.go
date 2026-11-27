@@ -80,7 +80,7 @@ func (p *ImsRcsFeatureProxy) QueryCapabilityStatus(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsRcsFeature)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsFeature, MethodIImsRcsFeatureQueryCapabilityStatus, TransactionIImsRcsFeatureQueryCapabilityStatus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsFeature, MethodIImsRcsFeatureQueryCapabilityStatus)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsFeature, MethodIImsRcsFeatureQueryCapabilityStatus, _err)
 	}
@@ -124,7 +124,7 @@ func (p *ImsRcsFeatureProxy) GetFeatureState(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsRcsFeature)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsFeature, MethodIImsRcsFeatureGetFeatureState, TransactionIImsRcsFeatureGetFeatureState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsFeature, MethodIImsRcsFeatureGetFeatureState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsFeature, MethodIImsRcsFeatureGetFeatureState, _err)
 	}
@@ -192,7 +192,7 @@ func (p *ImsRcsFeatureProxy) AddCapabilityCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsFeature, MethodIImsRcsFeatureAddCapabilityCallback, TransactionIImsRcsFeatureAddCapabilityCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsFeature, MethodIImsRcsFeatureAddCapabilityCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsFeature, MethodIImsRcsFeatureAddCapabilityCallback, _err)
 	}
@@ -244,7 +244,7 @@ func (p *ImsRcsFeatureProxy) RemoveCapabilityCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsFeature, MethodIImsRcsFeatureRemoveCapabilityCallback, TransactionIImsRcsFeatureRemoveCapabilityCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsFeature, MethodIImsRcsFeatureRemoveCapabilityCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsFeature, MethodIImsRcsFeatureRemoveCapabilityCallback, _err)
 	}
@@ -307,7 +307,7 @@ func (p *ImsRcsFeatureProxy) ChangeCapabilitiesConfiguration(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsFeature, MethodIImsRcsFeatureChangeCapabilitiesConfiguration, TransactionIImsRcsFeatureChangeCapabilitiesConfiguration)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsFeature, MethodIImsRcsFeatureChangeCapabilitiesConfiguration)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsFeature, MethodIImsRcsFeatureChangeCapabilitiesConfiguration, _err)
 	}
@@ -369,7 +369,7 @@ func (p *ImsRcsFeatureProxy) QueryCapabilityConfiguration(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsFeature, MethodIImsRcsFeatureQueryCapabilityConfiguration, TransactionIImsRcsFeatureQueryCapabilityConfiguration)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsFeature, MethodIImsRcsFeatureQueryCapabilityConfiguration)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsFeature, MethodIImsRcsFeatureQueryCapabilityConfiguration, _err)
 	}
@@ -421,7 +421,7 @@ func (p *ImsRcsFeatureProxy) SetCapabilityExchangeEventListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsFeature, MethodIImsRcsFeatureSetCapabilityExchangeEventListener, TransactionIImsRcsFeatureSetCapabilityExchangeEventListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsFeature, MethodIImsRcsFeatureSetCapabilityExchangeEventListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsFeature, MethodIImsRcsFeatureSetCapabilityExchangeEventListener, _err)
 	}
@@ -478,7 +478,7 @@ func (p *ImsRcsFeatureProxy) PublishCapabilities(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsFeature, MethodIImsRcsFeaturePublishCapabilities, TransactionIImsRcsFeaturePublishCapabilities)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsFeature, MethodIImsRcsFeaturePublishCapabilities)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsFeature, MethodIImsRcsFeaturePublishCapabilities, _err)
 	}
@@ -517,7 +517,9 @@ func (p *ImsRcsFeatureProxy) SubscribeForCapabilities(
 		"Landroid/telephony/ims/aidl/ISubscribeResponseCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if uris == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(uris)))
 			for _, _item := range uris {
 				_data.WriteInt32(1)
@@ -534,7 +536,9 @@ func (p *ImsRcsFeatureProxy) SubscribeForCapabilities(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if uris == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(uris)))
 					for _, _item := range uris {
 						_data.WriteInt32(1)
@@ -551,7 +555,7 @@ func (p *ImsRcsFeatureProxy) SubscribeForCapabilities(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsFeature, MethodIImsRcsFeatureSubscribeForCapabilities, TransactionIImsRcsFeatureSubscribeForCapabilities)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsFeature, MethodIImsRcsFeatureSubscribeForCapabilities)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsFeature, MethodIImsRcsFeatureSubscribeForCapabilities, _err)
 	}
@@ -596,7 +600,9 @@ func (p *ImsRcsFeatureProxy) SendOptionsCapabilityRequest(
 		if _err := contactUri.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		{
+		if myCapabilities == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(myCapabilities)))
 			for _, _item := range myCapabilities {
 				_data.WriteString16(_item)
@@ -615,7 +621,9 @@ func (p *ImsRcsFeatureProxy) SendOptionsCapabilityRequest(
 					return _err
 				}
 			case 1:
-				{
+				if myCapabilities == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(myCapabilities)))
 					for _, _item := range myCapabilities {
 						_data.WriteString16(_item)
@@ -629,7 +637,7 @@ func (p *ImsRcsFeatureProxy) SendOptionsCapabilityRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsFeature, MethodIImsRcsFeatureSendOptionsCapabilityRequest, TransactionIImsRcsFeatureSendOptionsCapabilityRequest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsFeature, MethodIImsRcsFeatureSendOptionsCapabilityRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsFeature, MethodIImsRcsFeatureSendOptionsCapabilityRequest, _err)
 	}

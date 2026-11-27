@@ -23,6 +23,7 @@ func GenerateInterface(
 	options ...GenOption,
 ) ([]byte, error) {
 	opts := applyGenOptions(options)
+	opts.Stable = hasAnnotation(decl.Annots, "VintfStability")
 	f := NewGoFile(pkg)
 	typeRef := opts.newTypeRefResolver(f)
 
@@ -557,16 +558,13 @@ func writeStubWriteOutArray(
 	elemType := elementTypeSpec(ts)
 
 	if typeIdentityName(elemType) == "byte" {
-		f.P("\t\t_reply.WriteByteArray(%s)", varName)
+		writeByteArrayValue(f, ts, opts, "_reply", varName, "\t\t")
 		return
 	}
 
 	elemInfo := marshalForTypeWithCycleCheck(elemType, opts, typeRef)
 
-	f.P("\t\tif %s == nil {", varName)
-	f.P("\t\t\t_reply.WriteInt32(-1)")
-	f.P("\t\t} else {")
-	f.P("\t\t\t_reply.WriteInt32(int32(len(%s)))", varName)
+	writeArrayLengthOpen(f, ts, opts, "_reply", varName, "\t\t")
 
 	if elemInfo.WriteExpr != "" {
 		f.P("\t\t\tfor _, _item := range %s {", varName)
@@ -1019,16 +1017,13 @@ func writeStubWriteReturn(
 
 		// AIDL uses compact writeByteArray for byte[], not per-element.
 		if typeIdentityName(elemType) == "byte" {
-			f.P("\t\t_reply.WriteByteArray(_result)")
+			writeByteArrayValue(f, retType, opts, "_reply", "_result", "\t\t")
 			return
 		}
 
 		elemInfo := marshalForTypeWithCycleCheck(elemType, opts, typeRef)
 
-		f.P("\t\tif _result == nil {")
-		f.P("\t\t\t_reply.WriteInt32(-1)")
-		f.P("\t\t} else {")
-		f.P("\t\t\t_reply.WriteInt32(int32(len(_result)))")
+		writeArrayLengthOpen(f, retType, opts, "_reply", "_result", "\t\t")
 
 		if elemInfo.WriteExpr != "" {
 			f.P("\t\t\tfor _, _item := range _result {")
@@ -1230,24 +1225,39 @@ func writeProxyStruct(
 	f.P("")
 }
 
-// wireParam describes a single input parameter that is serialized to
-// the data parcel in a proxy method.
+// wireParam describes a single method parameter in a proxy method, in the
+// order of the Java signature that device method signatures follow.
 type wireParam struct {
 	index         int    // index into m.Params
 	identityField string // non-empty for identity-auto-filled params
 	dexDesc       string // DEX type descriptor for signature matching
+	out           bool   // out param: carries no request value
 	outArray      bool   // out array: only its requested length is written
 }
 
-// signatureParams returns the wire params that carry values and take part in signature matching.
-func signatureParams(wireParams []wireParam) []wireParam {
-	var result []wireParam
-	for _, wp := range wireParams {
-		if !wp.outArray {
-			result = append(result, wp)
-		}
+// writeWireParam emits the request bytes for one param: the value for
+// in/inout, the requested length for an out array, nothing for other outs.
+func writeWireParam(
+	f *GoFile,
+	m *parser.MethodDecl,
+	wp wireParam,
+	nameMap map[*parser.ParamDecl]string,
+	hasReturn bool,
+	opts GenOptions,
+	typeRef *TypeRefResolver,
+	indent string,
+) {
+	param := m.Params[wp.index]
+	switch {
+	case wp.outArray:
+		writeOutArrayLength(f, param, nameMap[param], indent)
+	case wp.out:
+	case wp.identityField != "":
+		expr := fmt.Sprintf(identityWriteExpr[typeIdentityName(param.Type)], "_identity."+wp.identityField)
+		f.P("%s%s", indent, expr)
+	default:
+		writeParamToParcelIndented(f, param, nameMap, hasReturn, opts, typeRef, indent)
 	}
-	return result
 }
 
 // writeProxyMethod writes a single proxy method implementation.
@@ -1331,37 +1341,37 @@ func writeProxyMethod(
 	}
 	f.P("\t_data.WriteInterfaceToken(%s)", descriptorConst)
 
-	// Collect "wire params" — parameters serialized to the data parcel.
-	// Out params carry no value, but AIDL clients write an out array's length.
+	// Collect "wire params" in signature order. Out params carry no value,
+	// but AIDL clients write an out array's length at its position.
 	var wireParams []wireParam
 	for i, param := range m.Params {
-		if param.Direction == parser.DirectionOut {
-			if param.Type.IsArray {
-				wireParams = append(wireParams, wireParam{index: i, outArray: true})
-			}
-			continue
+		wp := wireParam{
+			index:    i,
+			dexDesc:  AIDLTypeToDexDescriptor(param.Type, opts.Registry, opts.CurrentPkg),
+			out:      param.Direction == parser.DirectionOut,
+			outArray: param.Direction == parser.DirectionOut && param.Type.IsArray,
 		}
-		wp := wireParam{index: i}
 		if field, ok := identityParams[i]; ok {
 			wp.identityField = field
 		}
-		wp.dexDesc = AIDLTypeToDexDescriptor(param.Type, opts.Registry, opts.CurrentPkg)
 		wireParams = append(wireParams, wp)
 	}
 
 	// Determine whether signature-aware marshaling is possible.
-	// Requires all value-carrying wire params to have resolvable DEX descriptors.
-	sigParams := signatureParams(wireParams)
-	allResolvable := len(sigParams) > 0
-	for _, wp := range sigParams {
+	// Requires every param to have a resolvable DEX descriptor.
+	allResolvable := len(wireParams) > 0
+	for _, wp := range wireParams {
 		if wp.dexDesc == "" {
 			allResolvable = false
 			break
 		}
 	}
 
+	// sent maps an out/inout param index to the generated flag recording
+	// whether the device signature kept it; the reply carries only kept ones.
+	var sent map[int]string
 	if allResolvable {
-		writeSignatureAwareParams(f, m, wireParams, identityParams, nameMap, hasReturn, opts, typeRef, descriptorConst, interfaceName)
+		sent = writeSignatureAwareParams(f, m, wireParams, identityParams, nameMap, hasReturn, opts, typeRef, descriptorConst, interfaceName)
 	} else {
 		// Fallback: write all params unconditionally (no signature adaptation).
 		writeAllParamsNormally(f, m, wireParams, identityParams, nameMap, hasReturn, opts, typeRef)
@@ -1376,11 +1386,16 @@ func writeProxyMethod(
 	// Transact call and reply handling.
 	// Use ResolveCode so the proxy asks the transport for the correct
 	// transaction code. The proxy returns an error if the method cannot
-	// be resolved; only a descriptor the device has no table for at all
-	// (a native or stable AIDL interface such as a HAL) uses the compiled code.
+	// be resolved. Only VintfStability interfaces, whose codes are frozen by
+	// versioned AIDL, fall back to the compiled code when the device has no
+	// table for the descriptor at all.
 	f.AddImport("fmt", "")
 	f.P("")
-	f.P("\t_code, _err := binder.ResolveCode(ctx, p.Remote, %s, %s, %s)", descriptorConst, methodConst, "Transaction"+interfaceName+goName)
+	if opts.Stable {
+		f.P("\t_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, %s, %s, %s)", descriptorConst, methodConst, "Transaction"+interfaceName+goName)
+	} else {
+		f.P("\t_code, _err := p.Remote.ResolveCode(ctx, %s, %s)", descriptorConst, methodConst)
+	}
 	f.P("\tif _err != nil {")
 	if hasReturn {
 		f.P("\t\treturn _result, fmt.Errorf(\"resolving %%s.%%s: %%w\", %s, %s, _err)", descriptorConst, methodConst)
@@ -1428,9 +1443,17 @@ func writeProxyMethod(
 
 		// Out/inout params are pointer destinations, so decoded values reach callers.
 		outArrayCounter := 0
-		for _, param := range m.Params {
-			if param.Direction == parser.DirectionOut || param.Direction == parser.DirectionInOut {
-				readOutParam(f, param, nameMap, hasReturn, opts, typeRef, &outArrayCounter)
+		for i, param := range m.Params {
+			if param.Direction != parser.DirectionOut && param.Direction != parser.DirectionInOut {
+				continue
+			}
+			flag, gated := sent[i]
+			if gated {
+				f.P("\tif %s {", flag)
+			}
+			readOutParam(f, param, nameMap, hasReturn, opts, typeRef, &outArrayCounter)
+			if gated {
+				f.P("\t}")
 			}
 		}
 
@@ -1482,6 +1505,9 @@ func writeAllParamsNormally(
 			writeOutArrayLength(f, param, nameMap[param], "\t")
 			continue
 		}
+		if wp.out {
+			continue
+		}
 		if wp.identityField != "" {
 			expr := fmt.Sprintf(identityWriteExpr[typeIdentityName(param.Type)], "_identity."+wp.identityField)
 			f.P("\t%s", expr)
@@ -1496,6 +1522,11 @@ func writeAllParamsNormally(
 // signature matches the compiled one (or is unknown), params are written
 // normally. Otherwise, params are reordered/filtered to match the
 // device's expected parameter types.
+// Compiled descriptors list every param, out ones included, as device
+// (Java) signatures do. It returns, per out/inout param index, the generated
+// bool variable that is true when the device signature kept the param; the
+// device omits a dropped one from the reply too, so the caller gates
+// reading it on that flag.
 func writeSignatureAwareParams(
 	f *GoFile,
 	m *parser.MethodDecl,
@@ -1507,7 +1538,7 @@ func writeSignatureAwareParams(
 	typeRef *TypeRefResolver,
 	descriptorConst string,
 	interfaceName string,
-) {
+) map[int]string {
 	methodConst := "Method" + interfaceName + AIDLToGoName(m.MethodName)
 
 	// Build the compiled descriptors slice literal.
@@ -1515,9 +1546,8 @@ func writeSignatureAwareParams(
 
 	// Emit _compiledDescs as a var rather than a string slice literal
 	// so the compiler can optimize the common case where _sig is nil.
-	sigParams := signatureParams(wireParams)
 	f.P("\t_compiledDescs := []string{")
-	for _, wp := range sigParams {
+	for _, wp := range wireParams {
 		f.P("\t\t%q,", wp.dexDesc)
 	}
 	f.P("\t}")
@@ -1529,24 +1559,23 @@ func writeSignatureAwareParams(
 		f.P("\t\treturn %sfmt.Errorf(%q)", codecErrorPrefix(hasReturn), m.MethodName+": incompatible native scanner signature")
 		f.P("\t}")
 		writeParamToParcel(f, m.Params[wireParams[0].index], nameMap, hasReturn, opts, typeRef)
-		return
+		return nil
+	}
+
+	sent := map[int]string{}
+	for wi, wp := range wireParams {
+		if wp.out || m.Params[wp.index].Direction == parser.DirectionInOut {
+			name := fmt.Sprintf("_sent%d", wi)
+			sent[wp.index] = name
+			f.P("\t%s := true", name)
+		}
 	}
 
 	f.P("\tif _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {")
 
 	// Normal path: write all params in compiled order.
 	for _, wp := range wireParams {
-		param := m.Params[wp.index]
-		if wp.outArray {
-			writeOutArrayLength(f, param, nameMap[param], "\t\t")
-			continue
-		}
-		if wp.identityField != "" {
-			expr := fmt.Sprintf(identityWriteExpr[typeIdentityName(param.Type)], "_identity."+wp.identityField)
-			f.P("\t\t%s", expr)
-			continue
-		}
-		writeParamToParcelIndented(f, param, nameMap, hasReturn, opts, typeRef, "\t\t")
+		writeWireParam(f, m, wp, nameMap, hasReturn, opts, typeRef, "\t\t")
 	}
 
 	f.P("\t} else {")
@@ -1555,29 +1584,24 @@ func writeSignatureAwareParams(
 	// Uses MatchParamsToSignature to map device param slots to compiled
 	// param indices, then a switch dispatches to the right serializer.
 	f.P("\t\t_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)")
+	for _, wp := range wireParams {
+		if name, ok := sent[wp.index]; ok {
+			f.P("\t\t%s = false", name)
+		}
+	}
 	f.P("\t\tfor _, _pi := range _paramMap {")
 	f.P("\t\t\tswitch _pi {")
-	for wi, wp := range sigParams {
-		param := m.Params[wp.index]
+	for wi, wp := range wireParams {
 		f.P("\t\t\tcase %d:", wi)
-		if wp.identityField != "" {
-			expr := fmt.Sprintf(identityWriteExpr[typeIdentityName(param.Type)], "_identity."+wp.identityField)
-			f.P("\t\t\t\t%s", expr)
-		} else {
-			writeParamToParcelIndented(f, param, nameMap, hasReturn, opts, typeRef, "\t\t\t\t")
+		if name, ok := sent[wp.index]; ok {
+			f.P("\t\t\t\t%s = true", name)
 		}
+		writeWireParam(f, m, wp, nameMap, hasReturn, opts, typeRef, "\t\t\t\t")
 	}
 	f.P("\t\t\t}")
 	f.P("\t\t}")
-	// The device signature omits out params; their array lengths follow in compiled order.
-	for _, wp := range wireParams {
-		if wp.outArray {
-			param := m.Params[wp.index]
-			writeOutArrayLength(f, param, nameMap[param], "\t\t")
-		}
-	}
-
 	f.P("\t}")
+	return sent
 }
 
 // writeParamToParcelIndented writes param serialization code at the
@@ -1684,32 +1708,14 @@ func writeArrayToParcelWithIndent(
 ) {
 	elemType := elementTypeSpec(ts)
 
-	// Only @nullable arrays may be null on the wire; native servers reject
-	// a null non-nullable array with UNEXPECTED_NULL, so nil sends empty.
-	nullable := hasAnnotation(ts.Annots, "nullable")
 	if typeIdentityName(elemType) == "byte" {
-		if nullable {
-			f.P("%s_data.WriteByteArray(%s)", indent, varName)
-			return
-		}
-		f.P("%sif %s == nil {", indent, varName)
-		f.P("%s\t_data.WriteInt32(0)", indent)
-		f.P("%s} else {", indent)
-		f.P("%s\t_data.WriteByteArray(%s)", indent, varName)
-		f.P("%s}", indent)
+		writeByteArrayValue(f, ts, opts, "_data", varName, indent)
 		return
 	}
 
 	elemInfo := marshalForTypeWithCycleCheck(elemType, opts, typeRef)
 
-	if nullable {
-		f.P("%sif %s == nil {", indent, varName)
-		f.P("%s\t_data.WriteInt32(-1)", indent)
-		f.P("%s} else {", indent)
-	} else {
-		f.P("%s{", indent)
-	}
-	f.P("%s\t_data.WriteInt32(int32(len(%s)))", indent, varName)
+	writeArrayLengthOpen(f, ts, opts, "_data", varName, indent)
 
 	if elemInfo.WriteExpr != "" {
 		f.P("%s\tfor _, _item := range %s {", indent, varName)
@@ -1741,6 +1747,56 @@ func writeArrayToParcelWithIndent(
 	f.P("%s}", indent)
 }
 
+// arrayNilIsNull reports whether a nil Go slice for the array or List ts is
+// sent as a null array (-1). Java servers accept null arrays whether or not
+// they are @nullable, and may treat null specially, so nil stays null. Stable
+// (VintfStability, NDK/C++) peers reject a null non-@nullable array with
+// UNEXPECTED_NULL, so there nil is sent as empty.
+func arrayNilIsNull(ts *parser.TypeSpecifier, opts GenOptions) bool {
+	return !opts.Stable || hasAnnotation(ts.Annots, "nullable")
+}
+
+// writeArrayLengthOpen writes an array's length prefix under the nil rule of
+// arrayNilIsNull and opens the block holding the elements; the caller closes
+// it with "}" at indent.
+func writeArrayLengthOpen(
+	f *GoFile,
+	ts *parser.TypeSpecifier,
+	opts GenOptions,
+	parcelVar string,
+	varName string,
+	indent string,
+) {
+	if arrayNilIsNull(ts, opts) {
+		f.P("%sif %s == nil {", indent, varName)
+		f.P("%s\t%s.WriteInt32(-1)", indent, parcelVar)
+		f.P("%s} else {", indent)
+	} else {
+		f.P("%s{", indent)
+	}
+	f.P("%s\t%s.WriteInt32(int32(len(%s)))", indent, parcelVar, varName)
+}
+
+// writeByteArrayValue writes a byte[] under the nil rule of arrayNilIsNull.
+func writeByteArrayValue(
+	f *GoFile,
+	ts *parser.TypeSpecifier,
+	opts GenOptions,
+	parcelVar string,
+	varName string,
+	indent string,
+) {
+	if arrayNilIsNull(ts, opts) {
+		f.P("%s%s.WriteByteArray(%s)", indent, parcelVar, varName)
+		return
+	}
+	f.P("%sif %s == nil {", indent, varName)
+	f.P("%s\t%s.WriteInt32(0)", indent, parcelVar)
+	f.P("%s} else {", indent)
+	f.P("%s\t%s.WriteByteArray(%s)", indent, parcelVar, varName)
+	f.P("%s}", indent)
+}
+
 // writeParamToParcel writes the parcel serialization for a single input parameter.
 // hasReturn indicates whether the enclosing method has a return value, which
 // affects the shape of early-return error statements.
@@ -1764,7 +1820,7 @@ func writeParamToParcel(
 	}
 
 	if param.Type.IsArray || typeIdentityName(param.Type) == "List" {
-		writeArrayToParcel(f, param.Type, varName, hasReturn, opts, typeRef)
+		writeArrayToParcelWithIndent(f, param.Type, varName, hasReturn, opts, typeRef, "\t")
 		return
 	}
 
@@ -1845,69 +1901,6 @@ func writeParamToParcel(
 	}
 
 	f.P("\t%s", writeExpr)
-}
-
-// writeArrayToParcel writes array/list serialization code.
-// hasReturn indicates whether the enclosing method has a return value, which
-// affects the shape of early-return error statements.
-func writeArrayToParcel(
-	f *GoFile,
-	ts *parser.TypeSpecifier,
-	varName string,
-	hasReturn bool,
-	opts GenOptions,
-	typeRef *TypeRefResolver,
-) {
-	elemType := elementTypeSpec(ts)
-
-	// AIDL uses compact writeByteArray for byte[], not per-element
-	// WritePaddedByte. This matches the NDK AParcel_writeByteArray format.
-	if typeIdentityName(elemType) == "byte" {
-		f.P("\t_data.WriteByteArray(%s)", varName)
-		return
-	}
-
-	elemInfo := marshalForTypeWithCycleCheck(elemType, opts, typeRef)
-
-	f.P("\tif %s == nil {", varName)
-	f.P("\t\t_data.WriteInt32(-1)")
-	f.P("\t} else {")
-	f.P("\t\t_data.WriteInt32(int32(len(%s)))", varName)
-
-	if elemInfo.WriteExpr != "" {
-		f.P("\t\tfor _, _item := range %s {", varName)
-		writeExpr := fmt.Sprintf(elemInfo.WriteExpr, "_item")
-		switch {
-		case strings.Contains(elemInfo.WriteExpr, ".MarshalParcel"):
-			// NDK AIDL wire format: int32(1) non-null indicator before each
-			// parcelable element, matching writeTypedObject semantics.
-			f.P("\t\t\t_data.WriteInt32(1)")
-			f.P("\t\t\tif _err := %s; _err != nil {", writeExpr)
-			if hasReturn {
-				f.P("\t\t\t\treturn _result, _err")
-			} else {
-				f.P("\t\t\t\treturn _err")
-			}
-			f.P("\t\t\t}")
-		case elemInfo.IsInterface:
-			// Interface elements must use WriteBinderToParcel to handle
-			// both remote proxies and local stubs transparently.
-			f.P("\t\t\tif _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(_item), p.Remote.Transport()); _err != nil {")
-			if hasReturn { f.P("\t\t\t\treturn _result, _err") } else { f.P("\t\t\t\treturn _err") }
-			f.P("\t\t\t}")
-		case elemInfo.IsIBinder:
-			// IBinder elements must use WriteBinderToParcel to handle
-			// both remote proxies and local stubs transparently.
-			f.P("\t\t\tif _err := binder.WriteBinderToParcel(ctx, _data, _item, p.Remote.Transport()); _err != nil {")
-			if hasReturn { f.P("\t\t\t\treturn _result, _err") } else { f.P("\t\t\t\treturn _err") }
-			f.P("\t\t\t}")
-		default:
-			f.P("\t\t\t%s", writeExpr)
-		}
-		f.P("\t\t}")
-	}
-
-	f.P("\t}")
 }
 
 // elementTypeSpec extracts the element type from an array or List type specifier.

@@ -78,7 +78,7 @@ func (p *InputFlingerProxy) CreateInputChannel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputFlinger, MethodIInputFlingerCreateInputChannel, TransactionIInputFlingerCreateInputChannel)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputFlinger, MethodIInputFlingerCreateInputChannel)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputFlinger, MethodIInputFlingerCreateInputChannel, _err)
 	}
@@ -156,7 +156,7 @@ func (p *InputFlingerProxy) RemoveInputChannel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputFlinger, MethodIInputFlingerRemoveInputChannel, TransactionIInputFlingerRemoveInputChannel)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputFlinger, MethodIInputFlingerRemoveInputChannel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputFlinger, MethodIInputFlingerRemoveInputChannel, _err)
 	}
@@ -226,7 +226,7 @@ func (p *InputFlingerProxy) SetFocusedWindow(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputFlinger, MethodIInputFlingerSetFocusedWindow, TransactionIInputFlingerSetFocusedWindow)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputFlinger, MethodIInputFlingerSetFocusedWindow)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputFlinger, MethodIInputFlingerSetFocusedWindow, _err)
 	}

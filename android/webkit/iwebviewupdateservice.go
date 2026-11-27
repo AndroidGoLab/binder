@@ -79,7 +79,7 @@ func (p *WebViewUpdateServiceProxy) NotifyRelroCreationCompleted(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWebViewUpdateService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceNotifyRelroCreationCompleted, TransactionIWebViewUpdateServiceNotifyRelroCreationCompleted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceNotifyRelroCreationCompleted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceNotifyRelroCreationCompleted, _err)
 	}
@@ -118,7 +118,7 @@ func (p *WebViewUpdateServiceProxy) WaitForAndGetProvider(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWebViewUpdateService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceWaitForAndGetProvider, TransactionIWebViewUpdateServiceWaitForAndGetProvider)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceWaitForAndGetProvider)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceWaitForAndGetProvider, _err)
 	}
@@ -183,7 +183,7 @@ func (p *WebViewUpdateServiceProxy) ChangeProviderAndSetting(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceChangeProviderAndSetting, TransactionIWebViewUpdateServiceChangeProviderAndSetting)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceChangeProviderAndSetting)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceChangeProviderAndSetting, _err)
 	}
@@ -227,7 +227,7 @@ func (p *WebViewUpdateServiceProxy) GetValidWebViewPackages(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWebViewUpdateService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceGetValidWebViewPackages, TransactionIWebViewUpdateServiceGetValidWebViewPackages)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceGetValidWebViewPackages)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceGetValidWebViewPackages, _err)
 	}
@@ -289,7 +289,7 @@ func (p *WebViewUpdateServiceProxy) GetAllWebViewPackages(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWebViewUpdateService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceGetAllWebViewPackages, TransactionIWebViewUpdateServiceGetAllWebViewPackages)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceGetAllWebViewPackages)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceGetAllWebViewPackages, _err)
 	}
@@ -351,7 +351,7 @@ func (p *WebViewUpdateServiceProxy) GetCurrentWebViewPackageName(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWebViewUpdateService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceGetCurrentWebViewPackageName, TransactionIWebViewUpdateServiceGetCurrentWebViewPackageName)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceGetCurrentWebViewPackageName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceGetCurrentWebViewPackageName, _err)
 	}
@@ -395,7 +395,7 @@ func (p *WebViewUpdateServiceProxy) GetCurrentWebViewPackage(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWebViewUpdateService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceGetCurrentWebViewPackage, TransactionIWebViewUpdateServiceGetCurrentWebViewPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceGetCurrentWebViewPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceGetCurrentWebViewPackage, _err)
 	}
@@ -444,7 +444,7 @@ func (p *WebViewUpdateServiceProxy) IsMultiProcessEnabled(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWebViewUpdateService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceIsMultiProcessEnabled, TransactionIWebViewUpdateServiceIsMultiProcessEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceIsMultiProcessEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceIsMultiProcessEnabled, _err)
 	}
@@ -504,7 +504,7 @@ func (p *WebViewUpdateServiceProxy) EnableMultiProcess(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceEnableMultiProcess, TransactionIWebViewUpdateServiceEnableMultiProcess)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceEnableMultiProcess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceEnableMultiProcess, _err)
 	}
@@ -543,7 +543,7 @@ func (p *WebViewUpdateServiceProxy) GetDefaultWebViewPackage(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWebViewUpdateService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceGetDefaultWebViewPackage, TransactionIWebViewUpdateServiceGetDefaultWebViewPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceGetDefaultWebViewPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceGetDefaultWebViewPackage, _err)
 	}

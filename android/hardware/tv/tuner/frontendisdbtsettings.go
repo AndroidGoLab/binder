@@ -34,9 +34,7 @@ func (s *FrontendIsdbtSettings) MarshalParcel(
 	p.WriteInt32(int32(s.GuardInterval))
 	p.WriteInt32(s.ServiceAreaId)
 	p.WriteInt32(int32(s.PartialReceptionFlag))
-	if s.LayerSettings == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.LayerSettings)))
 		for _, _item := range s.LayerSettings {
 			p.WriteInt32(1)

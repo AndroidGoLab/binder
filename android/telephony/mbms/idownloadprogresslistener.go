@@ -104,7 +104,7 @@ func (p *DownloadProgressListenerProxy) OnProgressUpdated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDownloadProgressListener, MethodIDownloadProgressListenerOnProgressUpdated, TransactionIDownloadProgressListenerOnProgressUpdated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDownloadProgressListener, MethodIDownloadProgressListenerOnProgressUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDownloadProgressListener, MethodIDownloadProgressListenerOnProgressUpdated, _err)
 	}

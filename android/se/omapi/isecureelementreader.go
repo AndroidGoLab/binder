@@ -60,7 +60,7 @@ func (p *SecureElementReaderProxy) IsSecureElementPresent(
 	}()
 	_data.WriteInterfaceToken(DescriptorISecureElementReader)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecureElementReader, MethodISecureElementReaderIsSecureElementPresent, TransactionISecureElementReaderIsSecureElementPresent)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecureElementReader, MethodISecureElementReaderIsSecureElementPresent, TransactionISecureElementReaderIsSecureElementPresent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementReader, MethodISecureElementReaderIsSecureElementPresent, _err)
 	}
@@ -108,7 +108,7 @@ func (p *SecureElementReaderProxy) OpenSession(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISecureElementReader)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecureElementReader, MethodISecureElementReaderOpenSession, TransactionISecureElementReaderOpenSession)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecureElementReader, MethodISecureElementReaderOpenSession, TransactionISecureElementReaderOpenSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementReader, MethodISecureElementReaderOpenSession, _err)
 	}
@@ -160,7 +160,7 @@ func (p *SecureElementReaderProxy) CloseSessions(
 	}()
 	_data.WriteInterfaceToken(DescriptorISecureElementReader)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecureElementReader, MethodISecureElementReaderCloseSessions, TransactionISecureElementReaderCloseSessions)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecureElementReader, MethodISecureElementReaderCloseSessions, TransactionISecureElementReaderCloseSessions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementReader, MethodISecureElementReaderCloseSessions, _err)
 	}
@@ -199,7 +199,7 @@ func (p *SecureElementReaderProxy) Reset(
 	}()
 	_data.WriteInterfaceToken(DescriptorISecureElementReader)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecureElementReader, MethodISecureElementReaderReset, TransactionISecureElementReaderReset)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecureElementReader, MethodISecureElementReaderReset, TransactionISecureElementReaderReset)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementReader, MethodISecureElementReaderReset, _err)
 	}

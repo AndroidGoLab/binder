@@ -51,7 +51,7 @@ func (p *PrintDocumentAdapterObserverProxy) OnDestroy(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPrintDocumentAdapterObserver)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintDocumentAdapterObserver, MethodIPrintDocumentAdapterObserverOnDestroy, TransactionIPrintDocumentAdapterObserverOnDestroy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintDocumentAdapterObserver, MethodIPrintDocumentAdapterObserverOnDestroy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintDocumentAdapterObserver, MethodIPrintDocumentAdapterObserverOnDestroy, _err)
 	}

@@ -33,9 +33,7 @@ func (s *LeAudioAseConfiguration) MarshalParcel(
 			return _err
 		}
 	}
-	if s.CodecConfiguration == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.CodecConfiguration)))
 		for _, _item := range s.CodecConfiguration {
 			p.WriteInt32(1)

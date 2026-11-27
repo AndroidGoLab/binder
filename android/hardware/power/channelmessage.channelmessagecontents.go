@@ -97,9 +97,7 @@ func (u *ChannelMessageChannelMessageContents) MarshalParcel(
 
 	switch u.Tag {
 	case ChannelMessageChannelMessageContentsTagReserved:
-		if u.Reserved == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.Reserved)))
 			for _, _item := range u.Reserved {
 				p.WriteInt64(_item)

@@ -19,9 +19,7 @@ func (s *CryptoSchemes) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.Uuids == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Uuids)))
 		for _, _item := range s.Uuids {
 			p.WriteInt32(1)
@@ -30,9 +28,7 @@ func (s *CryptoSchemes) MarshalParcel(
 			}
 		}
 	}
-	if s.MimeTypes == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.MimeTypes)))
 		for _, _item := range s.MimeTypes {
 			p.WriteInt32(1)

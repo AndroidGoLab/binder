@@ -67,7 +67,7 @@ func (p *SetOpportunisticDataCallbackProxy) OnComplete(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISetOpportunisticDataCallback, MethodISetOpportunisticDataCallbackOnComplete, TransactionISetOpportunisticDataCallbackOnComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISetOpportunisticDataCallback, MethodISetOpportunisticDataCallbackOnComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISetOpportunisticDataCallback, MethodISetOpportunisticDataCallbackOnComplete, _err)
 	}

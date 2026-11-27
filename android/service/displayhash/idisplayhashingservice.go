@@ -81,11 +81,7 @@ func (p *DisplayHashingServiceProxy) GenerateDisplayHash(
 		"Landroid/os/RemoteCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if salt == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(salt)
-		}
+		_data.WriteByteArray(salt)
 		_data.WriteInt32(1)
 		if _err := buffer.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -104,11 +100,7 @@ func (p *DisplayHashingServiceProxy) GenerateDisplayHash(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if salt == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(salt)
-				}
+				_data.WriteByteArray(salt)
 			case 1:
 				_data.WriteInt32(1)
 				if _err := buffer.MarshalParcel(ctx, _data); _err != nil {
@@ -130,7 +122,7 @@ func (p *DisplayHashingServiceProxy) GenerateDisplayHash(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayHashingService, MethodIDisplayHashingServiceGenerateDisplayHash, TransactionIDisplayHashingServiceGenerateDisplayHash)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayHashingService, MethodIDisplayHashingServiceGenerateDisplayHash)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayHashingService, MethodIDisplayHashingServiceGenerateDisplayHash, _err)
 	}
@@ -171,11 +163,7 @@ func (p *DisplayHashingServiceProxy) VerifyDisplayHash(
 		"Landroid/os/RemoteCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if salt == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(salt)
-		}
+		_data.WriteByteArray(salt)
 		_data.WriteInt32(1)
 		if _err := displayHash.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -189,11 +177,7 @@ func (p *DisplayHashingServiceProxy) VerifyDisplayHash(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if salt == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(salt)
-				}
+				_data.WriteByteArray(salt)
 			case 1:
 				_data.WriteInt32(1)
 				if _err := displayHash.MarshalParcel(ctx, _data); _err != nil {
@@ -208,7 +192,7 @@ func (p *DisplayHashingServiceProxy) VerifyDisplayHash(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayHashingService, MethodIDisplayHashingServiceVerifyDisplayHash, TransactionIDisplayHashingServiceVerifyDisplayHash)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayHashingService, MethodIDisplayHashingServiceVerifyDisplayHash)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayHashingService, MethodIDisplayHashingServiceVerifyDisplayHash, _err)
 	}
@@ -262,7 +246,7 @@ func (p *DisplayHashingServiceProxy) GetDisplayHashAlgorithms(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayHashingService, MethodIDisplayHashingServiceGetDisplayHashAlgorithms, TransactionIDisplayHashingServiceGetDisplayHashAlgorithms)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayHashingService, MethodIDisplayHashingServiceGetDisplayHashAlgorithms)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayHashingService, MethodIDisplayHashingServiceGetDisplayHashAlgorithms, _err)
 	}
@@ -316,7 +300,7 @@ func (p *DisplayHashingServiceProxy) GetIntervalBetweenRequestsMillis(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayHashingService, MethodIDisplayHashingServiceGetIntervalBetweenRequestsMillis, TransactionIDisplayHashingServiceGetIntervalBetweenRequestsMillis)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayHashingService, MethodIDisplayHashingServiceGetIntervalBetweenRequestsMillis)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayHashingService, MethodIDisplayHashingServiceGetIntervalBetweenRequestsMillis, _err)
 	}

@@ -51,7 +51,7 @@ func (p *EconomyManagerProxy) GetEnabledMode(
 	}()
 	_data.WriteInterfaceToken(DescriptorIEconomyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEconomyManager, MethodIEconomyManagerGetEnabledMode, TransactionIEconomyManagerGetEnabledMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEconomyManager, MethodIEconomyManagerGetEnabledMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEconomyManager, MethodIEconomyManagerGetEnabledMode, _err)
 	}

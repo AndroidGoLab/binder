@@ -102,7 +102,7 @@ func (p *AccessibilityInputMethodSessionProxy) UpdateSelection(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityInputMethodSession, MethodIAccessibilityInputMethodSessionUpdateSelection, TransactionIAccessibilityInputMethodSessionUpdateSelection)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityInputMethodSession, MethodIAccessibilityInputMethodSessionUpdateSelection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityInputMethodSession, MethodIAccessibilityInputMethodSessionUpdateSelection, _err)
 	}
@@ -130,7 +130,7 @@ func (p *AccessibilityInputMethodSessionProxy) FinishInput(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccessibilityInputMethodSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityInputMethodSession, MethodIAccessibilityInputMethodSessionFinishInput, TransactionIAccessibilityInputMethodSessionFinishInput)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityInputMethodSession, MethodIAccessibilityInputMethodSessionFinishInput)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityInputMethodSession, MethodIAccessibilityInputMethodSessionFinishInput, _err)
 	}
@@ -158,7 +158,7 @@ func (p *AccessibilityInputMethodSessionProxy) FinishSession(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccessibilityInputMethodSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityInputMethodSession, MethodIAccessibilityInputMethodSessionFinishSession, TransactionIAccessibilityInputMethodSessionFinishSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityInputMethodSession, MethodIAccessibilityInputMethodSessionFinishSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityInputMethodSession, MethodIAccessibilityInputMethodSessionFinishSession, _err)
 	}
@@ -226,7 +226,7 @@ func (p *AccessibilityInputMethodSessionProxy) InvalidateInput(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityInputMethodSession, MethodIAccessibilityInputMethodSessionInvalidateInput, TransactionIAccessibilityInputMethodSessionInvalidateInput)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityInputMethodSession, MethodIAccessibilityInputMethodSessionInvalidateInput)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityInputMethodSession, MethodIAccessibilityInputMethodSessionInvalidateInput, _err)
 	}

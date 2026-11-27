@@ -56,7 +56,9 @@ func (p *InputDevicesChangedListenerProxy) OnInputDevicesChanged(
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if deviceIdAndGeneration == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(deviceIdAndGeneration)))
 			for _, _item := range deviceIdAndGeneration {
 				_data.WriteInt32(_item)
@@ -67,7 +69,9 @@ func (p *InputDevicesChangedListenerProxy) OnInputDevicesChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if deviceIdAndGeneration == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(deviceIdAndGeneration)))
 					for _, _item := range deviceIdAndGeneration {
 						_data.WriteInt32(_item)
@@ -77,7 +81,7 @@ func (p *InputDevicesChangedListenerProxy) OnInputDevicesChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputDevicesChangedListener, MethodIInputDevicesChangedListenerOnInputDevicesChanged, TransactionIInputDevicesChangedListenerOnInputDevicesChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputDevicesChangedListener, MethodIInputDevicesChangedListenerOnInputDevicesChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputDevicesChangedListener, MethodIInputDevicesChangedListenerOnInputDevicesChanged, _err)
 	}

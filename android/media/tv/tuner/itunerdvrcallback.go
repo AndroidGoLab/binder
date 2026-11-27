@@ -71,7 +71,7 @@ func (p *TunerDvrCallbackProxy) OnRecordStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerDvrCallback, MethodITunerDvrCallbackOnRecordStatus, TransactionITunerDvrCallbackOnRecordStatus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerDvrCallback, MethodITunerDvrCallbackOnRecordStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerDvrCallback, MethodITunerDvrCallbackOnRecordStatus, _err)
 	}
@@ -126,7 +126,7 @@ func (p *TunerDvrCallbackProxy) OnPlaybackStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerDvrCallback, MethodITunerDvrCallbackOnPlaybackStatus, TransactionITunerDvrCallbackOnPlaybackStatus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerDvrCallback, MethodITunerDvrCallbackOnPlaybackStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerDvrCallback, MethodITunerDvrCallbackOnPlaybackStatus, _err)
 	}

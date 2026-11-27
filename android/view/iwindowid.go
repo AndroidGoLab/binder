@@ -81,7 +81,7 @@ func (p *WindowIdProxy) RegisterFocusObserver(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowId, MethodIWindowIdRegisterFocusObserver, TransactionIWindowIdRegisterFocusObserver)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowId, MethodIWindowIdRegisterFocusObserver)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowId, MethodIWindowIdRegisterFocusObserver, _err)
 	}
@@ -149,7 +149,7 @@ func (p *WindowIdProxy) UnregisterFocusObserver(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowId, MethodIWindowIdUnregisterFocusObserver, TransactionIWindowIdUnregisterFocusObserver)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowId, MethodIWindowIdUnregisterFocusObserver)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowId, MethodIWindowIdUnregisterFocusObserver, _err)
 	}
@@ -193,7 +193,7 @@ func (p *WindowIdProxy) IsFocused(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWindowId)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowId, MethodIWindowIdIsFocused, TransactionIWindowIdIsFocused)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowId, MethodIWindowIdIsFocused)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowId, MethodIWindowIdIsFocused, _err)
 	}

@@ -33,9 +33,7 @@ func (s *FrontendInfo) MarshalParcel(
 	p.WriteInt32(s.MaxSymbolRate)
 	p.WriteInt64(s.AcquireRange)
 	p.WriteInt32(s.ExclusiveGroupId)
-	if s.StatusCaps == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.StatusCaps)))
 		for _, _item := range s.StatusCaps {
 			p.WriteInt32(int32(_item))

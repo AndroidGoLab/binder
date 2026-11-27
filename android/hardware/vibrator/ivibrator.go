@@ -134,7 +134,7 @@ func (p *VibratorProxy) GetCapabilities(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVibrator)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorGetCapabilities, TransactionIVibratorGetCapabilities)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorGetCapabilities, TransactionIVibratorGetCapabilities)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVibrator, MethodIVibratorGetCapabilities, _err)
 	}
@@ -178,7 +178,7 @@ func (p *VibratorProxy) Off(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVibrator)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorOff, TransactionIVibratorOff)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorOff, TransactionIVibratorOff)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVibrator, MethodIVibratorOff, _err)
 	}
@@ -246,7 +246,7 @@ func (p *VibratorProxy) On(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorOn, TransactionIVibratorOn)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorOn, TransactionIVibratorOn)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVibrator, MethodIVibratorOn, _err)
 	}
@@ -324,7 +324,7 @@ func (p *VibratorProxy) Perform(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorPerform, TransactionIVibratorPerform)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorPerform, TransactionIVibratorPerform)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVibrator, MethodIVibratorPerform, _err)
 	}
@@ -373,7 +373,7 @@ func (p *VibratorProxy) GetSupportedEffects(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVibrator)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorGetSupportedEffects, TransactionIVibratorGetSupportedEffects)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorGetSupportedEffects, TransactionIVibratorGetSupportedEffects)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVibrator, MethodIVibratorGetSupportedEffects, _err)
 	}
@@ -447,7 +447,7 @@ func (p *VibratorProxy) SetAmplitude(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorSetAmplitude, TransactionIVibratorSetAmplitude)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorSetAmplitude, TransactionIVibratorSetAmplitude)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVibrator, MethodIVibratorSetAmplitude, _err)
 	}
@@ -502,7 +502,7 @@ func (p *VibratorProxy) SetExternalControl(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorSetExternalControl, TransactionIVibratorSetExternalControl)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorSetExternalControl, TransactionIVibratorSetExternalControl)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVibrator, MethodIVibratorSetExternalControl, _err)
 	}
@@ -541,7 +541,7 @@ func (p *VibratorProxy) GetCompositionDelayMax(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVibrator)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorGetCompositionDelayMax, TransactionIVibratorGetCompositionDelayMax)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorGetCompositionDelayMax, TransactionIVibratorGetCompositionDelayMax)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVibrator, MethodIVibratorGetCompositionDelayMax, _err)
 	}
@@ -585,7 +585,7 @@ func (p *VibratorProxy) GetCompositionSizeMax(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVibrator)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorGetCompositionSizeMax, TransactionIVibratorGetCompositionSizeMax)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorGetCompositionSizeMax, TransactionIVibratorGetCompositionSizeMax)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVibrator, MethodIVibratorGetCompositionSizeMax, _err)
 	}
@@ -629,7 +629,7 @@ func (p *VibratorProxy) GetSupportedPrimitives(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVibrator)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorGetSupportedPrimitives, TransactionIVibratorGetSupportedPrimitives)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorGetSupportedPrimitives, TransactionIVibratorGetSupportedPrimitives)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVibrator, MethodIVibratorGetSupportedPrimitives, _err)
 	}
@@ -703,7 +703,7 @@ func (p *VibratorProxy) GetPrimitiveDuration(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorGetPrimitiveDuration, TransactionIVibratorGetPrimitiveDuration)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorGetPrimitiveDuration, TransactionIVibratorGetPrimitiveDuration)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVibrator, MethodIVibratorGetPrimitiveDuration, _err)
 	}
@@ -792,7 +792,7 @@ func (p *VibratorProxy) Compose(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorCompose, TransactionIVibratorCompose)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorCompose, TransactionIVibratorCompose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVibrator, MethodIVibratorCompose, _err)
 	}
@@ -836,7 +836,7 @@ func (p *VibratorProxy) GetSupportedAlwaysOnEffects(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVibrator)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorGetSupportedAlwaysOnEffects, TransactionIVibratorGetSupportedAlwaysOnEffects)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorGetSupportedAlwaysOnEffects, TransactionIVibratorGetSupportedAlwaysOnEffects)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVibrator, MethodIVibratorGetSupportedAlwaysOnEffects, _err)
 	}
@@ -920,7 +920,7 @@ func (p *VibratorProxy) AlwaysOnEnable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorAlwaysOnEnable, TransactionIVibratorAlwaysOnEnable)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorAlwaysOnEnable, TransactionIVibratorAlwaysOnEnable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVibrator, MethodIVibratorAlwaysOnEnable, _err)
 	}
@@ -975,7 +975,7 @@ func (p *VibratorProxy) AlwaysOnDisable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorAlwaysOnDisable, TransactionIVibratorAlwaysOnDisable)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorAlwaysOnDisable, TransactionIVibratorAlwaysOnDisable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVibrator, MethodIVibratorAlwaysOnDisable, _err)
 	}
@@ -1014,7 +1014,7 @@ func (p *VibratorProxy) GetResonantFrequency(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVibrator)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorGetResonantFrequency, TransactionIVibratorGetResonantFrequency)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorGetResonantFrequency, TransactionIVibratorGetResonantFrequency)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVibrator, MethodIVibratorGetResonantFrequency, _err)
 	}
@@ -1058,7 +1058,7 @@ func (p *VibratorProxy) GetQFactor(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVibrator)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorGetQFactor, TransactionIVibratorGetQFactor)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorGetQFactor, TransactionIVibratorGetQFactor)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVibrator, MethodIVibratorGetQFactor, _err)
 	}
@@ -1102,7 +1102,7 @@ func (p *VibratorProxy) GetFrequencyResolution(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVibrator)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorGetFrequencyResolution, TransactionIVibratorGetFrequencyResolution)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorGetFrequencyResolution, TransactionIVibratorGetFrequencyResolution)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVibrator, MethodIVibratorGetFrequencyResolution, _err)
 	}
@@ -1146,7 +1146,7 @@ func (p *VibratorProxy) GetFrequencyMinimum(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVibrator)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorGetFrequencyMinimum, TransactionIVibratorGetFrequencyMinimum)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorGetFrequencyMinimum, TransactionIVibratorGetFrequencyMinimum)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVibrator, MethodIVibratorGetFrequencyMinimum, _err)
 	}
@@ -1190,7 +1190,7 @@ func (p *VibratorProxy) GetBandwidthAmplitudeMap(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVibrator)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorGetBandwidthAmplitudeMap, TransactionIVibratorGetBandwidthAmplitudeMap)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorGetBandwidthAmplitudeMap, TransactionIVibratorGetBandwidthAmplitudeMap)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVibrator, MethodIVibratorGetBandwidthAmplitudeMap, _err)
 	}
@@ -1247,7 +1247,7 @@ func (p *VibratorProxy) GetPwlePrimitiveDurationMax(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVibrator)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorGetPwlePrimitiveDurationMax, TransactionIVibratorGetPwlePrimitiveDurationMax)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorGetPwlePrimitiveDurationMax, TransactionIVibratorGetPwlePrimitiveDurationMax)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVibrator, MethodIVibratorGetPwlePrimitiveDurationMax, _err)
 	}
@@ -1291,7 +1291,7 @@ func (p *VibratorProxy) GetPwleCompositionSizeMax(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVibrator)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorGetPwleCompositionSizeMax, TransactionIVibratorGetPwleCompositionSizeMax)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorGetPwleCompositionSizeMax, TransactionIVibratorGetPwleCompositionSizeMax)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVibrator, MethodIVibratorGetPwleCompositionSizeMax, _err)
 	}
@@ -1335,7 +1335,7 @@ func (p *VibratorProxy) GetSupportedBraking(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVibrator)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorGetSupportedBraking, TransactionIVibratorGetSupportedBraking)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorGetSupportedBraking, TransactionIVibratorGetSupportedBraking)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVibrator, MethodIVibratorGetSupportedBraking, _err)
 	}
@@ -1438,7 +1438,7 @@ func (p *VibratorProxy) ComposePwle(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorComposePwle, TransactionIVibratorComposePwle)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVibrator, MethodIVibratorComposePwle, TransactionIVibratorComposePwle)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVibrator, MethodIVibratorComposePwle, _err)
 	}
@@ -1596,9 +1596,7 @@ func (s *VibratorStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(int32(_item))
@@ -1659,9 +1657,7 @@ func (s *VibratorStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(int32(_item))
@@ -1745,9 +1741,7 @@ func (s *VibratorStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(int32(_item))
@@ -1838,9 +1832,7 @@ func (s *VibratorStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteFloat32(_item)
@@ -1875,9 +1867,7 @@ func (s *VibratorStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(int32(_item))

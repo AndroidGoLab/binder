@@ -74,7 +74,7 @@ func (p *SearchCallbackProxy) OnResult(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISearchCallback, MethodISearchCallbackOnResult, TransactionISearchCallbackOnResult)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISearchCallback, MethodISearchCallbackOnResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISearchCallback, MethodISearchCallbackOnResult, _err)
 	}

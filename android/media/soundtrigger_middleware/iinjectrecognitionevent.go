@@ -62,11 +62,7 @@ func (p *InjectRecognitionEventProxy) TriggerRecognitionEvent(
 		"[Landroid/media/soundtrigger/PhraseRecognitionExtra;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if data == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(data)
-		}
+		_data.WriteByteArray(data)
 		if phraseExtras == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -83,11 +79,7 @@ func (p *InjectRecognitionEventProxy) TriggerRecognitionEvent(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if data == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(data)
-				}
+				_data.WriteByteArray(data)
 			case 1:
 				if phraseExtras == nil {
 					_data.WriteInt32(-1)
@@ -104,7 +96,7 @@ func (p *InjectRecognitionEventProxy) TriggerRecognitionEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInjectRecognitionEvent, MethodIInjectRecognitionEventTriggerRecognitionEvent, TransactionIInjectRecognitionEventTriggerRecognitionEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInjectRecognitionEvent, MethodIInjectRecognitionEventTriggerRecognitionEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInjectRecognitionEvent, MethodIInjectRecognitionEventTriggerRecognitionEvent, _err)
 	}
@@ -132,7 +124,7 @@ func (p *InjectRecognitionEventProxy) TriggerAbortRecognition(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInjectRecognitionEvent)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInjectRecognitionEvent, MethodIInjectRecognitionEventTriggerAbortRecognition, TransactionIInjectRecognitionEventTriggerAbortRecognition)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInjectRecognitionEvent, MethodIInjectRecognitionEventTriggerAbortRecognition)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInjectRecognitionEvent, MethodIInjectRecognitionEventTriggerAbortRecognition, _err)
 	}

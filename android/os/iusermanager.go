@@ -373,7 +373,7 @@ func (p *UserManagerProxy) GetCredentialOwnerProfile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerGetCredentialOwnerProfile, TransactionIUserManagerGetCredentialOwnerProfile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetCredentialOwnerProfile)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetCredentialOwnerProfile, _err)
 	}
@@ -433,7 +433,7 @@ func (p *UserManagerProxy) GetProfileParentId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerGetProfileParentId, TransactionIUserManagerGetProfileParentId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetProfileParentId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetProfileParentId, _err)
 	}
@@ -503,7 +503,7 @@ func (p *UserManagerProxy) CreateUserWithThrow(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerCreateUserWithThrow, TransactionIUserManagerCreateUserWithThrow)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerCreateUserWithThrow)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerCreateUserWithThrow, _err)
 	}
@@ -568,7 +568,7 @@ func (p *UserManagerProxy) PreCreateUserWithThrow(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerPreCreateUserWithThrow, TransactionIUserManagerPreCreateUserWithThrow)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerPreCreateUserWithThrow)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerPreCreateUserWithThrow, _err)
 	}
@@ -634,7 +634,9 @@ func (p *UserManagerProxy) CreateProfileForUserWithThrow(
 		_data.WriteString16(userType)
 		_data.WriteInt32(flags)
 		_data.WriteInt32(_identity.UserID)
-		{
+		if disallowedPackages == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(disallowedPackages)))
 			for _, _item := range disallowedPackages {
 				_data.WriteString16(_item)
@@ -653,7 +655,9 @@ func (p *UserManagerProxy) CreateProfileForUserWithThrow(
 			case 3:
 				_data.WriteInt32(_identity.UserID)
 			case 4:
-				{
+				if disallowedPackages == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(disallowedPackages)))
 					for _, _item := range disallowedPackages {
 						_data.WriteString16(_item)
@@ -663,7 +667,7 @@ func (p *UserManagerProxy) CreateProfileForUserWithThrow(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerCreateProfileForUserWithThrow, TransactionIUserManagerCreateProfileForUserWithThrow)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerCreateProfileForUserWithThrow)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerCreateProfileForUserWithThrow, _err)
 	}
@@ -733,7 +737,7 @@ func (p *UserManagerProxy) CreateRestrictedProfileWithThrow(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerCreateRestrictedProfileWithThrow, TransactionIUserManagerCreateRestrictedProfileWithThrow)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerCreateRestrictedProfileWithThrow)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerCreateRestrictedProfileWithThrow, _err)
 	}
@@ -798,7 +802,7 @@ func (p *UserManagerProxy) GetPreInstallableSystemPackages(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerGetPreInstallableSystemPackages, TransactionIUserManagerGetPreInstallableSystemPackages)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetPreInstallableSystemPackages)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetPreInstallableSystemPackages, _err)
 	}
@@ -871,7 +875,7 @@ func (p *UserManagerProxy) SetUserEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerSetUserEnabled, TransactionIUserManagerSetUserEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerSetUserEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerSetUserEnabled, _err)
 	}
@@ -926,7 +930,7 @@ func (p *UserManagerProxy) SetUserAdmin(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerSetUserAdmin, TransactionIUserManagerSetUserAdmin)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerSetUserAdmin)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerSetUserAdmin, _err)
 	}
@@ -981,7 +985,7 @@ func (p *UserManagerProxy) RevokeUserAdmin(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerRevokeUserAdmin, TransactionIUserManagerRevokeUserAdmin)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerRevokeUserAdmin)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerRevokeUserAdmin, _err)
 	}
@@ -1036,7 +1040,7 @@ func (p *UserManagerProxy) EvictCredentialEncryptionKey(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerEvictCredentialEncryptionKey, TransactionIUserManagerEvictCredentialEncryptionKey)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerEvictCredentialEncryptionKey)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerEvictCredentialEncryptionKey, _err)
 	}
@@ -1091,7 +1095,7 @@ func (p *UserManagerProxy) RemoveUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerRemoveUser, TransactionIUserManagerRemoveUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerRemoveUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerRemoveUser, _err)
 	}
@@ -1151,7 +1155,7 @@ func (p *UserManagerProxy) RemoveUserEvenWhenDisallowed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerRemoveUserEvenWhenDisallowed, TransactionIUserManagerRemoveUserEvenWhenDisallowed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerRemoveUserEvenWhenDisallowed)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerRemoveUserEvenWhenDisallowed, _err)
 	}
@@ -1216,7 +1220,7 @@ func (p *UserManagerProxy) SetUserName(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerSetUserName, TransactionIUserManagerSetUserName)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerSetUserName)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerSetUserName, _err)
 	}
@@ -1282,7 +1286,7 @@ func (p *UserManagerProxy) SetUserIcon(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerSetUserIcon, TransactionIUserManagerSetUserIcon)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerSetUserIcon)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerSetUserIcon, _err)
 	}
@@ -1337,7 +1341,7 @@ func (p *UserManagerProxy) GetUserIcon(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerGetUserIcon, TransactionIUserManagerGetUserIcon)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetUserIcon)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetUserIcon, _err)
 	}
@@ -1381,7 +1385,7 @@ func (p *UserManagerProxy) GetPrimaryUser(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerGetPrimaryUser, TransactionIUserManagerGetPrimaryUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetPrimaryUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetPrimaryUser, _err)
 	}
@@ -1430,7 +1434,7 @@ func (p *UserManagerProxy) GetMainUserId(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerGetMainUserId, TransactionIUserManagerGetMainUserId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetMainUserId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetMainUserId, _err)
 	}
@@ -1474,7 +1478,7 @@ func (p *UserManagerProxy) GetCommunalProfileId(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerGetCommunalProfileId, TransactionIUserManagerGetCommunalProfileId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetCommunalProfileId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetCommunalProfileId, _err)
 	}
@@ -1518,7 +1522,7 @@ func (p *UserManagerProxy) GetPreviousFullUserToEnterForeground(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerGetPreviousFullUserToEnterForeground, TransactionIUserManagerGetPreviousFullUserToEnterForeground)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetPreviousFullUserToEnterForeground)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetPreviousFullUserToEnterForeground, _err)
 	}
@@ -1588,7 +1592,7 @@ func (p *UserManagerProxy) GetUsers(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerGetUsers, TransactionIUserManagerGetUsers)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetUsers)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetUsers, _err)
 	}
@@ -1671,7 +1675,7 @@ func (p *UserManagerProxy) GetProfiles(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerGetProfiles, TransactionIUserManagerGetProfiles)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetProfiles)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetProfiles, _err)
 	}
@@ -1754,7 +1758,7 @@ func (p *UserManagerProxy) GetProfileIds(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerGetProfileIds, TransactionIUserManagerGetProfileIds)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetProfileIds)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetProfileIds, _err)
 	}
@@ -1827,7 +1831,7 @@ func (p *UserManagerProxy) IsUserTypeEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerIsUserTypeEnabled, TransactionIUserManagerIsUserTypeEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerIsUserTypeEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerIsUserTypeEnabled, _err)
 	}
@@ -1887,7 +1891,7 @@ func (p *UserManagerProxy) CanAddMoreUsersOfType(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerCanAddMoreUsersOfType, TransactionIUserManagerCanAddMoreUsersOfType)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerCanAddMoreUsersOfType)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerCanAddMoreUsersOfType, _err)
 	}
@@ -1947,7 +1951,7 @@ func (p *UserManagerProxy) GetRemainingCreatableUserCount(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerGetRemainingCreatableUserCount, TransactionIUserManagerGetRemainingCreatableUserCount)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetRemainingCreatableUserCount)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetRemainingCreatableUserCount, _err)
 	}
@@ -2012,7 +2016,7 @@ func (p *UserManagerProxy) GetRemainingCreatableProfileCount(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerGetRemainingCreatableProfileCount, TransactionIUserManagerGetRemainingCreatableProfileCount)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetRemainingCreatableProfileCount)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetRemainingCreatableProfileCount, _err)
 	}
@@ -2082,7 +2086,7 @@ func (p *UserManagerProxy) CanAddMoreProfilesToUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerCanAddMoreProfilesToUser, TransactionIUserManagerCanAddMoreProfilesToUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerCanAddMoreProfilesToUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerCanAddMoreProfilesToUser, _err)
 	}
@@ -2147,7 +2151,7 @@ func (p *UserManagerProxy) CanAddMoreManagedProfiles(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerCanAddMoreManagedProfiles, TransactionIUserManagerCanAddMoreManagedProfiles)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerCanAddMoreManagedProfiles)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerCanAddMoreManagedProfiles, _err)
 	}
@@ -2207,7 +2211,7 @@ func (p *UserManagerProxy) GetProfileParent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerGetProfileParent, TransactionIUserManagerGetProfileParent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetProfileParent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetProfileParent, _err)
 	}
@@ -2277,7 +2281,7 @@ func (p *UserManagerProxy) IsSameProfileGroup(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerIsSameProfileGroup, TransactionIUserManagerIsSameProfileGroup)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerIsSameProfileGroup)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerIsSameProfileGroup, _err)
 	}
@@ -2321,7 +2325,7 @@ func (p *UserManagerProxy) IsHeadlessSystemUserMode(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerIsHeadlessSystemUserMode, TransactionIUserManagerIsHeadlessSystemUserMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerIsHeadlessSystemUserMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerIsHeadlessSystemUserMode, _err)
 	}
@@ -2386,7 +2390,7 @@ func (p *UserManagerProxy) IsUserOfType(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerIsUserOfType, TransactionIUserManagerIsUserOfType)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerIsUserOfType)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerIsUserOfType, _err)
 	}
@@ -2446,7 +2450,7 @@ func (p *UserManagerProxy) GetUserInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerGetUserInfo, TransactionIUserManagerGetUserInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetUserInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetUserInfo, _err)
 	}
@@ -2511,7 +2515,7 @@ func (p *UserManagerProxy) GetUserPropertiesCopy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerGetUserPropertiesCopy, TransactionIUserManagerGetUserPropertiesCopy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetUserPropertiesCopy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetUserPropertiesCopy, _err)
 	}
@@ -2576,7 +2580,7 @@ func (p *UserManagerProxy) GetUserAccount(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerGetUserAccount, TransactionIUserManagerGetUserAccount)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetUserAccount)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetUserAccount, _err)
 	}
@@ -2641,7 +2645,7 @@ func (p *UserManagerProxy) SetUserAccount(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerSetUserAccount, TransactionIUserManagerSetUserAccount)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerSetUserAccount)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerSetUserAccount, _err)
 	}
@@ -2696,7 +2700,7 @@ func (p *UserManagerProxy) GetUserCreationTime(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerGetUserCreationTime, TransactionIUserManagerGetUserCreationTime)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetUserCreationTime)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetUserCreationTime, _err)
 	}
@@ -2756,7 +2760,7 @@ func (p *UserManagerProxy) GetUserSwitchability(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerGetUserSwitchability, TransactionIUserManagerGetUserSwitchability)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetUserSwitchability)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetUserSwitchability, _err)
 	}
@@ -2821,7 +2825,7 @@ func (p *UserManagerProxy) IsUserSwitcherEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerIsUserSwitcherEnabled, TransactionIUserManagerIsUserSwitcherEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerIsUserSwitcherEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerIsUserSwitcherEnabled, _err)
 	}
@@ -2881,7 +2885,7 @@ func (p *UserManagerProxy) IsRestricted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerIsRestricted, TransactionIUserManagerIsRestricted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerIsRestricted)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerIsRestricted, _err)
 	}
@@ -2941,7 +2945,7 @@ func (p *UserManagerProxy) CanHaveRestrictedProfile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerCanHaveRestrictedProfile, TransactionIUserManagerCanHaveRestrictedProfile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerCanHaveRestrictedProfile)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerCanHaveRestrictedProfile, _err)
 	}
@@ -3001,7 +3005,7 @@ func (p *UserManagerProxy) GetUserSerialNumber(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerGetUserSerialNumber, TransactionIUserManagerGetUserSerialNumber)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetUserSerialNumber)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetUserSerialNumber, _err)
 	}
@@ -3061,7 +3065,7 @@ func (p *UserManagerProxy) GetUserHandle(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerGetUserHandle, TransactionIUserManagerGetUserHandle)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetUserHandle)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetUserHandle, _err)
 	}
@@ -3126,7 +3130,7 @@ func (p *UserManagerProxy) GetUserRestrictionSource(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerGetUserRestrictionSource, TransactionIUserManagerGetUserRestrictionSource)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetUserRestrictionSource)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetUserRestrictionSource, _err)
 	}
@@ -3191,7 +3195,7 @@ func (p *UserManagerProxy) GetUserRestrictionSources(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerGetUserRestrictionSources, TransactionIUserManagerGetUserRestrictionSources)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetUserRestrictionSources)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetUserRestrictionSources, _err)
 	}
@@ -3273,7 +3277,7 @@ func (p *UserManagerProxy) GetUserRestrictions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerGetUserRestrictions, TransactionIUserManagerGetUserRestrictions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetUserRestrictions)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetUserRestrictions, _err)
 	}
@@ -3348,7 +3352,7 @@ func (p *UserManagerProxy) HasBaseUserRestriction(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerHasBaseUserRestriction, TransactionIUserManagerHasBaseUserRestriction)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerHasBaseUserRestriction)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerHasBaseUserRestriction, _err)
 	}
@@ -3413,7 +3417,7 @@ func (p *UserManagerProxy) HasUserRestriction(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerHasUserRestriction, TransactionIUserManagerHasUserRestriction)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerHasUserRestriction)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerHasUserRestriction, _err)
 	}
@@ -3473,7 +3477,7 @@ func (p *UserManagerProxy) HasUserRestrictionOnAnyUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerHasUserRestrictionOnAnyUser, TransactionIUserManagerHasUserRestrictionOnAnyUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerHasUserRestrictionOnAnyUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerHasUserRestrictionOnAnyUser, _err)
 	}
@@ -3547,7 +3551,7 @@ func (p *UserManagerProxy) IsSettingRestrictedForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerIsSettingRestrictedForUser, TransactionIUserManagerIsSettingRestrictedForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerIsSettingRestrictedForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerIsSettingRestrictedForUser, _err)
 	}
@@ -3615,7 +3619,7 @@ func (p *UserManagerProxy) AddUserRestrictionsListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerAddUserRestrictionsListener, TransactionIUserManagerAddUserRestrictionsListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerAddUserRestrictionsListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerAddUserRestrictionsListener, _err)
 	}
@@ -3685,7 +3689,7 @@ func (p *UserManagerProxy) SetUserRestriction(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerSetUserRestriction, TransactionIUserManagerSetUserRestriction)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerSetUserRestriction)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerSetUserRestriction, _err)
 	}
@@ -3760,7 +3764,7 @@ func (p *UserManagerProxy) SetApplicationRestrictions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerSetApplicationRestrictions, TransactionIUserManagerSetApplicationRestrictions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerSetApplicationRestrictions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerSetApplicationRestrictions, _err)
 	}
@@ -3824,7 +3828,7 @@ func (p *UserManagerProxy) GetApplicationRestrictions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerGetApplicationRestrictions, TransactionIUserManagerGetApplicationRestrictions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetApplicationRestrictions)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetApplicationRestrictions, _err)
 	}
@@ -3903,7 +3907,7 @@ func (p *UserManagerProxy) GetApplicationRestrictionsForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerGetApplicationRestrictionsForUser, TransactionIUserManagerGetApplicationRestrictionsForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetApplicationRestrictionsForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetApplicationRestrictionsForUser, _err)
 	}
@@ -3983,7 +3987,7 @@ func (p *UserManagerProxy) SetDefaultGuestRestrictions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerSetDefaultGuestRestrictions, TransactionIUserManagerSetDefaultGuestRestrictions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerSetDefaultGuestRestrictions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerSetDefaultGuestRestrictions, _err)
 	}
@@ -4031,7 +4035,7 @@ func (p *UserManagerProxy) GetDefaultGuestRestrictions(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerGetDefaultGuestRestrictions, TransactionIUserManagerGetDefaultGuestRestrictions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetDefaultGuestRestrictions)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetDefaultGuestRestrictions, _err)
 	}
@@ -4106,7 +4110,7 @@ func (p *UserManagerProxy) RemoveUserWhenPossible(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerRemoveUserWhenPossible, TransactionIUserManagerRemoveUserWhenPossible)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerRemoveUserWhenPossible)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerRemoveUserWhenPossible, _err)
 	}
@@ -4166,7 +4170,7 @@ func (p *UserManagerProxy) MarkGuestForDeletion(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerMarkGuestForDeletion, TransactionIUserManagerMarkGuestForDeletion)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerMarkGuestForDeletion)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerMarkGuestForDeletion, _err)
 	}
@@ -4210,7 +4214,7 @@ func (p *UserManagerProxy) GetGuestUsers(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerGetGuestUsers, TransactionIUserManagerGetGuestUsers)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetGuestUsers)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetGuestUsers, _err)
 	}
@@ -4288,7 +4292,7 @@ func (p *UserManagerProxy) IsQuietModeEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerIsQuietModeEnabled, TransactionIUserManagerIsQuietModeEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerIsQuietModeEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerIsQuietModeEnabled, _err)
 	}
@@ -4390,7 +4394,7 @@ func (p *UserManagerProxy) CreateUserWithAttributes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerCreateUserWithAttributes, TransactionIUserManagerCreateUserWithAttributes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerCreateUserWithAttributes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerCreateUserWithAttributes, _err)
 	}
@@ -4481,7 +4485,7 @@ func (p *UserManagerProxy) SetSeedAccountData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerSetSeedAccountData, TransactionIUserManagerSetSeedAccountData)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerSetSeedAccountData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerSetSeedAccountData, _err)
 	}
@@ -4536,7 +4540,7 @@ func (p *UserManagerProxy) GetSeedAccountName(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerGetSeedAccountName, TransactionIUserManagerGetSeedAccountName)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetSeedAccountName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetSeedAccountName, _err)
 	}
@@ -4596,7 +4600,7 @@ func (p *UserManagerProxy) GetSeedAccountType(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerGetSeedAccountType, TransactionIUserManagerGetSeedAccountType)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetSeedAccountType)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetSeedAccountType, _err)
 	}
@@ -4656,7 +4660,7 @@ func (p *UserManagerProxy) GetSeedAccountOptions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerGetSeedAccountOptions, TransactionIUserManagerGetSeedAccountOptions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetSeedAccountOptions)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetSeedAccountOptions, _err)
 	}
@@ -4721,7 +4725,7 @@ func (p *UserManagerProxy) ClearSeedAccountData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerClearSeedAccountData, TransactionIUserManagerClearSeedAccountData)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerClearSeedAccountData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerClearSeedAccountData, _err)
 	}
@@ -4781,7 +4785,7 @@ func (p *UserManagerProxy) SomeUserHasSeedAccount(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerSomeUserHasSeedAccount, TransactionIUserManagerSomeUserHasSeedAccount)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerSomeUserHasSeedAccount)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerSomeUserHasSeedAccount, _err)
 	}
@@ -4846,7 +4850,7 @@ func (p *UserManagerProxy) SomeUserHasAccount(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerSomeUserHasAccount, TransactionIUserManagerSomeUserHasAccount)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerSomeUserHasAccount)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerSomeUserHasAccount, _err)
 	}
@@ -4906,7 +4910,7 @@ func (p *UserManagerProxy) GetProfileType(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerGetProfileType, TransactionIUserManagerGetProfileType)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetProfileType)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetProfileType, _err)
 	}
@@ -4966,7 +4970,7 @@ func (p *UserManagerProxy) IsDemoUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerIsDemoUser, TransactionIUserManagerIsDemoUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerIsDemoUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerIsDemoUser, _err)
 	}
@@ -5026,7 +5030,7 @@ func (p *UserManagerProxy) IsAdminUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerIsAdminUser, TransactionIUserManagerIsAdminUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerIsAdminUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerIsAdminUser, _err)
 	}
@@ -5086,7 +5090,7 @@ func (p *UserManagerProxy) IsPreCreated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerIsPreCreated, TransactionIUserManagerIsPreCreated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerIsPreCreated)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerIsPreCreated, _err)
 	}
@@ -5147,7 +5151,9 @@ func (p *UserManagerProxy) CreateProfileForUserEvenWhenDisallowedWithThrow(
 		_data.WriteString16(userType)
 		_data.WriteInt32(flags)
 		_data.WriteInt32(_identity.UserID)
-		{
+		if disallowedPackages == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(disallowedPackages)))
 			for _, _item := range disallowedPackages {
 				_data.WriteString16(_item)
@@ -5166,7 +5172,9 @@ func (p *UserManagerProxy) CreateProfileForUserEvenWhenDisallowedWithThrow(
 			case 3:
 				_data.WriteInt32(_identity.UserID)
 			case 4:
-				{
+				if disallowedPackages == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(disallowedPackages)))
 					for _, _item := range disallowedPackages {
 						_data.WriteString16(_item)
@@ -5176,7 +5184,7 @@ func (p *UserManagerProxy) CreateProfileForUserEvenWhenDisallowedWithThrow(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerCreateProfileForUserEvenWhenDisallowedWithThrow, TransactionIUserManagerCreateProfileForUserEvenWhenDisallowedWithThrow)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerCreateProfileForUserEvenWhenDisallowedWithThrow)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerCreateProfileForUserEvenWhenDisallowedWithThrow, _err)
 	}
@@ -5241,7 +5249,7 @@ func (p *UserManagerProxy) IsUserUnlockingOrUnlocked(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerIsUserUnlockingOrUnlocked, TransactionIUserManagerIsUserUnlockingOrUnlocked)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerIsUserUnlockingOrUnlocked)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerIsUserUnlockingOrUnlocked, _err)
 	}
@@ -5301,7 +5309,7 @@ func (p *UserManagerProxy) GetUserIconBadgeResId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerGetUserIconBadgeResId, TransactionIUserManagerGetUserIconBadgeResId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetUserIconBadgeResId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetUserIconBadgeResId, _err)
 	}
@@ -5361,7 +5369,7 @@ func (p *UserManagerProxy) GetUserBadgeResId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerGetUserBadgeResId, TransactionIUserManagerGetUserBadgeResId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetUserBadgeResId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetUserBadgeResId, _err)
 	}
@@ -5421,7 +5429,7 @@ func (p *UserManagerProxy) GetUserBadgeNoBackgroundResId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerGetUserBadgeNoBackgroundResId, TransactionIUserManagerGetUserBadgeNoBackgroundResId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetUserBadgeNoBackgroundResId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetUserBadgeNoBackgroundResId, _err)
 	}
@@ -5481,7 +5489,7 @@ func (p *UserManagerProxy) GetUserBadgeLabelResId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerGetUserBadgeLabelResId, TransactionIUserManagerGetUserBadgeLabelResId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetUserBadgeLabelResId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetUserBadgeLabelResId, _err)
 	}
@@ -5541,7 +5549,7 @@ func (p *UserManagerProxy) GetUserBadgeColorResId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerGetUserBadgeColorResId, TransactionIUserManagerGetUserBadgeColorResId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetUserBadgeColorResId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetUserBadgeColorResId, _err)
 	}
@@ -5601,7 +5609,7 @@ func (p *UserManagerProxy) GetUserBadgeDarkColorResId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerGetUserBadgeDarkColorResId, TransactionIUserManagerGetUserBadgeDarkColorResId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetUserBadgeDarkColorResId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetUserBadgeDarkColorResId, _err)
 	}
@@ -5661,7 +5669,7 @@ func (p *UserManagerProxy) GetUserStatusBarIconResId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerGetUserStatusBarIconResId, TransactionIUserManagerGetUserStatusBarIconResId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetUserStatusBarIconResId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetUserStatusBarIconResId, _err)
 	}
@@ -5721,7 +5729,7 @@ func (p *UserManagerProxy) HasBadge(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerHasBadge, TransactionIUserManagerHasBadge)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerHasBadge)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerHasBadge, _err)
 	}
@@ -5781,7 +5789,7 @@ func (p *UserManagerProxy) GetProfileLabelResId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerGetProfileLabelResId, TransactionIUserManagerGetProfileLabelResId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetProfileLabelResId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetProfileLabelResId, _err)
 	}
@@ -5841,7 +5849,7 @@ func (p *UserManagerProxy) IsUserUnlocked(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerIsUserUnlocked, TransactionIUserManagerIsUserUnlocked)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerIsUserUnlocked)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerIsUserUnlocked, _err)
 	}
@@ -5901,7 +5909,7 @@ func (p *UserManagerProxy) IsUserRunning(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerIsUserRunning, TransactionIUserManagerIsUserRunning)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerIsUserRunning)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerIsUserRunning, _err)
 	}
@@ -5961,7 +5969,7 @@ func (p *UserManagerProxy) IsUserForeground(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerIsUserForeground, TransactionIUserManagerIsUserForeground)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerIsUserForeground)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerIsUserForeground, _err)
 	}
@@ -6021,7 +6029,7 @@ func (p *UserManagerProxy) IsUserVisible(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerIsUserVisible, TransactionIUserManagerIsUserVisible)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerIsUserVisible)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerIsUserVisible, _err)
 	}
@@ -6065,7 +6073,7 @@ func (p *UserManagerProxy) GetVisibleUsers(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerGetVisibleUsers, TransactionIUserManagerGetVisibleUsers)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetVisibleUsers)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetVisibleUsers, _err)
 	}
@@ -6122,7 +6130,7 @@ func (p *UserManagerProxy) GetMainDisplayIdAssignedToUser(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerGetMainDisplayIdAssignedToUser, TransactionIUserManagerGetMainDisplayIdAssignedToUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetMainDisplayIdAssignedToUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetMainDisplayIdAssignedToUser, _err)
 	}
@@ -6166,7 +6174,7 @@ func (p *UserManagerProxy) IsForegroundUserAdmin(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerIsForegroundUserAdmin, TransactionIUserManagerIsForegroundUserAdmin)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerIsForegroundUserAdmin)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerIsForegroundUserAdmin, _err)
 	}
@@ -6226,7 +6234,7 @@ func (p *UserManagerProxy) IsUserNameSet(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerIsUserNameSet, TransactionIUserManagerIsUserNameSet)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerIsUserNameSet)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerIsUserNameSet, _err)
 	}
@@ -6286,7 +6294,7 @@ func (p *UserManagerProxy) HasRestrictedProfiles(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerHasRestrictedProfiles, TransactionIUserManagerHasRestrictedProfiles)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerHasRestrictedProfiles)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerHasRestrictedProfiles, _err)
 	}
@@ -6375,7 +6383,7 @@ func (p *UserManagerProxy) RequestQuietModeEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerRequestQuietModeEnabled, TransactionIUserManagerRequestQuietModeEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerRequestQuietModeEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerRequestQuietModeEnabled, _err)
 	}
@@ -6424,7 +6432,7 @@ func (p *UserManagerProxy) GetUserName(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerGetUserName, TransactionIUserManagerGetUserName)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetUserName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetUserName, _err)
 	}
@@ -6468,7 +6476,7 @@ func (p *UserManagerProxy) GetUserStartRealtime(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerGetUserStartRealtime, TransactionIUserManagerGetUserStartRealtime)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetUserStartRealtime)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetUserStartRealtime, _err)
 	}
@@ -6512,7 +6520,7 @@ func (p *UserManagerProxy) GetUserUnlockRealtime(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerGetUserUnlockRealtime, TransactionIUserManagerGetUserUnlockRealtime)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetUserUnlockRealtime)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetUserUnlockRealtime, _err)
 	}
@@ -6577,7 +6585,7 @@ func (p *UserManagerProxy) SetUserEphemeral(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerSetUserEphemeral, TransactionIUserManagerSetUserEphemeral)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerSetUserEphemeral)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerSetUserEphemeral, _err)
 	}
@@ -6637,7 +6645,7 @@ func (p *UserManagerProxy) SetBootUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerSetBootUser, TransactionIUserManagerSetBootUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerSetBootUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerSetBootUser, _err)
 	}
@@ -6676,7 +6684,7 @@ func (p *UserManagerProxy) GetBootUser(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerGetBootUser, TransactionIUserManagerGetBootUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetBootUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetBootUser, _err)
 	}
@@ -6741,7 +6749,7 @@ func (p *UserManagerProxy) GetProfileIdsExcludingHidden(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserManager, MethodIUserManagerGetProfileIdsExcludingHidden, TransactionIUserManagerGetProfileIdsExcludingHidden)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetProfileIdsExcludingHidden)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetProfileIdsExcludingHidden, _err)
 	}

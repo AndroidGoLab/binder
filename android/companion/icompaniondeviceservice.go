@@ -79,7 +79,7 @@ func (p *CompanionDeviceServiceProxy) OnDeviceAppeared(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompanionDeviceService, MethodICompanionDeviceServiceOnDeviceAppeared, TransactionICompanionDeviceServiceOnDeviceAppeared)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceService, MethodICompanionDeviceServiceOnDeviceAppeared)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceService, MethodICompanionDeviceServiceOnDeviceAppeared, _err)
 	}
@@ -129,7 +129,7 @@ func (p *CompanionDeviceServiceProxy) OnDeviceDisappeared(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompanionDeviceService, MethodICompanionDeviceServiceOnDeviceDisappeared, TransactionICompanionDeviceServiceOnDeviceDisappeared)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceService, MethodICompanionDeviceServiceOnDeviceDisappeared)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceService, MethodICompanionDeviceServiceOnDeviceDisappeared, _err)
 	}
@@ -179,7 +179,7 @@ func (p *CompanionDeviceServiceProxy) OnDevicePresenceEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompanionDeviceService, MethodICompanionDeviceServiceOnDevicePresenceEvent, TransactionICompanionDeviceServiceOnDevicePresenceEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceService, MethodICompanionDeviceServiceOnDevicePresenceEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceService, MethodICompanionDeviceServiceOnDevicePresenceEvent, _err)
 	}

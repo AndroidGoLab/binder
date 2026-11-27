@@ -137,7 +137,7 @@ func (p *PipProxy) StartSwipePipToHome(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPip, MethodIPipStartSwipePipToHome, TransactionIPipStartSwipePipToHome)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPip, MethodIPipStartSwipePipToHome)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPip, MethodIPipStartSwipePipToHome, _err)
 	}
@@ -257,7 +257,7 @@ func (p *PipProxy) StopSwipePipToHome(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPip, MethodIPipStopSwipePipToHome, TransactionIPipStopSwipePipToHome)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPip, MethodIPipStopSwipePipToHome)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPip, MethodIPipStopSwipePipToHome, _err)
 	}
@@ -312,7 +312,7 @@ func (p *PipProxy) AbortSwipePipToHome(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPip, MethodIPipAbortSwipePipToHome, TransactionIPipAbortSwipePipToHome)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPip, MethodIPipAbortSwipePipToHome)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPip, MethodIPipAbortSwipePipToHome, _err)
 	}
@@ -364,7 +364,7 @@ func (p *PipProxy) SetPipAnimationListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPip, MethodIPipSetPipAnimationListener, TransactionIPipSetPipAnimationListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPip, MethodIPipSetPipAnimationListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPip, MethodIPipSetPipAnimationListener, _err)
 	}
@@ -413,7 +413,7 @@ func (p *PipProxy) SetShelfHeight(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPip, MethodIPipSetShelfHeight, TransactionIPipSetShelfHeight)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPip, MethodIPipSetShelfHeight)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPip, MethodIPipSetShelfHeight, _err)
 	}
@@ -441,7 +441,7 @@ func (p *PipProxy) SetPipAnimationTypeToAlpha(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPip)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPip, MethodIPipSetPipAnimationTypeToAlpha, TransactionIPipSetPipAnimationTypeToAlpha)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPip, MethodIPipSetPipAnimationTypeToAlpha)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPip, MethodIPipSetPipAnimationTypeToAlpha, _err)
 	}
@@ -490,7 +490,7 @@ func (p *PipProxy) SetLauncherKeepClearAreaHeight(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPip, MethodIPipSetLauncherKeepClearAreaHeight, TransactionIPipSetLauncherKeepClearAreaHeight)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPip, MethodIPipSetLauncherKeepClearAreaHeight)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPip, MethodIPipSetLauncherKeepClearAreaHeight, _err)
 	}
@@ -534,7 +534,7 @@ func (p *PipProxy) SetLauncherAppIconSize(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPip, MethodIPipSetLauncherAppIconSize, TransactionIPipSetLauncherAppIconSize)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPip, MethodIPipSetLauncherAppIconSize)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPip, MethodIPipSetLauncherAppIconSize, _err)
 	}

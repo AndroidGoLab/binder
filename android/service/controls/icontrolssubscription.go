@@ -70,7 +70,7 @@ func (p *ControlsSubscriptionProxy) Request(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIControlsSubscription, MethodIControlsSubscriptionRequest, TransactionIControlsSubscriptionRequest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIControlsSubscription, MethodIControlsSubscriptionRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIControlsSubscription, MethodIControlsSubscriptionRequest, _err)
 	}
@@ -98,7 +98,7 @@ func (p *ControlsSubscriptionProxy) Cancel(
 	}()
 	_data.WriteInterfaceToken(DescriptorIControlsSubscription)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIControlsSubscription, MethodIControlsSubscriptionCancel, TransactionIControlsSubscriptionCancel)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIControlsSubscription, MethodIControlsSubscriptionCancel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIControlsSubscription, MethodIControlsSubscriptionCancel, _err)
 	}

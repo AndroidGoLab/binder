@@ -57,7 +57,7 @@ func (p *VirtualDisplayCallbackProxy) OnPaused(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualDisplayCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDisplayCallback, MethodIVirtualDisplayCallbackOnPaused, TransactionIVirtualDisplayCallbackOnPaused)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDisplayCallback, MethodIVirtualDisplayCallbackOnPaused)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDisplayCallback, MethodIVirtualDisplayCallbackOnPaused, _err)
 	}
@@ -85,7 +85,7 @@ func (p *VirtualDisplayCallbackProxy) OnResumed(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualDisplayCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDisplayCallback, MethodIVirtualDisplayCallbackOnResumed, TransactionIVirtualDisplayCallbackOnResumed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDisplayCallback, MethodIVirtualDisplayCallbackOnResumed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDisplayCallback, MethodIVirtualDisplayCallbackOnResumed, _err)
 	}
@@ -113,7 +113,7 @@ func (p *VirtualDisplayCallbackProxy) OnStopped(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualDisplayCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDisplayCallback, MethodIVirtualDisplayCallbackOnStopped, TransactionIVirtualDisplayCallbackOnStopped)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDisplayCallback, MethodIVirtualDisplayCallbackOnStopped)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDisplayCallback, MethodIVirtualDisplayCallbackOnStopped, _err)
 	}

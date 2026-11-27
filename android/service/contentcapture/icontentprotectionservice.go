@@ -77,7 +77,7 @@ func (p *ContentProtectionServiceProxy) OnLoginDetected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentProtectionService, MethodIContentProtectionServiceOnLoginDetected, TransactionIContentProtectionServiceOnLoginDetected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentProtectionService, MethodIContentProtectionServiceOnLoginDetected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentProtectionService, MethodIContentProtectionServiceOnLoginDetected, _err)
 	}
@@ -129,7 +129,7 @@ func (p *ContentProtectionServiceProxy) OnUpdateAllowlistRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentProtectionService, MethodIContentProtectionServiceOnUpdateAllowlistRequest, TransactionIContentProtectionServiceOnUpdateAllowlistRequest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentProtectionService, MethodIContentProtectionServiceOnUpdateAllowlistRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentProtectionService, MethodIContentProtectionServiceOnUpdateAllowlistRequest, _err)
 	}

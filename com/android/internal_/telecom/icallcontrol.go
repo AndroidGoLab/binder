@@ -108,7 +108,7 @@ func (p *CallControlProxy) SetActive(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallControl, MethodICallControlSetActive, TransactionICallControlSetActive)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallControl, MethodICallControlSetActive)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallControl, MethodICallControlSetActive, _err)
 	}
@@ -172,7 +172,7 @@ func (p *CallControlProxy) Answer(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallControl, MethodICallControlAnswer, TransactionICallControlAnswer)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallControl, MethodICallControlAnswer)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallControl, MethodICallControlAnswer, _err)
 	}
@@ -231,7 +231,7 @@ func (p *CallControlProxy) SetInactive(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallControl, MethodICallControlSetInactive, TransactionICallControlSetInactive)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallControl, MethodICallControlSetInactive)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallControl, MethodICallControlSetInactive, _err)
 	}
@@ -301,7 +301,7 @@ func (p *CallControlProxy) Disconnect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallControl, MethodICallControlDisconnect, TransactionICallControlDisconnect)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallControl, MethodICallControlDisconnect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallControl, MethodICallControlDisconnect, _err)
 	}
@@ -360,7 +360,7 @@ func (p *CallControlProxy) StartCallStreaming(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallControl, MethodICallControlStartCallStreaming, TransactionICallControlStartCallStreaming)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallControl, MethodICallControlStartCallStreaming)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallControl, MethodICallControlStartCallStreaming, _err)
 	}
@@ -425,7 +425,7 @@ func (p *CallControlProxy) RequestCallEndpointChange(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallControl, MethodICallControlRequestCallEndpointChange, TransactionICallControlRequestCallEndpointChange)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallControl, MethodICallControlRequestCallEndpointChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallControl, MethodICallControlRequestCallEndpointChange, _err)
 	}
@@ -484,7 +484,7 @@ func (p *CallControlProxy) SetMuteState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallControl, MethodICallControlSetMuteState, TransactionICallControlSetMuteState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallControl, MethodICallControlSetMuteState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallControl, MethodICallControlSetMuteState, _err)
 	}
@@ -548,7 +548,7 @@ func (p *CallControlProxy) SendEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallControl, MethodICallControlSendEvent, TransactionICallControlSendEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallControl, MethodICallControlSendEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallControl, MethodICallControlSendEvent, _err)
 	}
@@ -612,7 +612,7 @@ func (p *CallControlProxy) RequestVideoState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallControl, MethodICallControlRequestVideoState, TransactionICallControlRequestVideoState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallControl, MethodICallControlRequestVideoState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallControl, MethodICallControlRequestVideoState, _err)
 	}

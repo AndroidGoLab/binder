@@ -22,7 +22,11 @@ func (s *PmkSaCacheData) MarshalParcel(
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteFixedByteArray(s.Bssid, 6)
 	p.WriteInt64(s.ExpirationTimeInSec)
-	p.WriteByteArray(s.SerializedEntry)
+	if s.SerializedEntry == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.SerializedEntry)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

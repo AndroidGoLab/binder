@@ -75,7 +75,7 @@ func (p *RecommendationServiceProxy) RegisterCallbacks(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecommendationService, MethodIRecommendationServiceRegisterCallbacks, TransactionIRecommendationServiceRegisterCallbacks)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecommendationService, MethodIRecommendationServiceRegisterCallbacks)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecommendationService, MethodIRecommendationServiceRegisterCallbacks, _err)
 	}

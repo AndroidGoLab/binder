@@ -19,9 +19,7 @@ func (s *CaptureRequest) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.PhysicalCameraSettings == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.PhysicalCameraSettings)))
 		for _, _item := range s.PhysicalCameraSettings {
 			p.WriteInt32(1)
@@ -30,9 +28,7 @@ func (s *CaptureRequest) MarshalParcel(
 			}
 		}
 	}
-	if s.StreamAndWindowIds == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.StreamAndWindowIds)))
 		for _, _item := range s.StreamAndWindowIds {
 			p.WriteInt32(1)

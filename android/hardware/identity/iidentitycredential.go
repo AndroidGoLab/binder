@@ -94,7 +94,7 @@ func (p *IdentityCredentialProxy) DeleteCredential(
 	}()
 	_data.WriteInterfaceToken(DescriptorIIdentityCredential)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdentityCredential, MethodIIdentityCredentialDeleteCredential, TransactionIIdentityCredentialDeleteCredential)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIIdentityCredential, MethodIIdentityCredentialDeleteCredential, TransactionIIdentityCredentialDeleteCredential)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdentityCredential, MethodIIdentityCredentialDeleteCredential, _err)
 	}
@@ -138,7 +138,7 @@ func (p *IdentityCredentialProxy) CreateEphemeralKeyPair(
 	}()
 	_data.WriteInterfaceToken(DescriptorIIdentityCredential)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdentityCredential, MethodIIdentityCredentialCreateEphemeralKeyPair, TransactionIIdentityCredentialCreateEphemeralKeyPair)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIIdentityCredential, MethodIIdentityCredentialCreateEphemeralKeyPair, TransactionIIdentityCredentialCreateEphemeralKeyPair)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdentityCredential, MethodIIdentityCredentialCreateEphemeralKeyPair, _err)
 	}
@@ -206,7 +206,7 @@ func (p *IdentityCredentialProxy) SetReaderEphemeralPublicKey(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdentityCredential, MethodIIdentityCredentialSetReaderEphemeralPublicKey, TransactionIIdentityCredentialSetReaderEphemeralPublicKey)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIIdentityCredential, MethodIIdentityCredentialSetReaderEphemeralPublicKey, TransactionIIdentityCredentialSetReaderEphemeralPublicKey)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIdentityCredential, MethodIIdentityCredentialSetReaderEphemeralPublicKey, _err)
 	}
@@ -245,7 +245,7 @@ func (p *IdentityCredentialProxy) CreateAuthChallenge(
 	}()
 	_data.WriteInterfaceToken(DescriptorIIdentityCredential)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdentityCredential, MethodIIdentityCredentialCreateAuthChallenge, TransactionIIdentityCredentialCreateAuthChallenge)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIIdentityCredential, MethodIIdentityCredentialCreateAuthChallenge, TransactionIIdentityCredentialCreateAuthChallenge)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdentityCredential, MethodIIdentityCredentialCreateAuthChallenge, _err)
 	}
@@ -399,7 +399,7 @@ func (p *IdentityCredentialProxy) StartRetrieval(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdentityCredential, MethodIIdentityCredentialStartRetrieval, TransactionIIdentityCredentialStartRetrieval)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIIdentityCredential, MethodIIdentityCredentialStartRetrieval, TransactionIIdentityCredentialStartRetrieval)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIdentityCredential, MethodIIdentityCredentialStartRetrieval, _err)
 	}
@@ -479,7 +479,7 @@ func (p *IdentityCredentialProxy) StartRetrieveEntryValue(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdentityCredential, MethodIIdentityCredentialStartRetrieveEntryValue, TransactionIIdentityCredentialStartRetrieveEntryValue)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIIdentityCredential, MethodIIdentityCredentialStartRetrieveEntryValue, TransactionIIdentityCredentialStartRetrieveEntryValue)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIdentityCredential, MethodIIdentityCredentialStartRetrieveEntryValue, _err)
 	}
@@ -542,7 +542,7 @@ func (p *IdentityCredentialProxy) RetrieveEntryValue(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdentityCredential, MethodIIdentityCredentialRetrieveEntryValue, TransactionIIdentityCredentialRetrieveEntryValue)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIIdentityCredential, MethodIIdentityCredentialRetrieveEntryValue, TransactionIIdentityCredentialRetrieveEntryValue)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdentityCredential, MethodIIdentityCredentialRetrieveEntryValue, _err)
 	}
@@ -593,10 +593,33 @@ func (p *IdentityCredentialProxy) FinishRetrieval(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIdentityCredential)
-	_data.WriteInt32(int32(len((*mac))))
-	_data.WriteInt32(int32(len((*deviceNameSpaces))))
+	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIdentityCredential, MethodIIdentityCredentialFinishRetrieval)
+	_compiledDescs := []string{
+		"[B",
+		"[B",
+	}
+	_sent0 := true
+	_sent1 := true
+	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+		_data.WriteInt32(int32(len((*mac))))
+		_data.WriteInt32(int32(len((*deviceNameSpaces))))
+	} else {
+		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent0 = false
+		_sent1 = false
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 0:
+				_sent0 = true
+				_data.WriteInt32(int32(len((*mac))))
+			case 1:
+				_sent1 = true
+				_data.WriteInt32(int32(len((*deviceNameSpaces))))
+			}
+		}
+	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdentityCredential, MethodIIdentityCredentialFinishRetrieval, TransactionIIdentityCredentialFinishRetrieval)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIIdentityCredential, MethodIIdentityCredentialFinishRetrieval, TransactionIIdentityCredentialFinishRetrieval)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIdentityCredential, MethodIIdentityCredentialFinishRetrieval, _err)
 	}
@@ -620,13 +643,17 @@ func (p *IdentityCredentialProxy) FinishRetrieval(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	(*mac), _err = _reply.ReadByteArray()
-	if _err != nil {
-		return _err
+	if _sent0 {
+		(*mac), _err = _reply.ReadByteArray()
+		if _err != nil {
+			return _err
+		}
 	}
-	(*deviceNameSpaces), _err = _reply.ReadByteArray()
-	if _err != nil {
-		return _err
+	if _sent1 {
+		(*deviceNameSpaces), _err = _reply.ReadByteArray()
+		if _err != nil {
+			return _err
+		}
 	}
 
 	return nil
@@ -646,9 +673,26 @@ func (p *IdentityCredentialProxy) GenerateSigningKeyPair(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIdentityCredential)
-	_data.WriteInt32(int32(len((*signingKeyBlob))))
+	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIdentityCredential, MethodIIdentityCredentialGenerateSigningKeyPair)
+	_compiledDescs := []string{
+		"[B",
+	}
+	_sent0 := true
+	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+		_data.WriteInt32(int32(len((*signingKeyBlob))))
+	} else {
+		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent0 = false
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 0:
+				_sent0 = true
+				_data.WriteInt32(int32(len((*signingKeyBlob))))
+			}
+		}
+	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdentityCredential, MethodIIdentityCredentialGenerateSigningKeyPair, TransactionIIdentityCredentialGenerateSigningKeyPair)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIIdentityCredential, MethodIIdentityCredentialGenerateSigningKeyPair, TransactionIIdentityCredentialGenerateSigningKeyPair)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdentityCredential, MethodIIdentityCredentialGenerateSigningKeyPair, _err)
 	}
@@ -682,9 +726,11 @@ func (p *IdentityCredentialProxy) GenerateSigningKeyPair(
 			return _result, _err
 		}
 	}
-	(*signingKeyBlob), _err = _reply.ReadByteArray()
-	if _err != nil {
-		return _result, _err
+	if _sent0 {
+		(*signingKeyBlob), _err = _reply.ReadByteArray()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 
 	return _result, nil
@@ -733,7 +779,7 @@ func (p *IdentityCredentialProxy) SetRequestedNamespaces(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdentityCredential, MethodIIdentityCredentialSetRequestedNamespaces, TransactionIIdentityCredentialSetRequestedNamespaces)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIIdentityCredential, MethodIIdentityCredentialSetRequestedNamespaces, TransactionIIdentityCredentialSetRequestedNamespaces)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIdentityCredential, MethodIIdentityCredentialSetRequestedNamespaces, _err)
 	}
@@ -794,7 +840,7 @@ func (p *IdentityCredentialProxy) SetVerificationToken(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdentityCredential, MethodIIdentityCredentialSetVerificationToken, TransactionIIdentityCredentialSetVerificationToken)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIIdentityCredential, MethodIIdentityCredentialSetVerificationToken, TransactionIIdentityCredentialSetVerificationToken)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIdentityCredential, MethodIIdentityCredentialSetVerificationToken, _err)
 	}
@@ -857,7 +903,7 @@ func (p *IdentityCredentialProxy) DeleteCredentialWithChallenge(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdentityCredential, MethodIIdentityCredentialDeleteCredentialWithChallenge, TransactionIIdentityCredentialDeleteCredentialWithChallenge)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIIdentityCredential, MethodIIdentityCredentialDeleteCredentialWithChallenge, TransactionIIdentityCredentialDeleteCredentialWithChallenge)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdentityCredential, MethodIIdentityCredentialDeleteCredentialWithChallenge, _err)
 	}
@@ -925,7 +971,7 @@ func (p *IdentityCredentialProxy) ProveOwnership(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdentityCredential, MethodIIdentityCredentialProveOwnership, TransactionIIdentityCredentialProveOwnership)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIIdentityCredential, MethodIIdentityCredentialProveOwnership, TransactionIIdentityCredentialProveOwnership)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdentityCredential, MethodIIdentityCredentialProveOwnership, _err)
 	}
@@ -973,7 +1019,7 @@ func (p *IdentityCredentialProxy) UpdateCredential(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIIdentityCredential)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdentityCredential, MethodIIdentityCredentialUpdateCredential, TransactionIIdentityCredentialUpdateCredential)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIIdentityCredential, MethodIIdentityCredentialUpdateCredential, TransactionIIdentityCredentialUpdateCredential)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdentityCredential, MethodIIdentityCredentialUpdateCredential, _err)
 	}
@@ -1036,11 +1082,40 @@ func (p *IdentityCredentialProxy) FinishRetrievalWithSignature(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIdentityCredential)
-	_data.WriteInt32(int32(len((*mac))))
-	_data.WriteInt32(int32(len((*deviceNameSpaces))))
-	_data.WriteInt32(int32(len((*ecdsaSignature))))
+	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIdentityCredential, MethodIIdentityCredentialFinishRetrievalWithSignature)
+	_compiledDescs := []string{
+		"[B",
+		"[B",
+		"[B",
+	}
+	_sent0 := true
+	_sent1 := true
+	_sent2 := true
+	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+		_data.WriteInt32(int32(len((*mac))))
+		_data.WriteInt32(int32(len((*deviceNameSpaces))))
+		_data.WriteInt32(int32(len((*ecdsaSignature))))
+	} else {
+		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent0 = false
+		_sent1 = false
+		_sent2 = false
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 0:
+				_sent0 = true
+				_data.WriteInt32(int32(len((*mac))))
+			case 1:
+				_sent1 = true
+				_data.WriteInt32(int32(len((*deviceNameSpaces))))
+			case 2:
+				_sent2 = true
+				_data.WriteInt32(int32(len((*ecdsaSignature))))
+			}
+		}
+	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIdentityCredential, MethodIIdentityCredentialFinishRetrievalWithSignature, TransactionIIdentityCredentialFinishRetrievalWithSignature)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIIdentityCredential, MethodIIdentityCredentialFinishRetrievalWithSignature, TransactionIIdentityCredentialFinishRetrievalWithSignature)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIdentityCredential, MethodIIdentityCredentialFinishRetrievalWithSignature, _err)
 	}
@@ -1064,17 +1139,23 @@ func (p *IdentityCredentialProxy) FinishRetrievalWithSignature(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	(*mac), _err = _reply.ReadByteArray()
-	if _err != nil {
-		return _err
+	if _sent0 {
+		(*mac), _err = _reply.ReadByteArray()
+		if _err != nil {
+			return _err
+		}
 	}
-	(*deviceNameSpaces), _err = _reply.ReadByteArray()
-	if _err != nil {
-		return _err
+	if _sent1 {
+		(*deviceNameSpaces), _err = _reply.ReadByteArray()
+		if _err != nil {
+			return _err
+		}
 	}
-	(*ecdsaSignature), _err = _reply.ReadByteArray()
-	if _err != nil {
-		return _err
+	if _sent2 {
+		(*ecdsaSignature), _err = _reply.ReadByteArray()
+		if _err != nil {
+			return _err
+		}
 	}
 
 	return nil
@@ -1111,7 +1192,11 @@ func (s *IdentityCredentialStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionIIdentityCredentialCreateEphemeralKeyPair:
 		_result, _err := s.Impl.CreateEphemeralKeyPair(ctx)
@@ -1121,7 +1206,11 @@ func (s *IdentityCredentialStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionIIdentityCredentialSetReaderEphemeralPublicKey:
 		var _arg_publicKey []byte
@@ -1302,7 +1391,11 @@ func (s *IdentityCredentialStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionIIdentityCredentialFinishRetrieval:
 		var _arg_mac []byte
@@ -1338,8 +1431,16 @@ func (s *IdentityCredentialStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_arg_mac)
-		_reply.WriteByteArray(_arg_deviceNameSpaces)
+		if _arg_mac == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_arg_mac)
+		}
+		if _arg_deviceNameSpaces == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_arg_deviceNameSpaces)
+		}
 		return _reply, nil
 	case TransactionIIdentityCredentialGenerateSigningKeyPair:
 		var _arg_signingKeyBlob []byte
@@ -1366,7 +1467,11 @@ func (s *IdentityCredentialStub) OnTransaction(
 		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
-		_reply.WriteByteArray(_arg_signingKeyBlob)
+		if _arg_signingKeyBlob == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_arg_signingKeyBlob)
+		}
 		return _reply, nil
 	case TransactionIIdentityCredentialSetRequestedNamespaces:
 		var _arg_requestNamespaces []RequestNamespace
@@ -1438,7 +1543,11 @@ func (s *IdentityCredentialStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionIIdentityCredentialProveOwnership:
 		var _arg_challenge []byte
@@ -1456,7 +1565,11 @@ func (s *IdentityCredentialStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionIIdentityCredentialUpdateCredential:
 		_result, _err := s.Impl.UpdateCredential(ctx)
@@ -1528,9 +1641,21 @@ func (s *IdentityCredentialStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_arg_mac)
-		_reply.WriteByteArray(_arg_deviceNameSpaces)
-		_reply.WriteByteArray(_arg_ecdsaSignature)
+		if _arg_mac == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_arg_mac)
+		}
+		if _arg_deviceNameSpaces == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_arg_deviceNameSpaces)
+		}
+		if _arg_ecdsaSignature == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_arg_ecdsaSignature)
+		}
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

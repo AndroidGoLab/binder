@@ -93,7 +93,7 @@ func (p *ConfirmationResultCallbackProxy) Result(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConfirmationResultCallback, MethodIConfirmationResultCallbackResult, TransactionIConfirmationResultCallbackResult)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIConfirmationResultCallback, MethodIConfirmationResultCallbackResult, TransactionIConfirmationResultCallbackResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConfirmationResultCallback, MethodIConfirmationResultCallbackResult, _err)
 	}

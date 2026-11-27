@@ -63,7 +63,7 @@ func (p *BluetoothChannelSoundingSessionProxy) GetVendorSpecificReplies(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothChannelSoundingSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothChannelSoundingSession, MethodIBluetoothChannelSoundingSessionGetVendorSpecificReplies, TransactionIBluetoothChannelSoundingSessionGetVendorSpecificReplies)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothChannelSoundingSession, MethodIBluetoothChannelSoundingSessionGetVendorSpecificReplies, TransactionIBluetoothChannelSoundingSessionGetVendorSpecificReplies)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothChannelSoundingSession, MethodIBluetoothChannelSoundingSessionGetVendorSpecificReplies, _err)
 	}
@@ -125,7 +125,7 @@ func (p *BluetoothChannelSoundingSessionProxy) GetSupportedResultTypes(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothChannelSoundingSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothChannelSoundingSession, MethodIBluetoothChannelSoundingSessionGetSupportedResultTypes, TransactionIBluetoothChannelSoundingSessionGetSupportedResultTypes)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothChannelSoundingSession, MethodIBluetoothChannelSoundingSessionGetSupportedResultTypes, TransactionIBluetoothChannelSoundingSessionGetSupportedResultTypes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothChannelSoundingSession, MethodIBluetoothChannelSoundingSessionGetSupportedResultTypes, _err)
 	}
@@ -183,7 +183,7 @@ func (p *BluetoothChannelSoundingSessionProxy) IsAbortedProcedureRequired(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothChannelSoundingSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothChannelSoundingSession, MethodIBluetoothChannelSoundingSessionIsAbortedProcedureRequired, TransactionIBluetoothChannelSoundingSessionIsAbortedProcedureRequired)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothChannelSoundingSession, MethodIBluetoothChannelSoundingSessionIsAbortedProcedureRequired, TransactionIBluetoothChannelSoundingSessionIsAbortedProcedureRequired)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothChannelSoundingSession, MethodIBluetoothChannelSoundingSessionIsAbortedProcedureRequired, _err)
 	}
@@ -249,7 +249,7 @@ func (p *BluetoothChannelSoundingSessionProxy) WriteRawData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothChannelSoundingSession, MethodIBluetoothChannelSoundingSessionWriteRawData, TransactionIBluetoothChannelSoundingSessionWriteRawData)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothChannelSoundingSession, MethodIBluetoothChannelSoundingSessionWriteRawData, TransactionIBluetoothChannelSoundingSessionWriteRawData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothChannelSoundingSession, MethodIBluetoothChannelSoundingSessionWriteRawData, _err)
 	}
@@ -304,7 +304,7 @@ func (p *BluetoothChannelSoundingSessionProxy) Close(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothChannelSoundingSession, MethodIBluetoothChannelSoundingSessionClose, TransactionIBluetoothChannelSoundingSessionClose)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothChannelSoundingSession, MethodIBluetoothChannelSoundingSessionClose, TransactionIBluetoothChannelSoundingSessionClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothChannelSoundingSession, MethodIBluetoothChannelSoundingSessionClose, _err)
 	}
@@ -363,9 +363,7 @@ func (s *BluetoothChannelSoundingSessionStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -383,9 +381,7 @@ func (s *BluetoothChannelSoundingSessionStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(int32(_item))

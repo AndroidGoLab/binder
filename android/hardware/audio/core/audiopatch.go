@@ -23,26 +23,20 @@ func (s *AudioPatch) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.Id)
-	if s.SourcePortConfigIds == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.SourcePortConfigIds)))
 		for _, _item := range s.SourcePortConfigIds {
 			p.WriteInt32(_item)
 		}
 	}
-	if s.SinkPortConfigIds == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.SinkPortConfigIds)))
 		for _, _item := range s.SinkPortConfigIds {
 			p.WriteInt32(_item)
 		}
 	}
 	p.WriteInt32(s.MinimumStreamBufferSizeFrames)
-	if s.LatenciesMs == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.LatenciesMs)))
 		for _, _item := range s.LatenciesMs {
 			p.WriteInt32(_item)

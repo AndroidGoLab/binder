@@ -112,7 +112,7 @@ func (p *SoundTriggerServiceProxy) AttachAsOriginator(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerService, MethodISoundTriggerServiceAttachAsOriginator, TransactionISoundTriggerServiceAttachAsOriginator)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerService, MethodISoundTriggerServiceAttachAsOriginator)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerService, MethodISoundTriggerServiceAttachAsOriginator, _err)
 	}
@@ -221,7 +221,7 @@ func (p *SoundTriggerServiceProxy) AttachAsMiddleman(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerService, MethodISoundTriggerServiceAttachAsMiddleman, TransactionISoundTriggerServiceAttachAsMiddleman)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerService, MethodISoundTriggerServiceAttachAsMiddleman)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerService, MethodISoundTriggerServiceAttachAsMiddleman, _err)
 	}
@@ -295,7 +295,7 @@ func (p *SoundTriggerServiceProxy) ListModuleProperties(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerService, MethodISoundTriggerServiceListModuleProperties, TransactionISoundTriggerServiceListModuleProperties)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerService, MethodISoundTriggerServiceListModuleProperties)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerService, MethodISoundTriggerServiceListModuleProperties, _err)
 	}
@@ -381,7 +381,7 @@ func (p *SoundTriggerServiceProxy) AttachInjection(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerService, MethodISoundTriggerServiceAttachInjection, TransactionISoundTriggerServiceAttachInjection)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerService, MethodISoundTriggerServiceAttachInjection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerService, MethodISoundTriggerServiceAttachInjection, _err)
 	}
@@ -441,7 +441,7 @@ func (p *SoundTriggerServiceProxy) SetInPhoneCallState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerService, MethodISoundTriggerServiceSetInPhoneCallState, TransactionISoundTriggerServiceSetInPhoneCallState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerService, MethodISoundTriggerServiceSetInPhoneCallState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerService, MethodISoundTriggerServiceSetInPhoneCallState, _err)
 	}

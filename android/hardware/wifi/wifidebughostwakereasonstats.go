@@ -26,18 +26,14 @@ func (s *WifiDebugHostWakeReasonStats) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.TotalCmdEventWakeCnt)
-	if s.CmdEventWakeCntPerType == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.CmdEventWakeCntPerType)))
 		for _, _item := range s.CmdEventWakeCntPerType {
 			p.WriteInt32(_item)
 		}
 	}
 	p.WriteInt32(s.TotalDriverFwLocalWakeCnt)
-	if s.DriverFwLocalWakeCntPerType == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.DriverFwLocalWakeCntPerType)))
 		for _, _item := range s.DriverFwLocalWakeCntPerType {
 			p.WriteInt32(_item)

@@ -20,9 +20,7 @@ func (s *AfcChannelAllowance) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.AvailableAfcFrequencyInfos == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.AvailableAfcFrequencyInfos)))
 		for _, _item := range s.AvailableAfcFrequencyInfos {
 			p.WriteInt32(1)
@@ -31,9 +29,7 @@ func (s *AfcChannelAllowance) MarshalParcel(
 			}
 		}
 	}
-	if s.AvailableAfcChannelInfos == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.AvailableAfcChannelInfos)))
 		for _, _item := range s.AvailableAfcChannelInfos {
 			p.WriteInt32(1)

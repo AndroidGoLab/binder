@@ -206,7 +206,7 @@ func (p *RadioNetworkResponseProxy) AcknowledgeRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseAcknowledgeRequest, TransactionIRadioNetworkResponseAcknowledgeRequest)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseAcknowledgeRequest, TransactionIRadioNetworkResponseAcknowledgeRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseAcknowledgeRequest, _err)
 	}
@@ -261,7 +261,7 @@ func (p *RadioNetworkResponseProxy) GetAllowedNetworkTypesBitmapResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseGetAllowedNetworkTypesBitmapResponse, TransactionIRadioNetworkResponseGetAllowedNetworkTypesBitmapResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseGetAllowedNetworkTypesBitmapResponse, TransactionIRadioNetworkResponseGetAllowedNetworkTypesBitmapResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseGetAllowedNetworkTypesBitmapResponse, _err)
 	}
@@ -326,7 +326,7 @@ func (p *RadioNetworkResponseProxy) GetAvailableBandModesResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseGetAvailableBandModesResponse, TransactionIRadioNetworkResponseGetAvailableBandModesResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseGetAvailableBandModesResponse, TransactionIRadioNetworkResponseGetAvailableBandModesResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseGetAvailableBandModesResponse, _err)
 	}
@@ -397,7 +397,7 @@ func (p *RadioNetworkResponseProxy) GetAvailableNetworksResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseGetAvailableNetworksResponse, TransactionIRadioNetworkResponseGetAvailableNetworksResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseGetAvailableNetworksResponse, TransactionIRadioNetworkResponseGetAvailableNetworksResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseGetAvailableNetworksResponse, _err)
 	}
@@ -479,7 +479,7 @@ func (p *RadioNetworkResponseProxy) GetBarringInfoResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseGetBarringInfoResponse, TransactionIRadioNetworkResponseGetBarringInfoResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseGetBarringInfoResponse, TransactionIRadioNetworkResponseGetBarringInfoResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseGetBarringInfoResponse, _err)
 	}
@@ -534,7 +534,7 @@ func (p *RadioNetworkResponseProxy) GetCdmaRoamingPreferenceResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseGetCdmaRoamingPreferenceResponse, TransactionIRadioNetworkResponseGetCdmaRoamingPreferenceResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseGetCdmaRoamingPreferenceResponse, TransactionIRadioNetworkResponseGetCdmaRoamingPreferenceResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseGetCdmaRoamingPreferenceResponse, _err)
 	}
@@ -605,7 +605,7 @@ func (p *RadioNetworkResponseProxy) GetCellInfoListResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseGetCellInfoListResponse, TransactionIRadioNetworkResponseGetCellInfoListResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseGetCellInfoListResponse, TransactionIRadioNetworkResponseGetCellInfoListResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseGetCellInfoListResponse, _err)
 	}
@@ -666,7 +666,7 @@ func (p *RadioNetworkResponseProxy) GetDataRegistrationStateResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseGetDataRegistrationStateResponse, TransactionIRadioNetworkResponseGetDataRegistrationStateResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseGetDataRegistrationStateResponse, TransactionIRadioNetworkResponseGetDataRegistrationStateResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseGetDataRegistrationStateResponse, _err)
 	}
@@ -726,7 +726,7 @@ func (p *RadioNetworkResponseProxy) GetImsRegistrationStateResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseGetImsRegistrationStateResponse, TransactionIRadioNetworkResponseGetImsRegistrationStateResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseGetImsRegistrationStateResponse, TransactionIRadioNetworkResponseGetImsRegistrationStateResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseGetImsRegistrationStateResponse, _err)
 	}
@@ -781,7 +781,7 @@ func (p *RadioNetworkResponseProxy) GetNetworkSelectionModeResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseGetNetworkSelectionModeResponse, TransactionIRadioNetworkResponseGetNetworkSelectionModeResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseGetNetworkSelectionModeResponse, TransactionIRadioNetworkResponseGetNetworkSelectionModeResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseGetNetworkSelectionModeResponse, _err)
 	}
@@ -846,7 +846,7 @@ func (p *RadioNetworkResponseProxy) GetOperatorResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseGetOperatorResponse, TransactionIRadioNetworkResponseGetOperatorResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseGetOperatorResponse, TransactionIRadioNetworkResponseGetOperatorResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseGetOperatorResponse, _err)
 	}
@@ -907,7 +907,7 @@ func (p *RadioNetworkResponseProxy) GetSignalStrengthResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseGetSignalStrengthResponse, TransactionIRadioNetworkResponseGetSignalStrengthResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseGetSignalStrengthResponse, TransactionIRadioNetworkResponseGetSignalStrengthResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseGetSignalStrengthResponse, _err)
 	}
@@ -978,7 +978,7 @@ func (p *RadioNetworkResponseProxy) GetSystemSelectionChannelsResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseGetSystemSelectionChannelsResponse, TransactionIRadioNetworkResponseGetSystemSelectionChannelsResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseGetSystemSelectionChannelsResponse, TransactionIRadioNetworkResponseGetSystemSelectionChannelsResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseGetSystemSelectionChannelsResponse, _err)
 	}
@@ -1033,7 +1033,7 @@ func (p *RadioNetworkResponseProxy) GetVoiceRadioTechnologyResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseGetVoiceRadioTechnologyResponse, TransactionIRadioNetworkResponseGetVoiceRadioTechnologyResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseGetVoiceRadioTechnologyResponse, TransactionIRadioNetworkResponseGetVoiceRadioTechnologyResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseGetVoiceRadioTechnologyResponse, _err)
 	}
@@ -1094,7 +1094,7 @@ func (p *RadioNetworkResponseProxy) GetVoiceRegistrationStateResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseGetVoiceRegistrationStateResponse, TransactionIRadioNetworkResponseGetVoiceRegistrationStateResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseGetVoiceRegistrationStateResponse, TransactionIRadioNetworkResponseGetVoiceRegistrationStateResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseGetVoiceRegistrationStateResponse, _err)
 	}
@@ -1149,7 +1149,7 @@ func (p *RadioNetworkResponseProxy) IsNrDualConnectivityEnabledResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseIsNrDualConnectivityEnabledResponse, TransactionIRadioNetworkResponseIsNrDualConnectivityEnabledResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseIsNrDualConnectivityEnabledResponse, TransactionIRadioNetworkResponseIsNrDualConnectivityEnabledResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseIsNrDualConnectivityEnabledResponse, _err)
 	}
@@ -1199,7 +1199,7 @@ func (p *RadioNetworkResponseProxy) SetAllowedNetworkTypesBitmapResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetAllowedNetworkTypesBitmapResponse, TransactionIRadioNetworkResponseSetAllowedNetworkTypesBitmapResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetAllowedNetworkTypesBitmapResponse, TransactionIRadioNetworkResponseSetAllowedNetworkTypesBitmapResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetAllowedNetworkTypesBitmapResponse, _err)
 	}
@@ -1249,7 +1249,7 @@ func (p *RadioNetworkResponseProxy) SetBandModeResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetBandModeResponse, TransactionIRadioNetworkResponseSetBandModeResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetBandModeResponse, TransactionIRadioNetworkResponseSetBandModeResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetBandModeResponse, _err)
 	}
@@ -1299,7 +1299,7 @@ func (p *RadioNetworkResponseProxy) SetBarringPasswordResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetBarringPasswordResponse, TransactionIRadioNetworkResponseSetBarringPasswordResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetBarringPasswordResponse, TransactionIRadioNetworkResponseSetBarringPasswordResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetBarringPasswordResponse, _err)
 	}
@@ -1349,7 +1349,7 @@ func (p *RadioNetworkResponseProxy) SetCdmaRoamingPreferenceResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetCdmaRoamingPreferenceResponse, TransactionIRadioNetworkResponseSetCdmaRoamingPreferenceResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetCdmaRoamingPreferenceResponse, TransactionIRadioNetworkResponseSetCdmaRoamingPreferenceResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetCdmaRoamingPreferenceResponse, _err)
 	}
@@ -1399,7 +1399,7 @@ func (p *RadioNetworkResponseProxy) SetCellInfoListRateResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetCellInfoListRateResponse, TransactionIRadioNetworkResponseSetCellInfoListRateResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetCellInfoListRateResponse, TransactionIRadioNetworkResponseSetCellInfoListRateResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetCellInfoListRateResponse, _err)
 	}
@@ -1449,7 +1449,7 @@ func (p *RadioNetworkResponseProxy) SetIndicationFilterResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetIndicationFilterResponse, TransactionIRadioNetworkResponseSetIndicationFilterResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetIndicationFilterResponse, TransactionIRadioNetworkResponseSetIndicationFilterResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetIndicationFilterResponse, _err)
 	}
@@ -1499,7 +1499,7 @@ func (p *RadioNetworkResponseProxy) SetLinkCapacityReportingCriteriaResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetLinkCapacityReportingCriteriaResponse, TransactionIRadioNetworkResponseSetLinkCapacityReportingCriteriaResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetLinkCapacityReportingCriteriaResponse, TransactionIRadioNetworkResponseSetLinkCapacityReportingCriteriaResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetLinkCapacityReportingCriteriaResponse, _err)
 	}
@@ -1549,7 +1549,7 @@ func (p *RadioNetworkResponseProxy) SetLocationUpdatesResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetLocationUpdatesResponse, TransactionIRadioNetworkResponseSetLocationUpdatesResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetLocationUpdatesResponse, TransactionIRadioNetworkResponseSetLocationUpdatesResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetLocationUpdatesResponse, _err)
 	}
@@ -1599,7 +1599,7 @@ func (p *RadioNetworkResponseProxy) SetNetworkSelectionModeAutomaticResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetNetworkSelectionModeAutomaticResponse, TransactionIRadioNetworkResponseSetNetworkSelectionModeAutomaticResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetNetworkSelectionModeAutomaticResponse, TransactionIRadioNetworkResponseSetNetworkSelectionModeAutomaticResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetNetworkSelectionModeAutomaticResponse, _err)
 	}
@@ -1649,7 +1649,7 @@ func (p *RadioNetworkResponseProxy) SetNetworkSelectionModeManualResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetNetworkSelectionModeManualResponse, TransactionIRadioNetworkResponseSetNetworkSelectionModeManualResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetNetworkSelectionModeManualResponse, TransactionIRadioNetworkResponseSetNetworkSelectionModeManualResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetNetworkSelectionModeManualResponse, _err)
 	}
@@ -1699,7 +1699,7 @@ func (p *RadioNetworkResponseProxy) SetNrDualConnectivityStateResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetNrDualConnectivityStateResponse, TransactionIRadioNetworkResponseSetNrDualConnectivityStateResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetNrDualConnectivityStateResponse, TransactionIRadioNetworkResponseSetNrDualConnectivityStateResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetNrDualConnectivityStateResponse, _err)
 	}
@@ -1749,7 +1749,7 @@ func (p *RadioNetworkResponseProxy) SetSignalStrengthReportingCriteriaResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetSignalStrengthReportingCriteriaResponse, TransactionIRadioNetworkResponseSetSignalStrengthReportingCriteriaResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetSignalStrengthReportingCriteriaResponse, TransactionIRadioNetworkResponseSetSignalStrengthReportingCriteriaResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetSignalStrengthReportingCriteriaResponse, _err)
 	}
@@ -1799,7 +1799,7 @@ func (p *RadioNetworkResponseProxy) SetSuppServiceNotificationsResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetSuppServiceNotificationsResponse, TransactionIRadioNetworkResponseSetSuppServiceNotificationsResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetSuppServiceNotificationsResponse, TransactionIRadioNetworkResponseSetSuppServiceNotificationsResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetSuppServiceNotificationsResponse, _err)
 	}
@@ -1849,7 +1849,7 @@ func (p *RadioNetworkResponseProxy) SetSystemSelectionChannelsResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetSystemSelectionChannelsResponse, TransactionIRadioNetworkResponseSetSystemSelectionChannelsResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetSystemSelectionChannelsResponse, TransactionIRadioNetworkResponseSetSystemSelectionChannelsResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetSystemSelectionChannelsResponse, _err)
 	}
@@ -1899,7 +1899,7 @@ func (p *RadioNetworkResponseProxy) StartNetworkScanResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseStartNetworkScanResponse, TransactionIRadioNetworkResponseStartNetworkScanResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseStartNetworkScanResponse, TransactionIRadioNetworkResponseStartNetworkScanResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseStartNetworkScanResponse, _err)
 	}
@@ -1949,7 +1949,7 @@ func (p *RadioNetworkResponseProxy) StopNetworkScanResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseStopNetworkScanResponse, TransactionIRadioNetworkResponseStopNetworkScanResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseStopNetworkScanResponse, TransactionIRadioNetworkResponseStopNetworkScanResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseStopNetworkScanResponse, _err)
 	}
@@ -2004,7 +2004,7 @@ func (p *RadioNetworkResponseProxy) SupplyNetworkDepersonalizationResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSupplyNetworkDepersonalizationResponse, TransactionIRadioNetworkResponseSupplyNetworkDepersonalizationResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSupplyNetworkDepersonalizationResponse, TransactionIRadioNetworkResponseSupplyNetworkDepersonalizationResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSupplyNetworkDepersonalizationResponse, _err)
 	}
@@ -2054,7 +2054,7 @@ func (p *RadioNetworkResponseProxy) SetUsageSettingResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetUsageSettingResponse, TransactionIRadioNetworkResponseSetUsageSettingResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetUsageSettingResponse, TransactionIRadioNetworkResponseSetUsageSettingResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetUsageSettingResponse, _err)
 	}
@@ -2109,7 +2109,7 @@ func (p *RadioNetworkResponseProxy) GetUsageSettingResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseGetUsageSettingResponse, TransactionIRadioNetworkResponseGetUsageSettingResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseGetUsageSettingResponse, TransactionIRadioNetworkResponseGetUsageSettingResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseGetUsageSettingResponse, _err)
 	}
@@ -2170,7 +2170,7 @@ func (p *RadioNetworkResponseProxy) SetEmergencyModeResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetEmergencyModeResponse, TransactionIRadioNetworkResponseSetEmergencyModeResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetEmergencyModeResponse, TransactionIRadioNetworkResponseSetEmergencyModeResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetEmergencyModeResponse, _err)
 	}
@@ -2220,7 +2220,7 @@ func (p *RadioNetworkResponseProxy) TriggerEmergencyNetworkScanResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseTriggerEmergencyNetworkScanResponse, TransactionIRadioNetworkResponseTriggerEmergencyNetworkScanResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseTriggerEmergencyNetworkScanResponse, TransactionIRadioNetworkResponseTriggerEmergencyNetworkScanResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseTriggerEmergencyNetworkScanResponse, _err)
 	}
@@ -2270,7 +2270,7 @@ func (p *RadioNetworkResponseProxy) ExitEmergencyModeResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseExitEmergencyModeResponse, TransactionIRadioNetworkResponseExitEmergencyModeResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseExitEmergencyModeResponse, TransactionIRadioNetworkResponseExitEmergencyModeResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseExitEmergencyModeResponse, _err)
 	}
@@ -2320,7 +2320,7 @@ func (p *RadioNetworkResponseProxy) CancelEmergencyNetworkScanResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseCancelEmergencyNetworkScanResponse, TransactionIRadioNetworkResponseCancelEmergencyNetworkScanResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseCancelEmergencyNetworkScanResponse, TransactionIRadioNetworkResponseCancelEmergencyNetworkScanResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseCancelEmergencyNetworkScanResponse, _err)
 	}
@@ -2370,7 +2370,7 @@ func (p *RadioNetworkResponseProxy) SetNullCipherAndIntegrityEnabledResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetNullCipherAndIntegrityEnabledResponse, TransactionIRadioNetworkResponseSetNullCipherAndIntegrityEnabledResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetNullCipherAndIntegrityEnabledResponse, TransactionIRadioNetworkResponseSetNullCipherAndIntegrityEnabledResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetNullCipherAndIntegrityEnabledResponse, _err)
 	}
@@ -2425,7 +2425,7 @@ func (p *RadioNetworkResponseProxy) IsNullCipherAndIntegrityEnabledResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseIsNullCipherAndIntegrityEnabledResponse, TransactionIRadioNetworkResponseIsNullCipherAndIntegrityEnabledResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseIsNullCipherAndIntegrityEnabledResponse, TransactionIRadioNetworkResponseIsNullCipherAndIntegrityEnabledResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseIsNullCipherAndIntegrityEnabledResponse, _err)
 	}
@@ -2480,7 +2480,7 @@ func (p *RadioNetworkResponseProxy) IsN1ModeEnabledResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseIsN1ModeEnabledResponse, TransactionIRadioNetworkResponseIsN1ModeEnabledResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseIsN1ModeEnabledResponse, TransactionIRadioNetworkResponseIsN1ModeEnabledResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseIsN1ModeEnabledResponse, _err)
 	}
@@ -2530,7 +2530,7 @@ func (p *RadioNetworkResponseProxy) SetN1ModeEnabledResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetN1ModeEnabledResponse, TransactionIRadioNetworkResponseSetN1ModeEnabledResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetN1ModeEnabledResponse, TransactionIRadioNetworkResponseSetN1ModeEnabledResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetN1ModeEnabledResponse, _err)
 	}
@@ -2585,7 +2585,7 @@ func (p *RadioNetworkResponseProxy) IsCellularIdentifierTransparencyEnabledRespo
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseIsCellularIdentifierTransparencyEnabledResponse, TransactionIRadioNetworkResponseIsCellularIdentifierTransparencyEnabledResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseIsCellularIdentifierTransparencyEnabledResponse, TransactionIRadioNetworkResponseIsCellularIdentifierTransparencyEnabledResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseIsCellularIdentifierTransparencyEnabledResponse, _err)
 	}
@@ -2635,7 +2635,7 @@ func (p *RadioNetworkResponseProxy) SetCellularIdentifierTransparencyEnabledResp
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetCellularIdentifierTransparencyEnabledResponse, TransactionIRadioNetworkResponseSetCellularIdentifierTransparencyEnabledResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetCellularIdentifierTransparencyEnabledResponse, TransactionIRadioNetworkResponseSetCellularIdentifierTransparencyEnabledResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetCellularIdentifierTransparencyEnabledResponse, _err)
 	}
@@ -2685,7 +2685,7 @@ func (p *RadioNetworkResponseProxy) SetSecurityAlgorithmsUpdatedEnabledResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetSecurityAlgorithmsUpdatedEnabledResponse, TransactionIRadioNetworkResponseSetSecurityAlgorithmsUpdatedEnabledResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetSecurityAlgorithmsUpdatedEnabledResponse, TransactionIRadioNetworkResponseSetSecurityAlgorithmsUpdatedEnabledResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseSetSecurityAlgorithmsUpdatedEnabledResponse, _err)
 	}
@@ -2740,7 +2740,7 @@ func (p *RadioNetworkResponseProxy) IsSecurityAlgorithmsUpdatedEnabledResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseIsSecurityAlgorithmsUpdatedEnabledResponse, TransactionIRadioNetworkResponseIsSecurityAlgorithmsUpdatedEnabledResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseIsSecurityAlgorithmsUpdatedEnabledResponse, TransactionIRadioNetworkResponseIsSecurityAlgorithmsUpdatedEnabledResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioNetworkResponse, MethodIRadioNetworkResponseIsSecurityAlgorithmsUpdatedEnabledResponse, _err)
 	}

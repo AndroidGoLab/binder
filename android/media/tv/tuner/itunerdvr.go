@@ -77,7 +77,7 @@ func (p *TunerDvrProxy) GetQueueDesc(
 	}()
 	_data.WriteInterfaceToken(DescriptorITunerDvr)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerDvr, MethodITunerDvrGetQueueDesc, TransactionITunerDvrGetQueueDesc)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerDvr, MethodITunerDvrGetQueueDesc)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITunerDvr, MethodITunerDvrGetQueueDesc, _err)
 	}
@@ -148,7 +148,7 @@ func (p *TunerDvrProxy) Configure(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerDvr, MethodITunerDvrConfigure, TransactionITunerDvrConfigure)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerDvr, MethodITunerDvrConfigure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerDvr, MethodITunerDvrConfigure, _err)
 	}
@@ -211,7 +211,7 @@ func (p *TunerDvrProxy) AttachFilter(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerDvr, MethodITunerDvrAttachFilter, TransactionITunerDvrAttachFilter)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerDvr, MethodITunerDvrAttachFilter)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerDvr, MethodITunerDvrAttachFilter, _err)
 	}
@@ -279,7 +279,7 @@ func (p *TunerDvrProxy) DetachFilter(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerDvr, MethodITunerDvrDetachFilter, TransactionITunerDvrDetachFilter)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerDvr, MethodITunerDvrDetachFilter)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerDvr, MethodITunerDvrDetachFilter, _err)
 	}
@@ -323,7 +323,7 @@ func (p *TunerDvrProxy) Start(
 	}()
 	_data.WriteInterfaceToken(DescriptorITunerDvr)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerDvr, MethodITunerDvrStart, TransactionITunerDvrStart)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerDvr, MethodITunerDvrStart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerDvr, MethodITunerDvrStart, _err)
 	}
@@ -362,7 +362,7 @@ func (p *TunerDvrProxy) Stop(
 	}()
 	_data.WriteInterfaceToken(DescriptorITunerDvr)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerDvr, MethodITunerDvrStop, TransactionITunerDvrStop)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerDvr, MethodITunerDvrStop)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerDvr, MethodITunerDvrStop, _err)
 	}
@@ -401,7 +401,7 @@ func (p *TunerDvrProxy) Flush(
 	}()
 	_data.WriteInterfaceToken(DescriptorITunerDvr)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerDvr, MethodITunerDvrFlush, TransactionITunerDvrFlush)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerDvr, MethodITunerDvrFlush)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerDvr, MethodITunerDvrFlush, _err)
 	}
@@ -440,7 +440,7 @@ func (p *TunerDvrProxy) Close(
 	}()
 	_data.WriteInterfaceToken(DescriptorITunerDvr)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerDvr, MethodITunerDvrClose, TransactionITunerDvrClose)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerDvr, MethodITunerDvrClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerDvr, MethodITunerDvrClose, _err)
 	}
@@ -495,7 +495,7 @@ func (p *TunerDvrProxy) SetStatusCheckIntervalHint(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerDvr, MethodITunerDvrSetStatusCheckIntervalHint, TransactionITunerDvrSetStatusCheckIntervalHint)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerDvr, MethodITunerDvrSetStatusCheckIntervalHint)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerDvr, MethodITunerDvrSetStatusCheckIntervalHint, _err)
 	}

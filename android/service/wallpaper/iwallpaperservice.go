@@ -141,7 +141,7 @@ func (p *WallpaperServiceProxy) Attach(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperService, MethodIWallpaperServiceAttach, TransactionIWallpaperServiceAttach)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperService, MethodIWallpaperServiceAttach)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperService, MethodIWallpaperServiceAttach, _err)
 	}
@@ -193,7 +193,7 @@ func (p *WallpaperServiceProxy) Detach(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperService, MethodIWallpaperServiceDetach, TransactionIWallpaperServiceDetach)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperService, MethodIWallpaperServiceDetach)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperService, MethodIWallpaperServiceDetach, _err)
 	}

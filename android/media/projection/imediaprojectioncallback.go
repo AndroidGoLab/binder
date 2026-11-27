@@ -57,7 +57,7 @@ func (p *MediaProjectionCallbackProxy) OnStop(
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaProjectionCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjectionCallback, MethodIMediaProjectionCallbackOnStop, TransactionIMediaProjectionCallbackOnStop)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjectionCallback, MethodIMediaProjectionCallbackOnStop)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjectionCallback, MethodIMediaProjectionCallbackOnStop, _err)
 	}
@@ -106,7 +106,7 @@ func (p *MediaProjectionCallbackProxy) OnCapturedContentResize(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjectionCallback, MethodIMediaProjectionCallbackOnCapturedContentResize, TransactionIMediaProjectionCallbackOnCapturedContentResize)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjectionCallback, MethodIMediaProjectionCallbackOnCapturedContentResize)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjectionCallback, MethodIMediaProjectionCallbackOnCapturedContentResize, _err)
 	}
@@ -150,7 +150,7 @@ func (p *MediaProjectionCallbackProxy) OnCapturedContentVisibilityChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjectionCallback, MethodIMediaProjectionCallbackOnCapturedContentVisibilityChanged, TransactionIMediaProjectionCallbackOnCapturedContentVisibilityChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjectionCallback, MethodIMediaProjectionCallbackOnCapturedContentVisibilityChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjectionCallback, MethodIMediaProjectionCallbackOnCapturedContentVisibilityChanged, _err)
 	}

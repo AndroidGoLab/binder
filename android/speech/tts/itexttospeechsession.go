@@ -51,7 +51,7 @@ func (p *TextToSpeechSessionProxy) Disconnect(
 	}()
 	_data.WriteInterfaceToken(DescriptorITextToSpeechSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextToSpeechSession, MethodITextToSpeechSessionDisconnect, TransactionITextToSpeechSessionDisconnect)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechSession, MethodITextToSpeechSessionDisconnect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechSession, MethodITextToSpeechSessionDisconnect, _err)
 	}

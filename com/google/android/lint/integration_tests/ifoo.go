@@ -51,7 +51,7 @@ func (p *FooProxy) Method(
 	}()
 	_data.WriteInterfaceToken(DescriptorIFoo)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFoo, MethodIFooMethod, TransactionIFooMethod)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFoo, MethodIFooMethod)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFoo, MethodIFooMethod, _err)
 	}

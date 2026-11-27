@@ -34,9 +34,7 @@ func (s *EmergencyNumber) MarshalParcel(
 	p.WriteString16(s.Mcc)
 	p.WriteString16(s.Mnc)
 	p.WriteInt32(s.Categories)
-	if s.Urns == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Urns)))
 		for _, _item := range s.Urns {
 			p.WriteString16(_item)

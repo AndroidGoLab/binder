@@ -94,7 +94,7 @@ func (p *ObbBackupServiceProxy) BackupObbs(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIObbBackupService, MethodIObbBackupServiceBackupObbs, TransactionIObbBackupServiceBackupObbs)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIObbBackupService, MethodIObbBackupServiceBackupObbs)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIObbBackupService, MethodIObbBackupServiceBackupObbs, _err)
 	}
@@ -186,7 +186,7 @@ func (p *ObbBackupServiceProxy) RestoreObbFile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIObbBackupService, MethodIObbBackupServiceRestoreObbFile, TransactionIObbBackupServiceRestoreObbFile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIObbBackupService, MethodIObbBackupServiceRestoreObbFile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIObbBackupService, MethodIObbBackupServiceRestoreObbFile, _err)
 	}

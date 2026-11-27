@@ -90,7 +90,7 @@ func (p *ProtectedProxy) ProtectedByInternet(
 	}()
 	_data.WriteInterfaceToken(DescriptorIProtected)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProtected, MethodIProtectedProtectedByInternet, TransactionIProtectedProtectedByInternet)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProtected, MethodIProtectedProtectedByInternet)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProtected, MethodIProtectedProtectedByInternet, _err)
 	}
@@ -129,7 +129,7 @@ func (p *ProtectedProxy) ProtectedByVibrate(
 	}()
 	_data.WriteInterfaceToken(DescriptorIProtected)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProtected, MethodIProtectedProtectedByVibrate, TransactionIProtectedProtectedByVibrate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProtected, MethodIProtectedProtectedByVibrate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProtected, MethodIProtectedProtectedByVibrate, _err)
 	}
@@ -168,7 +168,7 @@ func (p *ProtectedProxy) ProtectedByInternetAndVibrateImplicitly(
 	}()
 	_data.WriteInterfaceToken(DescriptorIProtected)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProtected, MethodIProtectedProtectedByInternetAndVibrateImplicitly, TransactionIProtectedProtectedByInternetAndVibrateImplicitly)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProtected, MethodIProtectedProtectedByInternetAndVibrateImplicitly)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProtected, MethodIProtectedProtectedByInternetAndVibrateImplicitly, _err)
 	}
@@ -207,7 +207,7 @@ func (p *ProtectedProxy) ProtectedByInternetAndAccessNetworkStateImplicitly(
 	}()
 	_data.WriteInterfaceToken(DescriptorIProtected)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProtected, MethodIProtectedProtectedByInternetAndAccessNetworkStateImplicitly, TransactionIProtectedProtectedByInternetAndAccessNetworkStateImplicitly)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProtected, MethodIProtectedProtectedByInternetAndAccessNetworkStateImplicitly)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProtected, MethodIProtectedProtectedByInternetAndAccessNetworkStateImplicitly, _err)
 	}
@@ -246,7 +246,7 @@ func (p *ProtectedProxy) ProtectedByInternetAndReadSyncSettingsImplicitly(
 	}()
 	_data.WriteInterfaceToken(DescriptorIProtected)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProtected, MethodIProtectedProtectedByInternetAndReadSyncSettingsImplicitly, TransactionIProtectedProtectedByInternetAndReadSyncSettingsImplicitly)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProtected, MethodIProtectedProtectedByInternetAndReadSyncSettingsImplicitly)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProtected, MethodIProtectedProtectedByInternetAndReadSyncSettingsImplicitly, _err)
 	}
@@ -285,7 +285,7 @@ func (p *ProtectedProxy) ProtectedByTurnScreenOn(
 	}()
 	_data.WriteInterfaceToken(DescriptorIProtected)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProtected, MethodIProtectedProtectedByTurnScreenOn, TransactionIProtectedProtectedByTurnScreenOn)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProtected, MethodIProtectedProtectedByTurnScreenOn)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProtected, MethodIProtectedProtectedByTurnScreenOn, _err)
 	}
@@ -324,7 +324,7 @@ func (p *ProtectedProxy) ProtectedByReadContacts(
 	}()
 	_data.WriteInterfaceToken(DescriptorIProtected)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProtected, MethodIProtectedProtectedByReadContacts, TransactionIProtectedProtectedByReadContacts)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProtected, MethodIProtectedProtectedByReadContacts)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProtected, MethodIProtectedProtectedByReadContacts, _err)
 	}
@@ -363,7 +363,7 @@ func (p *ProtectedProxy) ProtectedByReadCalendar(
 	}()
 	_data.WriteInterfaceToken(DescriptorIProtected)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProtected, MethodIProtectedProtectedByReadCalendar, TransactionIProtectedProtectedByReadCalendar)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProtected, MethodIProtectedProtectedByReadCalendar)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProtected, MethodIProtectedProtectedByReadCalendar, _err)
 	}
@@ -402,7 +402,7 @@ func (p *ProtectedProxy) ProtectedByInternetAndVibrate(
 	}()
 	_data.WriteInterfaceToken(DescriptorIProtected)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProtected, MethodIProtectedProtectedByInternetAndVibrate, TransactionIProtectedProtectedByInternetAndVibrate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProtected, MethodIProtectedProtectedByInternetAndVibrate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProtected, MethodIProtectedProtectedByInternetAndVibrate, _err)
 	}
@@ -441,7 +441,7 @@ func (p *ProtectedProxy) ProtectedByInternetAndReadSyncSettings(
 	}()
 	_data.WriteInterfaceToken(DescriptorIProtected)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProtected, MethodIProtectedProtectedByInternetAndReadSyncSettings, TransactionIProtectedProtectedByInternetAndReadSyncSettings)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProtected, MethodIProtectedProtectedByInternetAndReadSyncSettings)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProtected, MethodIProtectedProtectedByInternetAndReadSyncSettings, _err)
 	}
@@ -480,7 +480,7 @@ func (p *ProtectedProxy) ProtectedByAccessWifiStateOrVibrate(
 	}()
 	_data.WriteInterfaceToken(DescriptorIProtected)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProtected, MethodIProtectedProtectedByAccessWifiStateOrVibrate, TransactionIProtectedProtectedByAccessWifiStateOrVibrate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProtected, MethodIProtectedProtectedByAccessWifiStateOrVibrate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProtected, MethodIProtectedProtectedByAccessWifiStateOrVibrate, _err)
 	}
@@ -519,7 +519,7 @@ func (p *ProtectedProxy) ProtectedByInternetOrVibrate(
 	}()
 	_data.WriteInterfaceToken(DescriptorIProtected)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProtected, MethodIProtectedProtectedByInternetOrVibrate, TransactionIProtectedProtectedByInternetOrVibrate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProtected, MethodIProtectedProtectedByInternetOrVibrate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProtected, MethodIProtectedProtectedByInternetOrVibrate, _err)
 	}
@@ -558,7 +558,7 @@ func (p *ProtectedProxy) NotProtected(
 	}()
 	_data.WriteInterfaceToken(DescriptorIProtected)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProtected, MethodIProtectedNotProtected, TransactionIProtectedNotProtected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProtected, MethodIProtectedNotProtected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProtected, MethodIProtectedNotProtected, _err)
 	}
@@ -597,7 +597,7 @@ func (p *ProtectedProxy) ManuallyProtected(
 	}()
 	_data.WriteInterfaceToken(DescriptorIProtected)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProtected, MethodIProtectedManuallyProtected, TransactionIProtectedManuallyProtected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProtected, MethodIProtectedManuallyProtected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProtected, MethodIProtectedManuallyProtected, _err)
 	}

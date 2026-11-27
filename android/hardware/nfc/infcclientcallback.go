@@ -78,7 +78,7 @@ func (p *NfcClientCallbackProxy) SendData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcClientCallback, MethodINfcClientCallbackSendData, TransactionINfcClientCallbackSendData)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorINfcClientCallback, MethodINfcClientCallbackSendData, TransactionINfcClientCallbackSendData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfcClientCallback, MethodINfcClientCallbackSendData, _err)
 	}
@@ -138,7 +138,7 @@ func (p *NfcClientCallbackProxy) SendEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcClientCallback, MethodINfcClientCallbackSendEvent, TransactionINfcClientCallbackSendEvent)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorINfcClientCallback, MethodINfcClientCallbackSendEvent, TransactionINfcClientCallbackSendEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfcClientCallback, MethodINfcClientCallbackSendEvent, _err)
 	}

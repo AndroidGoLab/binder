@@ -70,7 +70,7 @@ func (p *StreamCommonProxy) Close(
 	}()
 	_data.WriteInterfaceToken(DescriptorIStreamCommon)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamCommon, MethodIStreamCommonClose, TransactionIStreamCommonClose)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamCommon, MethodIStreamCommonClose, TransactionIStreamCommonClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamCommon, MethodIStreamCommonClose, _err)
 	}
@@ -109,7 +109,7 @@ func (p *StreamCommonProxy) PrepareToClose(
 	}()
 	_data.WriteInterfaceToken(DescriptorIStreamCommon)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamCommon, MethodIStreamCommonPrepareToClose, TransactionIStreamCommonPrepareToClose)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamCommon, MethodIStreamCommonPrepareToClose, TransactionIStreamCommonPrepareToClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamCommon, MethodIStreamCommonPrepareToClose, _err)
 	}
@@ -164,7 +164,7 @@ func (p *StreamCommonProxy) UpdateHwAvSyncId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamCommon, MethodIStreamCommonUpdateHwAvSyncId, TransactionIStreamCommonUpdateHwAvSyncId)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamCommon, MethodIStreamCommonUpdateHwAvSyncId, TransactionIStreamCommonUpdateHwAvSyncId)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamCommon, MethodIStreamCommonUpdateHwAvSyncId, _err)
 	}
@@ -229,7 +229,7 @@ func (p *StreamCommonProxy) GetVendorParameters(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamCommon, MethodIStreamCommonGetVendorParameters, TransactionIStreamCommonGetVendorParameters)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamCommon, MethodIStreamCommonGetVendorParameters, TransactionIStreamCommonGetVendorParameters)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamCommon, MethodIStreamCommonGetVendorParameters, _err)
 	}
@@ -328,7 +328,7 @@ func (p *StreamCommonProxy) SetVendorParameters(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamCommon, MethodIStreamCommonSetVendorParameters, TransactionIStreamCommonSetVendorParameters)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamCommon, MethodIStreamCommonSetVendorParameters, TransactionIStreamCommonSetVendorParameters)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamCommon, MethodIStreamCommonSetVendorParameters, _err)
 	}
@@ -391,7 +391,7 @@ func (p *StreamCommonProxy) AddEffect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamCommon, MethodIStreamCommonAddEffect, TransactionIStreamCommonAddEffect)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamCommon, MethodIStreamCommonAddEffect, TransactionIStreamCommonAddEffect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamCommon, MethodIStreamCommonAddEffect, _err)
 	}
@@ -459,7 +459,7 @@ func (p *StreamCommonProxy) RemoveEffect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamCommon, MethodIStreamCommonRemoveEffect, TransactionIStreamCommonRemoveEffect)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamCommon, MethodIStreamCommonRemoveEffect, TransactionIStreamCommonRemoveEffect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamCommon, MethodIStreamCommonRemoveEffect, _err)
 	}
@@ -573,9 +573,7 @@ func (s *StreamCommonStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)

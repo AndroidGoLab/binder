@@ -54,9 +54,7 @@ func (u *StreamBuffersVal) MarshalParcel(
 	case StreamBuffersValTagError:
 		p.WriteInt32(int32(u.Error))
 	case StreamBuffersValTagBuffers:
-		if u.Buffers == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.Buffers)))
 			for _, _item := range u.Buffers {
 				p.WriteInt32(1)

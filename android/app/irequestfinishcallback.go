@@ -51,7 +51,7 @@ func (p *RequestFinishCallbackProxy) RequestFinish(
 	}()
 	_data.WriteInterfaceToken(DescriptorIRequestFinishCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRequestFinishCallback, MethodIRequestFinishCallbackRequestFinish, TransactionIRequestFinishCallbackRequestFinish)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRequestFinishCallback, MethodIRequestFinishCallbackRequestFinish)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRequestFinishCallback, MethodIRequestFinishCallbackRequestFinish, _err)
 	}

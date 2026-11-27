@@ -76,7 +76,7 @@ func (p *ModelDownloadListenerProxy) OnProgress(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIModelDownloadListener, MethodIModelDownloadListenerOnProgress, TransactionIModelDownloadListenerOnProgress)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIModelDownloadListener, MethodIModelDownloadListenerOnProgress)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIModelDownloadListener, MethodIModelDownloadListenerOnProgress, _err)
 	}
@@ -104,7 +104,7 @@ func (p *ModelDownloadListenerProxy) OnSuccess(
 	}()
 	_data.WriteInterfaceToken(DescriptorIModelDownloadListener)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIModelDownloadListener, MethodIModelDownloadListenerOnSuccess, TransactionIModelDownloadListenerOnSuccess)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIModelDownloadListener, MethodIModelDownloadListenerOnSuccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIModelDownloadListener, MethodIModelDownloadListenerOnSuccess, _err)
 	}
@@ -132,7 +132,7 @@ func (p *ModelDownloadListenerProxy) OnScheduled(
 	}()
 	_data.WriteInterfaceToken(DescriptorIModelDownloadListener)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIModelDownloadListener, MethodIModelDownloadListenerOnScheduled, TransactionIModelDownloadListenerOnScheduled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIModelDownloadListener, MethodIModelDownloadListenerOnScheduled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIModelDownloadListener, MethodIModelDownloadListenerOnScheduled, _err)
 	}
@@ -176,7 +176,7 @@ func (p *ModelDownloadListenerProxy) OnError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIModelDownloadListener, MethodIModelDownloadListenerOnError, TransactionIModelDownloadListenerOnError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIModelDownloadListener, MethodIModelDownloadListenerOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIModelDownloadListener, MethodIModelDownloadListenerOnError, _err)
 	}

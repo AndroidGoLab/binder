@@ -44,17 +44,13 @@ func (s *PortStatus) MarshalParcel(
 	p.WriteBool(s.CanChangeMode)
 	p.WriteBool(s.CanChangeDataRole)
 	p.WriteBool(s.CanChangePowerRole)
-	if s.SupportedModes == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.SupportedModes)))
 		for _, _item := range s.SupportedModes {
 			p.WriteInt32(int32(_item))
 		}
 	}
-	if s.SupportedContaminantProtectionModes == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.SupportedContaminantProtectionModes)))
 		for _, _item := range s.SupportedContaminantProtectionModes {
 			p.WriteInt32(int32(_item))
@@ -64,9 +60,7 @@ func (s *PortStatus) MarshalParcel(
 	p.WriteInt32(int32(s.ContaminantProtectionStatus))
 	p.WriteBool(s.SupportsEnableContaminantPresenceDetection)
 	p.WriteInt32(int32(s.ContaminantDetectionStatus))
-	if s.UsbDataStatus == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.UsbDataStatus)))
 		for _, _item := range s.UsbDataStatus {
 			p.WriteInt32(int32(_item))
@@ -75,18 +69,14 @@ func (s *PortStatus) MarshalParcel(
 	p.WriteBool(s.PowerTransferLimited)
 	p.WriteInt32(int32(s.PowerBrickStatus))
 	p.WriteBool(s.SupportsComplianceWarnings)
-	if s.ComplianceWarnings == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.ComplianceWarnings)))
 		for _, _item := range s.ComplianceWarnings {
 			p.WriteInt32(int32(_item))
 		}
 	}
 	p.WriteInt32(int32(s.PlugOrientation))
-	if s.SupportedAltModes == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.SupportedAltModes)))
 		for _, _item := range s.SupportedAltModes {
 			p.WriteInt32(1)

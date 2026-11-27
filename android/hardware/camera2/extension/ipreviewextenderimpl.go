@@ -134,7 +134,7 @@ func (p *PreviewExtenderImplProxy) OnInit(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnInit, TransactionIPreviewExtenderImplOnInit)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnInit)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnInit, _err)
 	}
@@ -202,7 +202,7 @@ func (p *PreviewExtenderImplProxy) OnDeInit(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnDeInit, TransactionIPreviewExtenderImplOnDeInit)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnDeInit)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnDeInit, _err)
 	}
@@ -246,7 +246,7 @@ func (p *PreviewExtenderImplProxy) OnPresetSession(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPreviewExtenderImpl)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnPresetSession, TransactionIPreviewExtenderImplOnPresetSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnPresetSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnPresetSession, _err)
 	}
@@ -295,7 +295,7 @@ func (p *PreviewExtenderImplProxy) OnEnableSession(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPreviewExtenderImpl)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnEnableSession, TransactionIPreviewExtenderImplOnEnableSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnEnableSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnEnableSession, _err)
 	}
@@ -344,7 +344,7 @@ func (p *PreviewExtenderImplProxy) OnDisableSession(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPreviewExtenderImpl)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnDisableSession, TransactionIPreviewExtenderImplOnDisableSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnDisableSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnDisableSession, _err)
 	}
@@ -420,7 +420,7 @@ func (p *PreviewExtenderImplProxy) Init(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplInit, TransactionIPreviewExtenderImplInit)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplInit)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplInit, _err)
 	}
@@ -486,7 +486,7 @@ func (p *PreviewExtenderImplProxy) IsExtensionAvailable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplIsExtensionAvailable, TransactionIPreviewExtenderImplIsExtensionAvailable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplIsExtensionAvailable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplIsExtensionAvailable, _err)
 	}
@@ -530,7 +530,7 @@ func (p *PreviewExtenderImplProxy) GetCaptureStage(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPreviewExtenderImpl)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetCaptureStage, TransactionIPreviewExtenderImplGetCaptureStage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetCaptureStage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetCaptureStage, _err)
 	}
@@ -579,7 +579,7 @@ func (p *PreviewExtenderImplProxy) GetSessionType(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPreviewExtenderImpl)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetSessionType, TransactionIPreviewExtenderImplGetSessionType)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetSessionType)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetSessionType, _err)
 	}
@@ -623,7 +623,7 @@ func (p *PreviewExtenderImplProxy) GetProcessorType(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPreviewExtenderImpl)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetProcessorType, TransactionIPreviewExtenderImplGetProcessorType)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetProcessorType)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetProcessorType, _err)
 	}
@@ -671,7 +671,7 @@ func (p *PreviewExtenderImplProxy) GetPreviewImageProcessor(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPreviewExtenderImpl)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetPreviewImageProcessor, TransactionIPreviewExtenderImplGetPreviewImageProcessor)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetPreviewImageProcessor)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetPreviewImageProcessor, _err)
 	}
@@ -727,7 +727,7 @@ func (p *PreviewExtenderImplProxy) GetRequestUpdateProcessor(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPreviewExtenderImpl)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetRequestUpdateProcessor, TransactionIPreviewExtenderImplGetRequestUpdateProcessor)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetRequestUpdateProcessor)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetRequestUpdateProcessor, _err)
 	}
@@ -779,7 +779,7 @@ func (p *PreviewExtenderImplProxy) GetSupportedResolutions(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPreviewExtenderImpl)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetSupportedResolutions, TransactionIPreviewExtenderImplGetSupportedResolutions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetSupportedResolutions)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetSupportedResolutions, _err)
 	}

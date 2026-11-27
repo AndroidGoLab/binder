@@ -67,7 +67,7 @@ func (p *PlayerServiceProxy) GetSessionToken(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPlayerService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlayerService, MethodIPlayerServiceGetSessionToken, TransactionIPlayerServiceGetSessionToken)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlayerService, MethodIPlayerServiceGetSessionToken)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPlayerService, MethodIPlayerServiceGetSessionToken, _err)
 	}
@@ -140,7 +140,7 @@ func (p *PlayerServiceProxy) RegisterCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlayerService, MethodIPlayerServiceRegisterCallback, TransactionIPlayerServiceRegisterCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlayerService, MethodIPlayerServiceRegisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlayerService, MethodIPlayerServiceRegisterCallback, _err)
 	}
@@ -208,7 +208,7 @@ func (p *PlayerServiceProxy) UnregisterCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlayerService, MethodIPlayerServiceUnregisterCallback, TransactionIPlayerServiceUnregisterCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlayerService, MethodIPlayerServiceUnregisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlayerService, MethodIPlayerServiceUnregisterCallback, _err)
 	}
@@ -292,7 +292,7 @@ func (p *PlayerServiceProxy) SendRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlayerService, MethodIPlayerServiceSendRequest, TransactionIPlayerServiceSendRequest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlayerService, MethodIPlayerServiceSendRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlayerService, MethodIPlayerServiceSendRequest, _err)
 	}
@@ -358,7 +358,7 @@ func (p *PlayerServiceProxy) SetIcon(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlayerService, MethodIPlayerServiceSetIcon, TransactionIPlayerServiceSetIcon)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlayerService, MethodIPlayerServiceSetIcon)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlayerService, MethodIPlayerServiceSetIcon, _err)
 	}

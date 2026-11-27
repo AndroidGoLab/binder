@@ -97,7 +97,7 @@ func (p *PreferredMixerAttributesDispatcherProxy) DispatchPrefMixerAttributesCha
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPreferredMixerAttributesDispatcher, MethodIPreferredMixerAttributesDispatcherDispatchPrefMixerAttributesChanged, TransactionIPreferredMixerAttributesDispatcherDispatchPrefMixerAttributesChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreferredMixerAttributesDispatcher, MethodIPreferredMixerAttributesDispatcherDispatchPrefMixerAttributesChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPreferredMixerAttributesDispatcher, MethodIPreferredMixerAttributesDispatcherDispatchPrefMixerAttributesChanged, _err)
 	}

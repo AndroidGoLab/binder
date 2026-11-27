@@ -54,7 +54,7 @@ func (p *TvInputHardwareCallbackProxy) OnReleased(
 	}()
 	_data.WriteInterfaceToken(DescriptorITvInputHardwareCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputHardwareCallback, MethodITvInputHardwareCallbackOnReleased, TransactionITvInputHardwareCallbackOnReleased)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputHardwareCallback, MethodITvInputHardwareCallbackOnReleased)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputHardwareCallback, MethodITvInputHardwareCallbackOnReleased, _err)
 	}
@@ -87,7 +87,9 @@ func (p *TvInputHardwareCallbackProxy) OnStreamConfigChanged(
 		"[Landroid/media/tv/TvStreamConfig;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if configs == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(configs)))
 			for _, _item := range configs {
 				_data.WriteInt32(1)
@@ -101,7 +103,9 @@ func (p *TvInputHardwareCallbackProxy) OnStreamConfigChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if configs == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(configs)))
 					for _, _item := range configs {
 						_data.WriteInt32(1)
@@ -114,7 +118,7 @@ func (p *TvInputHardwareCallbackProxy) OnStreamConfigChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputHardwareCallback, MethodITvInputHardwareCallbackOnStreamConfigChanged, TransactionITvInputHardwareCallbackOnStreamConfigChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputHardwareCallback, MethodITvInputHardwareCallbackOnStreamConfigChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputHardwareCallback, MethodITvInputHardwareCallbackOnStreamConfigChanged, _err)
 	}

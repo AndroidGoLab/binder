@@ -73,7 +73,7 @@ func (p *GbaServiceProxy) AuthenticationRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGbaService, MethodIGbaServiceAuthenticationRequest, TransactionIGbaServiceAuthenticationRequest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGbaService, MethodIGbaServiceAuthenticationRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGbaService, MethodIGbaServiceAuthenticationRequest, _err)
 	}

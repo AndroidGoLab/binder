@@ -74,7 +74,7 @@ func (p *CameraInjectionCallbackProxy) OnInjectionError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraInjectionCallback, MethodICameraInjectionCallbackOnInjectionError, TransactionICameraInjectionCallbackOnInjectionError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraInjectionCallback, MethodICameraInjectionCallbackOnInjectionError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraInjectionCallback, MethodICameraInjectionCallbackOnInjectionError, _err)
 	}

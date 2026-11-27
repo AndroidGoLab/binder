@@ -51,7 +51,7 @@ func (p *WindowInfosReportedListenerProxy) OnWindowInfosReported(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWindowInfosReportedListener)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowInfosReportedListener, MethodIWindowInfosReportedListenerOnWindowInfosReported, TransactionIWindowInfosReportedListenerOnWindowInfosReported)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowInfosReportedListener, MethodIWindowInfosReportedListenerOnWindowInfosReported)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowInfosReportedListener, MethodIWindowInfosReportedListenerOnWindowInfosReported, _err)
 	}

@@ -59,7 +59,7 @@ func (p *CallRedirectionAdapterProxy) CancelCall(
 	}()
 	_data.WriteInterfaceToken(DescriptorICallRedirectionAdapter)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallRedirectionAdapter, MethodICallRedirectionAdapterCancelCall, TransactionICallRedirectionAdapterCancelCall)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallRedirectionAdapter, MethodICallRedirectionAdapterCancelCall)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallRedirectionAdapter, MethodICallRedirectionAdapterCancelCall, _err)
 	}
@@ -87,7 +87,7 @@ func (p *CallRedirectionAdapterProxy) PlaceCallUnmodified(
 	}()
 	_data.WriteInterfaceToken(DescriptorICallRedirectionAdapter)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallRedirectionAdapter, MethodICallRedirectionAdapterPlaceCallUnmodified, TransactionICallRedirectionAdapterPlaceCallUnmodified)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallRedirectionAdapter, MethodICallRedirectionAdapterPlaceCallUnmodified)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallRedirectionAdapter, MethodICallRedirectionAdapterPlaceCallUnmodified, _err)
 	}
@@ -153,7 +153,7 @@ func (p *CallRedirectionAdapterProxy) RedirectCall(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallRedirectionAdapter, MethodICallRedirectionAdapterRedirectCall, TransactionICallRedirectionAdapterRedirectCall)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallRedirectionAdapter, MethodICallRedirectionAdapterRedirectCall)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallRedirectionAdapter, MethodICallRedirectionAdapterRedirectCall, _err)
 	}

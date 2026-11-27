@@ -23,9 +23,7 @@ func (s *PhraseSoundModel) MarshalParcel(
 	if _err := s.Common.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	if s.Phrases == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Phrases)))
 		for _, _item := range s.Phrases {
 			p.WriteInt32(1)

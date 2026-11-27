@@ -78,7 +78,7 @@ func (p *GnssNavigationMessageInterfaceProxy) SetCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssNavigationMessageInterface, MethodIGnssNavigationMessageInterfaceSetCallback, TransactionIGnssNavigationMessageInterfaceSetCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssNavigationMessageInterface, MethodIGnssNavigationMessageInterfaceSetCallback, TransactionIGnssNavigationMessageInterfaceSetCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssNavigationMessageInterface, MethodIGnssNavigationMessageInterfaceSetCallback, _err)
 	}
@@ -122,7 +122,7 @@ func (p *GnssNavigationMessageInterfaceProxy) Close(
 	}()
 	_data.WriteInterfaceToken(DescriptorIGnssNavigationMessageInterface)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssNavigationMessageInterface, MethodIGnssNavigationMessageInterfaceClose, TransactionIGnssNavigationMessageInterfaceClose)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssNavigationMessageInterface, MethodIGnssNavigationMessageInterfaceClose, TransactionIGnssNavigationMessageInterfaceClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssNavigationMessageInterface, MethodIGnssNavigationMessageInterfaceClose, _err)
 	}

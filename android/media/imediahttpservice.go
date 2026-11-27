@@ -55,7 +55,7 @@ func (p *MediaHTTPServiceProxy) MakeHTTPConnection(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIMediaHTTPService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaHTTPService, MethodIMediaHTTPServiceMakeHTTPConnection, TransactionIMediaHTTPServiceMakeHTTPConnection)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaHTTPService, MethodIMediaHTTPServiceMakeHTTPConnection)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaHTTPService, MethodIMediaHTTPServiceMakeHTTPConnection, _err)
 	}

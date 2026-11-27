@@ -104,7 +104,7 @@ func (p *RadioModemIndicationProxy) HardwareConfigChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioModemIndication, MethodIRadioModemIndicationHardwareConfigChanged, TransactionIRadioModemIndicationHardwareConfigChanged)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioModemIndication, MethodIRadioModemIndicationHardwareConfigChanged, TransactionIRadioModemIndicationHardwareConfigChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioModemIndication, MethodIRadioModemIndicationHardwareConfigChanged, _err)
 	}
@@ -153,7 +153,7 @@ func (p *RadioModemIndicationProxy) ModemReset(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioModemIndication, MethodIRadioModemIndicationModemReset, TransactionIRadioModemIndicationModemReset)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioModemIndication, MethodIRadioModemIndicationModemReset, TransactionIRadioModemIndicationModemReset)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioModemIndication, MethodIRadioModemIndicationModemReset, _err)
 	}
@@ -208,7 +208,7 @@ func (p *RadioModemIndicationProxy) RadioCapabilityIndication(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioModemIndication, MethodIRadioModemIndicationRadioCapabilityIndication, TransactionIRadioModemIndicationRadioCapabilityIndication)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioModemIndication, MethodIRadioModemIndicationRadioCapabilityIndication, TransactionIRadioModemIndicationRadioCapabilityIndication)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioModemIndication, MethodIRadioModemIndicationRadioCapabilityIndication, _err)
 	}
@@ -257,7 +257,7 @@ func (p *RadioModemIndicationProxy) RadioStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioModemIndication, MethodIRadioModemIndicationRadioStateChanged, TransactionIRadioModemIndicationRadioStateChanged)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioModemIndication, MethodIRadioModemIndicationRadioStateChanged, TransactionIRadioModemIndicationRadioStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioModemIndication, MethodIRadioModemIndicationRadioStateChanged, _err)
 	}
@@ -301,7 +301,7 @@ func (p *RadioModemIndicationProxy) RilConnected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioModemIndication, MethodIRadioModemIndicationRilConnected, TransactionIRadioModemIndicationRilConnected)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioModemIndication, MethodIRadioModemIndicationRilConnected, TransactionIRadioModemIndicationRilConnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioModemIndication, MethodIRadioModemIndicationRilConnected, _err)
 	}
@@ -356,7 +356,7 @@ func (p *RadioModemIndicationProxy) OnImeiMappingChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioModemIndication, MethodIRadioModemIndicationOnImeiMappingChanged, TransactionIRadioModemIndicationOnImeiMappingChanged)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioModemIndication, MethodIRadioModemIndicationOnImeiMappingChanged, TransactionIRadioModemIndicationOnImeiMappingChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioModemIndication, MethodIRadioModemIndicationOnImeiMappingChanged, _err)
 	}

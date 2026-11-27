@@ -305,7 +305,7 @@ func (p *ActivityClientControllerProxy) ActivityIdle(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerActivityIdle, TransactionIActivityClientControllerActivityIdle)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerActivityIdle)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerActivityIdle, _err)
 	}
@@ -362,7 +362,7 @@ func (p *ActivityClientControllerProxy) ActivityResumed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerActivityResumed, TransactionIActivityClientControllerActivityResumed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerActivityResumed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerActivityResumed, _err)
 	}
@@ -414,7 +414,7 @@ func (p *ActivityClientControllerProxy) ActivityRefreshed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerActivityRefreshed, TransactionIActivityClientControllerActivityRefreshed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerActivityRefreshed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerActivityRefreshed, _err)
 	}
@@ -442,7 +442,7 @@ func (p *ActivityClientControllerProxy) ActivityTopResumedStateLost(
 	}()
 	_data.WriteInterfaceToken(DescriptorIActivityClientController)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerActivityTopResumedStateLost, TransactionIActivityClientControllerActivityTopResumedStateLost)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerActivityTopResumedStateLost)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerActivityTopResumedStateLost, _err)
 	}
@@ -505,7 +505,7 @@ func (p *ActivityClientControllerProxy) ActivityPaused(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerActivityPaused, TransactionIActivityClientControllerActivityPaused)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerActivityPaused)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerActivityPaused, _err)
 	}
@@ -600,7 +600,7 @@ func (p *ActivityClientControllerProxy) ActivityStopped(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerActivityStopped, TransactionIActivityClientControllerActivityStopped)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerActivityStopped)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerActivityStopped, _err)
 	}
@@ -652,7 +652,7 @@ func (p *ActivityClientControllerProxy) ActivityDestroyed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerActivityDestroyed, TransactionIActivityClientControllerActivityDestroyed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerActivityDestroyed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerActivityDestroyed, _err)
 	}
@@ -704,7 +704,7 @@ func (p *ActivityClientControllerProxy) ActivityLocalRelaunch(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerActivityLocalRelaunch, TransactionIActivityClientControllerActivityLocalRelaunch)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerActivityLocalRelaunch)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerActivityLocalRelaunch, _err)
 	}
@@ -756,7 +756,7 @@ func (p *ActivityClientControllerProxy) ActivityRelaunched(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerActivityRelaunched, TransactionIActivityClientControllerActivityRelaunched)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerActivityRelaunched)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerActivityRelaunched, _err)
 	}
@@ -819,7 +819,7 @@ func (p *ActivityClientControllerProxy) ReportSizeConfigurations(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerReportSizeConfigurations, TransactionIActivityClientControllerReportSizeConfigurations)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerReportSizeConfigurations)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerReportSizeConfigurations, _err)
 	}
@@ -876,7 +876,7 @@ func (p *ActivityClientControllerProxy) MoveActivityTaskToBack(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerMoveActivityTaskToBack, TransactionIActivityClientControllerMoveActivityTaskToBack)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerMoveActivityTaskToBack)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerMoveActivityTaskToBack, _err)
 	}
@@ -954,7 +954,7 @@ func (p *ActivityClientControllerProxy) ShouldUpRecreateTask(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerShouldUpRecreateTask, TransactionIActivityClientControllerShouldUpRecreateTask)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerShouldUpRecreateTask)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerShouldUpRecreateTask, _err)
 	}
@@ -1059,7 +1059,7 @@ func (p *ActivityClientControllerProxy) NavigateUpTo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerNavigateUpTo, TransactionIActivityClientControllerNavigateUpTo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerNavigateUpTo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerNavigateUpTo, _err)
 	}
@@ -1132,7 +1132,7 @@ func (p *ActivityClientControllerProxy) ReleaseActivityInstance(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerReleaseActivityInstance, TransactionIActivityClientControllerReleaseActivityInstance)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerReleaseActivityInstance)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerReleaseActivityInstance, _err)
 	}
@@ -1226,7 +1226,7 @@ func (p *ActivityClientControllerProxy) FinishActivity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerFinishActivity, TransactionIActivityClientControllerFinishActivity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerFinishActivity)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerFinishActivity, _err)
 	}
@@ -1299,7 +1299,7 @@ func (p *ActivityClientControllerProxy) FinishActivityAffinity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerFinishActivityAffinity, TransactionIActivityClientControllerFinishActivityAffinity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerFinishActivityAffinity)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerFinishActivityAffinity, _err)
 	}
@@ -1382,7 +1382,7 @@ func (p *ActivityClientControllerProxy) FinishSubActivity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerFinishSubActivity, TransactionIActivityClientControllerFinishSubActivity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerFinishSubActivity)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerFinishSubActivity, _err)
 	}
@@ -1450,7 +1450,7 @@ func (p *ActivityClientControllerProxy) SetForceSendResultForMediaProjection(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerSetForceSendResultForMediaProjection, TransactionIActivityClientControllerSetForceSendResultForMediaProjection)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerSetForceSendResultForMediaProjection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerSetForceSendResultForMediaProjection, _err)
 	}
@@ -1518,7 +1518,7 @@ func (p *ActivityClientControllerProxy) IsTopOfTask(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerIsTopOfTask, TransactionIActivityClientControllerIsTopOfTask)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerIsTopOfTask)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerIsTopOfTask, _err)
 	}
@@ -1591,7 +1591,7 @@ func (p *ActivityClientControllerProxy) WillActivityBeVisible(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerWillActivityBeVisible, TransactionIActivityClientControllerWillActivityBeVisible)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerWillActivityBeVisible)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerWillActivityBeVisible, _err)
 	}
@@ -1664,7 +1664,7 @@ func (p *ActivityClientControllerProxy) GetDisplayId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerGetDisplayId, TransactionIActivityClientControllerGetDisplayId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerGetDisplayId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerGetDisplayId, _err)
 	}
@@ -1742,7 +1742,7 @@ func (p *ActivityClientControllerProxy) GetTaskForActivity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerGetTaskForActivity, TransactionIActivityClientControllerGetTaskForActivity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerGetTaskForActivity)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerGetTaskForActivity, _err)
 	}
@@ -1815,7 +1815,7 @@ func (p *ActivityClientControllerProxy) GetTaskConfiguration(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerGetTaskConfiguration, TransactionIActivityClientControllerGetTaskConfiguration)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerGetTaskConfiguration)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerGetTaskConfiguration, _err)
 	}
@@ -1893,7 +1893,7 @@ func (p *ActivityClientControllerProxy) GetActivityTokenBelow(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerGetActivityTokenBelow, TransactionIActivityClientControllerGetActivityTokenBelow)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerGetActivityTokenBelow)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerGetActivityTokenBelow, _err)
 	}
@@ -1967,7 +1967,7 @@ func (p *ActivityClientControllerProxy) GetCallingActivity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerGetCallingActivity, TransactionIActivityClientControllerGetCallingActivity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerGetCallingActivity)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerGetCallingActivity, _err)
 	}
@@ -2045,7 +2045,7 @@ func (p *ActivityClientControllerProxy) GetCallingPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerGetCallingPackage, TransactionIActivityClientControllerGetCallingPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerGetCallingPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerGetCallingPackage, _err)
 	}
@@ -2118,7 +2118,7 @@ func (p *ActivityClientControllerProxy) GetLaunchedFromUid(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerGetLaunchedFromUid, TransactionIActivityClientControllerGetLaunchedFromUid)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerGetLaunchedFromUid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerGetLaunchedFromUid, _err)
 	}
@@ -2200,7 +2200,7 @@ func (p *ActivityClientControllerProxy) GetActivityCallerUid(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerGetActivityCallerUid, TransactionIActivityClientControllerGetActivityCallerUid)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerGetActivityCallerUid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerGetActivityCallerUid, _err)
 	}
@@ -2273,7 +2273,7 @@ func (p *ActivityClientControllerProxy) GetLaunchedFromPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerGetLaunchedFromPackage, TransactionIActivityClientControllerGetLaunchedFromPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerGetLaunchedFromPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerGetLaunchedFromPackage, _err)
 	}
@@ -2355,7 +2355,7 @@ func (p *ActivityClientControllerProxy) GetActivityCallerPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerGetActivityCallerPackage, TransactionIActivityClientControllerGetActivityCallerPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerGetActivityCallerPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerGetActivityCallerPackage, _err)
 	}
@@ -2458,7 +2458,7 @@ func (p *ActivityClientControllerProxy) CheckActivityCallerContentUriPermission(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerCheckActivityCallerContentUriPermission, TransactionIActivityClientControllerCheckActivityCallerContentUriPermission)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerCheckActivityCallerContentUriPermission)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerCheckActivityCallerContentUriPermission, _err)
 	}
@@ -2536,7 +2536,7 @@ func (p *ActivityClientControllerProxy) SetRequestedOrientation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerSetRequestedOrientation, TransactionIActivityClientControllerSetRequestedOrientation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerSetRequestedOrientation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerSetRequestedOrientation, _err)
 	}
@@ -2604,7 +2604,7 @@ func (p *ActivityClientControllerProxy) GetRequestedOrientation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerGetRequestedOrientation, TransactionIActivityClientControllerGetRequestedOrientation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerGetRequestedOrientation)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerGetRequestedOrientation, _err)
 	}
@@ -2677,7 +2677,7 @@ func (p *ActivityClientControllerProxy) ConvertFromTranslucent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerConvertFromTranslucent, TransactionIActivityClientControllerConvertFromTranslucent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerConvertFromTranslucent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerConvertFromTranslucent, _err)
 	}
@@ -2761,7 +2761,7 @@ func (p *ActivityClientControllerProxy) ConvertToTranslucent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerConvertToTranslucent, TransactionIActivityClientControllerConvertToTranslucent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerConvertToTranslucent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerConvertToTranslucent, _err)
 	}
@@ -2834,7 +2834,7 @@ func (p *ActivityClientControllerProxy) IsImmersive(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerIsImmersive, TransactionIActivityClientControllerIsImmersive)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerIsImmersive)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerIsImmersive, _err)
 	}
@@ -2912,7 +2912,7 @@ func (p *ActivityClientControllerProxy) SetImmersive(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerSetImmersive, TransactionIActivityClientControllerSetImmersive)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerSetImmersive)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerSetImmersive, _err)
 	}
@@ -2991,7 +2991,7 @@ func (p *ActivityClientControllerProxy) EnterPictureInPictureMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerEnterPictureInPictureMode, TransactionIActivityClientControllerEnterPictureInPictureMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerEnterPictureInPictureMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerEnterPictureInPictureMode, _err)
 	}
@@ -3075,7 +3075,7 @@ func (p *ActivityClientControllerProxy) SetPictureInPictureParams(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerSetPictureInPictureParams, TransactionIActivityClientControllerSetPictureInPictureParams)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerSetPictureInPictureParams)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerSetPictureInPictureParams, _err)
 	}
@@ -3148,7 +3148,7 @@ func (p *ActivityClientControllerProxy) SetShouldDockBigOverlays(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerSetShouldDockBigOverlays, TransactionIActivityClientControllerSetShouldDockBigOverlays)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerSetShouldDockBigOverlays)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerSetShouldDockBigOverlays, _err)
 	}
@@ -3200,7 +3200,7 @@ func (p *ActivityClientControllerProxy) ToggleFreeformWindowingMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerToggleFreeformWindowingMode, TransactionIActivityClientControllerToggleFreeformWindowingMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerToggleFreeformWindowingMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerToggleFreeformWindowingMode, _err)
 	}
@@ -3282,7 +3282,7 @@ func (p *ActivityClientControllerProxy) RequestMultiwindowFullscreen(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerRequestMultiwindowFullscreen, TransactionIActivityClientControllerRequestMultiwindowFullscreen)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerRequestMultiwindowFullscreen)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerRequestMultiwindowFullscreen, _err)
 	}
@@ -3334,7 +3334,7 @@ func (p *ActivityClientControllerProxy) StartLockTaskModeByToken(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerStartLockTaskModeByToken, TransactionIActivityClientControllerStartLockTaskModeByToken)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerStartLockTaskModeByToken)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerStartLockTaskModeByToken, _err)
 	}
@@ -3386,7 +3386,7 @@ func (p *ActivityClientControllerProxy) StopLockTaskModeByToken(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerStopLockTaskModeByToken, TransactionIActivityClientControllerStopLockTaskModeByToken)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerStopLockTaskModeByToken)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerStopLockTaskModeByToken, _err)
 	}
@@ -3438,7 +3438,7 @@ func (p *ActivityClientControllerProxy) ShowLockTaskEscapeMessage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerShowLockTaskEscapeMessage, TransactionIActivityClientControllerShowLockTaskEscapeMessage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerShowLockTaskEscapeMessage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerShowLockTaskEscapeMessage, _err)
 	}
@@ -3501,7 +3501,7 @@ func (p *ActivityClientControllerProxy) SetTaskDescription(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerSetTaskDescription, TransactionIActivityClientControllerSetTaskDescription)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerSetTaskDescription)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerSetTaskDescription, _err)
 	}
@@ -3580,7 +3580,7 @@ func (p *ActivityClientControllerProxy) ShowAssistFromActivity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerShowAssistFromActivity, TransactionIActivityClientControllerShowAssistFromActivity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerShowAssistFromActivity)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerShowAssistFromActivity, _err)
 	}
@@ -3653,7 +3653,7 @@ func (p *ActivityClientControllerProxy) IsRootVoiceInteraction(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerIsRootVoiceInteraction, TransactionIActivityClientControllerIsRootVoiceInteraction)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerIsRootVoiceInteraction)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerIsRootVoiceInteraction, _err)
 	}
@@ -3737,7 +3737,7 @@ func (p *ActivityClientControllerProxy) StartLocalVoiceInteraction(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerStartLocalVoiceInteraction, TransactionIActivityClientControllerStartLocalVoiceInteraction)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerStartLocalVoiceInteraction)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerStartLocalVoiceInteraction, _err)
 	}
@@ -3805,7 +3805,7 @@ func (p *ActivityClientControllerProxy) StopLocalVoiceInteraction(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerStopLocalVoiceInteraction, TransactionIActivityClientControllerStopLocalVoiceInteraction)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerStopLocalVoiceInteraction)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerStopLocalVoiceInteraction, _err)
 	}
@@ -3878,7 +3878,7 @@ func (p *ActivityClientControllerProxy) SetShowWhenLocked(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerSetShowWhenLocked, TransactionIActivityClientControllerSetShowWhenLocked)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerSetShowWhenLocked)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerSetShowWhenLocked, _err)
 	}
@@ -3935,7 +3935,7 @@ func (p *ActivityClientControllerProxy) SetInheritShowWhenLocked(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerSetInheritShowWhenLocked, TransactionIActivityClientControllerSetInheritShowWhenLocked)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerSetInheritShowWhenLocked)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerSetInheritShowWhenLocked, _err)
 	}
@@ -3992,7 +3992,7 @@ func (p *ActivityClientControllerProxy) SetTurnScreenOn(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerSetTurnScreenOn, TransactionIActivityClientControllerSetTurnScreenOn)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerSetTurnScreenOn)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerSetTurnScreenOn, _err)
 	}
@@ -4065,7 +4065,7 @@ func (p *ActivityClientControllerProxy) SetAllowCrossUidActivitySwitchFromBelow(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerSetAllowCrossUidActivitySwitchFromBelow, TransactionIActivityClientControllerSetAllowCrossUidActivitySwitchFromBelow)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerSetAllowCrossUidActivitySwitchFromBelow)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerSetAllowCrossUidActivitySwitchFromBelow, _err)
 	}
@@ -4122,7 +4122,7 @@ func (p *ActivityClientControllerProxy) ReportActivityFullyDrawn(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerReportActivityFullyDrawn, TransactionIActivityClientControllerReportActivityFullyDrawn)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerReportActivityFullyDrawn)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerReportActivityFullyDrawn, _err)
 	}
@@ -4194,7 +4194,7 @@ func (p *ActivityClientControllerProxy) OverrideActivityTransition(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerOverrideActivityTransition, TransactionIActivityClientControllerOverrideActivityTransition)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerOverrideActivityTransition)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerOverrideActivityTransition, _err)
 	}
@@ -4251,7 +4251,7 @@ func (p *ActivityClientControllerProxy) ClearOverrideActivityTransition(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerClearOverrideActivityTransition, TransactionIActivityClientControllerClearOverrideActivityTransition)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerClearOverrideActivityTransition)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerClearOverrideActivityTransition, _err)
 	}
@@ -4323,7 +4323,7 @@ func (p *ActivityClientControllerProxy) OverridePendingTransition(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerOverridePendingTransition, TransactionIActivityClientControllerOverridePendingTransition)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerOverridePendingTransition)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerOverridePendingTransition, _err)
 	}
@@ -4407,7 +4407,7 @@ func (p *ActivityClientControllerProxy) SetVrMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerSetVrMode, TransactionIActivityClientControllerSetVrMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerSetVrMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerSetVrMode, _err)
 	}
@@ -4485,7 +4485,7 @@ func (p *ActivityClientControllerProxy) SetRecentsScreenshotEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerSetRecentsScreenshotEnabled, TransactionIActivityClientControllerSetRecentsScreenshotEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerSetRecentsScreenshotEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerSetRecentsScreenshotEnabled, _err)
 	}
@@ -4537,7 +4537,7 @@ func (p *ActivityClientControllerProxy) InvalidateHomeTaskSnapshot(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerInvalidateHomeTaskSnapshot, TransactionIActivityClientControllerInvalidateHomeTaskSnapshot)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerInvalidateHomeTaskSnapshot)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerInvalidateHomeTaskSnapshot, _err)
 	}
@@ -4619,7 +4619,7 @@ func (p *ActivityClientControllerProxy) DismissKeyguard(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerDismissKeyguard, TransactionIActivityClientControllerDismissKeyguard)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerDismissKeyguard)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerDismissKeyguard, _err)
 	}
@@ -4698,7 +4698,7 @@ func (p *ActivityClientControllerProxy) RegisterRemoteAnimations(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerRegisterRemoteAnimations, TransactionIActivityClientControllerRegisterRemoteAnimations)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerRegisterRemoteAnimations)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerRegisterRemoteAnimations, _err)
 	}
@@ -4766,7 +4766,7 @@ func (p *ActivityClientControllerProxy) UnregisterRemoteAnimations(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerUnregisterRemoteAnimations, TransactionIActivityClientControllerUnregisterRemoteAnimations)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerUnregisterRemoteAnimations)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerUnregisterRemoteAnimations, _err)
 	}
@@ -4843,7 +4843,7 @@ func (p *ActivityClientControllerProxy) OnBackPressed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerOnBackPressed, TransactionIActivityClientControllerOnBackPressed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerOnBackPressed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerOnBackPressed, _err)
 	}
@@ -4895,7 +4895,7 @@ func (p *ActivityClientControllerProxy) SplashScreenAttached(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerSplashScreenAttached, TransactionIActivityClientControllerSplashScreenAttached)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerSplashScreenAttached)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerSplashScreenAttached, _err)
 	}
@@ -4966,7 +4966,7 @@ func (p *ActivityClientControllerProxy) RequestCompatCameraControl(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerRequestCompatCameraControl, TransactionIActivityClientControllerRequestCompatCameraControl)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerRequestCompatCameraControl)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerRequestCompatCameraControl, _err)
 	}
@@ -5018,7 +5018,7 @@ func (p *ActivityClientControllerProxy) EnableTaskLocaleOverride(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerEnableTaskLocaleOverride, TransactionIActivityClientControllerEnableTaskLocaleOverride)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerEnableTaskLocaleOverride)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerEnableTaskLocaleOverride, _err)
 	}
@@ -5095,7 +5095,7 @@ func (p *ActivityClientControllerProxy) IsRequestedToLaunchInTaskFragment(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerIsRequestedToLaunchInTaskFragment, TransactionIActivityClientControllerIsRequestedToLaunchInTaskFragment)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerIsRequestedToLaunchInTaskFragment)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerIsRequestedToLaunchInTaskFragment, _err)
 	}
@@ -5173,7 +5173,7 @@ func (p *ActivityClientControllerProxy) SetActivityRecordInputSinkEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityClientController, MethodIActivityClientControllerSetActivityRecordInputSinkEnabled, TransactionIActivityClientControllerSetActivityRecordInputSinkEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityClientController, MethodIActivityClientControllerSetActivityRecordInputSinkEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityClientController, MethodIActivityClientControllerSetActivityRecordInputSinkEnabled, _err)
 	}

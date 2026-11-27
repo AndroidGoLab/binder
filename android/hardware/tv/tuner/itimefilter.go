@@ -79,7 +79,7 @@ func (p *TimeFilterProxy) SetTimeStamp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeFilter, MethodITimeFilterSetTimeStamp, TransactionITimeFilterSetTimeStamp)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITimeFilter, MethodITimeFilterSetTimeStamp, TransactionITimeFilterSetTimeStamp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITimeFilter, MethodITimeFilterSetTimeStamp, _err)
 	}
@@ -118,7 +118,7 @@ func (p *TimeFilterProxy) ClearTimeStamp(
 	}()
 	_data.WriteInterfaceToken(DescriptorITimeFilter)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeFilter, MethodITimeFilterClearTimeStamp, TransactionITimeFilterClearTimeStamp)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITimeFilter, MethodITimeFilterClearTimeStamp, TransactionITimeFilterClearTimeStamp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITimeFilter, MethodITimeFilterClearTimeStamp, _err)
 	}
@@ -157,7 +157,7 @@ func (p *TimeFilterProxy) GetTimeStamp(
 	}()
 	_data.WriteInterfaceToken(DescriptorITimeFilter)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeFilter, MethodITimeFilterGetTimeStamp, TransactionITimeFilterGetTimeStamp)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITimeFilter, MethodITimeFilterGetTimeStamp, TransactionITimeFilterGetTimeStamp)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITimeFilter, MethodITimeFilterGetTimeStamp, _err)
 	}
@@ -201,7 +201,7 @@ func (p *TimeFilterProxy) GetSourceTime(
 	}()
 	_data.WriteInterfaceToken(DescriptorITimeFilter)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeFilter, MethodITimeFilterGetSourceTime, TransactionITimeFilterGetSourceTime)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITimeFilter, MethodITimeFilterGetSourceTime, TransactionITimeFilterGetSourceTime)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITimeFilter, MethodITimeFilterGetSourceTime, _err)
 	}
@@ -245,7 +245,7 @@ func (p *TimeFilterProxy) Close(
 	}()
 	_data.WriteInterfaceToken(DescriptorITimeFilter)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeFilter, MethodITimeFilterClose, TransactionITimeFilterClose)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITimeFilter, MethodITimeFilterClose, TransactionITimeFilterClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITimeFilter, MethodITimeFilterClose, _err)
 	}

@@ -79,7 +79,7 @@ func (p *VirtualDeviceManagerNativeProxy) GetDeviceIdsForUid(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDeviceManagerNative, MethodIVirtualDeviceManagerNativeGetDeviceIdsForUid, TransactionIVirtualDeviceManagerNativeGetDeviceIdsForUid)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDeviceManagerNative, MethodIVirtualDeviceManagerNativeGetDeviceIdsForUid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDeviceManagerNative, MethodIVirtualDeviceManagerNativeGetDeviceIdsForUid, _err)
 	}
@@ -157,7 +157,7 @@ func (p *VirtualDeviceManagerNativeProxy) GetDevicePolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDeviceManagerNative, MethodIVirtualDeviceManagerNativeGetDevicePolicy, TransactionIVirtualDeviceManagerNativeGetDevicePolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDeviceManagerNative, MethodIVirtualDeviceManagerNativeGetDevicePolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDeviceManagerNative, MethodIVirtualDeviceManagerNativeGetDevicePolicy, _err)
 	}

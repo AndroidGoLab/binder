@@ -85,7 +85,7 @@ func (p *SensitiveContentProtectionManagerProxy) SetSensitiveContentProtection(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensitiveContentProtectionManager, MethodISensitiveContentProtectionManagerSetSensitiveContentProtection, TransactionISensitiveContentProtectionManagerSetSensitiveContentProtection)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensitiveContentProtectionManager, MethodISensitiveContentProtectionManagerSetSensitiveContentProtection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISensitiveContentProtectionManager, MethodISensitiveContentProtectionManagerSetSensitiveContentProtection, _err)
 	}

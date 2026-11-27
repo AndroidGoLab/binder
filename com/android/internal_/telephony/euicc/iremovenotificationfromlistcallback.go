@@ -67,7 +67,7 @@ func (p *RemoveNotificationFromListCallbackProxy) OnComplete(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoveNotificationFromListCallback, MethodIRemoveNotificationFromListCallbackOnComplete, TransactionIRemoveNotificationFromListCallbackOnComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoveNotificationFromListCallback, MethodIRemoveNotificationFromListCallbackOnComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoveNotificationFromListCallback, MethodIRemoveNotificationFromListCallbackOnComplete, _err)
 	}

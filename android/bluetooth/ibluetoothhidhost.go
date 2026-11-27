@@ -137,7 +137,7 @@ func (p *BluetoothHidHostProxy) Connect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHidHost, MethodIBluetoothHidHostConnect, TransactionIBluetoothHidHostConnect)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHidHost, MethodIBluetoothHidHostConnect)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHidHost, MethodIBluetoothHidHostConnect, _err)
 	}
@@ -223,7 +223,7 @@ func (p *BluetoothHidHostProxy) Disconnect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHidHost, MethodIBluetoothHidHostDisconnect, TransactionIBluetoothHidHostDisconnect)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHidHost, MethodIBluetoothHidHostDisconnect)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHidHost, MethodIBluetoothHidHostDisconnect, _err)
 	}
@@ -298,7 +298,7 @@ func (p *BluetoothHidHostProxy) GetConnectedDevices(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHidHost, MethodIBluetoothHidHostGetConnectedDevices, TransactionIBluetoothHidHostGetConnectedDevices)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHidHost, MethodIBluetoothHidHostGetConnectedDevices)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHidHost, MethodIBluetoothHidHostGetConnectedDevices, _err)
 	}
@@ -376,7 +376,9 @@ func (p *BluetoothHidHostProxy) GetDevicesMatchingConnectionStates(
 		"Landroid/content/AttributionSource;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if states == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(states)))
 			for _, _item := range states {
 				_data.WriteInt32(_item)
@@ -391,7 +393,9 @@ func (p *BluetoothHidHostProxy) GetDevicesMatchingConnectionStates(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if states == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(states)))
 					for _, _item := range states {
 						_data.WriteInt32(_item)
@@ -406,7 +410,7 @@ func (p *BluetoothHidHostProxy) GetDevicesMatchingConnectionStates(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHidHost, MethodIBluetoothHidHostGetDevicesMatchingConnectionStates, TransactionIBluetoothHidHostGetDevicesMatchingConnectionStates)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHidHost, MethodIBluetoothHidHostGetDevicesMatchingConnectionStates)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHidHost, MethodIBluetoothHidHostGetDevicesMatchingConnectionStates, _err)
 	}
@@ -510,7 +514,7 @@ func (p *BluetoothHidHostProxy) GetConnectionState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHidHost, MethodIBluetoothHidHostGetConnectionState, TransactionIBluetoothHidHostGetConnectionState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHidHost, MethodIBluetoothHidHostGetConnectionState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHidHost, MethodIBluetoothHidHostGetConnectionState, _err)
 	}
@@ -601,7 +605,7 @@ func (p *BluetoothHidHostProxy) SetConnectionPolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHidHost, MethodIBluetoothHidHostSetConnectionPolicy, TransactionIBluetoothHidHostSetConnectionPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHidHost, MethodIBluetoothHidHostSetConnectionPolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHidHost, MethodIBluetoothHidHostSetConnectionPolicy, _err)
 	}
@@ -687,7 +691,7 @@ func (p *BluetoothHidHostProxy) GetConnectionPolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHidHost, MethodIBluetoothHidHostGetConnectionPolicy, TransactionIBluetoothHidHostGetConnectionPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHidHost, MethodIBluetoothHidHostGetConnectionPolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHidHost, MethodIBluetoothHidHostGetConnectionPolicy, _err)
 	}
@@ -778,7 +782,7 @@ func (p *BluetoothHidHostProxy) SetPreferredTransport(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHidHost, MethodIBluetoothHidHostSetPreferredTransport, TransactionIBluetoothHidHostSetPreferredTransport)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHidHost, MethodIBluetoothHidHostSetPreferredTransport)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHidHost, MethodIBluetoothHidHostSetPreferredTransport, _err)
 	}
@@ -864,7 +868,7 @@ func (p *BluetoothHidHostProxy) GetPreferredTransport(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHidHost, MethodIBluetoothHidHostGetPreferredTransport, TransactionIBluetoothHidHostGetPreferredTransport)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHidHost, MethodIBluetoothHidHostGetPreferredTransport)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHidHost, MethodIBluetoothHidHostGetPreferredTransport, _err)
 	}
@@ -950,7 +954,7 @@ func (p *BluetoothHidHostProxy) GetProtocolMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHidHost, MethodIBluetoothHidHostGetProtocolMode, TransactionIBluetoothHidHostGetProtocolMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHidHost, MethodIBluetoothHidHostGetProtocolMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHidHost, MethodIBluetoothHidHostGetProtocolMode, _err)
 	}
@@ -1036,7 +1040,7 @@ func (p *BluetoothHidHostProxy) VirtualUnplug(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHidHost, MethodIBluetoothHidHostVirtualUnplug, TransactionIBluetoothHidHostVirtualUnplug)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHidHost, MethodIBluetoothHidHostVirtualUnplug)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHidHost, MethodIBluetoothHidHostVirtualUnplug, _err)
 	}
@@ -1127,7 +1131,7 @@ func (p *BluetoothHidHostProxy) SetProtocolMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHidHost, MethodIBluetoothHidHostSetProtocolMode, TransactionIBluetoothHidHostSetProtocolMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHidHost, MethodIBluetoothHidHostSetProtocolMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHidHost, MethodIBluetoothHidHostSetProtocolMode, _err)
 	}
@@ -1228,7 +1232,7 @@ func (p *BluetoothHidHostProxy) GetReport(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHidHost, MethodIBluetoothHidHostGetReport, TransactionIBluetoothHidHostGetReport)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHidHost, MethodIBluetoothHidHostGetReport)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHidHost, MethodIBluetoothHidHostGetReport, _err)
 	}
@@ -1324,7 +1328,7 @@ func (p *BluetoothHidHostProxy) SetReport(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHidHost, MethodIBluetoothHidHostSetReport, TransactionIBluetoothHidHostSetReport)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHidHost, MethodIBluetoothHidHostSetReport)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHidHost, MethodIBluetoothHidHostSetReport, _err)
 	}
@@ -1415,7 +1419,7 @@ func (p *BluetoothHidHostProxy) SendData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHidHost, MethodIBluetoothHidHostSendData, TransactionIBluetoothHidHostSendData)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHidHost, MethodIBluetoothHidHostSendData)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHidHost, MethodIBluetoothHidHostSendData, _err)
 	}
@@ -1501,7 +1505,7 @@ func (p *BluetoothHidHostProxy) GetIdleTime(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHidHost, MethodIBluetoothHidHostGetIdleTime, TransactionIBluetoothHidHostGetIdleTime)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHidHost, MethodIBluetoothHidHostGetIdleTime)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHidHost, MethodIBluetoothHidHostGetIdleTime, _err)
 	}
@@ -1592,7 +1596,7 @@ func (p *BluetoothHidHostProxy) SetIdleTime(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHidHost, MethodIBluetoothHidHostSetIdleTime, TransactionIBluetoothHidHostSetIdleTime)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHidHost, MethodIBluetoothHidHostSetIdleTime)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHidHost, MethodIBluetoothHidHostSetIdleTime, _err)
 	}

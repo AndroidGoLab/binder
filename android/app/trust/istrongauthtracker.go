@@ -75,7 +75,7 @@ func (p *StrongAuthTrackerProxy) OnStrongAuthRequiredChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStrongAuthTracker, MethodIStrongAuthTrackerOnStrongAuthRequiredChanged, TransactionIStrongAuthTrackerOnStrongAuthRequiredChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStrongAuthTracker, MethodIStrongAuthTrackerOnStrongAuthRequiredChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStrongAuthTracker, MethodIStrongAuthTrackerOnStrongAuthRequiredChanged, _err)
 	}
@@ -124,7 +124,7 @@ func (p *StrongAuthTrackerProxy) OnIsNonStrongBiometricAllowedChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStrongAuthTracker, MethodIStrongAuthTrackerOnIsNonStrongBiometricAllowedChanged, TransactionIStrongAuthTrackerOnIsNonStrongBiometricAllowedChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStrongAuthTracker, MethodIStrongAuthTrackerOnIsNonStrongBiometricAllowedChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStrongAuthTracker, MethodIStrongAuthTrackerOnIsNonStrongBiometricAllowedChanged, _err)
 	}

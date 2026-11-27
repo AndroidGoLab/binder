@@ -24,7 +24,11 @@ func (s *MloLink) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WritePaddedByte(s.LinkId)
-	p.WriteByteArray(s.StaLinkMacAddress)
+	if s.StaLinkMacAddress == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.StaLinkMacAddress)
+	}
 	p.WritePaddedByte(s.TidsUplinkMap)
 	p.WritePaddedByte(s.TidsDownlinkMap)
 	p.WriteFixedByteArray(s.ApLinkMacAddress, 6)

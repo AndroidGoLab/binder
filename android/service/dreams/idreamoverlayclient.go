@@ -103,7 +103,7 @@ func (p *DreamOverlayClientProxy) StartDream(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDreamOverlayClient, MethodIDreamOverlayClientStartDream, TransactionIDreamOverlayClientStartDream)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamOverlayClient, MethodIDreamOverlayClientStartDream)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamOverlayClient, MethodIDreamOverlayClientStartDream, _err)
 	}
@@ -147,7 +147,7 @@ func (p *DreamOverlayClientProxy) WakeUp(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDreamOverlayClient)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDreamOverlayClient, MethodIDreamOverlayClientWakeUp, TransactionIDreamOverlayClientWakeUp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamOverlayClient, MethodIDreamOverlayClientWakeUp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamOverlayClient, MethodIDreamOverlayClientWakeUp, _err)
 	}
@@ -186,7 +186,7 @@ func (p *DreamOverlayClientProxy) EndDream(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDreamOverlayClient)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDreamOverlayClient, MethodIDreamOverlayClientEndDream, TransactionIDreamOverlayClientEndDream)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamOverlayClient, MethodIDreamOverlayClientEndDream)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamOverlayClient, MethodIDreamOverlayClientEndDream, _err)
 	}

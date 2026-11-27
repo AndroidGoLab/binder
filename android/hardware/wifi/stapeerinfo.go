@@ -22,9 +22,7 @@ func (s *StaPeerInfo) MarshalParcel(
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(int32(s.StaCount))
 	p.WriteInt32(int32(s.ChanUtil))
-	if s.RateStats == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.RateStats)))
 		for _, _item := range s.RateStats {
 			p.WriteInt32(1)

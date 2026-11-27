@@ -80,7 +80,7 @@ func (p *NsdManagerProxy) Connect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINsdManager, MethodINsdManagerConnect, TransactionINsdManagerConnect)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdManager, MethodINsdManagerConnect)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINsdManager, MethodINsdManagerConnect, _err)
 	}

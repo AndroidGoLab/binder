@@ -79,7 +79,7 @@ func (p *TunerTimeFilterProxy) SetTimeStamp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerTimeFilter, MethodITunerTimeFilterSetTimeStamp, TransactionITunerTimeFilterSetTimeStamp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerTimeFilter, MethodITunerTimeFilterSetTimeStamp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerTimeFilter, MethodITunerTimeFilterSetTimeStamp, _err)
 	}
@@ -118,7 +118,7 @@ func (p *TunerTimeFilterProxy) ClearTimeStamp(
 	}()
 	_data.WriteInterfaceToken(DescriptorITunerTimeFilter)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerTimeFilter, MethodITunerTimeFilterClearTimeStamp, TransactionITunerTimeFilterClearTimeStamp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerTimeFilter, MethodITunerTimeFilterClearTimeStamp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerTimeFilter, MethodITunerTimeFilterClearTimeStamp, _err)
 	}
@@ -157,7 +157,7 @@ func (p *TunerTimeFilterProxy) GetSourceTime(
 	}()
 	_data.WriteInterfaceToken(DescriptorITunerTimeFilter)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerTimeFilter, MethodITunerTimeFilterGetSourceTime, TransactionITunerTimeFilterGetSourceTime)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerTimeFilter, MethodITunerTimeFilterGetSourceTime)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITunerTimeFilter, MethodITunerTimeFilterGetSourceTime, _err)
 	}
@@ -201,7 +201,7 @@ func (p *TunerTimeFilterProxy) GetTimeStamp(
 	}()
 	_data.WriteInterfaceToken(DescriptorITunerTimeFilter)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerTimeFilter, MethodITunerTimeFilterGetTimeStamp, TransactionITunerTimeFilterGetTimeStamp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerTimeFilter, MethodITunerTimeFilterGetTimeStamp)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITunerTimeFilter, MethodITunerTimeFilterGetTimeStamp, _err)
 	}
@@ -245,7 +245,7 @@ func (p *TunerTimeFilterProxy) Close(
 	}()
 	_data.WriteInterfaceToken(DescriptorITunerTimeFilter)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerTimeFilter, MethodITunerTimeFilterClose, TransactionITunerTimeFilterClose)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerTimeFilter, MethodITunerTimeFilterClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerTimeFilter, MethodITunerTimeFilterClose, _err)
 	}

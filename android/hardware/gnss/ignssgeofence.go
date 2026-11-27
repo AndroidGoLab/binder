@@ -87,7 +87,7 @@ func (p *GnssGeofenceProxy) SetCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssGeofence, MethodIGnssGeofenceSetCallback, TransactionIGnssGeofenceSetCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssGeofence, MethodIGnssGeofenceSetCallback, TransactionIGnssGeofenceSetCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssGeofence, MethodIGnssGeofenceSetCallback, _err)
 	}
@@ -182,7 +182,7 @@ func (p *GnssGeofenceProxy) AddGeofence(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssGeofence, MethodIGnssGeofenceAddGeofence, TransactionIGnssGeofenceAddGeofence)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssGeofence, MethodIGnssGeofenceAddGeofence, TransactionIGnssGeofenceAddGeofence)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssGeofence, MethodIGnssGeofenceAddGeofence, _err)
 	}
@@ -237,7 +237,7 @@ func (p *GnssGeofenceProxy) PauseGeofence(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssGeofence, MethodIGnssGeofencePauseGeofence, TransactionIGnssGeofencePauseGeofence)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssGeofence, MethodIGnssGeofencePauseGeofence, TransactionIGnssGeofencePauseGeofence)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssGeofence, MethodIGnssGeofencePauseGeofence, _err)
 	}
@@ -297,7 +297,7 @@ func (p *GnssGeofenceProxy) ResumeGeofence(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssGeofence, MethodIGnssGeofenceResumeGeofence, TransactionIGnssGeofenceResumeGeofence)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssGeofence, MethodIGnssGeofenceResumeGeofence, TransactionIGnssGeofenceResumeGeofence)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssGeofence, MethodIGnssGeofenceResumeGeofence, _err)
 	}
@@ -352,7 +352,7 @@ func (p *GnssGeofenceProxy) RemoveGeofence(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssGeofence, MethodIGnssGeofenceRemoveGeofence, TransactionIGnssGeofenceRemoveGeofence)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssGeofence, MethodIGnssGeofenceRemoveGeofence, TransactionIGnssGeofenceRemoveGeofence)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssGeofence, MethodIGnssGeofenceRemoveGeofence, _err)
 	}

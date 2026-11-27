@@ -142,7 +142,7 @@ func (p *SatelliteProxy) SetSatelliteListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatellite, MethodISatelliteSetSatelliteListener, TransactionISatelliteSetSatelliteListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatellite, MethodISatelliteSetSatelliteListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatellite, MethodISatelliteSetSatelliteListener, _err)
 	}
@@ -204,7 +204,7 @@ func (p *SatelliteProxy) RequestSatelliteListeningEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatellite, MethodISatelliteRequestSatelliteListeningEnabled, TransactionISatelliteRequestSatelliteListeningEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatellite, MethodISatelliteRequestSatelliteListeningEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatellite, MethodISatelliteRequestSatelliteListeningEnabled, _err)
 	}
@@ -261,7 +261,7 @@ func (p *SatelliteProxy) EnableCellularModemWhileSatelliteModeIsOn(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatellite, MethodISatelliteEnableCellularModemWhileSatelliteModeIsOn, TransactionISatelliteEnableCellularModemWhileSatelliteModeIsOn)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatellite, MethodISatelliteEnableCellularModemWhileSatelliteModeIsOn)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatellite, MethodISatelliteEnableCellularModemWhileSatelliteModeIsOn, _err)
 	}
@@ -328,7 +328,7 @@ func (p *SatelliteProxy) RequestSatelliteEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatellite, MethodISatelliteRequestSatelliteEnabled, TransactionISatelliteRequestSatelliteEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatellite, MethodISatelliteRequestSatelliteEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatellite, MethodISatelliteRequestSatelliteEnabled, _err)
 	}
@@ -389,7 +389,7 @@ func (p *SatelliteProxy) RequestIsSatelliteEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatellite, MethodISatelliteRequestIsSatelliteEnabled, TransactionISatelliteRequestIsSatelliteEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatellite, MethodISatelliteRequestIsSatelliteEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatellite, MethodISatelliteRequestIsSatelliteEnabled, _err)
 	}
@@ -450,7 +450,7 @@ func (p *SatelliteProxy) RequestIsSatelliteSupported(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatellite, MethodISatelliteRequestIsSatelliteSupported, TransactionISatelliteRequestIsSatelliteSupported)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatellite, MethodISatelliteRequestIsSatelliteSupported)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatellite, MethodISatelliteRequestIsSatelliteSupported, _err)
 	}
@@ -511,7 +511,7 @@ func (p *SatelliteProxy) RequestSatelliteCapabilities(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatellite, MethodISatelliteRequestSatelliteCapabilities, TransactionISatelliteRequestSatelliteCapabilities)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatellite, MethodISatelliteRequestSatelliteCapabilities)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatellite, MethodISatelliteRequestSatelliteCapabilities, _err)
 	}
@@ -563,7 +563,7 @@ func (p *SatelliteProxy) StartSendingSatellitePointingInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatellite, MethodISatelliteStartSendingSatellitePointingInfo, TransactionISatelliteStartSendingSatellitePointingInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatellite, MethodISatelliteStartSendingSatellitePointingInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatellite, MethodISatelliteStartSendingSatellitePointingInfo, _err)
 	}
@@ -615,7 +615,7 @@ func (p *SatelliteProxy) StopSendingSatellitePointingInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatellite, MethodISatelliteStopSendingSatellitePointingInfo, TransactionISatelliteStopSendingSatellitePointingInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatellite, MethodISatelliteStopSendingSatellitePointingInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatellite, MethodISatelliteStopSendingSatellitePointingInfo, _err)
 	}
@@ -657,11 +657,7 @@ func (p *SatelliteProxy) ProvisionSatelliteService(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(token)
-		if provisionData == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(provisionData)
-		}
+		_data.WriteByteArray(provisionData)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -672,11 +668,7 @@ func (p *SatelliteProxy) ProvisionSatelliteService(
 			case 0:
 				_data.WriteString16(token)
 			case 1:
-				if provisionData == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(provisionData)
-				}
+				_data.WriteByteArray(provisionData)
 			case 2:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -685,7 +677,7 @@ func (p *SatelliteProxy) ProvisionSatelliteService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatellite, MethodISatelliteProvisionSatelliteService, TransactionISatelliteProvisionSatelliteService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatellite, MethodISatelliteProvisionSatelliteService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatellite, MethodISatelliteProvisionSatelliteService, _err)
 	}
@@ -742,7 +734,7 @@ func (p *SatelliteProxy) DeprovisionSatelliteService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatellite, MethodISatelliteDeprovisionSatelliteService, TransactionISatelliteDeprovisionSatelliteService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatellite, MethodISatelliteDeprovisionSatelliteService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatellite, MethodISatelliteDeprovisionSatelliteService, _err)
 	}
@@ -803,7 +795,7 @@ func (p *SatelliteProxy) RequestIsSatelliteProvisioned(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatellite, MethodISatelliteRequestIsSatelliteProvisioned, TransactionISatelliteRequestIsSatelliteProvisioned)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatellite, MethodISatelliteRequestIsSatelliteProvisioned)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatellite, MethodISatelliteRequestIsSatelliteProvisioned, _err)
 	}
@@ -855,7 +847,7 @@ func (p *SatelliteProxy) PollPendingSatelliteDatagrams(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatellite, MethodISatellitePollPendingSatelliteDatagrams, TransactionISatellitePollPendingSatelliteDatagrams)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatellite, MethodISatellitePollPendingSatelliteDatagrams)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatellite, MethodISatellitePollPendingSatelliteDatagrams, _err)
 	}
@@ -923,7 +915,7 @@ func (p *SatelliteProxy) SendSatelliteDatagram(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatellite, MethodISatelliteSendSatelliteDatagram, TransactionISatelliteSendSatelliteDatagram)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatellite, MethodISatelliteSendSatelliteDatagram)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatellite, MethodISatelliteSendSatelliteDatagram, _err)
 	}
@@ -984,7 +976,7 @@ func (p *SatelliteProxy) RequestSatelliteModemState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatellite, MethodISatelliteRequestSatelliteModemState, TransactionISatelliteRequestSatelliteModemState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatellite, MethodISatelliteRequestSatelliteModemState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatellite, MethodISatelliteRequestSatelliteModemState, _err)
 	}
@@ -1045,7 +1037,7 @@ func (p *SatelliteProxy) RequestTimeForNextSatelliteVisibility(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatellite, MethodISatelliteRequestTimeForNextSatelliteVisibility, TransactionISatelliteRequestTimeForNextSatelliteVisibility)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatellite, MethodISatelliteRequestTimeForNextSatelliteVisibility)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatellite, MethodISatelliteRequestTimeForNextSatelliteVisibility, _err)
 	}
@@ -1089,13 +1081,17 @@ func (p *SatelliteProxy) SetSatellitePlmn(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(simSlot)
-		{
+		if carrierPlmnList == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(carrierPlmnList)))
 			for _, _item := range carrierPlmnList {
 				_data.WriteString16(_item)
 			}
 		}
-		{
+		if allSatellitePlmnList == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(allSatellitePlmnList)))
 			for _, _item := range allSatellitePlmnList {
 				_data.WriteString16(_item)
@@ -1111,14 +1107,18 @@ func (p *SatelliteProxy) SetSatellitePlmn(
 			case 0:
 				_data.WriteInt32(simSlot)
 			case 1:
-				{
+				if carrierPlmnList == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(carrierPlmnList)))
 					for _, _item := range carrierPlmnList {
 						_data.WriteString16(_item)
 					}
 				}
 			case 2:
-				{
+				if allSatellitePlmnList == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(allSatellitePlmnList)))
 					for _, _item := range allSatellitePlmnList {
 						_data.WriteString16(_item)
@@ -1132,7 +1132,7 @@ func (p *SatelliteProxy) SetSatellitePlmn(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatellite, MethodISatelliteSetSatellitePlmn, TransactionISatelliteSetSatellitePlmn)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatellite, MethodISatelliteSetSatellitePlmn)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatellite, MethodISatelliteSetSatellitePlmn, _err)
 	}
@@ -1194,7 +1194,7 @@ func (p *SatelliteProxy) SetSatelliteEnabledForCarrier(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatellite, MethodISatelliteSetSatelliteEnabledForCarrier, TransactionISatelliteSetSatelliteEnabledForCarrier)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatellite, MethodISatelliteSetSatelliteEnabledForCarrier)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatellite, MethodISatelliteSetSatelliteEnabledForCarrier, _err)
 	}
@@ -1260,7 +1260,7 @@ func (p *SatelliteProxy) RequestIsSatelliteEnabledForCarrier(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatellite, MethodISatelliteRequestIsSatelliteEnabledForCarrier, TransactionISatelliteRequestIsSatelliteEnabledForCarrier)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatellite, MethodISatelliteRequestIsSatelliteEnabledForCarrier)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatellite, MethodISatelliteRequestIsSatelliteEnabledForCarrier, _err)
 	}
@@ -1321,7 +1321,7 @@ func (p *SatelliteProxy) RequestSignalStrength(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatellite, MethodISatelliteRequestSignalStrength, TransactionISatelliteRequestSignalStrength)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatellite, MethodISatelliteRequestSignalStrength)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatellite, MethodISatelliteRequestSignalStrength, _err)
 	}
@@ -1373,7 +1373,7 @@ func (p *SatelliteProxy) StartSendingNtnSignalStrength(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatellite, MethodISatelliteStartSendingNtnSignalStrength, TransactionISatelliteStartSendingNtnSignalStrength)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatellite, MethodISatelliteStartSendingNtnSignalStrength)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatellite, MethodISatelliteStartSendingNtnSignalStrength, _err)
 	}
@@ -1425,7 +1425,7 @@ func (p *SatelliteProxy) StopSendingNtnSignalStrength(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatellite, MethodISatelliteStopSendingNtnSignalStrength, TransactionISatelliteStopSendingNtnSignalStrength)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatellite, MethodISatelliteStopSendingNtnSignalStrength)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatellite, MethodISatelliteStopSendingNtnSignalStrength, _err)
 	}
@@ -1477,7 +1477,7 @@ func (p *SatelliteProxy) AbortSendingSatelliteDatagrams(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatellite, MethodISatelliteAbortSendingSatelliteDatagrams, TransactionISatelliteAbortSendingSatelliteDatagrams)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatellite, MethodISatelliteAbortSendingSatelliteDatagrams)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatellite, MethodISatelliteAbortSendingSatelliteDatagrams, _err)
 	}

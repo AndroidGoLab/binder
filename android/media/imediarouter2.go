@@ -78,7 +78,9 @@ func (p *MediaRouter2Proxy) NotifyRouterRegistered(
 		"Landroid/media/RoutingSessionInfo;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if currentRoutes == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(currentRoutes)))
 			for _, _item := range currentRoutes {
 				_data.WriteInt32(1)
@@ -96,7 +98,9 @@ func (p *MediaRouter2Proxy) NotifyRouterRegistered(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if currentRoutes == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(currentRoutes)))
 					for _, _item := range currentRoutes {
 						_data.WriteInt32(1)
@@ -114,7 +118,7 @@ func (p *MediaRouter2Proxy) NotifyRouterRegistered(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouter2, MethodIMediaRouter2NotifyRouterRegistered, TransactionIMediaRouter2NotifyRouterRegistered)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouter2, MethodIMediaRouter2NotifyRouterRegistered)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouter2, MethodIMediaRouter2NotifyRouterRegistered, _err)
 	}
@@ -151,7 +155,9 @@ func (p *MediaRouter2Proxy) NotifyRoutesUpdated(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if routes == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(routes)))
 			for _, _item := range routes {
 				_data.WriteInt32(1)
@@ -165,7 +171,9 @@ func (p *MediaRouter2Proxy) NotifyRoutesUpdated(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if routes == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(routes)))
 					for _, _item := range routes {
 						_data.WriteInt32(1)
@@ -178,7 +186,7 @@ func (p *MediaRouter2Proxy) NotifyRoutesUpdated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouter2, MethodIMediaRouter2NotifyRoutesUpdated, TransactionIMediaRouter2NotifyRoutesUpdated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouter2, MethodIMediaRouter2NotifyRoutesUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouter2, MethodIMediaRouter2NotifyRoutesUpdated, _err)
 	}
@@ -241,7 +249,7 @@ func (p *MediaRouter2Proxy) NotifySessionCreated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouter2, MethodIMediaRouter2NotifySessionCreated, TransactionIMediaRouter2NotifySessionCreated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouter2, MethodIMediaRouter2NotifySessionCreated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouter2, MethodIMediaRouter2NotifySessionCreated, _err)
 	}
@@ -291,7 +299,7 @@ func (p *MediaRouter2Proxy) NotifySessionInfoChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouter2, MethodIMediaRouter2NotifySessionInfoChanged, TransactionIMediaRouter2NotifySessionInfoChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouter2, MethodIMediaRouter2NotifySessionInfoChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouter2, MethodIMediaRouter2NotifySessionInfoChanged, _err)
 	}
@@ -341,7 +349,7 @@ func (p *MediaRouter2Proxy) NotifySessionReleased(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouter2, MethodIMediaRouter2NotifySessionReleased, TransactionIMediaRouter2NotifySessionReleased)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouter2, MethodIMediaRouter2NotifySessionReleased)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouter2, MethodIMediaRouter2NotifySessionReleased, _err)
 	}
@@ -427,7 +435,7 @@ func (p *MediaRouter2Proxy) RequestCreateSessionByManager(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouter2, MethodIMediaRouter2RequestCreateSessionByManager, TransactionIMediaRouter2RequestCreateSessionByManager)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouter2, MethodIMediaRouter2RequestCreateSessionByManager)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouter2, MethodIMediaRouter2RequestCreateSessionByManager, _err)
 	}

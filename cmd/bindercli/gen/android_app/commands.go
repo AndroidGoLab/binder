@@ -42374,6 +42374,9 @@ func newCmdAndroidAppINotificationManager_PullStats() *cobra.Command {
 			}
 
 			var flagStats []int32
+			if _n, _ := cmd.Flags().GetInt32("stats-length"); _n > 0 {
+				flagStats = make([]int32, _n)
+			}
 			result, err := svcProxy.PullStats(ctx, flagStartNs, flagReport, flagDoAgg, &flagStats)
 			if err != nil {
 				return fmt.Errorf("android.app.INotificationManager.PullStats: %w", err)
@@ -42396,6 +42399,7 @@ func newCmdAndroidAppINotificationManager_PullStats() *cobra.Command {
 	_ = cmd.MarkFlagRequired("report")
 	cmd.Flags().Bool("doAgg", false, "doAgg (bool)")
 	_ = cmd.MarkFlagRequired("doAgg")
+	cmd.Flags().Int32("stats-length", 0, "number of stats elements to request (out array)")
 
 	return cmd
 }

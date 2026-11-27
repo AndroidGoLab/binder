@@ -22,6 +22,10 @@ type GenOptions struct {
 	IncompleteCodecs    map[string]bool
 	NativeScannerInputs NativeScannerInputs
 	scannerInput        *parser.TypeSpecifier
+	// Stable reports a VintfStability interface or parcelable, used by the
+	// NDK or C++ backend: non-@nullable arrays must not be null and
+	// transaction codes are frozen by versioned AIDL.
+	Stable bool
 	// CycleTypeCallback is called when a type is redirected to a "types"
 	// sub-package to break an import cycle. The callback receives the
 	// qualified AIDL name and the types sub-package AIDL name.

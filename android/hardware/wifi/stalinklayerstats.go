@@ -24,9 +24,7 @@ func (s *StaLinkLayerStats) MarshalParcel(
 	if _err := s.Iface.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	if s.Radios == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Radios)))
 		for _, _item := range s.Radios {
 			p.WriteInt32(1)

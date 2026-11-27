@@ -66,7 +66,7 @@ func (p *CarPowerPolicyServerProxy) GetCurrentPowerPolicy(
 	}()
 	_data.WriteInterfaceToken(DescriptorICarPowerPolicyServer)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarPowerPolicyServer, MethodICarPowerPolicyServerGetCurrentPowerPolicy, TransactionICarPowerPolicyServerGetCurrentPowerPolicy)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICarPowerPolicyServer, MethodICarPowerPolicyServerGetCurrentPowerPolicy, TransactionICarPowerPolicyServerGetCurrentPowerPolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICarPowerPolicyServer, MethodICarPowerPolicyServerGetCurrentPowerPolicy, _err)
 	}
@@ -131,7 +131,7 @@ func (p *CarPowerPolicyServerProxy) GetPowerComponentState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarPowerPolicyServer, MethodICarPowerPolicyServerGetPowerComponentState, TransactionICarPowerPolicyServerGetPowerComponentState)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICarPowerPolicyServer, MethodICarPowerPolicyServerGetPowerComponentState, TransactionICarPowerPolicyServerGetPowerComponentState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICarPowerPolicyServer, MethodICarPowerPolicyServerGetPowerComponentState, _err)
 	}
@@ -210,7 +210,7 @@ func (p *CarPowerPolicyServerProxy) RegisterPowerPolicyChangeCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarPowerPolicyServer, MethodICarPowerPolicyServerRegisterPowerPolicyChangeCallback, TransactionICarPowerPolicyServerRegisterPowerPolicyChangeCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICarPowerPolicyServer, MethodICarPowerPolicyServerRegisterPowerPolicyChangeCallback, TransactionICarPowerPolicyServerRegisterPowerPolicyChangeCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarPowerPolicyServer, MethodICarPowerPolicyServerRegisterPowerPolicyChangeCallback, _err)
 	}
@@ -278,7 +278,7 @@ func (p *CarPowerPolicyServerProxy) UnregisterPowerPolicyChangeCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarPowerPolicyServer, MethodICarPowerPolicyServerUnregisterPowerPolicyChangeCallback, TransactionICarPowerPolicyServerUnregisterPowerPolicyChangeCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICarPowerPolicyServer, MethodICarPowerPolicyServerUnregisterPowerPolicyChangeCallback, TransactionICarPowerPolicyServerUnregisterPowerPolicyChangeCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarPowerPolicyServer, MethodICarPowerPolicyServerUnregisterPowerPolicyChangeCallback, _err)
 	}
@@ -338,7 +338,7 @@ func (p *CarPowerPolicyServerProxy) ApplyPowerPolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarPowerPolicyServer, MethodICarPowerPolicyServerApplyPowerPolicy, TransactionICarPowerPolicyServerApplyPowerPolicy)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICarPowerPolicyServer, MethodICarPowerPolicyServerApplyPowerPolicy, TransactionICarPowerPolicyServerApplyPowerPolicy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarPowerPolicyServer, MethodICarPowerPolicyServerApplyPowerPolicy, _err)
 	}
@@ -393,7 +393,7 @@ func (p *CarPowerPolicyServerProxy) SetPowerPolicyGroup(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarPowerPolicyServer, MethodICarPowerPolicyServerSetPowerPolicyGroup, TransactionICarPowerPolicyServerSetPowerPolicyGroup)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICarPowerPolicyServer, MethodICarPowerPolicyServerSetPowerPolicyGroup, TransactionICarPowerPolicyServerSetPowerPolicyGroup)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarPowerPolicyServer, MethodICarPowerPolicyServerSetPowerPolicyGroup, _err)
 	}

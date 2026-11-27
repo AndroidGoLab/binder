@@ -77,7 +77,7 @@ func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierApps(
 	}()
 	_data.WriteInterfaceToken(DescriptorISystemConfig)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemConfig, MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierApps, TransactionISystemConfigGetDisabledUntilUsedPreinstalledCarrierApps)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemConfig, MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierApps)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISystemConfig, MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierApps, _err)
 	}
@@ -134,7 +134,7 @@ func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierAssociatedApp
 	}()
 	_data.WriteInterfaceToken(DescriptorISystemConfig)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemConfig, MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedApps, TransactionISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedApps)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemConfig, MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedApps)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISystemConfig, MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedApps, _err)
 	}
@@ -194,7 +194,7 @@ func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierAssociatedApp
 	}()
 	_data.WriteInterfaceToken(DescriptorISystemConfig)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemConfig, MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries, TransactionISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemConfig, MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISystemConfig, MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries, _err)
 	}
@@ -270,7 +270,7 @@ func (p *SystemConfigProxy) GetSystemPermissionUids(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemConfig, MethodISystemConfigGetSystemPermissionUids, TransactionISystemConfigGetSystemPermissionUids)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemConfig, MethodISystemConfigGetSystemPermissionUids)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISystemConfig, MethodISystemConfigGetSystemPermissionUids, _err)
 	}
@@ -343,7 +343,7 @@ func (p *SystemConfigProxy) GetEnabledComponentOverrides(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemConfig, MethodISystemConfigGetEnabledComponentOverrides, TransactionISystemConfigGetEnabledComponentOverrides)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemConfig, MethodISystemConfigGetEnabledComponentOverrides)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISystemConfig, MethodISystemConfigGetEnabledComponentOverrides, _err)
 	}
@@ -405,7 +405,7 @@ func (p *SystemConfigProxy) GetDefaultVrComponents(
 	}()
 	_data.WriteInterfaceToken(DescriptorISystemConfig)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemConfig, MethodISystemConfigGetDefaultVrComponents, TransactionISystemConfigGetDefaultVrComponents)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemConfig, MethodISystemConfigGetDefaultVrComponents)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISystemConfig, MethodISystemConfigGetDefaultVrComponents, _err)
 	}
@@ -467,7 +467,7 @@ func (p *SystemConfigProxy) GetPreventUserDisablePackages(
 	}()
 	_data.WriteInterfaceToken(DescriptorISystemConfig)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemConfig, MethodISystemConfigGetPreventUserDisablePackages, TransactionISystemConfigGetPreventUserDisablePackages)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemConfig, MethodISystemConfigGetPreventUserDisablePackages)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISystemConfig, MethodISystemConfigGetPreventUserDisablePackages, _err)
 	}
@@ -524,7 +524,7 @@ func (p *SystemConfigProxy) GetEnhancedConfirmationTrustedPackages(
 	}()
 	_data.WriteInterfaceToken(DescriptorISystemConfig)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemConfig, MethodISystemConfigGetEnhancedConfirmationTrustedPackages, TransactionISystemConfigGetEnhancedConfirmationTrustedPackages)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemConfig, MethodISystemConfigGetEnhancedConfirmationTrustedPackages)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISystemConfig, MethodISystemConfigGetEnhancedConfirmationTrustedPackages, _err)
 	}
@@ -586,7 +586,7 @@ func (p *SystemConfigProxy) GetEnhancedConfirmationTrustedInstallers(
 	}()
 	_data.WriteInterfaceToken(DescriptorISystemConfig)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemConfig, MethodISystemConfigGetEnhancedConfirmationTrustedInstallers, TransactionISystemConfigGetEnhancedConfirmationTrustedInstallers)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemConfig, MethodISystemConfigGetEnhancedConfirmationTrustedInstallers)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISystemConfig, MethodISystemConfigGetEnhancedConfirmationTrustedInstallers, _err)
 	}

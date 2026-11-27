@@ -51,7 +51,7 @@ func (p *RemoteAnimationFinishedCallbackProxy) OnAnimationFinished(
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteAnimationFinishedCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteAnimationFinishedCallback, MethodIRemoteAnimationFinishedCallbackOnAnimationFinished, TransactionIRemoteAnimationFinishedCallbackOnAnimationFinished)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteAnimationFinishedCallback, MethodIRemoteAnimationFinishedCallbackOnAnimationFinished)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteAnimationFinishedCallback, MethodIRemoteAnimationFinishedCallbackOnAnimationFinished, _err)
 	}

@@ -80,7 +80,7 @@ func (p *AccessibilityInputMethodSessionCallbackProxy) SessionCreated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityInputMethodSessionCallback, MethodIAccessibilityInputMethodSessionCallbackSessionCreated, TransactionIAccessibilityInputMethodSessionCallbackSessionCreated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityInputMethodSessionCallback, MethodIAccessibilityInputMethodSessionCallbackSessionCreated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityInputMethodSessionCallback, MethodIAccessibilityInputMethodSessionCallbackSessionCreated, _err)
 	}

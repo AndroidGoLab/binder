@@ -122,7 +122,7 @@ func (p *WifiNanIfaceProxy) GetName(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiNanIface)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiNanIface, MethodIWifiNanIfaceGetName, TransactionIWifiNanIfaceGetName)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIface, MethodIWifiNanIfaceGetName, TransactionIWifiNanIfaceGetName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIface, MethodIWifiNanIfaceGetName, _err)
 	}
@@ -204,7 +204,7 @@ func (p *WifiNanIfaceProxy) ConfigRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiNanIface, MethodIWifiNanIfaceConfigRequest, TransactionIWifiNanIfaceConfigRequest)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIface, MethodIWifiNanIfaceConfigRequest, TransactionIWifiNanIfaceConfigRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIface, MethodIWifiNanIfaceConfigRequest, _err)
 	}
@@ -264,7 +264,7 @@ func (p *WifiNanIfaceProxy) CreateDataInterfaceRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiNanIface, MethodIWifiNanIfaceCreateDataInterfaceRequest, TransactionIWifiNanIfaceCreateDataInterfaceRequest)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIface, MethodIWifiNanIfaceCreateDataInterfaceRequest, TransactionIWifiNanIfaceCreateDataInterfaceRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIface, MethodIWifiNanIfaceCreateDataInterfaceRequest, _err)
 	}
@@ -324,7 +324,7 @@ func (p *WifiNanIfaceProxy) DeleteDataInterfaceRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiNanIface, MethodIWifiNanIfaceDeleteDataInterfaceRequest, TransactionIWifiNanIfaceDeleteDataInterfaceRequest)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIface, MethodIWifiNanIfaceDeleteDataInterfaceRequest, TransactionIWifiNanIfaceDeleteDataInterfaceRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIface, MethodIWifiNanIfaceDeleteDataInterfaceRequest, _err)
 	}
@@ -379,7 +379,7 @@ func (p *WifiNanIfaceProxy) DisableRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiNanIface, MethodIWifiNanIfaceDisableRequest, TransactionIWifiNanIfaceDisableRequest)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIface, MethodIWifiNanIfaceDisableRequest, TransactionIWifiNanIfaceDisableRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIface, MethodIWifiNanIfaceDisableRequest, _err)
 	}
@@ -456,7 +456,7 @@ func (p *WifiNanIfaceProxy) EnableRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiNanIface, MethodIWifiNanIfaceEnableRequest, TransactionIWifiNanIfaceEnableRequest)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIface, MethodIWifiNanIfaceEnableRequest, TransactionIWifiNanIfaceEnableRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIface, MethodIWifiNanIfaceEnableRequest, _err)
 	}
@@ -511,7 +511,7 @@ func (p *WifiNanIfaceProxy) GetCapabilitiesRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiNanIface, MethodIWifiNanIfaceGetCapabilitiesRequest, TransactionIWifiNanIfaceGetCapabilitiesRequest)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIface, MethodIWifiNanIfaceGetCapabilitiesRequest, TransactionIWifiNanIfaceGetCapabilitiesRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIface, MethodIWifiNanIfaceGetCapabilitiesRequest, _err)
 	}
@@ -577,7 +577,7 @@ func (p *WifiNanIfaceProxy) InitiateDataPathRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiNanIface, MethodIWifiNanIfaceInitiateDataPathRequest, TransactionIWifiNanIfaceInitiateDataPathRequest)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIface, MethodIWifiNanIfaceInitiateDataPathRequest, TransactionIWifiNanIfaceInitiateDataPathRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIface, MethodIWifiNanIfaceInitiateDataPathRequest, _err)
 	}
@@ -640,7 +640,7 @@ func (p *WifiNanIfaceProxy) RegisterEventCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiNanIface, MethodIWifiNanIfaceRegisterEventCallback, TransactionIWifiNanIfaceRegisterEventCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIface, MethodIWifiNanIfaceRegisterEventCallback, TransactionIWifiNanIfaceRegisterEventCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIface, MethodIWifiNanIfaceRegisterEventCallback, _err)
 	}
@@ -711,7 +711,7 @@ func (p *WifiNanIfaceProxy) RespondToDataPathIndicationRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiNanIface, MethodIWifiNanIfaceRespondToDataPathIndicationRequest, TransactionIWifiNanIfaceRespondToDataPathIndicationRequest)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIface, MethodIWifiNanIfaceRespondToDataPathIndicationRequest, TransactionIWifiNanIfaceRespondToDataPathIndicationRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIface, MethodIWifiNanIfaceRespondToDataPathIndicationRequest, _err)
 	}
@@ -777,7 +777,7 @@ func (p *WifiNanIfaceProxy) StartPublishRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiNanIface, MethodIWifiNanIfaceStartPublishRequest, TransactionIWifiNanIfaceStartPublishRequest)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIface, MethodIWifiNanIfaceStartPublishRequest, TransactionIWifiNanIfaceStartPublishRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIface, MethodIWifiNanIfaceStartPublishRequest, _err)
 	}
@@ -843,7 +843,7 @@ func (p *WifiNanIfaceProxy) StartSubscribeRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiNanIface, MethodIWifiNanIfaceStartSubscribeRequest, TransactionIWifiNanIfaceStartSubscribeRequest)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIface, MethodIWifiNanIfaceStartSubscribeRequest, TransactionIWifiNanIfaceStartSubscribeRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIface, MethodIWifiNanIfaceStartSubscribeRequest, _err)
 	}
@@ -903,7 +903,7 @@ func (p *WifiNanIfaceProxy) StopPublishRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiNanIface, MethodIWifiNanIfaceStopPublishRequest, TransactionIWifiNanIfaceStopPublishRequest)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIface, MethodIWifiNanIfaceStopPublishRequest, TransactionIWifiNanIfaceStopPublishRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIface, MethodIWifiNanIfaceStopPublishRequest, _err)
 	}
@@ -963,7 +963,7 @@ func (p *WifiNanIfaceProxy) StopSubscribeRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiNanIface, MethodIWifiNanIfaceStopSubscribeRequest, TransactionIWifiNanIfaceStopSubscribeRequest)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIface, MethodIWifiNanIfaceStopSubscribeRequest, TransactionIWifiNanIfaceStopSubscribeRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIface, MethodIWifiNanIfaceStopSubscribeRequest, _err)
 	}
@@ -1023,7 +1023,7 @@ func (p *WifiNanIfaceProxy) TerminateDataPathRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiNanIface, MethodIWifiNanIfaceTerminateDataPathRequest, TransactionIWifiNanIfaceTerminateDataPathRequest)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIface, MethodIWifiNanIfaceTerminateDataPathRequest, TransactionIWifiNanIfaceTerminateDataPathRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIface, MethodIWifiNanIfaceTerminateDataPathRequest, _err)
 	}
@@ -1083,7 +1083,7 @@ func (p *WifiNanIfaceProxy) SuspendRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiNanIface, MethodIWifiNanIfaceSuspendRequest, TransactionIWifiNanIfaceSuspendRequest)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIface, MethodIWifiNanIfaceSuspendRequest, TransactionIWifiNanIfaceSuspendRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIface, MethodIWifiNanIfaceSuspendRequest, _err)
 	}
@@ -1143,7 +1143,7 @@ func (p *WifiNanIfaceProxy) ResumeRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiNanIface, MethodIWifiNanIfaceResumeRequest, TransactionIWifiNanIfaceResumeRequest)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIface, MethodIWifiNanIfaceResumeRequest, TransactionIWifiNanIfaceResumeRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIface, MethodIWifiNanIfaceResumeRequest, _err)
 	}
@@ -1209,7 +1209,7 @@ func (p *WifiNanIfaceProxy) TransmitFollowupRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiNanIface, MethodIWifiNanIfaceTransmitFollowupRequest, TransactionIWifiNanIfaceTransmitFollowupRequest)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIface, MethodIWifiNanIfaceTransmitFollowupRequest, TransactionIWifiNanIfaceTransmitFollowupRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIface, MethodIWifiNanIfaceTransmitFollowupRequest, _err)
 	}
@@ -1275,7 +1275,7 @@ func (p *WifiNanIfaceProxy) InitiatePairingRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiNanIface, MethodIWifiNanIfaceInitiatePairingRequest, TransactionIWifiNanIfaceInitiatePairingRequest)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIface, MethodIWifiNanIfaceInitiatePairingRequest, TransactionIWifiNanIfaceInitiatePairingRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIface, MethodIWifiNanIfaceInitiatePairingRequest, _err)
 	}
@@ -1341,7 +1341,7 @@ func (p *WifiNanIfaceProxy) RespondToPairingIndicationRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiNanIface, MethodIWifiNanIfaceRespondToPairingIndicationRequest, TransactionIWifiNanIfaceRespondToPairingIndicationRequest)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIface, MethodIWifiNanIfaceRespondToPairingIndicationRequest, TransactionIWifiNanIfaceRespondToPairingIndicationRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIface, MethodIWifiNanIfaceRespondToPairingIndicationRequest, _err)
 	}
@@ -1407,7 +1407,7 @@ func (p *WifiNanIfaceProxy) InitiateBootstrappingRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiNanIface, MethodIWifiNanIfaceInitiateBootstrappingRequest, TransactionIWifiNanIfaceInitiateBootstrappingRequest)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIface, MethodIWifiNanIfaceInitiateBootstrappingRequest, TransactionIWifiNanIfaceInitiateBootstrappingRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIface, MethodIWifiNanIfaceInitiateBootstrappingRequest, _err)
 	}
@@ -1473,7 +1473,7 @@ func (p *WifiNanIfaceProxy) RespondToBootstrappingIndicationRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiNanIface, MethodIWifiNanIfaceRespondToBootstrappingIndicationRequest, TransactionIWifiNanIfaceRespondToBootstrappingIndicationRequest)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIface, MethodIWifiNanIfaceRespondToBootstrappingIndicationRequest, TransactionIWifiNanIfaceRespondToBootstrappingIndicationRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIface, MethodIWifiNanIfaceRespondToBootstrappingIndicationRequest, _err)
 	}
@@ -1533,7 +1533,7 @@ func (p *WifiNanIfaceProxy) TerminatePairingRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiNanIface, MethodIWifiNanIfaceTerminatePairingRequest, TransactionIWifiNanIfaceTerminatePairingRequest)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIface, MethodIWifiNanIfaceTerminatePairingRequest, TransactionIWifiNanIfaceTerminatePairingRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIface, MethodIWifiNanIfaceTerminatePairingRequest, _err)
 	}

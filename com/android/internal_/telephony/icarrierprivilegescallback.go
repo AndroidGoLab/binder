@@ -61,13 +61,17 @@ func (p *CarrierPrivilegesCallbackProxy) OnCarrierPrivilegesChanged(
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if privilegedPackageNames == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(privilegedPackageNames)))
 			for _, _item := range privilegedPackageNames {
 				_data.WriteString16(_item)
 			}
 		}
-		{
+		if privilegedUids == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(privilegedUids)))
 			for _, _item := range privilegedUids {
 				_data.WriteInt32(_item)
@@ -78,14 +82,18 @@ func (p *CarrierPrivilegesCallbackProxy) OnCarrierPrivilegesChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if privilegedPackageNames == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(privilegedPackageNames)))
 					for _, _item := range privilegedPackageNames {
 						_data.WriteString16(_item)
 					}
 				}
 			case 1:
-				{
+				if privilegedUids == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(privilegedUids)))
 					for _, _item := range privilegedUids {
 						_data.WriteInt32(_item)
@@ -95,7 +103,7 @@ func (p *CarrierPrivilegesCallbackProxy) OnCarrierPrivilegesChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarrierPrivilegesCallback, MethodICarrierPrivilegesCallbackOnCarrierPrivilegesChanged, TransactionICarrierPrivilegesCallbackOnCarrierPrivilegesChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierPrivilegesCallback, MethodICarrierPrivilegesCallbackOnCarrierPrivilegesChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierPrivilegesCallback, MethodICarrierPrivilegesCallbackOnCarrierPrivilegesChanged, _err)
 	}
@@ -144,7 +152,7 @@ func (p *CarrierPrivilegesCallbackProxy) OnCarrierServiceChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarrierPrivilegesCallback, MethodICarrierPrivilegesCallbackOnCarrierServiceChanged, TransactionICarrierPrivilegesCallbackOnCarrierServiceChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierPrivilegesCallback, MethodICarrierPrivilegesCallbackOnCarrierServiceChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierPrivilegesCallback, MethodICarrierPrivilegesCallbackOnCarrierServiceChanged, _err)
 	}

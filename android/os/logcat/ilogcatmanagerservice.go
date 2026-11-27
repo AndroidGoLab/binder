@@ -85,7 +85,7 @@ func (p *LogcatManagerServiceProxy) StartThread(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILogcatManagerService, MethodILogcatManagerServiceStartThread, TransactionILogcatManagerServiceStartThread)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILogcatManagerService, MethodILogcatManagerServiceStartThread)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILogcatManagerService, MethodILogcatManagerServiceStartThread, _err)
 	}
@@ -144,7 +144,7 @@ func (p *LogcatManagerServiceProxy) FinishThread(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILogcatManagerService, MethodILogcatManagerServiceFinishThread, TransactionILogcatManagerServiceFinishThread)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILogcatManagerService, MethodILogcatManagerServiceFinishThread)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILogcatManagerService, MethodILogcatManagerServiceFinishThread, _err)
 	}

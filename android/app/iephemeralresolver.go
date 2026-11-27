@@ -71,7 +71,9 @@ func (p *EphemeralResolverProxy) GetEphemeralResolveInfoList(
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
-		{
+		if digestPrefix == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(digestPrefix)))
 			for _, _item := range digestPrefix {
 				_data.WriteInt32(_item)
@@ -87,7 +89,9 @@ func (p *EphemeralResolverProxy) GetEphemeralResolveInfoList(
 					return _err
 				}
 			case 1:
-				{
+				if digestPrefix == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(digestPrefix)))
 					for _, _item := range digestPrefix {
 						_data.WriteInt32(_item)
@@ -99,7 +103,7 @@ func (p *EphemeralResolverProxy) GetEphemeralResolveInfoList(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEphemeralResolver, MethodIEphemeralResolverGetEphemeralResolveInfoList, TransactionIEphemeralResolverGetEphemeralResolveInfoList)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEphemeralResolver, MethodIEphemeralResolverGetEphemeralResolveInfoList)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEphemeralResolver, MethodIEphemeralResolverGetEphemeralResolveInfoList, _err)
 	}
@@ -161,7 +165,7 @@ func (p *EphemeralResolverProxy) GetEphemeralIntentFilterList(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEphemeralResolver, MethodIEphemeralResolverGetEphemeralIntentFilterList, TransactionIEphemeralResolverGetEphemeralIntentFilterList)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEphemeralResolver, MethodIEphemeralResolverGetEphemeralIntentFilterList)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEphemeralResolver, MethodIEphemeralResolverGetEphemeralIntentFilterList, _err)
 	}

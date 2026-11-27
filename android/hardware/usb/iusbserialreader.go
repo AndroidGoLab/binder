@@ -67,7 +67,7 @@ func (p *UsbSerialReaderProxy) GetSerial(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbSerialReader, MethodIUsbSerialReaderGetSerial, TransactionIUsbSerialReaderGetSerial)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbSerialReader, MethodIUsbSerialReaderGetSerial)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbSerialReader, MethodIUsbSerialReaderGetSerial, _err)
 	}

@@ -70,7 +70,7 @@ func (p *OptionsResponseCallbackProxy) OnCommandError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOptionsResponseCallback, MethodIOptionsResponseCallbackOnCommandError, TransactionIOptionsResponseCallbackOnCommandError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOptionsResponseCallback, MethodIOptionsResponseCallbackOnCommandError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOptionsResponseCallback, MethodIOptionsResponseCallbackOnCommandError, _err)
 	}
@@ -109,7 +109,9 @@ func (p *OptionsResponseCallbackProxy) OnNetworkResponse(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(code)
 		_data.WriteString16(reason)
-		{
+		if theirCaps == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(theirCaps)))
 			for _, _item := range theirCaps {
 				_data.WriteString16(_item)
@@ -124,7 +126,9 @@ func (p *OptionsResponseCallbackProxy) OnNetworkResponse(
 			case 1:
 				_data.WriteString16(reason)
 			case 2:
-				{
+				if theirCaps == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(theirCaps)))
 					for _, _item := range theirCaps {
 						_data.WriteString16(_item)
@@ -134,7 +138,7 @@ func (p *OptionsResponseCallbackProxy) OnNetworkResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOptionsResponseCallback, MethodIOptionsResponseCallbackOnNetworkResponse, TransactionIOptionsResponseCallbackOnNetworkResponse)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOptionsResponseCallback, MethodIOptionsResponseCallbackOnNetworkResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOptionsResponseCallback, MethodIOptionsResponseCallbackOnNetworkResponse, _err)
 	}

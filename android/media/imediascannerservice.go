@@ -88,7 +88,7 @@ func (p *MediaScannerServiceProxy) RequestScanFile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaScannerService, MethodIMediaScannerServiceRequestScanFile, TransactionIMediaScannerServiceRequestScanFile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaScannerService, MethodIMediaScannerServiceRequestScanFile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaScannerService, MethodIMediaScannerServiceRequestScanFile, _err)
 	}
@@ -153,7 +153,7 @@ func (p *MediaScannerServiceProxy) ScanFile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaScannerService, MethodIMediaScannerServiceScanFile, TransactionIMediaScannerServiceScanFile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaScannerService, MethodIMediaScannerServiceScanFile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaScannerService, MethodIMediaScannerServiceScanFile, _err)
 	}

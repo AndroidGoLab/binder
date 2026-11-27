@@ -18,9 +18,7 @@ func (s *DrmMetricGroup) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.Metrics == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Metrics)))
 		for _, _item := range s.Metrics {
 			p.WriteInt32(1)

@@ -83,7 +83,7 @@ func (p *ResultReceiverProxy) Send(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIResultReceiver, MethodIResultReceiverSend, TransactionIResultReceiverSend)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIResultReceiver, MethodIResultReceiverSend)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIResultReceiver, MethodIResultReceiverSend, _err)
 	}

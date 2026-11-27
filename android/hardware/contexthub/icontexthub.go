@@ -97,7 +97,7 @@ func (p *ContextHubProxy) GetContextHubs(
 	}()
 	_data.WriteInterfaceToken(DescriptorIContextHub)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubGetContextHubs, TransactionIContextHubGetContextHubs)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubGetContextHubs, TransactionIContextHubGetContextHubs)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHub, MethodIContextHubGetContextHubs, _err)
 	}
@@ -191,7 +191,7 @@ func (p *ContextHubProxy) LoadNanoapp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubLoadNanoapp, TransactionIContextHubLoadNanoapp)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubLoadNanoapp, TransactionIContextHubLoadNanoapp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHub, MethodIContextHubLoadNanoapp, _err)
 	}
@@ -256,7 +256,7 @@ func (p *ContextHubProxy) UnloadNanoapp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubUnloadNanoapp, TransactionIContextHubUnloadNanoapp)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubUnloadNanoapp, TransactionIContextHubUnloadNanoapp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHub, MethodIContextHubUnloadNanoapp, _err)
 	}
@@ -321,7 +321,7 @@ func (p *ContextHubProxy) DisableNanoapp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubDisableNanoapp, TransactionIContextHubDisableNanoapp)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubDisableNanoapp, TransactionIContextHubDisableNanoapp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHub, MethodIContextHubDisableNanoapp, _err)
 	}
@@ -386,7 +386,7 @@ func (p *ContextHubProxy) EnableNanoapp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubEnableNanoapp, TransactionIContextHubEnableNanoapp)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubEnableNanoapp, TransactionIContextHubEnableNanoapp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHub, MethodIContextHubEnableNanoapp, _err)
 	}
@@ -446,7 +446,7 @@ func (p *ContextHubProxy) OnSettingChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubOnSettingChanged, TransactionIContextHubOnSettingChanged)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubOnSettingChanged, TransactionIContextHubOnSettingChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHub, MethodIContextHubOnSettingChanged, _err)
 	}
@@ -501,7 +501,7 @@ func (p *ContextHubProxy) QueryNanoapps(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubQueryNanoapps, TransactionIContextHubQueryNanoapps)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubQueryNanoapps, TransactionIContextHubQueryNanoapps)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHub, MethodIContextHubQueryNanoapps, _err)
 	}
@@ -569,7 +569,7 @@ func (p *ContextHubProxy) RegisterCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubRegisterCallback, TransactionIContextHubRegisterCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubRegisterCallback, TransactionIContextHubRegisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHub, MethodIContextHubRegisterCallback, _err)
 	}
@@ -640,7 +640,7 @@ func (p *ContextHubProxy) SendMessageToHub(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubSendMessageToHub, TransactionIContextHubSendMessageToHub)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubSendMessageToHub, TransactionIContextHubSendMessageToHub)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHub, MethodIContextHubSendMessageToHub, _err)
 	}
@@ -701,7 +701,7 @@ func (p *ContextHubProxy) OnHostEndpointConnected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubOnHostEndpointConnected, TransactionIContextHubOnHostEndpointConnected)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubOnHostEndpointConnected, TransactionIContextHubOnHostEndpointConnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHub, MethodIContextHubOnHostEndpointConnected, _err)
 	}
@@ -756,7 +756,7 @@ func (p *ContextHubProxy) OnHostEndpointDisconnected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubOnHostEndpointDisconnected, TransactionIContextHubOnHostEndpointDisconnected)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubOnHostEndpointDisconnected, TransactionIContextHubOnHostEndpointDisconnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHub, MethodIContextHubOnHostEndpointDisconnected, _err)
 	}
@@ -811,7 +811,7 @@ func (p *ContextHubProxy) GetPreloadedNanoappIds(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubGetPreloadedNanoappIds, TransactionIContextHubGetPreloadedNanoappIds)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubGetPreloadedNanoappIds, TransactionIContextHubGetPreloadedNanoappIds)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHub, MethodIContextHubGetPreloadedNanoappIds, _err)
 	}
@@ -890,7 +890,7 @@ func (p *ContextHubProxy) OnNanSessionStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubOnNanSessionStateChanged, TransactionIContextHubOnNanSessionStateChanged)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubOnNanSessionStateChanged, TransactionIContextHubOnNanSessionStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHub, MethodIContextHubOnNanSessionStateChanged, _err)
 	}
@@ -945,7 +945,7 @@ func (p *ContextHubProxy) SetTestMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubSetTestMode, TransactionIContextHubSetTestMode)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubSetTestMode, TransactionIContextHubSetTestMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHub, MethodIContextHubSetTestMode, _err)
 	}
@@ -1011,7 +1011,7 @@ func (p *ContextHubProxy) SendMessageDeliveryStatusToHub(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubSendMessageDeliveryStatusToHub, TransactionIContextHubSendMessageDeliveryStatusToHub)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubSendMessageDeliveryStatusToHub, TransactionIContextHubSendMessageDeliveryStatusToHub)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHub, MethodIContextHubSendMessageDeliveryStatusToHub, _err)
 	}
@@ -1070,9 +1070,7 @@ func (s *ContextHubStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -1311,9 +1309,7 @@ func (s *ContextHubStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt64(_item)

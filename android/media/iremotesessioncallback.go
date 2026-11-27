@@ -82,7 +82,7 @@ func (p *RemoteSessionCallbackProxy) OnVolumeChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteSessionCallback, MethodIRemoteSessionCallbackOnVolumeChanged, TransactionIRemoteSessionCallbackOnVolumeChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteSessionCallback, MethodIRemoteSessionCallbackOnVolumeChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteSessionCallback, MethodIRemoteSessionCallbackOnVolumeChanged, _err)
 	}
@@ -132,7 +132,7 @@ func (p *RemoteSessionCallbackProxy) OnSessionChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteSessionCallback, MethodIRemoteSessionCallbackOnSessionChanged, TransactionIRemoteSessionCallbackOnSessionChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteSessionCallback, MethodIRemoteSessionCallbackOnSessionChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteSessionCallback, MethodIRemoteSessionCallbackOnSessionChanged, _err)
 	}

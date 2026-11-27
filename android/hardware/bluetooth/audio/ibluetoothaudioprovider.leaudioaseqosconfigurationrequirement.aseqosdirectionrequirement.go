@@ -27,9 +27,7 @@ func (s *IBluetoothAudioProviderLeAudioAseQosConfigurationRequirementAseQosDirec
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WritePaddedByte(byte(s.Framing))
-	if s.PreferredPhy == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.PreferredPhy)))
 		for _, _item := range s.PreferredPhy {
 			p.WritePaddedByte(byte(_item))

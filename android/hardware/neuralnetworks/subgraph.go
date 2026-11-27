@@ -21,9 +21,7 @@ func (s *Subgraph) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.Operands == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Operands)))
 		for _, _item := range s.Operands {
 			p.WriteInt32(1)
@@ -32,9 +30,7 @@ func (s *Subgraph) MarshalParcel(
 			}
 		}
 	}
-	if s.Operations == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Operations)))
 		for _, _item := range s.Operations {
 			p.WriteInt32(1)
@@ -43,17 +39,13 @@ func (s *Subgraph) MarshalParcel(
 			}
 		}
 	}
-	if s.InputIndexes == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.InputIndexes)))
 		for _, _item := range s.InputIndexes {
 			p.WriteInt32(_item)
 		}
 	}
-	if s.OutputIndexes == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.OutputIndexes)))
 		for _, _item := range s.OutputIndexes {
 			p.WriteInt32(_item)

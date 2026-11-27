@@ -57,7 +57,7 @@ func (p *InjectGlobalEventProxy) TriggerRestart(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInjectGlobalEvent)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInjectGlobalEvent, MethodIInjectGlobalEventTriggerRestart, TransactionIInjectGlobalEventTriggerRestart)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInjectGlobalEvent, MethodIInjectGlobalEventTriggerRestart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInjectGlobalEvent, MethodIInjectGlobalEventTriggerRestart, _err)
 	}
@@ -114,7 +114,7 @@ func (p *InjectGlobalEventProxy) SetResourceContention(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInjectGlobalEvent, MethodIInjectGlobalEventSetResourceContention, TransactionIInjectGlobalEventSetResourceContention)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInjectGlobalEvent, MethodIInjectGlobalEventSetResourceContention)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInjectGlobalEvent, MethodIInjectGlobalEventSetResourceContention, _err)
 	}
@@ -142,7 +142,7 @@ func (p *InjectGlobalEventProxy) TriggerOnResourcesAvailable(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInjectGlobalEvent)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInjectGlobalEvent, MethodIInjectGlobalEventTriggerOnResourcesAvailable, TransactionIInjectGlobalEventTriggerOnResourcesAvailable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInjectGlobalEvent, MethodIInjectGlobalEventTriggerOnResourcesAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInjectGlobalEvent, MethodIInjectGlobalEventTriggerOnResourcesAvailable, _err)
 	}

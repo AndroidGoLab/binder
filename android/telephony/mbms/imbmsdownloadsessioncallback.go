@@ -78,7 +78,7 @@ func (p *MbmsDownloadSessionCallbackProxy) OnError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsDownloadSessionCallback, MethodIMbmsDownloadSessionCallbackOnError, TransactionIMbmsDownloadSessionCallbackOnError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsDownloadSessionCallback, MethodIMbmsDownloadSessionCallbackOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsDownloadSessionCallback, MethodIMbmsDownloadSessionCallbackOnError, _err)
 	}
@@ -111,7 +111,9 @@ func (p *MbmsDownloadSessionCallbackProxy) OnFileServicesUpdated(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if services == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(services)))
 			for _, _item := range services {
 				_data.WriteInt32(1)
@@ -125,7 +127,9 @@ func (p *MbmsDownloadSessionCallbackProxy) OnFileServicesUpdated(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if services == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(services)))
 					for _, _item := range services {
 						_data.WriteInt32(1)
@@ -138,7 +142,7 @@ func (p *MbmsDownloadSessionCallbackProxy) OnFileServicesUpdated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsDownloadSessionCallback, MethodIMbmsDownloadSessionCallbackOnFileServicesUpdated, TransactionIMbmsDownloadSessionCallbackOnFileServicesUpdated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsDownloadSessionCallback, MethodIMbmsDownloadSessionCallbackOnFileServicesUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsDownloadSessionCallback, MethodIMbmsDownloadSessionCallbackOnFileServicesUpdated, _err)
 	}
@@ -166,7 +170,7 @@ func (p *MbmsDownloadSessionCallbackProxy) OnMiddlewareReady(
 	}()
 	_data.WriteInterfaceToken(DescriptorIMbmsDownloadSessionCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsDownloadSessionCallback, MethodIMbmsDownloadSessionCallbackOnMiddlewareReady, TransactionIMbmsDownloadSessionCallbackOnMiddlewareReady)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsDownloadSessionCallback, MethodIMbmsDownloadSessionCallbackOnMiddlewareReady)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsDownloadSessionCallback, MethodIMbmsDownloadSessionCallbackOnMiddlewareReady, _err)
 	}

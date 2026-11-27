@@ -111,7 +111,7 @@ func (p *BluetoothLmpEventProxy) RegisterForLmpEvents(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLmpEvent, MethodIBluetoothLmpEventRegisterForLmpEvents, TransactionIBluetoothLmpEventRegisterForLmpEvents)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothLmpEvent, MethodIBluetoothLmpEventRegisterForLmpEvents, TransactionIBluetoothLmpEventRegisterForLmpEvents)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLmpEvent, MethodIBluetoothLmpEventRegisterForLmpEvents, _err)
 	}
@@ -184,7 +184,7 @@ func (p *BluetoothLmpEventProxy) UnregisterLmpEvents(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLmpEvent, MethodIBluetoothLmpEventUnregisterLmpEvents, TransactionIBluetoothLmpEventUnregisterLmpEvents)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothLmpEvent, MethodIBluetoothLmpEventUnregisterLmpEvents, TransactionIBluetoothLmpEventUnregisterLmpEvents)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLmpEvent, MethodIBluetoothLmpEventUnregisterLmpEvents, _err)
 	}

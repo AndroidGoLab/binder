@@ -90,7 +90,7 @@ func (p *CallDiagnosticServiceAdapterProxy) DisplayDiagnosticMessage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallDiagnosticServiceAdapter, MethodICallDiagnosticServiceAdapterDisplayDiagnosticMessage, TransactionICallDiagnosticServiceAdapterDisplayDiagnosticMessage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallDiagnosticServiceAdapter, MethodICallDiagnosticServiceAdapterDisplayDiagnosticMessage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallDiagnosticServiceAdapter, MethodICallDiagnosticServiceAdapterDisplayDiagnosticMessage, _err)
 	}
@@ -139,7 +139,7 @@ func (p *CallDiagnosticServiceAdapterProxy) ClearDiagnosticMessage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallDiagnosticServiceAdapter, MethodICallDiagnosticServiceAdapterClearDiagnosticMessage, TransactionICallDiagnosticServiceAdapterClearDiagnosticMessage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallDiagnosticServiceAdapter, MethodICallDiagnosticServiceAdapterClearDiagnosticMessage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallDiagnosticServiceAdapter, MethodICallDiagnosticServiceAdapterClearDiagnosticMessage, _err)
 	}
@@ -193,7 +193,7 @@ func (p *CallDiagnosticServiceAdapterProxy) SendDeviceToDeviceMessage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallDiagnosticServiceAdapter, MethodICallDiagnosticServiceAdapterSendDeviceToDeviceMessage, TransactionICallDiagnosticServiceAdapterSendDeviceToDeviceMessage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallDiagnosticServiceAdapter, MethodICallDiagnosticServiceAdapterSendDeviceToDeviceMessage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallDiagnosticServiceAdapter, MethodICallDiagnosticServiceAdapterSendDeviceToDeviceMessage, _err)
 	}
@@ -246,7 +246,7 @@ func (p *CallDiagnosticServiceAdapterProxy) OverrideDisconnectMessage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallDiagnosticServiceAdapter, MethodICallDiagnosticServiceAdapterOverrideDisconnectMessage, TransactionICallDiagnosticServiceAdapterOverrideDisconnectMessage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallDiagnosticServiceAdapter, MethodICallDiagnosticServiceAdapterOverrideDisconnectMessage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallDiagnosticServiceAdapter, MethodICallDiagnosticServiceAdapterOverrideDisconnectMessage, _err)
 	}

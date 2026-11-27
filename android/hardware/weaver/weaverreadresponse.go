@@ -21,7 +21,11 @@ func (s *WeaverReadResponse) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt64(s.Timeout)
-	p.WriteByteArray(s.Value)
+	if s.Value == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Value)
+	}
 	p.WriteInt32(int32(s.Status))
 
 	parcel.WriteParcelableFooter(p, _headerPos)

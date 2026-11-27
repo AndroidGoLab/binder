@@ -67,7 +67,7 @@ func (p *MusicRecognitionAttributionTagCallbackProxy) OnAttributionTag(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMusicRecognitionAttributionTagCallback, MethodIMusicRecognitionAttributionTagCallbackOnAttributionTag, TransactionIMusicRecognitionAttributionTagCallbackOnAttributionTag)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMusicRecognitionAttributionTagCallback, MethodIMusicRecognitionAttributionTagCallbackOnAttributionTag)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMusicRecognitionAttributionTagCallback, MethodIMusicRecognitionAttributionTagCallbackOnAttributionTag, _err)
 	}

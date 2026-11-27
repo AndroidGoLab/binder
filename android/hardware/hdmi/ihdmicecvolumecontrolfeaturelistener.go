@@ -67,7 +67,7 @@ func (p *HdmiCecVolumeControlFeatureListenerProxy) OnHdmiCecVolumeControlFeature
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiCecVolumeControlFeatureListener, MethodIHdmiCecVolumeControlFeatureListenerOnHdmiCecVolumeControlFeature, TransactionIHdmiCecVolumeControlFeatureListenerOnHdmiCecVolumeControlFeature)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiCecVolumeControlFeatureListener, MethodIHdmiCecVolumeControlFeatureListenerOnHdmiCecVolumeControlFeature)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiCecVolumeControlFeatureListener, MethodIHdmiCecVolumeControlFeatureListenerOnHdmiCecVolumeControlFeature, _err)
 	}

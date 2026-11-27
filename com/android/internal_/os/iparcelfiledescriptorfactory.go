@@ -72,7 +72,7 @@ func (p *ParcelFileDescriptorFactoryProxy) Open(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIParcelFileDescriptorFactory, MethodIParcelFileDescriptorFactoryOpen, TransactionIParcelFileDescriptorFactoryOpen)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIParcelFileDescriptorFactory, MethodIParcelFileDescriptorFactoryOpen)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIParcelFileDescriptorFactory, MethodIParcelFileDescriptorFactoryOpen, _err)
 	}

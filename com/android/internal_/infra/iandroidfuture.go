@@ -73,7 +73,7 @@ func (p *AndroidFutureProxy) Complete(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAndroidFuture, MethodIAndroidFutureComplete, TransactionIAndroidFutureComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAndroidFuture, MethodIAndroidFutureComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAndroidFuture, MethodIAndroidFutureComplete, _err)
 	}

@@ -30,7 +30,11 @@ func (s *ApInfo) MarshalParcel(
 	p.WriteInt32(s.FreqMhz)
 	p.WriteInt32(int32(s.ChannelBandwidth))
 	p.WriteInt32(int32(s.Generation))
-	p.WriteByteArray(s.ApIfaceInstanceMacAddress)
+	if s.ApIfaceInstanceMacAddress == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.ApIfaceInstanceMacAddress)
+	}
 	if s.VendorData == nil {
 		p.WriteInt32(-1)
 	} else {

@@ -193,7 +193,7 @@ func (p *NetworkManagementServiceProxy) RegisterObserver(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceRegisterObserver, TransactionINetworkManagementServiceRegisterObserver)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceRegisterObserver)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceRegisterObserver, _err)
 	}
@@ -261,7 +261,7 @@ func (p *NetworkManagementServiceProxy) UnregisterObserver(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceUnregisterObserver, TransactionINetworkManagementServiceUnregisterObserver)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceUnregisterObserver)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceUnregisterObserver, _err)
 	}
@@ -305,7 +305,7 @@ func (p *NetworkManagementServiceProxy) ListInterfaces(
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceListInterfaces, TransactionINetworkManagementServiceListInterfaces)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceListInterfaces)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceListInterfaces, _err)
 	}
@@ -378,7 +378,7 @@ func (p *NetworkManagementServiceProxy) GetInterfaceConfig(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceGetInterfaceConfig, TransactionINetworkManagementServiceGetInterfaceConfig)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceGetInterfaceConfig)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceGetInterfaceConfig, _err)
 	}
@@ -454,7 +454,7 @@ func (p *NetworkManagementServiceProxy) SetInterfaceConfig(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetInterfaceConfig, TransactionINetworkManagementServiceSetInterfaceConfig)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetInterfaceConfig)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceSetInterfaceConfig, _err)
 	}
@@ -509,7 +509,7 @@ func (p *NetworkManagementServiceProxy) ClearInterfaceAddresses(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceClearInterfaceAddresses, TransactionINetworkManagementServiceClearInterfaceAddresses)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceClearInterfaceAddresses)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceClearInterfaceAddresses, _err)
 	}
@@ -564,7 +564,7 @@ func (p *NetworkManagementServiceProxy) SetInterfaceDown(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetInterfaceDown, TransactionINetworkManagementServiceSetInterfaceDown)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetInterfaceDown)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceSetInterfaceDown, _err)
 	}
@@ -619,7 +619,7 @@ func (p *NetworkManagementServiceProxy) SetInterfaceUp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetInterfaceUp, TransactionINetworkManagementServiceSetInterfaceUp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetInterfaceUp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceSetInterfaceUp, _err)
 	}
@@ -679,7 +679,7 @@ func (p *NetworkManagementServiceProxy) SetInterfaceIpv6PrivacyExtensions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetInterfaceIpv6PrivacyExtensions, TransactionINetworkManagementServiceSetInterfaceIpv6PrivacyExtensions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetInterfaceIpv6PrivacyExtensions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceSetInterfaceIpv6PrivacyExtensions, _err)
 	}
@@ -734,7 +734,7 @@ func (p *NetworkManagementServiceProxy) DisableIpv6(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceDisableIpv6, TransactionINetworkManagementServiceDisableIpv6)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceDisableIpv6)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceDisableIpv6, _err)
 	}
@@ -789,7 +789,7 @@ func (p *NetworkManagementServiceProxy) EnableIpv6(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceEnableIpv6, TransactionINetworkManagementServiceEnableIpv6)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceEnableIpv6)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceEnableIpv6, _err)
 	}
@@ -849,7 +849,7 @@ func (p *NetworkManagementServiceProxy) SetIPv6AddrGenMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetIPv6AddrGenMode, TransactionINetworkManagementServiceSetIPv6AddrGenMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetIPv6AddrGenMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceSetIPv6AddrGenMode, _err)
 	}
@@ -888,7 +888,7 @@ func (p *NetworkManagementServiceProxy) Shutdown(
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceShutdown, TransactionINetworkManagementServiceShutdown)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceShutdown)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceShutdown, _err)
 	}
@@ -927,7 +927,7 @@ func (p *NetworkManagementServiceProxy) GetIpForwardingEnabled(
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceGetIpForwardingEnabled, TransactionINetworkManagementServiceGetIpForwardingEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceGetIpForwardingEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceGetIpForwardingEnabled, _err)
 	}
@@ -987,7 +987,7 @@ func (p *NetworkManagementServiceProxy) SetIpForwardingEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetIpForwardingEnabled, TransactionINetworkManagementServiceSetIpForwardingEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetIpForwardingEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceSetIpForwardingEnabled, _err)
 	}
@@ -1031,7 +1031,9 @@ func (p *NetworkManagementServiceProxy) StartTethering(
 		"[Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if dhcpRanges == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(dhcpRanges)))
 			for _, _item := range dhcpRanges {
 				_data.WriteString16(_item)
@@ -1042,7 +1044,9 @@ func (p *NetworkManagementServiceProxy) StartTethering(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if dhcpRanges == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(dhcpRanges)))
 					for _, _item := range dhcpRanges {
 						_data.WriteString16(_item)
@@ -1052,7 +1056,7 @@ func (p *NetworkManagementServiceProxy) StartTethering(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceStartTethering, TransactionINetworkManagementServiceStartTethering)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceStartTethering)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceStartTethering, _err)
 	}
@@ -1091,7 +1095,7 @@ func (p *NetworkManagementServiceProxy) StopTethering(
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceStopTethering, TransactionINetworkManagementServiceStopTethering)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceStopTethering)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceStopTethering, _err)
 	}
@@ -1130,7 +1134,7 @@ func (p *NetworkManagementServiceProxy) IsTetheringStarted(
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceIsTetheringStarted, TransactionINetworkManagementServiceIsTetheringStarted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceIsTetheringStarted)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceIsTetheringStarted, _err)
 	}
@@ -1190,7 +1194,7 @@ func (p *NetworkManagementServiceProxy) TetherInterface(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceTetherInterface, TransactionINetworkManagementServiceTetherInterface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceTetherInterface)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceTetherInterface, _err)
 	}
@@ -1245,7 +1249,7 @@ func (p *NetworkManagementServiceProxy) UntetherInterface(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceUntetherInterface, TransactionINetworkManagementServiceUntetherInterface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceUntetherInterface)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceUntetherInterface, _err)
 	}
@@ -1284,7 +1288,7 @@ func (p *NetworkManagementServiceProxy) ListTetheredInterfaces(
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceListTetheredInterfaces, TransactionINetworkManagementServiceListTetheredInterfaces)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceListTetheredInterfaces)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceListTetheredInterfaces, _err)
 	}
@@ -1362,7 +1366,7 @@ func (p *NetworkManagementServiceProxy) EnableNat(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceEnableNat, TransactionINetworkManagementServiceEnableNat)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceEnableNat)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceEnableNat, _err)
 	}
@@ -1422,7 +1426,7 @@ func (p *NetworkManagementServiceProxy) DisableNat(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceDisableNat, TransactionINetworkManagementServiceDisableNat)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceDisableNat)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceDisableNat, _err)
 	}
@@ -1482,7 +1486,7 @@ func (p *NetworkManagementServiceProxy) SetInterfaceQuota(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetInterfaceQuota, TransactionINetworkManagementServiceSetInterfaceQuota)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetInterfaceQuota)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceSetInterfaceQuota, _err)
 	}
@@ -1537,7 +1541,7 @@ func (p *NetworkManagementServiceProxy) RemoveInterfaceQuota(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceRemoveInterfaceQuota, TransactionINetworkManagementServiceRemoveInterfaceQuota)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceRemoveInterfaceQuota)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceRemoveInterfaceQuota, _err)
 	}
@@ -1597,7 +1601,7 @@ func (p *NetworkManagementServiceProxy) SetInterfaceAlert(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetInterfaceAlert, TransactionINetworkManagementServiceSetInterfaceAlert)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetInterfaceAlert)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceSetInterfaceAlert, _err)
 	}
@@ -1652,7 +1656,7 @@ func (p *NetworkManagementServiceProxy) RemoveInterfaceAlert(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceRemoveInterfaceAlert, TransactionINetworkManagementServiceRemoveInterfaceAlert)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceRemoveInterfaceAlert)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceRemoveInterfaceAlert, _err)
 	}
@@ -1712,7 +1716,7 @@ func (p *NetworkManagementServiceProxy) SetUidOnMeteredNetworkDenylist(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetUidOnMeteredNetworkDenylist, TransactionINetworkManagementServiceSetUidOnMeteredNetworkDenylist)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetUidOnMeteredNetworkDenylist)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceSetUidOnMeteredNetworkDenylist, _err)
 	}
@@ -1772,7 +1776,7 @@ func (p *NetworkManagementServiceProxy) SetUidOnMeteredNetworkAllowlist(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetUidOnMeteredNetworkAllowlist, TransactionINetworkManagementServiceSetUidOnMeteredNetworkAllowlist)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetUidOnMeteredNetworkAllowlist)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceSetUidOnMeteredNetworkAllowlist, _err)
 	}
@@ -1827,7 +1831,7 @@ func (p *NetworkManagementServiceProxy) SetDataSaverModeEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetDataSaverModeEnabled, TransactionINetworkManagementServiceSetDataSaverModeEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetDataSaverModeEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceSetDataSaverModeEnabled, _err)
 	}
@@ -1892,7 +1896,7 @@ func (p *NetworkManagementServiceProxy) SetUidCleartextNetworkPolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetUidCleartextNetworkPolicy, TransactionINetworkManagementServiceSetUidCleartextNetworkPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetUidCleartextNetworkPolicy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceSetUidCleartextNetworkPolicy, _err)
 	}
@@ -1931,7 +1935,7 @@ func (p *NetworkManagementServiceProxy) IsBandwidthControlEnabled(
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceIsBandwidthControlEnabled, TransactionINetworkManagementServiceIsBandwidthControlEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceIsBandwidthControlEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceIsBandwidthControlEnabled, _err)
 	}
@@ -1991,7 +1995,7 @@ func (p *NetworkManagementServiceProxy) SetFirewallEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetFirewallEnabled, TransactionINetworkManagementServiceSetFirewallEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetFirewallEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceSetFirewallEnabled, _err)
 	}
@@ -2030,7 +2034,7 @@ func (p *NetworkManagementServiceProxy) IsFirewallEnabled(
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceIsFirewallEnabled, TransactionINetworkManagementServiceIsFirewallEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceIsFirewallEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceIsFirewallEnabled, _err)
 	}
@@ -2100,7 +2104,7 @@ func (p *NetworkManagementServiceProxy) SetFirewallUidRule(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetFirewallUidRule, TransactionINetworkManagementServiceSetFirewallUidRule)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetFirewallUidRule)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceSetFirewallUidRule, _err)
 	}
@@ -2149,13 +2153,17 @@ func (p *NetworkManagementServiceProxy) SetFirewallUidRules(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(chain)
-		{
+		if uids == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(uids)))
 			for _, _item := range uids {
 				_data.WriteInt32(_item)
 			}
 		}
-		{
+		if rules == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(rules)))
 			for _, _item := range rules {
 				_data.WriteInt32(_item)
@@ -2168,14 +2176,18 @@ func (p *NetworkManagementServiceProxy) SetFirewallUidRules(
 			case 0:
 				_data.WriteInt32(chain)
 			case 1:
-				{
+				if uids == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(uids)))
 					for _, _item := range uids {
 						_data.WriteInt32(_item)
 					}
 				}
 			case 2:
-				{
+				if rules == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(rules)))
 					for _, _item := range rules {
 						_data.WriteInt32(_item)
@@ -2185,7 +2197,7 @@ func (p *NetworkManagementServiceProxy) SetFirewallUidRules(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetFirewallUidRules, TransactionINetworkManagementServiceSetFirewallUidRules)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetFirewallUidRules)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceSetFirewallUidRules, _err)
 	}
@@ -2245,7 +2257,7 @@ func (p *NetworkManagementServiceProxy) SetFirewallChainEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetFirewallChainEnabled, TransactionINetworkManagementServiceSetFirewallChainEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceSetFirewallChainEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceSetFirewallChainEnabled, _err)
 	}
@@ -2300,7 +2312,7 @@ func (p *NetworkManagementServiceProxy) AllowProtect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceAllowProtect, TransactionINetworkManagementServiceAllowProtect)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceAllowProtect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceAllowProtect, _err)
 	}
@@ -2355,7 +2367,7 @@ func (p *NetworkManagementServiceProxy) DenyProtect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceDenyProtect, TransactionINetworkManagementServiceDenyProtect)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceDenyProtect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceDenyProtect, _err)
 	}
@@ -2410,7 +2422,7 @@ func (p *NetworkManagementServiceProxy) IsNetworkRestricted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkManagementService, MethodINetworkManagementServiceIsNetworkRestricted, TransactionINetworkManagementServiceIsNetworkRestricted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementService, MethodINetworkManagementServiceIsNetworkRestricted)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementService, MethodINetworkManagementServiceIsNetworkRestricted, _err)
 	}

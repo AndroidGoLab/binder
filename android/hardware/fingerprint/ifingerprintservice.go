@@ -216,7 +216,7 @@ func (p *FingerprintServiceProxy) CreateTestSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintService, MethodIFingerprintServiceCreateTestSession, TransactionIFingerprintServiceCreateTestSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintService, MethodIFingerprintServiceCreateTestSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintService, MethodIFingerprintServiceCreateTestSession, _err)
 	}
@@ -289,7 +289,7 @@ func (p *FingerprintServiceProxy) DumpSensorServiceStateProto(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintService, MethodIFingerprintServiceDumpSensorServiceStateProto, TransactionIFingerprintServiceDumpSensorServiceStateProto)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintService, MethodIFingerprintServiceDumpSensorServiceStateProto)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintService, MethodIFingerprintServiceDumpSensorServiceStateProto, _err)
 	}
@@ -349,7 +349,7 @@ func (p *FingerprintServiceProxy) GetSensorPropertiesInternal(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintService, MethodIFingerprintServiceGetSensorPropertiesInternal, TransactionIFingerprintServiceGetSensorPropertiesInternal)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintService, MethodIFingerprintServiceGetSensorPropertiesInternal)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintService, MethodIFingerprintServiceGetSensorPropertiesInternal, _err)
 	}
@@ -432,7 +432,7 @@ func (p *FingerprintServiceProxy) GetSensorProperties(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintService, MethodIFingerprintServiceGetSensorProperties, TransactionIFingerprintServiceGetSensorProperties)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintService, MethodIFingerprintServiceGetSensorProperties)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintService, MethodIFingerprintServiceGetSensorProperties, _err)
 	}
@@ -530,7 +530,7 @@ func (p *FingerprintServiceProxy) Authenticate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintService, MethodIFingerprintServiceAuthenticate, TransactionIFingerprintServiceAuthenticate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintService, MethodIFingerprintServiceAuthenticate)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintService, MethodIFingerprintServiceAuthenticate, _err)
 	}
@@ -623,7 +623,7 @@ func (p *FingerprintServiceProxy) DetectFingerprint(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintService, MethodIFingerprintServiceDetectFingerprint, TransactionIFingerprintServiceDetectFingerprint)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintService, MethodIFingerprintServiceDetectFingerprint)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintService, MethodIFingerprintServiceDetectFingerprint, _err)
 	}
@@ -741,7 +741,7 @@ func (p *FingerprintServiceProxy) PrepareForAuthentication(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintService, MethodIFingerprintServicePrepareForAuthentication, TransactionIFingerprintServicePrepareForAuthentication)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintService, MethodIFingerprintServicePrepareForAuthentication)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintService, MethodIFingerprintServicePrepareForAuthentication, _err)
 	}
@@ -806,7 +806,7 @@ func (p *FingerprintServiceProxy) StartPreparedClient(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintService, MethodIFingerprintServiceStartPreparedClient, TransactionIFingerprintServiceStartPreparedClient)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintService, MethodIFingerprintServiceStartPreparedClient)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintService, MethodIFingerprintServiceStartPreparedClient, _err)
 	}
@@ -883,7 +883,7 @@ func (p *FingerprintServiceProxy) CancelAuthentication(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintService, MethodIFingerprintServiceCancelAuthentication, TransactionIFingerprintServiceCancelAuthentication)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintService, MethodIFingerprintServiceCancelAuthentication)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintService, MethodIFingerprintServiceCancelAuthentication, _err)
 	}
@@ -961,7 +961,7 @@ func (p *FingerprintServiceProxy) CancelFingerprintDetect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintService, MethodIFingerprintServiceCancelFingerprintDetect, TransactionIFingerprintServiceCancelFingerprintDetect)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintService, MethodIFingerprintServiceCancelFingerprintDetect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintService, MethodIFingerprintServiceCancelFingerprintDetect, _err)
 	}
@@ -1044,7 +1044,7 @@ func (p *FingerprintServiceProxy) CancelAuthenticationFromService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintService, MethodIFingerprintServiceCancelAuthenticationFromService, TransactionIFingerprintServiceCancelAuthenticationFromService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintService, MethodIFingerprintServiceCancelAuthenticationFromService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintService, MethodIFingerprintServiceCancelAuthenticationFromService, _err)
 	}
@@ -1111,11 +1111,7 @@ func (p *FingerprintServiceProxy) Enroll(
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
-		if hardwareAuthToken == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(hardwareAuthToken)
-		}
+		_data.WriteByteArray(hardwareAuthToken)
 		_data.WriteInt32(_identity.UserID)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(receiver), p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -1135,11 +1131,7 @@ func (p *FingerprintServiceProxy) Enroll(
 					return _result, _err
 				}
 			case 1:
-				if hardwareAuthToken == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(hardwareAuthToken)
-				}
+				_data.WriteByteArray(hardwareAuthToken)
 			case 2:
 				_data.WriteInt32(_identity.UserID)
 			case 3:
@@ -1159,7 +1151,7 @@ func (p *FingerprintServiceProxy) Enroll(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintService, MethodIFingerprintServiceEnroll, TransactionIFingerprintServiceEnroll)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintService, MethodIFingerprintServiceEnroll)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintService, MethodIFingerprintServiceEnroll, _err)
 	}
@@ -1237,7 +1229,7 @@ func (p *FingerprintServiceProxy) CancelEnrollment(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintService, MethodIFingerprintServiceCancelEnrollment, TransactionIFingerprintServiceCancelEnrollment)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintService, MethodIFingerprintServiceCancelEnrollment)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintService, MethodIFingerprintServiceCancelEnrollment, _err)
 	}
@@ -1328,7 +1320,7 @@ func (p *FingerprintServiceProxy) Remove(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintService, MethodIFingerprintServiceRemove, TransactionIFingerprintServiceRemove)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintService, MethodIFingerprintServiceRemove)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintService, MethodIFingerprintServiceRemove, _err)
 	}
@@ -1414,7 +1406,7 @@ func (p *FingerprintServiceProxy) RemoveAll(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintService, MethodIFingerprintServiceRemoveAll, TransactionIFingerprintServiceRemoveAll)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintService, MethodIFingerprintServiceRemoveAll)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintService, MethodIFingerprintServiceRemoveAll, _err)
 	}
@@ -1484,7 +1476,7 @@ func (p *FingerprintServiceProxy) Rename(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintService, MethodIFingerprintServiceRename, TransactionIFingerprintServiceRename)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintService, MethodIFingerprintServiceRename)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintService, MethodIFingerprintServiceRename, _err)
 	}
@@ -1547,7 +1539,7 @@ func (p *FingerprintServiceProxy) GetEnrolledFingerprints(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintService, MethodIFingerprintServiceGetEnrolledFingerprints, TransactionIFingerprintServiceGetEnrolledFingerprints)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintService, MethodIFingerprintServiceGetEnrolledFingerprints)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintService, MethodIFingerprintServiceGetEnrolledFingerprints, _err)
 	}
@@ -1629,7 +1621,7 @@ func (p *FingerprintServiceProxy) IsHardwareDetectedDeprecated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintService, MethodIFingerprintServiceIsHardwareDetectedDeprecated, TransactionIFingerprintServiceIsHardwareDetectedDeprecated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintService, MethodIFingerprintServiceIsHardwareDetectedDeprecated)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintService, MethodIFingerprintServiceIsHardwareDetectedDeprecated, _err)
 	}
@@ -1694,7 +1686,7 @@ func (p *FingerprintServiceProxy) IsHardwareDetected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintService, MethodIFingerprintServiceIsHardwareDetected, TransactionIFingerprintServiceIsHardwareDetected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintService, MethodIFingerprintServiceIsHardwareDetected)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintService, MethodIFingerprintServiceIsHardwareDetected, _err)
 	}
@@ -1785,7 +1777,7 @@ func (p *FingerprintServiceProxy) GenerateChallenge(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintService, MethodIFingerprintServiceGenerateChallenge, TransactionIFingerprintServiceGenerateChallenge)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintService, MethodIFingerprintServiceGenerateChallenge)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintService, MethodIFingerprintServiceGenerateChallenge, _err)
 	}
@@ -1872,7 +1864,7 @@ func (p *FingerprintServiceProxy) RevokeChallenge(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintService, MethodIFingerprintServiceRevokeChallenge, TransactionIFingerprintServiceRevokeChallenge)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintService, MethodIFingerprintServiceRevokeChallenge)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintService, MethodIFingerprintServiceRevokeChallenge, _err)
 	}
@@ -1940,7 +1932,7 @@ func (p *FingerprintServiceProxy) HasEnrolledFingerprintsDeprecated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintService, MethodIFingerprintServiceHasEnrolledFingerprintsDeprecated, TransactionIFingerprintServiceHasEnrolledFingerprintsDeprecated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintService, MethodIFingerprintServiceHasEnrolledFingerprintsDeprecated)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintService, MethodIFingerprintServiceHasEnrolledFingerprintsDeprecated, _err)
 	}
@@ -2009,7 +2001,7 @@ func (p *FingerprintServiceProxy) HasEnrolledFingerprints(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintService, MethodIFingerprintServiceHasEnrolledFingerprints, TransactionIFingerprintServiceHasEnrolledFingerprints)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintService, MethodIFingerprintServiceHasEnrolledFingerprints)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintService, MethodIFingerprintServiceHasEnrolledFingerprints, _err)
 	}
@@ -2074,7 +2066,7 @@ func (p *FingerprintServiceProxy) GetLockoutModeForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintService, MethodIFingerprintServiceGetLockoutModeForUser, TransactionIFingerprintServiceGetLockoutModeForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintService, MethodIFingerprintServiceGetLockoutModeForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintService, MethodIFingerprintServiceGetLockoutModeForUser, _err)
 	}
@@ -2152,7 +2144,7 @@ func (p *FingerprintServiceProxy) InvalidateAuthenticatorId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintService, MethodIFingerprintServiceInvalidateAuthenticatorId, TransactionIFingerprintServiceInvalidateAuthenticatorId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintService, MethodIFingerprintServiceInvalidateAuthenticatorId)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintService, MethodIFingerprintServiceInvalidateAuthenticatorId, _err)
 	}
@@ -2217,7 +2209,7 @@ func (p *FingerprintServiceProxy) GetAuthenticatorId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintService, MethodIFingerprintServiceGetAuthenticatorId, TransactionIFingerprintServiceGetAuthenticatorId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintService, MethodIFingerprintServiceGetAuthenticatorId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintService, MethodIFingerprintServiceGetAuthenticatorId, _err)
 	}
@@ -2283,11 +2275,7 @@ func (p *FingerprintServiceProxy) ResetLockout(
 		}
 		_data.WriteInt32(sensorId)
 		_data.WriteInt32(_identity.UserID)
-		if hardwareAuthToken == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(hardwareAuthToken)
-		}
+		_data.WriteByteArray(hardwareAuthToken)
 		_data.WriteString16(opPackageNAame)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -2302,18 +2290,14 @@ func (p *FingerprintServiceProxy) ResetLockout(
 			case 2:
 				_data.WriteInt32(_identity.UserID)
 			case 3:
-				if hardwareAuthToken == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(hardwareAuthToken)
-				}
+				_data.WriteByteArray(hardwareAuthToken)
 			case 4:
 				_data.WriteString16(opPackageNAame)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintService, MethodIFingerprintServiceResetLockout, TransactionIFingerprintServiceResetLockout)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintService, MethodIFingerprintServiceResetLockout)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintService, MethodIFingerprintServiceResetLockout, _err)
 	}
@@ -2386,7 +2370,7 @@ func (p *FingerprintServiceProxy) AddLockoutResetCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintService, MethodIFingerprintServiceAddLockoutResetCallback, TransactionIFingerprintServiceAddLockoutResetCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintService, MethodIFingerprintServiceAddLockoutResetCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintService, MethodIFingerprintServiceAddLockoutResetCallback, _err)
 	}
@@ -2430,7 +2414,7 @@ func (p *FingerprintServiceProxy) IsClientActive(
 	}()
 	_data.WriteInterfaceToken(DescriptorIFingerprintService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintService, MethodIFingerprintServiceIsClientActive, TransactionIFingerprintServiceIsClientActive)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintService, MethodIFingerprintServiceIsClientActive)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintService, MethodIFingerprintServiceIsClientActive, _err)
 	}
@@ -2498,7 +2482,7 @@ func (p *FingerprintServiceProxy) AddClientActiveCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintService, MethodIFingerprintServiceAddClientActiveCallback, TransactionIFingerprintServiceAddClientActiveCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintService, MethodIFingerprintServiceAddClientActiveCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintService, MethodIFingerprintServiceAddClientActiveCallback, _err)
 	}
@@ -2566,7 +2550,7 @@ func (p *FingerprintServiceProxy) RemoveClientActiveCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintService, MethodIFingerprintServiceRemoveClientActiveCallback, TransactionIFingerprintServiceRemoveClientActiveCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintService, MethodIFingerprintServiceRemoveClientActiveCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintService, MethodIFingerprintServiceRemoveClientActiveCallback, _err)
 	}
@@ -2632,7 +2616,7 @@ func (p *FingerprintServiceProxy) RegisterAuthenticatorsLegacy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintService, MethodIFingerprintServiceRegisterAuthenticatorsLegacy, TransactionIFingerprintServiceRegisterAuthenticatorsLegacy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintService, MethodIFingerprintServiceRegisterAuthenticatorsLegacy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintService, MethodIFingerprintServiceRegisterAuthenticatorsLegacy, _err)
 	}
@@ -2676,7 +2660,9 @@ func (p *FingerprintServiceProxy) RegisterAuthenticators(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if hidlSensors == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(hidlSensors)))
 			for _, _item := range hidlSensors {
 				_data.WriteInt32(1)
@@ -2690,7 +2676,9 @@ func (p *FingerprintServiceProxy) RegisterAuthenticators(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if hidlSensors == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(hidlSensors)))
 					for _, _item := range hidlSensors {
 						_data.WriteInt32(1)
@@ -2703,7 +2691,7 @@ func (p *FingerprintServiceProxy) RegisterAuthenticators(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintService, MethodIFingerprintServiceRegisterAuthenticators, TransactionIFingerprintServiceRegisterAuthenticators)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintService, MethodIFingerprintServiceRegisterAuthenticators)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintService, MethodIFingerprintServiceRegisterAuthenticators, _err)
 	}
@@ -2766,7 +2754,7 @@ func (p *FingerprintServiceProxy) AddAuthenticatorsRegisteredCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintService, MethodIFingerprintServiceAddAuthenticatorsRegisteredCallback, TransactionIFingerprintServiceAddAuthenticatorsRegisteredCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintService, MethodIFingerprintServiceAddAuthenticatorsRegisteredCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintService, MethodIFingerprintServiceAddAuthenticatorsRegisteredCallback, _err)
 	}
@@ -2842,7 +2830,7 @@ func (p *FingerprintServiceProxy) OnPointerDown(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintService, MethodIFingerprintServiceOnPointerDown, TransactionIFingerprintServiceOnPointerDown)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintService, MethodIFingerprintServiceOnPointerDown)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintService, MethodIFingerprintServiceOnPointerDown, _err)
 	}
@@ -2913,7 +2901,7 @@ func (p *FingerprintServiceProxy) OnPointerUp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintService, MethodIFingerprintServiceOnPointerUp, TransactionIFingerprintServiceOnPointerUp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintService, MethodIFingerprintServiceOnPointerUp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintService, MethodIFingerprintServiceOnPointerUp, _err)
 	}
@@ -2978,7 +2966,7 @@ func (p *FingerprintServiceProxy) OnUdfpsUiEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintService, MethodIFingerprintServiceOnUdfpsUiEvent, TransactionIFingerprintServiceOnUdfpsUiEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintService, MethodIFingerprintServiceOnUdfpsUiEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintService, MethodIFingerprintServiceOnUdfpsUiEvent, _err)
 	}
@@ -3041,7 +3029,7 @@ func (p *FingerprintServiceProxy) SetUdfpsOverlayController(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintService, MethodIFingerprintServiceSetUdfpsOverlayController, TransactionIFingerprintServiceSetUdfpsOverlayController)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintService, MethodIFingerprintServiceSetUdfpsOverlayController)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintService, MethodIFingerprintServiceSetUdfpsOverlayController, _err)
 	}
@@ -3109,7 +3097,7 @@ func (p *FingerprintServiceProxy) SetSidefpsController(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintService, MethodIFingerprintServiceSetSidefpsController, TransactionIFingerprintServiceSetSidefpsController)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintService, MethodIFingerprintServiceSetSidefpsController)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintService, MethodIFingerprintServiceSetSidefpsController, _err)
 	}
@@ -3177,7 +3165,7 @@ func (p *FingerprintServiceProxy) RegisterAuthenticationStateListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintService, MethodIFingerprintServiceRegisterAuthenticationStateListener, TransactionIFingerprintServiceRegisterAuthenticationStateListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintService, MethodIFingerprintServiceRegisterAuthenticationStateListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintService, MethodIFingerprintServiceRegisterAuthenticationStateListener, _err)
 	}
@@ -3245,7 +3233,7 @@ func (p *FingerprintServiceProxy) UnregisterAuthenticationStateListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintService, MethodIFingerprintServiceUnregisterAuthenticationStateListener, TransactionIFingerprintServiceUnregisterAuthenticationStateListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintService, MethodIFingerprintServiceUnregisterAuthenticationStateListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintService, MethodIFingerprintServiceUnregisterAuthenticationStateListener, _err)
 	}
@@ -3313,7 +3301,7 @@ func (p *FingerprintServiceProxy) RegisterBiometricStateListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintService, MethodIFingerprintServiceRegisterBiometricStateListener, TransactionIFingerprintServiceRegisterBiometricStateListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintService, MethodIFingerprintServiceRegisterBiometricStateListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintService, MethodIFingerprintServiceRegisterBiometricStateListener, _err)
 	}
@@ -3357,7 +3345,7 @@ func (p *FingerprintServiceProxy) OnPowerPressed(
 	}()
 	_data.WriteInterfaceToken(DescriptorIFingerprintService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintService, MethodIFingerprintServiceOnPowerPressed, TransactionIFingerprintServiceOnPowerPressed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintService, MethodIFingerprintServiceOnPowerPressed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintService, MethodIFingerprintServiceOnPowerPressed, _err)
 	}
@@ -3385,7 +3373,7 @@ func (p *FingerprintServiceProxy) ScheduleWatchdog(
 	}()
 	_data.WriteInterfaceToken(DescriptorIFingerprintService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintService, MethodIFingerprintServiceScheduleWatchdog, TransactionIFingerprintServiceScheduleWatchdog)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintService, MethodIFingerprintServiceScheduleWatchdog)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintService, MethodIFingerprintServiceScheduleWatchdog, _err)
 	}

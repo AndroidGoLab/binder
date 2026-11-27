@@ -78,7 +78,7 @@ func (p *MediaCommunicationServiceCallbackProxy) OnSession2Created(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaCommunicationServiceCallback, MethodIMediaCommunicationServiceCallbackOnSession2Created, TransactionIMediaCommunicationServiceCallbackOnSession2Created)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaCommunicationServiceCallback, MethodIMediaCommunicationServiceCallbackOnSession2Created)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaCommunicationServiceCallback, MethodIMediaCommunicationServiceCallbackOnSession2Created, _err)
 	}
@@ -128,7 +128,7 @@ func (p *MediaCommunicationServiceCallbackProxy) OnSession2Changed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaCommunicationServiceCallback, MethodIMediaCommunicationServiceCallbackOnSession2Changed, TransactionIMediaCommunicationServiceCallbackOnSession2Changed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaCommunicationServiceCallback, MethodIMediaCommunicationServiceCallbackOnSession2Changed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaCommunicationServiceCallback, MethodIMediaCommunicationServiceCallbackOnSession2Changed, _err)
 	}

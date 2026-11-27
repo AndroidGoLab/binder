@@ -92,7 +92,7 @@ func (p *ImsConfigProxy) GetProvisionedValue(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsConfig, MethodIImsConfigGetProvisionedValue, TransactionIImsConfigGetProvisionedValue)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsConfig, MethodIImsConfigGetProvisionedValue)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsConfig, MethodIImsConfigGetProvisionedValue, _err)
 	}
@@ -152,7 +152,7 @@ func (p *ImsConfigProxy) GetProvisionedStringValue(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsConfig, MethodIImsConfigGetProvisionedStringValue, TransactionIImsConfigGetProvisionedStringValue)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsConfig, MethodIImsConfigGetProvisionedStringValue)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsConfig, MethodIImsConfigGetProvisionedStringValue, _err)
 	}
@@ -217,7 +217,7 @@ func (p *ImsConfigProxy) SetProvisionedValue(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsConfig, MethodIImsConfigSetProvisionedValue, TransactionIImsConfigSetProvisionedValue)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsConfig, MethodIImsConfigSetProvisionedValue)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsConfig, MethodIImsConfigSetProvisionedValue, _err)
 	}
@@ -282,7 +282,7 @@ func (p *ImsConfigProxy) SetProvisionedStringValue(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsConfig, MethodIImsConfigSetProvisionedStringValue, TransactionIImsConfigSetProvisionedStringValue)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsConfig, MethodIImsConfigSetProvisionedStringValue)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsConfig, MethodIImsConfigSetProvisionedStringValue, _err)
 	}
@@ -360,7 +360,7 @@ func (p *ImsConfigProxy) GetFeatureValue(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsConfig, MethodIImsConfigGetFeatureValue, TransactionIImsConfigGetFeatureValue)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsConfig, MethodIImsConfigGetFeatureValue)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsConfig, MethodIImsConfigGetFeatureValue, _err)
 	}
@@ -427,7 +427,7 @@ func (p *ImsConfigProxy) SetFeatureValue(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsConfig, MethodIImsConfigSetFeatureValue, TransactionIImsConfigSetFeatureValue)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsConfig, MethodIImsConfigSetFeatureValue)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsConfig, MethodIImsConfigSetFeatureValue, _err)
 	}
@@ -455,7 +455,7 @@ func (p *ImsConfigProxy) GetVolteProvisioned(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsConfig)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsConfig, MethodIImsConfigGetVolteProvisioned, TransactionIImsConfigGetVolteProvisioned)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsConfig, MethodIImsConfigGetVolteProvisioned)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsConfig, MethodIImsConfigGetVolteProvisioned, _err)
 	}
@@ -523,7 +523,7 @@ func (p *ImsConfigProxy) GetVideoQuality(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsConfig, MethodIImsConfigGetVideoQuality, TransactionIImsConfigGetVideoQuality)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsConfig, MethodIImsConfigGetVideoQuality)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsConfig, MethodIImsConfigGetVideoQuality, _err)
 	}
@@ -580,7 +580,7 @@ func (p *ImsConfigProxy) SetVideoQuality(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsConfig, MethodIImsConfigSetVideoQuality, TransactionIImsConfigSetVideoQuality)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsConfig, MethodIImsConfigSetVideoQuality)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsConfig, MethodIImsConfigSetVideoQuality, _err)
 	}

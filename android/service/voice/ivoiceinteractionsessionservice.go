@@ -92,7 +92,7 @@ func (p *VoiceInteractionSessionServiceProxy) NewSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractionSessionService, MethodIVoiceInteractionSessionServiceNewSession, TransactionIVoiceInteractionSessionServiceNewSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionSessionService, MethodIVoiceInteractionSessionServiceNewSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionSessionService, MethodIVoiceInteractionSessionServiceNewSession, _err)
 	}

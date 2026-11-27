@@ -55,7 +55,7 @@ func (p *ComponentInterfaceProxy) GetConfigurable(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIComponentInterface)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComponentInterface, MethodIComponentInterfaceGetConfigurable, TransactionIComponentInterfaceGetConfigurable)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComponentInterface, MethodIComponentInterfaceGetConfigurable, TransactionIComponentInterfaceGetConfigurable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComponentInterface, MethodIComponentInterfaceGetConfigurable, _err)
 	}

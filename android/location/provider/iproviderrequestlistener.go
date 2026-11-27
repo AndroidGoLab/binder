@@ -78,7 +78,7 @@ func (p *ProviderRequestListenerProxy) OnProviderRequestChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProviderRequestListener, MethodIProviderRequestListenerOnProviderRequestChanged, TransactionIProviderRequestListenerOnProviderRequestChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProviderRequestListener, MethodIProviderRequestListenerOnProviderRequestChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProviderRequestListener, MethodIProviderRequestListenerOnProviderRequestChanged, _err)
 	}

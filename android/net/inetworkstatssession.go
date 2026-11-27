@@ -107,7 +107,7 @@ func (p *NetworkStatsSessionProxy) GetDeviceSummaryForNetwork(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetDeviceSummaryForNetwork, TransactionINetworkStatsSessionGetDeviceSummaryForNetwork)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetDeviceSummaryForNetwork)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetDeviceSummaryForNetwork, _err)
 	}
@@ -185,7 +185,7 @@ func (p *NetworkStatsSessionProxy) GetSummaryForNetwork(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetSummaryForNetwork, TransactionINetworkStatsSessionGetSummaryForNetwork)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetSummaryForNetwork)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetSummaryForNetwork, _err)
 	}
@@ -258,7 +258,7 @@ func (p *NetworkStatsSessionProxy) GetHistoryForNetwork(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetHistoryForNetwork, TransactionINetworkStatsSessionGetHistoryForNetwork)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetHistoryForNetwork)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetHistoryForNetwork, _err)
 	}
@@ -341,7 +341,7 @@ func (p *NetworkStatsSessionProxy) GetHistoryIntervalForNetwork(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetHistoryIntervalForNetwork, TransactionINetworkStatsSessionGetHistoryIntervalForNetwork)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetHistoryIntervalForNetwork)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetHistoryIntervalForNetwork, _err)
 	}
@@ -424,7 +424,7 @@ func (p *NetworkStatsSessionProxy) GetSummaryForAllUid(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetSummaryForAllUid, TransactionINetworkStatsSessionGetSummaryForAllUid)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetSummaryForAllUid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetSummaryForAllUid, _err)
 	}
@@ -502,7 +502,7 @@ func (p *NetworkStatsSessionProxy) GetTaggedSummaryForAllUid(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetTaggedSummaryForAllUid, TransactionINetworkStatsSessionGetTaggedSummaryForAllUid)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetTaggedSummaryForAllUid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetTaggedSummaryForAllUid, _err)
 	}
@@ -590,7 +590,7 @@ func (p *NetworkStatsSessionProxy) GetHistoryForUid(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetHistoryForUid, TransactionINetworkStatsSessionGetHistoryForUid)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetHistoryForUid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetHistoryForUid, _err)
 	}
@@ -688,7 +688,7 @@ func (p *NetworkStatsSessionProxy) GetHistoryIntervalForUid(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetHistoryIntervalForUid, TransactionINetworkStatsSessionGetHistoryIntervalForUid)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetHistoryIntervalForUid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetHistoryIntervalForUid, _err)
 	}
@@ -737,7 +737,7 @@ func (p *NetworkStatsSessionProxy) GetRelevantUids(
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkStatsSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetRelevantUids, TransactionINetworkStatsSessionGetRelevantUids)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetRelevantUids)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetRelevantUids, _err)
 	}
@@ -794,7 +794,7 @@ func (p *NetworkStatsSessionProxy) Close(
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkStatsSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkStatsSession, MethodINetworkStatsSessionClose, TransactionINetworkStatsSessionClose)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsSession, MethodINetworkStatsSessionClose, _err)
 	}

@@ -82,7 +82,7 @@ func (p *TvInputManagerCallbackProxy) OnInputAdded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputManagerCallback, MethodITvInputManagerCallbackOnInputAdded, TransactionITvInputManagerCallbackOnInputAdded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputManagerCallback, MethodITvInputManagerCallbackOnInputAdded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputManagerCallback, MethodITvInputManagerCallbackOnInputAdded, _err)
 	}
@@ -126,7 +126,7 @@ func (p *TvInputManagerCallbackProxy) OnInputRemoved(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputManagerCallback, MethodITvInputManagerCallbackOnInputRemoved, TransactionITvInputManagerCallbackOnInputRemoved)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputManagerCallback, MethodITvInputManagerCallbackOnInputRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputManagerCallback, MethodITvInputManagerCallbackOnInputRemoved, _err)
 	}
@@ -170,7 +170,7 @@ func (p *TvInputManagerCallbackProxy) OnInputUpdated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputManagerCallback, MethodITvInputManagerCallbackOnInputUpdated, TransactionITvInputManagerCallbackOnInputUpdated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputManagerCallback, MethodITvInputManagerCallbackOnInputUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputManagerCallback, MethodITvInputManagerCallbackOnInputUpdated, _err)
 	}
@@ -219,7 +219,7 @@ func (p *TvInputManagerCallbackProxy) OnInputStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputManagerCallback, MethodITvInputManagerCallbackOnInputStateChanged, TransactionITvInputManagerCallbackOnInputStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputManagerCallback, MethodITvInputManagerCallbackOnInputStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputManagerCallback, MethodITvInputManagerCallbackOnInputStateChanged, _err)
 	}
@@ -273,7 +273,7 @@ func (p *TvInputManagerCallbackProxy) OnTvInputInfoUpdated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputManagerCallback, MethodITvInputManagerCallbackOnTvInputInfoUpdated, TransactionITvInputManagerCallbackOnTvInputInfoUpdated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputManagerCallback, MethodITvInputManagerCallbackOnTvInputInfoUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputManagerCallback, MethodITvInputManagerCallbackOnTvInputInfoUpdated, _err)
 	}
@@ -306,7 +306,9 @@ func (p *TvInputManagerCallbackProxy) OnCurrentTunedInfosUpdated(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if currentTunedInfos == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(currentTunedInfos)))
 			for _, _item := range currentTunedInfos {
 				_data.WriteInt32(1)
@@ -320,7 +322,9 @@ func (p *TvInputManagerCallbackProxy) OnCurrentTunedInfosUpdated(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if currentTunedInfos == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(currentTunedInfos)))
 					for _, _item := range currentTunedInfos {
 						_data.WriteInt32(1)
@@ -333,7 +337,7 @@ func (p *TvInputManagerCallbackProxy) OnCurrentTunedInfosUpdated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputManagerCallback, MethodITvInputManagerCallbackOnCurrentTunedInfosUpdated, TransactionITvInputManagerCallbackOnCurrentTunedInfosUpdated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputManagerCallback, MethodITvInputManagerCallbackOnCurrentTunedInfosUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputManagerCallback, MethodITvInputManagerCallbackOnCurrentTunedInfosUpdated, _err)
 	}

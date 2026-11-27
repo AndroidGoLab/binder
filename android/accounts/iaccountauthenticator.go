@@ -113,7 +113,9 @@ func (p *AccountAuthenticatorProxy) AddAccount(
 		}
 		_data.WriteString16(accountType)
 		_data.WriteString16(authTokenType)
-		{
+		if requiredFeatures == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(requiredFeatures)))
 			for _, _item := range requiredFeatures {
 				_data.WriteString16(_item)
@@ -136,7 +138,9 @@ func (p *AccountAuthenticatorProxy) AddAccount(
 			case 2:
 				_data.WriteString16(authTokenType)
 			case 3:
-				{
+				if requiredFeatures == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(requiredFeatures)))
 					for _, _item := range requiredFeatures {
 						_data.WriteString16(_item)
@@ -151,7 +155,7 @@ func (p *AccountAuthenticatorProxy) AddAccount(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorAddAccount, TransactionIAccountAuthenticatorAddAccount)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorAddAccount)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorAddAccount, _err)
 	}
@@ -225,7 +229,7 @@ func (p *AccountAuthenticatorProxy) ConfirmCredentials(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorConfirmCredentials, TransactionIAccountAuthenticatorConfirmCredentials)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorConfirmCredentials)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorConfirmCredentials, _err)
 	}
@@ -304,7 +308,7 @@ func (p *AccountAuthenticatorProxy) GetAuthToken(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorGetAuthToken, TransactionIAccountAuthenticatorGetAuthToken)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorGetAuthToken)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorGetAuthToken, _err)
 	}
@@ -361,7 +365,7 @@ func (p *AccountAuthenticatorProxy) GetAuthTokenLabel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorGetAuthTokenLabel, TransactionIAccountAuthenticatorGetAuthTokenLabel)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorGetAuthTokenLabel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorGetAuthTokenLabel, _err)
 	}
@@ -440,7 +444,7 @@ func (p *AccountAuthenticatorProxy) UpdateCredentials(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorUpdateCredentials, TransactionIAccountAuthenticatorUpdateCredentials)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorUpdateCredentials)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorUpdateCredentials, _err)
 	}
@@ -497,7 +501,7 @@ func (p *AccountAuthenticatorProxy) EditProperties(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorEditProperties, TransactionIAccountAuthenticatorEditProperties)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorEditProperties)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorEditProperties, _err)
 	}
@@ -545,7 +549,9 @@ func (p *AccountAuthenticatorProxy) HasFeatures(
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		{
+		if features == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(features)))
 			for _, _item := range features {
 				_data.WriteString16(_item)
@@ -565,7 +571,9 @@ func (p *AccountAuthenticatorProxy) HasFeatures(
 					return _err
 				}
 			case 2:
-				{
+				if features == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(features)))
 					for _, _item := range features {
 						_data.WriteString16(_item)
@@ -575,7 +583,7 @@ func (p *AccountAuthenticatorProxy) HasFeatures(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorHasFeatures, TransactionIAccountAuthenticatorHasFeatures)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorHasFeatures)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorHasFeatures, _err)
 	}
@@ -638,7 +646,7 @@ func (p *AccountAuthenticatorProxy) GetAccountRemovalAllowed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorGetAccountRemovalAllowed, TransactionIAccountAuthenticatorGetAccountRemovalAllowed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorGetAccountRemovalAllowed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorGetAccountRemovalAllowed, _err)
 	}
@@ -701,7 +709,7 @@ func (p *AccountAuthenticatorProxy) GetAccountCredentialsForCloning(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorGetAccountCredentialsForCloning, TransactionIAccountAuthenticatorGetAccountCredentialsForCloning)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorGetAccountCredentialsForCloning)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorGetAccountCredentialsForCloning, _err)
 	}
@@ -775,7 +783,7 @@ func (p *AccountAuthenticatorProxy) AddAccountFromCredentials(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorAddAccountFromCredentials, TransactionIAccountAuthenticatorAddAccountFromCredentials)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorAddAccountFromCredentials)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorAddAccountFromCredentials, _err)
 	}
@@ -825,7 +833,9 @@ func (p *AccountAuthenticatorProxy) StartAddAccountSession(
 		}
 		_data.WriteString16(accountType)
 		_data.WriteString16(authTokenType)
-		{
+		if requiredFeatures == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(requiredFeatures)))
 			for _, _item := range requiredFeatures {
 				_data.WriteString16(_item)
@@ -848,7 +858,9 @@ func (p *AccountAuthenticatorProxy) StartAddAccountSession(
 			case 2:
 				_data.WriteString16(authTokenType)
 			case 3:
-				{
+				if requiredFeatures == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(requiredFeatures)))
 					for _, _item := range requiredFeatures {
 						_data.WriteString16(_item)
@@ -863,7 +875,7 @@ func (p *AccountAuthenticatorProxy) StartAddAccountSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorStartAddAccountSession, TransactionIAccountAuthenticatorStartAddAccountSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorStartAddAccountSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorStartAddAccountSession, _err)
 	}
@@ -942,7 +954,7 @@ func (p *AccountAuthenticatorProxy) StartUpdateCredentialsSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorStartUpdateCredentialsSession, TransactionIAccountAuthenticatorStartUpdateCredentialsSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorStartUpdateCredentialsSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorStartUpdateCredentialsSession, _err)
 	}
@@ -1010,7 +1022,7 @@ func (p *AccountAuthenticatorProxy) FinishSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorFinishSession, TransactionIAccountAuthenticatorFinishSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorFinishSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorFinishSession, _err)
 	}
@@ -1078,7 +1090,7 @@ func (p *AccountAuthenticatorProxy) IsCredentialsUpdateSuggested(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorIsCredentialsUpdateSuggested, TransactionIAccountAuthenticatorIsCredentialsUpdateSuggested)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorIsCredentialsUpdateSuggested)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorIsCredentialsUpdateSuggested, _err)
 	}

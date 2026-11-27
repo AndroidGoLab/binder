@@ -96,7 +96,7 @@ func (p *TvInputProxy) CloseStream(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInput, MethodITvInputCloseStream, TransactionITvInputCloseStream)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITvInput, MethodITvInputCloseStream, TransactionITvInputCloseStream)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInput, MethodITvInputCloseStream, _err)
 	}
@@ -151,7 +151,7 @@ func (p *TvInputProxy) GetStreamConfigurations(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInput, MethodITvInputGetStreamConfigurations, TransactionITvInputGetStreamConfigurations)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITvInput, MethodITvInputGetStreamConfigurations, TransactionITvInputGetStreamConfigurations)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITvInput, MethodITvInputGetStreamConfigurations, _err)
 	}
@@ -234,7 +234,7 @@ func (p *TvInputProxy) OpenStream(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInput, MethodITvInputOpenStream, TransactionITvInputOpenStream)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITvInput, MethodITvInputOpenStream, TransactionITvInputOpenStream)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITvInput, MethodITvInputOpenStream, _err)
 	}
@@ -307,7 +307,7 @@ func (p *TvInputProxy) SetCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInput, MethodITvInputSetCallback, TransactionITvInputSetCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITvInput, MethodITvInputSetCallback, TransactionITvInputSetCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInput, MethodITvInputSetCallback, _err)
 	}
@@ -382,7 +382,7 @@ func (p *TvInputProxy) SetTvMessageEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInput, MethodITvInputSetTvMessageEnabled, TransactionITvInputSetTvMessageEnabled)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITvInput, MethodITvInputSetTvMessageEnabled, TransactionITvInputSetTvMessageEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInput, MethodITvInputSetTvMessageEnabled, _err)
 	}
@@ -428,25 +428,30 @@ func (p *TvInputProxy) GetTvMessageQueueDesc(
 	_data.WriteInterfaceToken(DescriptorITvInput)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInput, MethodITvInputGetTvMessageQueueDesc)
 	_compiledDescs := []string{
+		"Landroid/hardware/common/fmq/MQDescriptor;",
 		"I",
 		"I",
 	}
+	_sent0 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(deviceId)
 		_data.WriteInt32(streamId)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent0 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteInt32(deviceId)
+				_sent0 = true
 			case 1:
+				_data.WriteInt32(deviceId)
+			case 2:
 				_data.WriteInt32(streamId)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInput, MethodITvInputGetTvMessageQueueDesc, TransactionITvInputGetTvMessageQueueDesc)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITvInput, MethodITvInputGetTvMessageQueueDesc, TransactionITvInputGetTvMessageQueueDesc)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInput, MethodITvInputGetTvMessageQueueDesc, _err)
 	}
@@ -470,14 +475,16 @@ func (p *TvInputProxy) GetTvMessageQueueDesc(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _err
-		}
-		if _nullInd != 0 {
-			if _err = (*queue).UnmarshalParcel(_reply); _err != nil {
+	if _sent0 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _err
+			}
+			if _nullInd != 0 {
+				if _err = (*queue).UnmarshalParcel(_reply); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -537,9 +544,7 @@ func (s *TvInputStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)

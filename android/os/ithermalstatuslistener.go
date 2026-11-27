@@ -67,7 +67,7 @@ func (p *ThermalStatusListenerProxy) OnStatusChange(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIThermalStatusListener, MethodIThermalStatusListenerOnStatusChange, TransactionIThermalStatusListenerOnStatusChange)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIThermalStatusListener, MethodIThermalStatusListenerOnStatusChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIThermalStatusListener, MethodIThermalStatusListenerOnStatusChange, _err)
 	}

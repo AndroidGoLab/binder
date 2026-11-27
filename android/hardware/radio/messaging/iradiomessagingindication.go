@@ -97,7 +97,7 @@ func (p *RadioMessagingIndicationProxy) CdmaNewSms(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioMessagingIndication, MethodIRadioMessagingIndicationCdmaNewSms, TransactionIRadioMessagingIndicationCdmaNewSms)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioMessagingIndication, MethodIRadioMessagingIndicationCdmaNewSms, TransactionIRadioMessagingIndicationCdmaNewSms)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioMessagingIndication, MethodIRadioMessagingIndicationCdmaNewSms, _err)
 	}
@@ -141,7 +141,7 @@ func (p *RadioMessagingIndicationProxy) CdmaRuimSmsStorageFull(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioMessagingIndication, MethodIRadioMessagingIndicationCdmaRuimSmsStorageFull, TransactionIRadioMessagingIndicationCdmaRuimSmsStorageFull)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioMessagingIndication, MethodIRadioMessagingIndicationCdmaRuimSmsStorageFull, TransactionIRadioMessagingIndicationCdmaRuimSmsStorageFull)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioMessagingIndication, MethodIRadioMessagingIndicationCdmaRuimSmsStorageFull, _err)
 	}
@@ -198,7 +198,7 @@ func (p *RadioMessagingIndicationProxy) NewBroadcastSms(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioMessagingIndication, MethodIRadioMessagingIndicationNewBroadcastSms, TransactionIRadioMessagingIndicationNewBroadcastSms)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioMessagingIndication, MethodIRadioMessagingIndicationNewBroadcastSms, TransactionIRadioMessagingIndicationNewBroadcastSms)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioMessagingIndication, MethodIRadioMessagingIndicationNewBroadcastSms, _err)
 	}
@@ -255,7 +255,7 @@ func (p *RadioMessagingIndicationProxy) NewSms(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioMessagingIndication, MethodIRadioMessagingIndicationNewSms, TransactionIRadioMessagingIndicationNewSms)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioMessagingIndication, MethodIRadioMessagingIndicationNewSms, TransactionIRadioMessagingIndicationNewSms)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioMessagingIndication, MethodIRadioMessagingIndicationNewSms, _err)
 	}
@@ -304,7 +304,7 @@ func (p *RadioMessagingIndicationProxy) NewSmsOnSim(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioMessagingIndication, MethodIRadioMessagingIndicationNewSmsOnSim, TransactionIRadioMessagingIndicationNewSmsOnSim)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioMessagingIndication, MethodIRadioMessagingIndicationNewSmsOnSim, TransactionIRadioMessagingIndicationNewSmsOnSim)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioMessagingIndication, MethodIRadioMessagingIndicationNewSmsOnSim, _err)
 	}
@@ -361,7 +361,7 @@ func (p *RadioMessagingIndicationProxy) NewSmsStatusReport(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioMessagingIndication, MethodIRadioMessagingIndicationNewSmsStatusReport, TransactionIRadioMessagingIndicationNewSmsStatusReport)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioMessagingIndication, MethodIRadioMessagingIndicationNewSmsStatusReport, TransactionIRadioMessagingIndicationNewSmsStatusReport)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioMessagingIndication, MethodIRadioMessagingIndicationNewSmsStatusReport, _err)
 	}
@@ -405,7 +405,7 @@ func (p *RadioMessagingIndicationProxy) SimSmsStorageFull(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioMessagingIndication, MethodIRadioMessagingIndicationSimSmsStorageFull, TransactionIRadioMessagingIndicationSimSmsStorageFull)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioMessagingIndication, MethodIRadioMessagingIndicationSimSmsStorageFull, TransactionIRadioMessagingIndicationSimSmsStorageFull)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioMessagingIndication, MethodIRadioMessagingIndicationSimSmsStorageFull, _err)
 	}

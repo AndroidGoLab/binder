@@ -34,7 +34,11 @@ func (s *CdmaSmsMessage) MarshalParcel(
 	if _err := s.SubAddress.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	p.WriteByteArray(s.BearerData)
+	if s.BearerData == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.BearerData)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

@@ -150,7 +150,7 @@ func (p *ImsRcsControllerProxy) RegisterImsRegistrationCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsController, MethodIImsRcsControllerRegisterImsRegistrationCallback, TransactionIImsRcsControllerRegisterImsRegistrationCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsController, MethodIImsRcsControllerRegisterImsRegistrationCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsController, MethodIImsRcsControllerRegisterImsRegistrationCallback, _err)
 	}
@@ -223,7 +223,7 @@ func (p *ImsRcsControllerProxy) UnregisterImsRegistrationCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsController, MethodIImsRcsControllerUnregisterImsRegistrationCallback, TransactionIImsRcsControllerUnregisterImsRegistrationCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsController, MethodIImsRcsControllerUnregisterImsRegistrationCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsController, MethodIImsRcsControllerUnregisterImsRegistrationCallback, _err)
 	}
@@ -296,7 +296,7 @@ func (p *ImsRcsControllerProxy) GetImsRcsRegistrationState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsController, MethodIImsRcsControllerGetImsRcsRegistrationState, TransactionIImsRcsControllerGetImsRcsRegistrationState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsController, MethodIImsRcsControllerGetImsRcsRegistrationState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsController, MethodIImsRcsControllerGetImsRcsRegistrationState, _err)
 	}
@@ -369,7 +369,7 @@ func (p *ImsRcsControllerProxy) GetImsRcsRegistrationTransportType(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsController, MethodIImsRcsControllerGetImsRcsRegistrationTransportType, TransactionIImsRcsControllerGetImsRcsRegistrationTransportType)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsController, MethodIImsRcsControllerGetImsRcsRegistrationTransportType)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsController, MethodIImsRcsControllerGetImsRcsRegistrationTransportType, _err)
 	}
@@ -442,7 +442,7 @@ func (p *ImsRcsControllerProxy) RegisterRcsAvailabilityCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsController, MethodIImsRcsControllerRegisterRcsAvailabilityCallback, TransactionIImsRcsControllerRegisterRcsAvailabilityCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsController, MethodIImsRcsControllerRegisterRcsAvailabilityCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsController, MethodIImsRcsControllerRegisterRcsAvailabilityCallback, _err)
 	}
@@ -515,7 +515,7 @@ func (p *ImsRcsControllerProxy) UnregisterRcsAvailabilityCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsController, MethodIImsRcsControllerUnregisterRcsAvailabilityCallback, TransactionIImsRcsControllerUnregisterRcsAvailabilityCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsController, MethodIImsRcsControllerUnregisterRcsAvailabilityCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsController, MethodIImsRcsControllerUnregisterRcsAvailabilityCallback, _err)
 	}
@@ -585,7 +585,7 @@ func (p *ImsRcsControllerProxy) IsCapable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsController, MethodIImsRcsControllerIsCapable, TransactionIImsRcsControllerIsCapable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsController, MethodIImsRcsControllerIsCapable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsController, MethodIImsRcsControllerIsCapable, _err)
 	}
@@ -655,7 +655,7 @@ func (p *ImsRcsControllerProxy) IsAvailable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsController, MethodIImsRcsControllerIsAvailable, TransactionIImsRcsControllerIsAvailable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsController, MethodIImsRcsControllerIsAvailable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsController, MethodIImsRcsControllerIsAvailable, _err)
 	}
@@ -718,7 +718,9 @@ func (p *ImsRcsControllerProxy) RequestCapabilities(
 		_data.WriteInt32(subId)
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(_identity.AttributionTag)
-		{
+		if contactNumbers == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(contactNumbers)))
 			for _, _item := range contactNumbers {
 				_data.WriteInt32(1)
@@ -741,7 +743,9 @@ func (p *ImsRcsControllerProxy) RequestCapabilities(
 			case 2:
 				_data.WriteString16(_identity.AttributionTag)
 			case 3:
-				{
+				if contactNumbers == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(contactNumbers)))
 					for _, _item := range contactNumbers {
 						_data.WriteInt32(1)
@@ -758,7 +762,7 @@ func (p *ImsRcsControllerProxy) RequestCapabilities(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsController, MethodIImsRcsControllerRequestCapabilities, TransactionIImsRcsControllerRequestCapabilities)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsController, MethodIImsRcsControllerRequestCapabilities)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsController, MethodIImsRcsControllerRequestCapabilities, _err)
 	}
@@ -851,7 +855,7 @@ func (p *ImsRcsControllerProxy) RequestAvailability(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsController, MethodIImsRcsControllerRequestAvailability, TransactionIImsRcsControllerRequestAvailability)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsController, MethodIImsRcsControllerRequestAvailability)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsController, MethodIImsRcsControllerRequestAvailability, _err)
 	}
@@ -911,7 +915,7 @@ func (p *ImsRcsControllerProxy) GetUcePublishState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsController, MethodIImsRcsControllerGetUcePublishState, TransactionIImsRcsControllerGetUcePublishState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsController, MethodIImsRcsControllerGetUcePublishState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsController, MethodIImsRcsControllerGetUcePublishState, _err)
 	}
@@ -980,7 +984,7 @@ func (p *ImsRcsControllerProxy) IsUceSettingEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsController, MethodIImsRcsControllerIsUceSettingEnabled, TransactionIImsRcsControllerIsUceSettingEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsController, MethodIImsRcsControllerIsUceSettingEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsController, MethodIImsRcsControllerIsUceSettingEnabled, _err)
 	}
@@ -1045,7 +1049,7 @@ func (p *ImsRcsControllerProxy) SetUceSettingEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsController, MethodIImsRcsControllerSetUceSettingEnabled, TransactionIImsRcsControllerSetUceSettingEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsController, MethodIImsRcsControllerSetUceSettingEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsController, MethodIImsRcsControllerSetUceSettingEnabled, _err)
 	}
@@ -1113,7 +1117,7 @@ func (p *ImsRcsControllerProxy) RegisterUcePublishStateCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsController, MethodIImsRcsControllerRegisterUcePublishStateCallback, TransactionIImsRcsControllerRegisterUcePublishStateCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsController, MethodIImsRcsControllerRegisterUcePublishStateCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsController, MethodIImsRcsControllerRegisterUcePublishStateCallback, _err)
 	}
@@ -1186,7 +1190,7 @@ func (p *ImsRcsControllerProxy) UnregisterUcePublishStateCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsController, MethodIImsRcsControllerUnregisterUcePublishStateCallback, TransactionIImsRcsControllerUnregisterUcePublishStateCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsController, MethodIImsRcsControllerUnregisterUcePublishStateCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsController, MethodIImsRcsControllerUnregisterUcePublishStateCallback, _err)
 	}
@@ -1246,7 +1250,7 @@ func (p *ImsRcsControllerProxy) IsSipDelegateSupported(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsController, MethodIImsRcsControllerIsSipDelegateSupported, TransactionIImsRcsControllerIsSipDelegateSupported)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsController, MethodIImsRcsControllerIsSipDelegateSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsController, MethodIImsRcsControllerIsSipDelegateSupported, _err)
 	}
@@ -1344,7 +1348,7 @@ func (p *ImsRcsControllerProxy) CreateSipDelegate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsController, MethodIImsRcsControllerCreateSipDelegate, TransactionIImsRcsControllerCreateSipDelegate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsController, MethodIImsRcsControllerCreateSipDelegate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsController, MethodIImsRcsControllerCreateSipDelegate, _err)
 	}
@@ -1422,7 +1426,7 @@ func (p *ImsRcsControllerProxy) DestroySipDelegate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsController, MethodIImsRcsControllerDestroySipDelegate, TransactionIImsRcsControllerDestroySipDelegate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsController, MethodIImsRcsControllerDestroySipDelegate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsController, MethodIImsRcsControllerDestroySipDelegate, _err)
 	}
@@ -1505,7 +1509,7 @@ func (p *ImsRcsControllerProxy) TriggerNetworkRegistration(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsController, MethodIImsRcsControllerTriggerNetworkRegistration, TransactionIImsRcsControllerTriggerNetworkRegistration)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsController, MethodIImsRcsControllerTriggerNetworkRegistration)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsController, MethodIImsRcsControllerTriggerNetworkRegistration, _err)
 	}
@@ -1578,7 +1582,7 @@ func (p *ImsRcsControllerProxy) RegisterSipDialogStateCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsController, MethodIImsRcsControllerRegisterSipDialogStateCallback, TransactionIImsRcsControllerRegisterSipDialogStateCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsController, MethodIImsRcsControllerRegisterSipDialogStateCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsController, MethodIImsRcsControllerRegisterSipDialogStateCallback, _err)
 	}
@@ -1651,7 +1655,7 @@ func (p *ImsRcsControllerProxy) UnregisterSipDialogStateCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsController, MethodIImsRcsControllerUnregisterSipDialogStateCallback, TransactionIImsRcsControllerUnregisterSipDialogStateCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsController, MethodIImsRcsControllerUnregisterSipDialogStateCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsController, MethodIImsRcsControllerUnregisterSipDialogStateCallback, _err)
 	}
@@ -1724,7 +1728,7 @@ func (p *ImsRcsControllerProxy) RegisterRcsFeatureCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsController, MethodIImsRcsControllerRegisterRcsFeatureCallback, TransactionIImsRcsControllerRegisterRcsFeatureCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsController, MethodIImsRcsControllerRegisterRcsFeatureCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsController, MethodIImsRcsControllerRegisterRcsFeatureCallback, _err)
 	}
@@ -1792,7 +1796,7 @@ func (p *ImsRcsControllerProxy) UnregisterImsFeatureCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRcsController, MethodIImsRcsControllerUnregisterImsFeatureCallback, TransactionIImsRcsControllerUnregisterImsFeatureCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRcsController, MethodIImsRcsControllerUnregisterImsFeatureCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRcsController, MethodIImsRcsControllerUnregisterImsFeatureCallback, _err)
 	}

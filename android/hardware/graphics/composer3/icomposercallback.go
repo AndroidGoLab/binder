@@ -94,7 +94,7 @@ func (p *ComposerCallbackProxy) OnHotplug(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerCallback, MethodIComposerCallbackOnHotplug, TransactionIComposerCallbackOnHotplug)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerCallback, MethodIComposerCallbackOnHotplug, TransactionIComposerCallbackOnHotplug)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerCallback, MethodIComposerCallbackOnHotplug, _err)
 	}
@@ -149,7 +149,7 @@ func (p *ComposerCallbackProxy) OnRefresh(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerCallback, MethodIComposerCallbackOnRefresh, TransactionIComposerCallbackOnRefresh)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerCallback, MethodIComposerCallbackOnRefresh, TransactionIComposerCallbackOnRefresh)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerCallback, MethodIComposerCallbackOnRefresh, _err)
 	}
@@ -193,7 +193,7 @@ func (p *ComposerCallbackProxy) OnSeamlessPossible(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerCallback, MethodIComposerCallbackOnSeamlessPossible, TransactionIComposerCallbackOnSeamlessPossible)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerCallback, MethodIComposerCallbackOnSeamlessPossible, TransactionIComposerCallbackOnSeamlessPossible)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerCallback, MethodIComposerCallbackOnSeamlessPossible, _err)
 	}
@@ -247,7 +247,7 @@ func (p *ComposerCallbackProxy) OnVsync(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerCallback, MethodIComposerCallbackOnVsync, TransactionIComposerCallbackOnVsync)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerCallback, MethodIComposerCallbackOnVsync, TransactionIComposerCallbackOnVsync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerCallback, MethodIComposerCallbackOnVsync, _err)
 	}
@@ -302,7 +302,7 @@ func (p *ComposerCallbackProxy) OnVsyncPeriodTimingChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerCallback, MethodIComposerCallbackOnVsyncPeriodTimingChanged, TransactionIComposerCallbackOnVsyncPeriodTimingChanged)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerCallback, MethodIComposerCallbackOnVsyncPeriodTimingChanged, TransactionIComposerCallbackOnVsyncPeriodTimingChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerCallback, MethodIComposerCallbackOnVsyncPeriodTimingChanged, _err)
 	}
@@ -346,7 +346,7 @@ func (p *ComposerCallbackProxy) OnVsyncIdle(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerCallback, MethodIComposerCallbackOnVsyncIdle, TransactionIComposerCallbackOnVsyncIdle)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerCallback, MethodIComposerCallbackOnVsyncIdle, TransactionIComposerCallbackOnVsyncIdle)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerCallback, MethodIComposerCallbackOnVsyncIdle, _err)
 	}
@@ -396,7 +396,7 @@ func (p *ComposerCallbackProxy) OnRefreshRateChangedDebug(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerCallback, MethodIComposerCallbackOnRefreshRateChangedDebug, TransactionIComposerCallbackOnRefreshRateChangedDebug)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerCallback, MethodIComposerCallbackOnRefreshRateChangedDebug, TransactionIComposerCallbackOnRefreshRateChangedDebug)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerCallback, MethodIComposerCallbackOnRefreshRateChangedDebug, _err)
 	}
@@ -445,7 +445,7 @@ func (p *ComposerCallbackProxy) OnHotplugEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposerCallback, MethodIComposerCallbackOnHotplugEvent, TransactionIComposerCallbackOnHotplugEvent)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerCallback, MethodIComposerCallbackOnHotplugEvent, TransactionIComposerCallbackOnHotplugEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerCallback, MethodIComposerCallbackOnHotplugEvent, _err)
 	}

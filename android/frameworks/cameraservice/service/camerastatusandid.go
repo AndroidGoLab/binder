@@ -22,9 +22,7 @@ func (s *CameraStatusAndId) MarshalParcel(
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(int32(s.DeviceStatus))
 	p.WriteString16(s.CameraId)
-	if s.UnavailPhysicalCameraIds == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.UnavailPhysicalCameraIds)))
 		for _, _item := range s.UnavailPhysicalCameraIds {
 			p.WriteString16(_item)

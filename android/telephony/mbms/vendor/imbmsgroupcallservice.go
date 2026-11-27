@@ -93,7 +93,7 @@ func (p *MbmsGroupCallServiceProxy) Initialize(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceInitialize, TransactionIMbmsGroupCallServiceInitialize)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceInitialize)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceInitialize, _err)
 	}
@@ -163,7 +163,7 @@ func (p *MbmsGroupCallServiceProxy) StopGroupCall(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceStopGroupCall, TransactionIMbmsGroupCallServiceStopGroupCall)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceStopGroupCall)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceStopGroupCall, _err)
 	}
@@ -215,10 +215,14 @@ func (p *MbmsGroupCallServiceProxy) UpdateGroupCall(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subscriptionId)
 		_data.WriteInt64(tmgi)
-		{
+		if saiList == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(saiList)))
 		}
-		{
+		if frequencyList == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(frequencyList)))
 		}
 	} else {
@@ -230,18 +234,22 @@ func (p *MbmsGroupCallServiceProxy) UpdateGroupCall(
 			case 1:
 				_data.WriteInt64(tmgi)
 			case 2:
-				{
+				if saiList == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(saiList)))
 				}
 			case 3:
-				{
+				if frequencyList == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(frequencyList)))
 				}
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceUpdateGroupCall, TransactionIMbmsGroupCallServiceUpdateGroupCall)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceUpdateGroupCall)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceUpdateGroupCall, _err)
 	}
@@ -299,10 +307,14 @@ func (p *MbmsGroupCallServiceProxy) StartGroupCall(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subscriptionId)
 		_data.WriteInt64(tmgi)
-		{
+		if saiList == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(saiList)))
 		}
-		{
+		if frequencyList == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(frequencyList)))
 		}
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
@@ -317,11 +329,15 @@ func (p *MbmsGroupCallServiceProxy) StartGroupCall(
 			case 1:
 				_data.WriteInt64(tmgi)
 			case 2:
-				{
+				if saiList == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(saiList)))
 				}
 			case 3:
-				{
+				if frequencyList == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(frequencyList)))
 				}
 			case 4:
@@ -332,7 +348,7 @@ func (p *MbmsGroupCallServiceProxy) StartGroupCall(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceStartGroupCall, TransactionIMbmsGroupCallServiceStartGroupCall)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceStartGroupCall)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceStartGroupCall, _err)
 	}
@@ -397,7 +413,7 @@ func (p *MbmsGroupCallServiceProxy) Dispose(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceDispose, TransactionIMbmsGroupCallServiceDispose)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceDispose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceDispose, _err)
 	}

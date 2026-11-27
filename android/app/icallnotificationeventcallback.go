@@ -82,7 +82,7 @@ func (p *CallNotificationEventCallbackProxy) OnCallNotificationPosted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallNotificationEventCallback, MethodICallNotificationEventCallbackOnCallNotificationPosted, TransactionICallNotificationEventCallbackOnCallNotificationPosted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallNotificationEventCallback, MethodICallNotificationEventCallbackOnCallNotificationPosted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallNotificationEventCallback, MethodICallNotificationEventCallbackOnCallNotificationPosted, _err)
 	}
@@ -137,7 +137,7 @@ func (p *CallNotificationEventCallbackProxy) OnCallNotificationRemoved(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallNotificationEventCallback, MethodICallNotificationEventCallbackOnCallNotificationRemoved, TransactionICallNotificationEventCallbackOnCallNotificationRemoved)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallNotificationEventCallback, MethodICallNotificationEventCallbackOnCallNotificationRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallNotificationEventCallback, MethodICallNotificationEventCallbackOnCallNotificationRemoved, _err)
 	}

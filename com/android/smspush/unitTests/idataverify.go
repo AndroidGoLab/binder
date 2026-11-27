@@ -59,26 +59,18 @@ func (p *DataVerifyProxy) VerifyData(
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if pdu == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(pdu)
-		}
+		_data.WriteByteArray(pdu)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if pdu == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(pdu)
-				}
+				_data.WriteByteArray(pdu)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataVerify, MethodIDataVerifyVerifyData, TransactionIDataVerifyVerifyData)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataVerify, MethodIDataVerifyVerifyData)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDataVerify, MethodIDataVerifyVerifyData, _err)
 	}
@@ -122,7 +114,7 @@ func (p *DataVerifyProxy) ResetData(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDataVerify)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataVerify, MethodIDataVerifyResetData, TransactionIDataVerifyResetData)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataVerify, MethodIDataVerifyResetData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataVerify, MethodIDataVerifyResetData, _err)
 	}

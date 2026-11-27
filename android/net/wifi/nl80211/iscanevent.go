@@ -57,7 +57,7 @@ func (p *ScanEventProxy) OnScanResultReady(
 	}()
 	_data.WriteInterfaceToken(DescriptorIScanEvent)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIScanEvent, MethodIScanEventOnScanResultReady, TransactionIScanEventOnScanResultReady)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIScanEvent, MethodIScanEventOnScanResultReady)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIScanEvent, MethodIScanEventOnScanResultReady, _err)
 	}
@@ -85,7 +85,7 @@ func (p *ScanEventProxy) OnScanFailed(
 	}()
 	_data.WriteInterfaceToken(DescriptorIScanEvent)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIScanEvent, MethodIScanEventOnScanFailed, TransactionIScanEventOnScanFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIScanEvent, MethodIScanEventOnScanFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIScanEvent, MethodIScanEventOnScanFailed, _err)
 	}
@@ -129,7 +129,7 @@ func (p *ScanEventProxy) OnScanRequestFailed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIScanEvent, MethodIScanEventOnScanRequestFailed, TransactionIScanEventOnScanRequestFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIScanEvent, MethodIScanEventOnScanRequestFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIScanEvent, MethodIScanEventOnScanRequestFailed, _err)
 	}

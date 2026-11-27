@@ -34,9 +34,7 @@ func (s *ParamDescriptor) MarshalParcel(
 	p.WriteInt32(s.Index)
 	p.WriteInt32(s.Attrib)
 	p.WriteString16(s.Name)
-	if s.Dependencies == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Dependencies)))
 		for _, _item := range s.Dependencies {
 			p.WriteInt32(_item)

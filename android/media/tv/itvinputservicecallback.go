@@ -88,7 +88,7 @@ func (p *TvInputServiceCallbackProxy) AddHardwareInput(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputServiceCallback, MethodITvInputServiceCallbackAddHardwareInput, TransactionITvInputServiceCallbackAddHardwareInput)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputServiceCallback, MethodITvInputServiceCallbackAddHardwareInput)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputServiceCallback, MethodITvInputServiceCallbackAddHardwareInput, _err)
 	}
@@ -147,7 +147,7 @@ func (p *TvInputServiceCallbackProxy) AddHdmiInput(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputServiceCallback, MethodITvInputServiceCallbackAddHdmiInput, TransactionITvInputServiceCallbackAddHdmiInput)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputServiceCallback, MethodITvInputServiceCallbackAddHdmiInput)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputServiceCallback, MethodITvInputServiceCallbackAddHdmiInput, _err)
 	}
@@ -191,7 +191,7 @@ func (p *TvInputServiceCallbackProxy) RemoveHardwareInput(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputServiceCallback, MethodITvInputServiceCallbackRemoveHardwareInput, TransactionITvInputServiceCallbackRemoveHardwareInput)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputServiceCallback, MethodITvInputServiceCallbackRemoveHardwareInput)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputServiceCallback, MethodITvInputServiceCallbackRemoveHardwareInput, _err)
 	}

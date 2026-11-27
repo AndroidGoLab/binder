@@ -18,7 +18,11 @@ func (s *OpaqueData) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	p.WriteByteArray(s.OpaqueData)
+	if s.OpaqueData == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.OpaqueData)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

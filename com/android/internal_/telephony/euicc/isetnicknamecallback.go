@@ -67,7 +67,7 @@ func (p *SetNicknameCallbackProxy) OnComplete(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISetNicknameCallback, MethodISetNicknameCallbackOnComplete, TransactionISetNicknameCallbackOnComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISetNicknameCallback, MethodISetNicknameCallbackOnComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISetNicknameCallback, MethodISetNicknameCallbackOnComplete, _err)
 	}

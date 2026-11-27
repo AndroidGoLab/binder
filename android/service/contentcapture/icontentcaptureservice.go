@@ -108,7 +108,7 @@ func (p *ContentCaptureServiceProxy) OnConnected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentCaptureService, MethodIContentCaptureServiceOnConnected, TransactionIContentCaptureServiceOnConnected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentCaptureService, MethodIContentCaptureServiceOnConnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentCaptureService, MethodIContentCaptureServiceOnConnected, _err)
 	}
@@ -136,7 +136,7 @@ func (p *ContentCaptureServiceProxy) OnDisconnected(
 	}()
 	_data.WriteInterfaceToken(DescriptorIContentCaptureService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentCaptureService, MethodIContentCaptureServiceOnDisconnected, TransactionIContentCaptureServiceOnDisconnected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentCaptureService, MethodIContentCaptureServiceOnDisconnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentCaptureService, MethodIContentCaptureServiceOnDisconnected, _err)
 	}
@@ -214,7 +214,7 @@ func (p *ContentCaptureServiceProxy) OnSessionStarted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentCaptureService, MethodIContentCaptureServiceOnSessionStarted, TransactionIContentCaptureServiceOnSessionStarted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentCaptureService, MethodIContentCaptureServiceOnSessionStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentCaptureService, MethodIContentCaptureServiceOnSessionStarted, _err)
 	}
@@ -258,7 +258,7 @@ func (p *ContentCaptureServiceProxy) OnSessionFinished(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentCaptureService, MethodIContentCaptureServiceOnSessionFinished, TransactionIContentCaptureServiceOnSessionFinished)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentCaptureService, MethodIContentCaptureServiceOnSessionFinished)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentCaptureService, MethodIContentCaptureServiceOnSessionFinished, _err)
 	}
@@ -317,7 +317,7 @@ func (p *ContentCaptureServiceProxy) OnActivitySnapshot(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentCaptureService, MethodIContentCaptureServiceOnActivitySnapshot, TransactionIContentCaptureServiceOnActivitySnapshot)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentCaptureService, MethodIContentCaptureServiceOnActivitySnapshot)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentCaptureService, MethodIContentCaptureServiceOnActivitySnapshot, _err)
 	}
@@ -367,7 +367,7 @@ func (p *ContentCaptureServiceProxy) OnDataRemovalRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentCaptureService, MethodIContentCaptureServiceOnDataRemovalRequest, TransactionIContentCaptureServiceOnDataRemovalRequest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentCaptureService, MethodIContentCaptureServiceOnDataRemovalRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentCaptureService, MethodIContentCaptureServiceOnDataRemovalRequest, _err)
 	}
@@ -430,7 +430,7 @@ func (p *ContentCaptureServiceProxy) OnDataShared(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentCaptureService, MethodIContentCaptureServiceOnDataShared, TransactionIContentCaptureServiceOnDataShared)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentCaptureService, MethodIContentCaptureServiceOnDataShared)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentCaptureService, MethodIContentCaptureServiceOnDataShared, _err)
 	}
@@ -480,7 +480,7 @@ func (p *ContentCaptureServiceProxy) OnActivityEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentCaptureService, MethodIContentCaptureServiceOnActivityEvent, TransactionIContentCaptureServiceOnActivityEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentCaptureService, MethodIContentCaptureServiceOnActivityEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentCaptureService, MethodIContentCaptureServiceOnActivityEvent, _err)
 	}

@@ -83,7 +83,7 @@ func (p *UpdateLockProxy) AcquireUpdateLock(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUpdateLock, MethodIUpdateLockAcquireUpdateLock, TransactionIUpdateLockAcquireUpdateLock)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUpdateLock, MethodIUpdateLockAcquireUpdateLock)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUpdateLock, MethodIUpdateLockAcquireUpdateLock, _err)
 	}
@@ -151,7 +151,7 @@ func (p *UpdateLockProxy) ReleaseUpdateLock(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUpdateLock, MethodIUpdateLockReleaseUpdateLock, TransactionIUpdateLockReleaseUpdateLock)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUpdateLock, MethodIUpdateLockReleaseUpdateLock)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUpdateLock, MethodIUpdateLockReleaseUpdateLock, _err)
 	}

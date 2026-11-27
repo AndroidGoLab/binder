@@ -67,7 +67,7 @@ func (p *FingerprintClientActiveCallbackProxy) OnClientActiveChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintClientActiveCallback, MethodIFingerprintClientActiveCallbackOnClientActiveChanged, TransactionIFingerprintClientActiveCallbackOnClientActiveChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintClientActiveCallback, MethodIFingerprintClientActiveCallbackOnClientActiveChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintClientActiveCallback, MethodIFingerprintClientActiveCallbackOnClientActiveChanged, _err)
 	}

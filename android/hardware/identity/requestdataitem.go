@@ -22,9 +22,7 @@ func (s *RequestDataItem) MarshalParcel(
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteString16(s.Name)
 	p.WriteInt64(s.Size)
-	if s.AccessControlProfileIds == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.AccessControlProfileIds)))
 		for _, _item := range s.AccessControlProfileIds {
 			p.WriteInt32(_item)

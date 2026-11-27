@@ -80,7 +80,7 @@ func (p *SensorPrivacyListenerProxy) OnSensorPrivacyChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensorPrivacyListener, MethodISensorPrivacyListenerOnSensorPrivacyChanged, TransactionISensorPrivacyListenerOnSensorPrivacyChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyListener, MethodISensorPrivacyListenerOnSensorPrivacyChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyListener, MethodISensorPrivacyListenerOnSensorPrivacyChanged, _err)
 	}
@@ -134,7 +134,7 @@ func (p *SensorPrivacyListenerProxy) OnSensorPrivacyStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensorPrivacyListener, MethodISensorPrivacyListenerOnSensorPrivacyStateChanged, TransactionISensorPrivacyListenerOnSensorPrivacyStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyListener, MethodISensorPrivacyListenerOnSensorPrivacyStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyListener, MethodISensorPrivacyListenerOnSensorPrivacyStateChanged, _err)
 	}

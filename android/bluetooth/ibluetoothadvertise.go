@@ -189,7 +189,7 @@ func (p *BluetoothAdvertiseProxy) StartAdvertisingSet(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseStartAdvertisingSet, TransactionIBluetoothAdvertiseStartAdvertisingSet)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseStartAdvertisingSet)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseStartAdvertisingSet, _err)
 	}
@@ -268,7 +268,7 @@ func (p *BluetoothAdvertiseProxy) StopAdvertisingSet(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseStopAdvertisingSet, TransactionIBluetoothAdvertiseStopAdvertisingSet)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseStopAdvertisingSet)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseStopAdvertisingSet, _err)
 	}
@@ -343,7 +343,7 @@ func (p *BluetoothAdvertiseProxy) GetOwnAddress(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseGetOwnAddress, TransactionIBluetoothAdvertiseGetOwnAddress)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseGetOwnAddress)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseGetOwnAddress, _err)
 	}
@@ -433,7 +433,7 @@ func (p *BluetoothAdvertiseProxy) EnableAdvertisingSet(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseEnableAdvertisingSet, TransactionIBluetoothAdvertiseEnableAdvertisingSet)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseEnableAdvertisingSet)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseEnableAdvertisingSet, _err)
 	}
@@ -519,7 +519,7 @@ func (p *BluetoothAdvertiseProxy) SetAdvertisingData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseSetAdvertisingData, TransactionIBluetoothAdvertiseSetAdvertisingData)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseSetAdvertisingData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseSetAdvertisingData, _err)
 	}
@@ -605,7 +605,7 @@ func (p *BluetoothAdvertiseProxy) SetScanResponseData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseSetScanResponseData, TransactionIBluetoothAdvertiseSetScanResponseData)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseSetScanResponseData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseSetScanResponseData, _err)
 	}
@@ -691,7 +691,7 @@ func (p *BluetoothAdvertiseProxy) SetAdvertisingParameters(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseSetAdvertisingParameters, TransactionIBluetoothAdvertiseSetAdvertisingParameters)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseSetAdvertisingParameters)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseSetAdvertisingParameters, _err)
 	}
@@ -777,7 +777,7 @@ func (p *BluetoothAdvertiseProxy) SetPeriodicAdvertisingParameters(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseSetPeriodicAdvertisingParameters, TransactionIBluetoothAdvertiseSetPeriodicAdvertisingParameters)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseSetPeriodicAdvertisingParameters)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseSetPeriodicAdvertisingParameters, _err)
 	}
@@ -863,7 +863,7 @@ func (p *BluetoothAdvertiseProxy) SetPeriodicAdvertisingData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseSetPeriodicAdvertisingData, TransactionIBluetoothAdvertiseSetPeriodicAdvertisingData)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseSetPeriodicAdvertisingData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseSetPeriodicAdvertisingData, _err)
 	}
@@ -943,7 +943,7 @@ func (p *BluetoothAdvertiseProxy) SetPeriodicAdvertisingEnable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseSetPeriodicAdvertisingEnable, TransactionIBluetoothAdvertiseSetPeriodicAdvertisingEnable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseSetPeriodicAdvertisingEnable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseSetPeriodicAdvertisingEnable, _err)
 	}

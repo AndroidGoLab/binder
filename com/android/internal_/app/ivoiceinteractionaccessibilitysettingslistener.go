@@ -67,7 +67,7 @@ func (p *VoiceInteractionAccessibilitySettingsListenerProxy) OnAccessibilityDete
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractionAccessibilitySettingsListener, MethodIVoiceInteractionAccessibilitySettingsListenerOnAccessibilityDetectionChanged, TransactionIVoiceInteractionAccessibilitySettingsListenerOnAccessibilityDetectionChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionAccessibilitySettingsListener, MethodIVoiceInteractionAccessibilitySettingsListenerOnAccessibilityDetectionChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionAccessibilitySettingsListener, MethodIVoiceInteractionAccessibilitySettingsListenerOnAccessibilityDetectionChanged, _err)
 	}

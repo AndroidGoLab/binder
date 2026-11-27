@@ -85,7 +85,7 @@ func (p *StorageEventListenerProxy) OnUsbMassStorageConnectionChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageEventListener, MethodIStorageEventListenerOnUsbMassStorageConnectionChanged, TransactionIStorageEventListenerOnUsbMassStorageConnectionChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageEventListener, MethodIStorageEventListenerOnUsbMassStorageConnectionChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageEventListener, MethodIStorageEventListenerOnUsbMassStorageConnectionChanged, _err)
 	}
@@ -139,7 +139,7 @@ func (p *StorageEventListenerProxy) OnStorageStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageEventListener, MethodIStorageEventListenerOnStorageStateChanged, TransactionIStorageEventListenerOnStorageStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageEventListener, MethodIStorageEventListenerOnStorageStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageEventListener, MethodIStorageEventListenerOnStorageStateChanged, _err)
 	}
@@ -199,7 +199,7 @@ func (p *StorageEventListenerProxy) OnVolumeStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageEventListener, MethodIStorageEventListenerOnVolumeStateChanged, TransactionIStorageEventListenerOnVolumeStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageEventListener, MethodIStorageEventListenerOnVolumeStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageEventListener, MethodIStorageEventListenerOnVolumeStateChanged, _err)
 	}
@@ -249,7 +249,7 @@ func (p *StorageEventListenerProxy) OnVolumeRecordChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageEventListener, MethodIStorageEventListenerOnVolumeRecordChanged, TransactionIStorageEventListenerOnVolumeRecordChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageEventListener, MethodIStorageEventListenerOnVolumeRecordChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageEventListener, MethodIStorageEventListenerOnVolumeRecordChanged, _err)
 	}
@@ -293,7 +293,7 @@ func (p *StorageEventListenerProxy) OnVolumeForgotten(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageEventListener, MethodIStorageEventListenerOnVolumeForgotten, TransactionIStorageEventListenerOnVolumeForgotten)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageEventListener, MethodIStorageEventListenerOnVolumeForgotten)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageEventListener, MethodIStorageEventListenerOnVolumeForgotten, _err)
 	}
@@ -348,7 +348,7 @@ func (p *StorageEventListenerProxy) OnDiskScanned(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageEventListener, MethodIStorageEventListenerOnDiskScanned, TransactionIStorageEventListenerOnDiskScanned)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageEventListener, MethodIStorageEventListenerOnDiskScanned)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageEventListener, MethodIStorageEventListenerOnDiskScanned, _err)
 	}
@@ -398,7 +398,7 @@ func (p *StorageEventListenerProxy) OnDiskDestroyed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageEventListener, MethodIStorageEventListenerOnDiskDestroyed, TransactionIStorageEventListenerOnDiskDestroyed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageEventListener, MethodIStorageEventListenerOnDiskDestroyed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageEventListener, MethodIStorageEventListenerOnDiskDestroyed, _err)
 	}

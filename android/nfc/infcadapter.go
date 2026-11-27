@@ -196,7 +196,7 @@ func (p *NfcAdapterProxy) GetNfcTagInterface(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorINfcAdapter)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapter, MethodINfcAdapterGetNfcTagInterface, TransactionINfcAdapterGetNfcTagInterface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapter, MethodINfcAdapterGetNfcTagInterface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapter, MethodINfcAdapterGetNfcTagInterface, _err)
 	}
@@ -252,7 +252,7 @@ func (p *NfcAdapterProxy) GetNfcCardEmulationInterface(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorINfcAdapter)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapter, MethodINfcAdapterGetNfcCardEmulationInterface, TransactionINfcAdapterGetNfcCardEmulationInterface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapter, MethodINfcAdapterGetNfcCardEmulationInterface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapter, MethodINfcAdapterGetNfcCardEmulationInterface, _err)
 	}
@@ -308,7 +308,7 @@ func (p *NfcAdapterProxy) GetNfcFCardEmulationInterface(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorINfcAdapter)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapter, MethodINfcAdapterGetNfcFCardEmulationInterface, TransactionINfcAdapterGetNfcFCardEmulationInterface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapter, MethodINfcAdapterGetNfcFCardEmulationInterface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapter, MethodINfcAdapterGetNfcFCardEmulationInterface, _err)
 	}
@@ -380,7 +380,7 @@ func (p *NfcAdapterProxy) GetNfcAdapterExtrasInterface(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapter, MethodINfcAdapterGetNfcAdapterExtrasInterface, TransactionINfcAdapterGetNfcAdapterExtrasInterface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapter, MethodINfcAdapterGetNfcAdapterExtrasInterface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapter, MethodINfcAdapterGetNfcAdapterExtrasInterface, _err)
 	}
@@ -452,7 +452,7 @@ func (p *NfcAdapterProxy) GetNfcDtaInterface(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapter, MethodINfcAdapterGetNfcDtaInterface, TransactionINfcAdapterGetNfcDtaInterface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapter, MethodINfcAdapterGetNfcDtaInterface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapter, MethodINfcAdapterGetNfcDtaInterface, _err)
 	}
@@ -504,7 +504,7 @@ func (p *NfcAdapterProxy) GetState(
 	}()
 	_data.WriteInterfaceToken(DescriptorINfcAdapter)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapter, MethodINfcAdapterGetState, TransactionINfcAdapterGetState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapter, MethodINfcAdapterGetState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapter, MethodINfcAdapterGetState, _err)
 	}
@@ -564,7 +564,7 @@ func (p *NfcAdapterProxy) Disable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapter, MethodINfcAdapterDisable, TransactionINfcAdapterDisable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapter, MethodINfcAdapterDisable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapter, MethodINfcAdapterDisable, _err)
 	}
@@ -608,7 +608,7 @@ func (p *NfcAdapterProxy) Enable(
 	}()
 	_data.WriteInterfaceToken(DescriptorINfcAdapter)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapter, MethodINfcAdapterEnable, TransactionINfcAdapterEnable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapter, MethodINfcAdapterEnable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapter, MethodINfcAdapterEnable, _err)
 	}
@@ -668,7 +668,7 @@ func (p *NfcAdapterProxy) PausePolling(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapter, MethodINfcAdapterPausePolling, TransactionINfcAdapterPausePolling)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapter, MethodINfcAdapterPausePolling)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapter, MethodINfcAdapterPausePolling, _err)
 	}
@@ -707,7 +707,7 @@ func (p *NfcAdapterProxy) ResumePolling(
 	}()
 	_data.WriteInterfaceToken(DescriptorINfcAdapter)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapter, MethodINfcAdapterResumePolling, TransactionINfcAdapterResumePolling)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapter, MethodINfcAdapterResumePolling)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapter, MethodINfcAdapterResumePolling, _err)
 	}
@@ -763,7 +763,9 @@ func (p *NfcAdapterProxy) SetForegroundDispatch(
 		if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		{
+		if filters == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(filters)))
 			for _, _item := range filters {
 				_data.WriteInt32(1)
@@ -786,7 +788,9 @@ func (p *NfcAdapterProxy) SetForegroundDispatch(
 					return _err
 				}
 			case 1:
-				{
+				if filters == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(filters)))
 					for _, _item := range filters {
 						_data.WriteInt32(1)
@@ -804,7 +808,7 @@ func (p *NfcAdapterProxy) SetForegroundDispatch(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapter, MethodINfcAdapterSetForegroundDispatch, TransactionINfcAdapterSetForegroundDispatch)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapter, MethodINfcAdapterSetForegroundDispatch)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapter, MethodINfcAdapterSetForegroundDispatch, _err)
 	}
@@ -872,7 +876,7 @@ func (p *NfcAdapterProxy) SetAppCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapter, MethodINfcAdapterSetAppCallback, TransactionINfcAdapterSetAppCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapter, MethodINfcAdapterSetAppCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapter, MethodINfcAdapterSetAppCallback, _err)
 	}
@@ -950,7 +954,7 @@ func (p *NfcAdapterProxy) Ignore(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapter, MethodINfcAdapterIgnore, TransactionINfcAdapterIgnore)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapter, MethodINfcAdapterIgnore)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapter, MethodINfcAdapterIgnore, _err)
 	}
@@ -1025,7 +1029,7 @@ func (p *NfcAdapterProxy) Dispatch(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapter, MethodINfcAdapterDispatch, TransactionINfcAdapterDispatch)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapter, MethodINfcAdapterDispatch)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapter, MethodINfcAdapterDispatch, _err)
 	}
@@ -1118,7 +1122,7 @@ func (p *NfcAdapterProxy) SetReaderMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapter, MethodINfcAdapterSetReaderMode, TransactionINfcAdapterSetReaderMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapter, MethodINfcAdapterSetReaderMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapter, MethodINfcAdapterSetReaderMode, _err)
 	}
@@ -1176,7 +1180,9 @@ func (p *NfcAdapterProxy) AddNfcUnlockHandler(
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(unlockHandler), p.Remote.Transport()); _err != nil {
 			return _err
 		}
-		{
+		if techList == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(techList)))
 			for _, _item := range techList {
 				_data.WriteInt32(_item)
@@ -1191,7 +1197,9 @@ func (p *NfcAdapterProxy) AddNfcUnlockHandler(
 					return _err
 				}
 			case 1:
-				{
+				if techList == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(techList)))
 					for _, _item := range techList {
 						_data.WriteInt32(_item)
@@ -1201,7 +1209,7 @@ func (p *NfcAdapterProxy) AddNfcUnlockHandler(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapter, MethodINfcAdapterAddNfcUnlockHandler, TransactionINfcAdapterAddNfcUnlockHandler)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapter, MethodINfcAdapterAddNfcUnlockHandler)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapter, MethodINfcAdapterAddNfcUnlockHandler, _err)
 	}
@@ -1269,7 +1277,7 @@ func (p *NfcAdapterProxy) RemoveNfcUnlockHandler(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapter, MethodINfcAdapterRemoveNfcUnlockHandler, TransactionINfcAdapterRemoveNfcUnlockHandler)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapter, MethodINfcAdapterRemoveNfcUnlockHandler)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapter, MethodINfcAdapterRemoveNfcUnlockHandler, _err)
 	}
@@ -1313,7 +1321,7 @@ func (p *NfcAdapterProxy) VerifyNfcPermission(
 	}()
 	_data.WriteInterfaceToken(DescriptorINfcAdapter)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapter, MethodINfcAdapterVerifyNfcPermission, TransactionINfcAdapterVerifyNfcPermission)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapter, MethodINfcAdapterVerifyNfcPermission)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapter, MethodINfcAdapterVerifyNfcPermission, _err)
 	}
@@ -1352,7 +1360,7 @@ func (p *NfcAdapterProxy) IsNfcSecureEnabled(
 	}()
 	_data.WriteInterfaceToken(DescriptorINfcAdapter)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapter, MethodINfcAdapterIsNfcSecureEnabled, TransactionINfcAdapterIsNfcSecureEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapter, MethodINfcAdapterIsNfcSecureEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapter, MethodINfcAdapterIsNfcSecureEnabled, _err)
 	}
@@ -1396,7 +1404,7 @@ func (p *NfcAdapterProxy) DeviceSupportsNfcSecure(
 	}()
 	_data.WriteInterfaceToken(DescriptorINfcAdapter)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapter, MethodINfcAdapterDeviceSupportsNfcSecure, TransactionINfcAdapterDeviceSupportsNfcSecure)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapter, MethodINfcAdapterDeviceSupportsNfcSecure)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapter, MethodINfcAdapterDeviceSupportsNfcSecure, _err)
 	}
@@ -1456,7 +1464,7 @@ func (p *NfcAdapterProxy) SetNfcSecure(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapter, MethodINfcAdapterSetNfcSecure, TransactionINfcAdapterSetNfcSecure)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapter, MethodINfcAdapterSetNfcSecure)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapter, MethodINfcAdapterSetNfcSecure, _err)
 	}
@@ -1500,7 +1508,7 @@ func (p *NfcAdapterProxy) GetNfcAntennaInfo(
 	}()
 	_data.WriteInterfaceToken(DescriptorINfcAdapter)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapter, MethodINfcAdapterGetNfcAntennaInfo, TransactionINfcAdapterGetNfcAntennaInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapter, MethodINfcAdapterGetNfcAntennaInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapter, MethodINfcAdapterGetNfcAntennaInfo, _err)
 	}
@@ -1565,7 +1573,7 @@ func (p *NfcAdapterProxy) SetControllerAlwaysOn(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapter, MethodINfcAdapterSetControllerAlwaysOn, TransactionINfcAdapterSetControllerAlwaysOn)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapter, MethodINfcAdapterSetControllerAlwaysOn)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapter, MethodINfcAdapterSetControllerAlwaysOn, _err)
 	}
@@ -1609,7 +1617,7 @@ func (p *NfcAdapterProxy) IsControllerAlwaysOn(
 	}()
 	_data.WriteInterfaceToken(DescriptorINfcAdapter)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapter, MethodINfcAdapterIsControllerAlwaysOn, TransactionINfcAdapterIsControllerAlwaysOn)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapter, MethodINfcAdapterIsControllerAlwaysOn)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapter, MethodINfcAdapterIsControllerAlwaysOn, _err)
 	}
@@ -1653,7 +1661,7 @@ func (p *NfcAdapterProxy) IsControllerAlwaysOnSupported(
 	}()
 	_data.WriteInterfaceToken(DescriptorINfcAdapter)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapter, MethodINfcAdapterIsControllerAlwaysOnSupported, TransactionINfcAdapterIsControllerAlwaysOnSupported)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapter, MethodINfcAdapterIsControllerAlwaysOnSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapter, MethodINfcAdapterIsControllerAlwaysOnSupported, _err)
 	}
@@ -1721,7 +1729,7 @@ func (p *NfcAdapterProxy) RegisterControllerAlwaysOnListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapter, MethodINfcAdapterRegisterControllerAlwaysOnListener, TransactionINfcAdapterRegisterControllerAlwaysOnListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapter, MethodINfcAdapterRegisterControllerAlwaysOnListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapter, MethodINfcAdapterRegisterControllerAlwaysOnListener, _err)
 	}
@@ -1789,7 +1797,7 @@ func (p *NfcAdapterProxy) UnregisterControllerAlwaysOnListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapter, MethodINfcAdapterUnregisterControllerAlwaysOnListener, TransactionINfcAdapterUnregisterControllerAlwaysOnListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapter, MethodINfcAdapterUnregisterControllerAlwaysOnListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapter, MethodINfcAdapterUnregisterControllerAlwaysOnListener, _err)
 	}
@@ -1833,7 +1841,7 @@ func (p *NfcAdapterProxy) IsTagIntentAppPreferenceSupported(
 	}()
 	_data.WriteInterfaceToken(DescriptorINfcAdapter)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapter, MethodINfcAdapterIsTagIntentAppPreferenceSupported, TransactionINfcAdapterIsTagIntentAppPreferenceSupported)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapter, MethodINfcAdapterIsTagIntentAppPreferenceSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapter, MethodINfcAdapterIsTagIntentAppPreferenceSupported, _err)
 	}
@@ -1893,7 +1901,7 @@ func (p *NfcAdapterProxy) GetTagIntentAppPreferenceForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapter, MethodINfcAdapterGetTagIntentAppPreferenceForUser, TransactionINfcAdapterGetTagIntentAppPreferenceForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapter, MethodINfcAdapterGetTagIntentAppPreferenceForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapter, MethodINfcAdapterGetTagIntentAppPreferenceForUser, _err)
 	}
@@ -1979,7 +1987,7 @@ func (p *NfcAdapterProxy) SetTagIntentAppPreferenceForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapter, MethodINfcAdapterSetTagIntentAppPreferenceForUser, TransactionINfcAdapterSetTagIntentAppPreferenceForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapter, MethodINfcAdapterSetTagIntentAppPreferenceForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapter, MethodINfcAdapterSetTagIntentAppPreferenceForUser, _err)
 	}
@@ -2023,7 +2031,7 @@ func (p *NfcAdapterProxy) IsReaderOptionEnabled(
 	}()
 	_data.WriteInterfaceToken(DescriptorINfcAdapter)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapter, MethodINfcAdapterIsReaderOptionEnabled, TransactionINfcAdapterIsReaderOptionEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapter, MethodINfcAdapterIsReaderOptionEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapter, MethodINfcAdapterIsReaderOptionEnabled, _err)
 	}
@@ -2067,7 +2075,7 @@ func (p *NfcAdapterProxy) IsReaderOptionSupported(
 	}()
 	_data.WriteInterfaceToken(DescriptorINfcAdapter)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapter, MethodINfcAdapterIsReaderOptionSupported, TransactionINfcAdapterIsReaderOptionSupported)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapter, MethodINfcAdapterIsReaderOptionSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapter, MethodINfcAdapterIsReaderOptionSupported, _err)
 	}
@@ -2127,7 +2135,7 @@ func (p *NfcAdapterProxy) EnableReaderOption(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapter, MethodINfcAdapterEnableReaderOption, TransactionINfcAdapterEnableReaderOption)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapter, MethodINfcAdapterEnableReaderOption)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapter, MethodINfcAdapterEnableReaderOption, _err)
 	}
@@ -2171,7 +2179,7 @@ func (p *NfcAdapterProxy) IsObserveModeSupported(
 	}()
 	_data.WriteInterfaceToken(DescriptorINfcAdapter)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapter, MethodINfcAdapterIsObserveModeSupported, TransactionINfcAdapterIsObserveModeSupported)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapter, MethodINfcAdapterIsObserveModeSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapter, MethodINfcAdapterIsObserveModeSupported, _err)
 	}
@@ -2215,7 +2223,7 @@ func (p *NfcAdapterProxy) IsObserveModeEnabled(
 	}()
 	_data.WriteInterfaceToken(DescriptorINfcAdapter)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapter, MethodINfcAdapterIsObserveModeEnabled, TransactionINfcAdapterIsObserveModeEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapter, MethodINfcAdapterIsObserveModeEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapter, MethodINfcAdapterIsObserveModeEnabled, _err)
 	}
@@ -2275,7 +2283,7 @@ func (p *NfcAdapterProxy) SetObserveMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapter, MethodINfcAdapterSetObserveMode, TransactionINfcAdapterSetObserveMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapter, MethodINfcAdapterSetObserveMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapter, MethodINfcAdapterSetObserveMode, _err)
 	}
@@ -2335,7 +2343,7 @@ func (p *NfcAdapterProxy) SetWlcEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapter, MethodINfcAdapterSetWlcEnabled, TransactionINfcAdapterSetWlcEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapter, MethodINfcAdapterSetWlcEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapter, MethodINfcAdapterSetWlcEnabled, _err)
 	}
@@ -2379,7 +2387,7 @@ func (p *NfcAdapterProxy) IsWlcEnabled(
 	}()
 	_data.WriteInterfaceToken(DescriptorINfcAdapter)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapter, MethodINfcAdapterIsWlcEnabled, TransactionINfcAdapterIsWlcEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapter, MethodINfcAdapterIsWlcEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapter, MethodINfcAdapterIsWlcEnabled, _err)
 	}
@@ -2447,7 +2455,7 @@ func (p *NfcAdapterProxy) RegisterWlcStateListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapter, MethodINfcAdapterRegisterWlcStateListener, TransactionINfcAdapterRegisterWlcStateListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapter, MethodINfcAdapterRegisterWlcStateListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapter, MethodINfcAdapterRegisterWlcStateListener, _err)
 	}
@@ -2515,7 +2523,7 @@ func (p *NfcAdapterProxy) UnregisterWlcStateListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapter, MethodINfcAdapterUnregisterWlcStateListener, TransactionINfcAdapterUnregisterWlcStateListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapter, MethodINfcAdapterUnregisterWlcStateListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapter, MethodINfcAdapterUnregisterWlcStateListener, _err)
 	}
@@ -2559,7 +2567,7 @@ func (p *NfcAdapterProxy) GetWlcListenerDeviceInfo(
 	}()
 	_data.WriteInterfaceToken(DescriptorINfcAdapter)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapter, MethodINfcAdapterGetWlcListenerDeviceInfo, TransactionINfcAdapterGetWlcListenerDeviceInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapter, MethodINfcAdapterGetWlcListenerDeviceInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapter, MethodINfcAdapterGetWlcListenerDeviceInfo, _err)
 	}
@@ -2642,7 +2650,7 @@ func (p *NfcAdapterProxy) UpdateDiscoveryTechnology(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapter, MethodINfcAdapterUpdateDiscoveryTechnology, TransactionINfcAdapterUpdateDiscoveryTechnology)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapter, MethodINfcAdapterUpdateDiscoveryTechnology)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapter, MethodINfcAdapterUpdateDiscoveryTechnology, _err)
 	}
@@ -2712,7 +2720,7 @@ func (p *NfcAdapterProxy) NotifyPollingLoop(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapter, MethodINfcAdapterNotifyPollingLoop, TransactionINfcAdapterNotifyPollingLoop)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapter, MethodINfcAdapterNotifyPollingLoop)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapter, MethodINfcAdapterNotifyPollingLoop, _err)
 	}
@@ -2756,7 +2764,7 @@ func (p *NfcAdapterProxy) NotifyHceDeactivated(
 	}()
 	_data.WriteInterfaceToken(DescriptorINfcAdapter)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapter, MethodINfcAdapterNotifyHceDeactivated, TransactionINfcAdapterNotifyHceDeactivated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapter, MethodINfcAdapterNotifyHceDeactivated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapter, MethodINfcAdapterNotifyHceDeactivated, _err)
 	}
@@ -2809,11 +2817,7 @@ func (p *NfcAdapterProxy) SendVendorNciMessage(
 		_data.WriteInt32(mt)
 		_data.WriteInt32(gid)
 		_data.WriteInt32(oid)
-		if payload == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(payload)
-		}
+		_data.WriteByteArray(payload)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -2825,16 +2829,12 @@ func (p *NfcAdapterProxy) SendVendorNciMessage(
 			case 2:
 				_data.WriteInt32(oid)
 			case 3:
-				if payload == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(payload)
-				}
+				_data.WriteByteArray(payload)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapter, MethodINfcAdapterSendVendorNciMessage, TransactionINfcAdapterSendVendorNciMessage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapter, MethodINfcAdapterSendVendorNciMessage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapter, MethodINfcAdapterSendVendorNciMessage, _err)
 	}
@@ -2902,7 +2902,7 @@ func (p *NfcAdapterProxy) RegisterVendorExtensionCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapter, MethodINfcAdapterRegisterVendorExtensionCallback, TransactionINfcAdapterRegisterVendorExtensionCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapter, MethodINfcAdapterRegisterVendorExtensionCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapter, MethodINfcAdapterRegisterVendorExtensionCallback, _err)
 	}
@@ -2970,7 +2970,7 @@ func (p *NfcAdapterProxy) UnregisterVendorExtensionCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapter, MethodINfcAdapterUnregisterVendorExtensionCallback, TransactionINfcAdapterUnregisterVendorExtensionCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapter, MethodINfcAdapterUnregisterVendorExtensionCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapter, MethodINfcAdapterUnregisterVendorExtensionCallback, _err)
 	}

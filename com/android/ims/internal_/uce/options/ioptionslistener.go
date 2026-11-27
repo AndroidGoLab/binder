@@ -83,7 +83,7 @@ func (p *OptionsListenerProxy) GetVersionCb(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOptionsListener, MethodIOptionsListenerGetVersionCb, TransactionIOptionsListenerGetVersionCb)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOptionsListener, MethodIOptionsListenerGetVersionCb)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOptionsListener, MethodIOptionsListenerGetVersionCb, _err)
 	}
@@ -144,7 +144,7 @@ func (p *OptionsListenerProxy) ServiceAvailable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOptionsListener, MethodIOptionsListenerServiceAvailable, TransactionIOptionsListenerServiceAvailable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOptionsListener, MethodIOptionsListenerServiceAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOptionsListener, MethodIOptionsListenerServiceAvailable, _err)
 	}
@@ -205,7 +205,7 @@ func (p *OptionsListenerProxy) ServiceUnavailable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOptionsListener, MethodIOptionsListenerServiceUnavailable, TransactionIOptionsListenerServiceUnavailable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOptionsListener, MethodIOptionsListenerServiceUnavailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOptionsListener, MethodIOptionsListenerServiceUnavailable, _err)
 	}
@@ -282,7 +282,7 @@ func (p *OptionsListenerProxy) SipResponseReceived(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOptionsListener, MethodIOptionsListenerSipResponseReceived, TransactionIOptionsListenerSipResponseReceived)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOptionsListener, MethodIOptionsListenerSipResponseReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOptionsListener, MethodIOptionsListenerSipResponseReceived, _err)
 	}
@@ -343,7 +343,7 @@ func (p *OptionsListenerProxy) CmdStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOptionsListener, MethodIOptionsListenerCmdStatus, TransactionIOptionsListenerCmdStatus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOptionsListener, MethodIOptionsListenerCmdStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOptionsListener, MethodIOptionsListenerCmdStatus, _err)
 	}
@@ -414,7 +414,7 @@ func (p *OptionsListenerProxy) IncomingOptions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOptionsListener, MethodIOptionsListenerIncomingOptions, TransactionIOptionsListenerIncomingOptions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOptionsListener, MethodIOptionsListenerIncomingOptions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOptionsListener, MethodIOptionsListenerIncomingOptions, _err)
 	}

@@ -69,7 +69,7 @@ func (p *NfcDtaProxy) EnableDta(
 	}()
 	_data.WriteInterfaceToken(DescriptorINfcDta)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcDta, MethodINfcDtaEnableDta, TransactionINfcDtaEnableDta)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcDta, MethodINfcDtaEnableDta)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfcDta, MethodINfcDtaEnableDta, _err)
 	}
@@ -108,7 +108,7 @@ func (p *NfcDtaProxy) DisableDta(
 	}()
 	_data.WriteInterfaceToken(DescriptorINfcDta)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcDta, MethodINfcDtaDisableDta, TransactionINfcDtaDisableDta)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcDta, MethodINfcDtaDisableDta)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfcDta, MethodINfcDtaDisableDta, _err)
 	}
@@ -183,7 +183,7 @@ func (p *NfcDtaProxy) EnableServer(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcDta, MethodINfcDtaEnableServer, TransactionINfcDtaEnableServer)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcDta, MethodINfcDtaEnableServer)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcDta, MethodINfcDtaEnableServer, _err)
 	}
@@ -227,7 +227,7 @@ func (p *NfcDtaProxy) DisableServer(
 	}()
 	_data.WriteInterfaceToken(DescriptorINfcDta)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcDta, MethodINfcDtaDisableServer, TransactionINfcDtaDisableServer)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcDta, MethodINfcDtaDisableServer)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfcDta, MethodINfcDtaDisableServer, _err)
 	}
@@ -297,7 +297,7 @@ func (p *NfcDtaProxy) EnableClient(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcDta, MethodINfcDtaEnableClient, TransactionINfcDtaEnableClient)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcDta, MethodINfcDtaEnableClient)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcDta, MethodINfcDtaEnableClient, _err)
 	}
@@ -341,7 +341,7 @@ func (p *NfcDtaProxy) DisableClient(
 	}()
 	_data.WriteInterfaceToken(DescriptorINfcDta)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcDta, MethodINfcDtaDisableClient, TransactionINfcDtaDisableClient)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcDta, MethodINfcDtaDisableClient)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfcDta, MethodINfcDtaDisableClient, _err)
 	}
@@ -396,7 +396,7 @@ func (p *NfcDtaProxy) RegisterMessageService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcDta, MethodINfcDtaRegisterMessageService, TransactionINfcDtaRegisterMessageService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcDta, MethodINfcDtaRegisterMessageService)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcDta, MethodINfcDtaRegisterMessageService, _err)
 	}

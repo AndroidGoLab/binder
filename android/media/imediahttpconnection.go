@@ -91,7 +91,7 @@ func (p *MediaHTTPConnectionProxy) Connect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionConnect, TransactionIMediaHTTPConnectionConnect)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionConnect)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionConnect, _err)
 	}
@@ -141,7 +141,7 @@ func (p *MediaHTTPConnectionProxy) Disconnect(
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaHTTPConnection)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionDisconnect, TransactionIMediaHTTPConnectionDisconnect)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionDisconnect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionDisconnect, _err)
 	}
@@ -201,7 +201,7 @@ func (p *MediaHTTPConnectionProxy) ReadAt(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionReadAt, TransactionIMediaHTTPConnectionReadAt)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionReadAt)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionReadAt, _err)
 	}
@@ -245,7 +245,7 @@ func (p *MediaHTTPConnectionProxy) GetSize(
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaHTTPConnection)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionGetSize, TransactionIMediaHTTPConnectionGetSize)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionGetSize)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionGetSize, _err)
 	}
@@ -289,7 +289,7 @@ func (p *MediaHTTPConnectionProxy) GetMIMEType(
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaHTTPConnection)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionGetMIMEType, TransactionIMediaHTTPConnectionGetMIMEType)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionGetMIMEType)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionGetMIMEType, _err)
 	}
@@ -333,7 +333,7 @@ func (p *MediaHTTPConnectionProxy) GetUri(
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaHTTPConnection)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionGetUri, TransactionIMediaHTTPConnectionGetUri)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionGetUri)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionGetUri, _err)
 	}

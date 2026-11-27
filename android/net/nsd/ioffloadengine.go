@@ -73,7 +73,7 @@ func (p *OffloadEngineProxy) OnOffloadServiceUpdated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOffloadEngine, MethodIOffloadEngineOnOffloadServiceUpdated, TransactionIOffloadEngineOnOffloadServiceUpdated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOffloadEngine, MethodIOffloadEngineOnOffloadServiceUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOffloadEngine, MethodIOffloadEngineOnOffloadServiceUpdated, _err)
 	}
@@ -120,7 +120,7 @@ func (p *OffloadEngineProxy) OnOffloadServiceRemoved(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOffloadEngine, MethodIOffloadEngineOnOffloadServiceRemoved, TransactionIOffloadEngineOnOffloadServiceRemoved)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOffloadEngine, MethodIOffloadEngineOnOffloadServiceRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOffloadEngine, MethodIOffloadEngineOnOffloadServiceRemoved, _err)
 	}

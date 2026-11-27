@@ -26,7 +26,11 @@ func (s *NanBootstrappingRequest) MarshalParcel(
 	p.WriteInt32(s.PeerId)
 	p.WriteFixedByteArray(s.PeerDiscMacAddr, 6)
 	p.WriteInt32(int32(s.RequestBootstrappingMethod))
-	p.WriteByteArray(s.Cookie)
+	if s.Cookie == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Cookie)
+	}
 	p.WriteBool(s.IsComeback)
 	p.WritePaddedByte(s.DiscoverySessionId)
 

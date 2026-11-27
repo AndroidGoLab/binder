@@ -93,7 +93,7 @@ func (p *TranscodingClientCallbackProxy) OpenFileDescriptor(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOpenFileDescriptor, TransactionITranscodingClientCallbackOpenFileDescriptor)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOpenFileDescriptor)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOpenFileDescriptor, _err)
 	}
@@ -153,7 +153,7 @@ func (p *TranscodingClientCallbackProxy) OnTranscodingStarted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOnTranscodingStarted, TransactionITranscodingClientCallbackOnTranscodingStarted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOnTranscodingStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOnTranscodingStarted, _err)
 	}
@@ -197,7 +197,7 @@ func (p *TranscodingClientCallbackProxy) OnTranscodingPaused(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOnTranscodingPaused, TransactionITranscodingClientCallbackOnTranscodingPaused)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOnTranscodingPaused)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOnTranscodingPaused, _err)
 	}
@@ -241,7 +241,7 @@ func (p *TranscodingClientCallbackProxy) OnTranscodingResumed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOnTranscodingResumed, TransactionITranscodingClientCallbackOnTranscodingResumed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOnTranscodingResumed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOnTranscodingResumed, _err)
 	}
@@ -296,7 +296,7 @@ func (p *TranscodingClientCallbackProxy) OnTranscodingFinished(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOnTranscodingFinished, TransactionITranscodingClientCallbackOnTranscodingFinished)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOnTranscodingFinished)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOnTranscodingFinished, _err)
 	}
@@ -345,7 +345,7 @@ func (p *TranscodingClientCallbackProxy) OnTranscodingFailed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOnTranscodingFailed, TransactionITranscodingClientCallbackOnTranscodingFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOnTranscodingFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOnTranscodingFailed, _err)
 	}
@@ -399,7 +399,7 @@ func (p *TranscodingClientCallbackProxy) OnAwaitNumberOfSessionsChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOnAwaitNumberOfSessionsChanged, TransactionITranscodingClientCallbackOnAwaitNumberOfSessionsChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOnAwaitNumberOfSessionsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOnAwaitNumberOfSessionsChanged, _err)
 	}
@@ -448,7 +448,7 @@ func (p *TranscodingClientCallbackProxy) OnProgressUpdate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOnProgressUpdate, TransactionITranscodingClientCallbackOnProgressUpdate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOnProgressUpdate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranscodingClientCallback, MethodITranscodingClientCallbackOnProgressUpdate, _err)
 	}

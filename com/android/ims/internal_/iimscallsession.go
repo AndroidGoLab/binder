@@ -159,7 +159,7 @@ func (p *ImsCallSessionProxy) Close(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsCallSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSession, MethodIImsCallSessionClose, TransactionIImsCallSessionClose)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSession, MethodIImsCallSessionClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSession, MethodIImsCallSessionClose, _err)
 	}
@@ -198,7 +198,7 @@ func (p *ImsCallSessionProxy) GetCallId(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsCallSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSession, MethodIImsCallSessionGetCallId, TransactionIImsCallSessionGetCallId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSession, MethodIImsCallSessionGetCallId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSession, MethodIImsCallSessionGetCallId, _err)
 	}
@@ -242,7 +242,7 @@ func (p *ImsCallSessionProxy) GetCallProfile(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsCallSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSession, MethodIImsCallSessionGetCallProfile, TransactionIImsCallSessionGetCallProfile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSession, MethodIImsCallSessionGetCallProfile)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSession, MethodIImsCallSessionGetCallProfile, _err)
 	}
@@ -291,7 +291,7 @@ func (p *ImsCallSessionProxy) GetLocalCallProfile(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsCallSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSession, MethodIImsCallSessionGetLocalCallProfile, TransactionIImsCallSessionGetLocalCallProfile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSession, MethodIImsCallSessionGetLocalCallProfile)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSession, MethodIImsCallSessionGetLocalCallProfile, _err)
 	}
@@ -340,7 +340,7 @@ func (p *ImsCallSessionProxy) GetRemoteCallProfile(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsCallSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSession, MethodIImsCallSessionGetRemoteCallProfile, TransactionIImsCallSessionGetRemoteCallProfile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSession, MethodIImsCallSessionGetRemoteCallProfile)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSession, MethodIImsCallSessionGetRemoteCallProfile, _err)
 	}
@@ -405,7 +405,7 @@ func (p *ImsCallSessionProxy) GetProperty(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSession, MethodIImsCallSessionGetProperty, TransactionIImsCallSessionGetProperty)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSession, MethodIImsCallSessionGetProperty)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSession, MethodIImsCallSessionGetProperty, _err)
 	}
@@ -449,7 +449,7 @@ func (p *ImsCallSessionProxy) GetState(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsCallSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSession, MethodIImsCallSessionGetState, TransactionIImsCallSessionGetState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSession, MethodIImsCallSessionGetState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSession, MethodIImsCallSessionGetState, _err)
 	}
@@ -493,7 +493,7 @@ func (p *ImsCallSessionProxy) IsInCall(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsCallSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSession, MethodIImsCallSessionIsInCall, TransactionIImsCallSessionIsInCall)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSession, MethodIImsCallSessionIsInCall)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSession, MethodIImsCallSessionIsInCall, _err)
 	}
@@ -561,7 +561,7 @@ func (p *ImsCallSessionProxy) SetListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSession, MethodIImsCallSessionSetListener, TransactionIImsCallSessionSetListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSession, MethodIImsCallSessionSetListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSession, MethodIImsCallSessionSetListener, _err)
 	}
@@ -621,7 +621,7 @@ func (p *ImsCallSessionProxy) SetMute(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSession, MethodIImsCallSessionSetMute, TransactionIImsCallSessionSetMute)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSession, MethodIImsCallSessionSetMute)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSession, MethodIImsCallSessionSetMute, _err)
 	}
@@ -687,7 +687,7 @@ func (p *ImsCallSessionProxy) Start(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSession, MethodIImsCallSessionStart, TransactionIImsCallSessionStart)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSession, MethodIImsCallSessionStart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSession, MethodIImsCallSessionStart, _err)
 	}
@@ -733,7 +733,9 @@ func (p *ImsCallSessionProxy) StartConference(
 		"Landroid/telephony/ims/ImsCallProfile;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if participants == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(participants)))
 			for _, _item := range participants {
 				_data.WriteString16(_item)
@@ -748,7 +750,9 @@ func (p *ImsCallSessionProxy) StartConference(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if participants == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(participants)))
 					for _, _item := range participants {
 						_data.WriteString16(_item)
@@ -763,7 +767,7 @@ func (p *ImsCallSessionProxy) StartConference(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSession, MethodIImsCallSessionStartConference, TransactionIImsCallSessionStartConference)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSession, MethodIImsCallSessionStartConference)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSession, MethodIImsCallSessionStartConference, _err)
 	}
@@ -829,7 +833,7 @@ func (p *ImsCallSessionProxy) Accept(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSession, MethodIImsCallSessionAccept, TransactionIImsCallSessionAccept)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSession, MethodIImsCallSessionAccept)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSession, MethodIImsCallSessionAccept, _err)
 	}
@@ -884,7 +888,7 @@ func (p *ImsCallSessionProxy) Deflect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSession, MethodIImsCallSessionDeflect, TransactionIImsCallSessionDeflect)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSession, MethodIImsCallSessionDeflect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSession, MethodIImsCallSessionDeflect, _err)
 	}
@@ -939,7 +943,7 @@ func (p *ImsCallSessionProxy) Reject(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSession, MethodIImsCallSessionReject, TransactionIImsCallSessionReject)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSession, MethodIImsCallSessionReject)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSession, MethodIImsCallSessionReject, _err)
 	}
@@ -999,7 +1003,7 @@ func (p *ImsCallSessionProxy) Transfer(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSession, MethodIImsCallSessionTransfer, TransactionIImsCallSessionTransfer)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSession, MethodIImsCallSessionTransfer)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSession, MethodIImsCallSessionTransfer, _err)
 	}
@@ -1062,7 +1066,7 @@ func (p *ImsCallSessionProxy) ConsultativeTransfer(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSession, MethodIImsCallSessionConsultativeTransfer, TransactionIImsCallSessionConsultativeTransfer)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSession, MethodIImsCallSessionConsultativeTransfer)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSession, MethodIImsCallSessionConsultativeTransfer, _err)
 	}
@@ -1122,7 +1126,7 @@ func (p *ImsCallSessionProxy) Terminate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSession, MethodIImsCallSessionTerminate, TransactionIImsCallSessionTerminate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSession, MethodIImsCallSessionTerminate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSession, MethodIImsCallSessionTerminate, _err)
 	}
@@ -1183,7 +1187,7 @@ func (p *ImsCallSessionProxy) Hold(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSession, MethodIImsCallSessionHold, TransactionIImsCallSessionHold)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSession, MethodIImsCallSessionHold)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSession, MethodIImsCallSessionHold, _err)
 	}
@@ -1244,7 +1248,7 @@ func (p *ImsCallSessionProxy) Resume(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSession, MethodIImsCallSessionResume, TransactionIImsCallSessionResume)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSession, MethodIImsCallSessionResume)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSession, MethodIImsCallSessionResume, _err)
 	}
@@ -1283,7 +1287,7 @@ func (p *ImsCallSessionProxy) Merge(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsCallSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSession, MethodIImsCallSessionMerge, TransactionIImsCallSessionMerge)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSession, MethodIImsCallSessionMerge)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSession, MethodIImsCallSessionMerge, _err)
 	}
@@ -1349,7 +1353,7 @@ func (p *ImsCallSessionProxy) Update(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSession, MethodIImsCallSessionUpdate, TransactionIImsCallSessionUpdate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSession, MethodIImsCallSessionUpdate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSession, MethodIImsCallSessionUpdate, _err)
 	}
@@ -1393,7 +1397,9 @@ func (p *ImsCallSessionProxy) ExtendToConference(
 		"[Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if participants == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(participants)))
 			for _, _item := range participants {
 				_data.WriteString16(_item)
@@ -1404,7 +1410,9 @@ func (p *ImsCallSessionProxy) ExtendToConference(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if participants == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(participants)))
 					for _, _item := range participants {
 						_data.WriteString16(_item)
@@ -1414,7 +1422,7 @@ func (p *ImsCallSessionProxy) ExtendToConference(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSession, MethodIImsCallSessionExtendToConference, TransactionIImsCallSessionExtendToConference)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSession, MethodIImsCallSessionExtendToConference)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSession, MethodIImsCallSessionExtendToConference, _err)
 	}
@@ -1458,7 +1466,9 @@ func (p *ImsCallSessionProxy) InviteParticipants(
 		"[Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if participants == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(participants)))
 			for _, _item := range participants {
 				_data.WriteString16(_item)
@@ -1469,7 +1479,9 @@ func (p *ImsCallSessionProxy) InviteParticipants(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if participants == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(participants)))
 					for _, _item := range participants {
 						_data.WriteString16(_item)
@@ -1479,7 +1491,7 @@ func (p *ImsCallSessionProxy) InviteParticipants(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSession, MethodIImsCallSessionInviteParticipants, TransactionIImsCallSessionInviteParticipants)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSession, MethodIImsCallSessionInviteParticipants)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSession, MethodIImsCallSessionInviteParticipants, _err)
 	}
@@ -1523,7 +1535,9 @@ func (p *ImsCallSessionProxy) RemoveParticipants(
 		"[Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if participants == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(participants)))
 			for _, _item := range participants {
 				_data.WriteString16(_item)
@@ -1534,7 +1548,9 @@ func (p *ImsCallSessionProxy) RemoveParticipants(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if participants == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(participants)))
 					for _, _item := range participants {
 						_data.WriteString16(_item)
@@ -1544,7 +1560,7 @@ func (p *ImsCallSessionProxy) RemoveParticipants(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSession, MethodIImsCallSessionRemoveParticipants, TransactionIImsCallSessionRemoveParticipants)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSession, MethodIImsCallSessionRemoveParticipants)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSession, MethodIImsCallSessionRemoveParticipants, _err)
 	}
@@ -1610,7 +1626,7 @@ func (p *ImsCallSessionProxy) SendDtmf(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSession, MethodIImsCallSessionSendDtmf, TransactionIImsCallSessionSendDtmf)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSession, MethodIImsCallSessionSendDtmf)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSession, MethodIImsCallSessionSendDtmf, _err)
 	}
@@ -1665,7 +1681,7 @@ func (p *ImsCallSessionProxy) StartDtmf(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSession, MethodIImsCallSessionStartDtmf, TransactionIImsCallSessionStartDtmf)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSession, MethodIImsCallSessionStartDtmf)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSession, MethodIImsCallSessionStartDtmf, _err)
 	}
@@ -1704,7 +1720,7 @@ func (p *ImsCallSessionProxy) StopDtmf(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsCallSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSession, MethodIImsCallSessionStopDtmf, TransactionIImsCallSessionStopDtmf)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSession, MethodIImsCallSessionStopDtmf)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSession, MethodIImsCallSessionStopDtmf, _err)
 	}
@@ -1759,7 +1775,7 @@ func (p *ImsCallSessionProxy) SendUssd(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSession, MethodIImsCallSessionSendUssd, TransactionIImsCallSessionSendUssd)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSession, MethodIImsCallSessionSendUssd)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSession, MethodIImsCallSessionSendUssd, _err)
 	}
@@ -1802,7 +1818,7 @@ func (p *ImsCallSessionProxy) GetVideoCallProvider(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIImsCallSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSession, MethodIImsCallSessionGetVideoCallProvider, TransactionIImsCallSessionGetVideoCallProvider)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSession, MethodIImsCallSessionGetVideoCallProvider)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSession, MethodIImsCallSessionGetVideoCallProvider, _err)
 	}
@@ -1854,7 +1870,7 @@ func (p *ImsCallSessionProxy) IsMultiparty(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsCallSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSession, MethodIImsCallSessionIsMultiparty, TransactionIImsCallSessionIsMultiparty)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSession, MethodIImsCallSessionIsMultiparty)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSession, MethodIImsCallSessionIsMultiparty, _err)
 	}
@@ -1920,7 +1936,7 @@ func (p *ImsCallSessionProxy) SendRttModifyRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSession, MethodIImsCallSessionSendRttModifyRequest, TransactionIImsCallSessionSendRttModifyRequest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSession, MethodIImsCallSessionSendRttModifyRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSession, MethodIImsCallSessionSendRttModifyRequest, _err)
 	}
@@ -1975,7 +1991,7 @@ func (p *ImsCallSessionProxy) SendRttModifyResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSession, MethodIImsCallSessionSendRttModifyResponse, TransactionIImsCallSessionSendRttModifyResponse)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSession, MethodIImsCallSessionSendRttModifyResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSession, MethodIImsCallSessionSendRttModifyResponse, _err)
 	}
@@ -2030,7 +2046,7 @@ func (p *ImsCallSessionProxy) SendRttMessage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSession, MethodIImsCallSessionSendRttMessage, TransactionIImsCallSessionSendRttMessage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSession, MethodIImsCallSessionSendRttMessage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSession, MethodIImsCallSessionSendRttMessage, _err)
 	}
@@ -2074,7 +2090,9 @@ func (p *ImsCallSessionProxy) SendRtpHeaderExtensions(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if extensions == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(extensions)))
 			for _, _item := range extensions {
 				_data.WriteInt32(1)
@@ -2088,7 +2106,9 @@ func (p *ImsCallSessionProxy) SendRtpHeaderExtensions(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if extensions == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(extensions)))
 					for _, _item := range extensions {
 						_data.WriteInt32(1)
@@ -2101,7 +2121,7 @@ func (p *ImsCallSessionProxy) SendRtpHeaderExtensions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSession, MethodIImsCallSessionSendRtpHeaderExtensions, TransactionIImsCallSessionSendRtpHeaderExtensions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSession, MethodIImsCallSessionSendRtpHeaderExtensions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSession, MethodIImsCallSessionSendRtpHeaderExtensions, _err)
 	}
@@ -2166,7 +2186,7 @@ func (p *ImsCallSessionProxy) CallSessionNotifyAnbr(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCallSession, MethodIImsCallSessionCallSessionNotifyAnbr, TransactionIImsCallSessionCallSessionNotifyAnbr)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCallSession, MethodIImsCallSessionCallSessionNotifyAnbr)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCallSession, MethodIImsCallSessionCallSessionNotifyAnbr, _err)
 	}

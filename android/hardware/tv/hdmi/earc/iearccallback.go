@@ -75,7 +75,7 @@ func (p *EArcCallbackProxy) OnStateChange(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEArcCallback, MethodIEArcCallbackOnStateChange, TransactionIEArcCallbackOnStateChange)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEArcCallback, MethodIEArcCallbackOnStateChange, TransactionIEArcCallbackOnStateChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEArcCallback, MethodIEArcCallbackOnStateChange, _err)
 	}
@@ -132,7 +132,7 @@ func (p *EArcCallbackProxy) OnCapabilitiesReported(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEArcCallback, MethodIEArcCallbackOnCapabilitiesReported, TransactionIEArcCallbackOnCapabilitiesReported)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEArcCallback, MethodIEArcCallbackOnCapabilitiesReported, TransactionIEArcCallbackOnCapabilitiesReported)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEArcCallback, MethodIEArcCallbackOnCapabilitiesReported, _err)
 	}

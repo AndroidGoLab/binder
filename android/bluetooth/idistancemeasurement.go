@@ -95,7 +95,7 @@ func (p *DistanceMeasurementProxy) GetSupportedDistanceMeasurementMethods(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDistanceMeasurement, MethodIDistanceMeasurementGetSupportedDistanceMeasurementMethods, TransactionIDistanceMeasurementGetSupportedDistanceMeasurementMethods)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDistanceMeasurement, MethodIDistanceMeasurementGetSupportedDistanceMeasurementMethods)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDistanceMeasurement, MethodIDistanceMeasurementGetSupportedDistanceMeasurementMethods, _err)
 	}
@@ -219,7 +219,7 @@ func (p *DistanceMeasurementProxy) StartDistanceMeasurement(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDistanceMeasurement, MethodIDistanceMeasurementStartDistanceMeasurement, TransactionIDistanceMeasurementStartDistanceMeasurement)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDistanceMeasurement, MethodIDistanceMeasurementStartDistanceMeasurement)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDistanceMeasurement, MethodIDistanceMeasurementStartDistanceMeasurement, _err)
 	}
@@ -316,7 +316,7 @@ func (p *DistanceMeasurementProxy) StopDistanceMeasurement(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDistanceMeasurement, MethodIDistanceMeasurementStopDistanceMeasurement, TransactionIDistanceMeasurementStopDistanceMeasurement)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDistanceMeasurement, MethodIDistanceMeasurementStopDistanceMeasurement)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDistanceMeasurement, MethodIDistanceMeasurementStopDistanceMeasurement, _err)
 	}
@@ -402,7 +402,7 @@ func (p *DistanceMeasurementProxy) GetChannelSoundingMaxSupportedSecurityLevel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDistanceMeasurement, MethodIDistanceMeasurementGetChannelSoundingMaxSupportedSecurityLevel, TransactionIDistanceMeasurementGetChannelSoundingMaxSupportedSecurityLevel)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDistanceMeasurement, MethodIDistanceMeasurementGetChannelSoundingMaxSupportedSecurityLevel)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDistanceMeasurement, MethodIDistanceMeasurementGetChannelSoundingMaxSupportedSecurityLevel, _err)
 	}
@@ -477,7 +477,7 @@ func (p *DistanceMeasurementProxy) GetLocalChannelSoundingMaxSupportedSecurityLe
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDistanceMeasurement, MethodIDistanceMeasurementGetLocalChannelSoundingMaxSupportedSecurityLevel, TransactionIDistanceMeasurementGetLocalChannelSoundingMaxSupportedSecurityLevel)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDistanceMeasurement, MethodIDistanceMeasurementGetLocalChannelSoundingMaxSupportedSecurityLevel)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDistanceMeasurement, MethodIDistanceMeasurementGetLocalChannelSoundingMaxSupportedSecurityLevel, _err)
 	}
@@ -552,7 +552,7 @@ func (p *DistanceMeasurementProxy) GetChannelSoundingSupportedSecurityLevels(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDistanceMeasurement, MethodIDistanceMeasurementGetChannelSoundingSupportedSecurityLevels, TransactionIDistanceMeasurementGetChannelSoundingSupportedSecurityLevels)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDistanceMeasurement, MethodIDistanceMeasurementGetChannelSoundingSupportedSecurityLevels)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDistanceMeasurement, MethodIDistanceMeasurementGetChannelSoundingSupportedSecurityLevels, _err)
 	}

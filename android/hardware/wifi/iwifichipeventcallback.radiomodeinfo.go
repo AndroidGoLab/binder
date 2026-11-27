@@ -22,9 +22,7 @@ func (s *IWifiChipEventCallbackRadioModeInfo) MarshalParcel(
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.RadioId)
 	p.WriteInt32(int32(s.BandInfo))
-	if s.IfaceInfos == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.IfaceInfos)))
 		for _, _item := range s.IfaceInfos {
 			p.WriteInt32(1)

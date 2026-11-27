@@ -57,7 +57,7 @@ func (p *RadioServiceProxy) ListModules(
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioService, MethodIRadioServiceListModules, TransactionIRadioServiceListModules)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRadioService, MethodIRadioServiceListModules)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioService, MethodIRadioServiceListModules, _err)
 	}
@@ -164,7 +164,7 @@ func (p *RadioServiceProxy) OpenTuner(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioService, MethodIRadioServiceOpenTuner, TransactionIRadioServiceOpenTuner)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRadioService, MethodIRadioServiceOpenTuner)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioService, MethodIRadioServiceOpenTuner, _err)
 	}
@@ -227,7 +227,9 @@ func (p *RadioServiceProxy) AddAnnouncementListener(
 		"Landroid/hardware/radio/IAnnouncementListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if enabledTypes == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(enabledTypes)))
 			for _, _item := range enabledTypes {
 				_data.WriteInt32(_item)
@@ -241,7 +243,9 @@ func (p *RadioServiceProxy) AddAnnouncementListener(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if enabledTypes == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(enabledTypes)))
 					for _, _item := range enabledTypes {
 						_data.WriteInt32(_item)
@@ -255,7 +259,7 @@ func (p *RadioServiceProxy) AddAnnouncementListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioService, MethodIRadioServiceAddAnnouncementListener, TransactionIRadioServiceAddAnnouncementListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRadioService, MethodIRadioServiceAddAnnouncementListener)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioService, MethodIRadioServiceAddAnnouncementListener, _err)
 	}

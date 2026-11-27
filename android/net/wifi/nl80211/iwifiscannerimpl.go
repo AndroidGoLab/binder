@@ -97,7 +97,7 @@ func (p *WifiScannerImplProxy) GetScanResults(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiScannerImpl)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiScannerImpl, MethodIWifiScannerImplGetScanResults, TransactionIWifiScannerImplGetScanResults)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplGetScanResults)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiScannerImpl, MethodIWifiScannerImplGetScanResults, _err)
 	}
@@ -149,7 +149,7 @@ func (p *WifiScannerImplProxy) GetPnoScanResults(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiScannerImpl)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiScannerImpl, MethodIWifiScannerImplGetPnoScanResults, TransactionIWifiScannerImplGetPnoScanResults)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplGetPnoScanResults)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiScannerImpl, MethodIWifiScannerImplGetPnoScanResults, _err)
 	}
@@ -201,7 +201,7 @@ func (p *WifiScannerImplProxy) GetMaxSsidsPerScan(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiScannerImpl)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiScannerImpl, MethodIWifiScannerImplGetMaxSsidsPerScan, TransactionIWifiScannerImplGetMaxSsidsPerScan)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplGetMaxSsidsPerScan)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiScannerImpl, MethodIWifiScannerImplGetMaxSsidsPerScan, _err)
 	}
@@ -260,7 +260,7 @@ func (p *WifiScannerImplProxy) Scan(
 		return _result, _err
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiScannerImpl, MethodIWifiScannerImplScan, TransactionIWifiScannerImplScan)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplScan)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiScannerImpl, MethodIWifiScannerImplScan, _err)
 	}
@@ -324,7 +324,7 @@ func (p *WifiScannerImplProxy) ScanRequest(
 		return _result, _err
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiScannerImpl, MethodIWifiScannerImplScanRequest, TransactionIWifiScannerImplScanRequest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplScanRequest)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiScannerImpl, MethodIWifiScannerImplScanRequest, _err)
 	}
@@ -397,7 +397,7 @@ func (p *WifiScannerImplProxy) SubscribeScanEvents(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiScannerImpl, MethodIWifiScannerImplSubscribeScanEvents, TransactionIWifiScannerImplSubscribeScanEvents)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplSubscribeScanEvents)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiScannerImpl, MethodIWifiScannerImplSubscribeScanEvents, _err)
 	}
@@ -425,7 +425,7 @@ func (p *WifiScannerImplProxy) UnsubscribeScanEvents(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiScannerImpl)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiScannerImpl, MethodIWifiScannerImplUnsubscribeScanEvents, TransactionIWifiScannerImplUnsubscribeScanEvents)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplUnsubscribeScanEvents)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiScannerImpl, MethodIWifiScannerImplUnsubscribeScanEvents, _err)
 	}
@@ -477,7 +477,7 @@ func (p *WifiScannerImplProxy) SubscribePnoScanEvents(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiScannerImpl, MethodIWifiScannerImplSubscribePnoScanEvents, TransactionIWifiScannerImplSubscribePnoScanEvents)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplSubscribePnoScanEvents)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiScannerImpl, MethodIWifiScannerImplSubscribePnoScanEvents, _err)
 	}
@@ -505,7 +505,7 @@ func (p *WifiScannerImplProxy) UnsubscribePnoScanEvents(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiScannerImpl)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiScannerImpl, MethodIWifiScannerImplUnsubscribePnoScanEvents, TransactionIWifiScannerImplUnsubscribePnoScanEvents)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplUnsubscribePnoScanEvents)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiScannerImpl, MethodIWifiScannerImplUnsubscribePnoScanEvents, _err)
 	}
@@ -548,7 +548,7 @@ func (p *WifiScannerImplProxy) StartPnoScan(
 		return _result, _err
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiScannerImpl, MethodIWifiScannerImplStartPnoScan, TransactionIWifiScannerImplStartPnoScan)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplStartPnoScan)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiScannerImpl, MethodIWifiScannerImplStartPnoScan, _err)
 	}
@@ -597,7 +597,7 @@ func (p *WifiScannerImplProxy) StopPnoScan(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiScannerImpl)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiScannerImpl, MethodIWifiScannerImplStopPnoScan, TransactionIWifiScannerImplStopPnoScan)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplStopPnoScan)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiScannerImpl, MethodIWifiScannerImplStopPnoScan, _err)
 	}
@@ -641,7 +641,7 @@ func (p *WifiScannerImplProxy) AbortScan(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiScannerImpl)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiScannerImpl, MethodIWifiScannerImplAbortScan, TransactionIWifiScannerImplAbortScan)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplAbortScan)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiScannerImpl, MethodIWifiScannerImplAbortScan, _err)
 	}

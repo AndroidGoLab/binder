@@ -70,7 +70,7 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) GetDspModuleProperties(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionSoundTriggerSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionGetDspModuleProperties, TransactionIVoiceInteractionSoundTriggerSessionGetDspModuleProperties)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionGetDspModuleProperties)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionGetDspModuleProperties, _err)
 	}
@@ -169,7 +169,7 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) StartRecognition(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionStartRecognition, TransactionIVoiceInteractionSoundTriggerSessionStartRecognition)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionStartRecognition)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionStartRecognition, _err)
 	}
@@ -247,7 +247,7 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) StopRecognition(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionStopRecognition, TransactionIVoiceInteractionSoundTriggerSessionStopRecognition)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionStopRecognition)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionStopRecognition, _err)
 	}
@@ -322,7 +322,7 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) SetParameter(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionSetParameter, TransactionIVoiceInteractionSoundTriggerSessionSetParameter)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionSetParameter)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionSetParameter, _err)
 	}
@@ -387,7 +387,7 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) GetParameter(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionGetParameter, TransactionIVoiceInteractionSoundTriggerSessionGetParameter)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionGetParameter)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionGetParameter, _err)
 	}
@@ -452,7 +452,7 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) QueryParameter(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionQueryParameter, TransactionIVoiceInteractionSoundTriggerSessionQueryParameter)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionQueryParameter)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionQueryParameter, _err)
 	}
@@ -501,7 +501,7 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) Detach(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionSoundTriggerSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionDetach, TransactionIVoiceInteractionSoundTriggerSessionDetach)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionDetach)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionDetach, _err)
 	}

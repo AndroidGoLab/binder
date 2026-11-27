@@ -67,7 +67,7 @@ func (p *GsiServiceCallbackProxy) OnResult(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiServiceCallback, MethodIGsiServiceCallbackOnResult, TransactionIGsiServiceCallbackOnResult)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiServiceCallback, MethodIGsiServiceCallbackOnResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiServiceCallback, MethodIGsiServiceCallbackOnResult, _err)
 	}

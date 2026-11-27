@@ -120,7 +120,7 @@ func (p *TranslationManagerProxy) OnTranslationCapabilitiesRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranslationManager, MethodITranslationManagerOnTranslationCapabilitiesRequest, TransactionITranslationManagerOnTranslationCapabilitiesRequest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranslationManager, MethodITranslationManagerOnTranslationCapabilitiesRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranslationManager, MethodITranslationManagerOnTranslationCapabilitiesRequest, _err)
 	}
@@ -177,7 +177,7 @@ func (p *TranslationManagerProxy) RegisterTranslationCapabilityCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranslationManager, MethodITranslationManagerRegisterTranslationCapabilityCallback, TransactionITranslationManagerRegisterTranslationCapabilityCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranslationManager, MethodITranslationManagerRegisterTranslationCapabilityCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranslationManager, MethodITranslationManagerRegisterTranslationCapabilityCallback, _err)
 	}
@@ -234,7 +234,7 @@ func (p *TranslationManagerProxy) UnregisterTranslationCapabilityCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranslationManager, MethodITranslationManagerUnregisterTranslationCapabilityCallback, TransactionITranslationManagerUnregisterTranslationCapabilityCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranslationManager, MethodITranslationManagerUnregisterTranslationCapabilityCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranslationManager, MethodITranslationManagerUnregisterTranslationCapabilityCallback, _err)
 	}
@@ -307,7 +307,7 @@ func (p *TranslationManagerProxy) OnSessionCreated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranslationManager, MethodITranslationManagerOnSessionCreated, TransactionITranslationManagerOnSessionCreated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranslationManager, MethodITranslationManagerOnSessionCreated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranslationManager, MethodITranslationManagerOnSessionCreated, _err)
 	}
@@ -367,7 +367,9 @@ func (p *TranslationManagerProxy) UpdateUiTranslationState(
 		if _err := targetSpec.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		{
+		if viewIds == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(viewIds)))
 			for _, _item := range viewIds {
 				_data.WriteInt32(1)
@@ -402,7 +404,9 @@ func (p *TranslationManagerProxy) UpdateUiTranslationState(
 					return _err
 				}
 			case 3:
-				{
+				if viewIds == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(viewIds)))
 					for _, _item := range viewIds {
 						_data.WriteInt32(1)
@@ -428,7 +432,7 @@ func (p *TranslationManagerProxy) UpdateUiTranslationState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranslationManager, MethodITranslationManagerUpdateUiTranslationState, TransactionITranslationManagerUpdateUiTranslationState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranslationManager, MethodITranslationManagerUpdateUiTranslationState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranslationManager, MethodITranslationManagerUpdateUiTranslationState, _err)
 	}
@@ -485,7 +489,7 @@ func (p *TranslationManagerProxy) RegisterUiTranslationStateCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranslationManager, MethodITranslationManagerRegisterUiTranslationStateCallback, TransactionITranslationManagerRegisterUiTranslationStateCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranslationManager, MethodITranslationManagerRegisterUiTranslationStateCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranslationManager, MethodITranslationManagerRegisterUiTranslationStateCallback, _err)
 	}
@@ -542,7 +546,7 @@ func (p *TranslationManagerProxy) UnregisterUiTranslationStateCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranslationManager, MethodITranslationManagerUnregisterUiTranslationStateCallback, TransactionITranslationManagerUnregisterUiTranslationStateCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranslationManager, MethodITranslationManagerUnregisterUiTranslationStateCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranslationManager, MethodITranslationManagerUnregisterUiTranslationStateCallback, _err)
 	}
@@ -599,7 +603,7 @@ func (p *TranslationManagerProxy) GetServiceSettingsActivity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranslationManager, MethodITranslationManagerGetServiceSettingsActivity, TransactionITranslationManagerGetServiceSettingsActivity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranslationManager, MethodITranslationManagerGetServiceSettingsActivity)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranslationManager, MethodITranslationManagerGetServiceSettingsActivity, _err)
 	}
@@ -672,7 +676,7 @@ func (p *TranslationManagerProxy) OnTranslationFinished(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranslationManager, MethodITranslationManagerOnTranslationFinished, TransactionITranslationManagerOnTranslationFinished)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranslationManager, MethodITranslationManagerOnTranslationFinished)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranslationManager, MethodITranslationManagerOnTranslationFinished, _err)
 	}

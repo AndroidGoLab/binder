@@ -81,7 +81,7 @@ func (p *PacProxyManagerProxy) AddListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPacProxyManager, MethodIPacProxyManagerAddListener, TransactionIPacProxyManagerAddListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPacProxyManager, MethodIPacProxyManagerAddListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPacProxyManager, MethodIPacProxyManagerAddListener, _err)
 	}
@@ -149,7 +149,7 @@ func (p *PacProxyManagerProxy) RemoveListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPacProxyManager, MethodIPacProxyManagerRemoveListener, TransactionIPacProxyManagerRemoveListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPacProxyManager, MethodIPacProxyManagerRemoveListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPacProxyManager, MethodIPacProxyManagerRemoveListener, _err)
 	}
@@ -212,7 +212,7 @@ func (p *PacProxyManagerProxy) SetCurrentProxyScriptUrl(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPacProxyManager, MethodIPacProxyManagerSetCurrentProxyScriptUrl, TransactionIPacProxyManagerSetCurrentProxyScriptUrl)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPacProxyManager, MethodIPacProxyManagerSetCurrentProxyScriptUrl)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPacProxyManager, MethodIPacProxyManagerSetCurrentProxyScriptUrl, _err)
 	}

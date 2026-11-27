@@ -74,7 +74,7 @@ func (p *SmartspaceCallbackProxy) OnResult(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISmartspaceCallback, MethodISmartspaceCallbackOnResult, TransactionISmartspaceCallbackOnResult)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISmartspaceCallback, MethodISmartspaceCallbackOnResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISmartspaceCallback, MethodISmartspaceCallbackOnResult, _err)
 	}

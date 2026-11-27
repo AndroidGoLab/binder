@@ -67,7 +67,7 @@ func (p *HdmiCecSettingChangeListenerProxy) OnChange(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiCecSettingChangeListener, MethodIHdmiCecSettingChangeListenerOnChange, TransactionIHdmiCecSettingChangeListenerOnChange)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiCecSettingChangeListener, MethodIHdmiCecSettingChangeListenerOnChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiCecSettingChangeListener, MethodIHdmiCecSettingChangeListenerOnChange, _err)
 	}

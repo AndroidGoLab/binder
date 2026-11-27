@@ -68,11 +68,7 @@ func (p *BiometricSensorReceiverProxy) OnAuthenticationSucceeded(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sensorId)
-		if token == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(token)
-		}
+		_data.WriteByteArray(token)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -80,16 +76,12 @@ func (p *BiometricSensorReceiverProxy) OnAuthenticationSucceeded(
 			case 0:
 				_data.WriteInt32(sensorId)
 			case 1:
-				if token == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(token)
-				}
+				_data.WriteByteArray(token)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricSensorReceiver, MethodIBiometricSensorReceiverOnAuthenticationSucceeded, TransactionIBiometricSensorReceiverOnAuthenticationSucceeded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricSensorReceiver, MethodIBiometricSensorReceiverOnAuthenticationSucceeded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricSensorReceiver, MethodIBiometricSensorReceiverOnAuthenticationSucceeded, _err)
 	}
@@ -133,7 +125,7 @@ func (p *BiometricSensorReceiverProxy) OnAuthenticationFailed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricSensorReceiver, MethodIBiometricSensorReceiverOnAuthenticationFailed, TransactionIBiometricSensorReceiverOnAuthenticationFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricSensorReceiver, MethodIBiometricSensorReceiverOnAuthenticationFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricSensorReceiver, MethodIBiometricSensorReceiverOnAuthenticationFailed, _err)
 	}
@@ -192,7 +184,7 @@ func (p *BiometricSensorReceiverProxy) OnError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricSensorReceiver, MethodIBiometricSensorReceiverOnError, TransactionIBiometricSensorReceiverOnError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricSensorReceiver, MethodIBiometricSensorReceiverOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricSensorReceiver, MethodIBiometricSensorReceiverOnError, _err)
 	}
@@ -246,7 +238,7 @@ func (p *BiometricSensorReceiverProxy) OnAcquired(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricSensorReceiver, MethodIBiometricSensorReceiverOnAcquired, TransactionIBiometricSensorReceiverOnAcquired)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricSensorReceiver, MethodIBiometricSensorReceiverOnAcquired)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricSensorReceiver, MethodIBiometricSensorReceiverOnAcquired, _err)
 	}

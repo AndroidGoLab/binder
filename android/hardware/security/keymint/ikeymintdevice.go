@@ -104,7 +104,7 @@ func (p *KeyMintDeviceProxy) GetHardwareInfo(
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceGetHardwareInfo, TransactionIKeyMintDeviceGetHardwareInfo)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceGetHardwareInfo, TransactionIKeyMintDeviceGetHardwareInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintDevice, MethodIKeyMintDeviceGetHardwareInfo, _err)
 	}
@@ -177,7 +177,7 @@ func (p *KeyMintDeviceProxy) AddRngEntropy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceAddRngEntropy, TransactionIKeyMintDeviceAddRngEntropy)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceAddRngEntropy, TransactionIKeyMintDeviceAddRngEntropy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintDevice, MethodIKeyMintDeviceAddRngEntropy, _err)
 	}
@@ -267,7 +267,7 @@ func (p *KeyMintDeviceProxy) GenerateKey(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceGenerateKey, TransactionIKeyMintDeviceGenerateKey)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceGenerateKey, TransactionIKeyMintDeviceGenerateKey)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintDevice, MethodIKeyMintDeviceGenerateKey, _err)
 	}
@@ -385,7 +385,7 @@ func (p *KeyMintDeviceProxy) ImportKey(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceImportKey, TransactionIKeyMintDeviceImportKey)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceImportKey, TransactionIKeyMintDeviceImportKey)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintDevice, MethodIKeyMintDeviceImportKey, _err)
 	}
@@ -515,7 +515,7 @@ func (p *KeyMintDeviceProxy) ImportWrappedKey(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceImportWrappedKey, TransactionIKeyMintDeviceImportWrappedKey)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceImportWrappedKey, TransactionIKeyMintDeviceImportWrappedKey)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintDevice, MethodIKeyMintDeviceImportWrappedKey, _err)
 	}
@@ -609,7 +609,7 @@ func (p *KeyMintDeviceProxy) UpgradeKey(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceUpgradeKey, TransactionIKeyMintDeviceUpgradeKey)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceUpgradeKey, TransactionIKeyMintDeviceUpgradeKey)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintDevice, MethodIKeyMintDeviceUpgradeKey, _err)
 	}
@@ -677,7 +677,7 @@ func (p *KeyMintDeviceProxy) DeleteKey(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceDeleteKey, TransactionIKeyMintDeviceDeleteKey)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceDeleteKey, TransactionIKeyMintDeviceDeleteKey)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintDevice, MethodIKeyMintDeviceDeleteKey, _err)
 	}
@@ -716,7 +716,7 @@ func (p *KeyMintDeviceProxy) DeleteAllKeys(
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceDeleteAllKeys, TransactionIKeyMintDeviceDeleteAllKeys)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceDeleteAllKeys, TransactionIKeyMintDeviceDeleteAllKeys)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintDevice, MethodIKeyMintDeviceDeleteAllKeys, _err)
 	}
@@ -755,7 +755,7 @@ func (p *KeyMintDeviceProxy) DestroyAttestationIds(
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceDestroyAttestationIds, TransactionIKeyMintDeviceDestroyAttestationIds)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceDestroyAttestationIds, TransactionIKeyMintDeviceDestroyAttestationIds)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintDevice, MethodIKeyMintDeviceDestroyAttestationIds, _err)
 	}
@@ -867,7 +867,7 @@ func (p *KeyMintDeviceProxy) Begin(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceBegin, TransactionIKeyMintDeviceBegin)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceBegin, TransactionIKeyMintDeviceBegin)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintDevice, MethodIKeyMintDeviceBegin, _err)
 	}
@@ -956,7 +956,7 @@ func (p *KeyMintDeviceProxy) DeviceLocked(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceDeviceLocked, TransactionIKeyMintDeviceDeviceLocked)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceDeviceLocked, TransactionIKeyMintDeviceDeviceLocked)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintDevice, MethodIKeyMintDeviceDeviceLocked, _err)
 	}
@@ -995,7 +995,7 @@ func (p *KeyMintDeviceProxy) EarlyBootEnded(
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceEarlyBootEnded, TransactionIKeyMintDeviceEarlyBootEnded)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceEarlyBootEnded, TransactionIKeyMintDeviceEarlyBootEnded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintDevice, MethodIKeyMintDeviceEarlyBootEnded, _err)
 	}
@@ -1058,7 +1058,7 @@ func (p *KeyMintDeviceProxy) ConvertStorageKeyToEphemeral(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceConvertStorageKeyToEphemeral, TransactionIKeyMintDeviceConvertStorageKeyToEphemeral)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceConvertStorageKeyToEphemeral, TransactionIKeyMintDeviceConvertStorageKeyToEphemeral)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintDevice, MethodIKeyMintDeviceConvertStorageKeyToEphemeral, _err)
 	}
@@ -1152,7 +1152,7 @@ func (p *KeyMintDeviceProxy) GetKeyCharacteristics(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceGetKeyCharacteristics, TransactionIKeyMintDeviceGetKeyCharacteristics)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceGetKeyCharacteristics, TransactionIKeyMintDeviceGetKeyCharacteristics)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintDevice, MethodIKeyMintDeviceGetKeyCharacteristics, _err)
 	}
@@ -1214,7 +1214,7 @@ func (p *KeyMintDeviceProxy) GetRootOfTrustChallenge(
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceGetRootOfTrustChallenge, TransactionIKeyMintDeviceGetRootOfTrustChallenge)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceGetRootOfTrustChallenge, TransactionIKeyMintDeviceGetRootOfTrustChallenge)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintDevice, MethodIKeyMintDeviceGetRootOfTrustChallenge, _err)
 	}
@@ -1282,7 +1282,7 @@ func (p *KeyMintDeviceProxy) GetRootOfTrust(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceGetRootOfTrust, TransactionIKeyMintDeviceGetRootOfTrust)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceGetRootOfTrust, TransactionIKeyMintDeviceGetRootOfTrust)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintDevice, MethodIKeyMintDeviceGetRootOfTrust, _err)
 	}
@@ -1350,7 +1350,7 @@ func (p *KeyMintDeviceProxy) SendRootOfTrust(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceSendRootOfTrust, TransactionIKeyMintDeviceSendRootOfTrust)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceSendRootOfTrust, TransactionIKeyMintDeviceSendRootOfTrust)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintDevice, MethodIKeyMintDeviceSendRootOfTrust, _err)
 	}
@@ -1653,7 +1653,11 @@ func (s *KeyMintDeviceStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionIKeyMintDeviceDeleteKey:
 		var _arg_keyBlob []byte
@@ -1815,7 +1819,11 @@ func (s *KeyMintDeviceStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionIKeyMintDeviceGetKeyCharacteristics:
 		var _arg_keyBlob []byte
@@ -1849,9 +1857,7 @@ func (s *KeyMintDeviceStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -1869,7 +1875,11 @@ func (s *KeyMintDeviceStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionIKeyMintDeviceGetRootOfTrust:
 		var _arg_challenge []byte
@@ -1887,7 +1897,11 @@ func (s *KeyMintDeviceStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionIKeyMintDeviceSendRootOfTrust:
 		var _arg_rootOfTrust []byte

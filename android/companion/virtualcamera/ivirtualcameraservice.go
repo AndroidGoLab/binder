@@ -92,7 +92,7 @@ func (p *VirtualCameraServiceProxy) RegisterCamera(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualCameraService, MethodIVirtualCameraServiceRegisterCamera, TransactionIVirtualCameraServiceRegisterCamera)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualCameraService, MethodIVirtualCameraServiceRegisterCamera)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualCameraService, MethodIVirtualCameraServiceRegisterCamera, _err)
 	}
@@ -165,7 +165,7 @@ func (p *VirtualCameraServiceProxy) UnregisterCamera(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualCameraService, MethodIVirtualCameraServiceUnregisterCamera, TransactionIVirtualCameraServiceUnregisterCamera)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualCameraService, MethodIVirtualCameraServiceUnregisterCamera)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualCameraService, MethodIVirtualCameraServiceUnregisterCamera, _err)
 	}
@@ -233,7 +233,7 @@ func (p *VirtualCameraServiceProxy) GetCameraId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualCameraService, MethodIVirtualCameraServiceGetCameraId, TransactionIVirtualCameraServiceGetCameraId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualCameraService, MethodIVirtualCameraServiceGetCameraId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualCameraService, MethodIVirtualCameraServiceGetCameraId, _err)
 	}

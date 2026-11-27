@@ -64,11 +64,7 @@ func (p *BootstrapAuthenticationCallbackProxy) OnKeysAvailable(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(token)
-		if gbaKey == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(gbaKey)
-		}
+		_data.WriteByteArray(gbaKey)
 		_data.WriteString16(btId)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -77,18 +73,14 @@ func (p *BootstrapAuthenticationCallbackProxy) OnKeysAvailable(
 			case 0:
 				_data.WriteInt32(token)
 			case 1:
-				if gbaKey == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(gbaKey)
-				}
+				_data.WriteByteArray(gbaKey)
 			case 2:
 				_data.WriteString16(btId)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBootstrapAuthenticationCallback, MethodIBootstrapAuthenticationCallbackOnKeysAvailable, TransactionIBootstrapAuthenticationCallbackOnKeysAvailable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBootstrapAuthenticationCallback, MethodIBootstrapAuthenticationCallbackOnKeysAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBootstrapAuthenticationCallback, MethodIBootstrapAuthenticationCallbackOnKeysAvailable, _err)
 	}
@@ -137,7 +129,7 @@ func (p *BootstrapAuthenticationCallbackProxy) OnAuthenticationFailure(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBootstrapAuthenticationCallback, MethodIBootstrapAuthenticationCallbackOnAuthenticationFailure, TransactionIBootstrapAuthenticationCallbackOnAuthenticationFailure)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBootstrapAuthenticationCallback, MethodIBootstrapAuthenticationCallbackOnAuthenticationFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBootstrapAuthenticationCallback, MethodIBootstrapAuthenticationCallbackOnAuthenticationFailure, _err)
 	}

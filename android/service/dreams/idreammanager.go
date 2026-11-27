@@ -100,7 +100,7 @@ func (p *DreamManagerProxy) Dream(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDreamManager, MethodIDreamManagerDream, TransactionIDreamManagerDream)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamManager, MethodIDreamManagerDream)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamManager, MethodIDreamManagerDream, _err)
 	}
@@ -139,7 +139,7 @@ func (p *DreamManagerProxy) Awaken(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDreamManager, MethodIDreamManagerAwaken, TransactionIDreamManagerAwaken)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamManager, MethodIDreamManagerAwaken)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamManager, MethodIDreamManagerAwaken, _err)
 	}
@@ -183,7 +183,9 @@ func (p *DreamManagerProxy) SetDreamComponents(
 		"[Landroid/content/ComponentName;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if componentNames == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(componentNames)))
 			for _, _item := range componentNames {
 				_data.WriteInt32(1)
@@ -197,7 +199,9 @@ func (p *DreamManagerProxy) SetDreamComponents(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if componentNames == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(componentNames)))
 					for _, _item := range componentNames {
 						_data.WriteInt32(1)
@@ -210,7 +214,7 @@ func (p *DreamManagerProxy) SetDreamComponents(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDreamManager, MethodIDreamManagerSetDreamComponents, TransactionIDreamManagerSetDreamComponents)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamManager, MethodIDreamManagerSetDreamComponents)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamManager, MethodIDreamManagerSetDreamComponents, _err)
 	}
@@ -249,7 +253,7 @@ func (p *DreamManagerProxy) GetDreamComponents(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDreamManager, MethodIDreamManagerGetDreamComponents, TransactionIDreamManagerGetDreamComponents)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamManager, MethodIDreamManagerGetDreamComponents)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamManager, MethodIDreamManagerGetDreamComponents, _err)
 	}
@@ -327,7 +331,7 @@ func (p *DreamManagerProxy) GetDefaultDreamComponentForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDreamManager, MethodIDreamManagerGetDefaultDreamComponentForUser, TransactionIDreamManagerGetDefaultDreamComponentForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamManager, MethodIDreamManagerGetDefaultDreamComponentForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamManager, MethodIDreamManagerGetDefaultDreamComponentForUser, _err)
 	}
@@ -403,7 +407,7 @@ func (p *DreamManagerProxy) TestDream(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDreamManager, MethodIDreamManagerTestDream, TransactionIDreamManagerTestDream)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamManager, MethodIDreamManagerTestDream)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamManager, MethodIDreamManagerTestDream, _err)
 	}
@@ -442,7 +446,7 @@ func (p *DreamManagerProxy) IsDreaming(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDreamManager, MethodIDreamManagerIsDreaming, TransactionIDreamManagerIsDreaming)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamManager, MethodIDreamManagerIsDreaming)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamManager, MethodIDreamManagerIsDreaming, _err)
 	}
@@ -486,7 +490,7 @@ func (p *DreamManagerProxy) IsDreamingOrInPreview(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDreamManager, MethodIDreamManagerIsDreamingOrInPreview, TransactionIDreamManagerIsDreamingOrInPreview)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamManager, MethodIDreamManagerIsDreamingOrInPreview)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamManager, MethodIDreamManagerIsDreamingOrInPreview, _err)
 	}
@@ -559,7 +563,7 @@ func (p *DreamManagerProxy) FinishSelf(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDreamManager, MethodIDreamManagerFinishSelf, TransactionIDreamManagerFinishSelf)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamManager, MethodIDreamManagerFinishSelf)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamManager, MethodIDreamManagerFinishSelf, _err)
 	}
@@ -637,7 +641,7 @@ func (p *DreamManagerProxy) StartDozing(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDreamManager, MethodIDreamManagerStartDozing, TransactionIDreamManagerStartDozing)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamManager, MethodIDreamManagerStartDozing)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamManager, MethodIDreamManagerStartDozing, _err)
 	}
@@ -705,7 +709,7 @@ func (p *DreamManagerProxy) StopDozing(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDreamManager, MethodIDreamManagerStopDozing, TransactionIDreamManagerStopDozing)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamManager, MethodIDreamManagerStopDozing)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamManager, MethodIDreamManagerStopDozing, _err)
 	}
@@ -765,7 +769,7 @@ func (p *DreamManagerProxy) ForceAmbientDisplayEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDreamManager, MethodIDreamManagerForceAmbientDisplayEnabled, TransactionIDreamManagerForceAmbientDisplayEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamManager, MethodIDreamManagerForceAmbientDisplayEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamManager, MethodIDreamManagerForceAmbientDisplayEnabled, _err)
 	}
@@ -820,7 +824,7 @@ func (p *DreamManagerProxy) GetDreamComponentsForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDreamManager, MethodIDreamManagerGetDreamComponentsForUser, TransactionIDreamManagerGetDreamComponentsForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamManager, MethodIDreamManagerGetDreamComponentsForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamManager, MethodIDreamManagerGetDreamComponentsForUser, _err)
 	}
@@ -890,7 +894,9 @@ func (p *DreamManagerProxy) SetDreamComponentsForUser(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
-		{
+		if componentNames == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(componentNames)))
 			for _, _item := range componentNames {
 				_data.WriteInt32(1)
@@ -906,7 +912,9 @@ func (p *DreamManagerProxy) SetDreamComponentsForUser(
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			case 1:
-				{
+				if componentNames == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(componentNames)))
 					for _, _item := range componentNames {
 						_data.WriteInt32(1)
@@ -919,7 +927,7 @@ func (p *DreamManagerProxy) SetDreamComponentsForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDreamManager, MethodIDreamManagerSetDreamComponentsForUser, TransactionIDreamManagerSetDreamComponentsForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamManager, MethodIDreamManagerSetDreamComponentsForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamManager, MethodIDreamManagerSetDreamComponentsForUser, _err)
 	}
@@ -980,7 +988,7 @@ func (p *DreamManagerProxy) SetSystemDreamComponent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDreamManager, MethodIDreamManagerSetSystemDreamComponent, TransactionIDreamManagerSetSystemDreamComponent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamManager, MethodIDreamManagerSetSystemDreamComponent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamManager, MethodIDreamManagerSetSystemDreamComponent, _err)
 	}
@@ -1041,7 +1049,7 @@ func (p *DreamManagerProxy) RegisterDreamOverlayService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDreamManager, MethodIDreamManagerRegisterDreamOverlayService, TransactionIDreamManagerRegisterDreamOverlayService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamManager, MethodIDreamManagerRegisterDreamOverlayService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamManager, MethodIDreamManagerRegisterDreamOverlayService, _err)
 	}
@@ -1106,7 +1114,7 @@ func (p *DreamManagerProxy) StartDreamActivity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDreamManager, MethodIDreamManagerStartDreamActivity, TransactionIDreamManagerStartDreamActivity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamManager, MethodIDreamManagerStartDreamActivity)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamManager, MethodIDreamManagerStartDreamActivity, _err)
 	}

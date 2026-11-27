@@ -90,7 +90,7 @@ func (p *ComponentListenerProxy) OnError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComponentListener, MethodIComponentListenerOnError, TransactionIComponentListenerOnError)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComponentListener, MethodIComponentListenerOnError, TransactionIComponentListenerOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComponentListener, MethodIComponentListenerOnError, _err)
 	}
@@ -150,7 +150,7 @@ func (p *ComponentListenerProxy) OnFramesRendered(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComponentListener, MethodIComponentListenerOnFramesRendered, TransactionIComponentListenerOnFramesRendered)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComponentListener, MethodIComponentListenerOnFramesRendered, TransactionIComponentListenerOnFramesRendered)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComponentListener, MethodIComponentListenerOnFramesRendered, _err)
 	}
@@ -210,7 +210,7 @@ func (p *ComponentListenerProxy) OnInputBuffersReleased(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComponentListener, MethodIComponentListenerOnInputBuffersReleased, TransactionIComponentListenerOnInputBuffersReleased)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComponentListener, MethodIComponentListenerOnInputBuffersReleased, TransactionIComponentListenerOnInputBuffersReleased)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComponentListener, MethodIComponentListenerOnInputBuffersReleased, _err)
 	}
@@ -270,7 +270,7 @@ func (p *ComponentListenerProxy) OnTripped(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComponentListener, MethodIComponentListenerOnTripped, TransactionIComponentListenerOnTripped)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComponentListener, MethodIComponentListenerOnTripped, TransactionIComponentListenerOnTripped)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComponentListener, MethodIComponentListenerOnTripped, _err)
 	}
@@ -320,7 +320,7 @@ func (p *ComponentListenerProxy) OnWorkDone(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComponentListener, MethodIComponentListenerOnWorkDone, TransactionIComponentListenerOnWorkDone)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComponentListener, MethodIComponentListenerOnWorkDone, TransactionIComponentListenerOnWorkDone)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComponentListener, MethodIComponentListenerOnWorkDone, _err)
 	}

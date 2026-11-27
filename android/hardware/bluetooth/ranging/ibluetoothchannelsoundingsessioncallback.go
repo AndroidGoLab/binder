@@ -79,7 +79,7 @@ func (p *BluetoothChannelSoundingSessionCallbackProxy) OnOpened(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothChannelSoundingSessionCallback, MethodIBluetoothChannelSoundingSessionCallbackOnOpened, TransactionIBluetoothChannelSoundingSessionCallbackOnOpened)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothChannelSoundingSessionCallback, MethodIBluetoothChannelSoundingSessionCallbackOnOpened, TransactionIBluetoothChannelSoundingSessionCallbackOnOpened)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothChannelSoundingSessionCallback, MethodIBluetoothChannelSoundingSessionCallbackOnOpened, _err)
 	}
@@ -134,7 +134,7 @@ func (p *BluetoothChannelSoundingSessionCallbackProxy) OnOpenFailed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothChannelSoundingSessionCallback, MethodIBluetoothChannelSoundingSessionCallbackOnOpenFailed, TransactionIBluetoothChannelSoundingSessionCallbackOnOpenFailed)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothChannelSoundingSessionCallback, MethodIBluetoothChannelSoundingSessionCallbackOnOpenFailed, TransactionIBluetoothChannelSoundingSessionCallbackOnOpenFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothChannelSoundingSessionCallback, MethodIBluetoothChannelSoundingSessionCallbackOnOpenFailed, _err)
 	}
@@ -195,7 +195,7 @@ func (p *BluetoothChannelSoundingSessionCallbackProxy) OnResult(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothChannelSoundingSessionCallback, MethodIBluetoothChannelSoundingSessionCallbackOnResult, TransactionIBluetoothChannelSoundingSessionCallbackOnResult)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothChannelSoundingSessionCallback, MethodIBluetoothChannelSoundingSessionCallbackOnResult, TransactionIBluetoothChannelSoundingSessionCallbackOnResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothChannelSoundingSessionCallback, MethodIBluetoothChannelSoundingSessionCallbackOnResult, _err)
 	}
@@ -250,7 +250,7 @@ func (p *BluetoothChannelSoundingSessionCallbackProxy) OnClose(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothChannelSoundingSessionCallback, MethodIBluetoothChannelSoundingSessionCallbackOnClose, TransactionIBluetoothChannelSoundingSessionCallbackOnClose)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothChannelSoundingSessionCallback, MethodIBluetoothChannelSoundingSessionCallbackOnClose, TransactionIBluetoothChannelSoundingSessionCallbackOnClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothChannelSoundingSessionCallback, MethodIBluetoothChannelSoundingSessionCallbackOnClose, _err)
 	}
@@ -305,7 +305,7 @@ func (p *BluetoothChannelSoundingSessionCallbackProxy) OnCloseFailed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothChannelSoundingSessionCallback, MethodIBluetoothChannelSoundingSessionCallbackOnCloseFailed, TransactionIBluetoothChannelSoundingSessionCallbackOnCloseFailed)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothChannelSoundingSessionCallback, MethodIBluetoothChannelSoundingSessionCallbackOnCloseFailed, TransactionIBluetoothChannelSoundingSessionCallbackOnCloseFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothChannelSoundingSessionCallback, MethodIBluetoothChannelSoundingSessionCallbackOnCloseFailed, _err)
 	}

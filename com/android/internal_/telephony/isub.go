@@ -251,7 +251,7 @@ func (p *SubProxy) GetAllSubInfoList(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubGetAllSubInfoList, TransactionISubGetAllSubInfoList)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubGetAllSubInfoList)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubGetAllSubInfoList, _err)
 	}
@@ -347,7 +347,7 @@ func (p *SubProxy) GetActiveSubscriptionInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubGetActiveSubscriptionInfo, TransactionISubGetActiveSubscriptionInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubGetActiveSubscriptionInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubGetActiveSubscriptionInfo, _err)
 	}
@@ -430,7 +430,7 @@ func (p *SubProxy) GetActiveSubscriptionInfoForIccId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubGetActiveSubscriptionInfoForIccId, TransactionISubGetActiveSubscriptionInfoForIccId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubGetActiveSubscriptionInfoForIccId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubGetActiveSubscriptionInfoForIccId, _err)
 	}
@@ -513,7 +513,7 @@ func (p *SubProxy) GetActiveSubscriptionInfoForSimSlotIndex(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubGetActiveSubscriptionInfoForSimSlotIndex, TransactionISubGetActiveSubscriptionInfoForSimSlotIndex)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubGetActiveSubscriptionInfoForSimSlotIndex)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubGetActiveSubscriptionInfoForSimSlotIndex, _err)
 	}
@@ -596,7 +596,7 @@ func (p *SubProxy) GetActiveSubscriptionInfoList(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubGetActiveSubscriptionInfoList, TransactionISubGetActiveSubscriptionInfoList)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubGetActiveSubscriptionInfoList)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubGetActiveSubscriptionInfoList, _err)
 	}
@@ -688,7 +688,7 @@ func (p *SubProxy) GetActiveSubInfoCount(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubGetActiveSubInfoCount, TransactionISubGetActiveSubInfoCount)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubGetActiveSubInfoCount)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubGetActiveSubInfoCount, _err)
 	}
@@ -732,7 +732,7 @@ func (p *SubProxy) GetActiveSubInfoCountMax(
 	}()
 	_data.WriteInterfaceToken(DescriptorISub)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubGetActiveSubInfoCountMax, TransactionISubGetActiveSubInfoCountMax)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubGetActiveSubInfoCountMax)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubGetActiveSubInfoCountMax, _err)
 	}
@@ -800,7 +800,7 @@ func (p *SubProxy) GetAvailableSubscriptionInfoList(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubGetAvailableSubscriptionInfoList, TransactionISubGetAvailableSubscriptionInfoList)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubGetAvailableSubscriptionInfoList)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubGetAvailableSubscriptionInfoList, _err)
 	}
@@ -887,7 +887,7 @@ func (p *SubProxy) GetAccessibleSubscriptionInfoList(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubGetAccessibleSubscriptionInfoList, TransactionISubGetAccessibleSubscriptionInfoList)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubGetAccessibleSubscriptionInfoList)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubGetAccessibleSubscriptionInfoList, _err)
 	}
@@ -970,7 +970,7 @@ func (p *SubProxy) RequestEmbeddedSubscriptionInfoListRefresh(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubRequestEmbeddedSubscriptionInfoListRefresh, TransactionISubRequestEmbeddedSubscriptionInfoListRefresh)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubRequestEmbeddedSubscriptionInfoListRefresh)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubRequestEmbeddedSubscriptionInfoListRefresh, _err)
 	}
@@ -1029,7 +1029,7 @@ func (p *SubProxy) AddSubInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubAddSubInfo, TransactionISubAddSubInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubAddSubInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubAddSubInfo, _err)
 	}
@@ -1094,7 +1094,7 @@ func (p *SubProxy) RemoveSubInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubRemoveSubInfo, TransactionISubRemoveSubInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubRemoveSubInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubRemoveSubInfo, _err)
 	}
@@ -1159,7 +1159,7 @@ func (p *SubProxy) SetIconTint(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubSetIconTint, TransactionISubSetIconTint)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubSetIconTint)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubSetIconTint, _err)
 	}
@@ -1229,7 +1229,7 @@ func (p *SubProxy) SetDisplayNameUsingSrc(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubSetDisplayNameUsingSrc, TransactionISubSetDisplayNameUsingSrc)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubSetDisplayNameUsingSrc)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubSetDisplayNameUsingSrc, _err)
 	}
@@ -1294,7 +1294,7 @@ func (p *SubProxy) SetDisplayNumber(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubSetDisplayNumber, TransactionISubSetDisplayNumber)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubSetDisplayNumber)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubSetDisplayNumber, _err)
 	}
@@ -1359,7 +1359,7 @@ func (p *SubProxy) SetDataRoaming(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubSetDataRoaming, TransactionISubSetDataRoaming)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubSetDataRoaming)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubSetDataRoaming, _err)
 	}
@@ -1429,7 +1429,7 @@ func (p *SubProxy) SetOpportunistic(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubSetOpportunistic, TransactionISubSetOpportunistic)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubSetOpportunistic)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubSetOpportunistic, _err)
 	}
@@ -1480,7 +1480,9 @@ func (p *SubProxy) CreateSubscriptionGroup(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if subIdList == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(subIdList)))
 			for _, _item := range subIdList {
 				_data.WriteInt32(_item)
@@ -1492,7 +1494,9 @@ func (p *SubProxy) CreateSubscriptionGroup(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if subIdList == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(subIdList)))
 					for _, _item := range subIdList {
 						_data.WriteInt32(_item)
@@ -1504,7 +1508,7 @@ func (p *SubProxy) CreateSubscriptionGroup(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubCreateSubscriptionGroup, TransactionISubCreateSubscriptionGroup)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubCreateSubscriptionGroup)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubCreateSubscriptionGroup, _err)
 	}
@@ -1587,7 +1591,7 @@ func (p *SubProxy) SetPreferredDataSubscriptionId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubSetPreferredDataSubscriptionId, TransactionISubSetPreferredDataSubscriptionId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubSetPreferredDataSubscriptionId)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubSetPreferredDataSubscriptionId, _err)
 	}
@@ -1631,7 +1635,7 @@ func (p *SubProxy) GetPreferredDataSubscriptionId(
 	}()
 	_data.WriteInterfaceToken(DescriptorISub)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubGetPreferredDataSubscriptionId, TransactionISubGetPreferredDataSubscriptionId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubGetPreferredDataSubscriptionId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubGetPreferredDataSubscriptionId, _err)
 	}
@@ -1699,7 +1703,7 @@ func (p *SubProxy) GetOpportunisticSubscriptions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubGetOpportunisticSubscriptions, TransactionISubGetOpportunisticSubscriptions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubGetOpportunisticSubscriptions)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubGetOpportunisticSubscriptions, _err)
 	}
@@ -1775,7 +1779,9 @@ func (p *SubProxy) RemoveSubscriptionsFromGroup(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if subIdList == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(subIdList)))
 			for _, _item := range subIdList {
 				_data.WriteInt32(_item)
@@ -1791,7 +1797,9 @@ func (p *SubProxy) RemoveSubscriptionsFromGroup(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if subIdList == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(subIdList)))
 					for _, _item := range subIdList {
 						_data.WriteInt32(_item)
@@ -1808,7 +1816,7 @@ func (p *SubProxy) RemoveSubscriptionsFromGroup(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubRemoveSubscriptionsFromGroup, TransactionISubRemoveSubscriptionsFromGroup)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubRemoveSubscriptionsFromGroup)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubRemoveSubscriptionsFromGroup, _err)
 	}
@@ -1856,7 +1864,9 @@ func (p *SubProxy) AddSubscriptionsIntoGroup(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if subIdList == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(subIdList)))
 			for _, _item := range subIdList {
 				_data.WriteInt32(_item)
@@ -1872,7 +1882,9 @@ func (p *SubProxy) AddSubscriptionsIntoGroup(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if subIdList == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(subIdList)))
 					for _, _item := range subIdList {
 						_data.WriteInt32(_item)
@@ -1889,7 +1901,7 @@ func (p *SubProxy) AddSubscriptionsIntoGroup(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubAddSubscriptionsIntoGroup, TransactionISubAddSubscriptionsIntoGroup)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubAddSubscriptionsIntoGroup)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubAddSubscriptionsIntoGroup, _err)
 	}
@@ -1963,7 +1975,7 @@ func (p *SubProxy) GetSubscriptionsInGroup(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubGetSubscriptionsInGroup, TransactionISubGetSubscriptionsInGroup)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubGetSubscriptionsInGroup)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubGetSubscriptionsInGroup, _err)
 	}
@@ -2046,7 +2058,7 @@ func (p *SubProxy) GetSlotIndex(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubGetSlotIndex, TransactionISubGetSlotIndex)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubGetSlotIndex)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubGetSlotIndex, _err)
 	}
@@ -2106,7 +2118,7 @@ func (p *SubProxy) GetSubId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubGetSubId, TransactionISubGetSubId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubGetSubId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubGetSubId, _err)
 	}
@@ -2150,7 +2162,7 @@ func (p *SubProxy) GetDefaultSubId(
 	}()
 	_data.WriteInterfaceToken(DescriptorISub)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubGetDefaultSubId, TransactionISubGetDefaultSubId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubGetDefaultSubId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubGetDefaultSubId, _err)
 	}
@@ -2210,7 +2222,7 @@ func (p *SubProxy) GetDefaultSubIdAsUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubGetDefaultSubIdAsUser, TransactionISubGetDefaultSubIdAsUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubGetDefaultSubIdAsUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubGetDefaultSubIdAsUser, _err)
 	}
@@ -2270,7 +2282,7 @@ func (p *SubProxy) GetPhoneId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubGetPhoneId, TransactionISubGetPhoneId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubGetPhoneId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubGetPhoneId, _err)
 	}
@@ -2314,7 +2326,7 @@ func (p *SubProxy) GetDefaultDataSubId(
 	}()
 	_data.WriteInterfaceToken(DescriptorISub)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubGetDefaultDataSubId, TransactionISubGetDefaultDataSubId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubGetDefaultDataSubId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubGetDefaultDataSubId, _err)
 	}
@@ -2374,7 +2386,7 @@ func (p *SubProxy) SetDefaultDataSubId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubSetDefaultDataSubId, TransactionISubSetDefaultDataSubId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubSetDefaultDataSubId)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubSetDefaultDataSubId, _err)
 	}
@@ -2413,7 +2425,7 @@ func (p *SubProxy) GetDefaultVoiceSubId(
 	}()
 	_data.WriteInterfaceToken(DescriptorISub)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubGetDefaultVoiceSubId, TransactionISubGetDefaultVoiceSubId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubGetDefaultVoiceSubId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubGetDefaultVoiceSubId, _err)
 	}
@@ -2473,7 +2485,7 @@ func (p *SubProxy) GetDefaultVoiceSubIdAsUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubGetDefaultVoiceSubIdAsUser, TransactionISubGetDefaultVoiceSubIdAsUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubGetDefaultVoiceSubIdAsUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubGetDefaultVoiceSubIdAsUser, _err)
 	}
@@ -2533,7 +2545,7 @@ func (p *SubProxy) SetDefaultVoiceSubId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubSetDefaultVoiceSubId, TransactionISubSetDefaultVoiceSubId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubSetDefaultVoiceSubId)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubSetDefaultVoiceSubId, _err)
 	}
@@ -2572,7 +2584,7 @@ func (p *SubProxy) GetDefaultSmsSubId(
 	}()
 	_data.WriteInterfaceToken(DescriptorISub)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubGetDefaultSmsSubId, TransactionISubGetDefaultSmsSubId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubGetDefaultSmsSubId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubGetDefaultSmsSubId, _err)
 	}
@@ -2632,7 +2644,7 @@ func (p *SubProxy) GetDefaultSmsSubIdAsUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubGetDefaultSmsSubIdAsUser, TransactionISubGetDefaultSmsSubIdAsUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubGetDefaultSmsSubIdAsUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubGetDefaultSmsSubIdAsUser, _err)
 	}
@@ -2692,7 +2704,7 @@ func (p *SubProxy) SetDefaultSmsSubId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubSetDefaultSmsSubId, TransactionISubSetDefaultSmsSubId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubSetDefaultSmsSubId)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubSetDefaultSmsSubId, _err)
 	}
@@ -2747,7 +2759,7 @@ func (p *SubProxy) GetActiveSubIdList(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubGetActiveSubIdList, TransactionISubGetActiveSubIdList)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubGetActiveSubIdList)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubGetActiveSubIdList, _err)
 	}
@@ -2830,7 +2842,7 @@ func (p *SubProxy) SetSubscriptionProperty(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubSetSubscriptionProperty, TransactionISubSetSubscriptionProperty)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubSetSubscriptionProperty)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubSetSubscriptionProperty, _err)
 	}
@@ -2899,7 +2911,7 @@ func (p *SubProxy) GetSubscriptionProperty(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubGetSubscriptionProperty, TransactionISubGetSubscriptionProperty)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubGetSubscriptionProperty)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubGetSubscriptionProperty, _err)
 	}
@@ -2959,7 +2971,7 @@ func (p *SubProxy) IsSubscriptionEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubIsSubscriptionEnabled, TransactionISubIsSubscriptionEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubIsSubscriptionEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubIsSubscriptionEnabled, _err)
 	}
@@ -3019,7 +3031,7 @@ func (p *SubProxy) GetEnabledSubscriptionId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubGetEnabledSubscriptionId, TransactionISubGetEnabledSubscriptionId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubGetEnabledSubscriptionId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubGetEnabledSubscriptionId, _err)
 	}
@@ -3088,7 +3100,7 @@ func (p *SubProxy) IsActiveSubId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubIsActiveSubId, TransactionISubIsActiveSubId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubIsActiveSubId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubIsActiveSubId, _err)
 	}
@@ -3132,7 +3144,7 @@ func (p *SubProxy) GetActiveDataSubscriptionId(
 	}()
 	_data.WriteInterfaceToken(DescriptorISub)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubGetActiveDataSubscriptionId, TransactionISubGetActiveDataSubscriptionId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubGetActiveDataSubscriptionId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubGetActiveDataSubscriptionId, _err)
 	}
@@ -3176,7 +3188,7 @@ func (p *SubProxy) CanDisablePhysicalSubscription(
 	}()
 	_data.WriteInterfaceToken(DescriptorISub)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubCanDisablePhysicalSubscription, TransactionISubCanDisablePhysicalSubscription)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubCanDisablePhysicalSubscription)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubCanDisablePhysicalSubscription, _err)
 	}
@@ -3241,7 +3253,7 @@ func (p *SubProxy) SetUiccApplicationsEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubSetUiccApplicationsEnabled, TransactionISubSetUiccApplicationsEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubSetUiccApplicationsEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubSetUiccApplicationsEnabled, _err)
 	}
@@ -3301,7 +3313,7 @@ func (p *SubProxy) SetDeviceToDeviceStatusSharing(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubSetDeviceToDeviceStatusSharing, TransactionISubSetDeviceToDeviceStatusSharing)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubSetDeviceToDeviceStatusSharing)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubSetDeviceToDeviceStatusSharing, _err)
 	}
@@ -3366,7 +3378,7 @@ func (p *SubProxy) SetDeviceToDeviceStatusSharingContacts(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubSetDeviceToDeviceStatusSharingContacts, TransactionISubSetDeviceToDeviceStatusSharingContacts)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubSetDeviceToDeviceStatusSharingContacts)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubSetDeviceToDeviceStatusSharingContacts, _err)
 	}
@@ -3440,7 +3452,7 @@ func (p *SubProxy) GetPhoneNumber(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubGetPhoneNumber, TransactionISubGetPhoneNumber)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubGetPhoneNumber)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubGetPhoneNumber, _err)
 	}
@@ -3509,7 +3521,7 @@ func (p *SubProxy) GetPhoneNumberFromFirstAvailableSource(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubGetPhoneNumberFromFirstAvailableSource, TransactionISubGetPhoneNumberFromFirstAvailableSource)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubGetPhoneNumberFromFirstAvailableSource)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubGetPhoneNumberFromFirstAvailableSource, _err)
 	}
@@ -3588,7 +3600,7 @@ func (p *SubProxy) SetPhoneNumber(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubSetPhoneNumber, TransactionISubSetPhoneNumber)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubSetPhoneNumber)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubSetPhoneNumber, _err)
 	}
@@ -3653,7 +3665,7 @@ func (p *SubProxy) SetUsageSetting(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubSetUsageSetting, TransactionISubSetUsageSetting)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubSetUsageSetting)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubSetUsageSetting, _err)
 	}
@@ -3724,7 +3736,7 @@ func (p *SubProxy) SetSubscriptionUserHandle(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubSetSubscriptionUserHandle, TransactionISubSetSubscriptionUserHandle)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubSetSubscriptionUserHandle)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubSetSubscriptionUserHandle, _err)
 	}
@@ -3784,7 +3796,7 @@ func (p *SubProxy) GetSubscriptionUserHandle(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubGetSubscriptionUserHandle, TransactionISubGetSubscriptionUserHandle)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubGetSubscriptionUserHandle)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubGetSubscriptionUserHandle, _err)
 	}
@@ -3849,7 +3861,7 @@ func (p *SubProxy) IsSubscriptionAssociatedWithCallingUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubIsSubscriptionAssociatedWithCallingUser, TransactionISubIsSubscriptionAssociatedWithCallingUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubIsSubscriptionAssociatedWithCallingUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubIsSubscriptionAssociatedWithCallingUser, _err)
 	}
@@ -3920,7 +3932,7 @@ func (p *SubProxy) IsSubscriptionAssociatedWithUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubIsSubscriptionAssociatedWithUser, TransactionISubIsSubscriptionAssociatedWithUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubIsSubscriptionAssociatedWithUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubIsSubscriptionAssociatedWithUser, _err)
 	}
@@ -3990,7 +4002,7 @@ func (p *SubProxy) GetSubscriptionInfoListAssociatedWithUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubGetSubscriptionInfoListAssociatedWithUser, TransactionISubGetSubscriptionInfoListAssociatedWithUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubGetSubscriptionInfoListAssociatedWithUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubGetSubscriptionInfoListAssociatedWithUser, _err)
 	}
@@ -4062,26 +4074,18 @@ func (p *SubProxy) RestoreAllSimSpecificSettingsFromBackup(
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if data == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(data)
-		}
+		_data.WriteByteArray(data)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if data == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(data)
-				}
+				_data.WriteByteArray(data)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubRestoreAllSimSpecificSettingsFromBackup, TransactionISubRestoreAllSimSpecificSettingsFromBackup)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubRestoreAllSimSpecificSettingsFromBackup)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubRestoreAllSimSpecificSettingsFromBackup, _err)
 	}
@@ -4141,7 +4145,7 @@ func (p *SubProxy) SetTransferStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISub, MethodISubSetTransferStatus, TransactionISubSetTransferStatus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISub, MethodISubSetTransferStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISub, MethodISubSetTransferStatus, _err)
 	}

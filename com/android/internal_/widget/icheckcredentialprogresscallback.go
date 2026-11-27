@@ -51,7 +51,7 @@ func (p *CheckCredentialProgressCallbackProxy) OnCredentialVerified(
 	}()
 	_data.WriteInterfaceToken(DescriptorICheckCredentialProgressCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICheckCredentialProgressCallback, MethodICheckCredentialProgressCallbackOnCredentialVerified, TransactionICheckCredentialProgressCallbackOnCredentialVerified)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICheckCredentialProgressCallback, MethodICheckCredentialProgressCallbackOnCredentialVerified)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICheckCredentialProgressCallback, MethodICheckCredentialProgressCallbackOnCredentialVerified, _err)
 	}

@@ -87,7 +87,7 @@ func (p *CallScreeningServiceProxy) ScreenCall(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallScreeningService, MethodICallScreeningServiceScreenCall, TransactionICallScreeningServiceScreenCall)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallScreeningService, MethodICallScreeningServiceScreenCall)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallScreeningService, MethodICallScreeningServiceScreenCall, _err)
 	}

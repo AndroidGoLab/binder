@@ -114,7 +114,7 @@ func (p *DataLoaderProxy) Create(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataLoader, MethodIDataLoaderCreate, TransactionIDataLoaderCreate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataLoader, MethodIDataLoaderCreate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataLoader, MethodIDataLoaderCreate, _err)
 	}
@@ -158,7 +158,7 @@ func (p *DataLoaderProxy) Start(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataLoader, MethodIDataLoaderStart, TransactionIDataLoaderStart)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataLoader, MethodIDataLoaderStart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataLoader, MethodIDataLoaderStart, _err)
 	}
@@ -202,7 +202,7 @@ func (p *DataLoaderProxy) Stop(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataLoader, MethodIDataLoaderStop, TransactionIDataLoaderStop)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataLoader, MethodIDataLoaderStop)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataLoader, MethodIDataLoaderStop, _err)
 	}
@@ -246,7 +246,7 @@ func (p *DataLoaderProxy) Destroy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataLoader, MethodIDataLoaderDestroy, TransactionIDataLoaderDestroy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataLoader, MethodIDataLoaderDestroy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataLoader, MethodIDataLoaderDestroy, _err)
 	}
@@ -284,7 +284,9 @@ func (p *DataLoaderProxy) PrepareImage(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(id)
-		{
+		if addedFiles == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(addedFiles)))
 			for _, _item := range addedFiles {
 				_data.WriteInt32(1)
@@ -293,7 +295,9 @@ func (p *DataLoaderProxy) PrepareImage(
 				}
 			}
 		}
-		{
+		if removedFiles == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(removedFiles)))
 			for _, _item := range removedFiles {
 				_data.WriteString16(_item)
@@ -306,7 +310,9 @@ func (p *DataLoaderProxy) PrepareImage(
 			case 0:
 				_data.WriteInt32(id)
 			case 1:
-				{
+				if addedFiles == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(addedFiles)))
 					for _, _item := range addedFiles {
 						_data.WriteInt32(1)
@@ -316,7 +322,9 @@ func (p *DataLoaderProxy) PrepareImage(
 					}
 				}
 			case 2:
-				{
+				if removedFiles == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(removedFiles)))
 					for _, _item := range removedFiles {
 						_data.WriteString16(_item)
@@ -326,7 +334,7 @@ func (p *DataLoaderProxy) PrepareImage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataLoader, MethodIDataLoaderPrepareImage, TransactionIDataLoaderPrepareImage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataLoader, MethodIDataLoaderPrepareImage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataLoader, MethodIDataLoaderPrepareImage, _err)
 	}

@@ -78,7 +78,7 @@ func (p *FieldClassificationServiceProxy) OnConnected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFieldClassificationService, MethodIFieldClassificationServiceOnConnected, TransactionIFieldClassificationServiceOnConnected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFieldClassificationService, MethodIFieldClassificationServiceOnConnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFieldClassificationService, MethodIFieldClassificationServiceOnConnected, _err)
 	}
@@ -106,7 +106,7 @@ func (p *FieldClassificationServiceProxy) OnDisconnected(
 	}()
 	_data.WriteInterfaceToken(DescriptorIFieldClassificationService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFieldClassificationService, MethodIFieldClassificationServiceOnDisconnected, TransactionIFieldClassificationServiceOnDisconnected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFieldClassificationService, MethodIFieldClassificationServiceOnDisconnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFieldClassificationService, MethodIFieldClassificationServiceOnDisconnected, _err)
 	}
@@ -169,7 +169,7 @@ func (p *FieldClassificationServiceProxy) OnFieldClassificationRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFieldClassificationService, MethodIFieldClassificationServiceOnFieldClassificationRequest, TransactionIFieldClassificationServiceOnFieldClassificationRequest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFieldClassificationService, MethodIFieldClassificationServiceOnFieldClassificationRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFieldClassificationService, MethodIFieldClassificationServiceOnFieldClassificationRequest, _err)
 	}

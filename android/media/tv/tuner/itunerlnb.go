@@ -91,7 +91,7 @@ func (p *TunerLnbProxy) SetCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerLnb, MethodITunerLnbSetCallback, TransactionITunerLnbSetCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerLnb, MethodITunerLnbSetCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerLnb, MethodITunerLnbSetCallback, _err)
 	}
@@ -151,7 +151,7 @@ func (p *TunerLnbProxy) SetVoltage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerLnb, MethodITunerLnbSetVoltage, TransactionITunerLnbSetVoltage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerLnb, MethodITunerLnbSetVoltage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerLnb, MethodITunerLnbSetVoltage, _err)
 	}
@@ -206,7 +206,7 @@ func (p *TunerLnbProxy) SetTone(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerLnb, MethodITunerLnbSetTone, TransactionITunerLnbSetTone)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerLnb, MethodITunerLnbSetTone)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerLnb, MethodITunerLnbSetTone, _err)
 	}
@@ -261,7 +261,7 @@ func (p *TunerLnbProxy) SetSatellitePosition(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerLnb, MethodITunerLnbSetSatellitePosition, TransactionITunerLnbSetSatellitePosition)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerLnb, MethodITunerLnbSetSatellitePosition)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerLnb, MethodITunerLnbSetSatellitePosition, _err)
 	}
@@ -305,26 +305,18 @@ func (p *TunerLnbProxy) SendDiseqcMessage(
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if diseqcMessage == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(diseqcMessage)
-		}
+		_data.WriteByteArray(diseqcMessage)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if diseqcMessage == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(diseqcMessage)
-				}
+				_data.WriteByteArray(diseqcMessage)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerLnb, MethodITunerLnbSendDiseqcMessage, TransactionITunerLnbSendDiseqcMessage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerLnb, MethodITunerLnbSendDiseqcMessage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerLnb, MethodITunerLnbSendDiseqcMessage, _err)
 	}
@@ -363,7 +355,7 @@ func (p *TunerLnbProxy) Close(
 	}()
 	_data.WriteInterfaceToken(DescriptorITunerLnb)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerLnb, MethodITunerLnbClose, TransactionITunerLnbClose)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerLnb, MethodITunerLnbClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerLnb, MethodITunerLnbClose, _err)
 	}

@@ -39,9 +39,7 @@ func (s *SignalThresholdInfo) MarshalParcel(
 	p.WriteInt32(s.SignalMeasurement)
 	p.WriteInt32(s.HysteresisMs)
 	p.WriteInt32(s.HysteresisDb)
-	if s.Thresholds == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Thresholds)))
 		for _, _item := range s.Thresholds {
 			p.WriteInt32(_item)

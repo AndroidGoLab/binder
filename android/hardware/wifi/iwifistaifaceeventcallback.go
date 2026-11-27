@@ -113,7 +113,7 @@ func (p *WifiStaIfaceEventCallbackProxy) OnBackgroundFullScanResult(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiStaIfaceEventCallback, MethodIWifiStaIfaceEventCallbackOnBackgroundFullScanResult, TransactionIWifiStaIfaceEventCallbackOnBackgroundFullScanResult)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiStaIfaceEventCallback, MethodIWifiStaIfaceEventCallbackOnBackgroundFullScanResult, TransactionIWifiStaIfaceEventCallbackOnBackgroundFullScanResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiStaIfaceEventCallback, MethodIWifiStaIfaceEventCallbackOnBackgroundFullScanResult, _err)
 	}
@@ -157,7 +157,7 @@ func (p *WifiStaIfaceEventCallbackProxy) OnBackgroundScanFailure(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiStaIfaceEventCallback, MethodIWifiStaIfaceEventCallbackOnBackgroundScanFailure, TransactionIWifiStaIfaceEventCallbackOnBackgroundScanFailure)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiStaIfaceEventCallback, MethodIWifiStaIfaceEventCallbackOnBackgroundScanFailure, TransactionIWifiStaIfaceEventCallbackOnBackgroundScanFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiStaIfaceEventCallback, MethodIWifiStaIfaceEventCallbackOnBackgroundScanFailure, _err)
 	}
@@ -222,7 +222,7 @@ func (p *WifiStaIfaceEventCallbackProxy) OnBackgroundScanResults(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiStaIfaceEventCallback, MethodIWifiStaIfaceEventCallbackOnBackgroundScanResults, TransactionIWifiStaIfaceEventCallbackOnBackgroundScanResults)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiStaIfaceEventCallback, MethodIWifiStaIfaceEventCallbackOnBackgroundScanResults, TransactionIWifiStaIfaceEventCallbackOnBackgroundScanResults)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiStaIfaceEventCallback, MethodIWifiStaIfaceEventCallbackOnBackgroundScanResults, _err)
 	}
@@ -284,7 +284,7 @@ func (p *WifiStaIfaceEventCallbackProxy) OnRssiThresholdBreached(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiStaIfaceEventCallback, MethodIWifiStaIfaceEventCallbackOnRssiThresholdBreached, TransactionIWifiStaIfaceEventCallbackOnRssiThresholdBreached)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiStaIfaceEventCallback, MethodIWifiStaIfaceEventCallbackOnRssiThresholdBreached, TransactionIWifiStaIfaceEventCallbackOnRssiThresholdBreached)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiStaIfaceEventCallback, MethodIWifiStaIfaceEventCallbackOnRssiThresholdBreached, _err)
 	}
@@ -333,7 +333,7 @@ func (p *WifiStaIfaceEventCallbackProxy) OnTwtFailure(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiStaIfaceEventCallback, MethodIWifiStaIfaceEventCallbackOnTwtFailure, TransactionIWifiStaIfaceEventCallbackOnTwtFailure)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiStaIfaceEventCallback, MethodIWifiStaIfaceEventCallbackOnTwtFailure, TransactionIWifiStaIfaceEventCallbackOnTwtFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiStaIfaceEventCallback, MethodIWifiStaIfaceEventCallbackOnTwtFailure, _err)
 	}
@@ -388,7 +388,7 @@ func (p *WifiStaIfaceEventCallbackProxy) OnTwtSessionCreate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiStaIfaceEventCallback, MethodIWifiStaIfaceEventCallbackOnTwtSessionCreate, TransactionIWifiStaIfaceEventCallbackOnTwtSessionCreate)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiStaIfaceEventCallback, MethodIWifiStaIfaceEventCallbackOnTwtSessionCreate, TransactionIWifiStaIfaceEventCallbackOnTwtSessionCreate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiStaIfaceEventCallback, MethodIWifiStaIfaceEventCallbackOnTwtSessionCreate, _err)
 	}
@@ -443,7 +443,7 @@ func (p *WifiStaIfaceEventCallbackProxy) OnTwtSessionUpdate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiStaIfaceEventCallback, MethodIWifiStaIfaceEventCallbackOnTwtSessionUpdate, TransactionIWifiStaIfaceEventCallbackOnTwtSessionUpdate)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiStaIfaceEventCallback, MethodIWifiStaIfaceEventCallbackOnTwtSessionUpdate, TransactionIWifiStaIfaceEventCallbackOnTwtSessionUpdate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiStaIfaceEventCallback, MethodIWifiStaIfaceEventCallbackOnTwtSessionUpdate, _err)
 	}
@@ -497,7 +497,7 @@ func (p *WifiStaIfaceEventCallbackProxy) OnTwtSessionTeardown(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiStaIfaceEventCallback, MethodIWifiStaIfaceEventCallbackOnTwtSessionTeardown, TransactionIWifiStaIfaceEventCallbackOnTwtSessionTeardown)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiStaIfaceEventCallback, MethodIWifiStaIfaceEventCallbackOnTwtSessionTeardown, TransactionIWifiStaIfaceEventCallbackOnTwtSessionTeardown)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiStaIfaceEventCallback, MethodIWifiStaIfaceEventCallbackOnTwtSessionTeardown, _err)
 	}
@@ -557,7 +557,7 @@ func (p *WifiStaIfaceEventCallbackProxy) OnTwtSessionStats(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiStaIfaceEventCallback, MethodIWifiStaIfaceEventCallbackOnTwtSessionStats, TransactionIWifiStaIfaceEventCallbackOnTwtSessionStats)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiStaIfaceEventCallback, MethodIWifiStaIfaceEventCallbackOnTwtSessionStats, TransactionIWifiStaIfaceEventCallbackOnTwtSessionStats)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiStaIfaceEventCallback, MethodIWifiStaIfaceEventCallbackOnTwtSessionStats, _err)
 	}
@@ -606,7 +606,7 @@ func (p *WifiStaIfaceEventCallbackProxy) OnTwtSessionSuspend(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiStaIfaceEventCallback, MethodIWifiStaIfaceEventCallbackOnTwtSessionSuspend, TransactionIWifiStaIfaceEventCallbackOnTwtSessionSuspend)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiStaIfaceEventCallback, MethodIWifiStaIfaceEventCallbackOnTwtSessionSuspend, TransactionIWifiStaIfaceEventCallbackOnTwtSessionSuspend)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiStaIfaceEventCallback, MethodIWifiStaIfaceEventCallbackOnTwtSessionSuspend, _err)
 	}
@@ -655,7 +655,7 @@ func (p *WifiStaIfaceEventCallbackProxy) OnTwtSessionResume(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiStaIfaceEventCallback, MethodIWifiStaIfaceEventCallbackOnTwtSessionResume, TransactionIWifiStaIfaceEventCallbackOnTwtSessionResume)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiStaIfaceEventCallback, MethodIWifiStaIfaceEventCallbackOnTwtSessionResume, TransactionIWifiStaIfaceEventCallbackOnTwtSessionResume)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiStaIfaceEventCallback, MethodIWifiStaIfaceEventCallbackOnTwtSessionResume, _err)
 	}

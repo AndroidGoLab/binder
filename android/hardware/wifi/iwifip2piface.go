@@ -51,7 +51,7 @@ func (p *WifiP2pIfaceProxy) GetName(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiP2pIface)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiP2pIface, MethodIWifiP2pIfaceGetName, TransactionIWifiP2pIfaceGetName)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiP2pIface, MethodIWifiP2pIfaceGetName, TransactionIWifiP2pIfaceGetName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiP2pIface, MethodIWifiP2pIfaceGetName, _err)
 	}

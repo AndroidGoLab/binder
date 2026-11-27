@@ -20,9 +20,7 @@ func (s *AudioHalVolumeCurve) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WritePaddedByte(byte(s.DeviceCategory))
-	if s.CurvePoints == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.CurvePoints)))
 		for _, _item := range s.CurvePoints {
 			p.WriteInt32(1)

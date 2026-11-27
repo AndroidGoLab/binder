@@ -24,9 +24,7 @@ func (s *SurroundSoundConfigSurroundFormatFamily) MarshalParcel(
 	if _err := s.PrimaryFormat.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	if s.SubFormats == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.SubFormats)))
 		for _, _item := range s.SubFormats {
 			p.WriteInt32(1)

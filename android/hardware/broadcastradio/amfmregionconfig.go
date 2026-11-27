@@ -27,9 +27,7 @@ func (s *AmFmRegionConfig) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.Ranges == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Ranges)))
 		for _, _item := range s.Ranges {
 			p.WriteInt32(1)

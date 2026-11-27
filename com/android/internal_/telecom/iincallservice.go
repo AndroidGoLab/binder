@@ -125,7 +125,7 @@ func (p *InCallServiceProxy) SetInCallAdapter(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInCallService, MethodIInCallServiceSetInCallAdapter, TransactionIInCallServiceSetInCallAdapter)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInCallService, MethodIInCallServiceSetInCallAdapter)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInCallService, MethodIInCallServiceSetInCallAdapter, _err)
 	}
@@ -179,7 +179,7 @@ func (p *InCallServiceProxy) AddCall(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInCallService, MethodIInCallServiceAddCall, TransactionIInCallServiceAddCall)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInCallService, MethodIInCallServiceAddCall)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInCallService, MethodIInCallServiceAddCall, _err)
 	}
@@ -233,7 +233,7 @@ func (p *InCallServiceProxy) UpdateCall(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInCallService, MethodIInCallServiceUpdateCall, TransactionIInCallServiceUpdateCall)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInCallService, MethodIInCallServiceUpdateCall)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInCallService, MethodIInCallServiceUpdateCall, _err)
 	}
@@ -282,7 +282,7 @@ func (p *InCallServiceProxy) SetPostDial(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInCallService, MethodIInCallServiceSetPostDial, TransactionIInCallServiceSetPostDial)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInCallService, MethodIInCallServiceSetPostDial)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInCallService, MethodIInCallServiceSetPostDial, _err)
 	}
@@ -331,7 +331,7 @@ func (p *InCallServiceProxy) SetPostDialWait(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInCallService, MethodIInCallServiceSetPostDialWait, TransactionIInCallServiceSetPostDialWait)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInCallService, MethodIInCallServiceSetPostDialWait)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInCallService, MethodIInCallServiceSetPostDialWait, _err)
 	}
@@ -381,7 +381,7 @@ func (p *InCallServiceProxy) OnCallAudioStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInCallService, MethodIInCallServiceOnCallAudioStateChanged, TransactionIInCallServiceOnCallAudioStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInCallService, MethodIInCallServiceOnCallAudioStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInCallService, MethodIInCallServiceOnCallAudioStateChanged, _err)
 	}
@@ -431,7 +431,7 @@ func (p *InCallServiceProxy) OnCallEndpointChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInCallService, MethodIInCallServiceOnCallEndpointChanged, TransactionIInCallServiceOnCallEndpointChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInCallService, MethodIInCallServiceOnCallEndpointChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInCallService, MethodIInCallServiceOnCallEndpointChanged, _err)
 	}
@@ -464,7 +464,9 @@ func (p *InCallServiceProxy) OnAvailableCallEndpointsChanged(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if availableCallEndpoints == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(availableCallEndpoints)))
 			for _, _item := range availableCallEndpoints {
 				_data.WriteInt32(1)
@@ -478,7 +480,9 @@ func (p *InCallServiceProxy) OnAvailableCallEndpointsChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if availableCallEndpoints == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(availableCallEndpoints)))
 					for _, _item := range availableCallEndpoints {
 						_data.WriteInt32(1)
@@ -491,7 +495,7 @@ func (p *InCallServiceProxy) OnAvailableCallEndpointsChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInCallService, MethodIInCallServiceOnAvailableCallEndpointsChanged, TransactionIInCallServiceOnAvailableCallEndpointsChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInCallService, MethodIInCallServiceOnAvailableCallEndpointsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInCallService, MethodIInCallServiceOnAvailableCallEndpointsChanged, _err)
 	}
@@ -535,7 +539,7 @@ func (p *InCallServiceProxy) OnMuteStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInCallService, MethodIInCallServiceOnMuteStateChanged, TransactionIInCallServiceOnMuteStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInCallService, MethodIInCallServiceOnMuteStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInCallService, MethodIInCallServiceOnMuteStateChanged, _err)
 	}
@@ -579,7 +583,7 @@ func (p *InCallServiceProxy) BringToForeground(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInCallService, MethodIInCallServiceBringToForeground, TransactionIInCallServiceBringToForeground)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInCallService, MethodIInCallServiceBringToForeground)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInCallService, MethodIInCallServiceBringToForeground, _err)
 	}
@@ -623,7 +627,7 @@ func (p *InCallServiceProxy) OnCanAddCallChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInCallService, MethodIInCallServiceOnCanAddCallChanged, TransactionIInCallServiceOnCanAddCallChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInCallService, MethodIInCallServiceOnCanAddCallChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInCallService, MethodIInCallServiceOnCanAddCallChanged, _err)
 	}
@@ -651,7 +655,7 @@ func (p *InCallServiceProxy) SilenceRinger(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInCallService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInCallService, MethodIInCallServiceSilenceRinger, TransactionIInCallServiceSilenceRinger)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInCallService, MethodIInCallServiceSilenceRinger)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInCallService, MethodIInCallServiceSilenceRinger, _err)
 	}
@@ -715,7 +719,7 @@ func (p *InCallServiceProxy) OnConnectionEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInCallService, MethodIInCallServiceOnConnectionEvent, TransactionIInCallServiceOnConnectionEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInCallService, MethodIInCallServiceOnConnectionEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInCallService, MethodIInCallServiceOnConnectionEvent, _err)
 	}
@@ -764,7 +768,7 @@ func (p *InCallServiceProxy) OnRttUpgradeRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInCallService, MethodIInCallServiceOnRttUpgradeRequest, TransactionIInCallServiceOnRttUpgradeRequest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInCallService, MethodIInCallServiceOnRttUpgradeRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInCallService, MethodIInCallServiceOnRttUpgradeRequest, _err)
 	}
@@ -813,7 +817,7 @@ func (p *InCallServiceProxy) OnRttInitiationFailure(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInCallService, MethodIInCallServiceOnRttInitiationFailure, TransactionIInCallServiceOnRttInitiationFailure)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInCallService, MethodIInCallServiceOnRttInitiationFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInCallService, MethodIInCallServiceOnRttInitiationFailure, _err)
 	}
@@ -862,7 +866,7 @@ func (p *InCallServiceProxy) OnHandoverFailed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInCallService, MethodIInCallServiceOnHandoverFailed, TransactionIInCallServiceOnHandoverFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInCallService, MethodIInCallServiceOnHandoverFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInCallService, MethodIInCallServiceOnHandoverFailed, _err)
 	}
@@ -906,7 +910,7 @@ func (p *InCallServiceProxy) OnHandoverComplete(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInCallService, MethodIInCallServiceOnHandoverComplete, TransactionIInCallServiceOnHandoverComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInCallService, MethodIInCallServiceOnHandoverComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInCallService, MethodIInCallServiceOnHandoverComplete, _err)
 	}

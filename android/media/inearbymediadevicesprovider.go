@@ -78,7 +78,7 @@ func (p *NearbyMediaDevicesProviderProxy) RegisterNearbyDevicesCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINearbyMediaDevicesProvider, MethodINearbyMediaDevicesProviderRegisterNearbyDevicesCallback, TransactionINearbyMediaDevicesProviderRegisterNearbyDevicesCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINearbyMediaDevicesProvider, MethodINearbyMediaDevicesProviderRegisterNearbyDevicesCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINearbyMediaDevicesProvider, MethodINearbyMediaDevicesProviderRegisterNearbyDevicesCallback, _err)
 	}
@@ -130,7 +130,7 @@ func (p *NearbyMediaDevicesProviderProxy) UnregisterNearbyDevicesCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINearbyMediaDevicesProvider, MethodINearbyMediaDevicesProviderUnregisterNearbyDevicesCallback, TransactionINearbyMediaDevicesProviderUnregisterNearbyDevicesCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINearbyMediaDevicesProvider, MethodINearbyMediaDevicesProviderUnregisterNearbyDevicesCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINearbyMediaDevicesProvider, MethodINearbyMediaDevicesProviderUnregisterNearbyDevicesCallback, _err)
 	}

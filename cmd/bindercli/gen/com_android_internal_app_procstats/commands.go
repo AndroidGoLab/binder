@@ -64,6 +64,9 @@ func newCmdComAndroidInternalAppProcstatsIProcessStats_GetCurrentStats() *cobra.
 			svcProxy := procstats.NewProcessStatsProxy(svc)
 
 			var flagHistoric []int32
+			if _n, _ := cmd.Flags().GetInt32("historic-length"); _n > 0 {
+				flagHistoric = make([]int32, _n)
+			}
 			result, err := svcProxy.GetCurrentStats(ctx, &flagHistoric)
 			if err != nil {
 				return fmt.Errorf("com.android.internal.app.procstats.IProcessStats.GetCurrentStats: %w", err)
@@ -80,6 +83,7 @@ func newCmdComAndroidInternalAppProcstatsIProcessStats_GetCurrentStats() *cobra.
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("historic-length", 0, "number of historic elements to request (out array)")
 
 	return cmd
 }
@@ -219,6 +223,9 @@ func newCmdComAndroidInternalAppProcstatsIProcessStats_GetCommittedStats() *cobr
 			}
 
 			var flagCommittedStats []int32
+			if _n, _ := cmd.Flags().GetInt32("committed-stats-length"); _n > 0 {
+				flagCommittedStats = make([]int32, _n)
+			}
 			result, err := svcProxy.GetCommittedStats(ctx, flagHighWaterMarkMs, flagSection, flagDoAggregate, &flagCommittedStats)
 			if err != nil {
 				return fmt.Errorf("com.android.internal.app.procstats.IProcessStats.GetCommittedStats: %w", err)
@@ -241,6 +248,7 @@ func newCmdComAndroidInternalAppProcstatsIProcessStats_GetCommittedStats() *cobr
 	_ = cmd.MarkFlagRequired("section")
 	cmd.Flags().Bool("doAggregate", false, "doAggregate (bool)")
 	_ = cmd.MarkFlagRequired("doAggregate")
+	cmd.Flags().Int32("committed-stats-length", 0, "number of committedStats elements to request (out array)")
 
 	return cmd
 }
@@ -287,6 +295,9 @@ func newCmdComAndroidInternalAppProcstatsIProcessStats_GetCommittedStatsMerged()
 			}
 
 			var flagCommittedStats []int32
+			if _n, _ := cmd.Flags().GetInt32("committed-stats-length"); _n > 0 {
+				flagCommittedStats = make([]int32, _n)
+			}
 			var flagMergedStats procstats.ProcessStats
 			result, err := svcProxy.GetCommittedStatsMerged(ctx, flagHighWaterMarkMs, flagSection, flagDoAggregate, &flagCommittedStats, &flagMergedStats)
 			if err != nil {
@@ -311,6 +322,7 @@ func newCmdComAndroidInternalAppProcstatsIProcessStats_GetCommittedStatsMerged()
 	_ = cmd.MarkFlagRequired("section")
 	cmd.Flags().Bool("doAggregate", false, "doAggregate (bool)")
 	_ = cmd.MarkFlagRequired("doAggregate")
+	cmd.Flags().Int32("committed-stats-length", 0, "number of committedStats elements to request (out array)")
 
 	return cmd
 }

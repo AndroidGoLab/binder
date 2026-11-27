@@ -69,7 +69,7 @@ func (p *FullBackupRestoreObserverProxy) OnStartBackup(
 	}()
 	_data.WriteInterfaceToken(DescriptorIFullBackupRestoreObserver)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFullBackupRestoreObserver, MethodIFullBackupRestoreObserverOnStartBackup, TransactionIFullBackupRestoreObserverOnStartBackup)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFullBackupRestoreObserver, MethodIFullBackupRestoreObserverOnStartBackup)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFullBackupRestoreObserver, MethodIFullBackupRestoreObserverOnStartBackup, _err)
 	}
@@ -113,7 +113,7 @@ func (p *FullBackupRestoreObserverProxy) OnBackupPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFullBackupRestoreObserver, MethodIFullBackupRestoreObserverOnBackupPackage, TransactionIFullBackupRestoreObserverOnBackupPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFullBackupRestoreObserver, MethodIFullBackupRestoreObserverOnBackupPackage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFullBackupRestoreObserver, MethodIFullBackupRestoreObserverOnBackupPackage, _err)
 	}
@@ -141,7 +141,7 @@ func (p *FullBackupRestoreObserverProxy) OnEndBackup(
 	}()
 	_data.WriteInterfaceToken(DescriptorIFullBackupRestoreObserver)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFullBackupRestoreObserver, MethodIFullBackupRestoreObserverOnEndBackup, TransactionIFullBackupRestoreObserverOnEndBackup)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFullBackupRestoreObserver, MethodIFullBackupRestoreObserverOnEndBackup)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFullBackupRestoreObserver, MethodIFullBackupRestoreObserverOnEndBackup, _err)
 	}
@@ -169,7 +169,7 @@ func (p *FullBackupRestoreObserverProxy) OnStartRestore(
 	}()
 	_data.WriteInterfaceToken(DescriptorIFullBackupRestoreObserver)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFullBackupRestoreObserver, MethodIFullBackupRestoreObserverOnStartRestore, TransactionIFullBackupRestoreObserverOnStartRestore)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFullBackupRestoreObserver, MethodIFullBackupRestoreObserverOnStartRestore)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFullBackupRestoreObserver, MethodIFullBackupRestoreObserverOnStartRestore, _err)
 	}
@@ -213,7 +213,7 @@ func (p *FullBackupRestoreObserverProxy) OnRestorePackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFullBackupRestoreObserver, MethodIFullBackupRestoreObserverOnRestorePackage, TransactionIFullBackupRestoreObserverOnRestorePackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFullBackupRestoreObserver, MethodIFullBackupRestoreObserverOnRestorePackage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFullBackupRestoreObserver, MethodIFullBackupRestoreObserverOnRestorePackage, _err)
 	}
@@ -241,7 +241,7 @@ func (p *FullBackupRestoreObserverProxy) OnEndRestore(
 	}()
 	_data.WriteInterfaceToken(DescriptorIFullBackupRestoreObserver)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFullBackupRestoreObserver, MethodIFullBackupRestoreObserverOnEndRestore, TransactionIFullBackupRestoreObserverOnEndRestore)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFullBackupRestoreObserver, MethodIFullBackupRestoreObserverOnEndRestore)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFullBackupRestoreObserver, MethodIFullBackupRestoreObserverOnEndRestore, _err)
 	}
@@ -269,7 +269,7 @@ func (p *FullBackupRestoreObserverProxy) OnTimeout(
 	}()
 	_data.WriteInterfaceToken(DescriptorIFullBackupRestoreObserver)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFullBackupRestoreObserver, MethodIFullBackupRestoreObserverOnTimeout, TransactionIFullBackupRestoreObserverOnTimeout)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFullBackupRestoreObserver, MethodIFullBackupRestoreObserverOnTimeout)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFullBackupRestoreObserver, MethodIFullBackupRestoreObserverOnTimeout, _err)
 	}

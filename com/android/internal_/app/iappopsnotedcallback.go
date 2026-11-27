@@ -97,7 +97,7 @@ func (p *AppOpsNotedCallbackProxy) OpNoted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsNotedCallback, MethodIAppOpsNotedCallbackOpNoted, TransactionIAppOpsNotedCallbackOpNoted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsNotedCallback, MethodIAppOpsNotedCallbackOpNoted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsNotedCallback, MethodIAppOpsNotedCallbackOpNoted, _err)
 	}

@@ -77,7 +77,7 @@ func (p *ShellCallbackProxy) OpenFile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShellCallback, MethodIShellCallbackOpenFile, TransactionIShellCallbackOpenFile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShellCallback, MethodIShellCallbackOpenFile)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIShellCallback, MethodIShellCallbackOpenFile, _err)
 	}

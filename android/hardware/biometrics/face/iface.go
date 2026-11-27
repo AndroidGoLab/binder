@@ -54,7 +54,7 @@ func (p *FaceProxy) GetSensorProps(
 	}()
 	_data.WriteInterfaceToken(DescriptorIFace)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFace, MethodIFaceGetSensorProps, TransactionIFaceGetSensorProps)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFace, MethodIFaceGetSensorProps, TransactionIFaceGetSensorProps)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFace, MethodIFaceGetSensorProps, _err)
 	}
@@ -150,7 +150,7 @@ func (p *FaceProxy) CreateSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFace, MethodIFaceCreateSession, TransactionIFaceCreateSession)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFace, MethodIFaceCreateSession, TransactionIFaceCreateSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFace, MethodIFaceCreateSession, _err)
 	}
@@ -222,9 +222,7 @@ func (s *FaceStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)

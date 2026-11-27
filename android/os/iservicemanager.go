@@ -119,7 +119,7 @@ func (p *ServiceManagerProxy) GetService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIServiceManager, MethodIServiceManagerGetService, TransactionIServiceManagerGetService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIServiceManager, MethodIServiceManagerGetService)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIServiceManager, MethodIServiceManagerGetService, _err)
 	}
@@ -189,7 +189,7 @@ func (p *ServiceManagerProxy) CheckService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIServiceManager, MethodIServiceManagerCheckService, TransactionIServiceManagerCheckService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIServiceManager, MethodIServiceManagerCheckService)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIServiceManager, MethodIServiceManagerCheckService, _err)
 	}
@@ -278,7 +278,7 @@ func (p *ServiceManagerProxy) AddService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIServiceManager, MethodIServiceManagerAddService, TransactionIServiceManagerAddService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIServiceManager, MethodIServiceManagerAddService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIServiceManager, MethodIServiceManagerAddService, _err)
 	}
@@ -338,7 +338,7 @@ func (p *ServiceManagerProxy) ListServices(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIServiceManager, MethodIServiceManagerListServices, TransactionIServiceManagerListServices)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIServiceManager, MethodIServiceManagerListServices)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIServiceManager, MethodIServiceManagerListServices, _err)
 	}
@@ -424,7 +424,7 @@ func (p *ServiceManagerProxy) RegisterForNotifications(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIServiceManager, MethodIServiceManagerRegisterForNotifications, TransactionIServiceManagerRegisterForNotifications)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIServiceManager, MethodIServiceManagerRegisterForNotifications)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIServiceManager, MethodIServiceManagerRegisterForNotifications, _err)
 	}
@@ -497,7 +497,7 @@ func (p *ServiceManagerProxy) UnregisterForNotifications(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIServiceManager, MethodIServiceManagerUnregisterForNotifications, TransactionIServiceManagerUnregisterForNotifications)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIServiceManager, MethodIServiceManagerUnregisterForNotifications)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIServiceManager, MethodIServiceManagerUnregisterForNotifications, _err)
 	}
@@ -557,7 +557,7 @@ func (p *ServiceManagerProxy) IsDeclared(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIServiceManager, MethodIServiceManagerIsDeclared, TransactionIServiceManagerIsDeclared)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIServiceManager, MethodIServiceManagerIsDeclared)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIServiceManager, MethodIServiceManagerIsDeclared, _err)
 	}
@@ -617,7 +617,7 @@ func (p *ServiceManagerProxy) GetDeclaredInstances(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIServiceManager, MethodIServiceManagerGetDeclaredInstances, TransactionIServiceManagerGetDeclaredInstances)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIServiceManager, MethodIServiceManagerGetDeclaredInstances)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIServiceManager, MethodIServiceManagerGetDeclaredInstances, _err)
 	}
@@ -690,7 +690,7 @@ func (p *ServiceManagerProxy) UpdatableViaApex(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIServiceManager, MethodIServiceManagerUpdatableViaApex, TransactionIServiceManagerUpdatableViaApex)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIServiceManager, MethodIServiceManagerUpdatableViaApex)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIServiceManager, MethodIServiceManagerUpdatableViaApex, _err)
 	}
@@ -750,7 +750,7 @@ func (p *ServiceManagerProxy) GetUpdatableNames(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIServiceManager, MethodIServiceManagerGetUpdatableNames, TransactionIServiceManagerGetUpdatableNames)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIServiceManager, MethodIServiceManagerGetUpdatableNames)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIServiceManager, MethodIServiceManagerGetUpdatableNames, _err)
 	}
@@ -823,7 +823,7 @@ func (p *ServiceManagerProxy) GetConnectionInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIServiceManager, MethodIServiceManagerGetConnectionInfo, TransactionIServiceManagerGetConnectionInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIServiceManager, MethodIServiceManagerGetConnectionInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIServiceManager, MethodIServiceManagerGetConnectionInfo, _err)
 	}
@@ -910,7 +910,7 @@ func (p *ServiceManagerProxy) RegisterClientCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIServiceManager, MethodIServiceManagerRegisterClientCallback, TransactionIServiceManagerRegisterClientCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIServiceManager, MethodIServiceManagerRegisterClientCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIServiceManager, MethodIServiceManagerRegisterClientCallback, _err)
 	}
@@ -983,7 +983,7 @@ func (p *ServiceManagerProxy) TryUnregisterService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIServiceManager, MethodIServiceManagerTryUnregisterService, TransactionIServiceManagerTryUnregisterService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIServiceManager, MethodIServiceManagerTryUnregisterService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIServiceManager, MethodIServiceManagerTryUnregisterService, _err)
 	}
@@ -1027,7 +1027,7 @@ func (p *ServiceManagerProxy) GetServiceDebugInfo(
 	}()
 	_data.WriteInterfaceToken(DescriptorIServiceManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIServiceManager, MethodIServiceManagerGetServiceDebugInfo, TransactionIServiceManagerGetServiceDebugInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIServiceManager, MethodIServiceManagerGetServiceDebugInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIServiceManager, MethodIServiceManagerGetServiceDebugInfo, _err)
 	}

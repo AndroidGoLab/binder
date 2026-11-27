@@ -24,9 +24,7 @@ func (s *EnergyConsumerResult) MarshalParcel(
 	p.WriteInt32(s.Id)
 	p.WriteInt64(s.TimestampMs)
 	p.WriteInt64(s.EnergyUWs)
-	if s.Attribution == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Attribution)))
 		for _, _item := range s.Attribution {
 			p.WriteInt32(1)

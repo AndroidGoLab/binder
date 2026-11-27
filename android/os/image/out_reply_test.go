@@ -26,6 +26,9 @@ func (*avbReplyTransport) ResolveCode(context.Context, string, string) (binder.T
 	return TransactionIDynamicSystemServiceGetAvbPublicKey, nil
 }
 
+// ResolveMethodSignature reports no device signature, so the compiled order applies.
+func (*avbReplyTransport) ResolveMethodSignature(context.Context, string, string) []string { return nil }
+
 // Transact returns the fixture reply or dispatches the real generated stub.
 //
 // Example: a generated stub reply tests both sides of the protocol.

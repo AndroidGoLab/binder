@@ -29,7 +29,11 @@ func (s *NanBootstrappingConfirmInd) MarshalParcel(
 		return _err
 	}
 	p.WriteInt32(s.ComeBackDelay)
-	p.WriteByteArray(s.Cookie)
+	if s.Cookie == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Cookie)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

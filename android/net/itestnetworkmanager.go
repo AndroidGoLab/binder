@@ -112,7 +112,7 @@ func (p *TestNetworkManagerProxy) CreateInterface(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITestNetworkManager, MethodITestNetworkManagerCreateInterface, TransactionITestNetworkManagerCreateInterface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITestNetworkManager, MethodITestNetworkManagerCreateInterface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITestNetworkManager, MethodITestNetworkManagerCreateInterface, _err)
 	}
@@ -185,7 +185,7 @@ func (p *TestNetworkManagerProxy) SetCarrierEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITestNetworkManager, MethodITestNetworkManagerSetCarrierEnabled, TransactionITestNetworkManagerSetCarrierEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITestNetworkManager, MethodITestNetworkManagerSetCarrierEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITestNetworkManager, MethodITestNetworkManagerSetCarrierEnabled, _err)
 	}
@@ -247,7 +247,9 @@ func (p *TestNetworkManagerProxy) SetupTestNetwork(
 		_data.WriteString16(iface)
 		_data.WriteInt32(0)
 		_data.WriteBool(isMetered)
-		{
+		if administratorUids == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(administratorUids)))
 			for _, _item := range administratorUids {
 				_data.WriteInt32(_item)
@@ -267,7 +269,9 @@ func (p *TestNetworkManagerProxy) SetupTestNetwork(
 			case 2:
 				_data.WriteBool(isMetered)
 			case 3:
-				{
+				if administratorUids == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(administratorUids)))
 					for _, _item := range administratorUids {
 						_data.WriteInt32(_item)
@@ -281,7 +285,7 @@ func (p *TestNetworkManagerProxy) SetupTestNetwork(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITestNetworkManager, MethodITestNetworkManagerSetupTestNetwork, TransactionITestNetworkManagerSetupTestNetwork)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITestNetworkManager, MethodITestNetworkManagerSetupTestNetwork)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITestNetworkManager, MethodITestNetworkManagerSetupTestNetwork, _err)
 	}
@@ -341,7 +345,7 @@ func (p *TestNetworkManagerProxy) TeardownTestNetwork(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITestNetworkManager, MethodITestNetworkManagerTeardownTestNetwork, TransactionITestNetworkManagerTeardownTestNetwork)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITestNetworkManager, MethodITestNetworkManagerTeardownTestNetwork)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITestNetworkManager, MethodITestNetworkManagerTeardownTestNetwork, _err)
 	}

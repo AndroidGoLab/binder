@@ -135,7 +135,7 @@ func (p *BackupAgentProxy) DoBackup(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupAgent, MethodIBackupAgentDoBackup, TransactionIBackupAgentDoBackup)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupAgent, MethodIBackupAgentDoBackup)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupAgent, MethodIBackupAgentDoBackup, _err)
 	}
@@ -207,7 +207,7 @@ func (p *BackupAgentProxy) DoRestore(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupAgent, MethodIBackupAgentDoRestore, TransactionIBackupAgentDoRestore)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupAgent, MethodIBackupAgentDoRestore)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupAgent, MethodIBackupAgentDoRestore, _err)
 	}
@@ -261,7 +261,9 @@ func (p *BackupAgentProxy) DoRestoreWithExcludedKeys(
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbackBinder), p.Remote.Transport()); _err != nil {
 			return _err
 		}
-		{
+		if excludedKeys == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(excludedKeys)))
 			for _, _item := range excludedKeys {
 				_data.WriteString16(_item)
@@ -284,7 +286,9 @@ func (p *BackupAgentProxy) DoRestoreWithExcludedKeys(
 					return _err
 				}
 			case 5:
-				{
+				if excludedKeys == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(excludedKeys)))
 					for _, _item := range excludedKeys {
 						_data.WriteString16(_item)
@@ -294,7 +298,7 @@ func (p *BackupAgentProxy) DoRestoreWithExcludedKeys(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupAgent, MethodIBackupAgentDoRestoreWithExcludedKeys, TransactionIBackupAgentDoRestoreWithExcludedKeys)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupAgent, MethodIBackupAgentDoRestoreWithExcludedKeys)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupAgent, MethodIBackupAgentDoRestoreWithExcludedKeys, _err)
 	}
@@ -366,7 +370,7 @@ func (p *BackupAgentProxy) DoFullBackup(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupAgent, MethodIBackupAgentDoFullBackup, TransactionIBackupAgentDoFullBackup)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupAgent, MethodIBackupAgentDoFullBackup)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupAgent, MethodIBackupAgentDoFullBackup, _err)
 	}
@@ -433,7 +437,7 @@ func (p *BackupAgentProxy) DoMeasureFullBackup(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupAgent, MethodIBackupAgentDoMeasureFullBackup, TransactionIBackupAgentDoMeasureFullBackup)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupAgent, MethodIBackupAgentDoMeasureFullBackup)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupAgent, MethodIBackupAgentDoMeasureFullBackup, _err)
 	}
@@ -495,7 +499,7 @@ func (p *BackupAgentProxy) DoQuotaExceeded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupAgent, MethodIBackupAgentDoQuotaExceeded, TransactionIBackupAgentDoQuotaExceeded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupAgent, MethodIBackupAgentDoQuotaExceeded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupAgent, MethodIBackupAgentDoQuotaExceeded, _err)
 	}
@@ -587,7 +591,7 @@ func (p *BackupAgentProxy) DoRestoreFile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupAgent, MethodIBackupAgentDoRestoreFile, TransactionIBackupAgentDoRestoreFile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupAgent, MethodIBackupAgentDoRestoreFile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupAgent, MethodIBackupAgentDoRestoreFile, _err)
 	}
@@ -644,7 +648,7 @@ func (p *BackupAgentProxy) DoRestoreFinished(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupAgent, MethodIBackupAgentDoRestoreFinished, TransactionIBackupAgentDoRestoreFinished)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupAgent, MethodIBackupAgentDoRestoreFinished)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupAgent, MethodIBackupAgentDoRestoreFinished, _err)
 	}
@@ -688,7 +692,7 @@ func (p *BackupAgentProxy) Fail(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupAgent, MethodIBackupAgentFail, TransactionIBackupAgentFail)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupAgent, MethodIBackupAgentFail)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupAgent, MethodIBackupAgentFail, _err)
 	}
@@ -738,7 +742,7 @@ func (p *BackupAgentProxy) GetLoggerResults(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupAgent, MethodIBackupAgentGetLoggerResults, TransactionIBackupAgentGetLoggerResults)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupAgent, MethodIBackupAgentGetLoggerResults)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupAgent, MethodIBackupAgentGetLoggerResults, _err)
 	}
@@ -788,7 +792,7 @@ func (p *BackupAgentProxy) GetOperationType(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupAgent, MethodIBackupAgentGetOperationType, TransactionIBackupAgentGetOperationType)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupAgent, MethodIBackupAgentGetOperationType)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupAgent, MethodIBackupAgentGetOperationType, _err)
 	}
@@ -816,7 +820,7 @@ func (p *BackupAgentProxy) ClearBackupRestoreEventLogger(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBackupAgent)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupAgent, MethodIBackupAgentClearBackupRestoreEventLogger, TransactionIBackupAgentClearBackupRestoreEventLogger)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupAgent, MethodIBackupAgentClearBackupRestoreEventLogger)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupAgent, MethodIBackupAgentClearBackupRestoreEventLogger, _err)
 	}

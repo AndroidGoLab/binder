@@ -79,7 +79,7 @@ func (p *Session2TokensListenerProxy) OnSession2TokensChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISession2TokensListener, MethodISession2TokensListenerOnSession2TokensChanged, TransactionISession2TokensListenerOnSession2TokensChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISession2TokensListener, MethodISession2TokensListenerOnSession2TokensChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISession2TokensListener, MethodISession2TokensListenerOnSession2TokensChanged, _err)
 	}

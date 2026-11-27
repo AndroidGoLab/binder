@@ -60,7 +60,9 @@ func (p *RetrieveNotificationListCallbackProxy) OnComplete(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(resultCode)
-		{
+		if notifications == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(notifications)))
 			for _, _item := range notifications {
 				_data.WriteInt32(1)
@@ -76,7 +78,9 @@ func (p *RetrieveNotificationListCallbackProxy) OnComplete(
 			case 0:
 				_data.WriteInt32(resultCode)
 			case 1:
-				{
+				if notifications == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(notifications)))
 					for _, _item := range notifications {
 						_data.WriteInt32(1)
@@ -89,7 +93,7 @@ func (p *RetrieveNotificationListCallbackProxy) OnComplete(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRetrieveNotificationListCallback, MethodIRetrieveNotificationListCallbackOnComplete, TransactionIRetrieveNotificationListCallbackOnComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRetrieveNotificationListCallback, MethodIRetrieveNotificationListCallbackOnComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRetrieveNotificationListCallback, MethodIRetrieveNotificationListCallbackOnComplete, _err)
 	}

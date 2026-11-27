@@ -77,7 +77,7 @@ func (p *DomainSelectorProxy) ReselectDomain(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDomainSelector, MethodIDomainSelectorReselectDomain, TransactionIDomainSelectorReselectDomain)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDomainSelector, MethodIDomainSelectorReselectDomain)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDomainSelector, MethodIDomainSelectorReselectDomain, _err)
 	}
@@ -105,7 +105,7 @@ func (p *DomainSelectorProxy) FinishSelection(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDomainSelector)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDomainSelector, MethodIDomainSelectorFinishSelection, TransactionIDomainSelectorFinishSelection)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDomainSelector, MethodIDomainSelectorFinishSelection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDomainSelector, MethodIDomainSelectorFinishSelection, _err)
 	}

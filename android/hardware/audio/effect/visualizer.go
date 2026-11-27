@@ -157,7 +157,11 @@ func (u *Visualizer) MarshalParcel(
 			return _err
 		}
 	case VisualizerTagCaptureSampleBuffer:
-		p.WriteByteArray(u.CaptureSampleBuffer)
+		if u.CaptureSampleBuffer == nil {
+			p.WriteInt32(0)
+		} else {
+			p.WriteByteArray(u.CaptureSampleBuffer)
+		}
 	case VisualizerTagLatencyMs:
 		p.WriteInt32(u.LatencyMs)
 	case VisualizerTagCaptureSamples:

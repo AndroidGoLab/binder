@@ -67,7 +67,7 @@ func (p *GetEidCallbackProxy) OnSuccess(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGetEidCallback, MethodIGetEidCallbackOnSuccess, TransactionIGetEidCallbackOnSuccess)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGetEidCallback, MethodIGetEidCallbackOnSuccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGetEidCallback, MethodIGetEidCallbackOnSuccess, _err)
 	}

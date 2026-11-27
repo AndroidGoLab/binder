@@ -80,7 +80,7 @@ func (p *GraphicsStatsProxy) RequestBufferForProcess(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGraphicsStats, MethodIGraphicsStatsRequestBufferForProcess, TransactionIGraphicsStatsRequestBufferForProcess)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGraphicsStats, MethodIGraphicsStatsRequestBufferForProcess)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGraphicsStats, MethodIGraphicsStatsRequestBufferForProcess, _err)
 	}

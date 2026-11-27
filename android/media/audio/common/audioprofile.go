@@ -27,9 +27,7 @@ func (s *AudioProfile) MarshalParcel(
 	if _err := s.Format.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	if s.ChannelMasks == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.ChannelMasks)))
 		for _, _item := range s.ChannelMasks {
 			p.WriteInt32(1)
@@ -38,9 +36,7 @@ func (s *AudioProfile) MarshalParcel(
 			}
 		}
 	}
-	if s.SampleRates == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.SampleRates)))
 		for _, _item := range s.SampleRates {
 			p.WriteInt32(_item)

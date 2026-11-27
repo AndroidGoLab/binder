@@ -70,7 +70,7 @@ func (p *TracingServiceProxyProxy) NotifyTraceSessionEnded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITracingServiceProxy, MethodITracingServiceProxyNotifyTraceSessionEnded, TransactionITracingServiceProxyNotifyTraceSessionEnded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITracingServiceProxy, MethodITracingServiceProxyNotifyTraceSessionEnded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITracingServiceProxy, MethodITracingServiceProxyNotifyTraceSessionEnded, _err)
 	}
@@ -120,7 +120,7 @@ func (p *TracingServiceProxyProxy) ReportTrace(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITracingServiceProxy, MethodITracingServiceProxyReportTrace, TransactionITracingServiceProxyReportTrace)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITracingServiceProxy, MethodITracingServiceProxyReportTrace)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITracingServiceProxy, MethodITracingServiceProxyReportTrace, _err)
 	}

@@ -24,9 +24,7 @@ func (s *IConfigurableConfigResult) MarshalParcel(
 	if _err := s.Params.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	if s.Failures == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Failures)))
 		for _, _item := range s.Failures {
 			p.WriteInt32(1)

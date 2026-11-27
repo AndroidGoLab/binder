@@ -67,7 +67,7 @@ func (p *WindowSessionCallbackProxy) OnAnimatorScaleChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSessionCallback, MethodIWindowSessionCallbackOnAnimatorScaleChanged, TransactionIWindowSessionCallbackOnAnimatorScaleChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSessionCallback, MethodIWindowSessionCallbackOnAnimatorScaleChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSessionCallback, MethodIWindowSessionCallbackOnAnimatorScaleChanged, _err)
 	}

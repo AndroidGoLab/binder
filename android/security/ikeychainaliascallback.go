@@ -67,7 +67,7 @@ func (p *KeyChainAliasCallbackProxy) Alias(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainAliasCallback, MethodIKeyChainAliasCallbackAlias, TransactionIKeyChainAliasCallbackAlias)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainAliasCallback, MethodIKeyChainAliasCallbackAlias)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainAliasCallback, MethodIKeyChainAliasCallbackAlias, _err)
 	}

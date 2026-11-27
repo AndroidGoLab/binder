@@ -60,7 +60,7 @@ func (p *CanControllerProxy) GetSupportedInterfaceTypes(
 	}()
 	_data.WriteInterfaceToken(DescriptorICanController)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICanController, MethodICanControllerGetSupportedInterfaceTypes, TransactionICanControllerGetSupportedInterfaceTypes)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICanController, MethodICanControllerGetSupportedInterfaceTypes, TransactionICanControllerGetSupportedInterfaceTypes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICanController, MethodICanControllerGetSupportedInterfaceTypes, _err)
 	}
@@ -134,7 +134,7 @@ func (p *CanControllerProxy) GetInterfaceName(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICanController, MethodICanControllerGetInterfaceName, TransactionICanControllerGetInterfaceName)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICanController, MethodICanControllerGetInterfaceName, TransactionICanControllerGetInterfaceName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICanController, MethodICanControllerGetInterfaceName, _err)
 	}
@@ -200,7 +200,7 @@ func (p *CanControllerProxy) UpBus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICanController, MethodICanControllerUpBus, TransactionICanControllerUpBus)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICanController, MethodICanControllerUpBus, TransactionICanControllerUpBus)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICanController, MethodICanControllerUpBus, _err)
 	}
@@ -260,7 +260,7 @@ func (p *CanControllerProxy) DownBus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICanController, MethodICanControllerDownBus, TransactionICanControllerDownBus)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICanController, MethodICanControllerDownBus, TransactionICanControllerDownBus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICanController, MethodICanControllerDownBus, _err)
 	}
@@ -319,9 +319,7 @@ func (s *CanControllerStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WritePaddedByte(byte(_item))

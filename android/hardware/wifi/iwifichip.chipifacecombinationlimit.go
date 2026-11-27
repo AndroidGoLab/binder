@@ -19,9 +19,7 @@ func (s *IWifiChipChipIfaceCombinationLimit) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.Types == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Types)))
 		for _, _item := range s.Types {
 			p.WriteInt32(int32(_item))

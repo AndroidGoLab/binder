@@ -89,7 +89,7 @@ func (p *PresenceServiceProxy) GetVersion(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPresenceService, MethodIPresenceServiceGetVersion, TransactionIPresenceServiceGetVersion)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPresenceService, MethodIPresenceServiceGetVersion)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPresenceService, MethodIPresenceServiceGetVersion, _err)
 	}
@@ -153,6 +153,7 @@ func (p *PresenceServiceProxy) AddListener(
 		"Lcom/android/ims/internal/uce/presence/IPresenceListener;",
 		"Lcom/android/ims/internal/uce/common/UceLong;",
 	}
+	_sent2 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(presenceServiceHdl)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(presenceServiceListener), p.Remote.Transport()); _err != nil {
@@ -164,6 +165,7 @@ func (p *PresenceServiceProxy) AddListener(
 		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent2 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
@@ -173,6 +175,7 @@ func (p *PresenceServiceProxy) AddListener(
 					return _result, _err
 				}
 			case 2:
+				_sent2 = true
 				_data.WriteInt32(1)
 				if _err := (*presenceServiceListenerHdl).MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
@@ -181,7 +184,7 @@ func (p *PresenceServiceProxy) AddListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPresenceService, MethodIPresenceServiceAddListener, TransactionIPresenceServiceAddListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPresenceService, MethodIPresenceServiceAddListener)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPresenceService, MethodIPresenceServiceAddListener, _err)
 	}
@@ -220,14 +223,16 @@ func (p *PresenceServiceProxy) AddListener(
 			return _result, _err
 		}
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*presenceServiceListenerHdl).UnmarshalParcel(_reply); _err != nil {
+	if _sent2 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*presenceServiceListenerHdl).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -273,7 +278,7 @@ func (p *PresenceServiceProxy) RemoveListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPresenceService, MethodIPresenceServiceRemoveListener, TransactionIPresenceServiceRemoveListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPresenceService, MethodIPresenceServiceRemoveListener)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPresenceService, MethodIPresenceServiceRemoveListener, _err)
 	}
@@ -343,7 +348,7 @@ func (p *PresenceServiceProxy) ReenableService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPresenceService, MethodIPresenceServiceReenableService, TransactionIPresenceServiceReenableService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPresenceService, MethodIPresenceServiceReenableService)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPresenceService, MethodIPresenceServiceReenableService, _err)
 	}
@@ -424,7 +429,7 @@ func (p *PresenceServiceProxy) PublishMyCap(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPresenceService, MethodIPresenceServicePublishMyCap, TransactionIPresenceServicePublishMyCap)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPresenceService, MethodIPresenceServicePublishMyCap)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPresenceService, MethodIPresenceServicePublishMyCap, _err)
 	}
@@ -499,7 +504,7 @@ func (p *PresenceServiceProxy) GetContactCap(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPresenceService, MethodIPresenceServiceGetContactCap, TransactionIPresenceServiceGetContactCap)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPresenceService, MethodIPresenceServiceGetContactCap)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPresenceService, MethodIPresenceServiceGetContactCap, _err)
 	}
@@ -558,7 +563,9 @@ func (p *PresenceServiceProxy) GetContactListCap(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(presenceServiceHdl)
-		{
+		if remoteUriList == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(remoteUriList)))
 			for _, _item := range remoteUriList {
 				_data.WriteString16(_item)
@@ -572,7 +579,9 @@ func (p *PresenceServiceProxy) GetContactListCap(
 			case 0:
 				_data.WriteInt32(presenceServiceHdl)
 			case 1:
-				{
+				if remoteUriList == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(remoteUriList)))
 					for _, _item := range remoteUriList {
 						_data.WriteString16(_item)
@@ -584,7 +593,7 @@ func (p *PresenceServiceProxy) GetContactListCap(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPresenceService, MethodIPresenceServiceGetContactListCap, TransactionIPresenceServiceGetContactListCap)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPresenceService, MethodIPresenceServiceGetContactListCap)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPresenceService, MethodIPresenceServiceGetContactListCap, _err)
 	}
@@ -670,7 +679,7 @@ func (p *PresenceServiceProxy) SetNewFeatureTag(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPresenceService, MethodIPresenceServiceSetNewFeatureTag, TransactionIPresenceServiceSetNewFeatureTag)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPresenceService, MethodIPresenceServiceSetNewFeatureTag)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPresenceService, MethodIPresenceServiceSetNewFeatureTag, _err)
 	}

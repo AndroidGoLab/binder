@@ -59,11 +59,7 @@ func (p *PrepareDownloadCallbackProxy) OnComplete(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(resultCode)
-		if response == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(response)
-		}
+		_data.WriteByteArray(response)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -71,16 +67,12 @@ func (p *PrepareDownloadCallbackProxy) OnComplete(
 			case 0:
 				_data.WriteInt32(resultCode)
 			case 1:
-				if response == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(response)
-				}
+				_data.WriteByteArray(response)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrepareDownloadCallback, MethodIPrepareDownloadCallbackOnComplete, TransactionIPrepareDownloadCallbackOnComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrepareDownloadCallback, MethodIPrepareDownloadCallbackOnComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrepareDownloadCallback, MethodIPrepareDownloadCallbackOnComplete, _err)
 	}

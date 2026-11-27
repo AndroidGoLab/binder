@@ -81,7 +81,7 @@ func (p *TextClassifierCallbackProxy) OnSuccess(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextClassifierCallback, MethodITextClassifierCallbackOnSuccess, TransactionITextClassifierCallbackOnSuccess)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextClassifierCallback, MethodITextClassifierCallbackOnSuccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextClassifierCallback, MethodITextClassifierCallbackOnSuccess, _err)
 	}
@@ -109,7 +109,7 @@ func (p *TextClassifierCallbackProxy) OnFailure(
 	}()
 	_data.WriteInterfaceToken(DescriptorITextClassifierCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextClassifierCallback, MethodITextClassifierCallbackOnFailure, TransactionITextClassifierCallbackOnFailure)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextClassifierCallback, MethodITextClassifierCallbackOnFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextClassifierCallback, MethodITextClassifierCallbackOnFailure, _err)
 	}

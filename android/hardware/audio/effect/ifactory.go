@@ -129,7 +129,7 @@ func (p *FactoryProxy) QueryEffects(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFactory, MethodIFactoryQueryEffects, TransactionIFactoryQueryEffects)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFactory, MethodIFactoryQueryEffects, TransactionIFactoryQueryEffects)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFactory, MethodIFactoryQueryEffects, _err)
 	}
@@ -221,7 +221,7 @@ func (p *FactoryProxy) QueryProcessing(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFactory, MethodIFactoryQueryProcessing, TransactionIFactoryQueryProcessing)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFactory, MethodIFactoryQueryProcessing, TransactionIFactoryQueryProcessing)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFactory, MethodIFactoryQueryProcessing, _err)
 	}
@@ -309,7 +309,7 @@ func (p *FactoryProxy) CreateEffect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFactory, MethodIFactoryCreateEffect, TransactionIFactoryCreateEffect)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFactory, MethodIFactoryCreateEffect, TransactionIFactoryCreateEffect)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFactory, MethodIFactoryCreateEffect, _err)
 	}
@@ -385,7 +385,7 @@ func (p *FactoryProxy) DestroyEffect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFactory, MethodIFactoryDestroyEffect, TransactionIFactoryDestroyEffect)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFactory, MethodIFactoryDestroyEffect, TransactionIFactoryDestroyEffect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFactory, MethodIFactoryDestroyEffect, _err)
 	}
@@ -488,9 +488,7 @@ func (s *FactoryStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -521,9 +519,7 @@ func (s *FactoryStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)

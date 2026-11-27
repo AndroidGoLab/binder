@@ -54,7 +54,7 @@ func (p *ScreenshotProxyProxy) IsNotificationShadeExpanded(
 	}()
 	_data.WriteInterfaceToken(DescriptorIScreenshotProxy)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIScreenshotProxy, MethodIScreenshotProxyIsNotificationShadeExpanded, TransactionIScreenshotProxyIsNotificationShadeExpanded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIScreenshotProxy, MethodIScreenshotProxyIsNotificationShadeExpanded)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIScreenshotProxy, MethodIScreenshotProxyIsNotificationShadeExpanded, _err)
 	}
@@ -122,7 +122,7 @@ func (p *ScreenshotProxyProxy) DismissKeyguard(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIScreenshotProxy, MethodIScreenshotProxyDismissKeyguard, TransactionIScreenshotProxyDismissKeyguard)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIScreenshotProxy, MethodIScreenshotProxyDismissKeyguard)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIScreenshotProxy, MethodIScreenshotProxyDismissKeyguard, _err)
 	}

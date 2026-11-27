@@ -80,7 +80,7 @@ func (p *PreparedModelCallbackProxy) Notify(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPreparedModelCallback, MethodIPreparedModelCallbackNotify, TransactionIPreparedModelCallbackNotify)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPreparedModelCallback, MethodIPreparedModelCallbackNotify, TransactionIPreparedModelCallbackNotify)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPreparedModelCallback, MethodIPreparedModelCallbackNotify, _err)
 	}

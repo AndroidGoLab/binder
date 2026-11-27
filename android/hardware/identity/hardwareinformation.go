@@ -27,9 +27,7 @@ func (s *HardwareInformation) MarshalParcel(
 	p.WriteString16(s.CredentialStoreAuthorName)
 	p.WriteInt32(s.DataChunkSize)
 	p.WriteBool(s.IsDirectAccess)
-	if s.SupportedDocTypes == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.SupportedDocTypes)))
 		for _, _item := range s.SupportedDocTypes {
 			p.WriteString16(_item)

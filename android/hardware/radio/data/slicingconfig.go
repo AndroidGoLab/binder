@@ -19,9 +19,7 @@ func (s *SlicingConfig) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.UrspRules == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.UrspRules)))
 		for _, _item := range s.UrspRules {
 			p.WriteInt32(1)
@@ -30,9 +28,7 @@ func (s *SlicingConfig) MarshalParcel(
 			}
 		}
 	}
-	if s.SliceInfo == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.SliceInfo)))
 		for _, _item := range s.SliceInfo {
 			p.WriteInt32(1)

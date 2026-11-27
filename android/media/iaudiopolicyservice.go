@@ -356,7 +356,7 @@ func (p *AudioPolicyServiceProxy) OnNewAudioModulesAvailable(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioPolicyService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceOnNewAudioModulesAvailable, TransactionIAudioPolicyServiceOnNewAudioModulesAvailable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceOnNewAudioModulesAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceOnNewAudioModulesAvailable, _err)
 	}
@@ -422,7 +422,7 @@ func (p *AudioPolicyServiceProxy) SetDeviceConnectionState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetDeviceConnectionState, TransactionIAudioPolicyServiceSetDeviceConnectionState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetDeviceConnectionState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetDeviceConnectionState, _err)
 	}
@@ -483,7 +483,7 @@ func (p *AudioPolicyServiceProxy) GetDeviceConnectionState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetDeviceConnectionState, TransactionIAudioPolicyServiceGetDeviceConnectionState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetDeviceConnectionState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetDeviceConnectionState, _err)
 	}
@@ -566,7 +566,7 @@ func (p *AudioPolicyServiceProxy) HandleDeviceConfigChange(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceHandleDeviceConfigChange, TransactionIAudioPolicyServiceHandleDeviceConfigChange)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceHandleDeviceConfigChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceHandleDeviceConfigChange, _err)
 	}
@@ -626,7 +626,7 @@ func (p *AudioPolicyServiceProxy) SetPhoneState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetPhoneState, TransactionIAudioPolicyServiceSetPhoneState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetPhoneState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetPhoneState, _err)
 	}
@@ -686,7 +686,7 @@ func (p *AudioPolicyServiceProxy) SetForceUse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetForceUse, TransactionIAudioPolicyServiceSetForceUse)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetForceUse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetForceUse, _err)
 	}
@@ -741,7 +741,7 @@ func (p *AudioPolicyServiceProxy) GetForceUse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetForceUse, TransactionIAudioPolicyServiceGetForceUse)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetForceUse)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetForceUse, _err)
 	}
@@ -802,7 +802,7 @@ func (p *AudioPolicyServiceProxy) GetOutput(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetOutput, TransactionIAudioPolicyServiceGetOutput)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetOutput)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetOutput, _err)
 	}
@@ -909,7 +909,7 @@ func (p *AudioPolicyServiceProxy) GetOutputForAttr(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetOutputForAttr, TransactionIAudioPolicyServiceGetOutputForAttr)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetOutputForAttr)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetOutputForAttr, _err)
 	}
@@ -979,7 +979,7 @@ func (p *AudioPolicyServiceProxy) StartOutput(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceStartOutput, TransactionIAudioPolicyServiceStartOutput)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceStartOutput)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceStartOutput, _err)
 	}
@@ -1034,7 +1034,7 @@ func (p *AudioPolicyServiceProxy) StopOutput(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceStopOutput, TransactionIAudioPolicyServiceStopOutput)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceStopOutput)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceStopOutput, _err)
 	}
@@ -1089,7 +1089,7 @@ func (p *AudioPolicyServiceProxy) ReleaseOutput(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceReleaseOutput, TransactionIAudioPolicyServiceReleaseOutput)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceReleaseOutput)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceReleaseOutput, _err)
 	}
@@ -1201,7 +1201,7 @@ func (p *AudioPolicyServiceProxy) GetInputForAttr(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetInputForAttr, TransactionIAudioPolicyServiceGetInputForAttr)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetInputForAttr)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetInputForAttr, _err)
 	}
@@ -1271,7 +1271,7 @@ func (p *AudioPolicyServiceProxy) StartInput(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceStartInput, TransactionIAudioPolicyServiceStartInput)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceStartInput)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceStartInput, _err)
 	}
@@ -1326,7 +1326,7 @@ func (p *AudioPolicyServiceProxy) StopInput(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceStopInput, TransactionIAudioPolicyServiceStopInput)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceStopInput)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceStopInput, _err)
 	}
@@ -1381,7 +1381,7 @@ func (p *AudioPolicyServiceProxy) ReleaseInput(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceReleaseInput, TransactionIAudioPolicyServiceReleaseInput)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceReleaseInput)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceReleaseInput, _err)
 	}
@@ -1446,7 +1446,7 @@ func (p *AudioPolicyServiceProxy) InitStreamVolume(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceInitStreamVolume, TransactionIAudioPolicyServiceInitStreamVolume)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceInitStreamVolume)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceInitStreamVolume, _err)
 	}
@@ -1517,7 +1517,7 @@ func (p *AudioPolicyServiceProxy) SetStreamVolumeIndex(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetStreamVolumeIndex, TransactionIAudioPolicyServiceSetStreamVolumeIndex)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetStreamVolumeIndex)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetStreamVolumeIndex, _err)
 	}
@@ -1583,7 +1583,7 @@ func (p *AudioPolicyServiceProxy) GetStreamVolumeIndex(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetStreamVolumeIndex, TransactionIAudioPolicyServiceGetStreamVolumeIndex)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetStreamVolumeIndex)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetStreamVolumeIndex, _err)
 	}
@@ -1665,7 +1665,7 @@ func (p *AudioPolicyServiceProxy) SetVolumeIndexForAttributes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetVolumeIndexForAttributes, TransactionIAudioPolicyServiceSetVolumeIndexForAttributes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetVolumeIndexForAttributes)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetVolumeIndexForAttributes, _err)
 	}
@@ -1737,7 +1737,7 @@ func (p *AudioPolicyServiceProxy) GetVolumeIndexForAttributes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetVolumeIndexForAttributes, TransactionIAudioPolicyServiceGetVolumeIndexForAttributes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetVolumeIndexForAttributes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetVolumeIndexForAttributes, _err)
 	}
@@ -1803,7 +1803,7 @@ func (p *AudioPolicyServiceProxy) GetMaxVolumeIndexForAttributes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetMaxVolumeIndexForAttributes, TransactionIAudioPolicyServiceGetMaxVolumeIndexForAttributes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetMaxVolumeIndexForAttributes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetMaxVolumeIndexForAttributes, _err)
 	}
@@ -1869,7 +1869,7 @@ func (p *AudioPolicyServiceProxy) GetMinVolumeIndexForAttributes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetMinVolumeIndexForAttributes, TransactionIAudioPolicyServiceGetMinVolumeIndexForAttributes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetMinVolumeIndexForAttributes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetMinVolumeIndexForAttributes, _err)
 	}
@@ -1929,7 +1929,7 @@ func (p *AudioPolicyServiceProxy) GetStrategyForStream(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetStrategyForStream, TransactionIAudioPolicyServiceGetStrategyForStream)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetStrategyForStream)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetStrategyForStream, _err)
 	}
@@ -2000,7 +2000,7 @@ func (p *AudioPolicyServiceProxy) GetDevicesForAttributes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetDevicesForAttributes, TransactionIAudioPolicyServiceGetDevicesForAttributes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetDevicesForAttributes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetDevicesForAttributes, _err)
 	}
@@ -2084,7 +2084,7 @@ func (p *AudioPolicyServiceProxy) GetOutputForEffect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetOutputForEffect, TransactionIAudioPolicyServiceGetOutputForEffect)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetOutputForEffect)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetOutputForEffect, _err)
 	}
@@ -2170,7 +2170,7 @@ func (p *AudioPolicyServiceProxy) RegisterEffect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceRegisterEffect, TransactionIAudioPolicyServiceRegisterEffect)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceRegisterEffect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceRegisterEffect, _err)
 	}
@@ -2225,7 +2225,7 @@ func (p *AudioPolicyServiceProxy) UnregisterEffect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceUnregisterEffect, TransactionIAudioPolicyServiceUnregisterEffect)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceUnregisterEffect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceUnregisterEffect, _err)
 	}
@@ -2285,7 +2285,7 @@ func (p *AudioPolicyServiceProxy) SetEffectEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetEffectEnabled, TransactionIAudioPolicyServiceSetEffectEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetEffectEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetEffectEnabled, _err)
 	}
@@ -2331,7 +2331,9 @@ func (p *AudioPolicyServiceProxy) MoveEffectsToIo(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if ids == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(ids)))
 			for _, _item := range ids {
 				_data.WriteInt32(_item)
@@ -2343,7 +2345,9 @@ func (p *AudioPolicyServiceProxy) MoveEffectsToIo(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if ids == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(ids)))
 					for _, _item := range ids {
 						_data.WriteInt32(_item)
@@ -2355,7 +2359,7 @@ func (p *AudioPolicyServiceProxy) MoveEffectsToIo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceMoveEffectsToIo, TransactionIAudioPolicyServiceMoveEffectsToIo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceMoveEffectsToIo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceMoveEffectsToIo, _err)
 	}
@@ -2415,7 +2419,7 @@ func (p *AudioPolicyServiceProxy) IsStreamActive(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceIsStreamActive, TransactionIAudioPolicyServiceIsStreamActive)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceIsStreamActive)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceIsStreamActive, _err)
 	}
@@ -2480,7 +2484,7 @@ func (p *AudioPolicyServiceProxy) IsStreamActiveRemotely(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceIsStreamActiveRemotely, TransactionIAudioPolicyServiceIsStreamActiveRemotely)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceIsStreamActiveRemotely)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceIsStreamActiveRemotely, _err)
 	}
@@ -2540,7 +2544,7 @@ func (p *AudioPolicyServiceProxy) IsSourceActive(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceIsSourceActive, TransactionIAudioPolicyServiceIsSourceActive)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceIsSourceActive)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceIsSourceActive, _err)
 	}
@@ -2593,6 +2597,7 @@ func (p *AudioPolicyServiceProxy) QueryDefaultPreProcessing(
 		"I",
 		"Landroid/media/audio/common/Int;",
 	}
+	_sent1 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(audioSession)
 		_data.WriteInt32(1)
@@ -2601,11 +2606,13 @@ func (p *AudioPolicyServiceProxy) QueryDefaultPreProcessing(
 		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent1 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(audioSession)
 			case 1:
+				_sent1 = true
 				_data.WriteInt32(1)
 				if _err := (*count).MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
@@ -2614,7 +2621,7 @@ func (p *AudioPolicyServiceProxy) QueryDefaultPreProcessing(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceQueryDefaultPreProcessing, TransactionIAudioPolicyServiceQueryDefaultPreProcessing)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceQueryDefaultPreProcessing)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceQueryDefaultPreProcessing, _err)
 	}
@@ -2661,14 +2668,16 @@ func (p *AudioPolicyServiceProxy) QueryDefaultPreProcessing(
 			}
 		}
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*count).UnmarshalParcel(_reply); _err != nil {
+	if _sent1 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*count).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -2735,7 +2744,7 @@ func (p *AudioPolicyServiceProxy) AddSourceDefaultEffect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceAddSourceDefaultEffect, TransactionIAudioPolicyServiceAddSourceDefaultEffect)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceAddSourceDefaultEffect)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceAddSourceDefaultEffect, _err)
 	}
@@ -2827,7 +2836,7 @@ func (p *AudioPolicyServiceProxy) AddStreamDefaultEffect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceAddStreamDefaultEffect, TransactionIAudioPolicyServiceAddStreamDefaultEffect)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceAddStreamDefaultEffect)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceAddStreamDefaultEffect, _err)
 	}
@@ -2887,7 +2896,7 @@ func (p *AudioPolicyServiceProxy) RemoveSourceDefaultEffect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceRemoveSourceDefaultEffect, TransactionIAudioPolicyServiceRemoveSourceDefaultEffect)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceRemoveSourceDefaultEffect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceRemoveSourceDefaultEffect, _err)
 	}
@@ -2942,7 +2951,7 @@ func (p *AudioPolicyServiceProxy) RemoveStreamDefaultEffect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceRemoveStreamDefaultEffect, TransactionIAudioPolicyServiceRemoveStreamDefaultEffect)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceRemoveStreamDefaultEffect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceRemoveStreamDefaultEffect, _err)
 	}
@@ -2986,7 +2995,9 @@ func (p *AudioPolicyServiceProxy) SetSupportedSystemUsages(
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if systemUsages == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(systemUsages)))
 			for _, _item := range systemUsages {
 				_data.WriteInt32(int32(_item))
@@ -2997,7 +3008,9 @@ func (p *AudioPolicyServiceProxy) SetSupportedSystemUsages(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if systemUsages == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(systemUsages)))
 					for _, _item := range systemUsages {
 						_data.WriteInt32(int32(_item))
@@ -3007,7 +3020,7 @@ func (p *AudioPolicyServiceProxy) SetSupportedSystemUsages(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetSupportedSystemUsages, TransactionIAudioPolicyServiceSetSupportedSystemUsages)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetSupportedSystemUsages)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetSupportedSystemUsages, _err)
 	}
@@ -3067,7 +3080,7 @@ func (p *AudioPolicyServiceProxy) SetAllowedCapturePolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetAllowedCapturePolicy, TransactionIAudioPolicyServiceSetAllowedCapturePolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetAllowedCapturePolicy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetAllowedCapturePolicy, _err)
 	}
@@ -3128,7 +3141,7 @@ func (p *AudioPolicyServiceProxy) GetOffloadSupport(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetOffloadSupport, TransactionIAudioPolicyServiceGetOffloadSupport)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetOffloadSupport)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetOffloadSupport, _err)
 	}
@@ -3206,7 +3219,7 @@ func (p *AudioPolicyServiceProxy) IsDirectOutputSupported(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceIsDirectOutputSupported, TransactionIAudioPolicyServiceIsDirectOutputSupported)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceIsDirectOutputSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceIsDirectOutputSupported, _err)
 	}
@@ -3264,7 +3277,10 @@ func (p *AudioPolicyServiceProxy) ListAudioPorts(
 		"I",
 		"I",
 		"Landroid/media/audio/common/Int;",
+		"[Landroid/media/AudioPortFw;",
 	}
+	_sent2 := true
+	_sent3 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(role))
 		_data.WriteInt32(int32(type_))
@@ -3275,6 +3291,8 @@ func (p *AudioPolicyServiceProxy) ListAudioPorts(
 		_data.WriteInt32(int32(len((*ports))))
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent2 = false
+		_sent3 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
@@ -3282,16 +3300,19 @@ func (p *AudioPolicyServiceProxy) ListAudioPorts(
 			case 1:
 				_data.WriteInt32(int32(type_))
 			case 2:
+				_sent2 = true
 				_data.WriteInt32(1)
 				if _err := (*count).MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
+			case 3:
+				_sent3 = true
+				_data.WriteInt32(int32(len((*ports))))
 			}
 		}
-		_data.WriteInt32(int32(len((*ports))))
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceListAudioPorts, TransactionIAudioPolicyServiceListAudioPorts)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceListAudioPorts)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceListAudioPorts, _err)
 	}
@@ -3320,32 +3341,36 @@ func (p *AudioPolicyServiceProxy) ListAudioPorts(
 	if _err != nil {
 		return _result, _err
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
+	if _sent2 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
+				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*count).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
+			}
+		}
+	}
+	if _sent3 {
+		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
 			return _result, _err
 		}
-		if _nullInd != 0 {
-			if _err = (*count).UnmarshalParcel(_reply); _err != nil {
-				return _result, _err
-			}
+		if _outCount0 > 1000000 {
+			return _result, fmt.Errorf("array count too large: %d", _outCount0)
 		}
-	}
-	_outCount0, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _outCount0 > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _outCount0)
-	}
-	if _outCount0 >= 0 {
-		(*ports) = make([]AudioPortFw, _outCount0)
-		for _i := int32(0); _i < _outCount0; _i++ {
-			if _, _err = _reply.ReadInt32(); _err != nil {
-				return _result, _err
-			}
-			if _err = (*ports)[_i].UnmarshalParcel(_reply); _err != nil {
-				return _result, _err
+		if _outCount0 >= 0 {
+			(*ports) = make([]AudioPortFw, _outCount0)
+			for _i := int32(0); _i < _outCount0; _i++ {
+				if _, _err = _reply.ReadInt32(); _err != nil {
+					return _result, _err
+				}
+				if _err = (*ports)[_i].UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -3380,7 +3405,7 @@ func (p *AudioPolicyServiceProxy) ListDeclaredDevicePorts(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceListDeclaredDevicePorts, TransactionIAudioPolicyServiceListDeclaredDevicePorts)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceListDeclaredDevicePorts)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceListDeclaredDevicePorts, _err)
 	}
@@ -3458,7 +3483,7 @@ func (p *AudioPolicyServiceProxy) GetAudioPort(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetAudioPort, TransactionIAudioPolicyServiceGetAudioPort)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetAudioPort)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetAudioPort, _err)
 	}
@@ -3534,7 +3559,7 @@ func (p *AudioPolicyServiceProxy) CreateAudioPatch(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceCreateAudioPatch, TransactionIAudioPolicyServiceCreateAudioPatch)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceCreateAudioPatch)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceCreateAudioPatch, _err)
 	}
@@ -3594,7 +3619,7 @@ func (p *AudioPolicyServiceProxy) ReleaseAudioPatch(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceReleaseAudioPatch, TransactionIAudioPolicyServiceReleaseAudioPatch)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceReleaseAudioPatch)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceReleaseAudioPatch, _err)
 	}
@@ -3643,7 +3668,10 @@ func (p *AudioPolicyServiceProxy) ListAudioPatches(
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceListAudioPatches)
 	_compiledDescs := []string{
 		"Landroid/media/audio/common/Int;",
+		"[Landroid/media/AudioPatchFw;",
 	}
+	_sent0 := true
+	_sent1 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := (*count).MarshalParcel(ctx, _data); _err != nil {
@@ -3652,19 +3680,24 @@ func (p *AudioPolicyServiceProxy) ListAudioPatches(
 		_data.WriteInt32(int32(len((*patches))))
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent0 = false
+		_sent1 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
+				_sent0 = true
 				_data.WriteInt32(1)
 				if _err := (*count).MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
+			case 1:
+				_sent1 = true
+				_data.WriteInt32(int32(len((*patches))))
 			}
 		}
-		_data.WriteInt32(int32(len((*patches))))
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceListAudioPatches, TransactionIAudioPolicyServiceListAudioPatches)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceListAudioPatches)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceListAudioPatches, _err)
 	}
@@ -3693,32 +3726,36 @@ func (p *AudioPolicyServiceProxy) ListAudioPatches(
 	if _err != nil {
 		return _result, _err
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
+	if _sent0 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
+				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*count).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
+			}
+		}
+	}
+	if _sent1 {
+		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
 			return _result, _err
 		}
-		if _nullInd != 0 {
-			if _err = (*count).UnmarshalParcel(_reply); _err != nil {
-				return _result, _err
-			}
+		if _outCount0 > 1000000 {
+			return _result, fmt.Errorf("array count too large: %d", _outCount0)
 		}
-	}
-	_outCount0, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _outCount0 > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _outCount0)
-	}
-	if _outCount0 >= 0 {
-		(*patches) = make([]AudioPatchFw, _outCount0)
-		for _i := int32(0); _i < _outCount0; _i++ {
-			if _, _err = _reply.ReadInt32(); _err != nil {
-				return _result, _err
-			}
-			if _err = (*patches)[_i].UnmarshalParcel(_reply); _err != nil {
-				return _result, _err
+		if _outCount0 >= 0 {
+			(*patches) = make([]AudioPatchFw, _outCount0)
+			for _i := int32(0); _i < _outCount0; _i++ {
+				if _, _err = _reply.ReadInt32(); _err != nil {
+					return _result, _err
+				}
+				if _err = (*patches)[_i].UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -3759,7 +3796,7 @@ func (p *AudioPolicyServiceProxy) SetAudioPortConfig(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetAudioPortConfig, TransactionIAudioPolicyServiceSetAudioPortConfig)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetAudioPortConfig)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetAudioPortConfig, _err)
 	}
@@ -3822,7 +3859,7 @@ func (p *AudioPolicyServiceProxy) RegisterClient(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceRegisterClient, TransactionIAudioPolicyServiceRegisterClient)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceRegisterClient)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceRegisterClient, _err)
 	}
@@ -3882,7 +3919,7 @@ func (p *AudioPolicyServiceProxy) SetAudioPortCallbacksEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetAudioPortCallbacksEnabled, TransactionIAudioPolicyServiceSetAudioPortCallbacksEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetAudioPortCallbacksEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetAudioPortCallbacksEnabled, _err)
 	}
@@ -3937,7 +3974,7 @@ func (p *AudioPolicyServiceProxy) SetAudioVolumeGroupCallbacksEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetAudioVolumeGroupCallbacksEnabled, TransactionIAudioPolicyServiceSetAudioVolumeGroupCallbacksEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetAudioVolumeGroupCallbacksEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetAudioVolumeGroupCallbacksEnabled, _err)
 	}
@@ -3976,7 +4013,7 @@ func (p *AudioPolicyServiceProxy) AcquireSoundTriggerSession(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioPolicyService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceAcquireSoundTriggerSession, TransactionIAudioPolicyServiceAcquireSoundTriggerSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceAcquireSoundTriggerSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceAcquireSoundTriggerSession, _err)
 	}
@@ -4041,7 +4078,7 @@ func (p *AudioPolicyServiceProxy) ReleaseSoundTriggerSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceReleaseSoundTriggerSession, TransactionIAudioPolicyServiceReleaseSoundTriggerSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceReleaseSoundTriggerSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceReleaseSoundTriggerSession, _err)
 	}
@@ -4080,7 +4117,7 @@ func (p *AudioPolicyServiceProxy) GetPhoneState(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioPolicyService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetPhoneState, TransactionIAudioPolicyServiceGetPhoneState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetPhoneState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetPhoneState, _err)
 	}
@@ -4136,7 +4173,9 @@ func (p *AudioPolicyServiceProxy) RegisterPolicyMixes(
 		"Z",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if mixes == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(mixes)))
 			for _, _item := range mixes {
 				_data.WriteInt32(1)
@@ -4151,7 +4190,9 @@ func (p *AudioPolicyServiceProxy) RegisterPolicyMixes(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if mixes == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(mixes)))
 					for _, _item := range mixes {
 						_data.WriteInt32(1)
@@ -4166,7 +4207,7 @@ func (p *AudioPolicyServiceProxy) RegisterPolicyMixes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceRegisterPolicyMixes, TransactionIAudioPolicyServiceRegisterPolicyMixes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceRegisterPolicyMixes)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceRegisterPolicyMixes, _err)
 	}
@@ -4214,7 +4255,7 @@ func (p *AudioPolicyServiceProxy) GetRegisteredPolicyMixes(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAudioPolicyService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetRegisteredPolicyMixes, TransactionIAudioPolicyServiceGetRegisteredPolicyMixes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetRegisteredPolicyMixes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetRegisteredPolicyMixes, _err)
 	}
@@ -4290,7 +4331,9 @@ func (p *AudioPolicyServiceProxy) UpdatePolicyMixes(
 		"[Landroid/media/AudioMixUpdate;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if updates == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(updates)))
 			for _, _item := range updates {
 				_data.WriteInt32(1)
@@ -4304,7 +4347,9 @@ func (p *AudioPolicyServiceProxy) UpdatePolicyMixes(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if updates == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(updates)))
 					for _, _item := range updates {
 						_data.WriteInt32(1)
@@ -4317,7 +4362,7 @@ func (p *AudioPolicyServiceProxy) UpdatePolicyMixes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceUpdatePolicyMixes, TransactionIAudioPolicyServiceUpdatePolicyMixes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceUpdatePolicyMixes)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceUpdatePolicyMixes, _err)
 	}
@@ -4369,7 +4414,9 @@ func (p *AudioPolicyServiceProxy) SetUidDeviceAffinities(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(uid)
-		{
+		if devices == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(devices)))
 			for _, _item := range devices {
 				_data.WriteInt32(1)
@@ -4385,7 +4432,9 @@ func (p *AudioPolicyServiceProxy) SetUidDeviceAffinities(
 			case 0:
 				_data.WriteInt32(uid)
 			case 1:
-				{
+				if devices == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(devices)))
 					for _, _item := range devices {
 						_data.WriteInt32(1)
@@ -4398,7 +4447,7 @@ func (p *AudioPolicyServiceProxy) SetUidDeviceAffinities(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetUidDeviceAffinities, TransactionIAudioPolicyServiceSetUidDeviceAffinities)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetUidDeviceAffinities)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetUidDeviceAffinities, _err)
 	}
@@ -4453,7 +4502,7 @@ func (p *AudioPolicyServiceProxy) RemoveUidDeviceAffinities(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceRemoveUidDeviceAffinities, TransactionIAudioPolicyServiceRemoveUidDeviceAffinities)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceRemoveUidDeviceAffinities)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceRemoveUidDeviceAffinities, _err)
 	}
@@ -4500,7 +4549,9 @@ func (p *AudioPolicyServiceProxy) SetUserIdDeviceAffinities(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
-		{
+		if devices == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(devices)))
 			for _, _item := range devices {
 				_data.WriteInt32(1)
@@ -4516,7 +4567,9 @@ func (p *AudioPolicyServiceProxy) SetUserIdDeviceAffinities(
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			case 1:
-				{
+				if devices == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(devices)))
 					for _, _item := range devices {
 						_data.WriteInt32(1)
@@ -4529,7 +4582,7 @@ func (p *AudioPolicyServiceProxy) SetUserIdDeviceAffinities(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetUserIdDeviceAffinities, TransactionIAudioPolicyServiceSetUserIdDeviceAffinities)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetUserIdDeviceAffinities)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetUserIdDeviceAffinities, _err)
 	}
@@ -4584,7 +4637,7 @@ func (p *AudioPolicyServiceProxy) RemoveUserIdDeviceAffinities(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceRemoveUserIdDeviceAffinities, TransactionIAudioPolicyServiceRemoveUserIdDeviceAffinities)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceRemoveUserIdDeviceAffinities)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceRemoveUserIdDeviceAffinities, _err)
 	}
@@ -4656,7 +4709,7 @@ func (p *AudioPolicyServiceProxy) StartAudioSource(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceStartAudioSource, TransactionIAudioPolicyServiceStartAudioSource)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceStartAudioSource)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceStartAudioSource, _err)
 	}
@@ -4716,7 +4769,7 @@ func (p *AudioPolicyServiceProxy) StopAudioSource(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceStopAudioSource, TransactionIAudioPolicyServiceStopAudioSource)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceStopAudioSource)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceStopAudioSource, _err)
 	}
@@ -4771,7 +4824,7 @@ func (p *AudioPolicyServiceProxy) SetMasterMono(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetMasterMono, TransactionIAudioPolicyServiceSetMasterMono)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetMasterMono)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetMasterMono, _err)
 	}
@@ -4810,7 +4863,7 @@ func (p *AudioPolicyServiceProxy) GetMasterMono(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioPolicyService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetMasterMono, TransactionIAudioPolicyServiceGetMasterMono)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetMasterMono)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetMasterMono, _err)
 	}
@@ -4886,7 +4939,7 @@ func (p *AudioPolicyServiceProxy) GetStreamVolumeDB(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetStreamVolumeDB, TransactionIAudioPolicyServiceGetStreamVolumeDB)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetStreamVolumeDB)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetStreamVolumeDB, _err)
 	}
@@ -4944,7 +4997,12 @@ func (p *AudioPolicyServiceProxy) GetSurroundFormats(
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetSurroundFormats)
 	_compiledDescs := []string{
 		"Landroid/media/audio/common/Int;",
+		"[Landroid/media/audio/common/AudioFormatDescription;",
+		"[Z",
 	}
+	_sent0 := true
+	_sent1 := true
+	_sent2 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := (*count).MarshalParcel(ctx, _data); _err != nil {
@@ -4954,20 +5012,28 @@ func (p *AudioPolicyServiceProxy) GetSurroundFormats(
 		_data.WriteInt32(int32(len((*formatsEnabled))))
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent0 = false
+		_sent1 = false
+		_sent2 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
+				_sent0 = true
 				_data.WriteInt32(1)
 				if _err := (*count).MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
+			case 1:
+				_sent1 = true
+				_data.WriteInt32(int32(len((*formats))))
+			case 2:
+				_sent2 = true
+				_data.WriteInt32(int32(len((*formatsEnabled))))
 			}
 		}
-		_data.WriteInt32(int32(len((*formats))))
-		_data.WriteInt32(int32(len((*formatsEnabled))))
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetSurroundFormats, TransactionIAudioPolicyServiceGetSurroundFormats)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetSurroundFormats)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetSurroundFormats, _err)
 	}
@@ -4991,48 +5057,54 @@ func (p *AudioPolicyServiceProxy) GetSurroundFormats(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
+	if _sent0 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
+				return _err
+			}
+			if _nullInd != 0 {
+				if _err = (*count).UnmarshalParcel(_reply); _err != nil {
+					return _err
+				}
+			}
+		}
+	}
+	if _sent1 {
+		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
 			return _err
 		}
-		if _nullInd != 0 {
-			if _err = (*count).UnmarshalParcel(_reply); _err != nil {
-				return _err
+		if _outCount0 > 1000000 {
+			return fmt.Errorf("array count too large: %d", _outCount0)
+		}
+		if _outCount0 >= 0 {
+			(*formats) = make([]common.AudioFormatDescription, _outCount0)
+			for _i := int32(0); _i < _outCount0; _i++ {
+				if _, _err = _reply.ReadInt32(); _err != nil {
+					return _err
+				}
+				if _err = (*formats)[_i].UnmarshalParcel(_reply); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
-	_outCount0, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _err
-	}
-	if _outCount0 > 1000000 {
-		return fmt.Errorf("array count too large: %d", _outCount0)
-	}
-	if _outCount0 >= 0 {
-		(*formats) = make([]common.AudioFormatDescription, _outCount0)
-		for _i := int32(0); _i < _outCount0; _i++ {
-			if _, _err = _reply.ReadInt32(); _err != nil {
-				return _err
-			}
-			if _err = (*formats)[_i].UnmarshalParcel(_reply); _err != nil {
-				return _err
-			}
+	if _sent2 {
+		_outCount1, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _err
 		}
-	}
-	_outCount1, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _err
-	}
-	if _outCount1 > 1000000 {
-		return fmt.Errorf("array count too large: %d", _outCount1)
-	}
-	if _outCount1 >= 0 {
-		(*formatsEnabled) = make([]bool, _outCount1)
-		for _i := int32(0); _i < _outCount1; _i++ {
-			(*formatsEnabled)[_i], _err = _reply.ReadBool()
-			if _err != nil {
-				return _err
+		if _outCount1 > 1000000 {
+			return fmt.Errorf("array count too large: %d", _outCount1)
+		}
+		if _outCount1 >= 0 {
+			(*formatsEnabled) = make([]bool, _outCount1)
+			for _i := int32(0); _i < _outCount1; _i++ {
+				(*formatsEnabled)[_i], _err = _reply.ReadBool()
+				if _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -5061,7 +5133,10 @@ func (p *AudioPolicyServiceProxy) GetReportedSurroundFormats(
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetReportedSurroundFormats)
 	_compiledDescs := []string{
 		"Landroid/media/audio/common/Int;",
+		"[Landroid/media/audio/common/AudioFormatDescription;",
 	}
+	_sent0 := true
+	_sent1 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := (*count).MarshalParcel(ctx, _data); _err != nil {
@@ -5070,19 +5145,24 @@ func (p *AudioPolicyServiceProxy) GetReportedSurroundFormats(
 		_data.WriteInt32(int32(len((*formats))))
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent0 = false
+		_sent1 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
+				_sent0 = true
 				_data.WriteInt32(1)
 				if _err := (*count).MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
+			case 1:
+				_sent1 = true
+				_data.WriteInt32(int32(len((*formats))))
 			}
 		}
-		_data.WriteInt32(int32(len((*formats))))
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetReportedSurroundFormats, TransactionIAudioPolicyServiceGetReportedSurroundFormats)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetReportedSurroundFormats)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetReportedSurroundFormats, _err)
 	}
@@ -5106,32 +5186,36 @@ func (p *AudioPolicyServiceProxy) GetReportedSurroundFormats(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
+	if _sent0 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
+				return _err
+			}
+			if _nullInd != 0 {
+				if _err = (*count).UnmarshalParcel(_reply); _err != nil {
+					return _err
+				}
+			}
+		}
+	}
+	if _sent1 {
+		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
 			return _err
 		}
-		if _nullInd != 0 {
-			if _err = (*count).UnmarshalParcel(_reply); _err != nil {
-				return _err
-			}
+		if _outCount0 > 1000000 {
+			return fmt.Errorf("array count too large: %d", _outCount0)
 		}
-	}
-	_outCount0, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _err
-	}
-	if _outCount0 > 1000000 {
-		return fmt.Errorf("array count too large: %d", _outCount0)
-	}
-	if _outCount0 >= 0 {
-		(*formats) = make([]common.AudioFormatDescription, _outCount0)
-		for _i := int32(0); _i < _outCount0; _i++ {
-			if _, _err = _reply.ReadInt32(); _err != nil {
-				return _err
-			}
-			if _err = (*formats)[_i].UnmarshalParcel(_reply); _err != nil {
-				return _err
+		if _outCount0 >= 0 {
+			(*formats) = make([]common.AudioFormatDescription, _outCount0)
+			for _i := int32(0); _i < _outCount0; _i++ {
+				if _, _err = _reply.ReadInt32(); _err != nil {
+					return _err
+				}
+				if _err = (*formats)[_i].UnmarshalParcel(_reply); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -5172,7 +5256,7 @@ func (p *AudioPolicyServiceProxy) GetHwOffloadFormatsSupportedForBluetoothMedia(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetHwOffloadFormatsSupportedForBluetoothMedia, TransactionIAudioPolicyServiceGetHwOffloadFormatsSupportedForBluetoothMedia)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetHwOffloadFormatsSupportedForBluetoothMedia)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetHwOffloadFormatsSupportedForBluetoothMedia, _err)
 	}
@@ -5261,7 +5345,7 @@ func (p *AudioPolicyServiceProxy) SetSurroundFormatEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetSurroundFormatEnabled, TransactionIAudioPolicyServiceSetSurroundFormatEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetSurroundFormatEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetSurroundFormatEnabled, _err)
 	}
@@ -5305,7 +5389,9 @@ func (p *AudioPolicyServiceProxy) SetAssistantServicesUids(
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if uids == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(uids)))
 			for _, _item := range uids {
 				_data.WriteInt32(_item)
@@ -5316,7 +5402,9 @@ func (p *AudioPolicyServiceProxy) SetAssistantServicesUids(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if uids == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(uids)))
 					for _, _item := range uids {
 						_data.WriteInt32(_item)
@@ -5326,7 +5414,7 @@ func (p *AudioPolicyServiceProxy) SetAssistantServicesUids(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetAssistantServicesUids, TransactionIAudioPolicyServiceSetAssistantServicesUids)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetAssistantServicesUids)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetAssistantServicesUids, _err)
 	}
@@ -5370,7 +5458,9 @@ func (p *AudioPolicyServiceProxy) SetActiveAssistantServicesUids(
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if activeUids == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(activeUids)))
 			for _, _item := range activeUids {
 				_data.WriteInt32(_item)
@@ -5381,7 +5471,9 @@ func (p *AudioPolicyServiceProxy) SetActiveAssistantServicesUids(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if activeUids == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(activeUids)))
 					for _, _item := range activeUids {
 						_data.WriteInt32(_item)
@@ -5391,7 +5483,7 @@ func (p *AudioPolicyServiceProxy) SetActiveAssistantServicesUids(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetActiveAssistantServicesUids, TransactionIAudioPolicyServiceSetActiveAssistantServicesUids)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetActiveAssistantServicesUids)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetActiveAssistantServicesUids, _err)
 	}
@@ -5435,7 +5527,9 @@ func (p *AudioPolicyServiceProxy) SetA11yServicesUids(
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if uids == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(uids)))
 			for _, _item := range uids {
 				_data.WriteInt32(_item)
@@ -5446,7 +5540,9 @@ func (p *AudioPolicyServiceProxy) SetA11yServicesUids(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if uids == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(uids)))
 					for _, _item := range uids {
 						_data.WriteInt32(_item)
@@ -5456,7 +5552,7 @@ func (p *AudioPolicyServiceProxy) SetA11yServicesUids(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetA11yServicesUids, TransactionIAudioPolicyServiceSetA11yServicesUids)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetA11yServicesUids)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetA11yServicesUids, _err)
 	}
@@ -5511,7 +5607,7 @@ func (p *AudioPolicyServiceProxy) SetCurrentImeUid(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetCurrentImeUid, TransactionIAudioPolicyServiceSetCurrentImeUid)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetCurrentImeUid)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetCurrentImeUid, _err)
 	}
@@ -5550,7 +5646,7 @@ func (p *AudioPolicyServiceProxy) IsHapticPlaybackSupported(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioPolicyService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceIsHapticPlaybackSupported, TransactionIAudioPolicyServiceIsHapticPlaybackSupported)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceIsHapticPlaybackSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceIsHapticPlaybackSupported, _err)
 	}
@@ -5594,7 +5690,7 @@ func (p *AudioPolicyServiceProxy) IsUltrasoundSupported(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioPolicyService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceIsUltrasoundSupported, TransactionIAudioPolicyServiceIsUltrasoundSupported)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceIsUltrasoundSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceIsUltrasoundSupported, _err)
 	}
@@ -5654,7 +5750,7 @@ func (p *AudioPolicyServiceProxy) IsHotwordStreamSupported(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceIsHotwordStreamSupported, TransactionIAudioPolicyServiceIsHotwordStreamSupported)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceIsHotwordStreamSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceIsHotwordStreamSupported, _err)
 	}
@@ -5698,7 +5794,7 @@ func (p *AudioPolicyServiceProxy) ListAudioProductStrategies(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioPolicyService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceListAudioProductStrategies, TransactionIAudioPolicyServiceListAudioProductStrategies)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceListAudioProductStrategies)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceListAudioProductStrategies, _err)
 	}
@@ -5787,7 +5883,7 @@ func (p *AudioPolicyServiceProxy) GetProductStrategyFromAudioAttributes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetProductStrategyFromAudioAttributes, TransactionIAudioPolicyServiceGetProductStrategyFromAudioAttributes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetProductStrategyFromAudioAttributes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetProductStrategyFromAudioAttributes, _err)
 	}
@@ -5831,7 +5927,7 @@ func (p *AudioPolicyServiceProxy) ListAudioVolumeGroups(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioPolicyService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceListAudioVolumeGroups, TransactionIAudioPolicyServiceListAudioVolumeGroups)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceListAudioVolumeGroups)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceListAudioVolumeGroups, _err)
 	}
@@ -5920,7 +6016,7 @@ func (p *AudioPolicyServiceProxy) GetVolumeGroupFromAudioAttributes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetVolumeGroupFromAudioAttributes, TransactionIAudioPolicyServiceGetVolumeGroupFromAudioAttributes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetVolumeGroupFromAudioAttributes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetVolumeGroupFromAudioAttributes, _err)
 	}
@@ -5980,7 +6076,7 @@ func (p *AudioPolicyServiceProxy) SetRttEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetRttEnabled, TransactionIAudioPolicyServiceSetRttEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetRttEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetRttEnabled, _err)
 	}
@@ -6019,7 +6115,7 @@ func (p *AudioPolicyServiceProxy) IsCallScreenModeSupported(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioPolicyService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceIsCallScreenModeSupported, TransactionIAudioPolicyServiceIsCallScreenModeSupported)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceIsCallScreenModeSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceIsCallScreenModeSupported, _err)
 	}
@@ -6074,7 +6170,9 @@ func (p *AudioPolicyServiceProxy) SetDevicesRoleForStrategy(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(strategy)
 		_data.WriteInt32(int32(role))
-		{
+		if devices == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(devices)))
 			for _, _item := range devices {
 				_data.WriteInt32(1)
@@ -6092,7 +6190,9 @@ func (p *AudioPolicyServiceProxy) SetDevicesRoleForStrategy(
 			case 1:
 				_data.WriteInt32(int32(role))
 			case 2:
-				{
+				if devices == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(devices)))
 					for _, _item := range devices {
 						_data.WriteInt32(1)
@@ -6105,7 +6205,7 @@ func (p *AudioPolicyServiceProxy) SetDevicesRoleForStrategy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetDevicesRoleForStrategy, TransactionIAudioPolicyServiceSetDevicesRoleForStrategy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetDevicesRoleForStrategy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetDevicesRoleForStrategy, _err)
 	}
@@ -6155,7 +6255,9 @@ func (p *AudioPolicyServiceProxy) RemoveDevicesRoleForStrategy(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(strategy)
 		_data.WriteInt32(int32(role))
-		{
+		if devices == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(devices)))
 			for _, _item := range devices {
 				_data.WriteInt32(1)
@@ -6173,7 +6275,9 @@ func (p *AudioPolicyServiceProxy) RemoveDevicesRoleForStrategy(
 			case 1:
 				_data.WriteInt32(int32(role))
 			case 2:
-				{
+				if devices == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(devices)))
 					for _, _item := range devices {
 						_data.WriteInt32(1)
@@ -6186,7 +6290,7 @@ func (p *AudioPolicyServiceProxy) RemoveDevicesRoleForStrategy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceRemoveDevicesRoleForStrategy, TransactionIAudioPolicyServiceRemoveDevicesRoleForStrategy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceRemoveDevicesRoleForStrategy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceRemoveDevicesRoleForStrategy, _err)
 	}
@@ -6246,7 +6350,7 @@ func (p *AudioPolicyServiceProxy) ClearDevicesRoleForStrategy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceClearDevicesRoleForStrategy, TransactionIAudioPolicyServiceClearDevicesRoleForStrategy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceClearDevicesRoleForStrategy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceClearDevicesRoleForStrategy, _err)
 	}
@@ -6306,7 +6410,7 @@ func (p *AudioPolicyServiceProxy) GetDevicesForRoleAndStrategy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetDevicesForRoleAndStrategy, TransactionIAudioPolicyServiceGetDevicesForRoleAndStrategy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetDevicesForRoleAndStrategy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetDevicesForRoleAndStrategy, _err)
 	}
@@ -6379,7 +6483,9 @@ func (p *AudioPolicyServiceProxy) SetDevicesRoleForCapturePreset(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(audioSource))
 		_data.WriteInt32(int32(role))
-		{
+		if devices == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(devices)))
 			for _, _item := range devices {
 				_data.WriteInt32(1)
@@ -6397,7 +6503,9 @@ func (p *AudioPolicyServiceProxy) SetDevicesRoleForCapturePreset(
 			case 1:
 				_data.WriteInt32(int32(role))
 			case 2:
-				{
+				if devices == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(devices)))
 					for _, _item := range devices {
 						_data.WriteInt32(1)
@@ -6410,7 +6518,7 @@ func (p *AudioPolicyServiceProxy) SetDevicesRoleForCapturePreset(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetDevicesRoleForCapturePreset, TransactionIAudioPolicyServiceSetDevicesRoleForCapturePreset)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetDevicesRoleForCapturePreset)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetDevicesRoleForCapturePreset, _err)
 	}
@@ -6460,7 +6568,9 @@ func (p *AudioPolicyServiceProxy) AddDevicesRoleForCapturePreset(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(audioSource))
 		_data.WriteInt32(int32(role))
-		{
+		if devices == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(devices)))
 			for _, _item := range devices {
 				_data.WriteInt32(1)
@@ -6478,7 +6588,9 @@ func (p *AudioPolicyServiceProxy) AddDevicesRoleForCapturePreset(
 			case 1:
 				_data.WriteInt32(int32(role))
 			case 2:
-				{
+				if devices == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(devices)))
 					for _, _item := range devices {
 						_data.WriteInt32(1)
@@ -6491,7 +6603,7 @@ func (p *AudioPolicyServiceProxy) AddDevicesRoleForCapturePreset(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceAddDevicesRoleForCapturePreset, TransactionIAudioPolicyServiceAddDevicesRoleForCapturePreset)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceAddDevicesRoleForCapturePreset)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceAddDevicesRoleForCapturePreset, _err)
 	}
@@ -6541,7 +6653,9 @@ func (p *AudioPolicyServiceProxy) RemoveDevicesRoleForCapturePreset(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(audioSource))
 		_data.WriteInt32(int32(role))
-		{
+		if devices == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(devices)))
 			for _, _item := range devices {
 				_data.WriteInt32(1)
@@ -6559,7 +6673,9 @@ func (p *AudioPolicyServiceProxy) RemoveDevicesRoleForCapturePreset(
 			case 1:
 				_data.WriteInt32(int32(role))
 			case 2:
-				{
+				if devices == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(devices)))
 					for _, _item := range devices {
 						_data.WriteInt32(1)
@@ -6572,7 +6688,7 @@ func (p *AudioPolicyServiceProxy) RemoveDevicesRoleForCapturePreset(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceRemoveDevicesRoleForCapturePreset, TransactionIAudioPolicyServiceRemoveDevicesRoleForCapturePreset)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceRemoveDevicesRoleForCapturePreset)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceRemoveDevicesRoleForCapturePreset, _err)
 	}
@@ -6632,7 +6748,7 @@ func (p *AudioPolicyServiceProxy) ClearDevicesRoleForCapturePreset(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceClearDevicesRoleForCapturePreset, TransactionIAudioPolicyServiceClearDevicesRoleForCapturePreset)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceClearDevicesRoleForCapturePreset)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceClearDevicesRoleForCapturePreset, _err)
 	}
@@ -6692,7 +6808,7 @@ func (p *AudioPolicyServiceProxy) GetDevicesForRoleAndCapturePreset(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetDevicesForRoleAndCapturePreset, TransactionIAudioPolicyServiceGetDevicesForRoleAndCapturePreset)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetDevicesForRoleAndCapturePreset)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetDevicesForRoleAndCapturePreset, _err)
 	}
@@ -6778,7 +6894,7 @@ func (p *AudioPolicyServiceProxy) RegisterSoundTriggerCaptureStateListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceRegisterSoundTriggerCaptureStateListener, TransactionIAudioPolicyServiceRegisterSoundTriggerCaptureStateListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceRegisterSoundTriggerCaptureStateListener)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceRegisterSoundTriggerCaptureStateListener, _err)
 	}
@@ -6851,7 +6967,7 @@ func (p *AudioPolicyServiceProxy) GetSpatializer(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetSpatializer, TransactionIAudioPolicyServiceGetSpatializer)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetSpatializer)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetSpatializer, _err)
 	}
@@ -6930,7 +7046,9 @@ func (p *AudioPolicyServiceProxy) CanBeSpatialized(
 		} else {
 			_data.WriteInt32(-1)
 		}
-		{
+		if devices == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(devices)))
 			for _, _item := range devices {
 				_data.WriteInt32(1)
@@ -6962,7 +7080,9 @@ func (p *AudioPolicyServiceProxy) CanBeSpatialized(
 					_data.WriteInt32(-1)
 				}
 			case 2:
-				{
+				if devices == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(devices)))
 					for _, _item := range devices {
 						_data.WriteInt32(1)
@@ -6975,7 +7095,7 @@ func (p *AudioPolicyServiceProxy) CanBeSpatialized(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceCanBeSpatialized, TransactionIAudioPolicyServiceCanBeSpatialized)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceCanBeSpatialized)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceCanBeSpatialized, _err)
 	}
@@ -7052,7 +7172,7 @@ func (p *AudioPolicyServiceProxy) GetDirectPlaybackSupport(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetDirectPlaybackSupport, TransactionIAudioPolicyServiceGetDirectPlaybackSupport)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetDirectPlaybackSupport)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetDirectPlaybackSupport, _err)
 	}
@@ -7119,7 +7239,7 @@ func (p *AudioPolicyServiceProxy) GetDirectProfilesForAttributes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetDirectProfilesForAttributes, TransactionIAudioPolicyServiceGetDirectProfilesForAttributes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetDirectProfilesForAttributes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetDirectProfilesForAttributes, _err)
 	}
@@ -7197,7 +7317,7 @@ func (p *AudioPolicyServiceProxy) GetSupportedMixerAttributes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetSupportedMixerAttributes, TransactionIAudioPolicyServiceGetSupportedMixerAttributes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetSupportedMixerAttributes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetSupportedMixerAttributes, _err)
 	}
@@ -7302,7 +7422,7 @@ func (p *AudioPolicyServiceProxy) SetPreferredMixerAttributes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetPreferredMixerAttributes, TransactionIAudioPolicyServiceSetPreferredMixerAttributes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetPreferredMixerAttributes)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetPreferredMixerAttributes, _err)
 	}
@@ -7368,7 +7488,7 @@ func (p *AudioPolicyServiceProxy) GetPreferredMixerAttributes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetPreferredMixerAttributes, TransactionIAudioPolicyServiceGetPreferredMixerAttributes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetPreferredMixerAttributes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetPreferredMixerAttributes, _err)
 	}
@@ -7449,7 +7569,7 @@ func (p *AudioPolicyServiceProxy) ClearPreferredMixerAttributes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceClearPreferredMixerAttributes, TransactionIAudioPolicyServiceClearPreferredMixerAttributes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceClearPreferredMixerAttributes)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioPolicyService, MethodIAudioPolicyServiceClearPreferredMixerAttributes, _err)
 	}

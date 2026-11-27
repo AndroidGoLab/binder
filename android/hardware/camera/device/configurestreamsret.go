@@ -18,9 +18,7 @@ func (s *ConfigureStreamsRet) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.HalStreams == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.HalStreams)))
 		for _, _item := range s.HalStreams {
 			p.WriteInt32(1)

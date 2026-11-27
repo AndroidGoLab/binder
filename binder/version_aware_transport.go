@@ -15,7 +15,9 @@ type VersionAwareTransport interface {
 	// ResolveCode maps an AIDL interface descriptor and method name
 	// to the correct TransactionCode for the target device.
 	// Returns an error if the method does not exist on the device's
-	// API level/revision.
+	// API level/revision. The error wraps ErrUnknownDescriptor when no
+	// source on the device defines the descriptor at all; the caller
+	// decides whether compiled codes apply (ResolveCodeOrCompiled).
 	ResolveCode(
 		ctx context.Context,
 		descriptor string,

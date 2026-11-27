@@ -51,7 +51,7 @@ func (p *PrintServicesChangeListenerProxy) OnPrintServicesChanged(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPrintServicesChangeListener)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintServicesChangeListener, MethodIPrintServicesChangeListenerOnPrintServicesChanged, TransactionIPrintServicesChangeListenerOnPrintServicesChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintServicesChangeListener, MethodIPrintServicesChangeListenerOnPrintServicesChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintServicesChangeListener, MethodIPrintServicesChangeListenerOnPrintServicesChanged, _err)
 	}

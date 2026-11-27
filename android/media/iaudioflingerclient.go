@@ -82,7 +82,7 @@ func (p *AudioFlingerClientProxy) IoConfigChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerClient, MethodIAudioFlingerClientIoConfigChanged, TransactionIAudioFlingerClientIoConfigChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerClient, MethodIAudioFlingerClientIoConfigChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerClient, MethodIAudioFlingerClientIoConfigChanged, _err)
 	}
@@ -118,7 +118,9 @@ func (p *AudioFlingerClientProxy) OnSupportedLatencyModesChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(output)
-		{
+		if latencyModes == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(latencyModes)))
 			for _, _item := range latencyModes {
 				_data.WritePaddedByte(byte(_item))
@@ -131,7 +133,9 @@ func (p *AudioFlingerClientProxy) OnSupportedLatencyModesChanged(
 			case 0:
 				_data.WriteInt32(output)
 			case 1:
-				{
+				if latencyModes == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(latencyModes)))
 					for _, _item := range latencyModes {
 						_data.WritePaddedByte(byte(_item))
@@ -141,7 +145,7 @@ func (p *AudioFlingerClientProxy) OnSupportedLatencyModesChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerClient, MethodIAudioFlingerClientOnSupportedLatencyModesChanged, TransactionIAudioFlingerClientOnSupportedLatencyModesChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerClient, MethodIAudioFlingerClientOnSupportedLatencyModesChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerClient, MethodIAudioFlingerClientOnSupportedLatencyModesChanged, _err)
 	}

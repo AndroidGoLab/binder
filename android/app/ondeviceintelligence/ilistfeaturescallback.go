@@ -60,7 +60,9 @@ func (p *ListFeaturesCallbackProxy) OnSuccess(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if result == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(result)))
 			for _, _item := range result {
 				_data.WriteInt32(1)
@@ -74,7 +76,9 @@ func (p *ListFeaturesCallbackProxy) OnSuccess(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if result == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(result)))
 					for _, _item := range result {
 						_data.WriteInt32(1)
@@ -87,7 +91,7 @@ func (p *ListFeaturesCallbackProxy) OnSuccess(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIListFeaturesCallback, MethodIListFeaturesCallbackOnSuccess, TransactionIListFeaturesCallbackOnSuccess)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIListFeaturesCallback, MethodIListFeaturesCallbackOnSuccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIListFeaturesCallback, MethodIListFeaturesCallbackOnSuccess, _err)
 	}
@@ -158,7 +162,7 @@ func (p *ListFeaturesCallbackProxy) OnFailure(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIListFeaturesCallback, MethodIListFeaturesCallbackOnFailure, TransactionIListFeaturesCallbackOnFailure)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIListFeaturesCallback, MethodIListFeaturesCallbackOnFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIListFeaturesCallback, MethodIListFeaturesCallbackOnFailure, _err)
 	}

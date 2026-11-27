@@ -78,7 +78,7 @@ func (p *BluetoothHciVendorSpecificCallbackProxy) OnCommandStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHciVendorSpecificCallback, MethodIBluetoothHciVendorSpecificCallbackOnCommandStatus, TransactionIBluetoothHciVendorSpecificCallbackOnCommandStatus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHciVendorSpecificCallback, MethodIBluetoothHciVendorSpecificCallbackOnCommandStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHciVendorSpecificCallback, MethodIBluetoothHciVendorSpecificCallbackOnCommandStatus, _err)
 	}
@@ -114,11 +114,7 @@ func (p *BluetoothHciVendorSpecificCallbackProxy) OnCommandComplete(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(ocf)
-		if returnParameters == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(returnParameters)
-		}
+		_data.WriteByteArray(returnParameters)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -126,16 +122,12 @@ func (p *BluetoothHciVendorSpecificCallbackProxy) OnCommandComplete(
 			case 0:
 				_data.WriteInt32(ocf)
 			case 1:
-				if returnParameters == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(returnParameters)
-				}
+				_data.WriteByteArray(returnParameters)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHciVendorSpecificCallback, MethodIBluetoothHciVendorSpecificCallbackOnCommandComplete, TransactionIBluetoothHciVendorSpecificCallbackOnCommandComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHciVendorSpecificCallback, MethodIBluetoothHciVendorSpecificCallbackOnCommandComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHciVendorSpecificCallback, MethodIBluetoothHciVendorSpecificCallbackOnCommandComplete, _err)
 	}
@@ -171,11 +163,7 @@ func (p *BluetoothHciVendorSpecificCallbackProxy) OnEvent(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(code)
-		if data == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(data)
-		}
+		_data.WriteByteArray(data)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -183,16 +171,12 @@ func (p *BluetoothHciVendorSpecificCallbackProxy) OnEvent(
 			case 0:
 				_data.WriteInt32(code)
 			case 1:
-				if data == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(data)
-				}
+				_data.WriteByteArray(data)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHciVendorSpecificCallback, MethodIBluetoothHciVendorSpecificCallbackOnEvent, TransactionIBluetoothHciVendorSpecificCallbackOnEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHciVendorSpecificCallback, MethodIBluetoothHciVendorSpecificCallbackOnEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHciVendorSpecificCallback, MethodIBluetoothHciVendorSpecificCallbackOnEvent, _err)
 	}

@@ -103,7 +103,7 @@ func (p *AudioTrackProxy) GetCblk(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioTrack)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioTrack, MethodIAudioTrackGetCblk, TransactionIAudioTrackGetCblk)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioTrack, MethodIAudioTrackGetCblk)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioTrack, MethodIAudioTrackGetCblk, _err)
 	}
@@ -152,7 +152,7 @@ func (p *AudioTrackProxy) Start(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioTrack)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioTrack, MethodIAudioTrackStart, TransactionIAudioTrackStart)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioTrack, MethodIAudioTrackStart)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioTrack, MethodIAudioTrackStart, _err)
 	}
@@ -196,7 +196,7 @@ func (p *AudioTrackProxy) Stop(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioTrack)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioTrack, MethodIAudioTrackStop, TransactionIAudioTrackStop)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioTrack, MethodIAudioTrackStop)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioTrack, MethodIAudioTrackStop, _err)
 	}
@@ -235,7 +235,7 @@ func (p *AudioTrackProxy) Flush(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioTrack)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioTrack, MethodIAudioTrackFlush, TransactionIAudioTrackFlush)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioTrack, MethodIAudioTrackFlush)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioTrack, MethodIAudioTrackFlush, _err)
 	}
@@ -274,7 +274,7 @@ func (p *AudioTrackProxy) Pause(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioTrack)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioTrack, MethodIAudioTrackPause, TransactionIAudioTrackPause)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioTrack, MethodIAudioTrackPause)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioTrack, MethodIAudioTrackPause, _err)
 	}
@@ -329,7 +329,7 @@ func (p *AudioTrackProxy) AttachAuxEffect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioTrack, MethodIAudioTrackAttachAuxEffect, TransactionIAudioTrackAttachAuxEffect)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioTrack, MethodIAudioTrackAttachAuxEffect)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioTrack, MethodIAudioTrackAttachAuxEffect, _err)
 	}
@@ -389,7 +389,7 @@ func (p *AudioTrackProxy) SetParameters(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioTrack, MethodIAudioTrackSetParameters, TransactionIAudioTrackSetParameters)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioTrack, MethodIAudioTrackSetParameters)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioTrack, MethodIAudioTrackSetParameters, _err)
 	}
@@ -454,7 +454,7 @@ func (p *AudioTrackProxy) SelectPresentation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioTrack, MethodIAudioTrackSelectPresentation, TransactionIAudioTrackSelectPresentation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioTrack, MethodIAudioTrackSelectPresentation)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioTrack, MethodIAudioTrackSelectPresentation, _err)
 	}
@@ -501,8 +501,24 @@ func (p *AudioTrackProxy) GetTimestamp(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioTrack)
+	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioTrack, MethodIAudioTrackGetTimestamp)
+	_compiledDescs := []string{
+		"Landroid/media/AudioTimestampInternal;",
+	}
+	_sent0 := true
+	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	} else {
+		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent0 = false
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 0:
+				_sent0 = true
+			}
+		}
+	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioTrack, MethodIAudioTrackGetTimestamp, TransactionIAudioTrackGetTimestamp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioTrack, MethodIAudioTrackGetTimestamp)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioTrack, MethodIAudioTrackGetTimestamp, _err)
 	}
@@ -531,14 +547,16 @@ func (p *AudioTrackProxy) GetTimestamp(
 	if _err != nil {
 		return _result, _err
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*timestamp).UnmarshalParcel(_reply); _err != nil {
+	if _sent0 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*timestamp).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -557,7 +575,7 @@ func (p *AudioTrackProxy) Signal(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioTrack)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioTrack, MethodIAudioTrackSignal, TransactionIAudioTrackSignal)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioTrack, MethodIAudioTrackSignal)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioTrack, MethodIAudioTrackSignal, _err)
 	}
@@ -629,7 +647,7 @@ func (p *AudioTrackProxy) ApplyVolumeShaper(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioTrack, MethodIAudioTrackApplyVolumeShaper, TransactionIAudioTrackApplyVolumeShaper)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioTrack, MethodIAudioTrackApplyVolumeShaper)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioTrack, MethodIAudioTrackApplyVolumeShaper, _err)
 	}
@@ -689,7 +707,7 @@ func (p *AudioTrackProxy) GetVolumeShaperState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioTrack, MethodIAudioTrackGetVolumeShaperState, TransactionIAudioTrackGetVolumeShaperState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioTrack, MethodIAudioTrackGetVolumeShaperState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioTrack, MethodIAudioTrackGetVolumeShaperState, _err)
 	}
@@ -738,7 +756,7 @@ func (p *AudioTrackProxy) GetDualMonoMode(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioTrack)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioTrack, MethodIAudioTrackGetDualMonoMode, TransactionIAudioTrackGetDualMonoMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioTrack, MethodIAudioTrackGetDualMonoMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioTrack, MethodIAudioTrackGetDualMonoMode, _err)
 	}
@@ -799,7 +817,7 @@ func (p *AudioTrackProxy) SetDualMonoMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioTrack, MethodIAudioTrackSetDualMonoMode, TransactionIAudioTrackSetDualMonoMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioTrack, MethodIAudioTrackSetDualMonoMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioTrack, MethodIAudioTrackSetDualMonoMode, _err)
 	}
@@ -838,7 +856,7 @@ func (p *AudioTrackProxy) GetAudioDescriptionMixLevel(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioTrack)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioTrack, MethodIAudioTrackGetAudioDescriptionMixLevel, TransactionIAudioTrackGetAudioDescriptionMixLevel)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioTrack, MethodIAudioTrackGetAudioDescriptionMixLevel)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioTrack, MethodIAudioTrackGetAudioDescriptionMixLevel, _err)
 	}
@@ -898,7 +916,7 @@ func (p *AudioTrackProxy) SetAudioDescriptionMixLevel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioTrack, MethodIAudioTrackSetAudioDescriptionMixLevel, TransactionIAudioTrackSetAudioDescriptionMixLevel)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioTrack, MethodIAudioTrackSetAudioDescriptionMixLevel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioTrack, MethodIAudioTrackSetAudioDescriptionMixLevel, _err)
 	}
@@ -937,7 +955,7 @@ func (p *AudioTrackProxy) GetPlaybackRateParameters(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioTrack)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioTrack, MethodIAudioTrackGetPlaybackRateParameters, TransactionIAudioTrackGetPlaybackRateParameters)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioTrack, MethodIAudioTrackGetPlaybackRateParameters)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioTrack, MethodIAudioTrackGetPlaybackRateParameters, _err)
 	}
@@ -1008,7 +1026,7 @@ func (p *AudioTrackProxy) SetPlaybackRateParameters(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioTrack, MethodIAudioTrackSetPlaybackRateParameters, TransactionIAudioTrackSetPlaybackRateParameters)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioTrack, MethodIAudioTrackSetPlaybackRateParameters)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioTrack, MethodIAudioTrackSetPlaybackRateParameters, _err)
 	}

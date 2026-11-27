@@ -59,7 +59,9 @@ func (p *StrategyPreferredDevicesDispatcherProxy) DispatchPrefDevicesChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(strategyId)
-		{
+		if devices == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(devices)))
 			for _, _item := range devices {
 				_data.WriteInt32(1)
@@ -75,7 +77,9 @@ func (p *StrategyPreferredDevicesDispatcherProxy) DispatchPrefDevicesChanged(
 			case 0:
 				_data.WriteInt32(strategyId)
 			case 1:
-				{
+				if devices == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(devices)))
 					for _, _item := range devices {
 						_data.WriteInt32(1)
@@ -88,7 +92,7 @@ func (p *StrategyPreferredDevicesDispatcherProxy) DispatchPrefDevicesChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStrategyPreferredDevicesDispatcher, MethodIStrategyPreferredDevicesDispatcherDispatchPrefDevicesChanged, TransactionIStrategyPreferredDevicesDispatcherDispatchPrefDevicesChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStrategyPreferredDevicesDispatcher, MethodIStrategyPreferredDevicesDispatcherDispatchPrefDevicesChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStrategyPreferredDevicesDispatcher, MethodIStrategyPreferredDevicesDispatcherDispatchPrefDevicesChanged, _err)
 	}

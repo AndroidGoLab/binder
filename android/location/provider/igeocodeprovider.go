@@ -89,7 +89,7 @@ func (p *GeocodeProviderProxy) ForwardGeocode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGeocodeProvider, MethodIGeocodeProviderForwardGeocode, TransactionIGeocodeProviderForwardGeocode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGeocodeProvider, MethodIGeocodeProviderForwardGeocode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGeocodeProvider, MethodIGeocodeProviderForwardGeocode, _err)
 	}
@@ -152,7 +152,7 @@ func (p *GeocodeProviderProxy) ReverseGeocode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGeocodeProvider, MethodIGeocodeProviderReverseGeocode, TransactionIGeocodeProviderReverseGeocode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGeocodeProvider, MethodIGeocodeProviderReverseGeocode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGeocodeProvider, MethodIGeocodeProviderReverseGeocode, _err)
 	}

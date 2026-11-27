@@ -67,7 +67,7 @@ func (p *UpdateAvailableNetworksCallbackProxy) OnComplete(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUpdateAvailableNetworksCallback, MethodIUpdateAvailableNetworksCallbackOnComplete, TransactionIUpdateAvailableNetworksCallbackOnComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUpdateAvailableNetworksCallback, MethodIUpdateAvailableNetworksCallbackOnComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUpdateAvailableNetworksCallback, MethodIUpdateAvailableNetworksCallbackOnComplete, _err)
 	}

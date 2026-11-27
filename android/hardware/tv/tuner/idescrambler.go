@@ -79,7 +79,7 @@ func (p *DescramblerProxy) SetDemuxSource(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDescrambler, MethodIDescramblerSetDemuxSource, TransactionIDescramblerSetDemuxSource)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDescrambler, MethodIDescramblerSetDemuxSource, TransactionIDescramblerSetDemuxSource)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDescrambler, MethodIDescramblerSetDemuxSource, _err)
 	}
@@ -142,7 +142,7 @@ func (p *DescramblerProxy) SetKeyToken(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDescrambler, MethodIDescramblerSetKeyToken, TransactionIDescramblerSetKeyToken)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDescrambler, MethodIDescramblerSetKeyToken, TransactionIDescramblerSetKeyToken)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDescrambler, MethodIDescramblerSetKeyToken, _err)
 	}
@@ -216,7 +216,7 @@ func (p *DescramblerProxy) AddPid(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDescrambler, MethodIDescramblerAddPid, TransactionIDescramblerAddPid)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDescrambler, MethodIDescramblerAddPid, TransactionIDescramblerAddPid)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDescrambler, MethodIDescramblerAddPid, _err)
 	}
@@ -295,7 +295,7 @@ func (p *DescramblerProxy) RemovePid(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDescrambler, MethodIDescramblerRemovePid, TransactionIDescramblerRemovePid)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDescrambler, MethodIDescramblerRemovePid, TransactionIDescramblerRemovePid)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDescrambler, MethodIDescramblerRemovePid, _err)
 	}
@@ -339,7 +339,7 @@ func (p *DescramblerProxy) Close(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDescrambler)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDescrambler, MethodIDescramblerClose, TransactionIDescramblerClose)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDescrambler, MethodIDescramblerClose, TransactionIDescramblerClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDescrambler, MethodIDescramblerClose, _err)
 	}

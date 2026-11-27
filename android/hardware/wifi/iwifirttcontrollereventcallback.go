@@ -88,7 +88,7 @@ func (p *WifiRttControllerEventCallbackProxy) OnResults(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiRttControllerEventCallback, MethodIWifiRttControllerEventCallbackOnResults, TransactionIWifiRttControllerEventCallbackOnResults)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiRttControllerEventCallback, MethodIWifiRttControllerEventCallbackOnResults, TransactionIWifiRttControllerEventCallbackOnResults)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiRttControllerEventCallback, MethodIWifiRttControllerEventCallbackOnResults, _err)
 	}

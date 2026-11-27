@@ -82,7 +82,7 @@ func (p *SoundTriggerHwProxy) GetProperties(
 	}()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerHw)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerHw, MethodISoundTriggerHwGetProperties, TransactionISoundTriggerHwGetProperties)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISoundTriggerHw, MethodISoundTriggerHwGetProperties, TransactionISoundTriggerHwGetProperties)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerHw, MethodISoundTriggerHwGetProperties, _err)
 	}
@@ -155,7 +155,7 @@ func (p *SoundTriggerHwProxy) RegisterGlobalCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerHw, MethodISoundTriggerHwRegisterGlobalCallback, TransactionISoundTriggerHwRegisterGlobalCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISoundTriggerHw, MethodISoundTriggerHwRegisterGlobalCallback, TransactionISoundTriggerHwRegisterGlobalCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerHw, MethodISoundTriggerHwRegisterGlobalCallback, _err)
 	}
@@ -234,7 +234,7 @@ func (p *SoundTriggerHwProxy) LoadSoundModel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerHw, MethodISoundTriggerHwLoadSoundModel, TransactionISoundTriggerHwLoadSoundModel)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISoundTriggerHw, MethodISoundTriggerHwLoadSoundModel, TransactionISoundTriggerHwLoadSoundModel)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerHw, MethodISoundTriggerHwLoadSoundModel, _err)
 	}
@@ -318,7 +318,7 @@ func (p *SoundTriggerHwProxy) LoadPhraseSoundModel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerHw, MethodISoundTriggerHwLoadPhraseSoundModel, TransactionISoundTriggerHwLoadPhraseSoundModel)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISoundTriggerHw, MethodISoundTriggerHwLoadPhraseSoundModel, TransactionISoundTriggerHwLoadPhraseSoundModel)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerHw, MethodISoundTriggerHwLoadPhraseSoundModel, _err)
 	}
@@ -383,7 +383,7 @@ func (p *SoundTriggerHwProxy) UnloadSoundModel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerHw, MethodISoundTriggerHwUnloadSoundModel, TransactionISoundTriggerHwUnloadSoundModel)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISoundTriggerHw, MethodISoundTriggerHwUnloadSoundModel, TransactionISoundTriggerHwUnloadSoundModel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerHw, MethodISoundTriggerHwUnloadSoundModel, _err)
 	}
@@ -459,7 +459,7 @@ func (p *SoundTriggerHwProxy) StartRecognition(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerHw, MethodISoundTriggerHwStartRecognition, TransactionISoundTriggerHwStartRecognition)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISoundTriggerHw, MethodISoundTriggerHwStartRecognition, TransactionISoundTriggerHwStartRecognition)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerHw, MethodISoundTriggerHwStartRecognition, _err)
 	}
@@ -514,7 +514,7 @@ func (p *SoundTriggerHwProxy) StopRecognition(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerHw, MethodISoundTriggerHwStopRecognition, TransactionISoundTriggerHwStopRecognition)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISoundTriggerHw, MethodISoundTriggerHwStopRecognition, TransactionISoundTriggerHwStopRecognition)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerHw, MethodISoundTriggerHwStopRecognition, _err)
 	}
@@ -569,7 +569,7 @@ func (p *SoundTriggerHwProxy) ForceRecognitionEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerHw, MethodISoundTriggerHwForceRecognitionEvent, TransactionISoundTriggerHwForceRecognitionEvent)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISoundTriggerHw, MethodISoundTriggerHwForceRecognitionEvent, TransactionISoundTriggerHwForceRecognitionEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerHw, MethodISoundTriggerHwForceRecognitionEvent, _err)
 	}
@@ -629,7 +629,7 @@ func (p *SoundTriggerHwProxy) QueryParameter(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerHw, MethodISoundTriggerHwQueryParameter, TransactionISoundTriggerHwQueryParameter)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISoundTriggerHw, MethodISoundTriggerHwQueryParameter, TransactionISoundTriggerHwQueryParameter)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerHw, MethodISoundTriggerHwQueryParameter, _err)
 	}
@@ -699,7 +699,7 @@ func (p *SoundTriggerHwProxy) GetParameter(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerHw, MethodISoundTriggerHwGetParameter, TransactionISoundTriggerHwGetParameter)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISoundTriggerHw, MethodISoundTriggerHwGetParameter, TransactionISoundTriggerHwGetParameter)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerHw, MethodISoundTriggerHwGetParameter, _err)
 	}
@@ -769,7 +769,7 @@ func (p *SoundTriggerHwProxy) SetParameter(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerHw, MethodISoundTriggerHwSetParameter, TransactionISoundTriggerHwSetParameter)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISoundTriggerHw, MethodISoundTriggerHwSetParameter, TransactionISoundTriggerHwSetParameter)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerHw, MethodISoundTriggerHwSetParameter, _err)
 	}

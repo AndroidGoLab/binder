@@ -70,7 +70,7 @@ func (p *DvrCallbackProxy) OnPlaybackStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDvrCallback, MethodIDvrCallbackOnPlaybackStatus, TransactionIDvrCallbackOnPlaybackStatus)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDvrCallback, MethodIDvrCallbackOnPlaybackStatus, TransactionIDvrCallbackOnPlaybackStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDvrCallback, MethodIDvrCallbackOnPlaybackStatus, _err)
 	}
@@ -114,7 +114,7 @@ func (p *DvrCallbackProxy) OnRecordStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDvrCallback, MethodIDvrCallbackOnRecordStatus, TransactionIDvrCallbackOnRecordStatus)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDvrCallback, MethodIDvrCallbackOnRecordStatus, TransactionIDvrCallbackOnRecordStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDvrCallback, MethodIDvrCallbackOnRecordStatus, _err)
 	}

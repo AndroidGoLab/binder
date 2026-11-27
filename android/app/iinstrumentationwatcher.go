@@ -98,7 +98,7 @@ func (p *InstrumentationWatcherProxy) InstrumentationStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstrumentationWatcher, MethodIInstrumentationWatcherInstrumentationStatus, TransactionIInstrumentationWatcherInstrumentationStatus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstrumentationWatcher, MethodIInstrumentationWatcherInstrumentationStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInstrumentationWatcher, MethodIInstrumentationWatcherInstrumentationStatus, _err)
 	}
@@ -184,7 +184,7 @@ func (p *InstrumentationWatcherProxy) InstrumentationFinished(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstrumentationWatcher, MethodIInstrumentationWatcherInstrumentationFinished, TransactionIInstrumentationWatcherInstrumentationFinished)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstrumentationWatcher, MethodIInstrumentationWatcherInstrumentationFinished)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInstrumentationWatcher, MethodIInstrumentationWatcherInstrumentationFinished, _err)
 	}

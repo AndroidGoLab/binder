@@ -101,7 +101,7 @@ func (p *QuickAccessWalletServiceProxy) OnWalletCardsRequested(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQuickAccessWalletService, MethodIQuickAccessWalletServiceOnWalletCardsRequested, TransactionIQuickAccessWalletServiceOnWalletCardsRequested)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQuickAccessWalletService, MethodIQuickAccessWalletServiceOnWalletCardsRequested)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQuickAccessWalletService, MethodIQuickAccessWalletServiceOnWalletCardsRequested, _err)
 	}
@@ -151,7 +151,7 @@ func (p *QuickAccessWalletServiceProxy) OnWalletCardSelected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQuickAccessWalletService, MethodIQuickAccessWalletServiceOnWalletCardSelected, TransactionIQuickAccessWalletServiceOnWalletCardSelected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQuickAccessWalletService, MethodIQuickAccessWalletServiceOnWalletCardSelected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQuickAccessWalletService, MethodIQuickAccessWalletServiceOnWalletCardSelected, _err)
 	}
@@ -179,7 +179,7 @@ func (p *QuickAccessWalletServiceProxy) OnWalletDismissed(
 	}()
 	_data.WriteInterfaceToken(DescriptorIQuickAccessWalletService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQuickAccessWalletService, MethodIQuickAccessWalletServiceOnWalletDismissed, TransactionIQuickAccessWalletServiceOnWalletDismissed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQuickAccessWalletService, MethodIQuickAccessWalletServiceOnWalletDismissed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQuickAccessWalletService, MethodIQuickAccessWalletServiceOnWalletDismissed, _err)
 	}
@@ -242,7 +242,7 @@ func (p *QuickAccessWalletServiceProxy) RegisterWalletServiceEventListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQuickAccessWalletService, MethodIQuickAccessWalletServiceRegisterWalletServiceEventListener, TransactionIQuickAccessWalletServiceRegisterWalletServiceEventListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQuickAccessWalletService, MethodIQuickAccessWalletServiceRegisterWalletServiceEventListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQuickAccessWalletService, MethodIQuickAccessWalletServiceRegisterWalletServiceEventListener, _err)
 	}
@@ -292,7 +292,7 @@ func (p *QuickAccessWalletServiceProxy) UnregisterWalletServiceEventListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQuickAccessWalletService, MethodIQuickAccessWalletServiceUnregisterWalletServiceEventListener, TransactionIQuickAccessWalletServiceUnregisterWalletServiceEventListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQuickAccessWalletService, MethodIQuickAccessWalletServiceUnregisterWalletServiceEventListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQuickAccessWalletService, MethodIQuickAccessWalletServiceUnregisterWalletServiceEventListener, _err)
 	}
@@ -344,7 +344,7 @@ func (p *QuickAccessWalletServiceProxy) OnTargetActivityIntentRequested(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQuickAccessWalletService, MethodIQuickAccessWalletServiceOnTargetActivityIntentRequested, TransactionIQuickAccessWalletServiceOnTargetActivityIntentRequested)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQuickAccessWalletService, MethodIQuickAccessWalletServiceOnTargetActivityIntentRequested)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQuickAccessWalletService, MethodIQuickAccessWalletServiceOnTargetActivityIntentRequested, _err)
 	}

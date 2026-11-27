@@ -78,7 +78,7 @@ func (p *DeviceVolumeBehaviorDispatcherProxy) DispatchDeviceVolumeBehaviorChange
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceVolumeBehaviorDispatcher, MethodIDeviceVolumeBehaviorDispatcherDispatchDeviceVolumeBehaviorChanged, TransactionIDeviceVolumeBehaviorDispatcherDispatchDeviceVolumeBehaviorChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceVolumeBehaviorDispatcher, MethodIDeviceVolumeBehaviorDispatcherDispatchDeviceVolumeBehaviorChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceVolumeBehaviorDispatcher, MethodIDeviceVolumeBehaviorDispatcherDispatchDeviceVolumeBehaviorChanged, _err)
 	}

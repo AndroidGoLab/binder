@@ -32,9 +32,7 @@ func (s *RouteSelectionDescriptor) MarshalParcel(
 	p.WritePaddedByte(s.Precedence)
 	p.WriteInt32(int32(s.SessionType))
 	p.WritePaddedByte(s.SscMode)
-	if s.SliceInfo == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.SliceInfo)))
 		for _, _item := range s.SliceInfo {
 			p.WriteInt32(1)
@@ -43,9 +41,7 @@ func (s *RouteSelectionDescriptor) MarshalParcel(
 			}
 		}
 	}
-	if s.Dnn == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Dnn)))
 		for _, _item := range s.Dnn {
 			p.WriteString16(_item)

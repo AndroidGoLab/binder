@@ -20,9 +20,21 @@ func (s *DemuxFilterSectionBits) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	p.WriteByteArray(s.Filter)
-	p.WriteByteArray(s.Mask)
-	p.WriteByteArray(s.Mode)
+	if s.Filter == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Filter)
+	}
+	if s.Mask == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Mask)
+	}
+	if s.Mode == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Mode)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

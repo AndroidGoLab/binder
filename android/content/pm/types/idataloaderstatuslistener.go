@@ -85,7 +85,7 @@ func (p *DataLoaderStatusListenerProxy) OnStatusChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataLoaderStatusListener, MethodIDataLoaderStatusListenerOnStatusChanged, TransactionIDataLoaderStatusListenerOnStatusChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataLoaderStatusListener, MethodIDataLoaderStatusListenerOnStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataLoaderStatusListener, MethodIDataLoaderStatusListenerOnStatusChanged, _err)
 	}

@@ -112,7 +112,7 @@ func (p *TransitionPlayerProxy) OnTransitionReady(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITransitionPlayer, MethodITransitionPlayerOnTransitionReady, TransactionITransitionPlayerOnTransitionReady)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITransitionPlayer, MethodITransitionPlayerOnTransitionReady)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITransitionPlayer, MethodITransitionPlayerOnTransitionReady, _err)
 	}
@@ -175,7 +175,7 @@ func (p *TransitionPlayerProxy) RequestStartTransition(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITransitionPlayer, MethodITransitionPlayerRequestStartTransition, TransactionITransitionPlayerRequestStartTransition)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITransitionPlayer, MethodITransitionPlayerRequestStartTransition)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITransitionPlayer, MethodITransitionPlayerRequestStartTransition, _err)
 	}

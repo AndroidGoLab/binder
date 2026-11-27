@@ -24,9 +24,7 @@ func (s *VendorAtom) MarshalParcel(
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteString16(s.ReverseDomainName)
 	p.WriteInt32(s.AtomId)
-	if s.Values == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Values)))
 		for _, _item := range s.Values {
 			p.WriteInt32(1)

@@ -78,7 +78,7 @@ func (p *SendMgmtFrameEventProxy) OnAck(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISendMgmtFrameEvent, MethodISendMgmtFrameEventOnAck, TransactionISendMgmtFrameEventOnAck)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISendMgmtFrameEvent, MethodISendMgmtFrameEventOnAck)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISendMgmtFrameEvent, MethodISendMgmtFrameEventOnAck, _err)
 	}
@@ -122,7 +122,7 @@ func (p *SendMgmtFrameEventProxy) OnFailure(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISendMgmtFrameEvent, MethodISendMgmtFrameEventOnFailure, TransactionISendMgmtFrameEventOnFailure)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISendMgmtFrameEvent, MethodISendMgmtFrameEventOnFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISendMgmtFrameEvent, MethodISendMgmtFrameEventOnFailure, _err)
 	}

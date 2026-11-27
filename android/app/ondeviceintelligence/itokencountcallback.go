@@ -71,7 +71,7 @@ func (p *TokenCountCallbackProxy) OnSuccess(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITokenCountCallback, MethodITokenCountCallbackOnSuccess, TransactionITokenCountCallbackOnSuccess)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITokenCountCallback, MethodITokenCountCallbackOnSuccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITokenCountCallback, MethodITokenCountCallbackOnSuccess, _err)
 	}
@@ -142,7 +142,7 @@ func (p *TokenCountCallbackProxy) OnFailure(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITokenCountCallback, MethodITokenCountCallbackOnFailure, TransactionITokenCountCallbackOnFailure)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITokenCountCallback, MethodITokenCountCallbackOnFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITokenCountCallback, MethodITokenCountCallbackOnFailure, _err)
 	}

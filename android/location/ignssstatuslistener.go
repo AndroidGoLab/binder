@@ -60,7 +60,7 @@ func (p *GnssStatusListenerProxy) OnGnssStarted(
 	}()
 	_data.WriteInterfaceToken(DescriptorIGnssStatusListener)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssStatusListener, MethodIGnssStatusListenerOnGnssStarted, TransactionIGnssStatusListenerOnGnssStarted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnssStatusListener, MethodIGnssStatusListenerOnGnssStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssStatusListener, MethodIGnssStatusListenerOnGnssStarted, _err)
 	}
@@ -88,7 +88,7 @@ func (p *GnssStatusListenerProxy) OnGnssStopped(
 	}()
 	_data.WriteInterfaceToken(DescriptorIGnssStatusListener)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssStatusListener, MethodIGnssStatusListenerOnGnssStopped, TransactionIGnssStatusListenerOnGnssStopped)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnssStatusListener, MethodIGnssStatusListenerOnGnssStopped)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssStatusListener, MethodIGnssStatusListenerOnGnssStopped, _err)
 	}
@@ -132,7 +132,7 @@ func (p *GnssStatusListenerProxy) OnFirstFix(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssStatusListener, MethodIGnssStatusListenerOnFirstFix, TransactionIGnssStatusListenerOnFirstFix)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnssStatusListener, MethodIGnssStatusListenerOnFirstFix)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssStatusListener, MethodIGnssStatusListenerOnFirstFix, _err)
 	}
@@ -182,7 +182,7 @@ func (p *GnssStatusListenerProxy) OnSvStatusChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssStatusListener, MethodIGnssStatusListenerOnSvStatusChanged, TransactionIGnssStatusListenerOnSvStatusChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnssStatusListener, MethodIGnssStatusListenerOnSvStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssStatusListener, MethodIGnssStatusListenerOnSvStatusChanged, _err)
 	}

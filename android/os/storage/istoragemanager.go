@@ -260,7 +260,7 @@ func (p *StorageManagerProxy) RegisterListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerRegisterListener, TransactionIStorageManagerRegisterListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerRegisterListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerRegisterListener, _err)
 	}
@@ -328,7 +328,7 @@ func (p *StorageManagerProxy) UnregisterListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerUnregisterListener, TransactionIStorageManagerUnregisterListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerUnregisterListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerUnregisterListener, _err)
 	}
@@ -396,7 +396,7 @@ func (p *StorageManagerProxy) Shutdown(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerShutdown, TransactionIStorageManagerShutdown)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerShutdown)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerShutdown, _err)
 	}
@@ -490,7 +490,7 @@ func (p *StorageManagerProxy) MountObb(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerMountObb, TransactionIStorageManagerMountObb)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerMountObb)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerMountObb, _err)
 	}
@@ -573,7 +573,7 @@ func (p *StorageManagerProxy) UnmountObb(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerUnmountObb, TransactionIStorageManagerUnmountObb)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerUnmountObb)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerUnmountObb, _err)
 	}
@@ -633,7 +633,7 @@ func (p *StorageManagerProxy) IsObbMounted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerIsObbMounted, TransactionIStorageManagerIsObbMounted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerIsObbMounted)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerIsObbMounted, _err)
 	}
@@ -693,7 +693,7 @@ func (p *StorageManagerProxy) GetMountedObbPath(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerGetMountedObbPath, TransactionIStorageManagerGetMountedObbPath)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerGetMountedObbPath)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerGetMountedObbPath, _err)
 	}
@@ -762,7 +762,7 @@ func (p *StorageManagerProxy) GetVolumeList(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerGetVolumeList, TransactionIStorageManagerGetVolumeList)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerGetVolumeList)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerGetVolumeList, _err)
 	}
@@ -845,7 +845,7 @@ func (p *StorageManagerProxy) Mkdirs(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerMkdirs, TransactionIStorageManagerMkdirs)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerMkdirs)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerMkdirs, _err)
 	}
@@ -884,7 +884,7 @@ func (p *StorageManagerProxy) LastMaintenance(
 	}()
 	_data.WriteInterfaceToken(DescriptorIStorageManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerLastMaintenance, TransactionIStorageManagerLastMaintenance)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerLastMaintenance)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerLastMaintenance, _err)
 	}
@@ -928,7 +928,7 @@ func (p *StorageManagerProxy) RunMaintenance(
 	}()
 	_data.WriteInterfaceToken(DescriptorIStorageManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerRunMaintenance, TransactionIStorageManagerRunMaintenance)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerRunMaintenance)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerRunMaintenance, _err)
 	}
@@ -967,7 +967,7 @@ func (p *StorageManagerProxy) GetDisks(
 	}()
 	_data.WriteInterfaceToken(DescriptorIStorageManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerGetDisks, TransactionIStorageManagerGetDisks)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerGetDisks)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerGetDisks, _err)
 	}
@@ -1045,7 +1045,7 @@ func (p *StorageManagerProxy) GetVolumes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerGetVolumes, TransactionIStorageManagerGetVolumes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerGetVolumes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerGetVolumes, _err)
 	}
@@ -1123,7 +1123,7 @@ func (p *StorageManagerProxy) GetVolumeRecords(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerGetVolumeRecords, TransactionIStorageManagerGetVolumeRecords)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerGetVolumeRecords)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerGetVolumeRecords, _err)
 	}
@@ -1201,7 +1201,7 @@ func (p *StorageManagerProxy) Mount(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerMount, TransactionIStorageManagerMount)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerMount)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerMount, _err)
 	}
@@ -1256,7 +1256,7 @@ func (p *StorageManagerProxy) Unmount(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerUnmount, TransactionIStorageManagerUnmount)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerUnmount)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerUnmount, _err)
 	}
@@ -1311,7 +1311,7 @@ func (p *StorageManagerProxy) Format(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerFormat, TransactionIStorageManagerFormat)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerFormat)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerFormat, _err)
 	}
@@ -1366,7 +1366,7 @@ func (p *StorageManagerProxy) PartitionPublic(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerPartitionPublic, TransactionIStorageManagerPartitionPublic)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerPartitionPublic)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerPartitionPublic, _err)
 	}
@@ -1421,7 +1421,7 @@ func (p *StorageManagerProxy) PartitionPrivate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerPartitionPrivate, TransactionIStorageManagerPartitionPrivate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerPartitionPrivate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerPartitionPrivate, _err)
 	}
@@ -1481,7 +1481,7 @@ func (p *StorageManagerProxy) PartitionMixed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerPartitionMixed, TransactionIStorageManagerPartitionMixed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerPartitionMixed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerPartitionMixed, _err)
 	}
@@ -1541,7 +1541,7 @@ func (p *StorageManagerProxy) SetVolumeNickname(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerSetVolumeNickname, TransactionIStorageManagerSetVolumeNickname)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerSetVolumeNickname)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerSetVolumeNickname, _err)
 	}
@@ -1606,7 +1606,7 @@ func (p *StorageManagerProxy) SetVolumeUserFlags(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerSetVolumeUserFlags, TransactionIStorageManagerSetVolumeUserFlags)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerSetVolumeUserFlags)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerSetVolumeUserFlags, _err)
 	}
@@ -1661,7 +1661,7 @@ func (p *StorageManagerProxy) ForgetVolume(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerForgetVolume, TransactionIStorageManagerForgetVolume)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerForgetVolume)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerForgetVolume, _err)
 	}
@@ -1700,7 +1700,7 @@ func (p *StorageManagerProxy) ForgetAllVolumes(
 	}()
 	_data.WriteInterfaceToken(DescriptorIStorageManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerForgetAllVolumes, TransactionIStorageManagerForgetAllVolumes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerForgetAllVolumes)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerForgetAllVolumes, _err)
 	}
@@ -1739,7 +1739,7 @@ func (p *StorageManagerProxy) GetPrimaryStorageUuid(
 	}()
 	_data.WriteInterfaceToken(DescriptorIStorageManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerGetPrimaryStorageUuid, TransactionIStorageManagerGetPrimaryStorageUuid)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerGetPrimaryStorageUuid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerGetPrimaryStorageUuid, _err)
 	}
@@ -1812,7 +1812,7 @@ func (p *StorageManagerProxy) SetPrimaryStorageUuid(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerSetPrimaryStorageUuid, TransactionIStorageManagerSetPrimaryStorageUuid)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerSetPrimaryStorageUuid)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerSetPrimaryStorageUuid, _err)
 	}
@@ -1885,7 +1885,7 @@ func (p *StorageManagerProxy) Benchmark(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerBenchmark, TransactionIStorageManagerBenchmark)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerBenchmark)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerBenchmark, _err)
 	}
@@ -1950,7 +1950,7 @@ func (p *StorageManagerProxy) SetDebugFlags(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerSetDebugFlags, TransactionIStorageManagerSetDebugFlags)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerSetDebugFlags)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerSetDebugFlags, _err)
 	}
@@ -2010,7 +2010,7 @@ func (p *StorageManagerProxy) CreateUserStorageKeys(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerCreateUserStorageKeys, TransactionIStorageManagerCreateUserStorageKeys)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerCreateUserStorageKeys)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerCreateUserStorageKeys, _err)
 	}
@@ -2065,7 +2065,7 @@ func (p *StorageManagerProxy) DestroyUserStorageKeys(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerDestroyUserStorageKeys, TransactionIStorageManagerDestroyUserStorageKeys)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerDestroyUserStorageKeys)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerDestroyUserStorageKeys, _err)
 	}
@@ -2112,11 +2112,7 @@ func (p *StorageManagerProxy) UnlockCeStorage(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
-		if secret == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(secret)
-		}
+		_data.WriteByteArray(secret)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -2124,16 +2120,12 @@ func (p *StorageManagerProxy) UnlockCeStorage(
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			case 1:
-				if secret == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(secret)
-				}
+				_data.WriteByteArray(secret)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerUnlockCeStorage, TransactionIStorageManagerUnlockCeStorage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerUnlockCeStorage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerUnlockCeStorage, _err)
 	}
@@ -2188,7 +2180,7 @@ func (p *StorageManagerProxy) LockCeStorage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerLockCeStorage, TransactionIStorageManagerLockCeStorage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerLockCeStorage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerLockCeStorage, _err)
 	}
@@ -2243,7 +2235,7 @@ func (p *StorageManagerProxy) IsCeStorageUnlocked(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerIsCeStorageUnlocked, TransactionIStorageManagerIsCeStorageUnlocked)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerIsCeStorageUnlocked)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerIsCeStorageUnlocked, _err)
 	}
@@ -2313,7 +2305,7 @@ func (p *StorageManagerProxy) PrepareUserStorage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerPrepareUserStorage, TransactionIStorageManagerPrepareUserStorage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerPrepareUserStorage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerPrepareUserStorage, _err)
 	}
@@ -2378,7 +2370,7 @@ func (p *StorageManagerProxy) DestroyUserStorage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerDestroyUserStorage, TransactionIStorageManagerDestroyUserStorage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerDestroyUserStorage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerDestroyUserStorage, _err)
 	}
@@ -2425,11 +2417,7 @@ func (p *StorageManagerProxy) SetCeStorageProtection(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
-		if secret == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(secret)
-		}
+		_data.WriteByteArray(secret)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -2437,16 +2425,12 @@ func (p *StorageManagerProxy) SetCeStorageProtection(
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			case 1:
-				if secret == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(secret)
-				}
+				_data.WriteByteArray(secret)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerSetCeStorageProtection, TransactionIStorageManagerSetCeStorageProtection)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerSetCeStorageProtection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerSetCeStorageProtection, _err)
 	}
@@ -2514,7 +2498,7 @@ func (p *StorageManagerProxy) Fstrim(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerFstrim, TransactionIStorageManagerFstrim)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerFstrim)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerFstrim, _err)
 	}
@@ -2558,7 +2542,7 @@ func (p *StorageManagerProxy) MountProxyFileDescriptorBridge(
 	}()
 	_data.WriteInterfaceToken(DescriptorIStorageManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerMountProxyFileDescriptorBridge, TransactionIStorageManagerMountProxyFileDescriptorBridge)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerMountProxyFileDescriptorBridge)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerMountProxyFileDescriptorBridge, _err)
 	}
@@ -2633,7 +2617,7 @@ func (p *StorageManagerProxy) OpenProxyFileDescriptor(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerOpenProxyFileDescriptor, TransactionIStorageManagerOpenProxyFileDescriptor)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerOpenProxyFileDescriptor)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerOpenProxyFileDescriptor, _err)
 	}
@@ -2698,7 +2682,7 @@ func (p *StorageManagerProxy) GetCacheQuotaBytes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerGetCacheQuotaBytes, TransactionIStorageManagerGetCacheQuotaBytes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerGetCacheQuotaBytes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerGetCacheQuotaBytes, _err)
 	}
@@ -2763,7 +2747,7 @@ func (p *StorageManagerProxy) GetCacheSizeBytes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerGetCacheSizeBytes, TransactionIStorageManagerGetCacheSizeBytes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerGetCacheSizeBytes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerGetCacheSizeBytes, _err)
 	}
@@ -2833,7 +2817,7 @@ func (p *StorageManagerProxy) GetAllocatableBytes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerGetAllocatableBytes, TransactionIStorageManagerGetAllocatableBytes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerGetAllocatableBytes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerGetAllocatableBytes, _err)
 	}
@@ -2908,7 +2892,7 @@ func (p *StorageManagerProxy) AllocateBytes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerAllocateBytes, TransactionIStorageManagerAllocateBytes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerAllocateBytes)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerAllocateBytes, _err)
 	}
@@ -2947,7 +2931,7 @@ func (p *StorageManagerProxy) RunIdleMaintenance(
 	}()
 	_data.WriteInterfaceToken(DescriptorIStorageManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerRunIdleMaintenance, TransactionIStorageManagerRunIdleMaintenance)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerRunIdleMaintenance)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerRunIdleMaintenance, _err)
 	}
@@ -2986,7 +2970,7 @@ func (p *StorageManagerProxy) AbortIdleMaintenance(
 	}()
 	_data.WriteInterfaceToken(DescriptorIStorageManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerAbortIdleMaintenance, TransactionIStorageManagerAbortIdleMaintenance)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerAbortIdleMaintenance)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerAbortIdleMaintenance, _err)
 	}
@@ -3025,7 +3009,7 @@ func (p *StorageManagerProxy) CommitChanges(
 	}()
 	_data.WriteInterfaceToken(DescriptorIStorageManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerCommitChanges, TransactionIStorageManagerCommitChanges)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerCommitChanges)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerCommitChanges, _err)
 	}
@@ -3064,7 +3048,7 @@ func (p *StorageManagerProxy) SupportsCheckpoint(
 	}()
 	_data.WriteInterfaceToken(DescriptorIStorageManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerSupportsCheckpoint, TransactionIStorageManagerSupportsCheckpoint)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerSupportsCheckpoint)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerSupportsCheckpoint, _err)
 	}
@@ -3124,7 +3108,7 @@ func (p *StorageManagerProxy) StartCheckpoint(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerStartCheckpoint, TransactionIStorageManagerStartCheckpoint)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerStartCheckpoint)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerStartCheckpoint, _err)
 	}
@@ -3163,7 +3147,7 @@ func (p *StorageManagerProxy) NeedsCheckpoint(
 	}()
 	_data.WriteInterfaceToken(DescriptorIStorageManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerNeedsCheckpoint, TransactionIStorageManagerNeedsCheckpoint)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerNeedsCheckpoint)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerNeedsCheckpoint, _err)
 	}
@@ -3228,7 +3212,7 @@ func (p *StorageManagerProxy) AbortChanges(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerAbortChanges, TransactionIStorageManagerAbortChanges)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerAbortChanges)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerAbortChanges, _err)
 	}
@@ -3283,7 +3267,7 @@ func (p *StorageManagerProxy) FixupAppDir(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerFixupAppDir, TransactionIStorageManagerFixupAppDir)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerFixupAppDir)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerFixupAppDir, _err)
 	}
@@ -3348,7 +3332,7 @@ func (p *StorageManagerProxy) DisableAppDataIsolation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerDisableAppDataIsolation, TransactionIStorageManagerDisableAppDataIsolation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerDisableAppDataIsolation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerDisableAppDataIsolation, _err)
 	}
@@ -3412,7 +3396,7 @@ func (p *StorageManagerProxy) GetManageSpaceActivityIntent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerGetManageSpaceActivityIntent, TransactionIStorageManagerGetManageSpaceActivityIntent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerGetManageSpaceActivityIntent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerGetManageSpaceActivityIntent, _err)
 	}
@@ -3497,7 +3481,7 @@ func (p *StorageManagerProxy) NotifyAppIoBlocked(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerNotifyAppIoBlocked, TransactionIStorageManagerNotifyAppIoBlocked)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerNotifyAppIoBlocked)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerNotifyAppIoBlocked, _err)
 	}
@@ -3567,7 +3551,7 @@ func (p *StorageManagerProxy) NotifyAppIoResumed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerNotifyAppIoResumed, TransactionIStorageManagerNotifyAppIoResumed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerNotifyAppIoResumed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerNotifyAppIoResumed, _err)
 	}
@@ -3627,7 +3611,7 @@ func (p *StorageManagerProxy) GetExternalStorageMountMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerGetExternalStorageMountMode, TransactionIStorageManagerGetExternalStorageMountMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerGetExternalStorageMountMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerGetExternalStorageMountMode, _err)
 	}
@@ -3702,7 +3686,7 @@ func (p *StorageManagerProxy) IsAppIoBlocked(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerIsAppIoBlocked, TransactionIStorageManagerIsAppIoBlocked)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerIsAppIoBlocked)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerIsAppIoBlocked, _err)
 	}
@@ -3762,7 +3746,7 @@ func (p *StorageManagerProxy) SetCloudMediaProvider(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerSetCloudMediaProvider, TransactionIStorageManagerSetCloudMediaProvider)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerSetCloudMediaProvider)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerSetCloudMediaProvider, _err)
 	}
@@ -3801,7 +3785,7 @@ func (p *StorageManagerProxy) GetCloudMediaProvider(
 	}()
 	_data.WriteInterfaceToken(DescriptorIStorageManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerGetCloudMediaProvider, TransactionIStorageManagerGetCloudMediaProvider)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerGetCloudMediaProvider)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerGetCloudMediaProvider, _err)
 	}
@@ -3845,7 +3829,7 @@ func (p *StorageManagerProxy) GetInternalStorageBlockDeviceSize(
 	}()
 	_data.WriteInterfaceToken(DescriptorIStorageManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerGetInternalStorageBlockDeviceSize, TransactionIStorageManagerGetInternalStorageBlockDeviceSize)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerGetInternalStorageBlockDeviceSize)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerGetInternalStorageBlockDeviceSize, _err)
 	}
@@ -3889,7 +3873,7 @@ func (p *StorageManagerProxy) GetInternalStorageRemainingLifetime(
 	}()
 	_data.WriteInterfaceToken(DescriptorIStorageManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageManager, MethodIStorageManagerGetInternalStorageRemainingLifetime, TransactionIStorageManagerGetInternalStorageRemainingLifetime)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerGetInternalStorageRemainingLifetime)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageManager, MethodIStorageManagerGetInternalStorageRemainingLifetime, _err)
 	}

@@ -96,7 +96,7 @@ func (p *PowerProxy) SetMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPower, MethodIPowerSetMode, TransactionIPowerSetMode)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPower, MethodIPowerSetMode, TransactionIPowerSetMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPower, MethodIPowerSetMode, _err)
 	}
@@ -140,7 +140,7 @@ func (p *PowerProxy) IsModeSupported(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPower, MethodIPowerIsModeSupported, TransactionIPowerIsModeSupported)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPower, MethodIPowerIsModeSupported, TransactionIPowerIsModeSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPower, MethodIPowerIsModeSupported, _err)
 	}
@@ -205,7 +205,7 @@ func (p *PowerProxy) SetBoost(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPower, MethodIPowerSetBoost, TransactionIPowerSetBoost)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPower, MethodIPowerSetBoost, TransactionIPowerSetBoost)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPower, MethodIPowerSetBoost, _err)
 	}
@@ -249,7 +249,7 @@ func (p *PowerProxy) IsBoostSupported(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPower, MethodIPowerIsBoostSupported, TransactionIPowerIsBoostSupported)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPower, MethodIPowerIsBoostSupported, TransactionIPowerIsBoostSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPower, MethodIPowerIsBoostSupported, _err)
 	}
@@ -338,7 +338,7 @@ func (p *PowerProxy) CreateHintSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPower, MethodIPowerCreateHintSession, TransactionIPowerCreateHintSession)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPower, MethodIPowerCreateHintSession, TransactionIPowerCreateHintSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPower, MethodIPowerCreateHintSession, _err)
 	}
@@ -390,7 +390,7 @@ func (p *PowerProxy) GetHintSessionPreferredRate(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPower)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPower, MethodIPowerGetHintSessionPreferredRate, TransactionIPowerGetHintSessionPreferredRate)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPower, MethodIPowerGetHintSessionPreferredRate, TransactionIPowerGetHintSessionPreferredRate)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPower, MethodIPowerGetHintSessionPreferredRate, _err)
 	}
@@ -453,7 +453,9 @@ func (p *PowerProxy) CreateHintSessionWithConfig(
 		"[I",
 		"J",
 		"I",
+		"Landroid/hardware/power/SessionConfig;",
 	}
+	_sent5 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(tgid)
 		_data.WriteInt32(uid)
@@ -467,6 +469,7 @@ func (p *PowerProxy) CreateHintSessionWithConfig(
 		_data.WriteInt32(int32(tag))
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent5 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
@@ -484,11 +487,13 @@ func (p *PowerProxy) CreateHintSessionWithConfig(
 				_data.WriteInt64(durationNanos)
 			case 4:
 				_data.WriteInt32(int32(tag))
+			case 5:
+				_sent5 = true
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPower, MethodIPowerCreateHintSessionWithConfig, TransactionIPowerCreateHintSessionWithConfig)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPower, MethodIPowerCreateHintSessionWithConfig, TransactionIPowerCreateHintSessionWithConfig)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPower, MethodIPowerCreateHintSessionWithConfig, _err)
 	}
@@ -525,14 +530,16 @@ func (p *PowerProxy) CreateHintSessionWithConfig(
 	if _binder != nil {
 		_result = NewPowerHintSessionProxy(_binder)
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*config).UnmarshalParcel(_reply); _err != nil {
+	if _sent5 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*config).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -572,7 +579,7 @@ func (p *PowerProxy) GetSessionChannel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPower, MethodIPowerGetSessionChannel, TransactionIPowerGetSessionChannel)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPower, MethodIPowerGetSessionChannel, TransactionIPowerGetSessionChannel)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPower, MethodIPowerGetSessionChannel, _err)
 	}
@@ -642,7 +649,7 @@ func (p *PowerProxy) CloseSessionChannel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPower, MethodIPowerCloseSessionChannel, TransactionIPowerCloseSessionChannel)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPower, MethodIPowerCloseSessionChannel, TransactionIPowerCloseSessionChannel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPower, MethodIPowerCloseSessionChannel, _err)
 	}

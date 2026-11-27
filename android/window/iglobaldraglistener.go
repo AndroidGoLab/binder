@@ -78,7 +78,7 @@ func (p *GlobalDragListenerProxy) OnCrossWindowDrop(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGlobalDragListener, MethodIGlobalDragListenerOnCrossWindowDrop, TransactionIGlobalDragListenerOnCrossWindowDrop)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGlobalDragListener, MethodIGlobalDragListenerOnCrossWindowDrop)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGlobalDragListener, MethodIGlobalDragListenerOnCrossWindowDrop, _err)
 	}
@@ -141,7 +141,7 @@ func (p *GlobalDragListenerProxy) OnUnhandledDrop(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGlobalDragListener, MethodIGlobalDragListenerOnUnhandledDrop, TransactionIGlobalDragListenerOnUnhandledDrop)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGlobalDragListener, MethodIGlobalDragListenerOnUnhandledDrop)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGlobalDragListener, MethodIGlobalDragListenerOnUnhandledDrop, _err)
 	}

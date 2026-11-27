@@ -57,7 +57,9 @@ func (p *SipDialogStateCallbackProxy) OnActiveSipDialogsChanged(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if dialogs == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(dialogs)))
 			for _, _item := range dialogs {
 				_data.WriteInt32(1)
@@ -71,7 +73,9 @@ func (p *SipDialogStateCallbackProxy) OnActiveSipDialogsChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if dialogs == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(dialogs)))
 					for _, _item := range dialogs {
 						_data.WriteInt32(1)
@@ -84,7 +88,7 @@ func (p *SipDialogStateCallbackProxy) OnActiveSipDialogsChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISipDialogStateCallback, MethodISipDialogStateCallbackOnActiveSipDialogsChanged, TransactionISipDialogStateCallbackOnActiveSipDialogsChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISipDialogStateCallback, MethodISipDialogStateCallbackOnActiveSipDialogsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISipDialogStateCallback, MethodISipDialogStateCallbackOnActiveSipDialogsChanged, _err)
 	}

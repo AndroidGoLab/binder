@@ -28,9 +28,7 @@ func (s *IGnssDebugDebugData) MarshalParcel(
 	if _err := s.Time.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	if s.SatelliteDataArray == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.SatelliteDataArray)))
 		for _, _item := range s.SatelliteDataArray {
 			p.WriteInt32(1)

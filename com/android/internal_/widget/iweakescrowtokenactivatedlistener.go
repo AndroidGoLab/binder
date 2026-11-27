@@ -72,7 +72,7 @@ func (p *WeakEscrowTokenActivatedListenerProxy) OnWeakEscrowTokenActivated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWeakEscrowTokenActivatedListener, MethodIWeakEscrowTokenActivatedListenerOnWeakEscrowTokenActivated, TransactionIWeakEscrowTokenActivatedListenerOnWeakEscrowTokenActivated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWeakEscrowTokenActivatedListener, MethodIWeakEscrowTokenActivatedListenerOnWeakEscrowTokenActivated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWeakEscrowTokenActivatedListener, MethodIWeakEscrowTokenActivatedListenerOnWeakEscrowTokenActivated, _err)
 	}

@@ -86,7 +86,7 @@ func (p *BootControlProxy) GetActiveBootSlot(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBootControl)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlGetActiveBootSlot, TransactionIBootControlGetActiveBootSlot)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlGetActiveBootSlot, TransactionIBootControlGetActiveBootSlot)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBootControl, MethodIBootControlGetActiveBootSlot, _err)
 	}
@@ -130,7 +130,7 @@ func (p *BootControlProxy) GetCurrentSlot(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBootControl)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlGetCurrentSlot, TransactionIBootControlGetCurrentSlot)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlGetCurrentSlot, TransactionIBootControlGetCurrentSlot)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBootControl, MethodIBootControlGetCurrentSlot, _err)
 	}
@@ -174,7 +174,7 @@ func (p *BootControlProxy) GetNumberSlots(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBootControl)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlGetNumberSlots, TransactionIBootControlGetNumberSlots)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlGetNumberSlots, TransactionIBootControlGetNumberSlots)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBootControl, MethodIBootControlGetNumberSlots, _err)
 	}
@@ -218,7 +218,7 @@ func (p *BootControlProxy) GetSnapshotMergeStatus(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBootControl)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlGetSnapshotMergeStatus, TransactionIBootControlGetSnapshotMergeStatus)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlGetSnapshotMergeStatus, TransactionIBootControlGetSnapshotMergeStatus)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBootControl, MethodIBootControlGetSnapshotMergeStatus, _err)
 	}
@@ -279,7 +279,7 @@ func (p *BootControlProxy) GetSuffix(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlGetSuffix, TransactionIBootControlGetSuffix)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlGetSuffix, TransactionIBootControlGetSuffix)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBootControl, MethodIBootControlGetSuffix, _err)
 	}
@@ -339,7 +339,7 @@ func (p *BootControlProxy) IsSlotBootable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlIsSlotBootable, TransactionIBootControlIsSlotBootable)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlIsSlotBootable, TransactionIBootControlIsSlotBootable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBootControl, MethodIBootControlIsSlotBootable, _err)
 	}
@@ -399,7 +399,7 @@ func (p *BootControlProxy) IsSlotMarkedSuccessful(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlIsSlotMarkedSuccessful, TransactionIBootControlIsSlotMarkedSuccessful)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlIsSlotMarkedSuccessful, TransactionIBootControlIsSlotMarkedSuccessful)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBootControl, MethodIBootControlIsSlotMarkedSuccessful, _err)
 	}
@@ -443,7 +443,7 @@ func (p *BootControlProxy) MarkBootSuccessful(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBootControl)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlMarkBootSuccessful, TransactionIBootControlMarkBootSuccessful)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlMarkBootSuccessful, TransactionIBootControlMarkBootSuccessful)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBootControl, MethodIBootControlMarkBootSuccessful, _err)
 	}
@@ -498,7 +498,7 @@ func (p *BootControlProxy) SetActiveBootSlot(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlSetActiveBootSlot, TransactionIBootControlSetActiveBootSlot)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlSetActiveBootSlot, TransactionIBootControlSetActiveBootSlot)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBootControl, MethodIBootControlSetActiveBootSlot, _err)
 	}
@@ -553,7 +553,7 @@ func (p *BootControlProxy) SetSlotAsUnbootable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlSetSlotAsUnbootable, TransactionIBootControlSetSlotAsUnbootable)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlSetSlotAsUnbootable, TransactionIBootControlSetSlotAsUnbootable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBootControl, MethodIBootControlSetSlotAsUnbootable, _err)
 	}
@@ -608,7 +608,7 @@ func (p *BootControlProxy) SetSnapshotMergeStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlSetSnapshotMergeStatus, TransactionIBootControlSetSnapshotMergeStatus)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlSetSnapshotMergeStatus, TransactionIBootControlSetSnapshotMergeStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBootControl, MethodIBootControlSetSnapshotMergeStatus, _err)
 	}

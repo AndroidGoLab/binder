@@ -62,7 +62,9 @@ func (p *ContextHubTransactionCallbackProxy) OnQueryResponse(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(result)
-		{
+		if nanoappList == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(nanoappList)))
 			for _, _item := range nanoappList {
 				_data.WriteInt32(1)
@@ -78,7 +80,9 @@ func (p *ContextHubTransactionCallbackProxy) OnQueryResponse(
 			case 0:
 				_data.WriteInt32(result)
 			case 1:
-				{
+				if nanoappList == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(nanoappList)))
 					for _, _item := range nanoappList {
 						_data.WriteInt32(1)
@@ -91,7 +95,7 @@ func (p *ContextHubTransactionCallbackProxy) OnQueryResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHubTransactionCallback, MethodIContextHubTransactionCallbackOnQueryResponse, TransactionIContextHubTransactionCallbackOnQueryResponse)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContextHubTransactionCallback, MethodIContextHubTransactionCallbackOnQueryResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHubTransactionCallback, MethodIContextHubTransactionCallbackOnQueryResponse, _err)
 	}
@@ -135,7 +139,7 @@ func (p *ContextHubTransactionCallbackProxy) OnTransactionComplete(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHubTransactionCallback, MethodIContextHubTransactionCallbackOnTransactionComplete, TransactionIContextHubTransactionCallbackOnTransactionComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContextHubTransactionCallback, MethodIContextHubTransactionCallbackOnTransactionComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHubTransactionCallback, MethodIContextHubTransactionCallbackOnTransactionComplete, _err)
 	}

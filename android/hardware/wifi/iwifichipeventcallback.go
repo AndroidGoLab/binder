@@ -85,7 +85,7 @@ func (p *WifiChipEventCallbackProxy) OnChipReconfigureFailure(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiChipEventCallback, MethodIWifiChipEventCallbackOnChipReconfigureFailure, TransactionIWifiChipEventCallbackOnChipReconfigureFailure)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiChipEventCallback, MethodIWifiChipEventCallbackOnChipReconfigureFailure, TransactionIWifiChipEventCallbackOnChipReconfigureFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiChipEventCallback, MethodIWifiChipEventCallbackOnChipReconfigureFailure, _err)
 	}
@@ -129,7 +129,7 @@ func (p *WifiChipEventCallbackProxy) OnChipReconfigured(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiChipEventCallback, MethodIWifiChipEventCallbackOnChipReconfigured, TransactionIWifiChipEventCallbackOnChipReconfigured)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiChipEventCallback, MethodIWifiChipEventCallbackOnChipReconfigured, TransactionIWifiChipEventCallbackOnChipReconfigured)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiChipEventCallback, MethodIWifiChipEventCallbackOnChipReconfigured, _err)
 	}
@@ -186,7 +186,7 @@ func (p *WifiChipEventCallbackProxy) OnDebugErrorAlert(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiChipEventCallback, MethodIWifiChipEventCallbackOnDebugErrorAlert, TransactionIWifiChipEventCallbackOnDebugErrorAlert)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiChipEventCallback, MethodIWifiChipEventCallbackOnDebugErrorAlert, TransactionIWifiChipEventCallbackOnDebugErrorAlert)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiChipEventCallback, MethodIWifiChipEventCallbackOnDebugErrorAlert, _err)
 	}
@@ -249,7 +249,7 @@ func (p *WifiChipEventCallbackProxy) OnDebugRingBufferDataAvailable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiChipEventCallback, MethodIWifiChipEventCallbackOnDebugRingBufferDataAvailable, TransactionIWifiChipEventCallbackOnDebugRingBufferDataAvailable)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiChipEventCallback, MethodIWifiChipEventCallbackOnDebugRingBufferDataAvailable, TransactionIWifiChipEventCallbackOnDebugRingBufferDataAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiChipEventCallback, MethodIWifiChipEventCallbackOnDebugRingBufferDataAvailable, _err)
 	}
@@ -298,7 +298,7 @@ func (p *WifiChipEventCallbackProxy) OnIfaceAdded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiChipEventCallback, MethodIWifiChipEventCallbackOnIfaceAdded, TransactionIWifiChipEventCallbackOnIfaceAdded)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiChipEventCallback, MethodIWifiChipEventCallbackOnIfaceAdded, TransactionIWifiChipEventCallbackOnIfaceAdded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiChipEventCallback, MethodIWifiChipEventCallbackOnIfaceAdded, _err)
 	}
@@ -347,7 +347,7 @@ func (p *WifiChipEventCallbackProxy) OnIfaceRemoved(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiChipEventCallback, MethodIWifiChipEventCallbackOnIfaceRemoved, TransactionIWifiChipEventCallbackOnIfaceRemoved)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiChipEventCallback, MethodIWifiChipEventCallbackOnIfaceRemoved, TransactionIWifiChipEventCallbackOnIfaceRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiChipEventCallback, MethodIWifiChipEventCallbackOnIfaceRemoved, _err)
 	}
@@ -407,7 +407,7 @@ func (p *WifiChipEventCallbackProxy) OnRadioModeChange(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiChipEventCallback, MethodIWifiChipEventCallbackOnRadioModeChange, TransactionIWifiChipEventCallbackOnRadioModeChange)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiChipEventCallback, MethodIWifiChipEventCallbackOnRadioModeChange, TransactionIWifiChipEventCallbackOnRadioModeChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiChipEventCallback, MethodIWifiChipEventCallbackOnRadioModeChange, _err)
 	}

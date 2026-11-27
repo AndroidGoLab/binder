@@ -88,7 +88,7 @@ func (p *ProgressListenerProxy) OnStarted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProgressListener, MethodIProgressListenerOnStarted, TransactionIProgressListenerOnStarted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProgressListener, MethodIProgressListenerOnStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProgressListener, MethodIProgressListenerOnStarted, _err)
 	}
@@ -152,7 +152,7 @@ func (p *ProgressListenerProxy) OnProgress(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProgressListener, MethodIProgressListenerOnProgress, TransactionIProgressListenerOnProgress)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProgressListener, MethodIProgressListenerOnProgress)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProgressListener, MethodIProgressListenerOnProgress, _err)
 	}
@@ -211,7 +211,7 @@ func (p *ProgressListenerProxy) OnFinished(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProgressListener, MethodIProgressListenerOnFinished, TransactionIProgressListenerOnFinished)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProgressListener, MethodIProgressListenerOnFinished)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProgressListener, MethodIProgressListenerOnFinished, _err)
 	}

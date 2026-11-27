@@ -83,7 +83,7 @@ func (p *SysuiUnlockAnimationControllerProxy) SetLauncherUnlockController(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISysuiUnlockAnimationController, MethodISysuiUnlockAnimationControllerSetLauncherUnlockController, TransactionISysuiUnlockAnimationControllerSetLauncherUnlockController)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISysuiUnlockAnimationController, MethodISysuiUnlockAnimationControllerSetLauncherUnlockController)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISysuiUnlockAnimationController, MethodISysuiUnlockAnimationControllerSetLauncherUnlockController, _err)
 	}
@@ -133,7 +133,7 @@ func (p *SysuiUnlockAnimationControllerProxy) OnLauncherSmartspaceStateUpdated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISysuiUnlockAnimationController, MethodISysuiUnlockAnimationControllerOnLauncherSmartspaceStateUpdated, TransactionISysuiUnlockAnimationControllerOnLauncherSmartspaceStateUpdated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISysuiUnlockAnimationController, MethodISysuiUnlockAnimationControllerOnLauncherSmartspaceStateUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISysuiUnlockAnimationController, MethodISysuiUnlockAnimationControllerOnLauncherSmartspaceStateUpdated, _err)
 	}

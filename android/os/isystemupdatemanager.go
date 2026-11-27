@@ -58,7 +58,7 @@ func (p *SystemUpdateManagerProxy) RetrieveSystemUpdateInfo(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISystemUpdateManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemUpdateManager, MethodISystemUpdateManagerRetrieveSystemUpdateInfo, TransactionISystemUpdateManagerRetrieveSystemUpdateInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemUpdateManager, MethodISystemUpdateManagerRetrieveSystemUpdateInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISystemUpdateManager, MethodISystemUpdateManagerRetrieveSystemUpdateInfo, _err)
 	}
@@ -134,7 +134,7 @@ func (p *SystemUpdateManagerProxy) UpdateSystemUpdateInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISystemUpdateManager, MethodISystemUpdateManagerUpdateSystemUpdateInfo, TransactionISystemUpdateManagerUpdateSystemUpdateInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemUpdateManager, MethodISystemUpdateManagerUpdateSystemUpdateInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISystemUpdateManager, MethodISystemUpdateManagerUpdateSystemUpdateInfo, _err)
 	}

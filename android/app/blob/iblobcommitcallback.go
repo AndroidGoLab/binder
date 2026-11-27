@@ -67,7 +67,7 @@ func (p *BlobCommitCallbackProxy) OnResult(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBlobCommitCallback, MethodIBlobCommitCallbackOnResult, TransactionIBlobCommitCallbackOnResult)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobCommitCallback, MethodIBlobCommitCallbackOnResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobCommitCallback, MethodIBlobCommitCallbackOnResult, _err)
 	}

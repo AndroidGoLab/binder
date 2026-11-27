@@ -67,7 +67,7 @@ func (p *BooleanConsumerProxy) Accept(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBooleanConsumer, MethodIBooleanConsumerAccept, TransactionIBooleanConsumerAccept)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBooleanConsumer, MethodIBooleanConsumerAccept)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBooleanConsumer, MethodIBooleanConsumerAccept, _err)
 	}

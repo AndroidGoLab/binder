@@ -87,7 +87,7 @@ func (p *CrossUserContentServiceProxy) UpdateContent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICrossUserContentService, MethodICrossUserContentServiceUpdateContent, TransactionICrossUserContentServiceUpdateContent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICrossUserContentService, MethodICrossUserContentServiceUpdateContent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICrossUserContentService, MethodICrossUserContentServiceUpdateContent, _err)
 	}
@@ -153,7 +153,7 @@ func (p *CrossUserContentServiceProxy) NotifyForUriAsUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICrossUserContentService, MethodICrossUserContentServiceNotifyForUriAsUser, TransactionICrossUserContentServiceNotifyForUriAsUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICrossUserContentService, MethodICrossUserContentServiceNotifyForUriAsUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICrossUserContentService, MethodICrossUserContentServiceNotifyForUriAsUser, _err)
 	}

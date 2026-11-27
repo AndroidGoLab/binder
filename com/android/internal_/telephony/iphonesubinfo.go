@@ -177,7 +177,7 @@ func (p *PhoneSubInfoProxy) GetDeviceId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetDeviceId, TransactionIPhoneSubInfoGetDeviceId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetDeviceId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetDeviceId, _err)
 	}
@@ -241,7 +241,7 @@ func (p *PhoneSubInfoProxy) GetDeviceIdWithFeature(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetDeviceIdWithFeature, TransactionIPhoneSubInfoGetDeviceIdWithFeature)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetDeviceIdWithFeature)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetDeviceIdWithFeature, _err)
 	}
@@ -310,7 +310,7 @@ func (p *PhoneSubInfoProxy) GetNaiForSubscriber(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetNaiForSubscriber, TransactionIPhoneSubInfoGetNaiForSubscriber)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetNaiForSubscriber)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetNaiForSubscriber, _err)
 	}
@@ -379,7 +379,7 @@ func (p *PhoneSubInfoProxy) GetDeviceIdForPhone(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetDeviceIdForPhone, TransactionIPhoneSubInfoGetDeviceIdForPhone)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetDeviceIdForPhone)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetDeviceIdForPhone, _err)
 	}
@@ -448,7 +448,7 @@ func (p *PhoneSubInfoProxy) GetImeiForSubscriber(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetImeiForSubscriber, TransactionIPhoneSubInfoGetImeiForSubscriber)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetImeiForSubscriber)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetImeiForSubscriber, _err)
 	}
@@ -512,7 +512,7 @@ func (p *PhoneSubInfoProxy) GetDeviceSvn(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetDeviceSvn, TransactionIPhoneSubInfoGetDeviceSvn)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetDeviceSvn)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetDeviceSvn, _err)
 	}
@@ -581,7 +581,7 @@ func (p *PhoneSubInfoProxy) GetDeviceSvnUsingSubId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetDeviceSvnUsingSubId, TransactionIPhoneSubInfoGetDeviceSvnUsingSubId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetDeviceSvnUsingSubId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetDeviceSvnUsingSubId, _err)
 	}
@@ -641,7 +641,7 @@ func (p *PhoneSubInfoProxy) GetSubscriberId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetSubscriberId, TransactionIPhoneSubInfoGetSubscriberId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetSubscriberId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetSubscriberId, _err)
 	}
@@ -706,7 +706,7 @@ func (p *PhoneSubInfoProxy) GetSubscriberIdWithFeature(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetSubscriberIdWithFeature, TransactionIPhoneSubInfoGetSubscriberIdWithFeature)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetSubscriberIdWithFeature)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetSubscriberIdWithFeature, _err)
 	}
@@ -775,7 +775,7 @@ func (p *PhoneSubInfoProxy) GetSubscriberIdForSubscriber(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetSubscriberIdForSubscriber, TransactionIPhoneSubInfoGetSubscriberIdForSubscriber)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetSubscriberIdForSubscriber)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetSubscriberIdForSubscriber, _err)
 	}
@@ -844,7 +844,7 @@ func (p *PhoneSubInfoProxy) GetGroupIdLevel1ForSubscriber(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetGroupIdLevel1ForSubscriber, TransactionIPhoneSubInfoGetGroupIdLevel1ForSubscriber)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetGroupIdLevel1ForSubscriber)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetGroupIdLevel1ForSubscriber, _err)
 	}
@@ -904,7 +904,7 @@ func (p *PhoneSubInfoProxy) GetIccSerialNumber(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIccSerialNumber, TransactionIPhoneSubInfoGetIccSerialNumber)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIccSerialNumber)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIccSerialNumber, _err)
 	}
@@ -968,7 +968,7 @@ func (p *PhoneSubInfoProxy) GetIccSerialNumberWithFeature(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIccSerialNumberWithFeature, TransactionIPhoneSubInfoGetIccSerialNumberWithFeature)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIccSerialNumberWithFeature)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIccSerialNumberWithFeature, _err)
 	}
@@ -1037,7 +1037,7 @@ func (p *PhoneSubInfoProxy) GetIccSerialNumberForSubscriber(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIccSerialNumberForSubscriber, TransactionIPhoneSubInfoGetIccSerialNumberForSubscriber)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIccSerialNumberForSubscriber)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIccSerialNumberForSubscriber, _err)
 	}
@@ -1101,7 +1101,7 @@ func (p *PhoneSubInfoProxy) GetLine1Number(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetLine1Number, TransactionIPhoneSubInfoGetLine1Number)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetLine1Number)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetLine1Number, _err)
 	}
@@ -1170,7 +1170,7 @@ func (p *PhoneSubInfoProxy) GetLine1NumberForSubscriber(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetLine1NumberForSubscriber, TransactionIPhoneSubInfoGetLine1NumberForSubscriber)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetLine1NumberForSubscriber)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetLine1NumberForSubscriber, _err)
 	}
@@ -1234,7 +1234,7 @@ func (p *PhoneSubInfoProxy) GetLine1AlphaTag(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetLine1AlphaTag, TransactionIPhoneSubInfoGetLine1AlphaTag)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetLine1AlphaTag)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetLine1AlphaTag, _err)
 	}
@@ -1303,7 +1303,7 @@ func (p *PhoneSubInfoProxy) GetLine1AlphaTagForSubscriber(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetLine1AlphaTagForSubscriber, TransactionIPhoneSubInfoGetLine1AlphaTagForSubscriber)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetLine1AlphaTagForSubscriber)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetLine1AlphaTagForSubscriber, _err)
 	}
@@ -1367,7 +1367,7 @@ func (p *PhoneSubInfoProxy) GetMsisdn(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetMsisdn, TransactionIPhoneSubInfoGetMsisdn)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetMsisdn)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetMsisdn, _err)
 	}
@@ -1436,7 +1436,7 @@ func (p *PhoneSubInfoProxy) GetMsisdnForSubscriber(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetMsisdnForSubscriber, TransactionIPhoneSubInfoGetMsisdnForSubscriber)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetMsisdnForSubscriber)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetMsisdnForSubscriber, _err)
 	}
@@ -1500,7 +1500,7 @@ func (p *PhoneSubInfoProxy) GetVoiceMailNumber(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetVoiceMailNumber, TransactionIPhoneSubInfoGetVoiceMailNumber)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetVoiceMailNumber)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetVoiceMailNumber, _err)
 	}
@@ -1569,7 +1569,7 @@ func (p *PhoneSubInfoProxy) GetVoiceMailNumberForSubscriber(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetVoiceMailNumberForSubscriber, TransactionIPhoneSubInfoGetVoiceMailNumberForSubscriber)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetVoiceMailNumberForSubscriber)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetVoiceMailNumberForSubscriber, _err)
 	}
@@ -1639,7 +1639,7 @@ func (p *PhoneSubInfoProxy) GetCarrierInfoForImsiEncryption(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetCarrierInfoForImsiEncryption, TransactionIPhoneSubInfoGetCarrierInfoForImsiEncryption)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetCarrierInfoForImsiEncryption)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetCarrierInfoForImsiEncryption, _err)
 	}
@@ -1720,7 +1720,7 @@ func (p *PhoneSubInfoProxy) SetCarrierInfoForImsiEncryption(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoSetCarrierInfoForImsiEncryption, TransactionIPhoneSubInfoSetCarrierInfoForImsiEncryption)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoSetCarrierInfoForImsiEncryption)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoSetCarrierInfoForImsiEncryption, _err)
 	}
@@ -1780,7 +1780,7 @@ func (p *PhoneSubInfoProxy) ResetCarrierKeysForImsiEncryption(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoResetCarrierKeysForImsiEncryption, TransactionIPhoneSubInfoResetCarrierKeysForImsiEncryption)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoResetCarrierKeysForImsiEncryption)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoResetCarrierKeysForImsiEncryption, _err)
 	}
@@ -1839,7 +1839,7 @@ func (p *PhoneSubInfoProxy) GetVoiceMailAlphaTag(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetVoiceMailAlphaTag, TransactionIPhoneSubInfoGetVoiceMailAlphaTag)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetVoiceMailAlphaTag)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetVoiceMailAlphaTag, _err)
 	}
@@ -1908,7 +1908,7 @@ func (p *PhoneSubInfoProxy) GetVoiceMailAlphaTagForSubscriber(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetVoiceMailAlphaTagForSubscriber, TransactionIPhoneSubInfoGetVoiceMailAlphaTagForSubscriber)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetVoiceMailAlphaTagForSubscriber)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetVoiceMailAlphaTagForSubscriber, _err)
 	}
@@ -1968,7 +1968,7 @@ func (p *PhoneSubInfoProxy) GetIsimImpi(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIsimImpi, TransactionIPhoneSubInfoGetIsimImpi)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIsimImpi)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIsimImpi, _err)
 	}
@@ -2037,7 +2037,7 @@ func (p *PhoneSubInfoProxy) GetImsPrivateUserIdentity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetImsPrivateUserIdentity, TransactionIPhoneSubInfoGetImsPrivateUserIdentity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetImsPrivateUserIdentity)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetImsPrivateUserIdentity, _err)
 	}
@@ -2097,7 +2097,7 @@ func (p *PhoneSubInfoProxy) GetIsimDomain(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIsimDomain, TransactionIPhoneSubInfoGetIsimDomain)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIsimDomain)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIsimDomain, _err)
 	}
@@ -2157,7 +2157,7 @@ func (p *PhoneSubInfoProxy) GetIsimImpu(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIsimImpu, TransactionIPhoneSubInfoGetIsimImpu)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIsimImpu)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIsimImpu, _err)
 	}
@@ -2239,7 +2239,7 @@ func (p *PhoneSubInfoProxy) GetImsPublicUserIdentities(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetImsPublicUserIdentities, TransactionIPhoneSubInfoGetImsPublicUserIdentities)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetImsPublicUserIdentities)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetImsPublicUserIdentities, _err)
 	}
@@ -2317,7 +2317,7 @@ func (p *PhoneSubInfoProxy) GetIsimIst(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIsimIst, TransactionIPhoneSubInfoGetIsimIst)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIsimIst)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIsimIst, _err)
 	}
@@ -2377,7 +2377,7 @@ func (p *PhoneSubInfoProxy) GetIsimPcscf(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIsimPcscf, TransactionIPhoneSubInfoGetIsimPcscf)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIsimPcscf)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIsimPcscf, _err)
 	}
@@ -2474,7 +2474,7 @@ func (p *PhoneSubInfoProxy) GetIccSimChallengeResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIccSimChallengeResponse, TransactionIPhoneSubInfoGetIccSimChallengeResponse)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIccSimChallengeResponse)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetIccSimChallengeResponse, _err)
 	}
@@ -2539,7 +2539,7 @@ func (p *PhoneSubInfoProxy) GetSmscIdentity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetSmscIdentity, TransactionIPhoneSubInfoGetSmscIdentity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetSmscIdentity)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetSmscIdentity, _err)
 	}
@@ -2609,7 +2609,7 @@ func (p *PhoneSubInfoProxy) GetSimServiceTable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetSimServiceTable, TransactionIPhoneSubInfoGetSimServiceTable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetSimServiceTable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneSubInfo, MethodIPhoneSubInfoGetSimServiceTable, _err)
 	}

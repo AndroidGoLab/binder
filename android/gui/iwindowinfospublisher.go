@@ -72,7 +72,7 @@ func (p *WindowInfosPublisherProxy) AckWindowInfosReceived(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowInfosPublisher, MethodIWindowInfosPublisherAckWindowInfosReceived, TransactionIWindowInfosPublisherAckWindowInfosReceived)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowInfosPublisher, MethodIWindowInfosPublisherAckWindowInfosReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowInfosPublisher, MethodIWindowInfosPublisherAckWindowInfosReceived, _err)
 	}

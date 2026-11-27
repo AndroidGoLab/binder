@@ -22,9 +22,7 @@ func (s *OfflineStream) MarshalParcel(
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.Id)
 	p.WriteInt32(s.NumOutstandingBuffers)
-	if s.CirculatingBufferIds == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.CirculatingBufferIds)))
 		for _, _item := range s.CirculatingBufferIds {
 			p.WriteInt64(_item)

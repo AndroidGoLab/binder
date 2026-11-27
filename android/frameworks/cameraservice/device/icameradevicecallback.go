@@ -93,7 +93,7 @@ func (p *CameraDeviceCallbackProxy) OnCaptureStarted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackOnCaptureStarted, TransactionICameraDeviceCallbackOnCaptureStarted)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackOnCaptureStarted, TransactionICameraDeviceCallbackOnCaptureStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackOnCaptureStarted, _err)
 	}
@@ -148,7 +148,7 @@ func (p *CameraDeviceCallbackProxy) OnDeviceError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackOnDeviceError, TransactionICameraDeviceCallbackOnDeviceError)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackOnDeviceError, TransactionICameraDeviceCallbackOnDeviceError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackOnDeviceError, _err)
 	}
@@ -176,7 +176,7 @@ func (p *CameraDeviceCallbackProxy) OnDeviceIdle(
 	}()
 	_data.WriteInterfaceToken(DescriptorICameraDeviceCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackOnDeviceIdle, TransactionICameraDeviceCallbackOnDeviceIdle)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackOnDeviceIdle, TransactionICameraDeviceCallbackOnDeviceIdle)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackOnDeviceIdle, _err)
 	}
@@ -220,7 +220,7 @@ func (p *CameraDeviceCallbackProxy) OnPrepared(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackOnPrepared, TransactionICameraDeviceCallbackOnPrepared)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackOnPrepared, TransactionICameraDeviceCallbackOnPrepared)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackOnPrepared, _err)
 	}
@@ -269,7 +269,7 @@ func (p *CameraDeviceCallbackProxy) OnRepeatingRequestError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackOnRepeatingRequestError, TransactionICameraDeviceCallbackOnRepeatingRequestError)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackOnRepeatingRequestError, TransactionICameraDeviceCallbackOnRepeatingRequestError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackOnRepeatingRequestError, _err)
 	}
@@ -351,7 +351,7 @@ func (p *CameraDeviceCallbackProxy) OnResultReceived(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackOnResultReceived, TransactionICameraDeviceCallbackOnResultReceived)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackOnResultReceived, TransactionICameraDeviceCallbackOnResultReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceCallback, MethodICameraDeviceCallbackOnResultReceived, _err)
 	}

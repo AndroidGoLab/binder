@@ -91,7 +91,7 @@ func (p *GnssMeasurementInterfaceProxy) SetCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssMeasurementInterface, MethodIGnssMeasurementInterfaceSetCallback, TransactionIGnssMeasurementInterfaceSetCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssMeasurementInterface, MethodIGnssMeasurementInterfaceSetCallback, TransactionIGnssMeasurementInterfaceSetCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssMeasurementInterface, MethodIGnssMeasurementInterfaceSetCallback, _err)
 	}
@@ -135,7 +135,7 @@ func (p *GnssMeasurementInterfaceProxy) Close(
 	}()
 	_data.WriteInterfaceToken(DescriptorIGnssMeasurementInterface)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssMeasurementInterface, MethodIGnssMeasurementInterfaceClose, TransactionIGnssMeasurementInterfaceClose)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssMeasurementInterface, MethodIGnssMeasurementInterfaceClose, TransactionIGnssMeasurementInterfaceClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssMeasurementInterface, MethodIGnssMeasurementInterfaceClose, _err)
 	}
@@ -209,7 +209,7 @@ func (p *GnssMeasurementInterfaceProxy) SetCallbackWithOptions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssMeasurementInterface, MethodIGnssMeasurementInterfaceSetCallbackWithOptions, TransactionIGnssMeasurementInterfaceSetCallbackWithOptions)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssMeasurementInterface, MethodIGnssMeasurementInterfaceSetCallbackWithOptions, TransactionIGnssMeasurementInterfaceSetCallbackWithOptions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssMeasurementInterface, MethodIGnssMeasurementInterfaceSetCallbackWithOptions, _err)
 	}

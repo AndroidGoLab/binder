@@ -23,9 +23,7 @@ func (s *SubscribeOptions) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.PropId)
-	if s.AreaIds == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.AreaIds)))
 		for _, _item := range s.AreaIds {
 			p.WriteInt32(_item)

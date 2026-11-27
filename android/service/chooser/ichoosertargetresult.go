@@ -56,7 +56,9 @@ func (p *ChooserTargetResultProxy) SendResult(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if targets == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(targets)))
 			for _, _item := range targets {
 				_data.WriteInt32(1)
@@ -70,7 +72,9 @@ func (p *ChooserTargetResultProxy) SendResult(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if targets == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(targets)))
 					for _, _item := range targets {
 						_data.WriteInt32(1)
@@ -83,7 +87,7 @@ func (p *ChooserTargetResultProxy) SendResult(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIChooserTargetResult, MethodIChooserTargetResultSendResult, TransactionIChooserTargetResultSendResult)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIChooserTargetResult, MethodIChooserTargetResultSendResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIChooserTargetResult, MethodIChooserTargetResultSendResult, _err)
 	}

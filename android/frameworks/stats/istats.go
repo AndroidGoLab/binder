@@ -73,7 +73,7 @@ func (p *StatsProxy) ReportVendorAtom(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStats, MethodIStatsReportVendorAtom, TransactionIStatsReportVendorAtom)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStats, MethodIStatsReportVendorAtom, TransactionIStatsReportVendorAtom)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStats, MethodIStatsReportVendorAtom, _err)
 	}

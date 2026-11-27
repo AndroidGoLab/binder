@@ -80,7 +80,7 @@ func (p *UserSwitchObserverProxy) OnBeforeUserSwitching(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnBeforeUserSwitching, TransactionIUserSwitchObserverOnBeforeUserSwitching)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnBeforeUserSwitching)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnBeforeUserSwitching, _err)
 	}
@@ -137,7 +137,7 @@ func (p *UserSwitchObserverProxy) OnUserSwitching(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnUserSwitching, TransactionIUserSwitchObserverOnUserSwitching)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnUserSwitching)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnUserSwitching, _err)
 	}
@@ -181,7 +181,7 @@ func (p *UserSwitchObserverProxy) OnUserSwitchComplete(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnUserSwitchComplete, TransactionIUserSwitchObserverOnUserSwitchComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnUserSwitchComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnUserSwitchComplete, _err)
 	}
@@ -225,7 +225,7 @@ func (p *UserSwitchObserverProxy) OnForegroundProfileSwitch(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnForegroundProfileSwitch, TransactionIUserSwitchObserverOnForegroundProfileSwitch)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnForegroundProfileSwitch)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnForegroundProfileSwitch, _err)
 	}
@@ -269,7 +269,7 @@ func (p *UserSwitchObserverProxy) OnLockedBootComplete(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnLockedBootComplete, TransactionIUserSwitchObserverOnLockedBootComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnLockedBootComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnLockedBootComplete, _err)
 	}

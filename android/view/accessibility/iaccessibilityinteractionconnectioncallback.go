@@ -93,7 +93,7 @@ func (p *AccessibilityInteractionConnectionCallbackProxy) SetFindAccessibilityNo
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityInteractionConnectionCallback, MethodIAccessibilityInteractionConnectionCallbackSetFindAccessibilityNodeInfoResult, TransactionIAccessibilityInteractionConnectionCallbackSetFindAccessibilityNodeInfoResult)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityInteractionConnectionCallback, MethodIAccessibilityInteractionConnectionCallbackSetFindAccessibilityNodeInfoResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityInteractionConnectionCallback, MethodIAccessibilityInteractionConnectionCallbackSetFindAccessibilityNodeInfoResult, _err)
 	}
@@ -128,7 +128,9 @@ func (p *AccessibilityInteractionConnectionCallbackProxy) SetFindAccessibilityNo
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if infos == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(infos)))
 			for _, _item := range infos {
 				_data.WriteInt32(1)
@@ -143,7 +145,9 @@ func (p *AccessibilityInteractionConnectionCallbackProxy) SetFindAccessibilityNo
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if infos == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(infos)))
 					for _, _item := range infos {
 						_data.WriteInt32(1)
@@ -158,7 +162,7 @@ func (p *AccessibilityInteractionConnectionCallbackProxy) SetFindAccessibilityNo
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityInteractionConnectionCallback, MethodIAccessibilityInteractionConnectionCallbackSetFindAccessibilityNodeInfosResult, TransactionIAccessibilityInteractionConnectionCallbackSetFindAccessibilityNodeInfosResult)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityInteractionConnectionCallback, MethodIAccessibilityInteractionConnectionCallbackSetFindAccessibilityNodeInfosResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityInteractionConnectionCallback, MethodIAccessibilityInteractionConnectionCallbackSetFindAccessibilityNodeInfosResult, _err)
 	}
@@ -193,7 +197,9 @@ func (p *AccessibilityInteractionConnectionCallbackProxy) SetPrefetchAccessibili
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if infos == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(infos)))
 			for _, _item := range infos {
 				_data.WriteInt32(1)
@@ -208,7 +214,9 @@ func (p *AccessibilityInteractionConnectionCallbackProxy) SetPrefetchAccessibili
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if infos == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(infos)))
 					for _, _item := range infos {
 						_data.WriteInt32(1)
@@ -223,7 +231,7 @@ func (p *AccessibilityInteractionConnectionCallbackProxy) SetPrefetchAccessibili
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityInteractionConnectionCallback, MethodIAccessibilityInteractionConnectionCallbackSetPrefetchAccessibilityNodeInfoResult, TransactionIAccessibilityInteractionConnectionCallbackSetPrefetchAccessibilityNodeInfoResult)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityInteractionConnectionCallback, MethodIAccessibilityInteractionConnectionCallbackSetPrefetchAccessibilityNodeInfoResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityInteractionConnectionCallback, MethodIAccessibilityInteractionConnectionCallbackSetPrefetchAccessibilityNodeInfoResult, _err)
 	}
@@ -272,7 +280,7 @@ func (p *AccessibilityInteractionConnectionCallbackProxy) SetPerformAccessibilit
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityInteractionConnectionCallback, MethodIAccessibilityInteractionConnectionCallbackSetPerformAccessibilityActionResult, TransactionIAccessibilityInteractionConnectionCallbackSetPerformAccessibilityActionResult)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityInteractionConnectionCallback, MethodIAccessibilityInteractionConnectionCallbackSetPerformAccessibilityActionResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityInteractionConnectionCallback, MethodIAccessibilityInteractionConnectionCallbackSetPerformAccessibilityActionResult, _err)
 	}
@@ -321,7 +329,7 @@ func (p *AccessibilityInteractionConnectionCallbackProxy) SendTakeScreenshotOfWi
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityInteractionConnectionCallback, MethodIAccessibilityInteractionConnectionCallbackSendTakeScreenshotOfWindowError, TransactionIAccessibilityInteractionConnectionCallbackSendTakeScreenshotOfWindowError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityInteractionConnectionCallback, MethodIAccessibilityInteractionConnectionCallbackSendTakeScreenshotOfWindowError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityInteractionConnectionCallback, MethodIAccessibilityInteractionConnectionCallbackSendTakeScreenshotOfWindowError, _err)
 	}
@@ -370,7 +378,7 @@ func (p *AccessibilityInteractionConnectionCallbackProxy) SendAttachOverlayResul
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityInteractionConnectionCallback, MethodIAccessibilityInteractionConnectionCallbackSendAttachOverlayResult, TransactionIAccessibilityInteractionConnectionCallbackSendAttachOverlayResult)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityInteractionConnectionCallback, MethodIAccessibilityInteractionConnectionCallbackSendAttachOverlayResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityInteractionConnectionCallback, MethodIAccessibilityInteractionConnectionCallbackSendAttachOverlayResult, _err)
 	}

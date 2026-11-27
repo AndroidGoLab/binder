@@ -67,7 +67,7 @@ func (p *VirtualTouchpadServiceProxy) Attach(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualTouchpadService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualTouchpadService, MethodIVirtualTouchpadServiceAttach, TransactionIVirtualTouchpadServiceAttach)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualTouchpadService, MethodIVirtualTouchpadServiceAttach)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualTouchpadService, MethodIVirtualTouchpadServiceAttach, _err)
 	}
@@ -106,7 +106,7 @@ func (p *VirtualTouchpadServiceProxy) Detach(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualTouchpadService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualTouchpadService, MethodIVirtualTouchpadServiceDetach, TransactionIVirtualTouchpadServiceDetach)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualTouchpadService, MethodIVirtualTouchpadServiceDetach)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualTouchpadService, MethodIVirtualTouchpadServiceDetach, _err)
 	}
@@ -176,7 +176,7 @@ func (p *VirtualTouchpadServiceProxy) Touch(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualTouchpadService, MethodIVirtualTouchpadServiceTouch, TransactionIVirtualTouchpadServiceTouch)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualTouchpadService, MethodIVirtualTouchpadServiceTouch)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualTouchpadService, MethodIVirtualTouchpadServiceTouch, _err)
 	}
@@ -236,7 +236,7 @@ func (p *VirtualTouchpadServiceProxy) ButtonState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualTouchpadService, MethodIVirtualTouchpadServiceButtonState, TransactionIVirtualTouchpadServiceButtonState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualTouchpadService, MethodIVirtualTouchpadServiceButtonState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualTouchpadService, MethodIVirtualTouchpadServiceButtonState, _err)
 	}
@@ -301,7 +301,7 @@ func (p *VirtualTouchpadServiceProxy) Scroll(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualTouchpadService, MethodIVirtualTouchpadServiceScroll, TransactionIVirtualTouchpadServiceScroll)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualTouchpadService, MethodIVirtualTouchpadServiceScroll)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualTouchpadService, MethodIVirtualTouchpadServiceScroll, _err)
 	}

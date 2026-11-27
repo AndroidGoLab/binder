@@ -23,9 +23,7 @@ func (s *ProgramListChunk) MarshalParcel(
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteBool(s.Purge)
 	p.WriteBool(s.Complete)
-	if s.Modified == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Modified)))
 		for _, _item := range s.Modified {
 			p.WriteInt32(1)

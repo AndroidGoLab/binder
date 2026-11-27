@@ -99,7 +99,7 @@ func (p *NfcAdapterExtrasProxy) Open(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapterExtras, MethodINfcAdapterExtrasOpen, TransactionINfcAdapterExtrasOpen)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapterExtras, MethodINfcAdapterExtrasOpen)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapterExtras, MethodINfcAdapterExtrasOpen, _err)
 	}
@@ -182,7 +182,7 @@ func (p *NfcAdapterExtrasProxy) Close(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapterExtras, MethodINfcAdapterExtrasClose, TransactionINfcAdapterExtrasClose)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapterExtras, MethodINfcAdapterExtrasClose)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapterExtras, MethodINfcAdapterExtrasClose, _err)
 	}
@@ -248,11 +248,7 @@ func (p *NfcAdapterExtrasProxy) Transceive(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
-		if data_in == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(data_in)
-		}
+		_data.WriteByteArray(data_in)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -260,16 +256,12 @@ func (p *NfcAdapterExtrasProxy) Transceive(
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
-				if data_in == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(data_in)
-				}
+				_data.WriteByteArray(data_in)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapterExtras, MethodINfcAdapterExtrasTransceive, TransactionINfcAdapterExtrasTransceive)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapterExtras, MethodINfcAdapterExtrasTransceive)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapterExtras, MethodINfcAdapterExtrasTransceive, _err)
 	}
@@ -339,7 +331,7 @@ func (p *NfcAdapterExtrasProxy) GetCardEmulationRoute(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapterExtras, MethodINfcAdapterExtrasGetCardEmulationRoute, TransactionINfcAdapterExtrasGetCardEmulationRoute)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapterExtras, MethodINfcAdapterExtrasGetCardEmulationRoute)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapterExtras, MethodINfcAdapterExtrasGetCardEmulationRoute, _err)
 	}
@@ -404,7 +396,7 @@ func (p *NfcAdapterExtrasProxy) SetCardEmulationRoute(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapterExtras, MethodINfcAdapterExtrasSetCardEmulationRoute, TransactionINfcAdapterExtrasSetCardEmulationRoute)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapterExtras, MethodINfcAdapterExtrasSetCardEmulationRoute)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapterExtras, MethodINfcAdapterExtrasSetCardEmulationRoute, _err)
 	}
@@ -451,11 +443,7 @@ func (p *NfcAdapterExtrasProxy) Authenticate(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
-		if token == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(token)
-		}
+		_data.WriteByteArray(token)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -463,16 +451,12 @@ func (p *NfcAdapterExtrasProxy) Authenticate(
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
-				if token == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(token)
-				}
+				_data.WriteByteArray(token)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapterExtras, MethodINfcAdapterExtrasAuthenticate, TransactionINfcAdapterExtrasAuthenticate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapterExtras, MethodINfcAdapterExtrasAuthenticate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapterExtras, MethodINfcAdapterExtrasAuthenticate, _err)
 	}
@@ -527,7 +511,7 @@ func (p *NfcAdapterExtrasProxy) GetDriverName(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcAdapterExtras, MethodINfcAdapterExtrasGetDriverName, TransactionINfcAdapterExtrasGetDriverName)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcAdapterExtras, MethodINfcAdapterExtrasGetDriverName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcAdapterExtras, MethodINfcAdapterExtrasGetDriverName, _err)
 	}

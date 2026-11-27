@@ -27,8 +27,16 @@ func (s *NanFollowupReceivedInd) MarshalParcel(
 	p.WriteInt32(s.PeerId)
 	p.WriteFixedByteArray(s.Addr, 6)
 	p.WriteBool(s.ReceivedInFaw)
-	p.WriteByteArray(s.ServiceSpecificInfo)
-	p.WriteByteArray(s.ExtendedServiceSpecificInfo)
+	if s.ServiceSpecificInfo == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.ServiceSpecificInfo)
+	}
+	if s.ExtendedServiceSpecificInfo == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.ExtendedServiceSpecificInfo)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

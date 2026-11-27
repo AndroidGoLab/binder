@@ -70,7 +70,7 @@ func (p *EthernetServiceListenerProxy) OnEthernetStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEthernetServiceListener, MethodIEthernetServiceListenerOnEthernetStateChanged, TransactionIEthernetServiceListenerOnEthernetStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEthernetServiceListener, MethodIEthernetServiceListenerOnEthernetStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEthernetServiceListener, MethodIEthernetServiceListenerOnEthernetStateChanged, _err)
 	}
@@ -132,7 +132,7 @@ func (p *EthernetServiceListenerProxy) OnInterfaceStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEthernetServiceListener, MethodIEthernetServiceListenerOnInterfaceStateChanged, TransactionIEthernetServiceListenerOnInterfaceStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEthernetServiceListener, MethodIEthernetServiceListenerOnInterfaceStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEthernetServiceListener, MethodIEthernetServiceListenerOnInterfaceStateChanged, _err)
 	}

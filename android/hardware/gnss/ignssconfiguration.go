@@ -95,7 +95,7 @@ func (p *GnssConfigurationProxy) SetSuplVersion(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetSuplVersion, TransactionIGnssConfigurationSetSuplVersion)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetSuplVersion, TransactionIGnssConfigurationSetSuplVersion)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssConfiguration, MethodIGnssConfigurationSetSuplVersion, _err)
 	}
@@ -150,7 +150,7 @@ func (p *GnssConfigurationProxy) SetSuplMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetSuplMode, TransactionIGnssConfigurationSetSuplMode)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetSuplMode, TransactionIGnssConfigurationSetSuplMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssConfiguration, MethodIGnssConfigurationSetSuplMode, _err)
 	}
@@ -205,7 +205,7 @@ func (p *GnssConfigurationProxy) SetLppProfile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetLppProfile, TransactionIGnssConfigurationSetLppProfile)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetLppProfile, TransactionIGnssConfigurationSetLppProfile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssConfiguration, MethodIGnssConfigurationSetLppProfile, _err)
 	}
@@ -260,7 +260,7 @@ func (p *GnssConfigurationProxy) SetGlonassPositioningProtocol(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetGlonassPositioningProtocol, TransactionIGnssConfigurationSetGlonassPositioningProtocol)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetGlonassPositioningProtocol, TransactionIGnssConfigurationSetGlonassPositioningProtocol)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssConfiguration, MethodIGnssConfigurationSetGlonassPositioningProtocol, _err)
 	}
@@ -315,7 +315,7 @@ func (p *GnssConfigurationProxy) SetEmergencySuplPdn(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetEmergencySuplPdn, TransactionIGnssConfigurationSetEmergencySuplPdn)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetEmergencySuplPdn, TransactionIGnssConfigurationSetEmergencySuplPdn)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssConfiguration, MethodIGnssConfigurationSetEmergencySuplPdn, _err)
 	}
@@ -370,7 +370,7 @@ func (p *GnssConfigurationProxy) SetEsExtensionSec(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetEsExtensionSec, TransactionIGnssConfigurationSetEsExtensionSec)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetEsExtensionSec, TransactionIGnssConfigurationSetEsExtensionSec)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssConfiguration, MethodIGnssConfigurationSetEsExtensionSec, _err)
 	}
@@ -441,7 +441,7 @@ func (p *GnssConfigurationProxy) SetBlocklist(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetBlocklist, TransactionIGnssConfigurationSetBlocklist)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetBlocklist, TransactionIGnssConfigurationSetBlocklist)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssConfiguration, MethodIGnssConfigurationSetBlocklist, _err)
 	}

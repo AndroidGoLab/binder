@@ -33,7 +33,11 @@ func (s *NrSignalStrength) MarshalParcel(
 	p.WriteInt32(s.CsiRsrq)
 	p.WriteInt32(s.CsiSinr)
 	p.WriteInt32(s.CsiCqiTableIndex)
-	p.WriteByteArray(s.CsiCqiReport)
+	if s.CsiCqiReport == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.CsiCqiReport)
+	}
 	p.WriteInt32(s.TimingAdvance)
 
 	parcel.WriteParcelableFooter(p, _headerPos)

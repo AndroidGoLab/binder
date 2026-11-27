@@ -133,7 +133,7 @@ func (p *RingtonePlayerProxy) Play(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRingtonePlayer, MethodIRingtonePlayerPlay, TransactionIRingtonePlayerPlay)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerPlay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRingtonePlayer, MethodIRingtonePlayerPlay, _err)
 	}
@@ -236,7 +236,7 @@ func (p *RingtonePlayerProxy) PlayWithVolumeShaping(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRingtonePlayer, MethodIRingtonePlayerPlayWithVolumeShaping, TransactionIRingtonePlayerPlayWithVolumeShaping)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerPlayWithVolumeShaping)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRingtonePlayer, MethodIRingtonePlayerPlayWithVolumeShaping, _err)
 	}
@@ -288,7 +288,7 @@ func (p *RingtonePlayerProxy) Stop(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRingtonePlayer, MethodIRingtonePlayerStop, TransactionIRingtonePlayerStop)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerStop)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRingtonePlayer, MethodIRingtonePlayerStop, _err)
 	}
@@ -340,7 +340,7 @@ func (p *RingtonePlayerProxy) IsPlaying(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRingtonePlayer, MethodIRingtonePlayerIsPlaying, TransactionIRingtonePlayerIsPlaying)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerIsPlaying)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRingtonePlayer, MethodIRingtonePlayerIsPlaying, _err)
 	}
@@ -428,7 +428,7 @@ func (p *RingtonePlayerProxy) SetPlaybackProperties(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRingtonePlayer, MethodIRingtonePlayerSetPlaybackProperties, TransactionIRingtonePlayerSetPlaybackProperties)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerSetPlaybackProperties)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRingtonePlayer, MethodIRingtonePlayerSetPlaybackProperties, _err)
 	}
@@ -510,7 +510,7 @@ func (p *RingtonePlayerProxy) PlayAsync(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRingtonePlayer, MethodIRingtonePlayerPlayAsync, TransactionIRingtonePlayerPlayAsync)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerPlayAsync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRingtonePlayer, MethodIRingtonePlayerPlayAsync, _err)
 	}
@@ -538,7 +538,7 @@ func (p *RingtonePlayerProxy) StopAsync(
 	}()
 	_data.WriteInterfaceToken(DescriptorIRingtonePlayer)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRingtonePlayer, MethodIRingtonePlayerStopAsync, TransactionIRingtonePlayerStopAsync)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerStopAsync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRingtonePlayer, MethodIRingtonePlayerStopAsync, _err)
 	}
@@ -588,7 +588,7 @@ func (p *RingtonePlayerProxy) GetTitle(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRingtonePlayer, MethodIRingtonePlayerGetTitle, TransactionIRingtonePlayerGetTitle)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerGetTitle)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRingtonePlayer, MethodIRingtonePlayerGetTitle, _err)
 	}
@@ -654,7 +654,7 @@ func (p *RingtonePlayerProxy) OpenRingtone(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRingtonePlayer, MethodIRingtonePlayerOpenRingtone, TransactionIRingtonePlayerOpenRingtone)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerOpenRingtone)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRingtonePlayer, MethodIRingtonePlayerOpenRingtone, _err)
 	}

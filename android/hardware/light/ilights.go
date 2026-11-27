@@ -81,7 +81,7 @@ func (p *LightsProxy) SetLightState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILights, MethodILightsSetLightState, TransactionILightsSetLightState)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorILights, MethodILightsSetLightState, TransactionILightsSetLightState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILights, MethodILightsSetLightState, _err)
 	}
@@ -120,7 +120,7 @@ func (p *LightsProxy) GetLights(
 	}()
 	_data.WriteInterfaceToken(DescriptorILights)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILights, MethodILightsGetLights, TransactionILightsGetLights)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorILights, MethodILightsGetLights, TransactionILightsGetLights)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILights, MethodILightsGetLights, _err)
 	}
@@ -227,9 +227,7 @@ func (s *LightsStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)

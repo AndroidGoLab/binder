@@ -19,8 +19,16 @@ func (s *ProvideProvisionResponseResult) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	p.WriteByteArray(s.Certificate)
-	p.WriteByteArray(s.WrappedKey)
+	if s.Certificate == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Certificate)
+	}
+	if s.WrappedKey == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.WrappedKey)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

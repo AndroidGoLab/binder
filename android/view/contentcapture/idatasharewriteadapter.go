@@ -76,7 +76,7 @@ func (p *DataShareWriteAdapterProxy) Write(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataShareWriteAdapter, MethodIDataShareWriteAdapterWrite, TransactionIDataShareWriteAdapterWrite)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataShareWriteAdapter, MethodIDataShareWriteAdapterWrite)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataShareWriteAdapter, MethodIDataShareWriteAdapterWrite, _err)
 	}
@@ -120,7 +120,7 @@ func (p *DataShareWriteAdapterProxy) Error(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataShareWriteAdapter, MethodIDataShareWriteAdapterError, TransactionIDataShareWriteAdapterError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataShareWriteAdapter, MethodIDataShareWriteAdapterError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataShareWriteAdapter, MethodIDataShareWriteAdapterError, _err)
 	}
@@ -148,7 +148,7 @@ func (p *DataShareWriteAdapterProxy) Rejected(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDataShareWriteAdapter)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataShareWriteAdapter, MethodIDataShareWriteAdapterRejected, TransactionIDataShareWriteAdapterRejected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataShareWriteAdapter, MethodIDataShareWriteAdapterRejected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataShareWriteAdapter, MethodIDataShareWriteAdapterRejected, _err)
 	}
@@ -176,7 +176,7 @@ func (p *DataShareWriteAdapterProxy) Finish(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDataShareWriteAdapter)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDataShareWriteAdapter, MethodIDataShareWriteAdapterFinish, TransactionIDataShareWriteAdapterFinish)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataShareWriteAdapter, MethodIDataShareWriteAdapterFinish)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataShareWriteAdapter, MethodIDataShareWriteAdapterFinish, _err)
 	}

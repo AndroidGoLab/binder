@@ -96,7 +96,7 @@ func (p *RestoreSessionProxy) GetAvailableRestoreSets(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRestoreSession, MethodIRestoreSessionGetAvailableRestoreSets, TransactionIRestoreSessionGetAvailableRestoreSets)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRestoreSession, MethodIRestoreSessionGetAvailableRestoreSets)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRestoreSession, MethodIRestoreSessionGetAvailableRestoreSets, _err)
 	}
@@ -183,7 +183,7 @@ func (p *RestoreSessionProxy) RestoreAll(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRestoreSession, MethodIRestoreSessionRestoreAll, TransactionIRestoreSessionRestoreAll)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRestoreSession, MethodIRestoreSessionRestoreAll)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRestoreSession, MethodIRestoreSessionRestoreAll, _err)
 	}
@@ -251,7 +251,9 @@ func (p *RestoreSessionProxy) RestorePackages(
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
-		{
+		if packages == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(packages)))
 			for _, _item := range packages {
 				_data.WriteString16(_item)
@@ -271,7 +273,9 @@ func (p *RestoreSessionProxy) RestorePackages(
 					return _result, _err
 				}
 			case 2:
-				{
+				if packages == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(packages)))
 					for _, _item := range packages {
 						_data.WriteString16(_item)
@@ -285,7 +289,7 @@ func (p *RestoreSessionProxy) RestorePackages(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRestoreSession, MethodIRestoreSessionRestorePackages, TransactionIRestoreSessionRestorePackages)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRestoreSession, MethodIRestoreSessionRestorePackages)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRestoreSession, MethodIRestoreSessionRestorePackages, _err)
 	}
@@ -372,7 +376,7 @@ func (p *RestoreSessionProxy) RestorePackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRestoreSession, MethodIRestoreSessionRestorePackage, TransactionIRestoreSessionRestorePackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRestoreSession, MethodIRestoreSessionRestorePackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRestoreSession, MethodIRestoreSessionRestorePackage, _err)
 	}
@@ -421,7 +425,7 @@ func (p *RestoreSessionProxy) EndRestoreSession(
 	}()
 	_data.WriteInterfaceToken(DescriptorIRestoreSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRestoreSession, MethodIRestoreSessionEndRestoreSession, TransactionIRestoreSessionEndRestoreSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRestoreSession, MethodIRestoreSessionEndRestoreSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRestoreSession, MethodIRestoreSessionEndRestoreSession, _err)
 	}

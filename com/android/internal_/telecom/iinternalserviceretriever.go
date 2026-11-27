@@ -55,7 +55,7 @@ func (p *InternalServiceRetrieverProxy) GetDeviceIdleController(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInternalServiceRetriever)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInternalServiceRetriever, MethodIInternalServiceRetrieverGetDeviceIdleController, TransactionIInternalServiceRetrieverGetDeviceIdleController)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInternalServiceRetriever, MethodIInternalServiceRetrieverGetDeviceIdleController)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInternalServiceRetriever, MethodIInternalServiceRetrieverGetDeviceIdleController, _err)
 	}

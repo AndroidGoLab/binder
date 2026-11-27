@@ -131,7 +131,7 @@ func (p *TvRemoteServiceInputProxy) OpenInputBridge(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputOpenInputBridge, TransactionITvRemoteServiceInputOpenInputBridge)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputOpenInputBridge)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputOpenInputBridge, _err)
 	}
@@ -183,7 +183,7 @@ func (p *TvRemoteServiceInputProxy) CloseInputBridge(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputCloseInputBridge, TransactionITvRemoteServiceInputCloseInputBridge)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputCloseInputBridge)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputCloseInputBridge, _err)
 	}
@@ -235,7 +235,7 @@ func (p *TvRemoteServiceInputProxy) ClearInputBridge(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputClearInputBridge, TransactionITvRemoteServiceInputClearInputBridge)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputClearInputBridge)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputClearInputBridge, _err)
 	}
@@ -292,7 +292,7 @@ func (p *TvRemoteServiceInputProxy) SendTimestamp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendTimestamp, TransactionITvRemoteServiceInputSendTimestamp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendTimestamp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendTimestamp, _err)
 	}
@@ -349,7 +349,7 @@ func (p *TvRemoteServiceInputProxy) SendKeyDown(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendKeyDown, TransactionITvRemoteServiceInputSendKeyDown)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendKeyDown)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendKeyDown, _err)
 	}
@@ -406,7 +406,7 @@ func (p *TvRemoteServiceInputProxy) SendKeyUp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendKeyUp, TransactionITvRemoteServiceInputSendKeyUp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendKeyUp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendKeyUp, _err)
 	}
@@ -473,7 +473,7 @@ func (p *TvRemoteServiceInputProxy) SendPointerDown(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendPointerDown, TransactionITvRemoteServiceInputSendPointerDown)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendPointerDown)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendPointerDown, _err)
 	}
@@ -530,7 +530,7 @@ func (p *TvRemoteServiceInputProxy) SendPointerUp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendPointerUp, TransactionITvRemoteServiceInputSendPointerUp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendPointerUp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendPointerUp, _err)
 	}
@@ -582,7 +582,7 @@ func (p *TvRemoteServiceInputProxy) SendPointerSync(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendPointerSync, TransactionITvRemoteServiceInputSendPointerSync)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendPointerSync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendPointerSync, _err)
 	}
@@ -639,7 +639,7 @@ func (p *TvRemoteServiceInputProxy) OpenGamepadBridge(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputOpenGamepadBridge, TransactionITvRemoteServiceInputOpenGamepadBridge)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputOpenGamepadBridge)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputOpenGamepadBridge, _err)
 	}
@@ -696,7 +696,7 @@ func (p *TvRemoteServiceInputProxy) SendGamepadKeyDown(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendGamepadKeyDown, TransactionITvRemoteServiceInputSendGamepadKeyDown)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendGamepadKeyDown)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendGamepadKeyDown, _err)
 	}
@@ -753,7 +753,7 @@ func (p *TvRemoteServiceInputProxy) SendGamepadKeyUp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendGamepadKeyUp, TransactionITvRemoteServiceInputSendGamepadKeyUp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendGamepadKeyUp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendGamepadKeyUp, _err)
 	}
@@ -815,7 +815,7 @@ func (p *TvRemoteServiceInputProxy) SendGamepadAxisValue(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendGamepadAxisValue, TransactionITvRemoteServiceInputSendGamepadAxisValue)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendGamepadAxisValue)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendGamepadAxisValue, _err)
 	}

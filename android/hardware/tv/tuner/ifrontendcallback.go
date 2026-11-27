@@ -70,7 +70,7 @@ func (p *FrontendCallbackProxy) OnEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFrontendCallback, MethodIFrontendCallbackOnEvent, TransactionIFrontendCallbackOnEvent)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFrontendCallback, MethodIFrontendCallbackOnEvent, TransactionIFrontendCallbackOnEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFrontendCallback, MethodIFrontendCallbackOnEvent, _err)
 	}
@@ -125,7 +125,7 @@ func (p *FrontendCallbackProxy) OnScanMessage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFrontendCallback, MethodIFrontendCallbackOnScanMessage, TransactionIFrontendCallbackOnScanMessage)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFrontendCallback, MethodIFrontendCallbackOnScanMessage, TransactionIFrontendCallbackOnScanMessage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFrontendCallback, MethodIFrontendCallbackOnScanMessage, _err)
 	}

@@ -18,7 +18,10 @@ type IBinder interface {
 	// ResolveCode maps an AIDL interface descriptor and method name
 	// to the correct TransactionCode for the target device.
 	// Returns an error if the method cannot be resolved (unsupported
-	// device version or unknown method).
+	// device version or unknown method); an error wrapping
+	// ErrUnknownDescriptor means the device has no table for the
+	// descriptor at all. Only stable interfaces may then fall back to
+	// compiled codes (ResolveCodeOrCompiled).
 	ResolveCode(
 		ctx context.Context,
 		descriptor string,

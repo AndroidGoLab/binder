@@ -65,11 +65,7 @@ func (p *BluetoothMetadataListenerProxy) OnMetadataChanged(
 			return _err
 		}
 		_data.WriteInt32(key)
-		if value == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(value)
-		}
+		_data.WriteByteArray(value)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -82,16 +78,12 @@ func (p *BluetoothMetadataListenerProxy) OnMetadataChanged(
 			case 1:
 				_data.WriteInt32(key)
 			case 2:
-				if value == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(value)
-				}
+				_data.WriteByteArray(value)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothMetadataListener, MethodIBluetoothMetadataListenerOnMetadataChanged, TransactionIBluetoothMetadataListenerOnMetadataChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothMetadataListener, MethodIBluetoothMetadataListenerOnMetadataChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothMetadataListener, MethodIBluetoothMetadataListenerOnMetadataChanged, _err)
 	}

@@ -91,7 +91,7 @@ func (p *msConfigListenerProxy) OnGetFeatureResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorImsConfigListener, MethodImsConfigListenerOnGetFeatureResponse, TransactionImsConfigListenerOnGetFeatureResponse)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorImsConfigListener, MethodImsConfigListenerOnGetFeatureResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorImsConfigListener, MethodImsConfigListenerOnGetFeatureResponse, _err)
 	}
@@ -150,7 +150,7 @@ func (p *msConfigListenerProxy) OnSetFeatureResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorImsConfigListener, MethodImsConfigListenerOnSetFeatureResponse, TransactionImsConfigListenerOnSetFeatureResponse)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorImsConfigListener, MethodImsConfigListenerOnSetFeatureResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorImsConfigListener, MethodImsConfigListenerOnSetFeatureResponse, _err)
 	}
@@ -199,7 +199,7 @@ func (p *msConfigListenerProxy) OnGetVideoQuality(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorImsConfigListener, MethodImsConfigListenerOnGetVideoQuality, TransactionImsConfigListenerOnGetVideoQuality)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorImsConfigListener, MethodImsConfigListenerOnGetVideoQuality)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorImsConfigListener, MethodImsConfigListenerOnGetVideoQuality, _err)
 	}
@@ -243,7 +243,7 @@ func (p *msConfigListenerProxy) OnSetVideoQuality(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorImsConfigListener, MethodImsConfigListenerOnSetVideoQuality, TransactionImsConfigListenerOnSetVideoQuality)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorImsConfigListener, MethodImsConfigListenerOnSetVideoQuality)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorImsConfigListener, MethodImsConfigListenerOnSetVideoQuality, _err)
 	}

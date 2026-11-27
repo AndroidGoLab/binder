@@ -67,7 +67,7 @@ func (p *TaskFpsCallbackProxy) OnFpsReported(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskFpsCallback, MethodITaskFpsCallbackOnFpsReported, TransactionITaskFpsCallbackOnFpsReported)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskFpsCallback, MethodITaskFpsCallbackOnFpsReported)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskFpsCallback, MethodITaskFpsCallbackOnFpsReported, _err)
 	}

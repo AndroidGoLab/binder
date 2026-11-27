@@ -149,7 +149,7 @@ func (p *BluetoothHapClientProxy) GetConnectedDevices(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientGetConnectedDevices, TransactionIBluetoothHapClientGetConnectedDevices)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientGetConnectedDevices)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHapClient, MethodIBluetoothHapClientGetConnectedDevices, _err)
 	}
@@ -227,7 +227,9 @@ func (p *BluetoothHapClientProxy) GetDevicesMatchingConnectionStates(
 		"Landroid/content/AttributionSource;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if states == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(states)))
 			for _, _item := range states {
 				_data.WriteInt32(_item)
@@ -242,7 +244,9 @@ func (p *BluetoothHapClientProxy) GetDevicesMatchingConnectionStates(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if states == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(states)))
 					for _, _item := range states {
 						_data.WriteInt32(_item)
@@ -257,7 +261,7 @@ func (p *BluetoothHapClientProxy) GetDevicesMatchingConnectionStates(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientGetDevicesMatchingConnectionStates, TransactionIBluetoothHapClientGetDevicesMatchingConnectionStates)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientGetDevicesMatchingConnectionStates)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHapClient, MethodIBluetoothHapClientGetDevicesMatchingConnectionStates, _err)
 	}
@@ -361,7 +365,7 @@ func (p *BluetoothHapClientProxy) GetConnectionState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientGetConnectionState, TransactionIBluetoothHapClientGetConnectionState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientGetConnectionState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHapClient, MethodIBluetoothHapClientGetConnectionState, _err)
 	}
@@ -452,7 +456,7 @@ func (p *BluetoothHapClientProxy) SetConnectionPolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientSetConnectionPolicy, TransactionIBluetoothHapClientSetConnectionPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientSetConnectionPolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHapClient, MethodIBluetoothHapClientSetConnectionPolicy, _err)
 	}
@@ -538,7 +542,7 @@ func (p *BluetoothHapClientProxy) GetConnectionPolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientGetConnectionPolicy, TransactionIBluetoothHapClientGetConnectionPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientGetConnectionPolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHapClient, MethodIBluetoothHapClientGetConnectionPolicy, _err)
 	}
@@ -624,7 +628,7 @@ func (p *BluetoothHapClientProxy) GetHapGroup(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientGetHapGroup, TransactionIBluetoothHapClientGetHapGroup)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientGetHapGroup)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHapClient, MethodIBluetoothHapClientGetHapGroup, _err)
 	}
@@ -710,7 +714,7 @@ func (p *BluetoothHapClientProxy) GetActivePresetIndex(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientGetActivePresetIndex, TransactionIBluetoothHapClientGetActivePresetIndex)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientGetActivePresetIndex)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHapClient, MethodIBluetoothHapClientGetActivePresetIndex, _err)
 	}
@@ -796,7 +800,7 @@ func (p *BluetoothHapClientProxy) GetActivePresetInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientGetActivePresetInfo, TransactionIBluetoothHapClientGetActivePresetInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientGetActivePresetInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHapClient, MethodIBluetoothHapClientGetActivePresetInfo, _err)
 	}
@@ -892,7 +896,7 @@ func (p *BluetoothHapClientProxy) SelectPreset(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientSelectPreset, TransactionIBluetoothHapClientSelectPreset)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientSelectPreset)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHapClient, MethodIBluetoothHapClientSelectPreset, _err)
 	}
@@ -956,7 +960,7 @@ func (p *BluetoothHapClientProxy) SelectPresetForGroup(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientSelectPresetForGroup, TransactionIBluetoothHapClientSelectPresetForGroup)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientSelectPresetForGroup)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHapClient, MethodIBluetoothHapClientSelectPresetForGroup, _err)
 	}
@@ -1021,7 +1025,7 @@ func (p *BluetoothHapClientProxy) SwitchToNextPreset(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientSwitchToNextPreset, TransactionIBluetoothHapClientSwitchToNextPreset)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientSwitchToNextPreset)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHapClient, MethodIBluetoothHapClientSwitchToNextPreset, _err)
 	}
@@ -1080,7 +1084,7 @@ func (p *BluetoothHapClientProxy) SwitchToNextPresetForGroup(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientSwitchToNextPresetForGroup, TransactionIBluetoothHapClientSwitchToNextPresetForGroup)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientSwitchToNextPresetForGroup)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHapClient, MethodIBluetoothHapClientSwitchToNextPresetForGroup, _err)
 	}
@@ -1145,7 +1149,7 @@ func (p *BluetoothHapClientProxy) SwitchToPreviousPreset(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientSwitchToPreviousPreset, TransactionIBluetoothHapClientSwitchToPreviousPreset)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientSwitchToPreviousPreset)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHapClient, MethodIBluetoothHapClientSwitchToPreviousPreset, _err)
 	}
@@ -1204,7 +1208,7 @@ func (p *BluetoothHapClientProxy) SwitchToPreviousPresetForGroup(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientSwitchToPreviousPresetForGroup, TransactionIBluetoothHapClientSwitchToPreviousPresetForGroup)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientSwitchToPreviousPresetForGroup)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHapClient, MethodIBluetoothHapClientSwitchToPreviousPresetForGroup, _err)
 	}
@@ -1274,7 +1278,7 @@ func (p *BluetoothHapClientProxy) GetPresetInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientGetPresetInfo, TransactionIBluetoothHapClientGetPresetInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientGetPresetInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHapClient, MethodIBluetoothHapClientGetPresetInfo, _err)
 	}
@@ -1365,7 +1369,7 @@ func (p *BluetoothHapClientProxy) GetAllPresetInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientGetAllPresetInfo, TransactionIBluetoothHapClientGetAllPresetInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientGetAllPresetInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHapClient, MethodIBluetoothHapClientGetAllPresetInfo, _err)
 	}
@@ -1469,7 +1473,7 @@ func (p *BluetoothHapClientProxy) GetFeatures(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientGetFeatures, TransactionIBluetoothHapClientGetFeatures)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientGetFeatures)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHapClient, MethodIBluetoothHapClientGetFeatures, _err)
 	}
@@ -1565,7 +1569,7 @@ func (p *BluetoothHapClientProxy) SetPresetName(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientSetPresetName, TransactionIBluetoothHapClientSetPresetName)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientSetPresetName)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHapClient, MethodIBluetoothHapClientSetPresetName, _err)
 	}
@@ -1634,7 +1638,7 @@ func (p *BluetoothHapClientProxy) SetPresetNameForGroup(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientSetPresetNameForGroup, TransactionIBluetoothHapClientSetPresetNameForGroup)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientSetPresetNameForGroup)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHapClient, MethodIBluetoothHapClientSetPresetNameForGroup, _err)
 	}
@@ -1697,7 +1701,7 @@ func (p *BluetoothHapClientProxy) RegisterCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientRegisterCallback, TransactionIBluetoothHapClientRegisterCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientRegisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHapClient, MethodIBluetoothHapClientRegisterCallback, _err)
 	}
@@ -1776,7 +1780,7 @@ func (p *BluetoothHapClientProxy) UnregisterCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientUnregisterCallback, TransactionIBluetoothHapClientUnregisterCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientUnregisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHapClient, MethodIBluetoothHapClientUnregisterCallback, _err)
 	}

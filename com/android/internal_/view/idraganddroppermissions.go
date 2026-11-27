@@ -81,7 +81,7 @@ func (p *DragAndDropPermissionsProxy) Take(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDragAndDropPermissions, MethodIDragAndDropPermissionsTake, TransactionIDragAndDropPermissionsTake)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDragAndDropPermissions, MethodIDragAndDropPermissionsTake)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDragAndDropPermissions, MethodIDragAndDropPermissionsTake, _err)
 	}
@@ -125,7 +125,7 @@ func (p *DragAndDropPermissionsProxy) TakeTransient(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDragAndDropPermissions)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDragAndDropPermissions, MethodIDragAndDropPermissionsTakeTransient, TransactionIDragAndDropPermissionsTakeTransient)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDragAndDropPermissions, MethodIDragAndDropPermissionsTakeTransient)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDragAndDropPermissions, MethodIDragAndDropPermissionsTakeTransient, _err)
 	}
@@ -164,7 +164,7 @@ func (p *DragAndDropPermissionsProxy) Release(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDragAndDropPermissions)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDragAndDropPermissions, MethodIDragAndDropPermissionsRelease, TransactionIDragAndDropPermissionsRelease)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDragAndDropPermissions, MethodIDragAndDropPermissionsRelease)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDragAndDropPermissions, MethodIDragAndDropPermissionsRelease, _err)
 	}

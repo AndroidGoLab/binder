@@ -86,7 +86,7 @@ func (p *RegistrationProxy) GetKey(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRegistration, MethodIRegistrationGetKey, TransactionIRegistrationGetKey)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRegistration, MethodIRegistrationGetKey)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRegistration, MethodIRegistrationGetKey, _err)
 	}
@@ -138,7 +138,7 @@ func (p *RegistrationProxy) CancelGetKey(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRegistration, MethodIRegistrationCancelGetKey, TransactionIRegistrationCancelGetKey)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRegistration, MethodIRegistrationCancelGetKey)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRegistration, MethodIRegistrationCancelGetKey, _err)
 	}
@@ -179,16 +179,8 @@ func (p *RegistrationProxy) StoreUpgradedKeyAsync(
 		"Landroid/security/rkp/IStoreUpgradedKeyCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if oldKeyBlob == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(oldKeyBlob)
-		}
-		if newKeyBlob == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(newKeyBlob)
-		}
+		_data.WriteByteArray(oldKeyBlob)
+		_data.WriteByteArray(newKeyBlob)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -197,17 +189,9 @@ func (p *RegistrationProxy) StoreUpgradedKeyAsync(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if oldKeyBlob == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(oldKeyBlob)
-				}
+				_data.WriteByteArray(oldKeyBlob)
 			case 1:
-				if newKeyBlob == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(newKeyBlob)
-				}
+				_data.WriteByteArray(newKeyBlob)
 			case 2:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -216,7 +200,7 @@ func (p *RegistrationProxy) StoreUpgradedKeyAsync(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRegistration, MethodIRegistrationStoreUpgradedKeyAsync, TransactionIRegistrationStoreUpgradedKeyAsync)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRegistration, MethodIRegistrationStoreUpgradedKeyAsync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRegistration, MethodIRegistrationStoreUpgradedKeyAsync, _err)
 	}

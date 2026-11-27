@@ -74,7 +74,7 @@ func (p *AttachEmbeddedWindowCallbackProxy) OnEmbeddedWindowAttached(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAttachEmbeddedWindowCallback, MethodIAttachEmbeddedWindowCallbackOnEmbeddedWindowAttached, TransactionIAttachEmbeddedWindowCallbackOnEmbeddedWindowAttached)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAttachEmbeddedWindowCallback, MethodIAttachEmbeddedWindowCallbackOnEmbeddedWindowAttached)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAttachEmbeddedWindowCallback, MethodIAttachEmbeddedWindowCallbackOnEmbeddedWindowAttached, _err)
 	}

@@ -181,7 +181,7 @@ func (p *SessionCallbackProxy) OnCommand(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnCommand, TransactionISessionCallbackOnCommand)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionCallback, MethodISessionCallbackOnCommand)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionCallback, MethodISessionCallbackOnCommand, _err)
 	}
@@ -266,7 +266,7 @@ func (p *SessionCallbackProxy) OnMediaButton(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnMediaButton, TransactionISessionCallbackOnMediaButton)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionCallback, MethodISessionCallbackOnMediaButton)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionCallback, MethodISessionCallbackOnMediaButton, _err)
 	}
@@ -335,7 +335,7 @@ func (p *SessionCallbackProxy) OnMediaButtonFromController(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnMediaButtonFromController, TransactionISessionCallbackOnMediaButtonFromController)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionCallback, MethodISessionCallbackOnMediaButtonFromController)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionCallback, MethodISessionCallbackOnMediaButtonFromController, _err)
 	}
@@ -389,7 +389,7 @@ func (p *SessionCallbackProxy) OnPrepare(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnPrepare, TransactionISessionCallbackOnPrepare)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionCallback, MethodISessionCallbackOnPrepare)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionCallback, MethodISessionCallbackOnPrepare, _err)
 	}
@@ -463,7 +463,7 @@ func (p *SessionCallbackProxy) OnPrepareFromMediaId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnPrepareFromMediaId, TransactionISessionCallbackOnPrepareFromMediaId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionCallback, MethodISessionCallbackOnPrepareFromMediaId)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionCallback, MethodISessionCallbackOnPrepareFromMediaId, _err)
 	}
@@ -537,7 +537,7 @@ func (p *SessionCallbackProxy) OnPrepareFromSearch(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnPrepareFromSearch, TransactionISessionCallbackOnPrepareFromSearch)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionCallback, MethodISessionCallbackOnPrepareFromSearch)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionCallback, MethodISessionCallbackOnPrepareFromSearch, _err)
 	}
@@ -617,7 +617,7 @@ func (p *SessionCallbackProxy) OnPrepareFromUri(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnPrepareFromUri, TransactionISessionCallbackOnPrepareFromUri)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionCallback, MethodISessionCallbackOnPrepareFromUri)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionCallback, MethodISessionCallbackOnPrepareFromUri, _err)
 	}
@@ -671,7 +671,7 @@ func (p *SessionCallbackProxy) OnPlay(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnPlay, TransactionISessionCallbackOnPlay)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionCallback, MethodISessionCallbackOnPlay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionCallback, MethodISessionCallbackOnPlay, _err)
 	}
@@ -745,7 +745,7 @@ func (p *SessionCallbackProxy) OnPlayFromMediaId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnPlayFromMediaId, TransactionISessionCallbackOnPlayFromMediaId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionCallback, MethodISessionCallbackOnPlayFromMediaId)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionCallback, MethodISessionCallbackOnPlayFromMediaId, _err)
 	}
@@ -819,7 +819,7 @@ func (p *SessionCallbackProxy) OnPlayFromSearch(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnPlayFromSearch, TransactionISessionCallbackOnPlayFromSearch)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionCallback, MethodISessionCallbackOnPlayFromSearch)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionCallback, MethodISessionCallbackOnPlayFromSearch, _err)
 	}
@@ -899,7 +899,7 @@ func (p *SessionCallbackProxy) OnPlayFromUri(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnPlayFromUri, TransactionISessionCallbackOnPlayFromUri)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionCallback, MethodISessionCallbackOnPlayFromUri)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionCallback, MethodISessionCallbackOnPlayFromUri, _err)
 	}
@@ -958,7 +958,7 @@ func (p *SessionCallbackProxy) OnSkipToTrack(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnSkipToTrack, TransactionISessionCallbackOnSkipToTrack)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionCallback, MethodISessionCallbackOnSkipToTrack)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionCallback, MethodISessionCallbackOnSkipToTrack, _err)
 	}
@@ -1012,7 +1012,7 @@ func (p *SessionCallbackProxy) OnPause(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnPause, TransactionISessionCallbackOnPause)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionCallback, MethodISessionCallbackOnPause)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionCallback, MethodISessionCallbackOnPause, _err)
 	}
@@ -1066,7 +1066,7 @@ func (p *SessionCallbackProxy) OnStop(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnStop, TransactionISessionCallbackOnStop)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionCallback, MethodISessionCallbackOnStop)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionCallback, MethodISessionCallbackOnStop, _err)
 	}
@@ -1120,7 +1120,7 @@ func (p *SessionCallbackProxy) OnNext(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnNext, TransactionISessionCallbackOnNext)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionCallback, MethodISessionCallbackOnNext)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionCallback, MethodISessionCallbackOnNext, _err)
 	}
@@ -1174,7 +1174,7 @@ func (p *SessionCallbackProxy) OnPrevious(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnPrevious, TransactionISessionCallbackOnPrevious)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionCallback, MethodISessionCallbackOnPrevious)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionCallback, MethodISessionCallbackOnPrevious, _err)
 	}
@@ -1228,7 +1228,7 @@ func (p *SessionCallbackProxy) OnFastForward(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnFastForward, TransactionISessionCallbackOnFastForward)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionCallback, MethodISessionCallbackOnFastForward)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionCallback, MethodISessionCallbackOnFastForward, _err)
 	}
@@ -1282,7 +1282,7 @@ func (p *SessionCallbackProxy) OnRewind(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnRewind, TransactionISessionCallbackOnRewind)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionCallback, MethodISessionCallbackOnRewind)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionCallback, MethodISessionCallbackOnRewind, _err)
 	}
@@ -1341,7 +1341,7 @@ func (p *SessionCallbackProxy) OnSeekTo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnSeekTo, TransactionISessionCallbackOnSeekTo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionCallback, MethodISessionCallbackOnSeekTo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionCallback, MethodISessionCallbackOnSeekTo, _err)
 	}
@@ -1406,7 +1406,7 @@ func (p *SessionCallbackProxy) OnRate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnRate, TransactionISessionCallbackOnRate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionCallback, MethodISessionCallbackOnRate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionCallback, MethodISessionCallbackOnRate, _err)
 	}
@@ -1465,7 +1465,7 @@ func (p *SessionCallbackProxy) OnSetPlaybackSpeed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnSetPlaybackSpeed, TransactionISessionCallbackOnSetPlaybackSpeed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionCallback, MethodISessionCallbackOnSetPlaybackSpeed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionCallback, MethodISessionCallbackOnSetPlaybackSpeed, _err)
 	}
@@ -1539,7 +1539,7 @@ func (p *SessionCallbackProxy) OnCustomAction(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnCustomAction, TransactionISessionCallbackOnCustomAction)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionCallback, MethodISessionCallbackOnCustomAction)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionCallback, MethodISessionCallbackOnCustomAction, _err)
 	}
@@ -1598,7 +1598,7 @@ func (p *SessionCallbackProxy) OnAdjustVolume(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnAdjustVolume, TransactionISessionCallbackOnAdjustVolume)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionCallback, MethodISessionCallbackOnAdjustVolume)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionCallback, MethodISessionCallbackOnAdjustVolume, _err)
 	}
@@ -1657,7 +1657,7 @@ func (p *SessionCallbackProxy) OnSetVolumeTo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnSetVolumeTo, TransactionISessionCallbackOnSetVolumeTo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionCallback, MethodISessionCallbackOnSetVolumeTo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionCallback, MethodISessionCallbackOnSetVolumeTo, _err)
 	}

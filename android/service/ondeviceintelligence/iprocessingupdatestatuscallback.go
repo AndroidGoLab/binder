@@ -77,7 +77,7 @@ func (p *ProcessingUpdateStatusCallbackProxy) OnSuccess(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProcessingUpdateStatusCallback, MethodIProcessingUpdateStatusCallbackOnSuccess, TransactionIProcessingUpdateStatusCallbackOnSuccess)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProcessingUpdateStatusCallback, MethodIProcessingUpdateStatusCallbackOnSuccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProcessingUpdateStatusCallback, MethodIProcessingUpdateStatusCallbackOnSuccess, _err)
 	}
@@ -137,7 +137,7 @@ func (p *ProcessingUpdateStatusCallbackProxy) OnFailure(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProcessingUpdateStatusCallback, MethodIProcessingUpdateStatusCallbackOnFailure, TransactionIProcessingUpdateStatusCallbackOnFailure)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProcessingUpdateStatusCallback, MethodIProcessingUpdateStatusCallbackOnFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProcessingUpdateStatusCallback, MethodIProcessingUpdateStatusCallbackOnFailure, _err)
 	}

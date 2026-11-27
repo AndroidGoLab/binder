@@ -54,7 +54,7 @@ func (p *ConsumerIrProxy) GetCarrierFreqs(
 	}()
 	_data.WriteInterfaceToken(DescriptorIConsumerIr)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConsumerIr, MethodIConsumerIrGetCarrierFreqs, TransactionIConsumerIrGetCarrierFreqs)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIConsumerIr, MethodIConsumerIrGetCarrierFreqs, TransactionIConsumerIrGetCarrierFreqs)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConsumerIr, MethodIConsumerIrGetCarrierFreqs, _err)
 	}
@@ -147,7 +147,7 @@ func (p *ConsumerIrProxy) Transmit(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConsumerIr, MethodIConsumerIrTransmit, TransactionIConsumerIrTransmit)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIConsumerIr, MethodIConsumerIrTransmit, TransactionIConsumerIrTransmit)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConsumerIr, MethodIConsumerIrTransmit, _err)
 	}
@@ -206,9 +206,7 @@ func (s *ConsumerIrStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)

@@ -20,7 +20,11 @@ func (s *CarData) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.Id)
-	p.WriteByteArray(s.Content)
+	if s.Content == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Content)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

@@ -23,9 +23,7 @@ func (s *ExecutionConfig) MarshalParcel(
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteBool(s.MeasureTiming)
 	p.WriteInt64(s.LoopTimeoutDurationNs)
-	if s.ExecutionHints == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.ExecutionHints)))
 		for _, _item := range s.ExecutionHints {
 			p.WriteInt32(1)
@@ -34,9 +32,7 @@ func (s *ExecutionConfig) MarshalParcel(
 			}
 		}
 	}
-	if s.ExtensionNameToPrefix == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.ExtensionNameToPrefix)))
 		for _, _item := range s.ExtensionNameToPrefix {
 			p.WriteInt32(1)

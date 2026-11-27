@@ -59,7 +59,7 @@ func (p *SharedSecretProxy) GetSharedSecretParameters(
 	}()
 	_data.WriteInterfaceToken(DescriptorISharedSecret)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISharedSecret, MethodISharedSecretGetSharedSecretParameters, TransactionISharedSecretGetSharedSecretParameters)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISharedSecret, MethodISharedSecretGetSharedSecretParameters, TransactionISharedSecretGetSharedSecretParameters)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISharedSecret, MethodISharedSecretGetSharedSecretParameters, _err)
 	}
@@ -140,7 +140,7 @@ func (p *SharedSecretProxy) ComputeSharedSecret(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISharedSecret, MethodISharedSecretComputeSharedSecret, TransactionISharedSecretComputeSharedSecret)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISharedSecret, MethodISharedSecretComputeSharedSecret, TransactionISharedSecretComputeSharedSecret)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISharedSecret, MethodISharedSecretComputeSharedSecret, _err)
 	}
@@ -241,7 +241,11 @@ func (s *SharedSecretStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

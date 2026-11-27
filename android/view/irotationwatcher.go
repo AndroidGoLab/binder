@@ -67,7 +67,7 @@ func (p *RotationWatcherProxy) OnRotationChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRotationWatcher, MethodIRotationWatcherOnRotationChanged, TransactionIRotationWatcherOnRotationChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRotationWatcher, MethodIRotationWatcherOnRotationChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRotationWatcher, MethodIRotationWatcherOnRotationChanged, _err)
 	}

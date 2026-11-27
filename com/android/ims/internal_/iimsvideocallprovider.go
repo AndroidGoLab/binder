@@ -108,7 +108,7 @@ func (p *ImsVideoCallProviderProxy) SetCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetCallback, TransactionIImsVideoCallProviderSetCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetCallback, _err)
 	}
@@ -157,7 +157,7 @@ func (p *ImsVideoCallProviderProxy) SetCamera(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetCamera, TransactionIImsVideoCallProviderSetCamera)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetCamera)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetCamera, _err)
 	}
@@ -207,7 +207,7 @@ func (p *ImsVideoCallProviderProxy) SetPreviewSurface(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetPreviewSurface, TransactionIImsVideoCallProviderSetPreviewSurface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetPreviewSurface)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetPreviewSurface, _err)
 	}
@@ -257,7 +257,7 @@ func (p *ImsVideoCallProviderProxy) SetDisplaySurface(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetDisplaySurface, TransactionIImsVideoCallProviderSetDisplaySurface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetDisplaySurface)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetDisplaySurface, _err)
 	}
@@ -301,7 +301,7 @@ func (p *ImsVideoCallProviderProxy) SetDeviceOrientation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetDeviceOrientation, TransactionIImsVideoCallProviderSetDeviceOrientation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetDeviceOrientation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetDeviceOrientation, _err)
 	}
@@ -345,7 +345,7 @@ func (p *ImsVideoCallProviderProxy) SetZoom(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetZoom, TransactionIImsVideoCallProviderSetZoom)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetZoom)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetZoom, _err)
 	}
@@ -406,7 +406,7 @@ func (p *ImsVideoCallProviderProxy) SendSessionModifyRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSendSessionModifyRequest, TransactionIImsVideoCallProviderSendSessionModifyRequest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSendSessionModifyRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSendSessionModifyRequest, _err)
 	}
@@ -456,7 +456,7 @@ func (p *ImsVideoCallProviderProxy) SendSessionModifyResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSendSessionModifyResponse, TransactionIImsVideoCallProviderSendSessionModifyResponse)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSendSessionModifyResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSendSessionModifyResponse, _err)
 	}
@@ -484,7 +484,7 @@ func (p *ImsVideoCallProviderProxy) RequestCameraCapabilities(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsVideoCallProvider)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderRequestCameraCapabilities, TransactionIImsVideoCallProviderRequestCameraCapabilities)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderRequestCameraCapabilities)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderRequestCameraCapabilities, _err)
 	}
@@ -512,7 +512,7 @@ func (p *ImsVideoCallProviderProxy) RequestCallDataUsage(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsVideoCallProvider)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderRequestCallDataUsage, TransactionIImsVideoCallProviderRequestCallDataUsage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderRequestCallDataUsage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderRequestCallDataUsage, _err)
 	}
@@ -562,7 +562,7 @@ func (p *ImsVideoCallProviderProxy) SetPauseImage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetPauseImage, TransactionIImsVideoCallProviderSetPauseImage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetPauseImage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetPauseImage, _err)
 	}

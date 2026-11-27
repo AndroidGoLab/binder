@@ -18,9 +18,7 @@ func (s *NetworkRequestEapSimGsmAuthParams) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.Rands == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Rands)))
 		for _, _item := range s.Rands {
 			p.WriteInt32(1)

@@ -77,7 +77,7 @@ func (p *TaskFragmentOrganizerProxy) OnTransactionReady(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskFragmentOrganizer, MethodITaskFragmentOrganizerOnTransactionReady, TransactionITaskFragmentOrganizerOnTransactionReady)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskFragmentOrganizer, MethodITaskFragmentOrganizerOnTransactionReady)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskFragmentOrganizer, MethodITaskFragmentOrganizerOnTransactionReady, _err)
 	}

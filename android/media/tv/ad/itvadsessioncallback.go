@@ -97,7 +97,7 @@ func (p *TvAdSessionCallbackProxy) OnSessionCreated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnSessionCreated, TransactionITvAdSessionCallbackOnSessionCreated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnSessionCreated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnSessionCreated, _err)
 	}
@@ -156,7 +156,7 @@ func (p *TvAdSessionCallbackProxy) OnLayoutSurface(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnLayoutSurface, TransactionITvAdSessionCallbackOnLayoutSurface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnLayoutSurface)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnLayoutSurface, _err)
 	}
@@ -184,7 +184,7 @@ func (p *TvAdSessionCallbackProxy) OnRequestCurrentVideoBounds(
 	}()
 	_data.WriteInterfaceToken(DescriptorITvAdSessionCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnRequestCurrentVideoBounds, TransactionITvAdSessionCallbackOnRequestCurrentVideoBounds)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnRequestCurrentVideoBounds)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnRequestCurrentVideoBounds, _err)
 	}
@@ -212,7 +212,7 @@ func (p *TvAdSessionCallbackProxy) OnRequestCurrentChannelUri(
 	}()
 	_data.WriteInterfaceToken(DescriptorITvAdSessionCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnRequestCurrentChannelUri, TransactionITvAdSessionCallbackOnRequestCurrentChannelUri)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnRequestCurrentChannelUri)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnRequestCurrentChannelUri, _err)
 	}
@@ -240,7 +240,7 @@ func (p *TvAdSessionCallbackProxy) OnRequestTrackInfoList(
 	}()
 	_data.WriteInterfaceToken(DescriptorITvAdSessionCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnRequestTrackInfoList, TransactionITvAdSessionCallbackOnRequestTrackInfoList)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnRequestTrackInfoList)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnRequestTrackInfoList, _err)
 	}
@@ -268,7 +268,7 @@ func (p *TvAdSessionCallbackProxy) OnRequestCurrentTvInputId(
 	}()
 	_data.WriteInterfaceToken(DescriptorITvAdSessionCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnRequestCurrentTvInputId, TransactionITvAdSessionCallbackOnRequestCurrentTvInputId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnRequestCurrentTvInputId)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnRequestCurrentTvInputId, _err)
 	}
@@ -310,11 +310,7 @@ func (p *TvAdSessionCallbackProxy) OnRequestSigning(
 		_data.WriteString16(id)
 		_data.WriteString16(algorithm)
 		_data.WriteString16(alias)
-		if data == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(data)
-		}
+		_data.WriteByteArray(data)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -326,16 +322,12 @@ func (p *TvAdSessionCallbackProxy) OnRequestSigning(
 			case 2:
 				_data.WriteString16(alias)
 			case 3:
-				if data == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(data)
-				}
+				_data.WriteByteArray(data)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnRequestSigning, TransactionITvAdSessionCallbackOnRequestSigning)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnRequestSigning)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnRequestSigning, _err)
 	}
@@ -394,7 +386,7 @@ func (p *TvAdSessionCallbackProxy) OnTvAdSessionData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnTvAdSessionData, TransactionITvAdSessionCallbackOnTvAdSessionData)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnTvAdSessionData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnTvAdSessionData, _err)
 	}

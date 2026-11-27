@@ -51,7 +51,7 @@ func (p *OemNetdUnsolicitedEventListenerProxy) OnRegistered(
 	}()
 	_data.WriteInterfaceToken(DescriptorIOemNetdUnsolicitedEventListener)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOemNetdUnsolicitedEventListener, MethodIOemNetdUnsolicitedEventListenerOnRegistered, TransactionIOemNetdUnsolicitedEventListenerOnRegistered)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOemNetdUnsolicitedEventListener, MethodIOemNetdUnsolicitedEventListenerOnRegistered)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOemNetdUnsolicitedEventListener, MethodIOemNetdUnsolicitedEventListenerOnRegistered, _err)
 	}

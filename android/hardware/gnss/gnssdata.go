@@ -22,9 +22,7 @@ func (s *GnssData) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.Measurements == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Measurements)))
 		for _, _item := range s.Measurements {
 			p.WriteInt32(1)
@@ -41,9 +39,7 @@ func (s *GnssData) MarshalParcel(
 	if _err := s.ElapsedRealtime.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	if s.GnssAgcs == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.GnssAgcs)))
 		for _, _item := range s.GnssAgcs {
 			p.WriteInt32(1)

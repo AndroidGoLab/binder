@@ -57,7 +57,7 @@ func (p *GameSessionProxy) OnDestroyed(
 	}()
 	_data.WriteInterfaceToken(DescriptorIGameSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGameSession, MethodIGameSessionOnDestroyed, TransactionIGameSessionOnDestroyed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameSession, MethodIGameSessionOnDestroyed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGameSession, MethodIGameSessionOnDestroyed, _err)
 	}
@@ -101,7 +101,7 @@ func (p *GameSessionProxy) OnTransientSystemBarVisibilityFromRevealGestureChange
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGameSession, MethodIGameSessionOnTransientSystemBarVisibilityFromRevealGestureChanged, TransactionIGameSessionOnTransientSystemBarVisibilityFromRevealGestureChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameSession, MethodIGameSessionOnTransientSystemBarVisibilityFromRevealGestureChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGameSession, MethodIGameSessionOnTransientSystemBarVisibilityFromRevealGestureChanged, _err)
 	}
@@ -145,7 +145,7 @@ func (p *GameSessionProxy) OnTaskFocusChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGameSession, MethodIGameSessionOnTaskFocusChanged, TransactionIGameSessionOnTaskFocusChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameSession, MethodIGameSessionOnTaskFocusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGameSession, MethodIGameSessionOnTaskFocusChanged, _err)
 	}

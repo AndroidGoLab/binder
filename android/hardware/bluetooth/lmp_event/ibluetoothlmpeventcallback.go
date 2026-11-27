@@ -109,7 +109,7 @@ func (p *BluetoothLmpEventCallbackProxy) OnEventGenerated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLmpEventCallback, MethodIBluetoothLmpEventCallbackOnEventGenerated, TransactionIBluetoothLmpEventCallbackOnEventGenerated)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothLmpEventCallback, MethodIBluetoothLmpEventCallbackOnEventGenerated, TransactionIBluetoothLmpEventCallbackOnEventGenerated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLmpEventCallback, MethodIBluetoothLmpEventCallbackOnEventGenerated, _err)
 	}
@@ -164,7 +164,7 @@ func (p *BluetoothLmpEventCallbackProxy) OnRegistered(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLmpEventCallback, MethodIBluetoothLmpEventCallbackOnRegistered, TransactionIBluetoothLmpEventCallbackOnRegistered)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothLmpEventCallback, MethodIBluetoothLmpEventCallbackOnRegistered, TransactionIBluetoothLmpEventCallbackOnRegistered)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLmpEventCallback, MethodIBluetoothLmpEventCallbackOnRegistered, _err)
 	}

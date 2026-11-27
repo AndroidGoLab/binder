@@ -68,7 +68,7 @@ func (p *CarDisplayProxyProxy) GetDisplayIdList(
 	}()
 	_data.WriteInterfaceToken(DescriptorICarDisplayProxy)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarDisplayProxy, MethodICarDisplayProxyGetDisplayIdList, TransactionICarDisplayProxyGetDisplayIdList)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICarDisplayProxy, MethodICarDisplayProxyGetDisplayIdList, TransactionICarDisplayProxyGetDisplayIdList)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICarDisplayProxy, MethodICarDisplayProxyGetDisplayIdList, _err)
 	}
@@ -141,7 +141,7 @@ func (p *CarDisplayProxyProxy) GetDisplayInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarDisplayProxy, MethodICarDisplayProxyGetDisplayInfo, TransactionICarDisplayProxyGetDisplayInfo)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICarDisplayProxy, MethodICarDisplayProxyGetDisplayInfo, TransactionICarDisplayProxyGetDisplayInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICarDisplayProxy, MethodICarDisplayProxyGetDisplayInfo, _err)
 	}
@@ -206,7 +206,7 @@ func (p *CarDisplayProxyProxy) GetHGraphicBufferProducer(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarDisplayProxy, MethodICarDisplayProxyGetHGraphicBufferProducer, TransactionICarDisplayProxyGetHGraphicBufferProducer)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICarDisplayProxy, MethodICarDisplayProxyGetHGraphicBufferProducer, TransactionICarDisplayProxyGetHGraphicBufferProducer)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICarDisplayProxy, MethodICarDisplayProxyGetHGraphicBufferProducer, _err)
 	}
@@ -271,7 +271,7 @@ func (p *CarDisplayProxyProxy) HideWindow(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarDisplayProxy, MethodICarDisplayProxyHideWindow, TransactionICarDisplayProxyHideWindow)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICarDisplayProxy, MethodICarDisplayProxyHideWindow, TransactionICarDisplayProxyHideWindow)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarDisplayProxy, MethodICarDisplayProxyHideWindow, _err)
 	}
@@ -326,7 +326,7 @@ func (p *CarDisplayProxyProxy) ShowWindow(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarDisplayProxy, MethodICarDisplayProxyShowWindow, TransactionICarDisplayProxyShowWindow)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICarDisplayProxy, MethodICarDisplayProxyShowWindow, TransactionICarDisplayProxyShowWindow)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarDisplayProxy, MethodICarDisplayProxyShowWindow, _err)
 	}
@@ -381,7 +381,7 @@ func (p *CarDisplayProxyProxy) GetSurface(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarDisplayProxy, MethodICarDisplayProxyGetSurface, TransactionICarDisplayProxyGetSurface)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICarDisplayProxy, MethodICarDisplayProxyGetSurface, TransactionICarDisplayProxyGetSurface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICarDisplayProxy, MethodICarDisplayProxyGetSurface, _err)
 	}
@@ -450,9 +450,7 @@ func (s *CarDisplayProxyStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt64(_item)

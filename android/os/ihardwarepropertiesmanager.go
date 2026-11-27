@@ -83,7 +83,7 @@ func (p *HardwarePropertiesManagerProxy) GetDeviceTemperatures(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHardwarePropertiesManager, MethodIHardwarePropertiesManagerGetDeviceTemperatures, TransactionIHardwarePropertiesManagerGetDeviceTemperatures)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHardwarePropertiesManager, MethodIHardwarePropertiesManagerGetDeviceTemperatures)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHardwarePropertiesManager, MethodIHardwarePropertiesManagerGetDeviceTemperatures, _err)
 	}
@@ -156,7 +156,7 @@ func (p *HardwarePropertiesManagerProxy) GetCpuUsages(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHardwarePropertiesManager, MethodIHardwarePropertiesManagerGetCpuUsages, TransactionIHardwarePropertiesManagerGetCpuUsages)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHardwarePropertiesManager, MethodIHardwarePropertiesManagerGetCpuUsages)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHardwarePropertiesManager, MethodIHardwarePropertiesManagerGetCpuUsages, _err)
 	}
@@ -234,7 +234,7 @@ func (p *HardwarePropertiesManagerProxy) GetFanSpeeds(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHardwarePropertiesManager, MethodIHardwarePropertiesManagerGetFanSpeeds, TransactionIHardwarePropertiesManagerGetFanSpeeds)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHardwarePropertiesManager, MethodIHardwarePropertiesManagerGetFanSpeeds)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHardwarePropertiesManager, MethodIHardwarePropertiesManagerGetFanSpeeds, _err)
 	}

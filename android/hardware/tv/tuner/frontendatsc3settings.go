@@ -28,9 +28,7 @@ func (s *FrontendAtsc3Settings) MarshalParcel(
 	p.WriteInt32(int32(s.Bandwidth))
 	p.WriteInt32(int32(s.Inversion))
 	p.WritePaddedByte(byte(s.DemodOutputFormat))
-	if s.PlpSettings == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.PlpSettings)))
 		for _, _item := range s.PlpSettings {
 			p.WriteInt32(1)

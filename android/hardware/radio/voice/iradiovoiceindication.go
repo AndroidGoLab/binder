@@ -126,7 +126,7 @@ func (p *RadioVoiceIndicationProxy) CallRing(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationCallRing, TransactionIRadioVoiceIndicationCallRing)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationCallRing, TransactionIRadioVoiceIndicationCallRing)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationCallRing, _err)
 	}
@@ -170,7 +170,7 @@ func (p *RadioVoiceIndicationProxy) CallStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationCallStateChanged, TransactionIRadioVoiceIndicationCallStateChanged)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationCallStateChanged, TransactionIRadioVoiceIndicationCallStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationCallStateChanged, _err)
 	}
@@ -225,7 +225,7 @@ func (p *RadioVoiceIndicationProxy) CdmaCallWaiting(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationCdmaCallWaiting, TransactionIRadioVoiceIndicationCdmaCallWaiting)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationCdmaCallWaiting, TransactionIRadioVoiceIndicationCdmaCallWaiting)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationCdmaCallWaiting, _err)
 	}
@@ -290,7 +290,7 @@ func (p *RadioVoiceIndicationProxy) CdmaInfoRec(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationCdmaInfoRec, TransactionIRadioVoiceIndicationCdmaInfoRec)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationCdmaInfoRec, TransactionIRadioVoiceIndicationCdmaInfoRec)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationCdmaInfoRec, _err)
 	}
@@ -339,7 +339,7 @@ func (p *RadioVoiceIndicationProxy) CdmaOtaProvisionStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationCdmaOtaProvisionStatus, TransactionIRadioVoiceIndicationCdmaOtaProvisionStatus)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationCdmaOtaProvisionStatus, TransactionIRadioVoiceIndicationCdmaOtaProvisionStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationCdmaOtaProvisionStatus, _err)
 	}
@@ -404,7 +404,7 @@ func (p *RadioVoiceIndicationProxy) CurrentEmergencyNumberList(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationCurrentEmergencyNumberList, TransactionIRadioVoiceIndicationCurrentEmergencyNumberList)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationCurrentEmergencyNumberList, TransactionIRadioVoiceIndicationCurrentEmergencyNumberList)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationCurrentEmergencyNumberList, _err)
 	}
@@ -448,7 +448,7 @@ func (p *RadioVoiceIndicationProxy) EnterEmergencyCallbackMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationEnterEmergencyCallbackMode, TransactionIRadioVoiceIndicationEnterEmergencyCallbackMode)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationEnterEmergencyCallbackMode, TransactionIRadioVoiceIndicationEnterEmergencyCallbackMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationEnterEmergencyCallbackMode, _err)
 	}
@@ -492,7 +492,7 @@ func (p *RadioVoiceIndicationProxy) ExitEmergencyCallbackMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationExitEmergencyCallbackMode, TransactionIRadioVoiceIndicationExitEmergencyCallbackMode)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationExitEmergencyCallbackMode, TransactionIRadioVoiceIndicationExitEmergencyCallbackMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationExitEmergencyCallbackMode, _err)
 	}
@@ -541,7 +541,7 @@ func (p *RadioVoiceIndicationProxy) IndicateRingbackTone(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationIndicateRingbackTone, TransactionIRadioVoiceIndicationIndicateRingbackTone)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationIndicateRingbackTone, TransactionIRadioVoiceIndicationIndicateRingbackTone)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationIndicateRingbackTone, _err)
 	}
@@ -596,7 +596,7 @@ func (p *RadioVoiceIndicationProxy) OnSupplementaryServiceIndication(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationOnSupplementaryServiceIndication, TransactionIRadioVoiceIndicationOnSupplementaryServiceIndication)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationOnSupplementaryServiceIndication, TransactionIRadioVoiceIndicationOnSupplementaryServiceIndication)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationOnSupplementaryServiceIndication, _err)
 	}
@@ -650,7 +650,7 @@ func (p *RadioVoiceIndicationProxy) OnUssd(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationOnUssd, TransactionIRadioVoiceIndicationOnUssd)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationOnUssd, TransactionIRadioVoiceIndicationOnUssd)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationOnUssd, _err)
 	}
@@ -694,7 +694,7 @@ func (p *RadioVoiceIndicationProxy) ResendIncallMute(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationResendIncallMute, TransactionIRadioVoiceIndicationResendIncallMute)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationResendIncallMute, TransactionIRadioVoiceIndicationResendIncallMute)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationResendIncallMute, _err)
 	}
@@ -743,7 +743,7 @@ func (p *RadioVoiceIndicationProxy) SrvccStateNotify(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationSrvccStateNotify, TransactionIRadioVoiceIndicationSrvccStateNotify)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationSrvccStateNotify, TransactionIRadioVoiceIndicationSrvccStateNotify)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationSrvccStateNotify, _err)
 	}
@@ -792,7 +792,7 @@ func (p *RadioVoiceIndicationProxy) StkCallControlAlphaNotify(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationStkCallControlAlphaNotify, TransactionIRadioVoiceIndicationStkCallControlAlphaNotify)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationStkCallControlAlphaNotify, TransactionIRadioVoiceIndicationStkCallControlAlphaNotify)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationStkCallControlAlphaNotify, _err)
 	}
@@ -841,7 +841,7 @@ func (p *RadioVoiceIndicationProxy) StkCallSetup(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationStkCallSetup, TransactionIRadioVoiceIndicationStkCallSetup)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationStkCallSetup, TransactionIRadioVoiceIndicationStkCallSetup)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationStkCallSetup, _err)
 	}

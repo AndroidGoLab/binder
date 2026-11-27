@@ -72,7 +72,7 @@ func (p *SoundDoseFactoryProxy) GetSoundDose(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundDoseFactory, MethodISoundDoseFactoryGetSoundDose, TransactionISoundDoseFactoryGetSoundDose)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISoundDoseFactory, MethodISoundDoseFactoryGetSoundDose, TransactionISoundDoseFactoryGetSoundDose)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISoundDoseFactory, MethodISoundDoseFactoryGetSoundDose, _err)
 	}

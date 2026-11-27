@@ -71,7 +71,7 @@ func (p *TunerLnbCallbackProxy) OnEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerLnbCallback, MethodITunerLnbCallbackOnEvent, TransactionITunerLnbCallbackOnEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerLnbCallback, MethodITunerLnbCallbackOnEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerLnbCallback, MethodITunerLnbCallbackOnEvent, _err)
 	}
@@ -115,26 +115,18 @@ func (p *TunerLnbCallbackProxy) OnDiseqcMessage(
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if diseqcMessage == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(diseqcMessage)
-		}
+		_data.WriteByteArray(diseqcMessage)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if diseqcMessage == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(diseqcMessage)
-				}
+				_data.WriteByteArray(diseqcMessage)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerLnbCallback, MethodITunerLnbCallbackOnDiseqcMessage, TransactionITunerLnbCallbackOnDiseqcMessage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerLnbCallback, MethodITunerLnbCallbackOnDiseqcMessage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerLnbCallback, MethodITunerLnbCallbackOnDiseqcMessage, _err)
 	}

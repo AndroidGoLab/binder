@@ -73,7 +73,7 @@ func (p *SatelliteCapabilitiesConsumerProxy) Accept(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatelliteCapabilitiesConsumer, MethodISatelliteCapabilitiesConsumerAccept, TransactionISatelliteCapabilitiesConsumerAccept)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatelliteCapabilitiesConsumer, MethodISatelliteCapabilitiesConsumerAccept)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatelliteCapabilitiesConsumer, MethodISatelliteCapabilitiesConsumerAccept, _err)
 	}

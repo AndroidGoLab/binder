@@ -63,7 +63,7 @@ func (p *CameraServiceProxyProxy) PingForUserUpdate(
 	}()
 	_data.WriteInterfaceToken(DescriptorICameraServiceProxy)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraServiceProxy, MethodICameraServiceProxyPingForUserUpdate, TransactionICameraServiceProxyPingForUserUpdate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraServiceProxy, MethodICameraServiceProxyPingForUserUpdate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraServiceProxy, MethodICameraServiceProxyPingForUserUpdate, _err)
 	}
@@ -113,7 +113,7 @@ func (p *CameraServiceProxyProxy) NotifyCameraState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraServiceProxy, MethodICameraServiceProxyNotifyCameraState, TransactionICameraServiceProxyNotifyCameraState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraServiceProxy, MethodICameraServiceProxyNotifyCameraState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraServiceProxy, MethodICameraServiceProxyNotifyCameraState, _err)
 	}
@@ -167,7 +167,7 @@ func (p *CameraServiceProxyProxy) GetRotateAndCropOverride(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraServiceProxy, MethodICameraServiceProxyGetRotateAndCropOverride, TransactionICameraServiceProxyGetRotateAndCropOverride)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraServiceProxy, MethodICameraServiceProxyGetRotateAndCropOverride)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraServiceProxy, MethodICameraServiceProxyGetRotateAndCropOverride, _err)
 	}
@@ -227,7 +227,7 @@ func (p *CameraServiceProxyProxy) GetAutoframingOverride(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraServiceProxy, MethodICameraServiceProxyGetAutoframingOverride, TransactionICameraServiceProxyGetAutoframingOverride)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraServiceProxy, MethodICameraServiceProxyGetAutoframingOverride)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraServiceProxy, MethodICameraServiceProxyGetAutoframingOverride, _err)
 	}
@@ -287,7 +287,7 @@ func (p *CameraServiceProxyProxy) IsCameraDisabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraServiceProxy, MethodICameraServiceProxyIsCameraDisabled, TransactionICameraServiceProxyIsCameraDisabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraServiceProxy, MethodICameraServiceProxyIsCameraDisabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraServiceProxy, MethodICameraServiceProxyIsCameraDisabled, _err)
 	}

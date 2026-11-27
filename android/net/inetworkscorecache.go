@@ -59,7 +59,9 @@ func (p *NetworkScoreCacheProxy) UpdateScores(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if networks == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(networks)))
 			for _, _item := range networks {
 				_data.WriteInt32(1)
@@ -73,7 +75,9 @@ func (p *NetworkScoreCacheProxy) UpdateScores(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if networks == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(networks)))
 					for _, _item := range networks {
 						_data.WriteInt32(1)
@@ -86,7 +90,7 @@ func (p *NetworkScoreCacheProxy) UpdateScores(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkScoreCache, MethodINetworkScoreCacheUpdateScores, TransactionINetworkScoreCacheUpdateScores)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkScoreCache, MethodINetworkScoreCacheUpdateScores)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkScoreCache, MethodINetworkScoreCacheUpdateScores, _err)
 	}
@@ -114,7 +118,7 @@ func (p *NetworkScoreCacheProxy) ClearScores(
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkScoreCache)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkScoreCache, MethodINetworkScoreCacheClearScores, TransactionINetworkScoreCacheClearScores)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkScoreCache, MethodINetworkScoreCacheClearScores)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkScoreCache, MethodINetworkScoreCacheClearScores, _err)
 	}

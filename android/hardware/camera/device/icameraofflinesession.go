@@ -58,7 +58,7 @@ func (p *CameraOfflineSessionProxy) Close(
 	}()
 	_data.WriteInterfaceToken(DescriptorICameraOfflineSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraOfflineSession, MethodICameraOfflineSessionClose, TransactionICameraOfflineSessionClose)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraOfflineSession, MethodICameraOfflineSessionClose, TransactionICameraOfflineSessionClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraOfflineSession, MethodICameraOfflineSessionClose, _err)
 	}
@@ -97,7 +97,7 @@ func (p *CameraOfflineSessionProxy) GetCaptureResultMetadataQueue(
 	}()
 	_data.WriteInterfaceToken(DescriptorICameraOfflineSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraOfflineSession, MethodICameraOfflineSessionGetCaptureResultMetadataQueue, TransactionICameraOfflineSessionGetCaptureResultMetadataQueue)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraOfflineSession, MethodICameraOfflineSessionGetCaptureResultMetadataQueue, TransactionICameraOfflineSessionGetCaptureResultMetadataQueue)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraOfflineSession, MethodICameraOfflineSessionGetCaptureResultMetadataQueue, _err)
 	}
@@ -170,7 +170,7 @@ func (p *CameraOfflineSessionProxy) SetCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraOfflineSession, MethodICameraOfflineSessionSetCallback, TransactionICameraOfflineSessionSetCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraOfflineSession, MethodICameraOfflineSessionSetCallback, TransactionICameraOfflineSessionSetCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraOfflineSession, MethodICameraOfflineSessionSetCallback, _err)
 	}

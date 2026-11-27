@@ -73,7 +73,7 @@ func (p *TvAdManagerCallbackProxy) OnAdServiceAdded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdManagerCallback, MethodITvAdManagerCallbackOnAdServiceAdded, TransactionITvAdManagerCallbackOnAdServiceAdded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdManagerCallback, MethodITvAdManagerCallbackOnAdServiceAdded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdManagerCallback, MethodITvAdManagerCallbackOnAdServiceAdded, _err)
 	}
@@ -117,7 +117,7 @@ func (p *TvAdManagerCallbackProxy) OnAdServiceRemoved(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdManagerCallback, MethodITvAdManagerCallbackOnAdServiceRemoved, TransactionITvAdManagerCallbackOnAdServiceRemoved)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdManagerCallback, MethodITvAdManagerCallbackOnAdServiceRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdManagerCallback, MethodITvAdManagerCallbackOnAdServiceRemoved, _err)
 	}
@@ -161,7 +161,7 @@ func (p *TvAdManagerCallbackProxy) OnAdServiceUpdated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdManagerCallback, MethodITvAdManagerCallbackOnAdServiceUpdated, TransactionITvAdManagerCallbackOnAdServiceUpdated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdManagerCallback, MethodITvAdManagerCallbackOnAdServiceUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdManagerCallback, MethodITvAdManagerCallbackOnAdServiceUpdated, _err)
 	}

@@ -88,7 +88,7 @@ func (p *TunerDescramblerProxy) SetDemuxSource(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerDescrambler, MethodITunerDescramblerSetDemuxSource, TransactionITunerDescramblerSetDemuxSource)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerDescrambler, MethodITunerDescramblerSetDemuxSource)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerDescrambler, MethodITunerDescramblerSetDemuxSource, _err)
 	}
@@ -137,26 +137,18 @@ func (p *TunerDescramblerProxy) SetKeyToken(
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if keyToken == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(keyToken)
-		}
+		_data.WriteByteArray(keyToken)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if keyToken == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(keyToken)
-				}
+				_data.WriteByteArray(keyToken)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerDescrambler, MethodITunerDescramblerSetKeyToken, TransactionITunerDescramblerSetKeyToken)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerDescrambler, MethodITunerDescramblerSetKeyToken)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerDescrambler, MethodITunerDescramblerSetKeyToken, _err)
 	}
@@ -230,7 +222,7 @@ func (p *TunerDescramblerProxy) AddPid(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerDescrambler, MethodITunerDescramblerAddPid, TransactionITunerDescramblerAddPid)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerDescrambler, MethodITunerDescramblerAddPid)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerDescrambler, MethodITunerDescramblerAddPid, _err)
 	}
@@ -309,7 +301,7 @@ func (p *TunerDescramblerProxy) RemovePid(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerDescrambler, MethodITunerDescramblerRemovePid, TransactionITunerDescramblerRemovePid)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerDescrambler, MethodITunerDescramblerRemovePid)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerDescrambler, MethodITunerDescramblerRemovePid, _err)
 	}
@@ -353,7 +345,7 @@ func (p *TunerDescramblerProxy) Close(
 	}()
 	_data.WriteInterfaceToken(DescriptorITunerDescrambler)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerDescrambler, MethodITunerDescramblerClose, TransactionITunerDescramblerClose)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerDescrambler, MethodITunerDescramblerClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerDescrambler, MethodITunerDescramblerClose, _err)
 	}

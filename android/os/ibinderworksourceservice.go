@@ -63,7 +63,7 @@ func (p *BinderWorkSourceServiceProxy) GetIncomingWorkSourceUid(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBinderWorkSourceService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBinderWorkSourceService, MethodIBinderWorkSourceServiceGetIncomingWorkSourceUid, TransactionIBinderWorkSourceServiceGetIncomingWorkSourceUid)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBinderWorkSourceService, MethodIBinderWorkSourceServiceGetIncomingWorkSourceUid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBinderWorkSourceService, MethodIBinderWorkSourceServiceGetIncomingWorkSourceUid, _err)
 	}
@@ -107,7 +107,7 @@ func (p *BinderWorkSourceServiceProxy) GetBinderCallingUid(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBinderWorkSourceService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBinderWorkSourceService, MethodIBinderWorkSourceServiceGetBinderCallingUid, TransactionIBinderWorkSourceServiceGetBinderCallingUid)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBinderWorkSourceService, MethodIBinderWorkSourceServiceGetBinderCallingUid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBinderWorkSourceService, MethodIBinderWorkSourceServiceGetBinderCallingUid, _err)
 	}
@@ -151,7 +151,7 @@ func (p *BinderWorkSourceServiceProxy) GetThreadLocalWorkSourceUid(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBinderWorkSourceService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBinderWorkSourceService, MethodIBinderWorkSourceServiceGetThreadLocalWorkSourceUid, TransactionIBinderWorkSourceServiceGetThreadLocalWorkSourceUid)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBinderWorkSourceService, MethodIBinderWorkSourceServiceGetThreadLocalWorkSourceUid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBinderWorkSourceService, MethodIBinderWorkSourceServiceGetThreadLocalWorkSourceUid, _err)
 	}
@@ -211,7 +211,7 @@ func (p *BinderWorkSourceServiceProxy) SetWorkSourceProvider(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBinderWorkSourceService, MethodIBinderWorkSourceServiceSetWorkSourceProvider, TransactionIBinderWorkSourceServiceSetWorkSourceProvider)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBinderWorkSourceService, MethodIBinderWorkSourceServiceSetWorkSourceProvider)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBinderWorkSourceService, MethodIBinderWorkSourceServiceSetWorkSourceProvider, _err)
 	}
@@ -250,7 +250,7 @@ func (p *BinderWorkSourceServiceProxy) ClearWorkSourceProvider(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBinderWorkSourceService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBinderWorkSourceService, MethodIBinderWorkSourceServiceClearWorkSourceProvider, TransactionIBinderWorkSourceServiceClearWorkSourceProvider)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBinderWorkSourceService, MethodIBinderWorkSourceServiceClearWorkSourceProvider)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBinderWorkSourceService, MethodIBinderWorkSourceServiceClearWorkSourceProvider, _err)
 	}

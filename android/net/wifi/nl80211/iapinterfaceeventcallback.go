@@ -89,7 +89,7 @@ func (p *ApInterfaceEventCallbackProxy) OnConnectedClientsChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApInterfaceEventCallback, MethodIApInterfaceEventCallbackOnConnectedClientsChanged, TransactionIApInterfaceEventCallbackOnConnectedClientsChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApInterfaceEventCallback, MethodIApInterfaceEventCallbackOnConnectedClientsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApInterfaceEventCallback, MethodIApInterfaceEventCallbackOnConnectedClientsChanged, _err)
 	}
@@ -138,7 +138,7 @@ func (p *ApInterfaceEventCallbackProxy) OnSoftApChannelSwitched(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApInterfaceEventCallback, MethodIApInterfaceEventCallbackOnSoftApChannelSwitched, TransactionIApInterfaceEventCallbackOnSoftApChannelSwitched)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApInterfaceEventCallback, MethodIApInterfaceEventCallbackOnSoftApChannelSwitched)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApInterfaceEventCallback, MethodIApInterfaceEventCallbackOnSoftApChannelSwitched, _err)
 	}

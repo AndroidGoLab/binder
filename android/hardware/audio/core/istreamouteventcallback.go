@@ -79,7 +79,7 @@ func (p *StreamOutEventCallbackProxy) OnCodecFormatChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamOutEventCallback, MethodIStreamOutEventCallbackOnCodecFormatChanged, TransactionIStreamOutEventCallbackOnCodecFormatChanged)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamOutEventCallback, MethodIStreamOutEventCallbackOnCodecFormatChanged, TransactionIStreamOutEventCallbackOnCodecFormatChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamOutEventCallback, MethodIStreamOutEventCallbackOnCodecFormatChanged, _err)
 	}
@@ -133,7 +133,7 @@ func (p *StreamOutEventCallbackProxy) OnRecommendedLatencyModeChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamOutEventCallback, MethodIStreamOutEventCallbackOnRecommendedLatencyModeChanged, TransactionIStreamOutEventCallbackOnRecommendedLatencyModeChanged)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamOutEventCallback, MethodIStreamOutEventCallbackOnRecommendedLatencyModeChanged, TransactionIStreamOutEventCallbackOnRecommendedLatencyModeChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamOutEventCallback, MethodIStreamOutEventCallbackOnRecommendedLatencyModeChanged, _err)
 	}

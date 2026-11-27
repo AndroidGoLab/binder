@@ -76,7 +76,7 @@ func (p *BluetoothConnectionCallbackProxy) OnDeviceConnected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothConnectionCallback, MethodIBluetoothConnectionCallbackOnDeviceConnected, TransactionIBluetoothConnectionCallbackOnDeviceConnected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothConnectionCallback, MethodIBluetoothConnectionCallbackOnDeviceConnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothConnectionCallback, MethodIBluetoothConnectionCallbackOnDeviceConnected, _err)
 	}
@@ -131,7 +131,7 @@ func (p *BluetoothConnectionCallbackProxy) OnDeviceDisconnected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothConnectionCallback, MethodIBluetoothConnectionCallbackOnDeviceDisconnected, TransactionIBluetoothConnectionCallbackOnDeviceDisconnected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothConnectionCallback, MethodIBluetoothConnectionCallbackOnDeviceDisconnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothConnectionCallback, MethodIBluetoothConnectionCallbackOnDeviceDisconnected, _err)
 	}

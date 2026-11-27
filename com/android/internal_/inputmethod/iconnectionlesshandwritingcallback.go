@@ -74,7 +74,7 @@ func (p *ConnectionlessHandwritingCallbackProxy) OnResult(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectionlessHandwritingCallback, MethodIConnectionlessHandwritingCallbackOnResult, TransactionIConnectionlessHandwritingCallbackOnResult)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectionlessHandwritingCallback, MethodIConnectionlessHandwritingCallbackOnResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectionlessHandwritingCallback, MethodIConnectionlessHandwritingCallbackOnResult, _err)
 	}
@@ -118,7 +118,7 @@ func (p *ConnectionlessHandwritingCallbackProxy) OnError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectionlessHandwritingCallback, MethodIConnectionlessHandwritingCallbackOnError, TransactionIConnectionlessHandwritingCallbackOnError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectionlessHandwritingCallback, MethodIConnectionlessHandwritingCallbackOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectionlessHandwritingCallback, MethodIConnectionlessHandwritingCallbackOnError, _err)
 	}

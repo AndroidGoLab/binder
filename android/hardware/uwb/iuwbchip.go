@@ -69,7 +69,7 @@ func (p *UwbChipProxy) GetName(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUwbChip)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUwbChip, MethodIUwbChipGetName, TransactionIUwbChipGetName)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUwbChip, MethodIUwbChipGetName, TransactionIUwbChipGetName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUwbChip, MethodIUwbChipGetName, _err)
 	}
@@ -137,7 +137,7 @@ func (p *UwbChipProxy) Open(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUwbChip, MethodIUwbChipOpen, TransactionIUwbChipOpen)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUwbChip, MethodIUwbChipOpen, TransactionIUwbChipOpen)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUwbChip, MethodIUwbChipOpen, _err)
 	}
@@ -181,7 +181,7 @@ func (p *UwbChipProxy) Close(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUwbChip)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUwbChip, MethodIUwbChipClose, TransactionIUwbChipClose)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUwbChip, MethodIUwbChipClose, TransactionIUwbChipClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUwbChip, MethodIUwbChipClose, _err)
 	}
@@ -220,7 +220,7 @@ func (p *UwbChipProxy) CoreInit(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUwbChip)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUwbChip, MethodIUwbChipCoreInit, TransactionIUwbChipCoreInit)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUwbChip, MethodIUwbChipCoreInit, TransactionIUwbChipCoreInit)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUwbChip, MethodIUwbChipCoreInit, _err)
 	}
@@ -275,7 +275,7 @@ func (p *UwbChipProxy) SessionInit(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUwbChip, MethodIUwbChipSessionInit, TransactionIUwbChipSessionInit)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUwbChip, MethodIUwbChipSessionInit, TransactionIUwbChipSessionInit)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUwbChip, MethodIUwbChipSessionInit, _err)
 	}
@@ -314,7 +314,7 @@ func (p *UwbChipProxy) GetSupportedAndroidUciVersion(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUwbChip)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUwbChip, MethodIUwbChipGetSupportedAndroidUciVersion, TransactionIUwbChipGetSupportedAndroidUciVersion)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUwbChip, MethodIUwbChipGetSupportedAndroidUciVersion, TransactionIUwbChipGetSupportedAndroidUciVersion)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUwbChip, MethodIUwbChipGetSupportedAndroidUciVersion, _err)
 	}
@@ -382,7 +382,7 @@ func (p *UwbChipProxy) SendUciMessage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUwbChip, MethodIUwbChipSendUciMessage, TransactionIUwbChipSendUciMessage)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUwbChip, MethodIUwbChipSendUciMessage, TransactionIUwbChipSendUciMessage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUwbChip, MethodIUwbChipSendUciMessage, _err)
 	}

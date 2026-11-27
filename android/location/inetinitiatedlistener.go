@@ -72,7 +72,7 @@ func (p *NetInitiatedListenerProxy) SendNiResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetInitiatedListener, MethodINetInitiatedListenerSendNiResponse, TransactionINetInitiatedListenerSendNiResponse)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetInitiatedListener, MethodINetInitiatedListenerSendNiResponse)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetInitiatedListener, MethodINetInitiatedListenerSendNiResponse, _err)
 	}

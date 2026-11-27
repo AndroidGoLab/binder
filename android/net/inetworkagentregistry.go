@@ -122,7 +122,7 @@ func (p *NetworkAgentRegistryProxy) SendNetworkCapabilities(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendNetworkCapabilities, TransactionINetworkAgentRegistrySendNetworkCapabilities)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendNetworkCapabilities)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendNetworkCapabilities, _err)
 	}
@@ -169,7 +169,7 @@ func (p *NetworkAgentRegistryProxy) SendLinkProperties(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendLinkProperties, TransactionINetworkAgentRegistrySendLinkProperties)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendLinkProperties)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendLinkProperties, _err)
 	}
@@ -216,7 +216,7 @@ func (p *NetworkAgentRegistryProxy) SendNetworkInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendNetworkInfo, TransactionINetworkAgentRegistrySendNetworkInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendNetworkInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendNetworkInfo, _err)
 	}
@@ -263,7 +263,7 @@ func (p *NetworkAgentRegistryProxy) SendLocalNetworkConfig(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendLocalNetworkConfig, TransactionINetworkAgentRegistrySendLocalNetworkConfig)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendLocalNetworkConfig)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendLocalNetworkConfig, _err)
 	}
@@ -313,7 +313,7 @@ func (p *NetworkAgentRegistryProxy) SendScore(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendScore, TransactionINetworkAgentRegistrySendScore)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendScore)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendScore, _err)
 	}
@@ -362,7 +362,7 @@ func (p *NetworkAgentRegistryProxy) SendExplicitlySelected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendExplicitlySelected, TransactionINetworkAgentRegistrySendExplicitlySelected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendExplicitlySelected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendExplicitlySelected, _err)
 	}
@@ -411,7 +411,7 @@ func (p *NetworkAgentRegistryProxy) SendSocketKeepaliveEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendSocketKeepaliveEvent, TransactionINetworkAgentRegistrySendSocketKeepaliveEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendSocketKeepaliveEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendSocketKeepaliveEvent, _err)
 	}
@@ -475,7 +475,7 @@ func (p *NetworkAgentRegistryProxy) SendUnderlyingNetworks(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendUnderlyingNetworks, TransactionINetworkAgentRegistrySendUnderlyingNetworks)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendUnderlyingNetworks)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendUnderlyingNetworks, _err)
 	}
@@ -541,7 +541,7 @@ func (p *NetworkAgentRegistryProxy) SendEpsQosSessionAvailable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendEpsQosSessionAvailable, TransactionINetworkAgentRegistrySendEpsQosSessionAvailable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendEpsQosSessionAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendEpsQosSessionAvailable, _err)
 	}
@@ -607,7 +607,7 @@ func (p *NetworkAgentRegistryProxy) SendNrQosSessionAvailable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendNrQosSessionAvailable, TransactionINetworkAgentRegistrySendNrQosSessionAvailable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendNrQosSessionAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendNrQosSessionAvailable, _err)
 	}
@@ -662,7 +662,7 @@ func (p *NetworkAgentRegistryProxy) SendQosSessionLost(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendQosSessionLost, TransactionINetworkAgentRegistrySendQosSessionLost)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendQosSessionLost)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendQosSessionLost, _err)
 	}
@@ -711,7 +711,7 @@ func (p *NetworkAgentRegistryProxy) SendQosCallbackError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendQosCallbackError, TransactionINetworkAgentRegistrySendQosCallbackError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendQosCallbackError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendQosCallbackError, _err)
 	}
@@ -755,7 +755,7 @@ func (p *NetworkAgentRegistryProxy) SendTeardownDelayMs(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendTeardownDelayMs, TransactionINetworkAgentRegistrySendTeardownDelayMs)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendTeardownDelayMs)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendTeardownDelayMs, _err)
 	}
@@ -799,7 +799,7 @@ func (p *NetworkAgentRegistryProxy) SendLingerDuration(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendLingerDuration, TransactionINetworkAgentRegistrySendLingerDuration)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendLingerDuration)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendLingerDuration, _err)
 	}
@@ -846,7 +846,7 @@ func (p *NetworkAgentRegistryProxy) SendAddDscpPolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendAddDscpPolicy, TransactionINetworkAgentRegistrySendAddDscpPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendAddDscpPolicy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendAddDscpPolicy, _err)
 	}
@@ -890,7 +890,7 @@ func (p *NetworkAgentRegistryProxy) SendRemoveDscpPolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendRemoveDscpPolicy, TransactionINetworkAgentRegistrySendRemoveDscpPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendRemoveDscpPolicy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendRemoveDscpPolicy, _err)
 	}
@@ -918,7 +918,7 @@ func (p *NetworkAgentRegistryProxy) SendRemoveAllDscpPolicies(
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkAgentRegistry)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendRemoveAllDscpPolicies, TransactionINetworkAgentRegistrySendRemoveAllDscpPolicies)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendRemoveAllDscpPolicies)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendRemoveAllDscpPolicies, _err)
 	}
@@ -962,7 +962,7 @@ func (p *NetworkAgentRegistryProxy) SendUnregisterAfterReplacement(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendUnregisterAfterReplacement, TransactionINetworkAgentRegistrySendUnregisterAfterReplacement)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendUnregisterAfterReplacement)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendUnregisterAfterReplacement, _err)
 	}

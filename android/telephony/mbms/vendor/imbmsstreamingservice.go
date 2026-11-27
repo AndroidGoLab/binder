@@ -97,7 +97,7 @@ func (p *MbmsStreamingServiceProxy) Initialize(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceInitialize, TransactionIMbmsStreamingServiceInitialize)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceInitialize)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceInitialize, _err)
 	}
@@ -154,7 +154,9 @@ func (p *MbmsStreamingServiceProxy) RequestUpdateStreamingServices(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
-		{
+		if serviceClasses == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(serviceClasses)))
 			for _, _item := range serviceClasses {
 				_data.WriteString16(_item)
@@ -167,7 +169,9 @@ func (p *MbmsStreamingServiceProxy) RequestUpdateStreamingServices(
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
-				{
+				if serviceClasses == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(serviceClasses)))
 					for _, _item := range serviceClasses {
 						_data.WriteString16(_item)
@@ -177,7 +181,7 @@ func (p *MbmsStreamingServiceProxy) RequestUpdateStreamingServices(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceRequestUpdateStreamingServices, TransactionIMbmsStreamingServiceRequestUpdateStreamingServices)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceRequestUpdateStreamingServices)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceRequestUpdateStreamingServices, _err)
 	}
@@ -255,7 +259,7 @@ func (p *MbmsStreamingServiceProxy) StartStreaming(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceStartStreaming, TransactionIMbmsStreamingServiceStartStreaming)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceStartStreaming)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceStartStreaming, _err)
 	}
@@ -325,7 +329,7 @@ func (p *MbmsStreamingServiceProxy) GetPlaybackUri(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceGetPlaybackUri, TransactionIMbmsStreamingServiceGetPlaybackUri)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceGetPlaybackUri)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceGetPlaybackUri, _err)
 	}
@@ -395,7 +399,7 @@ func (p *MbmsStreamingServiceProxy) StopStreaming(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceStopStreaming, TransactionIMbmsStreamingServiceStopStreaming)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceStopStreaming)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceStopStreaming, _err)
 	}
@@ -450,7 +454,7 @@ func (p *MbmsStreamingServiceProxy) Dispose(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceDispose, TransactionIMbmsStreamingServiceDispose)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceDispose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceDispose, _err)
 	}

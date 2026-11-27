@@ -89,7 +89,7 @@ func (p *AllocatorProxy) Allocate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAllocator, MethodIAllocatorAllocate, TransactionIAllocatorAllocate)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIAllocator, MethodIAllocatorAllocate, TransactionIAllocatorAllocate)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAllocator, MethodIAllocatorAllocate, _err)
 	}
@@ -165,7 +165,7 @@ func (p *AllocatorProxy) Allocate2(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAllocator, MethodIAllocatorAllocate2, TransactionIAllocatorAllocate2)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIAllocator, MethodIAllocatorAllocate2, TransactionIAllocatorAllocate2)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAllocator, MethodIAllocatorAllocate2, _err)
 	}
@@ -236,7 +236,7 @@ func (p *AllocatorProxy) IsSupported(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAllocator, MethodIAllocatorIsSupported, TransactionIAllocatorIsSupported)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIAllocator, MethodIAllocatorIsSupported, TransactionIAllocatorIsSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAllocator, MethodIAllocatorIsSupported, _err)
 	}
@@ -280,7 +280,7 @@ func (p *AllocatorProxy) GetIMapperLibrarySuffix(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAllocator)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAllocator, MethodIAllocatorGetIMapperLibrarySuffix, TransactionIAllocatorGetIMapperLibrarySuffix)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIAllocator, MethodIAllocatorGetIMapperLibrarySuffix, TransactionIAllocatorGetIMapperLibrarySuffix)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAllocator, MethodIAllocatorGetIMapperLibrarySuffix, _err)
 	}

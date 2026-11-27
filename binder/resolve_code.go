@@ -6,15 +6,19 @@ import (
 )
 
 // ErrUnknownDescriptor reports that the transport has no transaction table
-// for an interface descriptor at all: the device's framework does not define
-// it, so it is a native or stable AIDL interface (such as a HAL) whose codes
-// are the compiled AIDL declaration order.
+// for an interface descriptor at all: no framework JAR scanned on the device
+// and no compiled version table defines it. That alone does not prove the
+// interface is stable; only callers that know it is (see
+// ResolveCodeOrCompiled) may then use compiled codes.
 var ErrUnknownDescriptor = errors.New("binder: no device transaction table for interface descriptor")
 
-// ResolveCode resolves a method's transaction code through the remote's
-// transport, using compiled only when the transport reports
-// ErrUnknownDescriptor. A known descriptor with a missing method still fails.
-func ResolveCode(
+// ResolveCodeOrCompiled resolves a method's transaction code through the
+// remote's transport and uses compiled only when the transport reports
+// ErrUnknownDescriptor. Generated proxies call it only for VintfStability
+// interfaces, whose codes are frozen by versioned AIDL; every other
+// interface resolves strictly through IBinder.ResolveCode. A known
+// descriptor with a missing method still fails.
+func ResolveCodeOrCompiled(
 	ctx context.Context,
 	remote IBinder,
 	descriptor string,

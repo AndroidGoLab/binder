@@ -80,7 +80,7 @@ func (p *DecorViewGestureListenerProxy) OnInterceptionChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDecorViewGestureListener, MethodIDecorViewGestureListenerOnInterceptionChanged, TransactionIDecorViewGestureListenerOnInterceptionChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDecorViewGestureListener, MethodIDecorViewGestureListenerOnInterceptionChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDecorViewGestureListener, MethodIDecorViewGestureListenerOnInterceptionChanged, _err)
 	}

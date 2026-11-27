@@ -61,7 +61,7 @@ func (p *VoiceInteractionSessionListenerProxy) OnVoiceSessionShown(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionSessionListener)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractionSessionListener, MethodIVoiceInteractionSessionListenerOnVoiceSessionShown, TransactionIVoiceInteractionSessionListenerOnVoiceSessionShown)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionSessionListener, MethodIVoiceInteractionSessionListenerOnVoiceSessionShown)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionSessionListener, MethodIVoiceInteractionSessionListenerOnVoiceSessionShown, _err)
 	}
@@ -89,7 +89,7 @@ func (p *VoiceInteractionSessionListenerProxy) OnVoiceSessionHidden(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionSessionListener)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractionSessionListener, MethodIVoiceInteractionSessionListenerOnVoiceSessionHidden, TransactionIVoiceInteractionSessionListenerOnVoiceSessionHidden)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionSessionListener, MethodIVoiceInteractionSessionListenerOnVoiceSessionHidden)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionSessionListener, MethodIVoiceInteractionSessionListenerOnVoiceSessionHidden, _err)
 	}
@@ -133,7 +133,7 @@ func (p *VoiceInteractionSessionListenerProxy) OnVoiceSessionWindowVisibilityCha
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractionSessionListener, MethodIVoiceInteractionSessionListenerOnVoiceSessionWindowVisibilityChanged, TransactionIVoiceInteractionSessionListenerOnVoiceSessionWindowVisibilityChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionSessionListener, MethodIVoiceInteractionSessionListenerOnVoiceSessionWindowVisibilityChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionSessionListener, MethodIVoiceInteractionSessionListenerOnVoiceSessionWindowVisibilityChanged, _err)
 	}
@@ -187,7 +187,7 @@ func (p *VoiceInteractionSessionListenerProxy) OnSetUiHints(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractionSessionListener, MethodIVoiceInteractionSessionListenerOnSetUiHints, TransactionIVoiceInteractionSessionListenerOnSetUiHints)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionSessionListener, MethodIVoiceInteractionSessionListenerOnSetUiHints)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionSessionListener, MethodIVoiceInteractionSessionListenerOnSetUiHints, _err)
 	}

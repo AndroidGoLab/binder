@@ -86,7 +86,7 @@ func (p *FilterCallbackProxy) OnFilterEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFilterCallback, MethodIFilterCallbackOnFilterEvent, TransactionIFilterCallbackOnFilterEvent)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFilterCallback, MethodIFilterCallbackOnFilterEvent, TransactionIFilterCallbackOnFilterEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFilterCallback, MethodIFilterCallbackOnFilterEvent, _err)
 	}
@@ -130,7 +130,7 @@ func (p *FilterCallbackProxy) OnFilterStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFilterCallback, MethodIFilterCallbackOnFilterStatus, TransactionIFilterCallbackOnFilterStatus)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFilterCallback, MethodIFilterCallbackOnFilterStatus, TransactionIFilterCallbackOnFilterStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFilterCallback, MethodIFilterCallbackOnFilterStatus, _err)
 	}

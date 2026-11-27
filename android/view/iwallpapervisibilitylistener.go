@@ -72,7 +72,7 @@ func (p *WallpaperVisibilityListenerProxy) OnWallpaperVisibilityChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperVisibilityListener, MethodIWallpaperVisibilityListenerOnWallpaperVisibilityChanged, TransactionIWallpaperVisibilityListenerOnWallpaperVisibilityChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperVisibilityListener, MethodIWallpaperVisibilityListenerOnWallpaperVisibilityChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperVisibilityListener, MethodIWallpaperVisibilityListenerOnWallpaperVisibilityChanged, _err)
 	}

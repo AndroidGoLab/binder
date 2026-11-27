@@ -67,7 +67,7 @@ func (p *GnssPsdsCallbackProxy) DownloadRequestCb(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssPsdsCallback, MethodIGnssPsdsCallbackDownloadRequestCb, TransactionIGnssPsdsCallbackDownloadRequestCb)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssPsdsCallback, MethodIGnssPsdsCallbackDownloadRequestCb, TransactionIGnssPsdsCallbackDownloadRequestCb)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssPsdsCallback, MethodIGnssPsdsCallbackDownloadRequestCb, _err)
 	}

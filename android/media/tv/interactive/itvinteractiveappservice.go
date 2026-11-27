@@ -92,7 +92,7 @@ func (p *TvInteractiveAppServiceProxy) RegisterCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppService, MethodITvInteractiveAppServiceRegisterCallback, TransactionITvInteractiveAppServiceRegisterCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppService, MethodITvInteractiveAppServiceRegisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppService, MethodITvInteractiveAppServiceRegisterCallback, _err)
 	}
@@ -144,7 +144,7 @@ func (p *TvInteractiveAppServiceProxy) UnregisterCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppService, MethodITvInteractiveAppServiceUnregisterCallback, TransactionITvInteractiveAppServiceUnregisterCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppService, MethodITvInteractiveAppServiceUnregisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppService, MethodITvInteractiveAppServiceUnregisterCallback, _err)
 	}
@@ -217,7 +217,7 @@ func (p *TvInteractiveAppServiceProxy) CreateSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppService, MethodITvInteractiveAppServiceCreateSession, TransactionITvInteractiveAppServiceCreateSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppService, MethodITvInteractiveAppServiceCreateSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppService, MethodITvInteractiveAppServiceCreateSession, _err)
 	}
@@ -267,7 +267,7 @@ func (p *TvInteractiveAppServiceProxy) RegisterAppLinkInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppService, MethodITvInteractiveAppServiceRegisterAppLinkInfo, TransactionITvInteractiveAppServiceRegisterAppLinkInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppService, MethodITvInteractiveAppServiceRegisterAppLinkInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppService, MethodITvInteractiveAppServiceRegisterAppLinkInfo, _err)
 	}
@@ -317,7 +317,7 @@ func (p *TvInteractiveAppServiceProxy) UnregisterAppLinkInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppService, MethodITvInteractiveAppServiceUnregisterAppLinkInfo, TransactionITvInteractiveAppServiceUnregisterAppLinkInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppService, MethodITvInteractiveAppServiceUnregisterAppLinkInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppService, MethodITvInteractiveAppServiceUnregisterAppLinkInfo, _err)
 	}
@@ -371,7 +371,7 @@ func (p *TvInteractiveAppServiceProxy) SendAppLinkCommand(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppService, MethodITvInteractiveAppServiceSendAppLinkCommand, TransactionITvInteractiveAppServiceSendAppLinkCommand)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppService, MethodITvInteractiveAppServiceSendAppLinkCommand)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppService, MethodITvInteractiveAppServiceSendAppLinkCommand, _err)
 	}

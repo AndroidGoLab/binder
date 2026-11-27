@@ -66,7 +66,7 @@ func (p *QSTileServiceProxy) OnTileAdded(
 	}()
 	_data.WriteInterfaceToken(DescriptorIQSTileService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQSTileService, MethodIQSTileServiceOnTileAdded, TransactionIQSTileServiceOnTileAdded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQSTileService, MethodIQSTileServiceOnTileAdded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQSTileService, MethodIQSTileServiceOnTileAdded, _err)
 	}
@@ -94,7 +94,7 @@ func (p *QSTileServiceProxy) OnTileRemoved(
 	}()
 	_data.WriteInterfaceToken(DescriptorIQSTileService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQSTileService, MethodIQSTileServiceOnTileRemoved, TransactionIQSTileServiceOnTileRemoved)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQSTileService, MethodIQSTileServiceOnTileRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQSTileService, MethodIQSTileServiceOnTileRemoved, _err)
 	}
@@ -122,7 +122,7 @@ func (p *QSTileServiceProxy) OnStartListening(
 	}()
 	_data.WriteInterfaceToken(DescriptorIQSTileService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQSTileService, MethodIQSTileServiceOnStartListening, TransactionIQSTileServiceOnStartListening)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQSTileService, MethodIQSTileServiceOnStartListening)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQSTileService, MethodIQSTileServiceOnStartListening, _err)
 	}
@@ -150,7 +150,7 @@ func (p *QSTileServiceProxy) OnStopListening(
 	}()
 	_data.WriteInterfaceToken(DescriptorIQSTileService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQSTileService, MethodIQSTileServiceOnStopListening, TransactionIQSTileServiceOnStopListening)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQSTileService, MethodIQSTileServiceOnStopListening)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQSTileService, MethodIQSTileServiceOnStopListening, _err)
 	}
@@ -202,7 +202,7 @@ func (p *QSTileServiceProxy) OnClick(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQSTileService, MethodIQSTileServiceOnClick, TransactionIQSTileServiceOnClick)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQSTileService, MethodIQSTileServiceOnClick)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQSTileService, MethodIQSTileServiceOnClick, _err)
 	}
@@ -230,7 +230,7 @@ func (p *QSTileServiceProxy) OnUnlockComplete(
 	}()
 	_data.WriteInterfaceToken(DescriptorIQSTileService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQSTileService, MethodIQSTileServiceOnUnlockComplete, TransactionIQSTileServiceOnUnlockComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQSTileService, MethodIQSTileServiceOnUnlockComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQSTileService, MethodIQSTileServiceOnUnlockComplete, _err)
 	}

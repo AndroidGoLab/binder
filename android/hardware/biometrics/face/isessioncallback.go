@@ -122,7 +122,7 @@ func (p *SessionCallbackProxy) OnChallengeGenerated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnChallengeGenerated, TransactionISessionCallbackOnChallengeGenerated)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnChallengeGenerated, TransactionISessionCallbackOnChallengeGenerated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionCallback, MethodISessionCallbackOnChallengeGenerated, _err)
 	}
@@ -177,7 +177,7 @@ func (p *SessionCallbackProxy) OnChallengeRevoked(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnChallengeRevoked, TransactionISessionCallbackOnChallengeRevoked)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnChallengeRevoked, TransactionISessionCallbackOnChallengeRevoked)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionCallback, MethodISessionCallbackOnChallengeRevoked, _err)
 	}
@@ -238,7 +238,7 @@ func (p *SessionCallbackProxy) OnAuthenticationFrame(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnAuthenticationFrame, TransactionISessionCallbackOnAuthenticationFrame)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnAuthenticationFrame, TransactionISessionCallbackOnAuthenticationFrame)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionCallback, MethodISessionCallbackOnAuthenticationFrame, _err)
 	}
@@ -299,7 +299,7 @@ func (p *SessionCallbackProxy) OnEnrollmentFrame(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnEnrollmentFrame, TransactionISessionCallbackOnEnrollmentFrame)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnEnrollmentFrame, TransactionISessionCallbackOnEnrollmentFrame)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionCallback, MethodISessionCallbackOnEnrollmentFrame, _err)
 	}
@@ -359,7 +359,7 @@ func (p *SessionCallbackProxy) OnError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnError, TransactionISessionCallbackOnError)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnError, TransactionISessionCallbackOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionCallback, MethodISessionCallbackOnError, _err)
 	}
@@ -419,7 +419,7 @@ func (p *SessionCallbackProxy) OnEnrollmentProgress(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnEnrollmentProgress, TransactionISessionCallbackOnEnrollmentProgress)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnEnrollmentProgress, TransactionISessionCallbackOnEnrollmentProgress)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionCallback, MethodISessionCallbackOnEnrollmentProgress, _err)
 	}
@@ -485,7 +485,7 @@ func (p *SessionCallbackProxy) OnAuthenticationSucceeded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnAuthenticationSucceeded, TransactionISessionCallbackOnAuthenticationSucceeded)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnAuthenticationSucceeded, TransactionISessionCallbackOnAuthenticationSucceeded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionCallback, MethodISessionCallbackOnAuthenticationSucceeded, _err)
 	}
@@ -524,7 +524,7 @@ func (p *SessionCallbackProxy) OnAuthenticationFailed(
 	}()
 	_data.WriteInterfaceToken(DescriptorISessionCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnAuthenticationFailed, TransactionISessionCallbackOnAuthenticationFailed)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnAuthenticationFailed, TransactionISessionCallbackOnAuthenticationFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionCallback, MethodISessionCallbackOnAuthenticationFailed, _err)
 	}
@@ -579,7 +579,7 @@ func (p *SessionCallbackProxy) OnLockoutTimed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnLockoutTimed, TransactionISessionCallbackOnLockoutTimed)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnLockoutTimed, TransactionISessionCallbackOnLockoutTimed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionCallback, MethodISessionCallbackOnLockoutTimed, _err)
 	}
@@ -618,7 +618,7 @@ func (p *SessionCallbackProxy) OnLockoutPermanent(
 	}()
 	_data.WriteInterfaceToken(DescriptorISessionCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnLockoutPermanent, TransactionISessionCallbackOnLockoutPermanent)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnLockoutPermanent, TransactionISessionCallbackOnLockoutPermanent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionCallback, MethodISessionCallbackOnLockoutPermanent, _err)
 	}
@@ -657,7 +657,7 @@ func (p *SessionCallbackProxy) OnLockoutCleared(
 	}()
 	_data.WriteInterfaceToken(DescriptorISessionCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnLockoutCleared, TransactionISessionCallbackOnLockoutCleared)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnLockoutCleared, TransactionISessionCallbackOnLockoutCleared)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionCallback, MethodISessionCallbackOnLockoutCleared, _err)
 	}
@@ -696,7 +696,7 @@ func (p *SessionCallbackProxy) OnInteractionDetected(
 	}()
 	_data.WriteInterfaceToken(DescriptorISessionCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnInteractionDetected, TransactionISessionCallbackOnInteractionDetected)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnInteractionDetected, TransactionISessionCallbackOnInteractionDetected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionCallback, MethodISessionCallbackOnInteractionDetected, _err)
 	}
@@ -761,7 +761,7 @@ func (p *SessionCallbackProxy) OnEnrollmentsEnumerated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnEnrollmentsEnumerated, TransactionISessionCallbackOnEnrollmentsEnumerated)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnEnrollmentsEnumerated, TransactionISessionCallbackOnEnrollmentsEnumerated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionCallback, MethodISessionCallbackOnEnrollmentsEnumerated, _err)
 	}
@@ -826,7 +826,7 @@ func (p *SessionCallbackProxy) OnFeaturesRetrieved(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnFeaturesRetrieved, TransactionISessionCallbackOnFeaturesRetrieved)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnFeaturesRetrieved, TransactionISessionCallbackOnFeaturesRetrieved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionCallback, MethodISessionCallbackOnFeaturesRetrieved, _err)
 	}
@@ -881,7 +881,7 @@ func (p *SessionCallbackProxy) OnFeatureSet(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnFeatureSet, TransactionISessionCallbackOnFeatureSet)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnFeatureSet, TransactionISessionCallbackOnFeatureSet)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionCallback, MethodISessionCallbackOnFeatureSet, _err)
 	}
@@ -946,7 +946,7 @@ func (p *SessionCallbackProxy) OnEnrollmentsRemoved(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnEnrollmentsRemoved, TransactionISessionCallbackOnEnrollmentsRemoved)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnEnrollmentsRemoved, TransactionISessionCallbackOnEnrollmentsRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionCallback, MethodISessionCallbackOnEnrollmentsRemoved, _err)
 	}
@@ -1001,7 +1001,7 @@ func (p *SessionCallbackProxy) OnAuthenticatorIdRetrieved(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnAuthenticatorIdRetrieved, TransactionISessionCallbackOnAuthenticatorIdRetrieved)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnAuthenticatorIdRetrieved, TransactionISessionCallbackOnAuthenticatorIdRetrieved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionCallback, MethodISessionCallbackOnAuthenticatorIdRetrieved, _err)
 	}
@@ -1056,7 +1056,7 @@ func (p *SessionCallbackProxy) OnAuthenticatorIdInvalidated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnAuthenticatorIdInvalidated, TransactionISessionCallbackOnAuthenticatorIdInvalidated)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnAuthenticatorIdInvalidated, TransactionISessionCallbackOnAuthenticatorIdInvalidated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionCallback, MethodISessionCallbackOnAuthenticatorIdInvalidated, _err)
 	}
@@ -1095,7 +1095,7 @@ func (p *SessionCallbackProxy) OnSessionClosed(
 	}()
 	_data.WriteInterfaceToken(DescriptorISessionCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnSessionClosed, TransactionISessionCallbackOnSessionClosed)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISessionCallback, MethodISessionCallbackOnSessionClosed, TransactionISessionCallbackOnSessionClosed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionCallback, MethodISessionCallbackOnSessionClosed, _err)
 	}

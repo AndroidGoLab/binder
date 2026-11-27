@@ -19,8 +19,16 @@ func (s *NetworkResponseEapSimGsmAuthParams) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	p.WriteByteArray(s.Kc)
-	p.WriteByteArray(s.Sres)
+	if s.Kc == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Kc)
+	}
+	if s.Sres == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Sres)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

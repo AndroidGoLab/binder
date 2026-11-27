@@ -51,7 +51,7 @@ func (p *TestServiceConnectorServiceProxy) CrashProcess(
 	}()
 	_data.WriteInterfaceToken(DescriptorITestServiceConnectorService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITestServiceConnectorService, MethodITestServiceConnectorServiceCrashProcess, TransactionITestServiceConnectorServiceCrashProcess)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITestServiceConnectorService, MethodITestServiceConnectorServiceCrashProcess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITestServiceConnectorService, MethodITestServiceConnectorServiceCrashProcess, _err)
 	}

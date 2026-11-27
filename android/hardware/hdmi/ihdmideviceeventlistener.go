@@ -78,7 +78,7 @@ func (p *HdmiDeviceEventListenerProxy) OnStatusChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiDeviceEventListener, MethodIHdmiDeviceEventListenerOnStatusChanged, TransactionIHdmiDeviceEventListenerOnStatusChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiDeviceEventListener, MethodIHdmiDeviceEventListenerOnStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiDeviceEventListener, MethodIHdmiDeviceEventListenerOnStatusChanged, _err)
 	}

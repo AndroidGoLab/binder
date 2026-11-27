@@ -22,31 +22,29 @@ func (s *RawPropValues) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.Int32Values == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Int32Values)))
 		for _, _item := range s.Int32Values {
 			p.WriteInt32(_item)
 		}
 	}
-	if s.FloatValues == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.FloatValues)))
 		for _, _item := range s.FloatValues {
 			p.WriteFloat32(_item)
 		}
 	}
-	if s.Int64Values == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Int64Values)))
 		for _, _item := range s.Int64Values {
 			p.WriteInt64(_item)
 		}
 	}
-	p.WriteByteArray(s.ByteValues)
+	if s.ByteValues == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.ByteValues)
+	}
 	p.WriteString16(s.StringValue)
 
 	parcel.WriteParcelableFooter(p, _headerPos)

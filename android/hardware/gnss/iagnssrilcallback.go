@@ -70,7 +70,7 @@ func (p *AGnssRilCallbackProxy) RequestSetIdCb(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAGnssRilCallback, MethodIAGnssRilCallbackRequestSetIdCb, TransactionIAGnssRilCallbackRequestSetIdCb)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIAGnssRilCallback, MethodIAGnssRilCallbackRequestSetIdCb, TransactionIAGnssRilCallbackRequestSetIdCb)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAGnssRilCallback, MethodIAGnssRilCallbackRequestSetIdCb, _err)
 	}
@@ -109,7 +109,7 @@ func (p *AGnssRilCallbackProxy) RequestRefLocCb(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAGnssRilCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAGnssRilCallback, MethodIAGnssRilCallbackRequestRefLocCb, TransactionIAGnssRilCallbackRequestRefLocCb)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIAGnssRilCallback, MethodIAGnssRilCallbackRequestRefLocCb, TransactionIAGnssRilCallbackRequestRefLocCb)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAGnssRilCallback, MethodIAGnssRilCallbackRequestRefLocCb, _err)
 	}

@@ -59,11 +59,7 @@ func (p *GetEuiccChallengeCallbackProxy) OnComplete(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(resultCode)
-		if challenge == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(challenge)
-		}
+		_data.WriteByteArray(challenge)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -71,16 +67,12 @@ func (p *GetEuiccChallengeCallbackProxy) OnComplete(
 			case 0:
 				_data.WriteInt32(resultCode)
 			case 1:
-				if challenge == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(challenge)
-				}
+				_data.WriteByteArray(challenge)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGetEuiccChallengeCallback, MethodIGetEuiccChallengeCallbackOnComplete, TransactionIGetEuiccChallengeCallbackOnComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGetEuiccChallengeCallback, MethodIGetEuiccChallengeCallbackOnComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGetEuiccChallengeCallback, MethodIGetEuiccChallengeCallbackOnComplete, _err)
 	}

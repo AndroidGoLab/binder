@@ -80,7 +80,7 @@ func (p *TransitionMetricsReporterProxy) ReportAnimationStart(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITransitionMetricsReporter, MethodITransitionMetricsReporterReportAnimationStart, TransactionITransitionMetricsReporterReportAnimationStart)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITransitionMetricsReporter, MethodITransitionMetricsReporterReportAnimationStart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITransitionMetricsReporter, MethodITransitionMetricsReporterReportAnimationStart, _err)
 	}

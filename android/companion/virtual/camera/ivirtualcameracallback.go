@@ -100,7 +100,7 @@ func (p *VirtualCameraCallbackProxy) OnStreamConfigured(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualCameraCallback, MethodIVirtualCameraCallbackOnStreamConfigured, TransactionIVirtualCameraCallbackOnStreamConfigured)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualCameraCallback, MethodIVirtualCameraCallbackOnStreamConfigured)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualCameraCallback, MethodIVirtualCameraCallbackOnStreamConfigured, _err)
 	}
@@ -149,7 +149,7 @@ func (p *VirtualCameraCallbackProxy) OnProcessCaptureRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualCameraCallback, MethodIVirtualCameraCallbackOnProcessCaptureRequest, TransactionIVirtualCameraCallbackOnProcessCaptureRequest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualCameraCallback, MethodIVirtualCameraCallbackOnProcessCaptureRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualCameraCallback, MethodIVirtualCameraCallbackOnProcessCaptureRequest, _err)
 	}
@@ -193,7 +193,7 @@ func (p *VirtualCameraCallbackProxy) OnStreamClosed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualCameraCallback, MethodIVirtualCameraCallbackOnStreamClosed, TransactionIVirtualCameraCallbackOnStreamClosed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualCameraCallback, MethodIVirtualCameraCallbackOnStreamClosed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualCameraCallback, MethodIVirtualCameraCallbackOnStreamClosed, _err)
 	}

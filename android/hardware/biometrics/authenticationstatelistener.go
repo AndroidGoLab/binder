@@ -79,7 +79,7 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationStarted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationStarted, TransactionAuthenticationStateListenerOnAuthenticationStarted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationStarted, _err)
 	}
@@ -107,7 +107,7 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationStopped(
 	}()
 	_data.WriteInterfaceToken(DescriptorAuthenticationStateListener)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationStopped, TransactionAuthenticationStateListenerOnAuthenticationStopped)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationStopped)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationStopped, _err)
 	}
@@ -156,7 +156,7 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationSucceeded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationSucceeded, TransactionAuthenticationStateListenerOnAuthenticationSucceeded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationSucceeded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationSucceeded, _err)
 	}
@@ -205,7 +205,7 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationFailed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationFailed, TransactionAuthenticationStateListenerOnAuthenticationFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationFailed, _err)
 	}
@@ -265,7 +265,7 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationAcquired(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationAcquired, TransactionAuthenticationStateListenerOnAuthenticationAcquired)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationAcquired)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationAcquired, _err)
 	}

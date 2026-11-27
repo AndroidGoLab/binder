@@ -277,7 +277,7 @@ func (p *StatusBarServiceProxy) ExpandNotificationsPanel(
 	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceExpandNotificationsPanel, TransactionIStatusBarServiceExpandNotificationsPanel)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceExpandNotificationsPanel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceExpandNotificationsPanel, _err)
 	}
@@ -316,7 +316,7 @@ func (p *StatusBarServiceProxy) CollapsePanels(
 	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceCollapsePanels, TransactionIStatusBarServiceCollapsePanels)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceCollapsePanels)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceCollapsePanels, _err)
 	}
@@ -355,7 +355,7 @@ func (p *StatusBarServiceProxy) TogglePanel(
 	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceTogglePanel, TransactionIStatusBarServiceTogglePanel)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceTogglePanel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceTogglePanel, _err)
 	}
@@ -428,7 +428,7 @@ func (p *StatusBarServiceProxy) Disable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceDisable, TransactionIStatusBarServiceDisable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceDisable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceDisable, _err)
 	}
@@ -511,7 +511,7 @@ func (p *StatusBarServiceProxy) DisableForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceDisableForUser, TransactionIStatusBarServiceDisableForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceDisableForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceDisableForUser, _err)
 	}
@@ -589,7 +589,7 @@ func (p *StatusBarServiceProxy) Disable2(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceDisable2, TransactionIStatusBarServiceDisable2)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceDisable2)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceDisable2, _err)
 	}
@@ -672,7 +672,7 @@ func (p *StatusBarServiceProxy) Disable2ForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceDisable2ForUser, TransactionIStatusBarServiceDisable2ForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceDisable2ForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceDisable2ForUser, _err)
 	}
@@ -745,7 +745,7 @@ func (p *StatusBarServiceProxy) GetDisableFlags(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceGetDisableFlags, TransactionIStatusBarServiceGetDisableFlags)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceGetDisableFlags)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceGetDisableFlags, _err)
 	}
@@ -843,7 +843,7 @@ func (p *StatusBarServiceProxy) SetIcon(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceSetIcon, TransactionIStatusBarServiceSetIcon)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceSetIcon)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceSetIcon, _err)
 	}
@@ -903,7 +903,7 @@ func (p *StatusBarServiceProxy) SetIconVisibility(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceSetIconVisibility, TransactionIStatusBarServiceSetIconVisibility)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceSetIconVisibility)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceSetIconVisibility, _err)
 	}
@@ -958,7 +958,7 @@ func (p *StatusBarServiceProxy) RemoveIcon(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceRemoveIcon, TransactionIStatusBarServiceRemoveIcon)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceRemoveIcon)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceRemoveIcon, _err)
 	}
@@ -1041,7 +1041,7 @@ func (p *StatusBarServiceProxy) SetImeWindowStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceSetImeWindowStatus, TransactionIStatusBarServiceSetImeWindowStatus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceSetImeWindowStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceSetImeWindowStatus, _err)
 	}
@@ -1101,7 +1101,7 @@ func (p *StatusBarServiceProxy) ExpandSettingsPanel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceExpandSettingsPanel, TransactionIStatusBarServiceExpandSettingsPanel)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceExpandSettingsPanel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceExpandSettingsPanel, _err)
 	}
@@ -1164,7 +1164,7 @@ func (p *StatusBarServiceProxy) RegisterStatusBar(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceRegisterStatusBar, TransactionIStatusBarServiceRegisterStatusBar)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceRegisterStatusBar)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceRegisterStatusBar, _err)
 	}
@@ -1239,7 +1239,7 @@ func (p *StatusBarServiceProxy) OnPanelRevealed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceOnPanelRevealed, TransactionIStatusBarServiceOnPanelRevealed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceOnPanelRevealed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceOnPanelRevealed, _err)
 	}
@@ -1278,7 +1278,7 @@ func (p *StatusBarServiceProxy) OnPanelHidden(
 	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceOnPanelHidden, TransactionIStatusBarServiceOnPanelHidden)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceOnPanelHidden)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceOnPanelHidden, _err)
 	}
@@ -1317,7 +1317,7 @@ func (p *StatusBarServiceProxy) ClearNotificationEffects(
 	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceClearNotificationEffects, TransactionIStatusBarServiceClearNotificationEffects)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceClearNotificationEffects)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceClearNotificationEffects, _err)
 	}
@@ -1372,7 +1372,7 @@ func (p *StatusBarServiceProxy) OnNotificationClick(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceOnNotificationClick, TransactionIStatusBarServiceOnNotificationClick)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceOnNotificationClick)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceOnNotificationClick, _err)
 	}
@@ -1459,7 +1459,7 @@ func (p *StatusBarServiceProxy) OnNotificationActionClick(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceOnNotificationActionClick, TransactionIStatusBarServiceOnNotificationActionClick)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceOnNotificationActionClick)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceOnNotificationActionClick, _err)
 	}
@@ -1544,7 +1544,7 @@ func (p *StatusBarServiceProxy) OnNotificationError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceOnNotificationError, TransactionIStatusBarServiceOnNotificationError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceOnNotificationError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceOnNotificationError, _err)
 	}
@@ -1599,7 +1599,7 @@ func (p *StatusBarServiceProxy) OnClearAllNotifications(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceOnClearAllNotifications, TransactionIStatusBarServiceOnClearAllNotifications)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceOnClearAllNotifications)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceOnClearAllNotifications, _err)
 	}
@@ -1685,7 +1685,7 @@ func (p *StatusBarServiceProxy) OnNotificationClear(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceOnNotificationClear, TransactionIStatusBarServiceOnNotificationClear)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceOnNotificationClear)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceOnNotificationClear, _err)
 	}
@@ -1731,7 +1731,9 @@ func (p *StatusBarServiceProxy) OnNotificationVisibilityChanged(
 		"[Lcom/android/internal/statusbar/NotificationVisibility;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if newlyVisibleKeys == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(newlyVisibleKeys)))
 			for _, _item := range newlyVisibleKeys {
 				_data.WriteInt32(1)
@@ -1740,7 +1742,9 @@ func (p *StatusBarServiceProxy) OnNotificationVisibilityChanged(
 				}
 			}
 		}
-		{
+		if noLongerVisibleKeys == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(noLongerVisibleKeys)))
 			for _, _item := range noLongerVisibleKeys {
 				_data.WriteInt32(1)
@@ -1754,7 +1758,9 @@ func (p *StatusBarServiceProxy) OnNotificationVisibilityChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if newlyVisibleKeys == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(newlyVisibleKeys)))
 					for _, _item := range newlyVisibleKeys {
 						_data.WriteInt32(1)
@@ -1764,7 +1770,9 @@ func (p *StatusBarServiceProxy) OnNotificationVisibilityChanged(
 					}
 				}
 			case 1:
-				{
+				if noLongerVisibleKeys == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(noLongerVisibleKeys)))
 					for _, _item := range noLongerVisibleKeys {
 						_data.WriteInt32(1)
@@ -1777,7 +1785,7 @@ func (p *StatusBarServiceProxy) OnNotificationVisibilityChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceOnNotificationVisibilityChanged, TransactionIStatusBarServiceOnNotificationVisibilityChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceOnNotificationVisibilityChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceOnNotificationVisibilityChanged, _err)
 	}
@@ -1847,7 +1855,7 @@ func (p *StatusBarServiceProxy) OnNotificationExpansionChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceOnNotificationExpansionChanged, TransactionIStatusBarServiceOnNotificationExpansionChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceOnNotificationExpansionChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceOnNotificationExpansionChanged, _err)
 	}
@@ -1902,7 +1910,7 @@ func (p *StatusBarServiceProxy) OnNotificationDirectReplied(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceOnNotificationDirectReplied, TransactionIStatusBarServiceOnNotificationDirectReplied)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceOnNotificationDirectReplied)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceOnNotificationDirectReplied, _err)
 	}
@@ -1977,7 +1985,7 @@ func (p *StatusBarServiceProxy) OnNotificationSmartSuggestionsAdded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceOnNotificationSmartSuggestionsAdded, TransactionIStatusBarServiceOnNotificationSmartSuggestionsAdded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceOnNotificationSmartSuggestionsAdded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceOnNotificationSmartSuggestionsAdded, _err)
 	}
@@ -2056,7 +2064,7 @@ func (p *StatusBarServiceProxy) OnNotificationSmartReplySent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceOnNotificationSmartReplySent, TransactionIStatusBarServiceOnNotificationSmartReplySent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceOnNotificationSmartReplySent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceOnNotificationSmartReplySent, _err)
 	}
@@ -2116,7 +2124,7 @@ func (p *StatusBarServiceProxy) OnNotificationSettingsViewed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceOnNotificationSettingsViewed, TransactionIStatusBarServiceOnNotificationSettingsViewed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceOnNotificationSettingsViewed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceOnNotificationSettingsViewed, _err)
 	}
@@ -2181,7 +2189,7 @@ func (p *StatusBarServiceProxy) OnNotificationBubbleChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceOnNotificationBubbleChanged, TransactionIStatusBarServiceOnNotificationBubbleChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceOnNotificationBubbleChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceOnNotificationBubbleChanged, _err)
 	}
@@ -2241,7 +2249,7 @@ func (p *StatusBarServiceProxy) OnBubbleMetadataFlagChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceOnBubbleMetadataFlagChanged, TransactionIStatusBarServiceOnBubbleMetadataFlagChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceOnBubbleMetadataFlagChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceOnBubbleMetadataFlagChanged, _err)
 	}
@@ -2296,7 +2304,7 @@ func (p *StatusBarServiceProxy) HideCurrentInputMethodForBubbles(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceHideCurrentInputMethodForBubbles, TransactionIStatusBarServiceHideCurrentInputMethodForBubbles)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceHideCurrentInputMethodForBubbles)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceHideCurrentInputMethodForBubbles, _err)
 	}
@@ -2378,7 +2386,7 @@ func (p *StatusBarServiceProxy) GrantInlineReplyUriPermission(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceGrantInlineReplyUriPermission, TransactionIStatusBarServiceGrantInlineReplyUriPermission)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceGrantInlineReplyUriPermission)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceGrantInlineReplyUriPermission, _err)
 	}
@@ -2433,7 +2441,7 @@ func (p *StatusBarServiceProxy) ClearInlineReplyUriPermissions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceClearInlineReplyUriPermissions, TransactionIStatusBarServiceClearInlineReplyUriPermissions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceClearInlineReplyUriPermissions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceClearInlineReplyUriPermissions, _err)
 	}
@@ -2492,7 +2500,7 @@ func (p *StatusBarServiceProxy) OnNotificationFeedbackReceived(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceOnNotificationFeedbackReceived, TransactionIStatusBarServiceOnNotificationFeedbackReceived)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceOnNotificationFeedbackReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceOnNotificationFeedbackReceived, _err)
 	}
@@ -2536,7 +2544,7 @@ func (p *StatusBarServiceProxy) OnGlobalActionsShown(
 	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceOnGlobalActionsShown, TransactionIStatusBarServiceOnGlobalActionsShown)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceOnGlobalActionsShown)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceOnGlobalActionsShown, _err)
 	}
@@ -2575,7 +2583,7 @@ func (p *StatusBarServiceProxy) OnGlobalActionsHidden(
 	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceOnGlobalActionsHidden, TransactionIStatusBarServiceOnGlobalActionsHidden)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceOnGlobalActionsHidden)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceOnGlobalActionsHidden, _err)
 	}
@@ -2614,7 +2622,7 @@ func (p *StatusBarServiceProxy) Shutdown(
 	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceShutdown, TransactionIStatusBarServiceShutdown)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceShutdown)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceShutdown, _err)
 	}
@@ -2669,7 +2677,7 @@ func (p *StatusBarServiceProxy) Reboot(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceReboot, TransactionIStatusBarServiceReboot)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceReboot)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceReboot, _err)
 	}
@@ -2708,7 +2716,7 @@ func (p *StatusBarServiceProxy) Restart(
 	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceRestart, TransactionIStatusBarServiceRestart)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceRestart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceRestart, _err)
 	}
@@ -2769,7 +2777,7 @@ func (p *StatusBarServiceProxy) AddTile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceAddTile, TransactionIStatusBarServiceAddTile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceAddTile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceAddTile, _err)
 	}
@@ -2830,7 +2838,7 @@ func (p *StatusBarServiceProxy) RemTile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceRemTile, TransactionIStatusBarServiceRemTile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceRemTile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceRemTile, _err)
 	}
@@ -2891,7 +2899,7 @@ func (p *StatusBarServiceProxy) ClickTile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceClickTile, TransactionIStatusBarServiceClickTile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceClickTile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceClickTile, _err)
 	}
@@ -2952,7 +2960,7 @@ func (p *StatusBarServiceProxy) HandleSystemKey(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceHandleSystemKey, TransactionIStatusBarServiceHandleSystemKey)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceHandleSystemKey)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceHandleSystemKey, _err)
 	}
@@ -2991,7 +2999,7 @@ func (p *StatusBarServiceProxy) GetLastSystemKey(
 	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceGetLastSystemKey, TransactionIStatusBarServiceGetLastSystemKey)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceGetLastSystemKey)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceGetLastSystemKey, _err)
 	}
@@ -3051,7 +3059,7 @@ func (p *StatusBarServiceProxy) ShowPinningEnterExitToast(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceShowPinningEnterExitToast, TransactionIStatusBarServiceShowPinningEnterExitToast)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceShowPinningEnterExitToast)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceShowPinningEnterExitToast, _err)
 	}
@@ -3090,7 +3098,7 @@ func (p *StatusBarServiceProxy) ShowPinningEscapeToast(
 	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceShowPinningEscapeToast, TransactionIStatusBarServiceShowPinningEscapeToast)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceShowPinningEscapeToast)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceShowPinningEscapeToast, _err)
 	}
@@ -3160,7 +3168,9 @@ func (p *StatusBarServiceProxy) ShowAuthenticationDialog(
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(sysuiReceiver), p.Remote.Transport()); _err != nil {
 			return _err
 		}
-		{
+		if sensorIds == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(sensorIds)))
 			for _, _item := range sensorIds {
 				_data.WriteInt32(_item)
@@ -3186,7 +3196,9 @@ func (p *StatusBarServiceProxy) ShowAuthenticationDialog(
 					return _err
 				}
 			case 2:
-				{
+				if sensorIds == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(sensorIds)))
 					for _, _item := range sensorIds {
 						_data.WriteInt32(_item)
@@ -3208,7 +3220,7 @@ func (p *StatusBarServiceProxy) ShowAuthenticationDialog(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceShowAuthenticationDialog, TransactionIStatusBarServiceShowAuthenticationDialog)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceShowAuthenticationDialog)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceShowAuthenticationDialog, _err)
 	}
@@ -3268,7 +3280,7 @@ func (p *StatusBarServiceProxy) OnBiometricAuthenticated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceOnBiometricAuthenticated, TransactionIStatusBarServiceOnBiometricAuthenticated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceOnBiometricAuthenticated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceOnBiometricAuthenticated, _err)
 	}
@@ -3328,7 +3340,7 @@ func (p *StatusBarServiceProxy) OnBiometricHelp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceOnBiometricHelp, TransactionIStatusBarServiceOnBiometricHelp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceOnBiometricHelp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceOnBiometricHelp, _err)
 	}
@@ -3393,7 +3405,7 @@ func (p *StatusBarServiceProxy) OnBiometricError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceOnBiometricError, TransactionIStatusBarServiceOnBiometricError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceOnBiometricError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceOnBiometricError, _err)
 	}
@@ -3448,7 +3460,7 @@ func (p *StatusBarServiceProxy) HideAuthenticationDialog(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceHideAuthenticationDialog, TransactionIStatusBarServiceHideAuthenticationDialog)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceHideAuthenticationDialog)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceHideAuthenticationDialog, _err)
 	}
@@ -3511,7 +3523,7 @@ func (p *StatusBarServiceProxy) SetBiometicContextListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceSetBiometicContextListener, TransactionIStatusBarServiceSetBiometicContextListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceSetBiometicContextListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceSetBiometicContextListener, _err)
 	}
@@ -3579,7 +3591,7 @@ func (p *StatusBarServiceProxy) SetUdfpsRefreshRateCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceSetUdfpsRefreshRateCallback, TransactionIStatusBarServiceSetUdfpsRefreshRateCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceSetUdfpsRefreshRateCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceSetUdfpsRefreshRateCallback, _err)
 	}
@@ -3623,7 +3635,7 @@ func (p *StatusBarServiceProxy) ShowInattentiveSleepWarning(
 	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceShowInattentiveSleepWarning, TransactionIStatusBarServiceShowInattentiveSleepWarning)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceShowInattentiveSleepWarning)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceShowInattentiveSleepWarning, _err)
 	}
@@ -3678,7 +3690,7 @@ func (p *StatusBarServiceProxy) DismissInattentiveSleepWarning(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceDismissInattentiveSleepWarning, TransactionIStatusBarServiceDismissInattentiveSleepWarning)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceDismissInattentiveSleepWarning)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceDismissInattentiveSleepWarning, _err)
 	}
@@ -3717,7 +3729,7 @@ func (p *StatusBarServiceProxy) StartTracing(
 	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceStartTracing, TransactionIStatusBarServiceStartTracing)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceStartTracing)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceStartTracing, _err)
 	}
@@ -3756,7 +3768,7 @@ func (p *StatusBarServiceProxy) StopTracing(
 	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceStopTracing, TransactionIStatusBarServiceStopTracing)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceStopTracing)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceStopTracing, _err)
 	}
@@ -3795,7 +3807,7 @@ func (p *StatusBarServiceProxy) IsTracing(
 	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceIsTracing, TransactionIStatusBarServiceIsTracing)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceIsTracing)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceIsTracing, _err)
 	}
@@ -3855,7 +3867,7 @@ func (p *StatusBarServiceProxy) SuppressAmbientDisplay(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceSuppressAmbientDisplay, TransactionIStatusBarServiceSuppressAmbientDisplay)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceSuppressAmbientDisplay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceSuppressAmbientDisplay, _err)
 	}
@@ -3921,7 +3933,7 @@ func (p *StatusBarServiceProxy) RequestTileServiceListeningState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceRequestTileServiceListeningState, TransactionIStatusBarServiceRequestTileServiceListeningState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceRequestTileServiceListeningState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceRequestTileServiceListeningState, _err)
 	}
@@ -4016,7 +4028,7 @@ func (p *StatusBarServiceProxy) RequestAddTile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceRequestAddTile, TransactionIStatusBarServiceRequestAddTile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceRequestAddTile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceRequestAddTile, _err)
 	}
@@ -4076,7 +4088,7 @@ func (p *StatusBarServiceProxy) CancelRequestAddTile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceCancelRequestAddTile, TransactionIStatusBarServiceCancelRequestAddTile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceCancelRequestAddTile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceCancelRequestAddTile, _err)
 	}
@@ -4131,7 +4143,7 @@ func (p *StatusBarServiceProxy) SetNavBarMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceSetNavBarMode, TransactionIStatusBarServiceSetNavBarMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceSetNavBarMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceSetNavBarMode, _err)
 	}
@@ -4170,7 +4182,7 @@ func (p *StatusBarServiceProxy) GetNavBarMode(
 	}()
 	_data.WriteInterfaceToken(DescriptorIStatusBarService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceGetNavBarMode, TransactionIStatusBarServiceGetNavBarMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceGetNavBarMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceGetNavBarMode, _err)
 	}
@@ -4243,7 +4255,7 @@ func (p *StatusBarServiceProxy) RegisterSessionListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceRegisterSessionListener, TransactionIStatusBarServiceRegisterSessionListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceRegisterSessionListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceRegisterSessionListener, _err)
 	}
@@ -4316,7 +4328,7 @@ func (p *StatusBarServiceProxy) UnregisterSessionListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceUnregisterSessionListener, TransactionIStatusBarServiceUnregisterSessionListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceUnregisterSessionListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceUnregisterSessionListener, _err)
 	}
@@ -4387,7 +4399,7 @@ func (p *StatusBarServiceProxy) OnSessionStarted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceOnSessionStarted, TransactionIStatusBarServiceOnSessionStarted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceOnSessionStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceOnSessionStarted, _err)
 	}
@@ -4453,7 +4465,7 @@ func (p *StatusBarServiceProxy) OnSessionEnded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceOnSessionEnded, TransactionIStatusBarServiceOnSessionEnded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceOnSessionEnded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceOnSessionEnded, _err)
 	}
@@ -4532,7 +4544,7 @@ func (p *StatusBarServiceProxy) UpdateMediaTapToTransferSenderDisplay(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceUpdateMediaTapToTransferSenderDisplay, TransactionIStatusBarServiceUpdateMediaTapToTransferSenderDisplay)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceUpdateMediaTapToTransferSenderDisplay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceUpdateMediaTapToTransferSenderDisplay, _err)
 	}
@@ -4623,7 +4635,7 @@ func (p *StatusBarServiceProxy) UpdateMediaTapToTransferReceiverDisplay(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceUpdateMediaTapToTransferReceiverDisplay, TransactionIStatusBarServiceUpdateMediaTapToTransferReceiverDisplay)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceUpdateMediaTapToTransferReceiverDisplay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceUpdateMediaTapToTransferReceiverDisplay, _err)
 	}
@@ -4691,7 +4703,7 @@ func (p *StatusBarServiceProxy) RegisterNearbyMediaDevicesProvider(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceRegisterNearbyMediaDevicesProvider, TransactionIStatusBarServiceRegisterNearbyMediaDevicesProvider)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceRegisterNearbyMediaDevicesProvider)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceRegisterNearbyMediaDevicesProvider, _err)
 	}
@@ -4759,7 +4771,7 @@ func (p *StatusBarServiceProxy) UnregisterNearbyMediaDevicesProvider(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceUnregisterNearbyMediaDevicesProvider, TransactionIStatusBarServiceUnregisterNearbyMediaDevicesProvider)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceUnregisterNearbyMediaDevicesProvider)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceUnregisterNearbyMediaDevicesProvider, _err)
 	}
@@ -4819,7 +4831,7 @@ func (p *StatusBarServiceProxy) ShowRearDisplayDialog(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatusBarService, MethodIStatusBarServiceShowRearDisplayDialog, TransactionIStatusBarServiceShowRearDisplayDialog)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarService, MethodIStatusBarServiceShowRearDisplayDialog)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarService, MethodIStatusBarServiceShowRearDisplayDialog, _err)
 	}

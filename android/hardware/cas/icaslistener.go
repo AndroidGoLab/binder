@@ -91,7 +91,7 @@ func (p *CasListenerProxy) OnEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICasListener, MethodICasListenerOnEvent, TransactionICasListenerOnEvent)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICasListener, MethodICasListenerOnEvent, TransactionICasListenerOnEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICasListener, MethodICasListenerOnEvent, _err)
 	}
@@ -177,7 +177,7 @@ func (p *CasListenerProxy) OnSessionEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICasListener, MethodICasListenerOnSessionEvent, TransactionICasListenerOnSessionEvent)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICasListener, MethodICasListenerOnSessionEvent, TransactionICasListenerOnSessionEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICasListener, MethodICasListenerOnSessionEvent, _err)
 	}
@@ -237,7 +237,7 @@ func (p *CasListenerProxy) OnStatusUpdate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICasListener, MethodICasListenerOnStatusUpdate, TransactionICasListenerOnStatusUpdate)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICasListener, MethodICasListenerOnStatusUpdate, TransactionICasListenerOnStatusUpdate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICasListener, MethodICasListenerOnStatusUpdate, _err)
 	}

@@ -19,17 +19,13 @@ func (s *CachedScanData) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.ScannedFrequenciesMhz == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.ScannedFrequenciesMhz)))
 		for _, _item := range s.ScannedFrequenciesMhz {
 			p.WriteInt32(_item)
 		}
 	}
-	if s.CachedScanResults == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.CachedScanResults)))
 		for _, _item := range s.CachedScanResults {
 			p.WriteInt32(1)

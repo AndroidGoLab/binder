@@ -91,7 +91,7 @@ func (p *MediaSession2ServiceProxy) Connect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaSession2Service, MethodIMediaSession2ServiceConnect, TransactionIMediaSession2ServiceConnect)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaSession2Service, MethodIMediaSession2ServiceConnect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaSession2Service, MethodIMediaSession2ServiceConnect, _err)
 	}

@@ -73,7 +73,7 @@ func (p *NetworkOfferCallbackProxy) OnNetworkNeeded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkOfferCallback, MethodINetworkOfferCallbackOnNetworkNeeded, TransactionINetworkOfferCallbackOnNetworkNeeded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkOfferCallback, MethodINetworkOfferCallbackOnNetworkNeeded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkOfferCallback, MethodINetworkOfferCallbackOnNetworkNeeded, _err)
 	}
@@ -120,7 +120,7 @@ func (p *NetworkOfferCallbackProxy) OnNetworkUnneeded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkOfferCallback, MethodINetworkOfferCallbackOnNetworkUnneeded, TransactionINetworkOfferCallbackOnNetworkUnneeded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkOfferCallback, MethodINetworkOfferCallbackOnNetworkUnneeded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkOfferCallback, MethodINetworkOfferCallbackOnNetworkUnneeded, _err)
 	}

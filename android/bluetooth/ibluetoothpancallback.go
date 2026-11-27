@@ -70,7 +70,7 @@ func (p *BluetoothPanCallbackProxy) OnAvailable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothPanCallback, MethodIBluetoothPanCallbackOnAvailable, TransactionIBluetoothPanCallbackOnAvailable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothPanCallback, MethodIBluetoothPanCallbackOnAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothPanCallback, MethodIBluetoothPanCallbackOnAvailable, _err)
 	}
@@ -98,7 +98,7 @@ func (p *BluetoothPanCallbackProxy) OnUnavailable(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothPanCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothPanCallback, MethodIBluetoothPanCallbackOnUnavailable, TransactionIBluetoothPanCallbackOnUnavailable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothPanCallback, MethodIBluetoothPanCallbackOnUnavailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothPanCallback, MethodIBluetoothPanCallbackOnUnavailable, _err)
 	}

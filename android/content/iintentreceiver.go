@@ -114,7 +114,7 @@ func (p *IntentReceiverProxy) PerformReceive(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIntentReceiver, MethodIIntentReceiverPerformReceive, TransactionIIntentReceiverPerformReceive)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIntentReceiver, MethodIIntentReceiverPerformReceive)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIntentReceiver, MethodIIntentReceiverPerformReceive, _err)
 	}

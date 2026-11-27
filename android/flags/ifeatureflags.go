@@ -71,7 +71,9 @@ func (p *FeatureFlagsProxy) SyncFlags(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if flagList == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(flagList)))
 			for _, _item := range flagList {
 				_data.WriteInt32(1)
@@ -85,7 +87,9 @@ func (p *FeatureFlagsProxy) SyncFlags(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if flagList == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(flagList)))
 					for _, _item := range flagList {
 						_data.WriteInt32(1)
@@ -98,7 +102,7 @@ func (p *FeatureFlagsProxy) SyncFlags(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFeatureFlags, MethodIFeatureFlagsSyncFlags, TransactionIFeatureFlagsSyncFlags)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFeatureFlags, MethodIFeatureFlagsSyncFlags)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFeatureFlags, MethodIFeatureFlagsSyncFlags, _err)
 	}
@@ -184,7 +188,7 @@ func (p *FeatureFlagsProxy) RegisterCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFeatureFlags, MethodIFeatureFlagsRegisterCallback, TransactionIFeatureFlagsRegisterCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFeatureFlags, MethodIFeatureFlagsRegisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFeatureFlags, MethodIFeatureFlagsRegisterCallback, _err)
 	}
@@ -252,7 +256,7 @@ func (p *FeatureFlagsProxy) UnregisterCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFeatureFlags, MethodIFeatureFlagsUnregisterCallback, TransactionIFeatureFlagsUnregisterCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFeatureFlags, MethodIFeatureFlagsUnregisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFeatureFlags, MethodIFeatureFlagsUnregisterCallback, _err)
 	}
@@ -301,7 +305,9 @@ func (p *FeatureFlagsProxy) QueryFlags(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if flagList == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(flagList)))
 			for _, _item := range flagList {
 				_data.WriteInt32(1)
@@ -315,7 +321,9 @@ func (p *FeatureFlagsProxy) QueryFlags(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if flagList == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(flagList)))
 					for _, _item := range flagList {
 						_data.WriteInt32(1)
@@ -328,7 +336,7 @@ func (p *FeatureFlagsProxy) QueryFlags(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFeatureFlags, MethodIFeatureFlagsQueryFlags, TransactionIFeatureFlagsQueryFlags)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFeatureFlags, MethodIFeatureFlagsQueryFlags)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFeatureFlags, MethodIFeatureFlagsQueryFlags, _err)
 	}
@@ -412,7 +420,7 @@ func (p *FeatureFlagsProxy) OverrideFlag(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFeatureFlags, MethodIFeatureFlagsOverrideFlag, TransactionIFeatureFlagsOverrideFlag)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFeatureFlags, MethodIFeatureFlagsOverrideFlag)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFeatureFlags, MethodIFeatureFlagsOverrideFlag, _err)
 	}
@@ -473,7 +481,7 @@ func (p *FeatureFlagsProxy) ResetFlag(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFeatureFlags, MethodIFeatureFlagsResetFlag, TransactionIFeatureFlagsResetFlag)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFeatureFlags, MethodIFeatureFlagsResetFlag)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFeatureFlags, MethodIFeatureFlagsResetFlag, _err)
 	}

@@ -80,7 +80,7 @@ func (p *StorageProxy) GarbageCollect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorage, MethodIStorageGarbageCollect, TransactionIStorageGarbageCollect)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStorage, MethodIStorageGarbageCollect, TransactionIStorageGarbageCollect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorage, MethodIStorageGarbageCollect, _err)
 	}

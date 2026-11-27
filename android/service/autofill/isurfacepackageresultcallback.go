@@ -74,7 +74,7 @@ func (p *SurfacePackageResultCallbackProxy) OnResult(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfacePackageResultCallback, MethodISurfacePackageResultCallbackOnResult, TransactionISurfacePackageResultCallbackOnResult)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfacePackageResultCallback, MethodISurfacePackageResultCallbackOnResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfacePackageResultCallback, MethodISurfacePackageResultCallbackOnResult, _err)
 	}

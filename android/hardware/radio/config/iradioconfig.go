@@ -91,7 +91,7 @@ func (p *RadioConfigProxy) GetHalDeviceCapabilities(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioConfig, MethodIRadioConfigGetHalDeviceCapabilities, TransactionIRadioConfigGetHalDeviceCapabilities)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioConfig, MethodIRadioConfigGetHalDeviceCapabilities, TransactionIRadioConfigGetHalDeviceCapabilities)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioConfig, MethodIRadioConfigGetHalDeviceCapabilities, _err)
 	}
@@ -135,7 +135,7 @@ func (p *RadioConfigProxy) GetNumOfLiveModems(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioConfig, MethodIRadioConfigGetNumOfLiveModems, TransactionIRadioConfigGetNumOfLiveModems)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioConfig, MethodIRadioConfigGetNumOfLiveModems, TransactionIRadioConfigGetNumOfLiveModems)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioConfig, MethodIRadioConfigGetNumOfLiveModems, _err)
 	}
@@ -179,7 +179,7 @@ func (p *RadioConfigProxy) GetPhoneCapability(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioConfig, MethodIRadioConfigGetPhoneCapability, TransactionIRadioConfigGetPhoneCapability)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioConfig, MethodIRadioConfigGetPhoneCapability, TransactionIRadioConfigGetPhoneCapability)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioConfig, MethodIRadioConfigGetPhoneCapability, _err)
 	}
@@ -223,7 +223,7 @@ func (p *RadioConfigProxy) GetSimSlotsStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioConfig, MethodIRadioConfigGetSimSlotsStatus, TransactionIRadioConfigGetSimSlotsStatus)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioConfig, MethodIRadioConfigGetSimSlotsStatus, TransactionIRadioConfigGetSimSlotsStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioConfig, MethodIRadioConfigGetSimSlotsStatus, _err)
 	}
@@ -272,7 +272,7 @@ func (p *RadioConfigProxy) SetNumOfLiveModems(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioConfig, MethodIRadioConfigSetNumOfLiveModems, TransactionIRadioConfigSetNumOfLiveModems)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioConfig, MethodIRadioConfigSetNumOfLiveModems, TransactionIRadioConfigSetNumOfLiveModems)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioConfig, MethodIRadioConfigSetNumOfLiveModems, _err)
 	}
@@ -321,7 +321,7 @@ func (p *RadioConfigProxy) SetPreferredDataModem(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioConfig, MethodIRadioConfigSetPreferredDataModem, TransactionIRadioConfigSetPreferredDataModem)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioConfig, MethodIRadioConfigSetPreferredDataModem, TransactionIRadioConfigSetPreferredDataModem)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioConfig, MethodIRadioConfigSetPreferredDataModem, _err)
 	}
@@ -382,7 +382,7 @@ func (p *RadioConfigProxy) SetResponseFunctions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioConfig, MethodIRadioConfigSetResponseFunctions, TransactionIRadioConfigSetResponseFunctions)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioConfig, MethodIRadioConfigSetResponseFunctions, TransactionIRadioConfigSetResponseFunctions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioConfig, MethodIRadioConfigSetResponseFunctions, _err)
 	}
@@ -447,7 +447,7 @@ func (p *RadioConfigProxy) SetSimSlotsMapping(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioConfig, MethodIRadioConfigSetSimSlotsMapping, TransactionIRadioConfigSetSimSlotsMapping)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioConfig, MethodIRadioConfigSetSimSlotsMapping, TransactionIRadioConfigSetSimSlotsMapping)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioConfig, MethodIRadioConfigSetSimSlotsMapping, _err)
 	}
@@ -491,7 +491,7 @@ func (p *RadioConfigProxy) GetSimultaneousCallingSupport(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioConfig, MethodIRadioConfigGetSimultaneousCallingSupport, TransactionIRadioConfigGetSimultaneousCallingSupport)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioConfig, MethodIRadioConfigGetSimultaneousCallingSupport, TransactionIRadioConfigGetSimultaneousCallingSupport)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioConfig, MethodIRadioConfigGetSimultaneousCallingSupport, _err)
 	}

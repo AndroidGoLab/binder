@@ -67,7 +67,7 @@ func (p *BooleanListenerProxy) OnResult(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBooleanListener, MethodIBooleanListenerOnResult, TransactionIBooleanListenerOnResult)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBooleanListener, MethodIBooleanListenerOnResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBooleanListener, MethodIBooleanListenerOnResult, _err)
 	}

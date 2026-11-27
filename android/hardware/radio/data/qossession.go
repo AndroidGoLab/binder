@@ -25,9 +25,7 @@ func (s *QosSession) MarshalParcel(
 	if _err := s.Qos.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	if s.QosFilters == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.QosFilters)))
 		for _, _item := range s.QosFilters {
 			p.WriteInt32(1)

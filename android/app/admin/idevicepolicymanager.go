@@ -1282,7 +1282,7 @@ func (p *DevicePolicyManagerProxy) SetPasswordQuality(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPasswordQuality, TransactionIDevicePolicyManagerSetPasswordQuality)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPasswordQuality)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPasswordQuality, _err)
 	}
@@ -1353,7 +1353,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordQuality(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPasswordQuality, TransactionIDevicePolicyManagerGetPasswordQuality)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPasswordQuality)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPasswordQuality, _err)
 	}
@@ -1429,7 +1429,7 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumLength(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPasswordMinimumLength, TransactionIDevicePolicyManagerSetPasswordMinimumLength)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPasswordMinimumLength)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPasswordMinimumLength, _err)
 	}
@@ -1500,7 +1500,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumLength(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPasswordMinimumLength, TransactionIDevicePolicyManagerGetPasswordMinimumLength)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPasswordMinimumLength)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPasswordMinimumLength, _err)
 	}
@@ -1576,7 +1576,7 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumUpperCase(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPasswordMinimumUpperCase, TransactionIDevicePolicyManagerSetPasswordMinimumUpperCase)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPasswordMinimumUpperCase)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPasswordMinimumUpperCase, _err)
 	}
@@ -1647,7 +1647,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumUpperCase(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPasswordMinimumUpperCase, TransactionIDevicePolicyManagerGetPasswordMinimumUpperCase)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPasswordMinimumUpperCase)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPasswordMinimumUpperCase, _err)
 	}
@@ -1723,7 +1723,7 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumLowerCase(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPasswordMinimumLowerCase, TransactionIDevicePolicyManagerSetPasswordMinimumLowerCase)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPasswordMinimumLowerCase)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPasswordMinimumLowerCase, _err)
 	}
@@ -1794,7 +1794,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumLowerCase(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPasswordMinimumLowerCase, TransactionIDevicePolicyManagerGetPasswordMinimumLowerCase)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPasswordMinimumLowerCase)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPasswordMinimumLowerCase, _err)
 	}
@@ -1870,7 +1870,7 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumLetters(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPasswordMinimumLetters, TransactionIDevicePolicyManagerSetPasswordMinimumLetters)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPasswordMinimumLetters)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPasswordMinimumLetters, _err)
 	}
@@ -1941,7 +1941,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumLetters(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPasswordMinimumLetters, TransactionIDevicePolicyManagerGetPasswordMinimumLetters)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPasswordMinimumLetters)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPasswordMinimumLetters, _err)
 	}
@@ -2017,7 +2017,7 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumNumeric(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPasswordMinimumNumeric, TransactionIDevicePolicyManagerSetPasswordMinimumNumeric)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPasswordMinimumNumeric)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPasswordMinimumNumeric, _err)
 	}
@@ -2088,7 +2088,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumNumeric(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPasswordMinimumNumeric, TransactionIDevicePolicyManagerGetPasswordMinimumNumeric)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPasswordMinimumNumeric)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPasswordMinimumNumeric, _err)
 	}
@@ -2164,7 +2164,7 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumSymbols(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPasswordMinimumSymbols, TransactionIDevicePolicyManagerSetPasswordMinimumSymbols)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPasswordMinimumSymbols)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPasswordMinimumSymbols, _err)
 	}
@@ -2235,7 +2235,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumSymbols(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPasswordMinimumSymbols, TransactionIDevicePolicyManagerGetPasswordMinimumSymbols)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPasswordMinimumSymbols)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPasswordMinimumSymbols, _err)
 	}
@@ -2311,7 +2311,7 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumNonLetter(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPasswordMinimumNonLetter, TransactionIDevicePolicyManagerSetPasswordMinimumNonLetter)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPasswordMinimumNonLetter)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPasswordMinimumNonLetter, _err)
 	}
@@ -2382,7 +2382,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumNonLetter(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPasswordMinimumNonLetter, TransactionIDevicePolicyManagerGetPasswordMinimumNonLetter)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPasswordMinimumNonLetter)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPasswordMinimumNonLetter, _err)
 	}
@@ -2447,7 +2447,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumMetrics(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPasswordMinimumMetrics, TransactionIDevicePolicyManagerGetPasswordMinimumMetrics)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPasswordMinimumMetrics)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPasswordMinimumMetrics, _err)
 	}
@@ -2528,7 +2528,7 @@ func (p *DevicePolicyManagerProxy) SetPasswordHistoryLength(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPasswordHistoryLength, TransactionIDevicePolicyManagerSetPasswordHistoryLength)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPasswordHistoryLength)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPasswordHistoryLength, _err)
 	}
@@ -2599,7 +2599,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordHistoryLength(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPasswordHistoryLength, TransactionIDevicePolicyManagerGetPasswordHistoryLength)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPasswordHistoryLength)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPasswordHistoryLength, _err)
 	}
@@ -2680,7 +2680,7 @@ func (p *DevicePolicyManagerProxy) SetPasswordExpirationTimeout(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPasswordExpirationTimeout, TransactionIDevicePolicyManagerSetPasswordExpirationTimeout)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPasswordExpirationTimeout)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPasswordExpirationTimeout, _err)
 	}
@@ -2751,7 +2751,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordExpirationTimeout(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPasswordExpirationTimeout, TransactionIDevicePolicyManagerGetPasswordExpirationTimeout)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPasswordExpirationTimeout)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPasswordExpirationTimeout, _err)
 	}
@@ -2827,7 +2827,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordExpiration(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPasswordExpiration, TransactionIDevicePolicyManagerGetPasswordExpiration)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPasswordExpiration)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPasswordExpiration, _err)
 	}
@@ -2897,7 +2897,7 @@ func (p *DevicePolicyManagerProxy) IsActivePasswordSufficient(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsActivePasswordSufficient, TransactionIDevicePolicyManagerIsActivePasswordSufficient)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsActivePasswordSufficient)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsActivePasswordSufficient, _err)
 	}
@@ -2941,7 +2941,7 @@ func (p *DevicePolicyManagerProxy) IsActivePasswordSufficientForDeviceRequiremen
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsActivePasswordSufficientForDeviceRequirement, TransactionIDevicePolicyManagerIsActivePasswordSufficientForDeviceRequirement)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsActivePasswordSufficientForDeviceRequirement)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsActivePasswordSufficientForDeviceRequirement, _err)
 	}
@@ -3006,7 +3006,7 @@ func (p *DevicePolicyManagerProxy) IsPasswordSufficientAfterProfileUnification(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsPasswordSufficientAfterProfileUnification, TransactionIDevicePolicyManagerIsPasswordSufficientAfterProfileUnification)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsPasswordSufficientAfterProfileUnification)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsPasswordSufficientAfterProfileUnification, _err)
 	}
@@ -3066,7 +3066,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordComplexity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPasswordComplexity, TransactionIDevicePolicyManagerGetPasswordComplexity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPasswordComplexity)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPasswordComplexity, _err)
 	}
@@ -3136,7 +3136,7 @@ func (p *DevicePolicyManagerProxy) SetRequiredPasswordComplexity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetRequiredPasswordComplexity, TransactionIDevicePolicyManagerSetRequiredPasswordComplexity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetRequiredPasswordComplexity)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetRequiredPasswordComplexity, _err)
 	}
@@ -3196,7 +3196,7 @@ func (p *DevicePolicyManagerProxy) GetRequiredPasswordComplexity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetRequiredPasswordComplexity, TransactionIDevicePolicyManagerGetRequiredPasswordComplexity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetRequiredPasswordComplexity)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetRequiredPasswordComplexity, _err)
 	}
@@ -3261,7 +3261,7 @@ func (p *DevicePolicyManagerProxy) GetAggregatedPasswordComplexityForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetAggregatedPasswordComplexityForUser, TransactionIDevicePolicyManagerGetAggregatedPasswordComplexityForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetAggregatedPasswordComplexityForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetAggregatedPasswordComplexityForUser, _err)
 	}
@@ -3327,7 +3327,7 @@ func (p *DevicePolicyManagerProxy) IsUsingUnifiedPassword(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsUsingUnifiedPassword, TransactionIDevicePolicyManagerIsUsingUnifiedPassword)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsUsingUnifiedPassword)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsUsingUnifiedPassword, _err)
 	}
@@ -3397,7 +3397,7 @@ func (p *DevicePolicyManagerProxy) GetCurrentFailedPasswordAttempts(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetCurrentFailedPasswordAttempts, TransactionIDevicePolicyManagerGetCurrentFailedPasswordAttempts)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetCurrentFailedPasswordAttempts)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetCurrentFailedPasswordAttempts, _err)
 	}
@@ -3462,7 +3462,7 @@ func (p *DevicePolicyManagerProxy) GetProfileWithMinimumFailedPasswordsForWipe(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetProfileWithMinimumFailedPasswordsForWipe, TransactionIDevicePolicyManagerGetProfileWithMinimumFailedPasswordsForWipe)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetProfileWithMinimumFailedPasswordsForWipe)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetProfileWithMinimumFailedPasswordsForWipe, _err)
 	}
@@ -3543,7 +3543,7 @@ func (p *DevicePolicyManagerProxy) SetMaximumFailedPasswordsForWipe(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetMaximumFailedPasswordsForWipe, TransactionIDevicePolicyManagerSetMaximumFailedPasswordsForWipe)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetMaximumFailedPasswordsForWipe)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetMaximumFailedPasswordsForWipe, _err)
 	}
@@ -3614,7 +3614,7 @@ func (p *DevicePolicyManagerProxy) GetMaximumFailedPasswordsForWipe(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetMaximumFailedPasswordsForWipe, TransactionIDevicePolicyManagerGetMaximumFailedPasswordsForWipe)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetMaximumFailedPasswordsForWipe)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetMaximumFailedPasswordsForWipe, _err)
 	}
@@ -3679,7 +3679,7 @@ func (p *DevicePolicyManagerProxy) ResetPassword(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerResetPassword, TransactionIDevicePolicyManagerResetPassword)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerResetPassword)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerResetPassword, _err)
 	}
@@ -3760,7 +3760,7 @@ func (p *DevicePolicyManagerProxy) SetMaximumTimeToLock(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetMaximumTimeToLock, TransactionIDevicePolicyManagerSetMaximumTimeToLock)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetMaximumTimeToLock)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetMaximumTimeToLock, _err)
 	}
@@ -3831,7 +3831,7 @@ func (p *DevicePolicyManagerProxy) GetMaximumTimeToLock(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetMaximumTimeToLock, TransactionIDevicePolicyManagerGetMaximumTimeToLock)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetMaximumTimeToLock)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetMaximumTimeToLock, _err)
 	}
@@ -3912,7 +3912,7 @@ func (p *DevicePolicyManagerProxy) SetRequiredStrongAuthTimeout(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetRequiredStrongAuthTimeout, TransactionIDevicePolicyManagerSetRequiredStrongAuthTimeout)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetRequiredStrongAuthTimeout)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetRequiredStrongAuthTimeout, _err)
 	}
@@ -3983,7 +3983,7 @@ func (p *DevicePolicyManagerProxy) GetRequiredStrongAuthTimeout(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetRequiredStrongAuthTimeout, TransactionIDevicePolicyManagerGetRequiredStrongAuthTimeout)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetRequiredStrongAuthTimeout)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetRequiredStrongAuthTimeout, _err)
 	}
@@ -4053,7 +4053,7 @@ func (p *DevicePolicyManagerProxy) LockNow(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerLockNow, TransactionIDevicePolicyManagerLockNow)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerLockNow)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerLockNow, _err)
 	}
@@ -4128,7 +4128,7 @@ func (p *DevicePolicyManagerProxy) WipeDataWithReason(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerWipeDataWithReason, TransactionIDevicePolicyManagerWipeDataWithReason)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerWipeDataWithReason)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerWipeDataWithReason, _err)
 	}
@@ -4205,7 +4205,7 @@ func (p *DevicePolicyManagerProxy) SetFactoryResetProtectionPolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetFactoryResetProtectionPolicy, TransactionIDevicePolicyManagerSetFactoryResetProtectionPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetFactoryResetProtectionPolicy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetFactoryResetProtectionPolicy, _err)
 	}
@@ -4266,7 +4266,7 @@ func (p *DevicePolicyManagerProxy) GetFactoryResetProtectionPolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetFactoryResetProtectionPolicy, TransactionIDevicePolicyManagerGetFactoryResetProtectionPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetFactoryResetProtectionPolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetFactoryResetProtectionPolicy, _err)
 	}
@@ -4315,7 +4315,7 @@ func (p *DevicePolicyManagerProxy) IsFactoryResetProtectionPolicySupported(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsFactoryResetProtectionPolicySupported, TransactionIDevicePolicyManagerIsFactoryResetProtectionPolicySupported)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsFactoryResetProtectionPolicySupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsFactoryResetProtectionPolicySupported, _err)
 	}
@@ -4381,7 +4381,7 @@ func (p *DevicePolicyManagerProxy) SendLostModeLocationUpdate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSendLostModeLocationUpdate, TransactionIDevicePolicyManagerSendLostModeLocationUpdate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSendLostModeLocationUpdate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSendLostModeLocationUpdate, _err)
 	}
@@ -4452,7 +4452,7 @@ func (p *DevicePolicyManagerProxy) SetGlobalProxy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetGlobalProxy, TransactionIDevicePolicyManagerSetGlobalProxy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetGlobalProxy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetGlobalProxy, _err)
 	}
@@ -4517,7 +4517,7 @@ func (p *DevicePolicyManagerProxy) GetGlobalProxyAdmin(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetGlobalProxyAdmin, TransactionIDevicePolicyManagerGetGlobalProxyAdmin)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetGlobalProxyAdmin)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetGlobalProxyAdmin, _err)
 	}
@@ -4596,7 +4596,7 @@ func (p *DevicePolicyManagerProxy) SetRecommendedGlobalProxy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetRecommendedGlobalProxy, TransactionIDevicePolicyManagerSetRecommendedGlobalProxy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetRecommendedGlobalProxy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetRecommendedGlobalProxy, _err)
 	}
@@ -4662,7 +4662,7 @@ func (p *DevicePolicyManagerProxy) SetStorageEncryption(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetStorageEncryption, TransactionIDevicePolicyManagerSetStorageEncryption)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetStorageEncryption)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetStorageEncryption, _err)
 	}
@@ -4733,7 +4733,7 @@ func (p *DevicePolicyManagerProxy) GetStorageEncryption(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetStorageEncryption, TransactionIDevicePolicyManagerGetStorageEncryption)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetStorageEncryption)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetStorageEncryption, _err)
 	}
@@ -4798,7 +4798,7 @@ func (p *DevicePolicyManagerProxy) GetStorageEncryptionStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetStorageEncryptionStatus, TransactionIDevicePolicyManagerGetStorageEncryptionStatus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetStorageEncryptionStatus)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetStorageEncryptionStatus, _err)
 	}
@@ -4864,7 +4864,7 @@ func (p *DevicePolicyManagerProxy) RequestBugreport(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerRequestBugreport, TransactionIDevicePolicyManagerRequestBugreport)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerRequestBugreport)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerRequestBugreport, _err)
 	}
@@ -4945,7 +4945,7 @@ func (p *DevicePolicyManagerProxy) SetCameraDisabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetCameraDisabled, TransactionIDevicePolicyManagerSetCameraDisabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetCameraDisabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetCameraDisabled, _err)
 	}
@@ -5021,7 +5021,7 @@ func (p *DevicePolicyManagerProxy) GetCameraDisabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetCameraDisabled, TransactionIDevicePolicyManagerGetCameraDisabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetCameraDisabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetCameraDisabled, _err)
 	}
@@ -5102,7 +5102,7 @@ func (p *DevicePolicyManagerProxy) SetScreenCaptureDisabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetScreenCaptureDisabled, TransactionIDevicePolicyManagerSetScreenCaptureDisabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetScreenCaptureDisabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetScreenCaptureDisabled, _err)
 	}
@@ -5173,7 +5173,7 @@ func (p *DevicePolicyManagerProxy) GetScreenCaptureDisabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetScreenCaptureDisabled, TransactionIDevicePolicyManagerGetScreenCaptureDisabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetScreenCaptureDisabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetScreenCaptureDisabled, _err)
 	}
@@ -5233,7 +5233,7 @@ func (p *DevicePolicyManagerProxy) SetNearbyNotificationStreamingPolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetNearbyNotificationStreamingPolicy, TransactionIDevicePolicyManagerSetNearbyNotificationStreamingPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetNearbyNotificationStreamingPolicy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetNearbyNotificationStreamingPolicy, _err)
 	}
@@ -5288,7 +5288,7 @@ func (p *DevicePolicyManagerProxy) GetNearbyNotificationStreamingPolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetNearbyNotificationStreamingPolicy, TransactionIDevicePolicyManagerGetNearbyNotificationStreamingPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetNearbyNotificationStreamingPolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetNearbyNotificationStreamingPolicy, _err)
 	}
@@ -5348,7 +5348,7 @@ func (p *DevicePolicyManagerProxy) SetNearbyAppStreamingPolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetNearbyAppStreamingPolicy, TransactionIDevicePolicyManagerSetNearbyAppStreamingPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetNearbyAppStreamingPolicy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetNearbyAppStreamingPolicy, _err)
 	}
@@ -5403,7 +5403,7 @@ func (p *DevicePolicyManagerProxy) GetNearbyAppStreamingPolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetNearbyAppStreamingPolicy, TransactionIDevicePolicyManagerGetNearbyAppStreamingPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetNearbyAppStreamingPolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetNearbyAppStreamingPolicy, _err)
 	}
@@ -5484,7 +5484,7 @@ func (p *DevicePolicyManagerProxy) SetKeyguardDisabledFeatures(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetKeyguardDisabledFeatures, TransactionIDevicePolicyManagerSetKeyguardDisabledFeatures)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetKeyguardDisabledFeatures)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetKeyguardDisabledFeatures, _err)
 	}
@@ -5555,7 +5555,7 @@ func (p *DevicePolicyManagerProxy) GetKeyguardDisabledFeatures(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetKeyguardDisabledFeatures, TransactionIDevicePolicyManagerGetKeyguardDisabledFeatures)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetKeyguardDisabledFeatures)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetKeyguardDisabledFeatures, _err)
 	}
@@ -5631,7 +5631,7 @@ func (p *DevicePolicyManagerProxy) SetActiveAdmin(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetActiveAdmin, TransactionIDevicePolicyManagerSetActiveAdmin)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetActiveAdmin)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetActiveAdmin, _err)
 	}
@@ -5697,7 +5697,7 @@ func (p *DevicePolicyManagerProxy) IsAdminActive(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsAdminActive, TransactionIDevicePolicyManagerIsAdminActive)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsAdminActive)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsAdminActive, _err)
 	}
@@ -5757,7 +5757,7 @@ func (p *DevicePolicyManagerProxy) GetActiveAdmins(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetActiveAdmins, TransactionIDevicePolicyManagerGetActiveAdmins)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetActiveAdmins)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetActiveAdmins, _err)
 	}
@@ -5840,7 +5840,7 @@ func (p *DevicePolicyManagerProxy) PackageHasActiveAdmins(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerPackageHasActiveAdmins, TransactionIDevicePolicyManagerPackageHasActiveAdmins)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerPackageHasActiveAdmins)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerPackageHasActiveAdmins, _err)
 	}
@@ -5926,7 +5926,7 @@ func (p *DevicePolicyManagerProxy) GetRemoveWarning(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetRemoveWarning, TransactionIDevicePolicyManagerGetRemoveWarning)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetRemoveWarning)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetRemoveWarning, _err)
 	}
@@ -5997,7 +5997,7 @@ func (p *DevicePolicyManagerProxy) RemoveActiveAdmin(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerRemoveActiveAdmin, TransactionIDevicePolicyManagerRemoveActiveAdmin)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerRemoveActiveAdmin)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerRemoveActiveAdmin, _err)
 	}
@@ -6063,7 +6063,7 @@ func (p *DevicePolicyManagerProxy) ForceRemoveActiveAdmin(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerForceRemoveActiveAdmin, TransactionIDevicePolicyManagerForceRemoveActiveAdmin)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerForceRemoveActiveAdmin)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerForceRemoveActiveAdmin, _err)
 	}
@@ -6134,7 +6134,7 @@ func (p *DevicePolicyManagerProxy) HasGrantedPolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerHasGrantedPolicy, TransactionIDevicePolicyManagerHasGrantedPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerHasGrantedPolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerHasGrantedPolicy, _err)
 	}
@@ -6205,7 +6205,7 @@ func (p *DevicePolicyManagerProxy) ReportPasswordChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerReportPasswordChanged, TransactionIDevicePolicyManagerReportPasswordChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerReportPasswordChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerReportPasswordChanged, _err)
 	}
@@ -6265,7 +6265,7 @@ func (p *DevicePolicyManagerProxy) ReportFailedPasswordAttempt(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerReportFailedPasswordAttempt, TransactionIDevicePolicyManagerReportFailedPasswordAttempt)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerReportFailedPasswordAttempt)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerReportFailedPasswordAttempt, _err)
 	}
@@ -6320,7 +6320,7 @@ func (p *DevicePolicyManagerProxy) ReportSuccessfulPasswordAttempt(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerReportSuccessfulPasswordAttempt, TransactionIDevicePolicyManagerReportSuccessfulPasswordAttempt)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerReportSuccessfulPasswordAttempt)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerReportSuccessfulPasswordAttempt, _err)
 	}
@@ -6375,7 +6375,7 @@ func (p *DevicePolicyManagerProxy) ReportFailedBiometricAttempt(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerReportFailedBiometricAttempt, TransactionIDevicePolicyManagerReportFailedBiometricAttempt)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerReportFailedBiometricAttempt)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerReportFailedBiometricAttempt, _err)
 	}
@@ -6430,7 +6430,7 @@ func (p *DevicePolicyManagerProxy) ReportSuccessfulBiometricAttempt(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerReportSuccessfulBiometricAttempt, TransactionIDevicePolicyManagerReportSuccessfulBiometricAttempt)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerReportSuccessfulBiometricAttempt)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerReportSuccessfulBiometricAttempt, _err)
 	}
@@ -6485,7 +6485,7 @@ func (p *DevicePolicyManagerProxy) ReportKeyguardDismissed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerReportKeyguardDismissed, TransactionIDevicePolicyManagerReportKeyguardDismissed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerReportKeyguardDismissed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerReportKeyguardDismissed, _err)
 	}
@@ -6540,7 +6540,7 @@ func (p *DevicePolicyManagerProxy) ReportKeyguardSecured(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerReportKeyguardSecured, TransactionIDevicePolicyManagerReportKeyguardSecured)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerReportKeyguardSecured)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerReportKeyguardSecured, _err)
 	}
@@ -6611,7 +6611,7 @@ func (p *DevicePolicyManagerProxy) SetDeviceOwner(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetDeviceOwner, TransactionIDevicePolicyManagerSetDeviceOwner)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetDeviceOwner)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetDeviceOwner, _err)
 	}
@@ -6671,7 +6671,7 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerComponent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetDeviceOwnerComponent, TransactionIDevicePolicyManagerGetDeviceOwnerComponent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetDeviceOwnerComponent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetDeviceOwnerComponent, _err)
 	}
@@ -6736,7 +6736,7 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerComponentOnUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetDeviceOwnerComponentOnUser, TransactionIDevicePolicyManagerGetDeviceOwnerComponentOnUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetDeviceOwnerComponentOnUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetDeviceOwnerComponentOnUser, _err)
 	}
@@ -6785,7 +6785,7 @@ func (p *DevicePolicyManagerProxy) HasDeviceOwner(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerHasDeviceOwner, TransactionIDevicePolicyManagerHasDeviceOwner)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerHasDeviceOwner)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerHasDeviceOwner, _err)
 	}
@@ -6829,7 +6829,7 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerName(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetDeviceOwnerName, TransactionIDevicePolicyManagerGetDeviceOwnerName)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetDeviceOwnerName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetDeviceOwnerName, _err)
 	}
@@ -6889,7 +6889,7 @@ func (p *DevicePolicyManagerProxy) ClearDeviceOwner(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerClearDeviceOwner, TransactionIDevicePolicyManagerClearDeviceOwner)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerClearDeviceOwner)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerClearDeviceOwner, _err)
 	}
@@ -6928,7 +6928,7 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerUserId(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetDeviceOwnerUserId, TransactionIDevicePolicyManagerGetDeviceOwnerUserId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetDeviceOwnerUserId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetDeviceOwnerUserId, _err)
 	}
@@ -6999,7 +6999,7 @@ func (p *DevicePolicyManagerProxy) SetProfileOwner(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetProfileOwner, TransactionIDevicePolicyManagerSetProfileOwner)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetProfileOwner)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetProfileOwner, _err)
 	}
@@ -7059,7 +7059,7 @@ func (p *DevicePolicyManagerProxy) GetProfileOwnerAsUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetProfileOwnerAsUser, TransactionIDevicePolicyManagerGetProfileOwnerAsUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetProfileOwnerAsUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetProfileOwnerAsUser, _err)
 	}
@@ -7130,7 +7130,7 @@ func (p *DevicePolicyManagerProxy) GetProfileOwnerOrDeviceOwnerSupervisionCompon
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetProfileOwnerOrDeviceOwnerSupervisionComponent, TransactionIDevicePolicyManagerGetProfileOwnerOrDeviceOwnerSupervisionComponent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetProfileOwnerOrDeviceOwnerSupervisionComponent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetProfileOwnerOrDeviceOwnerSupervisionComponent, _err)
 	}
@@ -7201,7 +7201,7 @@ func (p *DevicePolicyManagerProxy) IsSupervisionComponent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsSupervisionComponent, TransactionIDevicePolicyManagerIsSupervisionComponent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsSupervisionComponent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsSupervisionComponent, _err)
 	}
@@ -7261,7 +7261,7 @@ func (p *DevicePolicyManagerProxy) GetProfileOwnerName(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetProfileOwnerName, TransactionIDevicePolicyManagerGetProfileOwnerName)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetProfileOwnerName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetProfileOwnerName, _err)
 	}
@@ -7327,7 +7327,7 @@ func (p *DevicePolicyManagerProxy) SetProfileEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetProfileEnabled, TransactionIDevicePolicyManagerSetProfileEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetProfileEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetProfileEnabled, _err)
 	}
@@ -7393,7 +7393,7 @@ func (p *DevicePolicyManagerProxy) SetProfileName(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetProfileName, TransactionIDevicePolicyManagerSetProfileName)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetProfileName)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetProfileName, _err)
 	}
@@ -7454,7 +7454,7 @@ func (p *DevicePolicyManagerProxy) ClearProfileOwner(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerClearProfileOwner, TransactionIDevicePolicyManagerClearProfileOwner)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerClearProfileOwner)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerClearProfileOwner, _err)
 	}
@@ -7493,7 +7493,7 @@ func (p *DevicePolicyManagerProxy) HasUserSetupCompleted(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerHasUserSetupCompleted, TransactionIDevicePolicyManagerHasUserSetupCompleted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerHasUserSetupCompleted)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerHasUserSetupCompleted, _err)
 	}
@@ -7537,7 +7537,7 @@ func (p *DevicePolicyManagerProxy) IsOrganizationOwnedDeviceWithManagedProfile(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsOrganizationOwnedDeviceWithManagedProfile, TransactionIDevicePolicyManagerIsOrganizationOwnedDeviceWithManagedProfile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsOrganizationOwnedDeviceWithManagedProfile)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsOrganizationOwnedDeviceWithManagedProfile, _err)
 	}
@@ -7607,7 +7607,7 @@ func (p *DevicePolicyManagerProxy) CheckDeviceIdentifierAccess(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerCheckDeviceIdentifierAccess, TransactionIDevicePolicyManagerCheckDeviceIdentifierAccess)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerCheckDeviceIdentifierAccess)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerCheckDeviceIdentifierAccess, _err)
 	}
@@ -7682,7 +7682,7 @@ func (p *DevicePolicyManagerProxy) SetDeviceOwnerLockScreenInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetDeviceOwnerLockScreenInfo, TransactionIDevicePolicyManagerSetDeviceOwnerLockScreenInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetDeviceOwnerLockScreenInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetDeviceOwnerLockScreenInfo, _err)
 	}
@@ -7730,7 +7730,7 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerLockScreenInfo(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetDeviceOwnerLockScreenInfo, TransactionIDevicePolicyManagerGetDeviceOwnerLockScreenInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetDeviceOwnerLockScreenInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetDeviceOwnerLockScreenInfo, _err)
 	}
@@ -7795,7 +7795,9 @@ func (p *DevicePolicyManagerProxy) SetPackagesSuspended(
 			return _result, _err
 		}
 		_data.WriteString16(callerPackage)
-		{
+		if packageNames == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -7814,7 +7816,9 @@ func (p *DevicePolicyManagerProxy) SetPackagesSuspended(
 			case 1:
 				_data.WriteString16(callerPackage)
 			case 2:
-				{
+				if packageNames == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -7826,7 +7830,7 @@ func (p *DevicePolicyManagerProxy) SetPackagesSuspended(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPackagesSuspended, TransactionIDevicePolicyManagerSetPackagesSuspended)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPackagesSuspended)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPackagesSuspended, _err)
 	}
@@ -7915,7 +7919,7 @@ func (p *DevicePolicyManagerProxy) IsPackageSuspended(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsPackageSuspended, TransactionIDevicePolicyManagerIsPackageSuspended)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsPackageSuspended)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsPackageSuspended, _err)
 	}
@@ -7959,7 +7963,7 @@ func (p *DevicePolicyManagerProxy) ListPolicyExemptApps(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerListPolicyExemptApps, TransactionIDevicePolicyManagerListPolicyExemptApps)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerListPolicyExemptApps)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerListPolicyExemptApps, _err)
 	}
@@ -8030,11 +8034,7 @@ func (p *DevicePolicyManagerProxy) InstallCaCert(
 			return _result, _err
 		}
 		_data.WriteString16(callerPackage)
-		if certBuffer == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(certBuffer)
-		}
+		_data.WriteByteArray(certBuffer)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -8047,16 +8047,12 @@ func (p *DevicePolicyManagerProxy) InstallCaCert(
 			case 1:
 				_data.WriteString16(callerPackage)
 			case 2:
-				if certBuffer == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(certBuffer)
-				}
+				_data.WriteByteArray(certBuffer)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerInstallCaCert, TransactionIDevicePolicyManagerInstallCaCert)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerInstallCaCert)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerInstallCaCert, _err)
 	}
@@ -8114,7 +8110,9 @@ func (p *DevicePolicyManagerProxy) UninstallCaCerts(
 			return _err
 		}
 		_data.WriteString16(callerPackage)
-		{
+		if aliases == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(aliases)))
 			for _, _item := range aliases {
 				_data.WriteString16(_item)
@@ -8132,7 +8130,9 @@ func (p *DevicePolicyManagerProxy) UninstallCaCerts(
 			case 1:
 				_data.WriteString16(callerPackage)
 			case 2:
-				{
+				if aliases == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(aliases)))
 					for _, _item := range aliases {
 						_data.WriteString16(_item)
@@ -8142,7 +8142,7 @@ func (p *DevicePolicyManagerProxy) UninstallCaCerts(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerUninstallCaCerts, TransactionIDevicePolicyManagerUninstallCaCerts)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerUninstallCaCerts)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerUninstallCaCerts, _err)
 	}
@@ -8208,7 +8208,7 @@ func (p *DevicePolicyManagerProxy) EnforceCanManageCaCerts(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerEnforceCanManageCaCerts, TransactionIDevicePolicyManagerEnforceCanManageCaCerts)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerEnforceCanManageCaCerts)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerEnforceCanManageCaCerts, _err)
 	}
@@ -8273,7 +8273,7 @@ func (p *DevicePolicyManagerProxy) ApproveCaCert(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerApproveCaCert, TransactionIDevicePolicyManagerApproveCaCert)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerApproveCaCert)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerApproveCaCert, _err)
 	}
@@ -8338,7 +8338,7 @@ func (p *DevicePolicyManagerProxy) IsCaCertApproved(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsCaCertApproved, TransactionIDevicePolicyManagerIsCaCertApproved)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsCaCertApproved)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsCaCertApproved, _err)
 	}
@@ -8406,21 +8406,9 @@ func (p *DevicePolicyManagerProxy) InstallKeyPair(
 			return _result, _err
 		}
 		_data.WriteString16(callerPackage)
-		if privKeyBuffer == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(privKeyBuffer)
-		}
-		if certBuffer == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(certBuffer)
-		}
-		if certChainBuffer == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(certChainBuffer)
-		}
+		_data.WriteByteArray(privKeyBuffer)
+		_data.WriteByteArray(certBuffer)
+		_data.WriteByteArray(certChainBuffer)
 		_data.WriteString16(alias)
 		_data.WriteBool(requestAccess)
 		_data.WriteBool(isUserSelectable)
@@ -8436,23 +8424,11 @@ func (p *DevicePolicyManagerProxy) InstallKeyPair(
 			case 1:
 				_data.WriteString16(callerPackage)
 			case 2:
-				if privKeyBuffer == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(privKeyBuffer)
-				}
+				_data.WriteByteArray(privKeyBuffer)
 			case 3:
-				if certBuffer == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(certBuffer)
-				}
+				_data.WriteByteArray(certBuffer)
 			case 4:
-				if certChainBuffer == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(certChainBuffer)
-				}
+				_data.WriteByteArray(certChainBuffer)
 			case 5:
 				_data.WriteString16(alias)
 			case 6:
@@ -8463,7 +8439,7 @@ func (p *DevicePolicyManagerProxy) InstallKeyPair(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerInstallKeyPair, TransactionIDevicePolicyManagerInstallKeyPair)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerInstallKeyPair)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerInstallKeyPair, _err)
 	}
@@ -8539,7 +8515,7 @@ func (p *DevicePolicyManagerProxy) RemoveKeyPair(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerRemoveKeyPair, TransactionIDevicePolicyManagerRemoveKeyPair)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerRemoveKeyPair)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerRemoveKeyPair, _err)
 	}
@@ -8604,7 +8580,7 @@ func (p *DevicePolicyManagerProxy) HasKeyPair(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerHasKeyPair, TransactionIDevicePolicyManagerHasKeyPair)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerHasKeyPair)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerHasKeyPair, _err)
 	}
@@ -8663,7 +8639,9 @@ func (p *DevicePolicyManagerProxy) GenerateKeyPair(
 		"Ljava/lang/String;",
 		"Landroid/security/keystore/ParcelableKeyGenParameterSpec;",
 		"I",
+		"Landroid/security/keymaster/KeymasterCertificateChain;",
 	}
+	_sent5 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := who.MarshalParcel(ctx, _data); _err != nil {
@@ -8678,6 +8656,7 @@ func (p *DevicePolicyManagerProxy) GenerateKeyPair(
 		_data.WriteInt32(idAttestationFlags)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent5 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
@@ -8696,11 +8675,13 @@ func (p *DevicePolicyManagerProxy) GenerateKeyPair(
 				}
 			case 4:
 				_data.WriteInt32(idAttestationFlags)
+			case 5:
+				_sent5 = true
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGenerateKeyPair, TransactionIDevicePolicyManagerGenerateKeyPair)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGenerateKeyPair)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGenerateKeyPair, _err)
 	}
@@ -8729,14 +8710,16 @@ func (p *DevicePolicyManagerProxy) GenerateKeyPair(
 	if _err != nil {
 		return _result, _err
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*attestationChain).UnmarshalParcel(_reply); _err != nil {
+	if _sent5 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*attestationChain).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -8776,16 +8759,8 @@ func (p *DevicePolicyManagerProxy) SetKeyPairCertificate(
 		}
 		_data.WriteString16(callerPackage)
 		_data.WriteString16(alias)
-		if certBuffer == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(certBuffer)
-		}
-		if certChainBuffer == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(certChainBuffer)
-		}
+		_data.WriteByteArray(certBuffer)
+		_data.WriteByteArray(certChainBuffer)
 		_data.WriteBool(isUserSelectable)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -8801,24 +8776,16 @@ func (p *DevicePolicyManagerProxy) SetKeyPairCertificate(
 			case 2:
 				_data.WriteString16(alias)
 			case 3:
-				if certBuffer == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(certBuffer)
-				}
+				_data.WriteByteArray(certBuffer)
 			case 4:
-				if certChainBuffer == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(certChainBuffer)
-				}
+				_data.WriteByteArray(certChainBuffer)
 			case 5:
 				_data.WriteBool(isUserSelectable)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetKeyPairCertificate, TransactionIDevicePolicyManagerSetKeyPairCertificate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetKeyPairCertificate)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetKeyPairCertificate, _err)
 	}
@@ -8907,7 +8874,7 @@ func (p *DevicePolicyManagerProxy) ChoosePrivateKeyAlias(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerChoosePrivateKeyAlias, TransactionIDevicePolicyManagerChoosePrivateKeyAlias)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerChoosePrivateKeyAlias)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerChoosePrivateKeyAlias, _err)
 	}
@@ -8965,7 +8932,9 @@ func (p *DevicePolicyManagerProxy) SetDelegatedScopes(
 			return _err
 		}
 		_data.WriteString16(delegatePackage)
-		{
+		if scopes == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(scopes)))
 			for _, _item := range scopes {
 				_data.WriteString16(_item)
@@ -8983,7 +8952,9 @@ func (p *DevicePolicyManagerProxy) SetDelegatedScopes(
 			case 1:
 				_data.WriteString16(delegatePackage)
 			case 2:
-				{
+				if scopes == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(scopes)))
 					for _, _item := range scopes {
 						_data.WriteString16(_item)
@@ -8993,7 +8964,7 @@ func (p *DevicePolicyManagerProxy) SetDelegatedScopes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetDelegatedScopes, TransactionIDevicePolicyManagerSetDelegatedScopes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetDelegatedScopes)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetDelegatedScopes, _err)
 	}
@@ -9059,7 +9030,7 @@ func (p *DevicePolicyManagerProxy) GetDelegatedScopes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetDelegatedScopes, TransactionIDevicePolicyManagerGetDelegatedScopes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetDelegatedScopes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetDelegatedScopes, _err)
 	}
@@ -9143,7 +9114,7 @@ func (p *DevicePolicyManagerProxy) GetDelegatePackages(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetDelegatePackages, TransactionIDevicePolicyManagerGetDelegatePackages)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetDelegatePackages)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetDelegatePackages, _err)
 	}
@@ -9227,7 +9198,7 @@ func (p *DevicePolicyManagerProxy) SetCertInstallerPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetCertInstallerPackage, TransactionIDevicePolicyManagerSetCertInstallerPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetCertInstallerPackage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetCertInstallerPackage, _err)
 	}
@@ -9288,7 +9259,7 @@ func (p *DevicePolicyManagerProxy) GetCertInstallerPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetCertInstallerPackage, TransactionIDevicePolicyManagerGetCertInstallerPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetCertInstallerPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetCertInstallerPackage, _err)
 	}
@@ -9349,7 +9320,9 @@ func (p *DevicePolicyManagerProxy) SetAlwaysOnVpnPackage(
 		}
 		_data.WriteString16(vpnPackage)
 		_data.WriteBool(lockdown)
-		{
+		if lockdownAllowlist == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(lockdownAllowlist)))
 			for _, _item := range lockdownAllowlist {
 				_data.WriteString16(_item)
@@ -9369,7 +9342,9 @@ func (p *DevicePolicyManagerProxy) SetAlwaysOnVpnPackage(
 			case 2:
 				_data.WriteBool(lockdown)
 			case 3:
-				{
+				if lockdownAllowlist == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(lockdownAllowlist)))
 					for _, _item := range lockdownAllowlist {
 						_data.WriteString16(_item)
@@ -9379,7 +9354,7 @@ func (p *DevicePolicyManagerProxy) SetAlwaysOnVpnPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetAlwaysOnVpnPackage, TransactionIDevicePolicyManagerSetAlwaysOnVpnPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetAlwaysOnVpnPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetAlwaysOnVpnPackage, _err)
 	}
@@ -9445,7 +9420,7 @@ func (p *DevicePolicyManagerProxy) GetAlwaysOnVpnPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetAlwaysOnVpnPackage, TransactionIDevicePolicyManagerGetAlwaysOnVpnPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetAlwaysOnVpnPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetAlwaysOnVpnPackage, _err)
 	}
@@ -9505,7 +9480,7 @@ func (p *DevicePolicyManagerProxy) GetAlwaysOnVpnPackageForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetAlwaysOnVpnPackageForUser, TransactionIDevicePolicyManagerGetAlwaysOnVpnPackageForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetAlwaysOnVpnPackageForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetAlwaysOnVpnPackageForUser, _err)
 	}
@@ -9571,7 +9546,7 @@ func (p *DevicePolicyManagerProxy) IsAlwaysOnVpnLockdownEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsAlwaysOnVpnLockdownEnabled, TransactionIDevicePolicyManagerIsAlwaysOnVpnLockdownEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsAlwaysOnVpnLockdownEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsAlwaysOnVpnLockdownEnabled, _err)
 	}
@@ -9631,7 +9606,7 @@ func (p *DevicePolicyManagerProxy) IsAlwaysOnVpnLockdownEnabledForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsAlwaysOnVpnLockdownEnabledForUser, TransactionIDevicePolicyManagerIsAlwaysOnVpnLockdownEnabledForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsAlwaysOnVpnLockdownEnabledForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsAlwaysOnVpnLockdownEnabledForUser, _err)
 	}
@@ -9697,7 +9672,7 @@ func (p *DevicePolicyManagerProxy) GetAlwaysOnVpnLockdownAllowlist(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetAlwaysOnVpnLockdownAllowlist, TransactionIDevicePolicyManagerGetAlwaysOnVpnLockdownAllowlist)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetAlwaysOnVpnLockdownAllowlist)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetAlwaysOnVpnLockdownAllowlist, _err)
 	}
@@ -9803,7 +9778,7 @@ func (p *DevicePolicyManagerProxy) AddPersistentPreferredActivity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerAddPersistentPreferredActivity, TransactionIDevicePolicyManagerAddPersistentPreferredActivity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerAddPersistentPreferredActivity)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerAddPersistentPreferredActivity, _err)
 	}
@@ -9874,7 +9849,7 @@ func (p *DevicePolicyManagerProxy) ClearPackagePersistentPreferredActivities(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerClearPackagePersistentPreferredActivities, TransactionIDevicePolicyManagerClearPackagePersistentPreferredActivities)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerClearPackagePersistentPreferredActivities)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerClearPackagePersistentPreferredActivities, _err)
 	}
@@ -9950,7 +9925,7 @@ func (p *DevicePolicyManagerProxy) SetDefaultSmsApplication(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetDefaultSmsApplication, TransactionIDevicePolicyManagerSetDefaultSmsApplication)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetDefaultSmsApplication)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetDefaultSmsApplication, _err)
 	}
@@ -10005,7 +9980,7 @@ func (p *DevicePolicyManagerProxy) SetDefaultDialerApplication(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetDefaultDialerApplication, TransactionIDevicePolicyManagerSetDefaultDialerApplication)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetDefaultDialerApplication)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetDefaultDialerApplication, _err)
 	}
@@ -10091,7 +10066,7 @@ func (p *DevicePolicyManagerProxy) SetApplicationRestrictions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetApplicationRestrictions, TransactionIDevicePolicyManagerSetApplicationRestrictions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetApplicationRestrictions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetApplicationRestrictions, _err)
 	}
@@ -10171,7 +10146,7 @@ func (p *DevicePolicyManagerProxy) GetApplicationRestrictions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetApplicationRestrictions, TransactionIDevicePolicyManagerGetApplicationRestrictions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetApplicationRestrictions)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetApplicationRestrictions, _err)
 	}
@@ -10252,7 +10227,7 @@ func (p *DevicePolicyManagerProxy) SetApplicationRestrictionsManagingPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetApplicationRestrictionsManagingPackage, TransactionIDevicePolicyManagerSetApplicationRestrictionsManagingPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetApplicationRestrictionsManagingPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetApplicationRestrictionsManagingPackage, _err)
 	}
@@ -10318,7 +10293,7 @@ func (p *DevicePolicyManagerProxy) GetApplicationRestrictionsManagingPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetApplicationRestrictionsManagingPackage, TransactionIDevicePolicyManagerGetApplicationRestrictionsManagingPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetApplicationRestrictionsManagingPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetApplicationRestrictionsManagingPackage, _err)
 	}
@@ -10378,7 +10353,7 @@ func (p *DevicePolicyManagerProxy) IsCallerApplicationRestrictionsManagingPackag
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsCallerApplicationRestrictionsManagingPackage, TransactionIDevicePolicyManagerIsCallerApplicationRestrictionsManagingPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsCallerApplicationRestrictionsManagingPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsCallerApplicationRestrictionsManagingPackage, _err)
 	}
@@ -10455,7 +10430,7 @@ func (p *DevicePolicyManagerProxy) SetRestrictionsProvider(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetRestrictionsProvider, TransactionIDevicePolicyManagerSetRestrictionsProvider)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetRestrictionsProvider)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetRestrictionsProvider, _err)
 	}
@@ -10510,7 +10485,7 @@ func (p *DevicePolicyManagerProxy) GetRestrictionsProvider(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetRestrictionsProvider, TransactionIDevicePolicyManagerGetRestrictionsProvider)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetRestrictionsProvider)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetRestrictionsProvider, _err)
 	}
@@ -10601,7 +10576,7 @@ func (p *DevicePolicyManagerProxy) SetUserRestriction(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetUserRestriction, TransactionIDevicePolicyManagerSetUserRestriction)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetUserRestriction)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetUserRestriction, _err)
 	}
@@ -10661,7 +10636,7 @@ func (p *DevicePolicyManagerProxy) SetUserRestrictionGlobally(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetUserRestrictionGlobally, TransactionIDevicePolicyManagerSetUserRestrictionGlobally)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetUserRestrictionGlobally)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetUserRestrictionGlobally, _err)
 	}
@@ -10736,7 +10711,7 @@ func (p *DevicePolicyManagerProxy) GetUserRestrictions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetUserRestrictions, TransactionIDevicePolicyManagerGetUserRestrictions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetUserRestrictions)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetUserRestrictions, _err)
 	}
@@ -10810,7 +10785,7 @@ func (p *DevicePolicyManagerProxy) GetUserRestrictionsGlobally(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetUserRestrictionsGlobally, TransactionIDevicePolicyManagerGetUserRestrictionsGlobally)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetUserRestrictionsGlobally)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetUserRestrictionsGlobally, _err)
 	}
@@ -10907,7 +10882,7 @@ func (p *DevicePolicyManagerProxy) AddCrossProfileIntentFilter(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerAddCrossProfileIntentFilter, TransactionIDevicePolicyManagerAddCrossProfileIntentFilter)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerAddCrossProfileIntentFilter)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerAddCrossProfileIntentFilter, _err)
 	}
@@ -10973,7 +10948,7 @@ func (p *DevicePolicyManagerProxy) ClearCrossProfileIntentFilters(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerClearCrossProfileIntentFilters, TransactionIDevicePolicyManagerClearCrossProfileIntentFilters)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerClearCrossProfileIntentFilters)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerClearCrossProfileIntentFilters, _err)
 	}
@@ -11023,7 +10998,9 @@ func (p *DevicePolicyManagerProxy) SetPermittedAccessibilityServices(
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
-		{
+		if packageList == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(packageList)))
 			for _, _item := range packageList {
 				_data.WriteString16(_item)
@@ -11039,7 +11016,9 @@ func (p *DevicePolicyManagerProxy) SetPermittedAccessibilityServices(
 					return _result, _err
 				}
 			case 1:
-				{
+				if packageList == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(packageList)))
 					for _, _item := range packageList {
 						_data.WriteString16(_item)
@@ -11049,7 +11028,7 @@ func (p *DevicePolicyManagerProxy) SetPermittedAccessibilityServices(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPermittedAccessibilityServices, TransactionIDevicePolicyManagerSetPermittedAccessibilityServices)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPermittedAccessibilityServices)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPermittedAccessibilityServices, _err)
 	}
@@ -11115,7 +11094,7 @@ func (p *DevicePolicyManagerProxy) GetPermittedAccessibilityServices(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPermittedAccessibilityServices, TransactionIDevicePolicyManagerGetPermittedAccessibilityServices)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPermittedAccessibilityServices)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPermittedAccessibilityServices, _err)
 	}
@@ -11188,7 +11167,7 @@ func (p *DevicePolicyManagerProxy) GetPermittedAccessibilityServicesForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPermittedAccessibilityServicesForUser, TransactionIDevicePolicyManagerGetPermittedAccessibilityServicesForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPermittedAccessibilityServicesForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPermittedAccessibilityServicesForUser, _err)
 	}
@@ -11277,7 +11256,7 @@ func (p *DevicePolicyManagerProxy) IsAccessibilityServicePermittedByAdmin(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsAccessibilityServicePermittedByAdmin, TransactionIDevicePolicyManagerIsAccessibilityServicePermittedByAdmin)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsAccessibilityServicePermittedByAdmin)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsAccessibilityServicePermittedByAdmin, _err)
 	}
@@ -11337,7 +11316,9 @@ func (p *DevicePolicyManagerProxy) SetPermittedInputMethods(
 			return _result, _err
 		}
 		_data.WriteString16(callerPackageName)
-		{
+		if packageList == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(packageList)))
 			for _, _item := range packageList {
 				_data.WriteString16(_item)
@@ -11356,7 +11337,9 @@ func (p *DevicePolicyManagerProxy) SetPermittedInputMethods(
 			case 1:
 				_data.WriteString16(callerPackageName)
 			case 2:
-				{
+				if packageList == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(packageList)))
 					for _, _item := range packageList {
 						_data.WriteString16(_item)
@@ -11368,7 +11351,7 @@ func (p *DevicePolicyManagerProxy) SetPermittedInputMethods(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPermittedInputMethods, TransactionIDevicePolicyManagerSetPermittedInputMethods)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPermittedInputMethods)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPermittedInputMethods, _err)
 	}
@@ -11444,7 +11427,7 @@ func (p *DevicePolicyManagerProxy) GetPermittedInputMethods(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPermittedInputMethods, TransactionIDevicePolicyManagerGetPermittedInputMethods)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPermittedInputMethods)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPermittedInputMethods, _err)
 	}
@@ -11517,7 +11500,7 @@ func (p *DevicePolicyManagerProxy) GetPermittedInputMethodsAsUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPermittedInputMethodsAsUser, TransactionIDevicePolicyManagerGetPermittedInputMethodsAsUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPermittedInputMethodsAsUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPermittedInputMethodsAsUser, _err)
 	}
@@ -11611,7 +11594,7 @@ func (p *DevicePolicyManagerProxy) IsInputMethodPermittedByAdmin(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsInputMethodPermittedByAdmin, TransactionIDevicePolicyManagerIsInputMethodPermittedByAdmin)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsInputMethodPermittedByAdmin)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsInputMethodPermittedByAdmin, _err)
 	}
@@ -11666,7 +11649,9 @@ func (p *DevicePolicyManagerProxy) SetPermittedCrossProfileNotificationListeners
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
-		{
+		if packageList == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(packageList)))
 			for _, _item := range packageList {
 				_data.WriteString16(_item)
@@ -11682,7 +11667,9 @@ func (p *DevicePolicyManagerProxy) SetPermittedCrossProfileNotificationListeners
 					return _result, _err
 				}
 			case 1:
-				{
+				if packageList == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(packageList)))
 					for _, _item := range packageList {
 						_data.WriteString16(_item)
@@ -11692,7 +11679,7 @@ func (p *DevicePolicyManagerProxy) SetPermittedCrossProfileNotificationListeners
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPermittedCrossProfileNotificationListeners, TransactionIDevicePolicyManagerSetPermittedCrossProfileNotificationListeners)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPermittedCrossProfileNotificationListeners)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPermittedCrossProfileNotificationListeners, _err)
 	}
@@ -11758,7 +11745,7 @@ func (p *DevicePolicyManagerProxy) GetPermittedCrossProfileNotificationListeners
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPermittedCrossProfileNotificationListeners, TransactionIDevicePolicyManagerGetPermittedCrossProfileNotificationListeners)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPermittedCrossProfileNotificationListeners)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPermittedCrossProfileNotificationListeners, _err)
 	}
@@ -11836,7 +11823,7 @@ func (p *DevicePolicyManagerProxy) IsNotificationListenerServicePermitted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsNotificationListenerServicePermitted, TransactionIDevicePolicyManagerIsNotificationListenerServicePermitted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsNotificationListenerServicePermitted)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsNotificationListenerServicePermitted, _err)
 	}
@@ -11900,7 +11887,7 @@ func (p *DevicePolicyManagerProxy) CreateAdminSupportIntent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerCreateAdminSupportIntent, TransactionIDevicePolicyManagerCreateAdminSupportIntent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerCreateAdminSupportIntent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerCreateAdminSupportIntent, _err)
 	}
@@ -11979,7 +11966,7 @@ func (p *DevicePolicyManagerProxy) GetEnforcingAdminAndUserDetails(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetEnforcingAdminAndUserDetails, TransactionIDevicePolicyManagerGetEnforcingAdminAndUserDetails)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetEnforcingAdminAndUserDetails)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetEnforcingAdminAndUserDetails, _err)
 	}
@@ -12054,7 +12041,7 @@ func (p *DevicePolicyManagerProxy) GetEnforcingAdminsForRestriction(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetEnforcingAdminsForRestriction, TransactionIDevicePolicyManagerGetEnforcingAdminsForRestriction)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetEnforcingAdminsForRestriction)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetEnforcingAdminsForRestriction, _err)
 	}
@@ -12158,7 +12145,7 @@ func (p *DevicePolicyManagerProxy) SetApplicationHidden(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetApplicationHidden, TransactionIDevicePolicyManagerSetApplicationHidden)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetApplicationHidden)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetApplicationHidden, _err)
 	}
@@ -12239,7 +12226,7 @@ func (p *DevicePolicyManagerProxy) IsApplicationHidden(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsApplicationHidden, TransactionIDevicePolicyManagerIsApplicationHidden)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsApplicationHidden)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsApplicationHidden, _err)
 	}
@@ -12337,7 +12324,7 @@ func (p *DevicePolicyManagerProxy) CreateAndManageUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerCreateAndManageUser, TransactionIDevicePolicyManagerCreateAndManageUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerCreateAndManageUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerCreateAndManageUser, _err)
 	}
@@ -12419,7 +12406,7 @@ func (p *DevicePolicyManagerProxy) RemoveUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerRemoveUser, TransactionIDevicePolicyManagerRemoveUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerRemoveUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerRemoveUser, _err)
 	}
@@ -12496,7 +12483,7 @@ func (p *DevicePolicyManagerProxy) SwitchUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSwitchUser, TransactionIDevicePolicyManagerSwitchUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSwitchUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSwitchUser, _err)
 	}
@@ -12573,7 +12560,7 @@ func (p *DevicePolicyManagerProxy) StartUserInBackground(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerStartUserInBackground, TransactionIDevicePolicyManagerStartUserInBackground)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerStartUserInBackground)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerStartUserInBackground, _err)
 	}
@@ -12650,7 +12637,7 @@ func (p *DevicePolicyManagerProxy) StopUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerStopUser, TransactionIDevicePolicyManagerStopUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerStopUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerStopUser, _err)
 	}
@@ -12716,7 +12703,7 @@ func (p *DevicePolicyManagerProxy) LogoutUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerLogoutUser, TransactionIDevicePolicyManagerLogoutUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerLogoutUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerLogoutUser, _err)
 	}
@@ -12760,7 +12747,7 @@ func (p *DevicePolicyManagerProxy) LogoutUserInternal(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerLogoutUserInternal, TransactionIDevicePolicyManagerLogoutUserInternal)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerLogoutUserInternal)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerLogoutUserInternal, _err)
 	}
@@ -12804,7 +12791,7 @@ func (p *DevicePolicyManagerProxy) GetLogoutUserId(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetLogoutUserId, TransactionIDevicePolicyManagerGetLogoutUserId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetLogoutUserId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetLogoutUserId, _err)
 	}
@@ -12870,7 +12857,7 @@ func (p *DevicePolicyManagerProxy) GetSecondaryUsers(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetSecondaryUsers, TransactionIDevicePolicyManagerGetSecondaryUsers)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetSecondaryUsers)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetSecondaryUsers, _err)
 	}
@@ -12948,7 +12935,7 @@ func (p *DevicePolicyManagerProxy) AcknowledgeNewUserDisclaimer(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerAcknowledgeNewUserDisclaimer, TransactionIDevicePolicyManagerAcknowledgeNewUserDisclaimer)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerAcknowledgeNewUserDisclaimer)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerAcknowledgeNewUserDisclaimer, _err)
 	}
@@ -13003,7 +12990,7 @@ func (p *DevicePolicyManagerProxy) IsNewUserDisclaimerAcknowledged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsNewUserDisclaimerAcknowledged, TransactionIDevicePolicyManagerIsNewUserDisclaimerAcknowledged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsNewUserDisclaimerAcknowledged)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsNewUserDisclaimerAcknowledged, _err)
 	}
@@ -13079,7 +13066,7 @@ func (p *DevicePolicyManagerProxy) EnableSystemApp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerEnableSystemApp, TransactionIDevicePolicyManagerEnableSystemApp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerEnableSystemApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerEnableSystemApp, _err)
 	}
@@ -13160,7 +13147,7 @@ func (p *DevicePolicyManagerProxy) EnableSystemAppWithIntent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerEnableSystemAppWithIntent, TransactionIDevicePolicyManagerEnableSystemAppWithIntent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerEnableSystemAppWithIntent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerEnableSystemAppWithIntent, _err)
 	}
@@ -13241,7 +13228,7 @@ func (p *DevicePolicyManagerProxy) InstallExistingPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerInstallExistingPackage, TransactionIDevicePolicyManagerInstallExistingPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerInstallExistingPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerInstallExistingPackage, _err)
 	}
@@ -13327,7 +13314,7 @@ func (p *DevicePolicyManagerProxy) SetAccountManagementDisabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetAccountManagementDisabled, TransactionIDevicePolicyManagerSetAccountManagementDisabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetAccountManagementDisabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetAccountManagementDisabled, _err)
 	}
@@ -13382,7 +13369,7 @@ func (p *DevicePolicyManagerProxy) GetAccountTypesWithManagementDisabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetAccountTypesWithManagementDisabled, TransactionIDevicePolicyManagerGetAccountTypesWithManagementDisabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetAccountTypesWithManagementDisabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetAccountTypesWithManagementDisabled, _err)
 	}
@@ -13465,7 +13452,7 @@ func (p *DevicePolicyManagerProxy) GetAccountTypesWithManagementDisabledAsUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetAccountTypesWithManagementDisabledAsUser, TransactionIDevicePolicyManagerGetAccountTypesWithManagementDisabledAsUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetAccountTypesWithManagementDisabledAsUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetAccountTypesWithManagementDisabledAsUser, _err)
 	}
@@ -13549,7 +13536,7 @@ func (p *DevicePolicyManagerProxy) SetSecondaryLockscreenEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetSecondaryLockscreenEnabled, TransactionIDevicePolicyManagerSetSecondaryLockscreenEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetSecondaryLockscreenEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetSecondaryLockscreenEnabled, _err)
 	}
@@ -13610,7 +13597,7 @@ func (p *DevicePolicyManagerProxy) IsSecondaryLockscreenEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsSecondaryLockscreenEnabled, TransactionIDevicePolicyManagerIsSecondaryLockscreenEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsSecondaryLockscreenEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsSecondaryLockscreenEnabled, _err)
 	}
@@ -13659,7 +13646,9 @@ func (p *DevicePolicyManagerProxy) SetPreferentialNetworkServiceConfigs(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if preferentialNetworkServiceConfigs == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(preferentialNetworkServiceConfigs)))
 			for _, _item := range preferentialNetworkServiceConfigs {
 				_data.WriteInt32(1)
@@ -13673,7 +13662,9 @@ func (p *DevicePolicyManagerProxy) SetPreferentialNetworkServiceConfigs(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if preferentialNetworkServiceConfigs == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(preferentialNetworkServiceConfigs)))
 					for _, _item := range preferentialNetworkServiceConfigs {
 						_data.WriteInt32(1)
@@ -13686,7 +13677,7 @@ func (p *DevicePolicyManagerProxy) SetPreferentialNetworkServiceConfigs(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPreferentialNetworkServiceConfigs, TransactionIDevicePolicyManagerSetPreferentialNetworkServiceConfigs)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPreferentialNetworkServiceConfigs)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPreferentialNetworkServiceConfigs, _err)
 	}
@@ -13725,7 +13716,7 @@ func (p *DevicePolicyManagerProxy) GetPreferentialNetworkServiceConfigs(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPreferentialNetworkServiceConfigs, TransactionIDevicePolicyManagerGetPreferentialNetworkServiceConfigs)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPreferentialNetworkServiceConfigs)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPreferentialNetworkServiceConfigs, _err)
 	}
@@ -13801,7 +13792,9 @@ func (p *DevicePolicyManagerProxy) SetLockTaskPackages(
 			return _err
 		}
 		_data.WriteString16(callerPackageName)
-		{
+		if packages == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(packages)))
 			for _, _item := range packages {
 				_data.WriteString16(_item)
@@ -13819,7 +13812,9 @@ func (p *DevicePolicyManagerProxy) SetLockTaskPackages(
 			case 1:
 				_data.WriteString16(callerPackageName)
 			case 2:
-				{
+				if packages == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(packages)))
 					for _, _item := range packages {
 						_data.WriteString16(_item)
@@ -13829,7 +13824,7 @@ func (p *DevicePolicyManagerProxy) SetLockTaskPackages(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetLockTaskPackages, TransactionIDevicePolicyManagerSetLockTaskPackages)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetLockTaskPackages)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetLockTaskPackages, _err)
 	}
@@ -13895,7 +13890,7 @@ func (p *DevicePolicyManagerProxy) GetLockTaskPackages(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetLockTaskPackages, TransactionIDevicePolicyManagerGetLockTaskPackages)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetLockTaskPackages)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetLockTaskPackages, _err)
 	}
@@ -13968,7 +13963,7 @@ func (p *DevicePolicyManagerProxy) IsLockTaskPermitted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsLockTaskPermitted, TransactionIDevicePolicyManagerIsLockTaskPermitted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsLockTaskPermitted)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsLockTaskPermitted, _err)
 	}
@@ -14044,7 +14039,7 @@ func (p *DevicePolicyManagerProxy) SetLockTaskFeatures(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetLockTaskFeatures, TransactionIDevicePolicyManagerSetLockTaskFeatures)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetLockTaskFeatures)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetLockTaskFeatures, _err)
 	}
@@ -14110,7 +14105,7 @@ func (p *DevicePolicyManagerProxy) GetLockTaskFeatures(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetLockTaskFeatures, TransactionIDevicePolicyManagerGetLockTaskFeatures)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetLockTaskFeatures)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetLockTaskFeatures, _err)
 	}
@@ -14186,7 +14181,7 @@ func (p *DevicePolicyManagerProxy) SetGlobalSetting(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetGlobalSetting, TransactionIDevicePolicyManagerSetGlobalSetting)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetGlobalSetting)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetGlobalSetting, _err)
 	}
@@ -14257,7 +14252,7 @@ func (p *DevicePolicyManagerProxy) SetSystemSetting(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetSystemSetting, TransactionIDevicePolicyManagerSetSystemSetting)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetSystemSetting)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetSystemSetting, _err)
 	}
@@ -14328,7 +14323,7 @@ func (p *DevicePolicyManagerProxy) SetSecureSetting(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetSecureSetting, TransactionIDevicePolicyManagerSetSecureSetting)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetSecureSetting)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetSecureSetting, _err)
 	}
@@ -14399,7 +14394,7 @@ func (p *DevicePolicyManagerProxy) SetConfiguredNetworksLockdownState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetConfiguredNetworksLockdownState, TransactionIDevicePolicyManagerSetConfiguredNetworksLockdownState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetConfiguredNetworksLockdownState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetConfiguredNetworksLockdownState, _err)
 	}
@@ -14460,7 +14455,7 @@ func (p *DevicePolicyManagerProxy) HasLockdownAdminConfiguredNetworks(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerHasLockdownAdminConfiguredNetworks, TransactionIDevicePolicyManagerHasLockdownAdminConfiguredNetworks)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerHasLockdownAdminConfiguredNetworks)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerHasLockdownAdminConfiguredNetworks, _err)
 	}
@@ -14531,7 +14526,7 @@ func (p *DevicePolicyManagerProxy) SetLocationEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetLocationEnabled, TransactionIDevicePolicyManagerSetLocationEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetLocationEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetLocationEnabled, _err)
 	}
@@ -14602,7 +14597,7 @@ func (p *DevicePolicyManagerProxy) SetTime(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetTime, TransactionIDevicePolicyManagerSetTime)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetTime)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetTime, _err)
 	}
@@ -14678,7 +14673,7 @@ func (p *DevicePolicyManagerProxy) SetTimeZone(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetTimeZone, TransactionIDevicePolicyManagerSetTimeZone)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetTimeZone)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetTimeZone, _err)
 	}
@@ -14749,7 +14744,7 @@ func (p *DevicePolicyManagerProxy) SetMasterVolumeMuted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetMasterVolumeMuted, TransactionIDevicePolicyManagerSetMasterVolumeMuted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetMasterVolumeMuted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetMasterVolumeMuted, _err)
 	}
@@ -14810,7 +14805,7 @@ func (p *DevicePolicyManagerProxy) IsMasterVolumeMuted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsMasterVolumeMuted, TransactionIDevicePolicyManagerIsMasterVolumeMuted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsMasterVolumeMuted)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsMasterVolumeMuted, _err)
 	}
@@ -14880,7 +14875,7 @@ func (p *DevicePolicyManagerProxy) NotifyLockTaskModeChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerNotifyLockTaskModeChanged, TransactionIDevicePolicyManagerNotifyLockTaskModeChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerNotifyLockTaskModeChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerNotifyLockTaskModeChanged, _err)
 	}
@@ -14956,7 +14951,7 @@ func (p *DevicePolicyManagerProxy) SetUninstallBlocked(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetUninstallBlocked, TransactionIDevicePolicyManagerSetUninstallBlocked)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetUninstallBlocked)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetUninstallBlocked, _err)
 	}
@@ -15011,7 +15006,7 @@ func (p *DevicePolicyManagerProxy) IsUninstallBlocked(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsUninstallBlocked, TransactionIDevicePolicyManagerIsUninstallBlocked)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsUninstallBlocked)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsUninstallBlocked, _err)
 	}
@@ -15082,7 +15077,7 @@ func (p *DevicePolicyManagerProxy) SetCrossProfileCallerIdDisabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetCrossProfileCallerIdDisabled, TransactionIDevicePolicyManagerSetCrossProfileCallerIdDisabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetCrossProfileCallerIdDisabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetCrossProfileCallerIdDisabled, _err)
 	}
@@ -15143,7 +15138,7 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileCallerIdDisabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetCrossProfileCallerIdDisabled, TransactionIDevicePolicyManagerGetCrossProfileCallerIdDisabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetCrossProfileCallerIdDisabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetCrossProfileCallerIdDisabled, _err)
 	}
@@ -15203,7 +15198,7 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileCallerIdDisabledForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetCrossProfileCallerIdDisabledForUser, TransactionIDevicePolicyManagerGetCrossProfileCallerIdDisabledForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetCrossProfileCallerIdDisabledForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetCrossProfileCallerIdDisabledForUser, _err)
 	}
@@ -15274,7 +15269,7 @@ func (p *DevicePolicyManagerProxy) SetCrossProfileContactsSearchDisabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetCrossProfileContactsSearchDisabled, TransactionIDevicePolicyManagerSetCrossProfileContactsSearchDisabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetCrossProfileContactsSearchDisabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetCrossProfileContactsSearchDisabled, _err)
 	}
@@ -15335,7 +15330,7 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileContactsSearchDisabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetCrossProfileContactsSearchDisabled, TransactionIDevicePolicyManagerGetCrossProfileContactsSearchDisabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetCrossProfileContactsSearchDisabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetCrossProfileContactsSearchDisabled, _err)
 	}
@@ -15395,7 +15390,7 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileContactsSearchDisabledForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetCrossProfileContactsSearchDisabledForUser, TransactionIDevicePolicyManagerGetCrossProfileContactsSearchDisabledForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetCrossProfileContactsSearchDisabledForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetCrossProfileContactsSearchDisabledForUser, _err)
 	}
@@ -15485,7 +15480,7 @@ func (p *DevicePolicyManagerProxy) StartManagedQuickContact(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerStartManagedQuickContact, TransactionIDevicePolicyManagerStartManagedQuickContact)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerStartManagedQuickContact)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerStartManagedQuickContact, _err)
 	}
@@ -15551,7 +15546,7 @@ func (p *DevicePolicyManagerProxy) SetManagedProfileCallerIdAccessPolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetManagedProfileCallerIdAccessPolicy, TransactionIDevicePolicyManagerSetManagedProfileCallerIdAccessPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetManagedProfileCallerIdAccessPolicy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetManagedProfileCallerIdAccessPolicy, _err)
 	}
@@ -15590,7 +15585,7 @@ func (p *DevicePolicyManagerProxy) GetManagedProfileCallerIdAccessPolicy(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetManagedProfileCallerIdAccessPolicy, TransactionIDevicePolicyManagerGetManagedProfileCallerIdAccessPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetManagedProfileCallerIdAccessPolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetManagedProfileCallerIdAccessPolicy, _err)
 	}
@@ -15660,7 +15655,7 @@ func (p *DevicePolicyManagerProxy) HasManagedProfileCallerIdAccess(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerHasManagedProfileCallerIdAccess, TransactionIDevicePolicyManagerHasManagedProfileCallerIdAccess)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerHasManagedProfileCallerIdAccess)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerHasManagedProfileCallerIdAccess, _err)
 	}
@@ -15726,7 +15721,7 @@ func (p *DevicePolicyManagerProxy) SetCredentialManagerPolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetCredentialManagerPolicy, TransactionIDevicePolicyManagerSetCredentialManagerPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetCredentialManagerPolicy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetCredentialManagerPolicy, _err)
 	}
@@ -15781,7 +15776,7 @@ func (p *DevicePolicyManagerProxy) GetCredentialManagerPolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetCredentialManagerPolicy, TransactionIDevicePolicyManagerGetCredentialManagerPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetCredentialManagerPolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetCredentialManagerPolicy, _err)
 	}
@@ -15852,7 +15847,7 @@ func (p *DevicePolicyManagerProxy) SetManagedProfileContactsAccessPolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetManagedProfileContactsAccessPolicy, TransactionIDevicePolicyManagerSetManagedProfileContactsAccessPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetManagedProfileContactsAccessPolicy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetManagedProfileContactsAccessPolicy, _err)
 	}
@@ -15891,7 +15886,7 @@ func (p *DevicePolicyManagerProxy) GetManagedProfileContactsAccessPolicy(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetManagedProfileContactsAccessPolicy, TransactionIDevicePolicyManagerGetManagedProfileContactsAccessPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetManagedProfileContactsAccessPolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetManagedProfileContactsAccessPolicy, _err)
 	}
@@ -15961,7 +15956,7 @@ func (p *DevicePolicyManagerProxy) HasManagedProfileContactsAccess(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerHasManagedProfileContactsAccess, TransactionIDevicePolicyManagerHasManagedProfileContactsAccess)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerHasManagedProfileContactsAccess)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerHasManagedProfileContactsAccess, _err)
 	}
@@ -16032,7 +16027,7 @@ func (p *DevicePolicyManagerProxy) SetBluetoothContactSharingDisabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetBluetoothContactSharingDisabled, TransactionIDevicePolicyManagerSetBluetoothContactSharingDisabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetBluetoothContactSharingDisabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetBluetoothContactSharingDisabled, _err)
 	}
@@ -16093,7 +16088,7 @@ func (p *DevicePolicyManagerProxy) GetBluetoothContactSharingDisabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetBluetoothContactSharingDisabled, TransactionIDevicePolicyManagerGetBluetoothContactSharingDisabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetBluetoothContactSharingDisabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetBluetoothContactSharingDisabled, _err)
 	}
@@ -16153,7 +16148,7 @@ func (p *DevicePolicyManagerProxy) GetBluetoothContactSharingDisabledForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetBluetoothContactSharingDisabledForUser, TransactionIDevicePolicyManagerGetBluetoothContactSharingDisabledForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetBluetoothContactSharingDisabledForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetBluetoothContactSharingDisabledForUser, _err)
 	}
@@ -16251,7 +16246,7 @@ func (p *DevicePolicyManagerProxy) SetTrustAgentConfiguration(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetTrustAgentConfiguration, TransactionIDevicePolicyManagerSetTrustAgentConfiguration)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetTrustAgentConfiguration)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetTrustAgentConfiguration, _err)
 	}
@@ -16333,7 +16328,7 @@ func (p *DevicePolicyManagerProxy) GetTrustAgentConfiguration(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetTrustAgentConfiguration, TransactionIDevicePolicyManagerGetTrustAgentConfiguration)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetTrustAgentConfiguration)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetTrustAgentConfiguration, _err)
 	}
@@ -16427,7 +16422,7 @@ func (p *DevicePolicyManagerProxy) AddCrossProfileWidgetProvider(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerAddCrossProfileWidgetProvider, TransactionIDevicePolicyManagerAddCrossProfileWidgetProvider)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerAddCrossProfileWidgetProvider)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerAddCrossProfileWidgetProvider, _err)
 	}
@@ -16503,7 +16498,7 @@ func (p *DevicePolicyManagerProxy) RemoveCrossProfileWidgetProvider(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerRemoveCrossProfileWidgetProvider, TransactionIDevicePolicyManagerRemoveCrossProfileWidgetProvider)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerRemoveCrossProfileWidgetProvider)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerRemoveCrossProfileWidgetProvider, _err)
 	}
@@ -16574,7 +16569,7 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileWidgetProviders(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetCrossProfileWidgetProviders, TransactionIDevicePolicyManagerGetCrossProfileWidgetProviders)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetCrossProfileWidgetProviders)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetCrossProfileWidgetProviders, _err)
 	}
@@ -16658,7 +16653,7 @@ func (p *DevicePolicyManagerProxy) SetAutoTimeRequired(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetAutoTimeRequired, TransactionIDevicePolicyManagerSetAutoTimeRequired)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetAutoTimeRequired)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetAutoTimeRequired, _err)
 	}
@@ -16697,7 +16692,7 @@ func (p *DevicePolicyManagerProxy) GetAutoTimeRequired(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetAutoTimeRequired, TransactionIDevicePolicyManagerGetAutoTimeRequired)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetAutoTimeRequired)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetAutoTimeRequired, _err)
 	}
@@ -16773,7 +16768,7 @@ func (p *DevicePolicyManagerProxy) SetAutoTimeEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetAutoTimeEnabled, TransactionIDevicePolicyManagerSetAutoTimeEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetAutoTimeEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetAutoTimeEnabled, _err)
 	}
@@ -16839,7 +16834,7 @@ func (p *DevicePolicyManagerProxy) GetAutoTimeEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetAutoTimeEnabled, TransactionIDevicePolicyManagerGetAutoTimeEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetAutoTimeEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetAutoTimeEnabled, _err)
 	}
@@ -16915,7 +16910,7 @@ func (p *DevicePolicyManagerProxy) SetAutoTimeZoneEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetAutoTimeZoneEnabled, TransactionIDevicePolicyManagerSetAutoTimeZoneEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetAutoTimeZoneEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetAutoTimeZoneEnabled, _err)
 	}
@@ -16981,7 +16976,7 @@ func (p *DevicePolicyManagerProxy) GetAutoTimeZoneEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetAutoTimeZoneEnabled, TransactionIDevicePolicyManagerGetAutoTimeZoneEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetAutoTimeZoneEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetAutoTimeZoneEnabled, _err)
 	}
@@ -17052,7 +17047,7 @@ func (p *DevicePolicyManagerProxy) SetForceEphemeralUsers(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetForceEphemeralUsers, TransactionIDevicePolicyManagerSetForceEphemeralUsers)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetForceEphemeralUsers)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetForceEphemeralUsers, _err)
 	}
@@ -17113,7 +17108,7 @@ func (p *DevicePolicyManagerProxy) GetForceEphemeralUsers(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetForceEphemeralUsers, TransactionIDevicePolicyManagerGetForceEphemeralUsers)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetForceEphemeralUsers)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetForceEphemeralUsers, _err)
 	}
@@ -17184,7 +17179,7 @@ func (p *DevicePolicyManagerProxy) IsRemovingAdmin(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsRemovingAdmin, TransactionIDevicePolicyManagerIsRemovingAdmin)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsRemovingAdmin)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsRemovingAdmin, _err)
 	}
@@ -17261,7 +17256,7 @@ func (p *DevicePolicyManagerProxy) SetUserIcon(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetUserIcon, TransactionIDevicePolicyManagerSetUserIcon)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetUserIcon)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetUserIcon, _err)
 	}
@@ -17338,7 +17333,7 @@ func (p *DevicePolicyManagerProxy) SetSystemUpdatePolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetSystemUpdatePolicy, TransactionIDevicePolicyManagerSetSystemUpdatePolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetSystemUpdatePolicy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetSystemUpdatePolicy, _err)
 	}
@@ -17377,7 +17372,7 @@ func (p *DevicePolicyManagerProxy) GetSystemUpdatePolicy(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetSystemUpdatePolicy, TransactionIDevicePolicyManagerGetSystemUpdatePolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetSystemUpdatePolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetSystemUpdatePolicy, _err)
 	}
@@ -17426,7 +17421,7 @@ func (p *DevicePolicyManagerProxy) ClearSystemUpdatePolicyFreezePeriodRecord(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerClearSystemUpdatePolicyFreezePeriodRecord, TransactionIDevicePolicyManagerClearSystemUpdatePolicyFreezePeriodRecord)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerClearSystemUpdatePolicyFreezePeriodRecord)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerClearSystemUpdatePolicyFreezePeriodRecord, _err)
 	}
@@ -17492,7 +17487,7 @@ func (p *DevicePolicyManagerProxy) SetKeyguardDisabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetKeyguardDisabled, TransactionIDevicePolicyManagerSetKeyguardDisabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetKeyguardDisabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetKeyguardDisabled, _err)
 	}
@@ -17568,7 +17563,7 @@ func (p *DevicePolicyManagerProxy) SetStatusBarDisabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetStatusBarDisabled, TransactionIDevicePolicyManagerSetStatusBarDisabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetStatusBarDisabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetStatusBarDisabled, _err)
 	}
@@ -17628,7 +17623,7 @@ func (p *DevicePolicyManagerProxy) IsStatusBarDisabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsStatusBarDisabled, TransactionIDevicePolicyManagerIsStatusBarDisabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsStatusBarDisabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsStatusBarDisabled, _err)
 	}
@@ -17672,7 +17667,7 @@ func (p *DevicePolicyManagerProxy) GetDoNotAskCredentialsOnBoot(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetDoNotAskCredentialsOnBoot, TransactionIDevicePolicyManagerGetDoNotAskCredentialsOnBoot)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetDoNotAskCredentialsOnBoot)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetDoNotAskCredentialsOnBoot, _err)
 	}
@@ -17738,7 +17733,7 @@ func (p *DevicePolicyManagerProxy) NotifyPendingSystemUpdate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerNotifyPendingSystemUpdate, TransactionIDevicePolicyManagerNotifyPendingSystemUpdate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerNotifyPendingSystemUpdate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerNotifyPendingSystemUpdate, _err)
 	}
@@ -17804,7 +17799,7 @@ func (p *DevicePolicyManagerProxy) GetPendingSystemUpdate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPendingSystemUpdate, TransactionIDevicePolicyManagerGetPendingSystemUpdate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPendingSystemUpdate)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPendingSystemUpdate, _err)
 	}
@@ -17885,7 +17880,7 @@ func (p *DevicePolicyManagerProxy) SetPermissionPolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPermissionPolicy, TransactionIDevicePolicyManagerSetPermissionPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPermissionPolicy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPermissionPolicy, _err)
 	}
@@ -17946,7 +17941,7 @@ func (p *DevicePolicyManagerProxy) GetPermissionPolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPermissionPolicy, TransactionIDevicePolicyManagerGetPermissionPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPermissionPolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPermissionPolicy, _err)
 	}
@@ -18047,7 +18042,7 @@ func (p *DevicePolicyManagerProxy) SetPermissionGrantState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPermissionGrantState, TransactionIDevicePolicyManagerSetPermissionGrantState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPermissionGrantState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPermissionGrantState, _err)
 	}
@@ -18128,7 +18123,7 @@ func (p *DevicePolicyManagerProxy) GetPermissionGrantState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPermissionGrantState, TransactionIDevicePolicyManagerGetPermissionGrantState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPermissionGrantState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPermissionGrantState, _err)
 	}
@@ -18193,7 +18188,7 @@ func (p *DevicePolicyManagerProxy) IsProvisioningAllowed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsProvisioningAllowed, TransactionIDevicePolicyManagerIsProvisioningAllowed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsProvisioningAllowed)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsProvisioningAllowed, _err)
 	}
@@ -18258,7 +18253,7 @@ func (p *DevicePolicyManagerProxy) CheckProvisioningPrecondition(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerCheckProvisioningPrecondition, TransactionIDevicePolicyManagerCheckProvisioningPrecondition)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerCheckProvisioningPrecondition)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerCheckProvisioningPrecondition, _err)
 	}
@@ -18316,7 +18311,9 @@ func (p *DevicePolicyManagerProxy) SetKeepUninstalledPackages(
 			return _err
 		}
 		_data.WriteString16(callerPackage)
-		{
+		if packageList == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(packageList)))
 			for _, _item := range packageList {
 				_data.WriteString16(_item)
@@ -18334,7 +18331,9 @@ func (p *DevicePolicyManagerProxy) SetKeepUninstalledPackages(
 			case 1:
 				_data.WriteString16(callerPackage)
 			case 2:
-				{
+				if packageList == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(packageList)))
 					for _, _item := range packageList {
 						_data.WriteString16(_item)
@@ -18344,7 +18343,7 @@ func (p *DevicePolicyManagerProxy) SetKeepUninstalledPackages(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetKeepUninstalledPackages, TransactionIDevicePolicyManagerSetKeepUninstalledPackages)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetKeepUninstalledPackages)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetKeepUninstalledPackages, _err)
 	}
@@ -18410,7 +18409,7 @@ func (p *DevicePolicyManagerProxy) GetKeepUninstalledPackages(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetKeepUninstalledPackages, TransactionIDevicePolicyManagerGetKeepUninstalledPackages)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetKeepUninstalledPackages)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetKeepUninstalledPackages, _err)
 	}
@@ -18489,7 +18488,7 @@ func (p *DevicePolicyManagerProxy) IsManagedProfile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsManagedProfile, TransactionIDevicePolicyManagerIsManagedProfile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsManagedProfile)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsManagedProfile, _err)
 	}
@@ -18560,7 +18559,7 @@ func (p *DevicePolicyManagerProxy) GetWifiMacAddress(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetWifiMacAddress, TransactionIDevicePolicyManagerGetWifiMacAddress)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetWifiMacAddress)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetWifiMacAddress, _err)
 	}
@@ -18626,7 +18625,7 @@ func (p *DevicePolicyManagerProxy) Reboot(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerReboot, TransactionIDevicePolicyManagerReboot)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerReboot)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerReboot, _err)
 	}
@@ -18701,7 +18700,7 @@ func (p *DevicePolicyManagerProxy) SetShortSupportMessage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetShortSupportMessage, TransactionIDevicePolicyManagerSetShortSupportMessage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetShortSupportMessage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetShortSupportMessage, _err)
 	}
@@ -18776,7 +18775,7 @@ func (p *DevicePolicyManagerProxy) GetShortSupportMessage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetShortSupportMessage, TransactionIDevicePolicyManagerGetShortSupportMessage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetShortSupportMessage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetShortSupportMessage, _err)
 	}
@@ -18856,7 +18855,7 @@ func (p *DevicePolicyManagerProxy) SetLongSupportMessage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetLongSupportMessage, TransactionIDevicePolicyManagerSetLongSupportMessage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetLongSupportMessage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetLongSupportMessage, _err)
 	}
@@ -18926,7 +18925,7 @@ func (p *DevicePolicyManagerProxy) GetLongSupportMessage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetLongSupportMessage, TransactionIDevicePolicyManagerGetLongSupportMessage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetLongSupportMessage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetLongSupportMessage, _err)
 	}
@@ -19006,7 +19005,7 @@ func (p *DevicePolicyManagerProxy) GetShortSupportMessageForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetShortSupportMessageForUser, TransactionIDevicePolicyManagerGetShortSupportMessageForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetShortSupportMessageForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetShortSupportMessageForUser, _err)
 	}
@@ -19086,7 +19085,7 @@ func (p *DevicePolicyManagerProxy) GetLongSupportMessageForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetLongSupportMessageForUser, TransactionIDevicePolicyManagerGetLongSupportMessageForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetLongSupportMessageForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetLongSupportMessageForUser, _err)
 	}
@@ -19162,7 +19161,7 @@ func (p *DevicePolicyManagerProxy) SetOrganizationColor(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetOrganizationColor, TransactionIDevicePolicyManagerSetOrganizationColor)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetOrganizationColor)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetOrganizationColor, _err)
 	}
@@ -19222,7 +19221,7 @@ func (p *DevicePolicyManagerProxy) SetOrganizationColorForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetOrganizationColorForUser, TransactionIDevicePolicyManagerSetOrganizationColorForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetOrganizationColorForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetOrganizationColorForUser, _err)
 	}
@@ -19277,7 +19276,7 @@ func (p *DevicePolicyManagerProxy) ClearOrganizationIdForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerClearOrganizationIdForUser, TransactionIDevicePolicyManagerClearOrganizationIdForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerClearOrganizationIdForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerClearOrganizationIdForUser, _err)
 	}
@@ -19338,7 +19337,7 @@ func (p *DevicePolicyManagerProxy) GetOrganizationColor(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetOrganizationColor, TransactionIDevicePolicyManagerGetOrganizationColor)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetOrganizationColor)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetOrganizationColor, _err)
 	}
@@ -19398,7 +19397,7 @@ func (p *DevicePolicyManagerProxy) GetOrganizationColorForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetOrganizationColorForUser, TransactionIDevicePolicyManagerGetOrganizationColorForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetOrganizationColorForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetOrganizationColorForUser, _err)
 	}
@@ -19478,7 +19477,7 @@ func (p *DevicePolicyManagerProxy) SetOrganizationName(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetOrganizationName, TransactionIDevicePolicyManagerSetOrganizationName)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetOrganizationName)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetOrganizationName, _err)
 	}
@@ -19553,7 +19552,7 @@ func (p *DevicePolicyManagerProxy) GetOrganizationName(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetOrganizationName, TransactionIDevicePolicyManagerGetOrganizationName)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetOrganizationName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetOrganizationName, _err)
 	}
@@ -19606,7 +19605,7 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerOrganizationName(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetDeviceOwnerOrganizationName, TransactionIDevicePolicyManagerGetDeviceOwnerOrganizationName)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetDeviceOwnerOrganizationName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetDeviceOwnerOrganizationName, _err)
 	}
@@ -19675,7 +19674,7 @@ func (p *DevicePolicyManagerProxy) GetOrganizationNameForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetOrganizationNameForUser, TransactionIDevicePolicyManagerGetOrganizationNameForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetOrganizationNameForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetOrganizationNameForUser, _err)
 	}
@@ -19740,7 +19739,7 @@ func (p *DevicePolicyManagerProxy) GetUserProvisioningState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetUserProvisioningState, TransactionIDevicePolicyManagerGetUserProvisioningState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetUserProvisioningState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetUserProvisioningState, _err)
 	}
@@ -19805,7 +19804,7 @@ func (p *DevicePolicyManagerProxy) SetUserProvisioningState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetUserProvisioningState, TransactionIDevicePolicyManagerSetUserProvisioningState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetUserProvisioningState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetUserProvisioningState, _err)
 	}
@@ -19855,7 +19854,9 @@ func (p *DevicePolicyManagerProxy) SetAffiliationIds(
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		{
+		if ids == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(ids)))
 			for _, _item := range ids {
 				_data.WriteString16(_item)
@@ -19871,7 +19872,9 @@ func (p *DevicePolicyManagerProxy) SetAffiliationIds(
 					return _err
 				}
 			case 1:
-				{
+				if ids == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(ids)))
 					for _, _item := range ids {
 						_data.WriteString16(_item)
@@ -19881,7 +19884,7 @@ func (p *DevicePolicyManagerProxy) SetAffiliationIds(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetAffiliationIds, TransactionIDevicePolicyManagerSetAffiliationIds)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetAffiliationIds)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetAffiliationIds, _err)
 	}
@@ -19942,7 +19945,7 @@ func (p *DevicePolicyManagerProxy) GetAffiliationIds(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetAffiliationIds, TransactionIDevicePolicyManagerGetAffiliationIds)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetAffiliationIds)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetAffiliationIds, _err)
 	}
@@ -19999,7 +20002,7 @@ func (p *DevicePolicyManagerProxy) IsCallingUserAffiliated(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsCallingUserAffiliated, TransactionIDevicePolicyManagerIsCallingUserAffiliated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsCallingUserAffiliated)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsCallingUserAffiliated, _err)
 	}
@@ -20059,7 +20062,7 @@ func (p *DevicePolicyManagerProxy) IsAffiliatedUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsAffiliatedUser, TransactionIDevicePolicyManagerIsAffiliatedUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsAffiliatedUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsAffiliatedUser, _err)
 	}
@@ -20135,7 +20138,7 @@ func (p *DevicePolicyManagerProxy) SetSecurityLoggingEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetSecurityLoggingEnabled, TransactionIDevicePolicyManagerSetSecurityLoggingEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetSecurityLoggingEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetSecurityLoggingEnabled, _err)
 	}
@@ -20201,7 +20204,7 @@ func (p *DevicePolicyManagerProxy) IsSecurityLoggingEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsSecurityLoggingEnabled, TransactionIDevicePolicyManagerIsSecurityLoggingEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsSecurityLoggingEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsSecurityLoggingEnabled, _err)
 	}
@@ -20272,7 +20275,7 @@ func (p *DevicePolicyManagerProxy) RetrieveSecurityLogs(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerRetrieveSecurityLogs, TransactionIDevicePolicyManagerRetrieveSecurityLogs)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerRetrieveSecurityLogs)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerRetrieveSecurityLogs, _err)
 	}
@@ -20348,7 +20351,7 @@ func (p *DevicePolicyManagerProxy) RetrievePreRebootSecurityLogs(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerRetrievePreRebootSecurityLogs, TransactionIDevicePolicyManagerRetrievePreRebootSecurityLogs)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerRetrievePreRebootSecurityLogs)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerRetrievePreRebootSecurityLogs, _err)
 	}
@@ -20397,7 +20400,7 @@ func (p *DevicePolicyManagerProxy) ForceNetworkLogs(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerForceNetworkLogs, TransactionIDevicePolicyManagerForceNetworkLogs)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerForceNetworkLogs)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerForceNetworkLogs, _err)
 	}
@@ -20441,7 +20444,7 @@ func (p *DevicePolicyManagerProxy) ForceSecurityLogs(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerForceSecurityLogs, TransactionIDevicePolicyManagerForceSecurityLogs)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerForceSecurityLogs)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerForceSecurityLogs, _err)
 	}
@@ -20506,7 +20509,7 @@ func (p *DevicePolicyManagerProxy) SetAuditLogEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetAuditLogEnabled, TransactionIDevicePolicyManagerSetAuditLogEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetAuditLogEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetAuditLogEnabled, _err)
 	}
@@ -20561,7 +20564,7 @@ func (p *DevicePolicyManagerProxy) IsAuditLogEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsAuditLogEnabled, TransactionIDevicePolicyManagerIsAuditLogEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsAuditLogEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsAuditLogEnabled, _err)
 	}
@@ -20634,7 +20637,7 @@ func (p *DevicePolicyManagerProxy) SetAuditLogEventsCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetAuditLogEventsCallback, TransactionIDevicePolicyManagerSetAuditLogEventsCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetAuditLogEventsCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetAuditLogEventsCallback, _err)
 	}
@@ -20694,7 +20697,7 @@ func (p *DevicePolicyManagerProxy) IsUninstallInQueue(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsUninstallInQueue, TransactionIDevicePolicyManagerIsUninstallInQueue)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsUninstallInQueue)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsUninstallInQueue, _err)
 	}
@@ -20754,7 +20757,7 @@ func (p *DevicePolicyManagerProxy) UninstallPackageWithActiveAdmins(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerUninstallPackageWithActiveAdmins, TransactionIDevicePolicyManagerUninstallPackageWithActiveAdmins)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerUninstallPackageWithActiveAdmins)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerUninstallPackageWithActiveAdmins, _err)
 	}
@@ -20793,7 +20796,7 @@ func (p *DevicePolicyManagerProxy) IsDeviceProvisioned(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsDeviceProvisioned, TransactionIDevicePolicyManagerIsDeviceProvisioned)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsDeviceProvisioned)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsDeviceProvisioned, _err)
 	}
@@ -20837,7 +20840,7 @@ func (p *DevicePolicyManagerProxy) IsDeviceProvisioningConfigApplied(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsDeviceProvisioningConfigApplied, TransactionIDevicePolicyManagerIsDeviceProvisioningConfigApplied)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsDeviceProvisioningConfigApplied)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsDeviceProvisioningConfigApplied, _err)
 	}
@@ -20881,7 +20884,7 @@ func (p *DevicePolicyManagerProxy) SetDeviceProvisioningConfigApplied(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetDeviceProvisioningConfigApplied, TransactionIDevicePolicyManagerSetDeviceProvisioningConfigApplied)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetDeviceProvisioningConfigApplied)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetDeviceProvisioningConfigApplied, _err)
 	}
@@ -20936,7 +20939,7 @@ func (p *DevicePolicyManagerProxy) ForceUpdateUserSetupComplete(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerForceUpdateUserSetupComplete, TransactionIDevicePolicyManagerForceUpdateUserSetupComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerForceUpdateUserSetupComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerForceUpdateUserSetupComplete, _err)
 	}
@@ -21002,7 +21005,7 @@ func (p *DevicePolicyManagerProxy) SetBackupServiceEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetBackupServiceEnabled, TransactionIDevicePolicyManagerSetBackupServiceEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetBackupServiceEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetBackupServiceEnabled, _err)
 	}
@@ -21063,7 +21066,7 @@ func (p *DevicePolicyManagerProxy) IsBackupServiceEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsBackupServiceEnabled, TransactionIDevicePolicyManagerIsBackupServiceEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsBackupServiceEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsBackupServiceEnabled, _err)
 	}
@@ -21139,7 +21142,7 @@ func (p *DevicePolicyManagerProxy) SetNetworkLoggingEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetNetworkLoggingEnabled, TransactionIDevicePolicyManagerSetNetworkLoggingEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetNetworkLoggingEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetNetworkLoggingEnabled, _err)
 	}
@@ -21205,7 +21208,7 @@ func (p *DevicePolicyManagerProxy) IsNetworkLoggingEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsNetworkLoggingEnabled, TransactionIDevicePolicyManagerIsNetworkLoggingEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsNetworkLoggingEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsNetworkLoggingEnabled, _err)
 	}
@@ -21281,7 +21284,7 @@ func (p *DevicePolicyManagerProxy) RetrieveNetworkLogs(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerRetrieveNetworkLogs, TransactionIDevicePolicyManagerRetrieveNetworkLogs)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerRetrieveNetworkLogs)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerRetrieveNetworkLogs, _err)
 	}
@@ -21417,7 +21420,7 @@ func (p *DevicePolicyManagerProxy) BindDeviceAdminServiceAsUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerBindDeviceAdminServiceAsUser, TransactionIDevicePolicyManagerBindDeviceAdminServiceAsUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerBindDeviceAdminServiceAsUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerBindDeviceAdminServiceAsUser, _err)
 	}
@@ -21488,7 +21491,7 @@ func (p *DevicePolicyManagerProxy) GetBindDeviceAdminTargetUsers(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetBindDeviceAdminTargetUsers, TransactionIDevicePolicyManagerGetBindDeviceAdminTargetUsers)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetBindDeviceAdminTargetUsers)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetBindDeviceAdminTargetUsers, _err)
 	}
@@ -21572,7 +21575,7 @@ func (p *DevicePolicyManagerProxy) IsEphemeralUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsEphemeralUser, TransactionIDevicePolicyManagerIsEphemeralUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsEphemeralUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsEphemeralUser, _err)
 	}
@@ -21616,7 +21619,7 @@ func (p *DevicePolicyManagerProxy) GetLastSecurityLogRetrievalTime(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetLastSecurityLogRetrievalTime, TransactionIDevicePolicyManagerGetLastSecurityLogRetrievalTime)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetLastSecurityLogRetrievalTime)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetLastSecurityLogRetrievalTime, _err)
 	}
@@ -21660,7 +21663,7 @@ func (p *DevicePolicyManagerProxy) GetLastBugReportRequestTime(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetLastBugReportRequestTime, TransactionIDevicePolicyManagerGetLastBugReportRequestTime)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetLastBugReportRequestTime)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetLastBugReportRequestTime, _err)
 	}
@@ -21704,7 +21707,7 @@ func (p *DevicePolicyManagerProxy) GetLastNetworkLogRetrievalTime(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetLastNetworkLogRetrievalTime, TransactionIDevicePolicyManagerGetLastNetworkLogRetrievalTime)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetLastNetworkLogRetrievalTime)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetLastNetworkLogRetrievalTime, _err)
 	}
@@ -21762,11 +21765,7 @@ func (p *DevicePolicyManagerProxy) SetResetPasswordToken(
 			return _result, _err
 		}
 		_data.WriteString16(callerPackageName)
-		if token == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(token)
-		}
+		_data.WriteByteArray(token)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -21779,16 +21778,12 @@ func (p *DevicePolicyManagerProxy) SetResetPasswordToken(
 			case 1:
 				_data.WriteString16(callerPackageName)
 			case 2:
-				if token == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(token)
-				}
+				_data.WriteByteArray(token)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetResetPasswordToken, TransactionIDevicePolicyManagerSetResetPasswordToken)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetResetPasswordToken)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetResetPasswordToken, _err)
 	}
@@ -21859,7 +21854,7 @@ func (p *DevicePolicyManagerProxy) ClearResetPasswordToken(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerClearResetPasswordToken, TransactionIDevicePolicyManagerClearResetPasswordToken)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerClearResetPasswordToken)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerClearResetPasswordToken, _err)
 	}
@@ -21930,7 +21925,7 @@ func (p *DevicePolicyManagerProxy) IsResetPasswordTokenActive(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsResetPasswordTokenActive, TransactionIDevicePolicyManagerIsResetPasswordTokenActive)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsResetPasswordTokenActive)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsResetPasswordTokenActive, _err)
 	}
@@ -21993,11 +21988,7 @@ func (p *DevicePolicyManagerProxy) ResetPasswordWithToken(
 		}
 		_data.WriteString16(callerPackageName)
 		_data.WriteString16(password)
-		if token == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(token)
-		}
+		_data.WriteByteArray(token)
 		_data.WriteInt32(flags)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -22013,18 +22004,14 @@ func (p *DevicePolicyManagerProxy) ResetPasswordWithToken(
 			case 2:
 				_data.WriteString16(password)
 			case 3:
-				if token == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(token)
-				}
+				_data.WriteByteArray(token)
 			case 4:
 				_data.WriteInt32(flags)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerResetPasswordWithToken, TransactionIDevicePolicyManagerResetPasswordWithToken)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerResetPasswordWithToken)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerResetPasswordWithToken, _err)
 	}
@@ -22068,7 +22055,7 @@ func (p *DevicePolicyManagerProxy) IsCurrentInputMethodSetByOwner(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsCurrentInputMethodSetByOwner, TransactionIDevicePolicyManagerIsCurrentInputMethodSetByOwner)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsCurrentInputMethodSetByOwner)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsCurrentInputMethodSetByOwner, _err)
 	}
@@ -22134,7 +22121,7 @@ func (p *DevicePolicyManagerProxy) GetOwnerInstalledCaCerts(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetOwnerInstalledCaCerts, TransactionIDevicePolicyManagerGetOwnerInstalledCaCerts)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetOwnerInstalledCaCerts)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetOwnerInstalledCaCerts, _err)
 	}
@@ -22223,7 +22210,7 @@ func (p *DevicePolicyManagerProxy) ClearApplicationUserData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerClearApplicationUserData, TransactionIDevicePolicyManagerClearApplicationUserData)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerClearApplicationUserData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerClearApplicationUserData, _err)
 	}
@@ -22294,7 +22281,7 @@ func (p *DevicePolicyManagerProxy) SetLogoutEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetLogoutEnabled, TransactionIDevicePolicyManagerSetLogoutEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetLogoutEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetLogoutEnabled, _err)
 	}
@@ -22333,7 +22320,7 @@ func (p *DevicePolicyManagerProxy) IsLogoutEnabled(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsLogoutEnabled, TransactionIDevicePolicyManagerIsLogoutEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsLogoutEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsLogoutEnabled, _err)
 	}
@@ -22409,7 +22396,7 @@ func (p *DevicePolicyManagerProxy) GetDisallowedSystemApps(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetDisallowedSystemApps, TransactionIDevicePolicyManagerGetDisallowedSystemApps)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetDisallowedSystemApps)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetDisallowedSystemApps, _err)
 	}
@@ -22510,7 +22497,7 @@ func (p *DevicePolicyManagerProxy) TransferOwnership(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerTransferOwnership, TransactionIDevicePolicyManagerTransferOwnership)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerTransferOwnership)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerTransferOwnership, _err)
 	}
@@ -22549,7 +22536,7 @@ func (p *DevicePolicyManagerProxy) GetTransferOwnershipBundle(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetTransferOwnershipBundle, TransactionIDevicePolicyManagerGetTransferOwnershipBundle)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetTransferOwnershipBundle)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetTransferOwnershipBundle, _err)
 	}
@@ -22629,7 +22616,7 @@ func (p *DevicePolicyManagerProxy) SetStartUserSessionMessage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetStartUserSessionMessage, TransactionIDevicePolicyManagerSetStartUserSessionMessage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetStartUserSessionMessage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetStartUserSessionMessage, _err)
 	}
@@ -22704,7 +22691,7 @@ func (p *DevicePolicyManagerProxy) SetEndUserSessionMessage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetEndUserSessionMessage, TransactionIDevicePolicyManagerSetEndUserSessionMessage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetEndUserSessionMessage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetEndUserSessionMessage, _err)
 	}
@@ -22774,7 +22761,7 @@ func (p *DevicePolicyManagerProxy) GetStartUserSessionMessage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetStartUserSessionMessage, TransactionIDevicePolicyManagerGetStartUserSessionMessage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetStartUserSessionMessage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetStartUserSessionMessage, _err)
 	}
@@ -22849,7 +22836,7 @@ func (p *DevicePolicyManagerProxy) GetEndUserSessionMessage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetEndUserSessionMessage, TransactionIDevicePolicyManagerGetEndUserSessionMessage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetEndUserSessionMessage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetEndUserSessionMessage, _err)
 	}
@@ -22909,7 +22896,9 @@ func (p *DevicePolicyManagerProxy) SetMeteredDataDisabledPackages(
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
-		{
+		if packageNames == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -22925,7 +22914,9 @@ func (p *DevicePolicyManagerProxy) SetMeteredDataDisabledPackages(
 					return _result, _err
 				}
 			case 1:
-				{
+				if packageNames == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -22935,7 +22926,7 @@ func (p *DevicePolicyManagerProxy) SetMeteredDataDisabledPackages(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetMeteredDataDisabledPackages, TransactionIDevicePolicyManagerSetMeteredDataDisabledPackages)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetMeteredDataDisabledPackages)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetMeteredDataDisabledPackages, _err)
 	}
@@ -23014,7 +23005,7 @@ func (p *DevicePolicyManagerProxy) GetMeteredDataDisabledPackages(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetMeteredDataDisabledPackages, TransactionIDevicePolicyManagerGetMeteredDataDisabledPackages)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetMeteredDataDisabledPackages)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetMeteredDataDisabledPackages, _err)
 	}
@@ -23104,7 +23095,7 @@ func (p *DevicePolicyManagerProxy) AddOverrideApn(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerAddOverrideApn, TransactionIDevicePolicyManagerAddOverrideApn)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerAddOverrideApn)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerAddOverrideApn, _err)
 	}
@@ -23186,7 +23177,7 @@ func (p *DevicePolicyManagerProxy) UpdateOverrideApn(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerUpdateOverrideApn, TransactionIDevicePolicyManagerUpdateOverrideApn)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerUpdateOverrideApn)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerUpdateOverrideApn, _err)
 	}
@@ -23257,7 +23248,7 @@ func (p *DevicePolicyManagerProxy) RemoveOverrideApn(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerRemoveOverrideApn, TransactionIDevicePolicyManagerRemoveOverrideApn)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerRemoveOverrideApn)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerRemoveOverrideApn, _err)
 	}
@@ -23323,7 +23314,7 @@ func (p *DevicePolicyManagerProxy) GetOverrideApns(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetOverrideApns, TransactionIDevicePolicyManagerGetOverrideApns)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetOverrideApns)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetOverrideApns, _err)
 	}
@@ -23412,7 +23403,7 @@ func (p *DevicePolicyManagerProxy) SetOverrideApnsEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetOverrideApnsEnabled, TransactionIDevicePolicyManagerSetOverrideApnsEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetOverrideApnsEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetOverrideApnsEnabled, _err)
 	}
@@ -23473,7 +23464,7 @@ func (p *DevicePolicyManagerProxy) IsOverrideApnEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsOverrideApnEnabled, TransactionIDevicePolicyManagerIsOverrideApnEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsOverrideApnEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsOverrideApnEnabled, _err)
 	}
@@ -23549,7 +23540,7 @@ func (p *DevicePolicyManagerProxy) IsMeteredDataDisabledPackageForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsMeteredDataDisabledPackageForUser, TransactionIDevicePolicyManagerIsMeteredDataDisabledPackageForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsMeteredDataDisabledPackageForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsMeteredDataDisabledPackageForUser, _err)
 	}
@@ -23625,7 +23616,7 @@ func (p *DevicePolicyManagerProxy) SetGlobalPrivateDns(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetGlobalPrivateDns, TransactionIDevicePolicyManagerSetGlobalPrivateDns)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetGlobalPrivateDns)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetGlobalPrivateDns, _err)
 	}
@@ -23691,7 +23682,7 @@ func (p *DevicePolicyManagerProxy) GetGlobalPrivateDnsMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetGlobalPrivateDnsMode, TransactionIDevicePolicyManagerGetGlobalPrivateDnsMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetGlobalPrivateDnsMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetGlobalPrivateDnsMode, _err)
 	}
@@ -23757,7 +23748,7 @@ func (p *DevicePolicyManagerProxy) GetGlobalPrivateDnsHost(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetGlobalPrivateDnsHost, TransactionIDevicePolicyManagerGetGlobalPrivateDnsHost)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetGlobalPrivateDnsHost)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetGlobalPrivateDnsHost, _err)
 	}
@@ -23833,7 +23824,7 @@ func (p *DevicePolicyManagerProxy) SetProfileOwnerOnOrganizationOwnedDevice(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetProfileOwnerOnOrganizationOwnedDevice, TransactionIDevicePolicyManagerSetProfileOwnerOnOrganizationOwnedDevice)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetProfileOwnerOnOrganizationOwnedDevice)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetProfileOwnerOnOrganizationOwnedDevice, _err)
 	}
@@ -23917,7 +23908,7 @@ func (p *DevicePolicyManagerProxy) InstallUpdateFromFile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerInstallUpdateFromFile, TransactionIDevicePolicyManagerInstallUpdateFromFile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerInstallUpdateFromFile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerInstallUpdateFromFile, _err)
 	}
@@ -23972,7 +23963,9 @@ func (p *DevicePolicyManagerProxy) SetCrossProfileCalendarPackages(
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		{
+		if packageNames == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -23988,7 +23981,9 @@ func (p *DevicePolicyManagerProxy) SetCrossProfileCalendarPackages(
 					return _err
 				}
 			case 1:
-				{
+				if packageNames == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -23998,7 +23993,7 @@ func (p *DevicePolicyManagerProxy) SetCrossProfileCalendarPackages(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetCrossProfileCalendarPackages, TransactionIDevicePolicyManagerSetCrossProfileCalendarPackages)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetCrossProfileCalendarPackages)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetCrossProfileCalendarPackages, _err)
 	}
@@ -24059,7 +24054,7 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileCalendarPackages(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetCrossProfileCalendarPackages, TransactionIDevicePolicyManagerGetCrossProfileCalendarPackages)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetCrossProfileCalendarPackages)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetCrossProfileCalendarPackages, _err)
 	}
@@ -24137,7 +24132,7 @@ func (p *DevicePolicyManagerProxy) IsPackageAllowedToAccessCalendarForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsPackageAllowedToAccessCalendarForUser, TransactionIDevicePolicyManagerIsPackageAllowedToAccessCalendarForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsPackageAllowedToAccessCalendarForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsPackageAllowedToAccessCalendarForUser, _err)
 	}
@@ -24197,7 +24192,7 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileCalendarPackagesForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetCrossProfileCalendarPackagesForUser, TransactionIDevicePolicyManagerGetCrossProfileCalendarPackagesForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetCrossProfileCalendarPackagesForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetCrossProfileCalendarPackagesForUser, _err)
 	}
@@ -24265,7 +24260,9 @@ func (p *DevicePolicyManagerProxy) SetCrossProfilePackages(
 		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		{
+		if packageNames == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -24281,7 +24278,9 @@ func (p *DevicePolicyManagerProxy) SetCrossProfilePackages(
 					return _err
 				}
 			case 1:
-				{
+				if packageNames == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -24291,7 +24290,7 @@ func (p *DevicePolicyManagerProxy) SetCrossProfilePackages(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetCrossProfilePackages, TransactionIDevicePolicyManagerSetCrossProfilePackages)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetCrossProfilePackages)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetCrossProfilePackages, _err)
 	}
@@ -24352,7 +24351,7 @@ func (p *DevicePolicyManagerProxy) GetCrossProfilePackages(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetCrossProfilePackages, TransactionIDevicePolicyManagerGetCrossProfilePackages)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetCrossProfilePackages)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetCrossProfilePackages, _err)
 	}
@@ -24425,7 +24424,7 @@ func (p *DevicePolicyManagerProxy) GetAllCrossProfilePackages(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetAllCrossProfilePackages, TransactionIDevicePolicyManagerGetAllCrossProfilePackages)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetAllCrossProfilePackages)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetAllCrossProfilePackages, _err)
 	}
@@ -24482,7 +24481,7 @@ func (p *DevicePolicyManagerProxy) GetDefaultCrossProfilePackages(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetDefaultCrossProfilePackages, TransactionIDevicePolicyManagerGetDefaultCrossProfilePackages)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetDefaultCrossProfilePackages)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetDefaultCrossProfilePackages, _err)
 	}
@@ -24539,7 +24538,7 @@ func (p *DevicePolicyManagerProxy) IsManagedKiosk(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsManagedKiosk, TransactionIDevicePolicyManagerIsManagedKiosk)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsManagedKiosk)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsManagedKiosk, _err)
 	}
@@ -24583,7 +24582,7 @@ func (p *DevicePolicyManagerProxy) IsUnattendedManagedKiosk(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsUnattendedManagedKiosk, TransactionIDevicePolicyManagerIsUnattendedManagedKiosk)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsUnattendedManagedKiosk)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsUnattendedManagedKiosk, _err)
 	}
@@ -24668,7 +24667,7 @@ func (p *DevicePolicyManagerProxy) StartViewCalendarEventInManagedProfile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerStartViewCalendarEventInManagedProfile, TransactionIDevicePolicyManagerStartViewCalendarEventInManagedProfile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerStartViewCalendarEventInManagedProfile)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerStartViewCalendarEventInManagedProfile, _err)
 	}
@@ -24754,7 +24753,7 @@ func (p *DevicePolicyManagerProxy) SetKeyGrantForApp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetKeyGrantForApp, TransactionIDevicePolicyManagerSetKeyGrantForApp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetKeyGrantForApp)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetKeyGrantForApp, _err)
 	}
@@ -24819,7 +24818,7 @@ func (p *DevicePolicyManagerProxy) GetKeyPairGrants(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetKeyPairGrants, TransactionIDevicePolicyManagerGetKeyPairGrants)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetKeyPairGrants)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetKeyPairGrants, _err)
 	}
@@ -24894,7 +24893,7 @@ func (p *DevicePolicyManagerProxy) SetKeyGrantToWifiAuth(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetKeyGrantToWifiAuth, TransactionIDevicePolicyManagerSetKeyGrantToWifiAuth)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetKeyGrantToWifiAuth)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetKeyGrantToWifiAuth, _err)
 	}
@@ -24959,7 +24958,7 @@ func (p *DevicePolicyManagerProxy) IsKeyPairGrantedToWifiAuth(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsKeyPairGrantedToWifiAuth, TransactionIDevicePolicyManagerIsKeyPairGrantedToWifiAuth)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsKeyPairGrantedToWifiAuth)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsKeyPairGrantedToWifiAuth, _err)
 	}
@@ -25017,7 +25016,9 @@ func (p *DevicePolicyManagerProxy) SetUserControlDisabledPackages(
 			return _err
 		}
 		_data.WriteString16(callerPackageName)
-		{
+		if packages == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(packages)))
 			for _, _item := range packages {
 				_data.WriteString16(_item)
@@ -25035,7 +25036,9 @@ func (p *DevicePolicyManagerProxy) SetUserControlDisabledPackages(
 			case 1:
 				_data.WriteString16(callerPackageName)
 			case 2:
-				{
+				if packages == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(packages)))
 					for _, _item := range packages {
 						_data.WriteString16(_item)
@@ -25045,7 +25048,7 @@ func (p *DevicePolicyManagerProxy) SetUserControlDisabledPackages(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetUserControlDisabledPackages, TransactionIDevicePolicyManagerSetUserControlDisabledPackages)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetUserControlDisabledPackages)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetUserControlDisabledPackages, _err)
 	}
@@ -25111,7 +25114,7 @@ func (p *DevicePolicyManagerProxy) GetUserControlDisabledPackages(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetUserControlDisabledPackages, TransactionIDevicePolicyManagerGetUserControlDisabledPackages)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetUserControlDisabledPackages)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetUserControlDisabledPackages, _err)
 	}
@@ -25200,7 +25203,7 @@ func (p *DevicePolicyManagerProxy) SetCommonCriteriaModeEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetCommonCriteriaModeEnabled, TransactionIDevicePolicyManagerSetCommonCriteriaModeEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetCommonCriteriaModeEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetCommonCriteriaModeEnabled, _err)
 	}
@@ -25261,7 +25264,7 @@ func (p *DevicePolicyManagerProxy) IsCommonCriteriaModeEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsCommonCriteriaModeEnabled, TransactionIDevicePolicyManagerIsCommonCriteriaModeEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsCommonCriteriaModeEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsCommonCriteriaModeEnabled, _err)
 	}
@@ -25327,7 +25330,7 @@ func (p *DevicePolicyManagerProxy) GetPersonalAppsSuspendedReasons(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPersonalAppsSuspendedReasons, TransactionIDevicePolicyManagerGetPersonalAppsSuspendedReasons)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPersonalAppsSuspendedReasons)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPersonalAppsSuspendedReasons, _err)
 	}
@@ -25398,7 +25401,7 @@ func (p *DevicePolicyManagerProxy) SetPersonalAppsSuspended(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPersonalAppsSuspended, TransactionIDevicePolicyManagerSetPersonalAppsSuspended)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPersonalAppsSuspended)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPersonalAppsSuspended, _err)
 	}
@@ -25459,7 +25462,7 @@ func (p *DevicePolicyManagerProxy) GetManagedProfileMaximumTimeOff(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetManagedProfileMaximumTimeOff, TransactionIDevicePolicyManagerGetManagedProfileMaximumTimeOff)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetManagedProfileMaximumTimeOff)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetManagedProfileMaximumTimeOff, _err)
 	}
@@ -25530,7 +25533,7 @@ func (p *DevicePolicyManagerProxy) SetManagedProfileMaximumTimeOff(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetManagedProfileMaximumTimeOff, TransactionIDevicePolicyManagerSetManagedProfileMaximumTimeOff)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetManagedProfileMaximumTimeOff)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetManagedProfileMaximumTimeOff, _err)
 	}
@@ -25569,7 +25572,7 @@ func (p *DevicePolicyManagerProxy) AcknowledgeDeviceCompliant(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerAcknowledgeDeviceCompliant, TransactionIDevicePolicyManagerAcknowledgeDeviceCompliant)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerAcknowledgeDeviceCompliant)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerAcknowledgeDeviceCompliant, _err)
 	}
@@ -25608,7 +25611,7 @@ func (p *DevicePolicyManagerProxy) IsComplianceAcknowledgementRequired(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsComplianceAcknowledgementRequired, TransactionIDevicePolicyManagerIsComplianceAcknowledgementRequired)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsComplianceAcknowledgementRequired)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsComplianceAcknowledgementRequired, _err)
 	}
@@ -25668,7 +25671,7 @@ func (p *DevicePolicyManagerProxy) CanProfileOwnerResetPasswordWhenLocked(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerCanProfileOwnerResetPasswordWhenLocked, TransactionIDevicePolicyManagerCanProfileOwnerResetPasswordWhenLocked)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerCanProfileOwnerResetPasswordWhenLocked)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerCanProfileOwnerResetPasswordWhenLocked, _err)
 	}
@@ -25733,7 +25736,7 @@ func (p *DevicePolicyManagerProxy) SetNextOperationSafety(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetNextOperationSafety, TransactionIDevicePolicyManagerSetNextOperationSafety)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetNextOperationSafety)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetNextOperationSafety, _err)
 	}
@@ -25788,7 +25791,7 @@ func (p *DevicePolicyManagerProxy) IsSafeOperation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsSafeOperation, TransactionIDevicePolicyManagerIsSafeOperation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsSafeOperation)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsSafeOperation, _err)
 	}
@@ -25848,7 +25851,7 @@ func (p *DevicePolicyManagerProxy) GetEnrollmentSpecificId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetEnrollmentSpecificId, TransactionIDevicePolicyManagerGetEnrollmentSpecificId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetEnrollmentSpecificId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetEnrollmentSpecificId, _err)
 	}
@@ -25918,7 +25921,7 @@ func (p *DevicePolicyManagerProxy) SetOrganizationIdForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetOrganizationIdForUser, TransactionIDevicePolicyManagerSetOrganizationIdForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetOrganizationIdForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetOrganizationIdForUser, _err)
 	}
@@ -25984,7 +25987,7 @@ func (p *DevicePolicyManagerProxy) CreateAndProvisionManagedProfile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerCreateAndProvisionManagedProfile, TransactionIDevicePolicyManagerCreateAndProvisionManagedProfile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerCreateAndProvisionManagedProfile)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerCreateAndProvisionManagedProfile, _err)
 	}
@@ -26060,7 +26063,7 @@ func (p *DevicePolicyManagerProxy) ProvisionFullyManagedDevice(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerProvisionFullyManagedDevice, TransactionIDevicePolicyManagerProvisionFullyManagedDevice)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerProvisionFullyManagedDevice)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerProvisionFullyManagedDevice, _err)
 	}
@@ -26132,7 +26135,7 @@ func (p *DevicePolicyManagerProxy) FinalizeWorkProfileProvisioning(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerFinalizeWorkProfileProvisioning, TransactionIDevicePolicyManagerFinalizeWorkProfileProvisioning)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerFinalizeWorkProfileProvisioning)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerFinalizeWorkProfileProvisioning, _err)
 	}
@@ -26198,7 +26201,7 @@ func (p *DevicePolicyManagerProxy) SetDeviceOwnerType(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetDeviceOwnerType, TransactionIDevicePolicyManagerSetDeviceOwnerType)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetDeviceOwnerType)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetDeviceOwnerType, _err)
 	}
@@ -26259,7 +26262,7 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerType(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetDeviceOwnerType, TransactionIDevicePolicyManagerGetDeviceOwnerType)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetDeviceOwnerType)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetDeviceOwnerType, _err)
 	}
@@ -26319,7 +26322,7 @@ func (p *DevicePolicyManagerProxy) ResetDefaultCrossProfileIntentFilters(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerResetDefaultCrossProfileIntentFilters, TransactionIDevicePolicyManagerResetDefaultCrossProfileIntentFilters)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerResetDefaultCrossProfileIntentFilters)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerResetDefaultCrossProfileIntentFilters, _err)
 	}
@@ -26358,7 +26361,7 @@ func (p *DevicePolicyManagerProxy) CanAdminGrantSensorsPermissions(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerCanAdminGrantSensorsPermissions, TransactionIDevicePolicyManagerCanAdminGrantSensorsPermissions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerCanAdminGrantSensorsPermissions)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerCanAdminGrantSensorsPermissions, _err)
 	}
@@ -26423,7 +26426,7 @@ func (p *DevicePolicyManagerProxy) SetUsbDataSignalingEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetUsbDataSignalingEnabled, TransactionIDevicePolicyManagerSetUsbDataSignalingEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetUsbDataSignalingEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetUsbDataSignalingEnabled, _err)
 	}
@@ -26478,7 +26481,7 @@ func (p *DevicePolicyManagerProxy) IsUsbDataSignalingEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsUsbDataSignalingEnabled, TransactionIDevicePolicyManagerIsUsbDataSignalingEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsUsbDataSignalingEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsUsbDataSignalingEnabled, _err)
 	}
@@ -26522,7 +26525,7 @@ func (p *DevicePolicyManagerProxy) CanUsbDataSignalingBeDisabled(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerCanUsbDataSignalingBeDisabled, TransactionIDevicePolicyManagerCanUsbDataSignalingBeDisabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerCanUsbDataSignalingBeDisabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerCanUsbDataSignalingBeDisabled, _err)
 	}
@@ -26587,7 +26590,7 @@ func (p *DevicePolicyManagerProxy) SetMinimumRequiredWifiSecurityLevel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetMinimumRequiredWifiSecurityLevel, TransactionIDevicePolicyManagerSetMinimumRequiredWifiSecurityLevel)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetMinimumRequiredWifiSecurityLevel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetMinimumRequiredWifiSecurityLevel, _err)
 	}
@@ -26626,7 +26629,7 @@ func (p *DevicePolicyManagerProxy) GetMinimumRequiredWifiSecurityLevel(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetMinimumRequiredWifiSecurityLevel, TransactionIDevicePolicyManagerGetMinimumRequiredWifiSecurityLevel)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetMinimumRequiredWifiSecurityLevel)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetMinimumRequiredWifiSecurityLevel, _err)
 	}
@@ -26697,7 +26700,7 @@ func (p *DevicePolicyManagerProxy) SetWifiSsidPolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetWifiSsidPolicy, TransactionIDevicePolicyManagerSetWifiSsidPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetWifiSsidPolicy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetWifiSsidPolicy, _err)
 	}
@@ -26752,7 +26755,7 @@ func (p *DevicePolicyManagerProxy) GetWifiSsidPolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetWifiSsidPolicy, TransactionIDevicePolicyManagerGetWifiSsidPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetWifiSsidPolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetWifiSsidPolicy, _err)
 	}
@@ -26817,7 +26820,7 @@ func (p *DevicePolicyManagerProxy) IsTheftDetectionTriggered(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsTheftDetectionTriggered, TransactionIDevicePolicyManagerIsTheftDetectionTriggered)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsTheftDetectionTriggered)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsTheftDetectionTriggered, _err)
 	}
@@ -26861,7 +26864,7 @@ func (p *DevicePolicyManagerProxy) ListForegroundAffiliatedUsers(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerListForegroundAffiliatedUsers, TransactionIDevicePolicyManagerListForegroundAffiliatedUsers)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerListForegroundAffiliatedUsers)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerListForegroundAffiliatedUsers, _err)
 	}
@@ -26928,7 +26931,9 @@ func (p *DevicePolicyManagerProxy) SetDrawables(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if drawables == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(drawables)))
 			for _, _item := range drawables {
 				_data.WriteInt32(1)
@@ -26942,7 +26947,9 @@ func (p *DevicePolicyManagerProxy) SetDrawables(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if drawables == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(drawables)))
 					for _, _item := range drawables {
 						_data.WriteInt32(1)
@@ -26955,7 +26962,7 @@ func (p *DevicePolicyManagerProxy) SetDrawables(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetDrawables, TransactionIDevicePolicyManagerSetDrawables)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetDrawables)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetDrawables, _err)
 	}
@@ -26999,7 +27006,9 @@ func (p *DevicePolicyManagerProxy) ResetDrawables(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if drawableIds == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(drawableIds)))
 			for _, _item := range drawableIds {
 				_data.WriteString16(_item)
@@ -27010,7 +27019,9 @@ func (p *DevicePolicyManagerProxy) ResetDrawables(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if drawableIds == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(drawableIds)))
 					for _, _item := range drawableIds {
 						_data.WriteString16(_item)
@@ -27020,7 +27031,7 @@ func (p *DevicePolicyManagerProxy) ResetDrawables(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerResetDrawables, TransactionIDevicePolicyManagerResetDrawables)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerResetDrawables)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerResetDrawables, _err)
 	}
@@ -27085,7 +27096,7 @@ func (p *DevicePolicyManagerProxy) GetDrawable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetDrawable, TransactionIDevicePolicyManagerGetDrawable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetDrawable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetDrawable, _err)
 	}
@@ -27134,7 +27145,7 @@ func (p *DevicePolicyManagerProxy) IsDpcDownloaded(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsDpcDownloaded, TransactionIDevicePolicyManagerIsDpcDownloaded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsDpcDownloaded)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsDpcDownloaded, _err)
 	}
@@ -27194,7 +27205,7 @@ func (p *DevicePolicyManagerProxy) SetDpcDownloaded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetDpcDownloaded, TransactionIDevicePolicyManagerSetDpcDownloaded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetDpcDownloaded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetDpcDownloaded, _err)
 	}
@@ -27238,7 +27249,9 @@ func (p *DevicePolicyManagerProxy) SetStrings(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if strings == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(strings)))
 			for _, _item := range strings {
 				_data.WriteInt32(1)
@@ -27252,7 +27265,9 @@ func (p *DevicePolicyManagerProxy) SetStrings(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if strings == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(strings)))
 					for _, _item := range strings {
 						_data.WriteInt32(1)
@@ -27265,7 +27280,7 @@ func (p *DevicePolicyManagerProxy) SetStrings(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetStrings, TransactionIDevicePolicyManagerSetStrings)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetStrings)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetStrings, _err)
 	}
@@ -27309,7 +27324,9 @@ func (p *DevicePolicyManagerProxy) ResetStrings(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if stringIds == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(stringIds)))
 			for _, _item := range stringIds {
 				_data.WriteString16(_item)
@@ -27320,7 +27337,9 @@ func (p *DevicePolicyManagerProxy) ResetStrings(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if stringIds == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(stringIds)))
 					for _, _item := range stringIds {
 						_data.WriteString16(_item)
@@ -27330,7 +27349,7 @@ func (p *DevicePolicyManagerProxy) ResetStrings(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerResetStrings, TransactionIDevicePolicyManagerResetStrings)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerResetStrings)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerResetStrings, _err)
 	}
@@ -27385,7 +27404,7 @@ func (p *DevicePolicyManagerProxy) GetString(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetString, TransactionIDevicePolicyManagerGetString)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetString)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetString, _err)
 	}
@@ -27434,7 +27453,7 @@ func (p *DevicePolicyManagerProxy) ResetShouldAllowBypassingDevicePolicyManageme
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerResetShouldAllowBypassingDevicePolicyManagementRoleQualificationState, TransactionIDevicePolicyManagerResetShouldAllowBypassingDevicePolicyManagementRoleQualificationState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerResetShouldAllowBypassingDevicePolicyManagementRoleQualificationState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerResetShouldAllowBypassingDevicePolicyManagementRoleQualificationState, _err)
 	}
@@ -27473,7 +27492,7 @@ func (p *DevicePolicyManagerProxy) ShouldAllowBypassingDevicePolicyManagementRol
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerShouldAllowBypassingDevicePolicyManagementRoleQualification, TransactionIDevicePolicyManagerShouldAllowBypassingDevicePolicyManagementRoleQualification)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerShouldAllowBypassingDevicePolicyManagementRoleQualification)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerShouldAllowBypassingDevicePolicyManagementRoleQualification, _err)
 	}
@@ -27539,7 +27558,7 @@ func (p *DevicePolicyManagerProxy) GetPolicyManagedProfiles(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPolicyManagedProfiles, TransactionIDevicePolicyManagerGetPolicyManagedProfiles)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPolicyManagedProfiles)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetPolicyManagedProfiles, _err)
 	}
@@ -27612,7 +27631,9 @@ func (p *DevicePolicyManagerProxy) SetApplicationExemptions(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callerPackage)
 		_data.WriteString16(packageName)
-		{
+		if exemptions == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(exemptions)))
 			for _, _item := range exemptions {
 				_data.WriteInt32(_item)
@@ -27627,7 +27648,9 @@ func (p *DevicePolicyManagerProxy) SetApplicationExemptions(
 			case 1:
 				_data.WriteString16(packageName)
 			case 2:
-				{
+				if exemptions == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(exemptions)))
 					for _, _item := range exemptions {
 						_data.WriteInt32(_item)
@@ -27637,7 +27660,7 @@ func (p *DevicePolicyManagerProxy) SetApplicationExemptions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetApplicationExemptions, TransactionIDevicePolicyManagerSetApplicationExemptions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetApplicationExemptions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetApplicationExemptions, _err)
 	}
@@ -27692,7 +27715,7 @@ func (p *DevicePolicyManagerProxy) GetApplicationExemptions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetApplicationExemptions, TransactionIDevicePolicyManagerGetApplicationExemptions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetApplicationExemptions)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetApplicationExemptions, _err)
 	}
@@ -27770,7 +27793,7 @@ func (p *DevicePolicyManagerProxy) SetMtePolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetMtePolicy, TransactionIDevicePolicyManagerSetMtePolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetMtePolicy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetMtePolicy, _err)
 	}
@@ -27825,7 +27848,7 @@ func (p *DevicePolicyManagerProxy) GetMtePolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetMtePolicy, TransactionIDevicePolicyManagerGetMtePolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetMtePolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetMtePolicy, _err)
 	}
@@ -27891,7 +27914,7 @@ func (p *DevicePolicyManagerProxy) SetManagedSubscriptionsPolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetManagedSubscriptionsPolicy, TransactionIDevicePolicyManagerSetManagedSubscriptionsPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetManagedSubscriptionsPolicy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetManagedSubscriptionsPolicy, _err)
 	}
@@ -27930,7 +27953,7 @@ func (p *DevicePolicyManagerProxy) GetManagedSubscriptionsPolicy(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetManagedSubscriptionsPolicy, TransactionIDevicePolicyManagerGetManagedSubscriptionsPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetManagedSubscriptionsPolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetManagedSubscriptionsPolicy, _err)
 	}
@@ -27979,7 +28002,7 @@ func (p *DevicePolicyManagerProxy) GetDevicePolicyState(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetDevicePolicyState, TransactionIDevicePolicyManagerGetDevicePolicyState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetDevicePolicyState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetDevicePolicyState, _err)
 	}
@@ -28044,7 +28067,7 @@ func (p *DevicePolicyManagerProxy) TriggerDevicePolicyEngineMigration(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerTriggerDevicePolicyEngineMigration, TransactionIDevicePolicyManagerTriggerDevicePolicyEngineMigration)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerTriggerDevicePolicyEngineMigration)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerTriggerDevicePolicyEngineMigration, _err)
 	}
@@ -28104,7 +28127,7 @@ func (p *DevicePolicyManagerProxy) IsDeviceFinanced(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsDeviceFinanced, TransactionIDevicePolicyManagerIsDeviceFinanced)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsDeviceFinanced)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerIsDeviceFinanced, _err)
 	}
@@ -28164,7 +28187,7 @@ func (p *DevicePolicyManagerProxy) GetFinancedDeviceKioskRoleHolder(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetFinancedDeviceKioskRoleHolder, TransactionIDevicePolicyManagerGetFinancedDeviceKioskRoleHolder)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetFinancedDeviceKioskRoleHolder)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetFinancedDeviceKioskRoleHolder, _err)
 	}
@@ -28208,7 +28231,7 @@ func (p *DevicePolicyManagerProxy) CalculateHasIncompatibleAccounts(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerCalculateHasIncompatibleAccounts, TransactionIDevicePolicyManagerCalculateHasIncompatibleAccounts)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerCalculateHasIncompatibleAccounts)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerCalculateHasIncompatibleAccounts, _err)
 	}
@@ -28279,7 +28302,7 @@ func (p *DevicePolicyManagerProxy) SetContentProtectionPolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetContentProtectionPolicy, TransactionIDevicePolicyManagerSetContentProtectionPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetContentProtectionPolicy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetContentProtectionPolicy, _err)
 	}
@@ -28345,7 +28368,7 @@ func (p *DevicePolicyManagerProxy) GetContentProtectionPolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetContentProtectionPolicy, TransactionIDevicePolicyManagerGetContentProtectionPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetContentProtectionPolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetContentProtectionPolicy, _err)
 	}
@@ -28405,7 +28428,7 @@ func (p *DevicePolicyManagerProxy) GetSubscriptionIds(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetSubscriptionIds, TransactionIDevicePolicyManagerGetSubscriptionIds)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetSubscriptionIds)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetSubscriptionIds, _err)
 	}
@@ -28483,7 +28506,7 @@ func (p *DevicePolicyManagerProxy) SetMaxPolicyStorageLimit(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetMaxPolicyStorageLimit, TransactionIDevicePolicyManagerSetMaxPolicyStorageLimit)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetMaxPolicyStorageLimit)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetMaxPolicyStorageLimit, _err)
 	}
@@ -28538,7 +28561,7 @@ func (p *DevicePolicyManagerProxy) GetMaxPolicyStorageLimit(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetMaxPolicyStorageLimit, TransactionIDevicePolicyManagerGetMaxPolicyStorageLimit)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetMaxPolicyStorageLimit)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetMaxPolicyStorageLimit, _err)
 	}

@@ -91,7 +91,7 @@ func (p *InlineContentProviderProxy) ProvideContent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInlineContentProvider, MethodIInlineContentProviderProvideContent, TransactionIInlineContentProviderProvideContent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInlineContentProvider, MethodIInlineContentProviderProvideContent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInlineContentProvider, MethodIInlineContentProviderProvideContent, _err)
 	}
@@ -119,7 +119,7 @@ func (p *InlineContentProviderProxy) RequestSurfacePackage(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInlineContentProvider)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInlineContentProvider, MethodIInlineContentProviderRequestSurfacePackage, TransactionIInlineContentProviderRequestSurfacePackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInlineContentProvider, MethodIInlineContentProviderRequestSurfacePackage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInlineContentProvider, MethodIInlineContentProviderRequestSurfacePackage, _err)
 	}
@@ -147,7 +147,7 @@ func (p *InlineContentProviderProxy) OnSurfacePackageReleased(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInlineContentProvider)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInlineContentProvider, MethodIInlineContentProviderOnSurfacePackageReleased, TransactionIInlineContentProviderOnSurfacePackageReleased)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInlineContentProvider, MethodIInlineContentProviderOnSurfacePackageReleased)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInlineContentProvider, MethodIInlineContentProviderOnSurfacePackageReleased, _err)
 	}

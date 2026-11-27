@@ -19,9 +19,7 @@ func (s *StaRoamingConfig) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.BssidBlocklist == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.BssidBlocklist)))
 		for _, _item := range s.BssidBlocklist {
 			p.WriteInt32(1)
@@ -30,9 +28,7 @@ func (s *StaRoamingConfig) MarshalParcel(
 			}
 		}
 	}
-	if s.SsidAllowlist == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.SsidAllowlist)))
 		for _, _item := range s.SsidAllowlist {
 			p.WriteInt32(1)

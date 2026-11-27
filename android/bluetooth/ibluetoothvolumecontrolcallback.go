@@ -92,7 +92,7 @@ func (p *BluetoothVolumeControlCallbackProxy) OnVolumeOffsetChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothVolumeControlCallback, MethodIBluetoothVolumeControlCallbackOnVolumeOffsetChanged, TransactionIBluetoothVolumeControlCallbackOnVolumeOffsetChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothVolumeControlCallback, MethodIBluetoothVolumeControlCallbackOnVolumeOffsetChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothVolumeControlCallback, MethodIBluetoothVolumeControlCallbackOnVolumeOffsetChanged, _err)
 	}
@@ -152,7 +152,7 @@ func (p *BluetoothVolumeControlCallbackProxy) OnVolumeOffsetAudioLocationChanged
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothVolumeControlCallback, MethodIBluetoothVolumeControlCallbackOnVolumeOffsetAudioLocationChanged, TransactionIBluetoothVolumeControlCallbackOnVolumeOffsetAudioLocationChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothVolumeControlCallback, MethodIBluetoothVolumeControlCallbackOnVolumeOffsetAudioLocationChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothVolumeControlCallback, MethodIBluetoothVolumeControlCallbackOnVolumeOffsetAudioLocationChanged, _err)
 	}
@@ -212,7 +212,7 @@ func (p *BluetoothVolumeControlCallbackProxy) OnVolumeOffsetAudioDescriptionChan
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothVolumeControlCallback, MethodIBluetoothVolumeControlCallbackOnVolumeOffsetAudioDescriptionChanged, TransactionIBluetoothVolumeControlCallbackOnVolumeOffsetAudioDescriptionChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothVolumeControlCallback, MethodIBluetoothVolumeControlCallbackOnVolumeOffsetAudioDescriptionChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothVolumeControlCallback, MethodIBluetoothVolumeControlCallbackOnVolumeOffsetAudioDescriptionChanged, _err)
 	}
@@ -267,7 +267,7 @@ func (p *BluetoothVolumeControlCallbackProxy) OnDeviceVolumeChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothVolumeControlCallback, MethodIBluetoothVolumeControlCallbackOnDeviceVolumeChanged, TransactionIBluetoothVolumeControlCallbackOnDeviceVolumeChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothVolumeControlCallback, MethodIBluetoothVolumeControlCallbackOnDeviceVolumeChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothVolumeControlCallback, MethodIBluetoothVolumeControlCallbackOnDeviceVolumeChanged, _err)
 	}

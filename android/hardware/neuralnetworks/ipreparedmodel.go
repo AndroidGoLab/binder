@@ -108,7 +108,7 @@ func (p *PreparedModelProxy) ExecuteSynchronously(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPreparedModel, MethodIPreparedModelExecuteSynchronously, TransactionIPreparedModelExecuteSynchronously)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPreparedModel, MethodIPreparedModelExecuteSynchronously, TransactionIPreparedModelExecuteSynchronously)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPreparedModel, MethodIPreparedModelExecuteSynchronously, _err)
 	}
@@ -218,7 +218,7 @@ func (p *PreparedModelProxy) ExecuteFenced(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPreparedModel, MethodIPreparedModelExecuteFenced, TransactionIPreparedModelExecuteFenced)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPreparedModel, MethodIPreparedModelExecuteFenced, TransactionIPreparedModelExecuteFenced)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPreparedModel, MethodIPreparedModelExecuteFenced, _err)
 	}
@@ -276,7 +276,7 @@ func (p *PreparedModelProxy) ConfigureExecutionBurst(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPreparedModel)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPreparedModel, MethodIPreparedModelConfigureExecutionBurst, TransactionIPreparedModelConfigureExecutionBurst)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPreparedModel, MethodIPreparedModelConfigureExecutionBurst, TransactionIPreparedModelConfigureExecutionBurst)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPreparedModel, MethodIPreparedModelConfigureExecutionBurst, _err)
 	}
@@ -365,7 +365,7 @@ func (p *PreparedModelProxy) CreateReusableExecution(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPreparedModel, MethodIPreparedModelCreateReusableExecution, TransactionIPreparedModelCreateReusableExecution)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPreparedModel, MethodIPreparedModelCreateReusableExecution, TransactionIPreparedModelCreateReusableExecution)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPreparedModel, MethodIPreparedModelCreateReusableExecution, _err)
 	}
@@ -455,7 +455,7 @@ func (p *PreparedModelProxy) ExecuteSynchronouslyWithConfig(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPreparedModel, MethodIPreparedModelExecuteSynchronouslyWithConfig, TransactionIPreparedModelExecuteSynchronouslyWithConfig)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPreparedModel, MethodIPreparedModelExecuteSynchronouslyWithConfig, TransactionIPreparedModelExecuteSynchronouslyWithConfig)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPreparedModel, MethodIPreparedModelExecuteSynchronouslyWithConfig, _err)
 	}
@@ -566,7 +566,7 @@ func (p *PreparedModelProxy) ExecuteFencedWithConfig(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPreparedModel, MethodIPreparedModelExecuteFencedWithConfig, TransactionIPreparedModelExecuteFencedWithConfig)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPreparedModel, MethodIPreparedModelExecuteFencedWithConfig, TransactionIPreparedModelExecuteFencedWithConfig)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPreparedModel, MethodIPreparedModelExecuteFencedWithConfig, _err)
 	}

@@ -65,7 +65,7 @@ func (p *IncidentReportStatusListenerProxy) OnReportStarted(
 	}()
 	_data.WriteInterfaceToken(DescriptorIIncidentReportStatusListener)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentReportStatusListener, MethodIIncidentReportStatusListenerOnReportStarted, TransactionIIncidentReportStatusListenerOnReportStarted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentReportStatusListener, MethodIIncidentReportStatusListenerOnReportStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentReportStatusListener, MethodIIncidentReportStatusListenerOnReportStarted, _err)
 	}
@@ -114,7 +114,7 @@ func (p *IncidentReportStatusListenerProxy) OnReportSectionStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentReportStatusListener, MethodIIncidentReportStatusListenerOnReportSectionStatus, TransactionIIncidentReportStatusListenerOnReportSectionStatus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentReportStatusListener, MethodIIncidentReportStatusListenerOnReportSectionStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentReportStatusListener, MethodIIncidentReportStatusListenerOnReportSectionStatus, _err)
 	}
@@ -142,7 +142,7 @@ func (p *IncidentReportStatusListenerProxy) OnReportFinished(
 	}()
 	_data.WriteInterfaceToken(DescriptorIIncidentReportStatusListener)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentReportStatusListener, MethodIIncidentReportStatusListenerOnReportFinished, TransactionIIncidentReportStatusListenerOnReportFinished)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentReportStatusListener, MethodIIncidentReportStatusListenerOnReportFinished)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentReportStatusListener, MethodIIncidentReportStatusListenerOnReportFinished, _err)
 	}
@@ -170,7 +170,7 @@ func (p *IncidentReportStatusListenerProxy) OnReportFailed(
 	}()
 	_data.WriteInterfaceToken(DescriptorIIncidentReportStatusListener)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentReportStatusListener, MethodIIncidentReportStatusListenerOnReportFailed, TransactionIIncidentReportStatusListenerOnReportFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentReportStatusListener, MethodIIncidentReportStatusListenerOnReportFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentReportStatusListener, MethodIIncidentReportStatusListenerOnReportFailed, _err)
 	}

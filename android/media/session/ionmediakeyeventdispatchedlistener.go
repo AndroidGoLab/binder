@@ -90,7 +90,7 @@ func (p *OnMediaKeyEventDispatchedListenerProxy) OnMediaKeyEventDispatched(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnMediaKeyEventDispatchedListener, MethodIOnMediaKeyEventDispatchedListenerOnMediaKeyEventDispatched, TransactionIOnMediaKeyEventDispatchedListenerOnMediaKeyEventDispatched)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnMediaKeyEventDispatchedListener, MethodIOnMediaKeyEventDispatchedListenerOnMediaKeyEventDispatched)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnMediaKeyEventDispatchedListener, MethodIOnMediaKeyEventDispatchedListenerOnMediaKeyEventDispatched, _err)
 	}

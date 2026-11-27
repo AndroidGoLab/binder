@@ -110,7 +110,7 @@ func (p *ContentSuggestionsServiceProxy) ProvideContextImage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentSuggestionsService, MethodIContentSuggestionsServiceProvideContextImage, TransactionIContentSuggestionsServiceProvideContextImage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentSuggestionsService, MethodIContentSuggestionsServiceProvideContextImage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentSuggestionsService, MethodIContentSuggestionsServiceProvideContextImage, _err)
 	}
@@ -173,7 +173,7 @@ func (p *ContentSuggestionsServiceProxy) SuggestContentSelections(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentSuggestionsService, MethodIContentSuggestionsServiceSuggestContentSelections, TransactionIContentSuggestionsServiceSuggestContentSelections)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentSuggestionsService, MethodIContentSuggestionsServiceSuggestContentSelections)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentSuggestionsService, MethodIContentSuggestionsServiceSuggestContentSelections, _err)
 	}
@@ -236,7 +236,7 @@ func (p *ContentSuggestionsServiceProxy) ClassifyContentSelections(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentSuggestionsService, MethodIContentSuggestionsServiceClassifyContentSelections, TransactionIContentSuggestionsServiceClassifyContentSelections)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentSuggestionsService, MethodIContentSuggestionsServiceClassifyContentSelections)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentSuggestionsService, MethodIContentSuggestionsServiceClassifyContentSelections, _err)
 	}
@@ -295,7 +295,7 @@ func (p *ContentSuggestionsServiceProxy) NotifyInteraction(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentSuggestionsService, MethodIContentSuggestionsServiceNotifyInteraction, TransactionIContentSuggestionsServiceNotifyInteraction)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentSuggestionsService, MethodIContentSuggestionsServiceNotifyInteraction)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentSuggestionsService, MethodIContentSuggestionsServiceNotifyInteraction, _err)
 	}

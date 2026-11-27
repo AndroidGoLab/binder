@@ -98,7 +98,7 @@ func (p *PrintSpoolerProxy) RemoveObsoletePrintJobs(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPrintSpooler)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintSpooler, MethodIPrintSpoolerRemoveObsoletePrintJobs, TransactionIPrintSpoolerRemoveObsoletePrintJobs)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintSpooler, MethodIPrintSpoolerRemoveObsoletePrintJobs)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintSpooler, MethodIPrintSpoolerRemoveObsoletePrintJobs, _err)
 	}
@@ -176,7 +176,7 @@ func (p *PrintSpoolerProxy) GetPrintJobInfos(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintSpooler, MethodIPrintSpoolerGetPrintJobInfos, TransactionIPrintSpoolerGetPrintJobInfos)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintSpooler, MethodIPrintSpoolerGetPrintJobInfos)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintSpooler, MethodIPrintSpoolerGetPrintJobInfos, _err)
 	}
@@ -249,7 +249,7 @@ func (p *PrintSpoolerProxy) GetPrintJobInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintSpooler, MethodIPrintSpoolerGetPrintJobInfo, TransactionIPrintSpoolerGetPrintJobInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintSpooler, MethodIPrintSpoolerGetPrintJobInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintSpooler, MethodIPrintSpoolerGetPrintJobInfo, _err)
 	}
@@ -299,7 +299,7 @@ func (p *PrintSpoolerProxy) CreatePrintJob(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintSpooler, MethodIPrintSpoolerCreatePrintJob, TransactionIPrintSpoolerCreatePrintJob)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintSpooler, MethodIPrintSpoolerCreatePrintJob)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintSpooler, MethodIPrintSpoolerCreatePrintJob, _err)
 	}
@@ -377,7 +377,7 @@ func (p *PrintSpoolerProxy) SetPrintJobState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintSpooler, MethodIPrintSpoolerSetPrintJobState, TransactionIPrintSpoolerSetPrintJobState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintSpooler, MethodIPrintSpoolerSetPrintJobState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintSpooler, MethodIPrintSpoolerSetPrintJobState, _err)
 	}
@@ -432,7 +432,7 @@ func (p *PrintSpoolerProxy) SetProgress(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintSpooler, MethodIPrintSpoolerSetProgress, TransactionIPrintSpoolerSetProgress)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintSpooler, MethodIPrintSpoolerSetProgress)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintSpooler, MethodIPrintSpoolerSetProgress, _err)
 	}
@@ -491,7 +491,7 @@ func (p *PrintSpoolerProxy) SetStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintSpooler, MethodIPrintSpoolerSetStatus, TransactionIPrintSpoolerSetStatus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintSpooler, MethodIPrintSpoolerSetStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintSpooler, MethodIPrintSpoolerSetStatus, _err)
 	}
@@ -555,7 +555,7 @@ func (p *PrintSpoolerProxy) SetStatusRes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintSpooler, MethodIPrintSpoolerSetStatusRes, TransactionIPrintSpoolerSetStatusRes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintSpooler, MethodIPrintSpoolerSetStatusRes)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintSpooler, MethodIPrintSpoolerSetStatusRes, _err)
 	}
@@ -634,7 +634,7 @@ func (p *PrintSpoolerProxy) OnCustomPrinterIconLoaded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintSpooler, MethodIPrintSpoolerOnCustomPrinterIconLoaded, TransactionIPrintSpoolerOnCustomPrinterIconLoaded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintSpooler, MethodIPrintSpoolerOnCustomPrinterIconLoaded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintSpooler, MethodIPrintSpoolerOnCustomPrinterIconLoaded, _err)
 	}
@@ -702,7 +702,7 @@ func (p *PrintSpoolerProxy) GetCustomPrinterIcon(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintSpooler, MethodIPrintSpoolerGetCustomPrinterIcon, TransactionIPrintSpoolerGetCustomPrinterIcon)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintSpooler, MethodIPrintSpoolerGetCustomPrinterIcon)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintSpooler, MethodIPrintSpoolerGetCustomPrinterIcon, _err)
 	}
@@ -759,7 +759,7 @@ func (p *PrintSpoolerProxy) ClearCustomPrinterIconCache(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintSpooler, MethodIPrintSpoolerClearCustomPrinterIconCache, TransactionIPrintSpoolerClearCustomPrinterIconCache)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintSpooler, MethodIPrintSpoolerClearCustomPrinterIconCache)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintSpooler, MethodIPrintSpoolerClearCustomPrinterIconCache, _err)
 	}
@@ -832,7 +832,7 @@ func (p *PrintSpoolerProxy) SetPrintJobTag(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintSpooler, MethodIPrintSpoolerSetPrintJobTag, TransactionIPrintSpoolerSetPrintJobTag)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintSpooler, MethodIPrintSpoolerSetPrintJobTag)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintSpooler, MethodIPrintSpoolerSetPrintJobTag, _err)
 	}
@@ -887,7 +887,7 @@ func (p *PrintSpoolerProxy) WritePrintJobData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintSpooler, MethodIPrintSpoolerWritePrintJobData, TransactionIPrintSpoolerWritePrintJobData)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintSpooler, MethodIPrintSpoolerWritePrintJobData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintSpooler, MethodIPrintSpoolerWritePrintJobData, _err)
 	}
@@ -939,7 +939,7 @@ func (p *PrintSpoolerProxy) SetClient(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintSpooler, MethodIPrintSpoolerSetClient, TransactionIPrintSpoolerSetClient)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintSpooler, MethodIPrintSpoolerSetClient)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintSpooler, MethodIPrintSpoolerSetClient, _err)
 	}
@@ -994,7 +994,7 @@ func (p *PrintSpoolerProxy) SetPrintJobCancelling(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintSpooler, MethodIPrintSpoolerSetPrintJobCancelling, TransactionIPrintSpoolerSetPrintJobCancelling)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintSpooler, MethodIPrintSpoolerSetPrintJobCancelling)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintSpooler, MethodIPrintSpoolerSetPrintJobCancelling, _err)
 	}
@@ -1027,7 +1027,9 @@ func (p *PrintSpoolerProxy) PruneApprovedPrintServices(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if servicesToKeep == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(servicesToKeep)))
 			for _, _item := range servicesToKeep {
 				_data.WriteInt32(1)
@@ -1041,7 +1043,9 @@ func (p *PrintSpoolerProxy) PruneApprovedPrintServices(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if servicesToKeep == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(servicesToKeep)))
 					for _, _item := range servicesToKeep {
 						_data.WriteInt32(1)
@@ -1054,7 +1058,7 @@ func (p *PrintSpoolerProxy) PruneApprovedPrintServices(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintSpooler, MethodIPrintSpoolerPruneApprovedPrintServices, TransactionIPrintSpoolerPruneApprovedPrintServices)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintSpooler, MethodIPrintSpoolerPruneApprovedPrintServices)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintSpooler, MethodIPrintSpoolerPruneApprovedPrintServices, _err)
 	}

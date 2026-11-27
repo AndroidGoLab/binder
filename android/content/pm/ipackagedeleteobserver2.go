@@ -81,7 +81,7 @@ func (p *PackageDeleteObserver2Proxy) OnUserActionRequired(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageDeleteObserver2, MethodIPackageDeleteObserver2OnUserActionRequired, TransactionIPackageDeleteObserver2OnUserActionRequired)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageDeleteObserver2, MethodIPackageDeleteObserver2OnUserActionRequired)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageDeleteObserver2, MethodIPackageDeleteObserver2OnUserActionRequired, _err)
 	}
@@ -135,7 +135,7 @@ func (p *PackageDeleteObserver2Proxy) OnPackageDeleted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageDeleteObserver2, MethodIPackageDeleteObserver2OnPackageDeleted, TransactionIPackageDeleteObserver2OnPackageDeleted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageDeleteObserver2, MethodIPackageDeleteObserver2OnPackageDeleted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageDeleteObserver2, MethodIPackageDeleteObserver2OnPackageDeleted, _err)
 	}

@@ -62,7 +62,7 @@ func (p *CustomVibratorProxy) GetVendorCapabilities(
 	}()
 	_data.WriteInterfaceToken(DescriptorICustomVibrator)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICustomVibrator, MethodICustomVibratorGetVendorCapabilities, TransactionICustomVibratorGetVendorCapabilities)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICustomVibrator, MethodICustomVibratorGetVendorCapabilities, TransactionICustomVibratorGetVendorCapabilities)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICustomVibrator, MethodICustomVibratorGetVendorCapabilities, _err)
 	}
@@ -122,7 +122,7 @@ func (p *CustomVibratorProxy) SetDirectionality(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICustomVibrator, MethodICustomVibratorSetDirectionality, TransactionICustomVibratorSetDirectionality)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICustomVibrator, MethodICustomVibratorSetDirectionality, TransactionICustomVibratorSetDirectionality)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICustomVibrator, MethodICustomVibratorSetDirectionality, _err)
 	}
@@ -190,7 +190,7 @@ func (p *CustomVibratorProxy) Perform(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICustomVibrator, MethodICustomVibratorPerform, TransactionICustomVibratorPerform)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICustomVibrator, MethodICustomVibratorPerform, TransactionICustomVibratorPerform)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICustomVibrator, MethodICustomVibratorPerform, _err)
 	}

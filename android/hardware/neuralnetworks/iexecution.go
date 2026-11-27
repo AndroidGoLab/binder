@@ -70,7 +70,7 @@ func (p *ExecutionProxy) ExecuteSynchronously(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIExecution, MethodIExecutionExecuteSynchronously, TransactionIExecutionExecuteSynchronously)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIExecution, MethodIExecutionExecuteSynchronously, TransactionIExecutionExecuteSynchronously)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIExecution, MethodIExecutionExecuteSynchronously, _err)
 	}
@@ -159,7 +159,7 @@ func (p *ExecutionProxy) ExecuteFenced(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIExecution, MethodIExecutionExecuteFenced, TransactionIExecutionExecuteFenced)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIExecution, MethodIExecutionExecuteFenced, TransactionIExecutionExecuteFenced)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIExecution, MethodIExecutionExecuteFenced, _err)
 	}

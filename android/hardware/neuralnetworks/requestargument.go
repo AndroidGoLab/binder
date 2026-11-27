@@ -25,9 +25,7 @@ func (s *RequestArgument) MarshalParcel(
 	if _err := s.Location.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	if s.Dimensions == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Dimensions)))
 		for _, _item := range s.Dimensions {
 			p.WriteInt32(_item)

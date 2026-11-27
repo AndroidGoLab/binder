@@ -51,7 +51,7 @@ func (p *InjectModelEventProxy) TriggerUnloadModel(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInjectModelEvent)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInjectModelEvent, MethodIInjectModelEventTriggerUnloadModel, TransactionIInjectModelEventTriggerUnloadModel)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInjectModelEvent, MethodIInjectModelEventTriggerUnloadModel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInjectModelEvent, MethodIInjectModelEventTriggerUnloadModel, _err)
 	}

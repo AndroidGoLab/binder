@@ -60,7 +60,9 @@ func (p *GetAllProfilesCallbackProxy) OnComplete(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(resultCode)
-		{
+		if profiles == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(profiles)))
 			for _, _item := range profiles {
 				_data.WriteInt32(1)
@@ -76,7 +78,9 @@ func (p *GetAllProfilesCallbackProxy) OnComplete(
 			case 0:
 				_data.WriteInt32(resultCode)
 			case 1:
-				{
+				if profiles == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(profiles)))
 					for _, _item := range profiles {
 						_data.WriteInt32(1)
@@ -89,7 +93,7 @@ func (p *GetAllProfilesCallbackProxy) OnComplete(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGetAllProfilesCallback, MethodIGetAllProfilesCallbackOnComplete, TransactionIGetAllProfilesCallbackOnComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGetAllProfilesCallback, MethodIGetAllProfilesCallbackOnComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGetAllProfilesCallback, MethodIGetAllProfilesCallbackOnComplete, _err)
 	}

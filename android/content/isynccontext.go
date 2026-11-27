@@ -54,7 +54,7 @@ func (p *SyncContextProxy) SendHeartbeat(
 	}()
 	_data.WriteInterfaceToken(DescriptorISyncContext)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISyncContext, MethodISyncContextSendHeartbeat, TransactionISyncContextSendHeartbeat)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISyncContext, MethodISyncContextSendHeartbeat)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISyncContext, MethodISyncContextSendHeartbeat, _err)
 	}
@@ -115,7 +115,7 @@ func (p *SyncContextProxy) OnFinished(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISyncContext, MethodISyncContextOnFinished, TransactionISyncContextOnFinished)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISyncContext, MethodISyncContextOnFinished)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISyncContext, MethodISyncContextOnFinished, _err)
 	}

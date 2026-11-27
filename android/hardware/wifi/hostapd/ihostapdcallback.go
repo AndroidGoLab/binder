@@ -79,7 +79,7 @@ func (p *HostapdCallbackProxy) OnApInstanceInfoChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHostapdCallback, MethodIHostapdCallbackOnApInstanceInfoChanged, TransactionIHostapdCallbackOnApInstanceInfoChanged)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHostapdCallback, MethodIHostapdCallbackOnApInstanceInfoChanged, TransactionIHostapdCallbackOnApInstanceInfoChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHostapdCallback, MethodIHostapdCallbackOnApInstanceInfoChanged, _err)
 	}
@@ -129,7 +129,7 @@ func (p *HostapdCallbackProxy) OnConnectedClientsChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHostapdCallback, MethodIHostapdCallbackOnConnectedClientsChanged, TransactionIHostapdCallbackOnConnectedClientsChanged)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHostapdCallback, MethodIHostapdCallbackOnConnectedClientsChanged, TransactionIHostapdCallbackOnConnectedClientsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHostapdCallback, MethodIHostapdCallbackOnConnectedClientsChanged, _err)
 	}
@@ -178,7 +178,7 @@ func (p *HostapdCallbackProxy) OnFailure(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHostapdCallback, MethodIHostapdCallbackOnFailure, TransactionIHostapdCallbackOnFailure)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHostapdCallback, MethodIHostapdCallbackOnFailure, TransactionIHostapdCallbackOnFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHostapdCallback, MethodIHostapdCallbackOnFailure, _err)
 	}

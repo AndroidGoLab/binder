@@ -24,6 +24,9 @@ func (*gsiKeyTransport) ResolveCode(context.Context, string, string) (binder.Tra
 	return TransactionIGsiServiceGetAvbPublicKey, nil
 }
 
+// ResolveMethodSignature reports no device signature, so the compiled order applies.
+func (*gsiKeyTransport) ResolveMethodSignature(context.Context, string, string) []string { return nil }
+
 // Transact returns the prepared GSI reply.
 //
 // Example: the proxy reads the integer before decoding the key.

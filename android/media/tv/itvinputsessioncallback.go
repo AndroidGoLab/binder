@@ -171,7 +171,7 @@ func (p *TvInputSessionCallbackProxy) OnSessionCreated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnSessionCreated, TransactionITvInputSessionCallbackOnSessionCreated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnSessionCreated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnSessionCreated, _err)
 	}
@@ -230,7 +230,7 @@ func (p *TvInputSessionCallbackProxy) OnSessionEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnSessionEvent, TransactionITvInputSessionCallbackOnSessionEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnSessionEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnSessionEvent, _err)
 	}
@@ -280,7 +280,7 @@ func (p *TvInputSessionCallbackProxy) OnChannelRetuned(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnChannelRetuned, TransactionITvInputSessionCallbackOnChannelRetuned)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnChannelRetuned)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnChannelRetuned, _err)
 	}
@@ -313,7 +313,9 @@ func (p *TvInputSessionCallbackProxy) OnAudioPresentationsChanged(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if tvAudioPresentations == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(tvAudioPresentations)))
 			for _, _item := range tvAudioPresentations {
 				_data.WriteInt32(1)
@@ -327,7 +329,9 @@ func (p *TvInputSessionCallbackProxy) OnAudioPresentationsChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if tvAudioPresentations == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(tvAudioPresentations)))
 					for _, _item := range tvAudioPresentations {
 						_data.WriteInt32(1)
@@ -340,7 +344,7 @@ func (p *TvInputSessionCallbackProxy) OnAudioPresentationsChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnAudioPresentationsChanged, TransactionITvInputSessionCallbackOnAudioPresentationsChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnAudioPresentationsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnAudioPresentationsChanged, _err)
 	}
@@ -389,7 +393,7 @@ func (p *TvInputSessionCallbackProxy) OnAudioPresentationSelected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnAudioPresentationSelected, TransactionITvInputSessionCallbackOnAudioPresentationSelected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnAudioPresentationSelected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnAudioPresentationSelected, _err)
 	}
@@ -422,7 +426,9 @@ func (p *TvInputSessionCallbackProxy) OnTracksChanged(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if tracks == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(tracks)))
 			for _, _item := range tracks {
 				_data.WriteInt32(1)
@@ -436,7 +442,9 @@ func (p *TvInputSessionCallbackProxy) OnTracksChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if tracks == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(tracks)))
 					for _, _item := range tracks {
 						_data.WriteInt32(1)
@@ -449,7 +457,7 @@ func (p *TvInputSessionCallbackProxy) OnTracksChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnTracksChanged, TransactionITvInputSessionCallbackOnTracksChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnTracksChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnTracksChanged, _err)
 	}
@@ -498,7 +506,7 @@ func (p *TvInputSessionCallbackProxy) OnTrackSelected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnTrackSelected, TransactionITvInputSessionCallbackOnTrackSelected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnTrackSelected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnTrackSelected, _err)
 	}
@@ -526,7 +534,7 @@ func (p *TvInputSessionCallbackProxy) OnVideoAvailable(
 	}()
 	_data.WriteInterfaceToken(DescriptorITvInputSessionCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnVideoAvailable, TransactionITvInputSessionCallbackOnVideoAvailable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnVideoAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnVideoAvailable, _err)
 	}
@@ -570,7 +578,7 @@ func (p *TvInputSessionCallbackProxy) OnVideoUnavailable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnVideoUnavailable, TransactionITvInputSessionCallbackOnVideoUnavailable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnVideoUnavailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnVideoUnavailable, _err)
 	}
@@ -614,7 +622,7 @@ func (p *TvInputSessionCallbackProxy) OnVideoFreezeUpdated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnVideoFreezeUpdated, TransactionITvInputSessionCallbackOnVideoFreezeUpdated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnVideoFreezeUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnVideoFreezeUpdated, _err)
 	}
@@ -642,7 +650,7 @@ func (p *TvInputSessionCallbackProxy) OnContentAllowed(
 	}()
 	_data.WriteInterfaceToken(DescriptorITvInputSessionCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnContentAllowed, TransactionITvInputSessionCallbackOnContentAllowed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnContentAllowed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnContentAllowed, _err)
 	}
@@ -686,7 +694,7 @@ func (p *TvInputSessionCallbackProxy) OnContentBlocked(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnContentBlocked, TransactionITvInputSessionCallbackOnContentBlocked)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnContentBlocked)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnContentBlocked, _err)
 	}
@@ -745,7 +753,7 @@ func (p *TvInputSessionCallbackProxy) OnLayoutSurface(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnLayoutSurface, TransactionITvInputSessionCallbackOnLayoutSurface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnLayoutSurface)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnLayoutSurface, _err)
 	}
@@ -789,7 +797,7 @@ func (p *TvInputSessionCallbackProxy) OnTimeShiftStatusChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnTimeShiftStatusChanged, TransactionITvInputSessionCallbackOnTimeShiftStatusChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnTimeShiftStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnTimeShiftStatusChanged, _err)
 	}
@@ -833,7 +841,7 @@ func (p *TvInputSessionCallbackProxy) OnTimeShiftStartPositionChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnTimeShiftStartPositionChanged, TransactionITvInputSessionCallbackOnTimeShiftStartPositionChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnTimeShiftStartPositionChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnTimeShiftStartPositionChanged, _err)
 	}
@@ -877,7 +885,7 @@ func (p *TvInputSessionCallbackProxy) OnTimeShiftCurrentPositionChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnTimeShiftCurrentPositionChanged, TransactionITvInputSessionCallbackOnTimeShiftCurrentPositionChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnTimeShiftCurrentPositionChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnTimeShiftCurrentPositionChanged, _err)
 	}
@@ -927,7 +935,7 @@ func (p *TvInputSessionCallbackProxy) OnAitInfoUpdated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnAitInfoUpdated, TransactionITvInputSessionCallbackOnAitInfoUpdated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnAitInfoUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnAitInfoUpdated, _err)
 	}
@@ -971,7 +979,7 @@ func (p *TvInputSessionCallbackProxy) OnSignalStrength(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnSignalStrength, TransactionITvInputSessionCallbackOnSignalStrength)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnSignalStrength)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnSignalStrength, _err)
 	}
@@ -1015,7 +1023,7 @@ func (p *TvInputSessionCallbackProxy) OnCueingMessageAvailability(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnCueingMessageAvailability, TransactionITvInputSessionCallbackOnCueingMessageAvailability)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnCueingMessageAvailability)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnCueingMessageAvailability, _err)
 	}
@@ -1059,7 +1067,7 @@ func (p *TvInputSessionCallbackProxy) OnTimeShiftMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnTimeShiftMode, TransactionITvInputSessionCallbackOnTimeShiftMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnTimeShiftMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnTimeShiftMode, _err)
 	}
@@ -1092,7 +1100,9 @@ func (p *TvInputSessionCallbackProxy) OnAvailableSpeeds(
 		"[F",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if speeds == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(speeds)))
 			for _, _item := range speeds {
 				_data.WriteFloat32(_item)
@@ -1103,7 +1113,9 @@ func (p *TvInputSessionCallbackProxy) OnAvailableSpeeds(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if speeds == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(speeds)))
 					for _, _item := range speeds {
 						_data.WriteFloat32(_item)
@@ -1113,7 +1125,7 @@ func (p *TvInputSessionCallbackProxy) OnAvailableSpeeds(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnAvailableSpeeds, TransactionITvInputSessionCallbackOnAvailableSpeeds)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnAvailableSpeeds)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnAvailableSpeeds, _err)
 	}
@@ -1163,7 +1175,7 @@ func (p *TvInputSessionCallbackProxy) OnTuned(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnTuned, TransactionITvInputSessionCallbackOnTuned)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnTuned)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnTuned, _err)
 	}
@@ -1213,7 +1225,7 @@ func (p *TvInputSessionCallbackProxy) OnRecordingStopped(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnRecordingStopped, TransactionITvInputSessionCallbackOnRecordingStopped)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnRecordingStopped)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnRecordingStopped, _err)
 	}
@@ -1257,7 +1269,7 @@ func (p *TvInputSessionCallbackProxy) OnError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnError, TransactionITvInputSessionCallbackOnError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnError, _err)
 	}
@@ -1307,7 +1319,7 @@ func (p *TvInputSessionCallbackProxy) OnBroadcastInfoResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnBroadcastInfoResponse, TransactionITvInputSessionCallbackOnBroadcastInfoResponse)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnBroadcastInfoResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnBroadcastInfoResponse, _err)
 	}
@@ -1357,7 +1369,7 @@ func (p *TvInputSessionCallbackProxy) OnAdResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnAdResponse, TransactionITvInputSessionCallbackOnAdResponse)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnAdResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnAdResponse, _err)
 	}
@@ -1407,7 +1419,7 @@ func (p *TvInputSessionCallbackProxy) OnAdBufferConsumed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnAdBufferConsumed, TransactionITvInputSessionCallbackOnAdBufferConsumed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnAdBufferConsumed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnAdBufferConsumed, _err)
 	}
@@ -1466,7 +1478,7 @@ func (p *TvInputSessionCallbackProxy) OnTvMessage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnTvMessage, TransactionITvInputSessionCallbackOnTvMessage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnTvMessage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnTvMessage, _err)
 	}
@@ -1525,7 +1537,7 @@ func (p *TvInputSessionCallbackProxy) OnTvInputSessionData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnTvInputSessionData, TransactionITvInputSessionCallbackOnTvInputSessionData)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnTvInputSessionData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputSessionCallback, MethodITvInputSessionCallbackOnTvInputSessionData, _err)
 	}

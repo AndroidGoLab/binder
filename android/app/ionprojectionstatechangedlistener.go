@@ -59,7 +59,9 @@ func (p *OnProjectionStateChangedListenerProxy) OnProjectionStateChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(activeProjectionTypes)
-		{
+		if projectingPackages == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(projectingPackages)))
 			for _, _item := range projectingPackages {
 				_data.WriteString16(_item)
@@ -72,7 +74,9 @@ func (p *OnProjectionStateChangedListenerProxy) OnProjectionStateChanged(
 			case 0:
 				_data.WriteInt32(activeProjectionTypes)
 			case 1:
-				{
+				if projectingPackages == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(projectingPackages)))
 					for _, _item := range projectingPackages {
 						_data.WriteString16(_item)
@@ -82,7 +86,7 @@ func (p *OnProjectionStateChangedListenerProxy) OnProjectionStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnProjectionStateChangedListener, MethodIOnProjectionStateChangedListenerOnProjectionStateChanged, TransactionIOnProjectionStateChangedListenerOnProjectionStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnProjectionStateChangedListener, MethodIOnProjectionStateChangedListenerOnProjectionStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnProjectionStateChangedListener, MethodIOnProjectionStateChangedListenerOnProjectionStateChanged, _err)
 	}

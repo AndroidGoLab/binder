@@ -76,7 +76,7 @@ func (p *AccessibilityManagerClientProxy) SetState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityManagerClient, MethodIAccessibilityManagerClientSetState, TransactionIAccessibilityManagerClientSetState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityManagerClient, MethodIAccessibilityManagerClientSetState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityManagerClient, MethodIAccessibilityManagerClientSetState, _err)
 	}
@@ -120,7 +120,7 @@ func (p *AccessibilityManagerClientProxy) NotifyServicesStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityManagerClient, MethodIAccessibilityManagerClientNotifyServicesStateChanged, TransactionIAccessibilityManagerClientNotifyServicesStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityManagerClient, MethodIAccessibilityManagerClientNotifyServicesStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityManagerClient, MethodIAccessibilityManagerClientNotifyServicesStateChanged, _err)
 	}
@@ -164,7 +164,7 @@ func (p *AccessibilityManagerClientProxy) SetRelevantEventTypes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityManagerClient, MethodIAccessibilityManagerClientSetRelevantEventTypes, TransactionIAccessibilityManagerClientSetRelevantEventTypes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityManagerClient, MethodIAccessibilityManagerClientSetRelevantEventTypes)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityManagerClient, MethodIAccessibilityManagerClientSetRelevantEventTypes, _err)
 	}
@@ -213,7 +213,7 @@ func (p *AccessibilityManagerClientProxy) SetFocusAppearance(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityManagerClient, MethodIAccessibilityManagerClientSetFocusAppearance, TransactionIAccessibilityManagerClientSetFocusAppearance)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityManagerClient, MethodIAccessibilityManagerClientSetFocusAppearance)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityManagerClient, MethodIAccessibilityManagerClientSetFocusAppearance, _err)
 	}

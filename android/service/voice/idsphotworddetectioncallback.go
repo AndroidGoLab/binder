@@ -76,7 +76,7 @@ func (p *DspHotwordDetectionCallbackProxy) OnDetected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDspHotwordDetectionCallback, MethodIDspHotwordDetectionCallbackOnDetected, TransactionIDspHotwordDetectionCallbackOnDetected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDspHotwordDetectionCallback, MethodIDspHotwordDetectionCallbackOnDetected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDspHotwordDetectionCallback, MethodIDspHotwordDetectionCallbackOnDetected, _err)
 	}
@@ -126,7 +126,7 @@ func (p *DspHotwordDetectionCallbackProxy) OnRejected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDspHotwordDetectionCallback, MethodIDspHotwordDetectionCallbackOnRejected, TransactionIDspHotwordDetectionCallbackOnRejected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDspHotwordDetectionCallback, MethodIDspHotwordDetectionCallbackOnRejected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDspHotwordDetectionCallback, MethodIDspHotwordDetectionCallbackOnRejected, _err)
 	}

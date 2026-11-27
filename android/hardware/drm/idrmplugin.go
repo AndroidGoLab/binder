@@ -189,7 +189,7 @@ func (p *DrmPluginProxy) CloseSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginCloseSession, TransactionIDrmPluginCloseSession)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginCloseSession, TransactionIDrmPluginCloseSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginCloseSession, _err)
 	}
@@ -291,7 +291,7 @@ func (p *DrmPluginProxy) Decrypt(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginDecrypt, TransactionIDrmPluginDecrypt)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginDecrypt, TransactionIDrmPluginDecrypt)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginDecrypt, _err)
 	}
@@ -398,7 +398,7 @@ func (p *DrmPluginProxy) Encrypt(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginEncrypt, TransactionIDrmPluginEncrypt)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginEncrypt, TransactionIDrmPluginEncrypt)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginEncrypt, _err)
 	}
@@ -442,7 +442,7 @@ func (p *DrmPluginProxy) GetHdcpLevels(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetHdcpLevels, TransactionIDrmPluginGetHdcpLevels)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetHdcpLevels, TransactionIDrmPluginGetHdcpLevels)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginGetHdcpLevels, _err)
 	}
@@ -559,7 +559,7 @@ func (p *DrmPluginProxy) GetKeyRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetKeyRequest, TransactionIDrmPluginGetKeyRequest)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetKeyRequest, TransactionIDrmPluginGetKeyRequest)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginGetKeyRequest, _err)
 	}
@@ -608,7 +608,7 @@ func (p *DrmPluginProxy) GetLogMessages(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetLogMessages, TransactionIDrmPluginGetLogMessages)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetLogMessages, TransactionIDrmPluginGetLogMessages)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginGetLogMessages, _err)
 	}
@@ -670,7 +670,7 @@ func (p *DrmPluginProxy) GetMetrics(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetMetrics, TransactionIDrmPluginGetMetrics)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetMetrics, TransactionIDrmPluginGetMetrics)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginGetMetrics, _err)
 	}
@@ -732,7 +732,7 @@ func (p *DrmPluginProxy) GetNumberOfSessions(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetNumberOfSessions, TransactionIDrmPluginGetNumberOfSessions)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetNumberOfSessions, TransactionIDrmPluginGetNumberOfSessions)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginGetNumberOfSessions, _err)
 	}
@@ -781,7 +781,7 @@ func (p *DrmPluginProxy) GetOfflineLicenseKeySetIds(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetOfflineLicenseKeySetIds, TransactionIDrmPluginGetOfflineLicenseKeySetIds)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetOfflineLicenseKeySetIds, TransactionIDrmPluginGetOfflineLicenseKeySetIds)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginGetOfflineLicenseKeySetIds, _err)
 	}
@@ -865,7 +865,7 @@ func (p *DrmPluginProxy) GetOfflineLicenseState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetOfflineLicenseState, TransactionIDrmPluginGetOfflineLicenseState)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetOfflineLicenseState, TransactionIDrmPluginGetOfflineLicenseState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginGetOfflineLicenseState, _err)
 	}
@@ -926,7 +926,7 @@ func (p *DrmPluginProxy) GetPropertyByteArray(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetPropertyByteArray, TransactionIDrmPluginGetPropertyByteArray)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetPropertyByteArray, TransactionIDrmPluginGetPropertyByteArray)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginGetPropertyByteArray, _err)
 	}
@@ -986,7 +986,7 @@ func (p *DrmPluginProxy) GetPropertyString(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetPropertyString, TransactionIDrmPluginGetPropertyString)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetPropertyString, TransactionIDrmPluginGetPropertyString)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginGetPropertyString, _err)
 	}
@@ -1051,7 +1051,7 @@ func (p *DrmPluginProxy) GetProvisionRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetProvisionRequest, TransactionIDrmPluginGetProvisionRequest)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetProvisionRequest, TransactionIDrmPluginGetProvisionRequest)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginGetProvisionRequest, _err)
 	}
@@ -1122,7 +1122,7 @@ func (p *DrmPluginProxy) GetSecureStop(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetSecureStop, TransactionIDrmPluginGetSecureStop)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetSecureStop, TransactionIDrmPluginGetSecureStop)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginGetSecureStop, _err)
 	}
@@ -1171,7 +1171,7 @@ func (p *DrmPluginProxy) GetSecureStopIds(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetSecureStopIds, TransactionIDrmPluginGetSecureStopIds)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetSecureStopIds, TransactionIDrmPluginGetSecureStopIds)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginGetSecureStopIds, _err)
 	}
@@ -1233,7 +1233,7 @@ func (p *DrmPluginProxy) GetSecureStops(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetSecureStops, TransactionIDrmPluginGetSecureStops)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetSecureStops, TransactionIDrmPluginGetSecureStops)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginGetSecureStops, _err)
 	}
@@ -1319,7 +1319,7 @@ func (p *DrmPluginProxy) GetSecurityLevel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetSecurityLevel, TransactionIDrmPluginGetSecurityLevel)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetSecurityLevel, TransactionIDrmPluginGetSecurityLevel)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginGetSecurityLevel, _err)
 	}
@@ -1380,7 +1380,7 @@ func (p *DrmPluginProxy) OpenSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginOpenSession, TransactionIDrmPluginOpenSession)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginOpenSession, TransactionIDrmPluginOpenSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginOpenSession, _err)
 	}
@@ -1461,7 +1461,7 @@ func (p *DrmPluginProxy) ProvideKeyResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginProvideKeyResponse, TransactionIDrmPluginProvideKeyResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginProvideKeyResponse, TransactionIDrmPluginProvideKeyResponse)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginProvideKeyResponse, _err)
 	}
@@ -1534,7 +1534,7 @@ func (p *DrmPluginProxy) ProvideProvisionResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginProvideProvisionResponse, TransactionIDrmPluginProvideProvisionResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginProvideProvisionResponse, TransactionIDrmPluginProvideProvisionResponse)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginProvideProvisionResponse, _err)
 	}
@@ -1607,7 +1607,7 @@ func (p *DrmPluginProxy) QueryKeyStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginQueryKeyStatus, TransactionIDrmPluginQueryKeyStatus)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginQueryKeyStatus, TransactionIDrmPluginQueryKeyStatus)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginQueryKeyStatus, _err)
 	}
@@ -1669,7 +1669,7 @@ func (p *DrmPluginProxy) ReleaseAllSecureStops(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginReleaseAllSecureStops, TransactionIDrmPluginReleaseAllSecureStops)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginReleaseAllSecureStops, TransactionIDrmPluginReleaseAllSecureStops)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginReleaseAllSecureStops, _err)
 	}
@@ -1730,7 +1730,7 @@ func (p *DrmPluginProxy) ReleaseSecureStop(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginReleaseSecureStop, TransactionIDrmPluginReleaseSecureStop)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginReleaseSecureStop, TransactionIDrmPluginReleaseSecureStop)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginReleaseSecureStop, _err)
 	}
@@ -1791,7 +1791,7 @@ func (p *DrmPluginProxy) ReleaseSecureStops(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginReleaseSecureStops, TransactionIDrmPluginReleaseSecureStops)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginReleaseSecureStops, TransactionIDrmPluginReleaseSecureStops)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginReleaseSecureStops, _err)
 	}
@@ -1830,7 +1830,7 @@ func (p *DrmPluginProxy) RemoveAllSecureStops(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginRemoveAllSecureStops, TransactionIDrmPluginRemoveAllSecureStops)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginRemoveAllSecureStops, TransactionIDrmPluginRemoveAllSecureStops)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginRemoveAllSecureStops, _err)
 	}
@@ -1893,7 +1893,7 @@ func (p *DrmPluginProxy) RemoveKeys(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginRemoveKeys, TransactionIDrmPluginRemoveKeys)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginRemoveKeys, TransactionIDrmPluginRemoveKeys)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginRemoveKeys, _err)
 	}
@@ -1954,7 +1954,7 @@ func (p *DrmPluginProxy) RemoveOfflineLicense(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginRemoveOfflineLicense, TransactionIDrmPluginRemoveOfflineLicense)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginRemoveOfflineLicense, TransactionIDrmPluginRemoveOfflineLicense)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginRemoveOfflineLicense, _err)
 	}
@@ -2015,7 +2015,7 @@ func (p *DrmPluginProxy) RemoveSecureStop(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginRemoveSecureStop, TransactionIDrmPluginRemoveSecureStop)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginRemoveSecureStop, TransactionIDrmPluginRemoveSecureStop)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginRemoveSecureStop, _err)
 	}
@@ -2075,7 +2075,7 @@ func (p *DrmPluginProxy) RequiresSecureDecoder(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginRequiresSecureDecoder, TransactionIDrmPluginRequiresSecureDecoder)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginRequiresSecureDecoder, TransactionIDrmPluginRequiresSecureDecoder)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginRequiresSecureDecoder, _err)
 	}
@@ -2154,7 +2154,7 @@ func (p *DrmPluginProxy) RestoreKeys(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginRestoreKeys, TransactionIDrmPluginRestoreKeys)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginRestoreKeys, TransactionIDrmPluginRestoreKeys)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginRestoreKeys, _err)
 	}
@@ -2222,7 +2222,7 @@ func (p *DrmPluginProxy) SetCipherAlgorithm(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginSetCipherAlgorithm, TransactionIDrmPluginSetCipherAlgorithm)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginSetCipherAlgorithm, TransactionIDrmPluginSetCipherAlgorithm)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginSetCipherAlgorithm, _err)
 	}
@@ -2285,7 +2285,7 @@ func (p *DrmPluginProxy) SetListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginSetListener, TransactionIDrmPluginSetListener)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginSetListener, TransactionIDrmPluginSetListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginSetListener, _err)
 	}
@@ -2358,7 +2358,7 @@ func (p *DrmPluginProxy) SetMacAlgorithm(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginSetMacAlgorithm, TransactionIDrmPluginSetMacAlgorithm)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginSetMacAlgorithm, TransactionIDrmPluginSetMacAlgorithm)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginSetMacAlgorithm, _err)
 	}
@@ -2426,7 +2426,7 @@ func (p *DrmPluginProxy) SetPlaybackId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginSetPlaybackId, TransactionIDrmPluginSetPlaybackId)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginSetPlaybackId, TransactionIDrmPluginSetPlaybackId)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginSetPlaybackId, _err)
 	}
@@ -2494,7 +2494,7 @@ func (p *DrmPluginProxy) SetPropertyByteArray(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginSetPropertyByteArray, TransactionIDrmPluginSetPropertyByteArray)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginSetPropertyByteArray, TransactionIDrmPluginSetPropertyByteArray)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginSetPropertyByteArray, _err)
 	}
@@ -2554,7 +2554,7 @@ func (p *DrmPluginProxy) SetPropertyString(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginSetPropertyString, TransactionIDrmPluginSetPropertyString)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginSetPropertyString, TransactionIDrmPluginSetPropertyString)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginSetPropertyString, _err)
 	}
@@ -2643,7 +2643,7 @@ func (p *DrmPluginProxy) Sign(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginSign, TransactionIDrmPluginSign)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginSign, TransactionIDrmPluginSign)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginSign, _err)
 	}
@@ -2742,7 +2742,7 @@ func (p *DrmPluginProxy) SignRSA(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginSignRSA, TransactionIDrmPluginSignRSA)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginSignRSA, TransactionIDrmPluginSignRSA)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginSignRSA, _err)
 	}
@@ -2849,7 +2849,7 @@ func (p *DrmPluginProxy) Verify(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginVerify, TransactionIDrmPluginVerify)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginVerify, TransactionIDrmPluginVerify)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginVerify, _err)
 	}
@@ -2962,7 +2962,11 @@ func (s *DrmPluginStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionIDrmPluginEncrypt:
 		var _arg_sessionId []byte
@@ -3004,7 +3008,11 @@ func (s *DrmPluginStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionIDrmPluginGetHdcpLevels:
 		_result, _err := s.Impl.GetHdcpLevels(ctx)
@@ -3089,9 +3097,7 @@ func (s *DrmPluginStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -3109,9 +3115,7 @@ func (s *DrmPluginStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -3142,9 +3146,7 @@ func (s *DrmPluginStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -3188,7 +3190,11 @@ func (s *DrmPluginStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionIDrmPluginGetPropertyString:
 		_arg_propertyName, _err := _data.ReadString16()
@@ -3258,9 +3264,7 @@ func (s *DrmPluginStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -3278,9 +3282,7 @@ func (s *DrmPluginStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -3321,7 +3323,11 @@ func (s *DrmPluginStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionIDrmPluginProvideKeyResponse:
 		var _arg_scope []byte
@@ -3389,9 +3395,7 @@ func (s *DrmPluginStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -3731,7 +3735,11 @@ func (s *DrmPluginStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionIDrmPluginSignRSA:
 		var _arg_sessionId []byte
@@ -3769,7 +3777,11 @@ func (s *DrmPluginStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionIDrmPluginVerify:
 		var _arg_sessionId []byte

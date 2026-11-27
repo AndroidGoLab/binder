@@ -67,7 +67,7 @@ func (p *BackupCallbackProxy) OperationComplete(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupCallback, MethodIBackupCallbackOperationComplete, TransactionIBackupCallbackOperationComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupCallback, MethodIBackupCallbackOperationComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupCallback, MethodIBackupCallbackOperationComplete, _err)
 	}

@@ -54,7 +54,7 @@ func (p *InputContentUriTokenProxy) Take(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputContentUriToken)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputContentUriToken, MethodIInputContentUriTokenTake, TransactionIInputContentUriTokenTake)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputContentUriToken, MethodIInputContentUriTokenTake)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputContentUriToken, MethodIInputContentUriTokenTake, _err)
 	}
@@ -93,7 +93,7 @@ func (p *InputContentUriTokenProxy) Release(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputContentUriToken)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputContentUriToken, MethodIInputContentUriTokenRelease, TransactionIInputContentUriTokenRelease)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputContentUriToken, MethodIInputContentUriTokenRelease)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputContentUriToken, MethodIInputContentUriTokenRelease, _err)
 	}

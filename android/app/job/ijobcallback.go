@@ -105,7 +105,7 @@ func (p *JobCallbackProxy) AcknowledgeGetTransferredDownloadBytesMessage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIJobCallback, MethodIJobCallbackAcknowledgeGetTransferredDownloadBytesMessage, TransactionIJobCallbackAcknowledgeGetTransferredDownloadBytesMessage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobCallback, MethodIJobCallbackAcknowledgeGetTransferredDownloadBytesMessage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIJobCallback, MethodIJobCallbackAcknowledgeGetTransferredDownloadBytesMessage, _err)
 	}
@@ -170,7 +170,7 @@ func (p *JobCallbackProxy) AcknowledgeGetTransferredUploadBytesMessage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIJobCallback, MethodIJobCallbackAcknowledgeGetTransferredUploadBytesMessage, TransactionIJobCallbackAcknowledgeGetTransferredUploadBytesMessage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobCallback, MethodIJobCallbackAcknowledgeGetTransferredUploadBytesMessage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIJobCallback, MethodIJobCallbackAcknowledgeGetTransferredUploadBytesMessage, _err)
 	}
@@ -230,7 +230,7 @@ func (p *JobCallbackProxy) AcknowledgeStartMessage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIJobCallback, MethodIJobCallbackAcknowledgeStartMessage, TransactionIJobCallbackAcknowledgeStartMessage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobCallback, MethodIJobCallbackAcknowledgeStartMessage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIJobCallback, MethodIJobCallbackAcknowledgeStartMessage, _err)
 	}
@@ -290,7 +290,7 @@ func (p *JobCallbackProxy) AcknowledgeStopMessage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIJobCallback, MethodIJobCallbackAcknowledgeStopMessage, TransactionIJobCallbackAcknowledgeStopMessage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobCallback, MethodIJobCallbackAcknowledgeStopMessage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIJobCallback, MethodIJobCallbackAcknowledgeStopMessage, _err)
 	}
@@ -349,7 +349,7 @@ func (p *JobCallbackProxy) DequeueWork(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIJobCallback, MethodIJobCallbackDequeueWork, TransactionIJobCallbackDequeueWork)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobCallback, MethodIJobCallbackDequeueWork)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIJobCallback, MethodIJobCallbackDequeueWork, _err)
 	}
@@ -424,7 +424,7 @@ func (p *JobCallbackProxy) CompleteWork(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIJobCallback, MethodIJobCallbackCompleteWork, TransactionIJobCallbackCompleteWork)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobCallback, MethodIJobCallbackCompleteWork)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIJobCallback, MethodIJobCallbackCompleteWork, _err)
 	}
@@ -489,7 +489,7 @@ func (p *JobCallbackProxy) JobFinished(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIJobCallback, MethodIJobCallbackJobFinished, TransactionIJobCallbackJobFinished)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobCallback, MethodIJobCallbackJobFinished)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIJobCallback, MethodIJobCallbackJobFinished, _err)
 	}
@@ -569,7 +569,7 @@ func (p *JobCallbackProxy) UpdateEstimatedNetworkBytes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIJobCallback, MethodIJobCallbackUpdateEstimatedNetworkBytes, TransactionIJobCallbackUpdateEstimatedNetworkBytes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobCallback, MethodIJobCallbackUpdateEstimatedNetworkBytes)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIJobCallback, MethodIJobCallbackUpdateEstimatedNetworkBytes, _err)
 	}
@@ -654,7 +654,7 @@ func (p *JobCallbackProxy) UpdateTransferredNetworkBytes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIJobCallback, MethodIJobCallbackUpdateTransferredNetworkBytes, TransactionIJobCallbackUpdateTransferredNetworkBytes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobCallback, MethodIJobCallbackUpdateTransferredNetworkBytes)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIJobCallback, MethodIJobCallbackUpdateTransferredNetworkBytes, _err)
 	}
@@ -739,7 +739,7 @@ func (p *JobCallbackProxy) SetNotification(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIJobCallback, MethodIJobCallbackSetNotification, TransactionIJobCallbackSetNotification)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobCallback, MethodIJobCallbackSetNotification)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIJobCallback, MethodIJobCallbackSetNotification, _err)
 	}

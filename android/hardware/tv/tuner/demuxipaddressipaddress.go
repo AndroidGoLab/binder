@@ -52,9 +52,17 @@ func (u *DemuxIpAddressIpAddress) MarshalParcel(
 
 	switch u.Tag {
 	case DemuxIpAddressIpAddressTagV4:
-		p.WriteByteArray(u.V4)
+		if u.V4 == nil {
+			p.WriteInt32(0)
+		} else {
+			p.WriteByteArray(u.V4)
+		}
 	case DemuxIpAddressIpAddressTagV6:
-		p.WriteByteArray(u.V6)
+		if u.V6 == nil {
+			p.WriteInt32(0)
+		} else {
+			p.WriteByteArray(u.V6)
+		}
 	default:
 		return fmt.Errorf("unknown union tag %d for DemuxIpAddressIpAddress", u.Tag)
 	}

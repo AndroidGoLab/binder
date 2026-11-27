@@ -135,7 +135,7 @@ func (p *MagnificationConnectionProxy) EnableWindowMagnification(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMagnificationConnection, MethodIMagnificationConnectionEnableWindowMagnification, TransactionIMagnificationConnectionEnableWindowMagnification)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMagnificationConnection, MethodIMagnificationConnectionEnableWindowMagnification)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMagnificationConnection, MethodIMagnificationConnectionEnableWindowMagnification, _err)
 	}
@@ -184,7 +184,7 @@ func (p *MagnificationConnectionProxy) SetScaleForWindowMagnification(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMagnificationConnection, MethodIMagnificationConnectionSetScaleForWindowMagnification, TransactionIMagnificationConnectionSetScaleForWindowMagnification)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMagnificationConnection, MethodIMagnificationConnectionSetScaleForWindowMagnification)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMagnificationConnection, MethodIMagnificationConnectionSetScaleForWindowMagnification, _err)
 	}
@@ -241,7 +241,7 @@ func (p *MagnificationConnectionProxy) DisableWindowMagnification(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMagnificationConnection, MethodIMagnificationConnectionDisableWindowMagnification, TransactionIMagnificationConnectionDisableWindowMagnification)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMagnificationConnection, MethodIMagnificationConnectionDisableWindowMagnification)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMagnificationConnection, MethodIMagnificationConnectionDisableWindowMagnification, _err)
 	}
@@ -295,7 +295,7 @@ func (p *MagnificationConnectionProxy) MoveWindowMagnifier(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMagnificationConnection, MethodIMagnificationConnectionMoveWindowMagnifier, TransactionIMagnificationConnectionMoveWindowMagnifier)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMagnificationConnection, MethodIMagnificationConnectionMoveWindowMagnifier)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMagnificationConnection, MethodIMagnificationConnectionMoveWindowMagnifier, _err)
 	}
@@ -362,7 +362,7 @@ func (p *MagnificationConnectionProxy) MoveWindowMagnifierToPosition(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMagnificationConnection, MethodIMagnificationConnectionMoveWindowMagnifierToPosition, TransactionIMagnificationConnectionMoveWindowMagnifierToPosition)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMagnificationConnection, MethodIMagnificationConnectionMoveWindowMagnifierToPosition)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMagnificationConnection, MethodIMagnificationConnectionMoveWindowMagnifierToPosition, _err)
 	}
@@ -411,7 +411,7 @@ func (p *MagnificationConnectionProxy) ShowMagnificationButton(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMagnificationConnection, MethodIMagnificationConnectionShowMagnificationButton, TransactionIMagnificationConnectionShowMagnificationButton)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMagnificationConnection, MethodIMagnificationConnectionShowMagnificationButton)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMagnificationConnection, MethodIMagnificationConnectionShowMagnificationButton, _err)
 	}
@@ -455,7 +455,7 @@ func (p *MagnificationConnectionProxy) RemoveMagnificationButton(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMagnificationConnection, MethodIMagnificationConnectionRemoveMagnificationButton, TransactionIMagnificationConnectionRemoveMagnificationButton)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMagnificationConnection, MethodIMagnificationConnectionRemoveMagnificationButton)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMagnificationConnection, MethodIMagnificationConnectionRemoveMagnificationButton, _err)
 	}
@@ -499,7 +499,7 @@ func (p *MagnificationConnectionProxy) RemoveMagnificationSettingsPanel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMagnificationConnection, MethodIMagnificationConnectionRemoveMagnificationSettingsPanel, TransactionIMagnificationConnectionRemoveMagnificationSettingsPanel)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMagnificationConnection, MethodIMagnificationConnectionRemoveMagnificationSettingsPanel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMagnificationConnection, MethodIMagnificationConnectionRemoveMagnificationSettingsPanel, _err)
 	}
@@ -551,7 +551,7 @@ func (p *MagnificationConnectionProxy) SetConnectionCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMagnificationConnection, MethodIMagnificationConnectionSetConnectionCallback, TransactionIMagnificationConnectionSetConnectionCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMagnificationConnection, MethodIMagnificationConnectionSetConnectionCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMagnificationConnection, MethodIMagnificationConnectionSetConnectionCallback, _err)
 	}
@@ -605,7 +605,7 @@ func (p *MagnificationConnectionProxy) OnUserMagnificationScaleChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMagnificationConnection, MethodIMagnificationConnectionOnUserMagnificationScaleChanged, TransactionIMagnificationConnectionOnUserMagnificationScaleChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMagnificationConnection, MethodIMagnificationConnectionOnUserMagnificationScaleChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMagnificationConnection, MethodIMagnificationConnectionOnUserMagnificationScaleChanged, _err)
 	}
@@ -654,7 +654,7 @@ func (p *MagnificationConnectionProxy) OnFullscreenMagnificationActivationChange
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMagnificationConnection, MethodIMagnificationConnectionOnFullscreenMagnificationActivationChanged, TransactionIMagnificationConnectionOnFullscreenMagnificationActivationChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMagnificationConnection, MethodIMagnificationConnectionOnFullscreenMagnificationActivationChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMagnificationConnection, MethodIMagnificationConnectionOnFullscreenMagnificationActivationChanged, _err)
 	}

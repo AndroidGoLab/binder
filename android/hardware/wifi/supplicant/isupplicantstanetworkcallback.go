@@ -66,7 +66,7 @@ func (p *SupplicantStaNetworkCallbackProxy) OnNetworkEapIdentityRequest(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetworkCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetworkCallback, MethodISupplicantStaNetworkCallbackOnNetworkEapIdentityRequest, TransactionISupplicantStaNetworkCallbackOnNetworkEapIdentityRequest)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetworkCallback, MethodISupplicantStaNetworkCallbackOnNetworkEapIdentityRequest, TransactionISupplicantStaNetworkCallbackOnNetworkEapIdentityRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetworkCallback, MethodISupplicantStaNetworkCallbackOnNetworkEapIdentityRequest, _err)
 	}
@@ -116,7 +116,7 @@ func (p *SupplicantStaNetworkCallbackProxy) OnNetworkEapSimGsmAuthRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetworkCallback, MethodISupplicantStaNetworkCallbackOnNetworkEapSimGsmAuthRequest, TransactionISupplicantStaNetworkCallbackOnNetworkEapSimGsmAuthRequest)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetworkCallback, MethodISupplicantStaNetworkCallbackOnNetworkEapSimGsmAuthRequest, TransactionISupplicantStaNetworkCallbackOnNetworkEapSimGsmAuthRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetworkCallback, MethodISupplicantStaNetworkCallbackOnNetworkEapSimGsmAuthRequest, _err)
 	}
@@ -166,7 +166,7 @@ func (p *SupplicantStaNetworkCallbackProxy) OnNetworkEapSimUmtsAuthRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetworkCallback, MethodISupplicantStaNetworkCallbackOnNetworkEapSimUmtsAuthRequest, TransactionISupplicantStaNetworkCallbackOnNetworkEapSimUmtsAuthRequest)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetworkCallback, MethodISupplicantStaNetworkCallbackOnNetworkEapSimUmtsAuthRequest, TransactionISupplicantStaNetworkCallbackOnNetworkEapSimUmtsAuthRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetworkCallback, MethodISupplicantStaNetworkCallbackOnNetworkEapSimUmtsAuthRequest, _err)
 	}
@@ -210,7 +210,7 @@ func (p *SupplicantStaNetworkCallbackProxy) OnTransitionDisable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetworkCallback, MethodISupplicantStaNetworkCallbackOnTransitionDisable, TransactionISupplicantStaNetworkCallbackOnTransitionDisable)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetworkCallback, MethodISupplicantStaNetworkCallbackOnTransitionDisable, TransactionISupplicantStaNetworkCallbackOnTransitionDisable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetworkCallback, MethodISupplicantStaNetworkCallbackOnTransitionDisable, _err)
 	}
@@ -293,7 +293,7 @@ func (p *SupplicantStaNetworkCallbackProxy) OnServerCertificateAvailable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetworkCallback, MethodISupplicantStaNetworkCallbackOnServerCertificateAvailable, TransactionISupplicantStaNetworkCallbackOnServerCertificateAvailable)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetworkCallback, MethodISupplicantStaNetworkCallbackOnServerCertificateAvailable, TransactionISupplicantStaNetworkCallbackOnServerCertificateAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetworkCallback, MethodISupplicantStaNetworkCallbackOnServerCertificateAvailable, _err)
 	}
@@ -321,7 +321,7 @@ func (p *SupplicantStaNetworkCallbackProxy) OnPermanentIdReqDenied(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetworkCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantStaNetworkCallback, MethodISupplicantStaNetworkCallbackOnPermanentIdReqDenied, TransactionISupplicantStaNetworkCallbackOnPermanentIdReqDenied)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetworkCallback, MethodISupplicantStaNetworkCallbackOnPermanentIdReqDenied, TransactionISupplicantStaNetworkCallbackOnPermanentIdReqDenied)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetworkCallback, MethodISupplicantStaNetworkCallbackOnPermanentIdReqDenied, _err)
 	}

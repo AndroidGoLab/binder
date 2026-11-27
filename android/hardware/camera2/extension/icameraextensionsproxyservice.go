@@ -96,7 +96,7 @@ func (p *CameraExtensionsProxyServiceProxy) RegisterClient(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceRegisterClient, TransactionICameraExtensionsProxyServiceRegisterClient)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceRegisterClient)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceRegisterClient, _err)
 	}
@@ -169,7 +169,7 @@ func (p *CameraExtensionsProxyServiceProxy) UnregisterClient(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceUnregisterClient, TransactionICameraExtensionsProxyServiceUnregisterClient)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceUnregisterClient)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceUnregisterClient, _err)
 	}
@@ -213,7 +213,7 @@ func (p *CameraExtensionsProxyServiceProxy) AdvancedExtensionsSupported(
 	}()
 	_data.WriteInterfaceToken(DescriptorICameraExtensionsProxyService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceAdvancedExtensionsSupported, TransactionICameraExtensionsProxyServiceAdvancedExtensionsSupported)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceAdvancedExtensionsSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceAdvancedExtensionsSupported, _err)
 	}
@@ -281,7 +281,7 @@ func (p *CameraExtensionsProxyServiceProxy) InitializeSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceInitializeSession, TransactionICameraExtensionsProxyServiceInitializeSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceInitializeSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceInitializeSession, _err)
 	}
@@ -325,7 +325,7 @@ func (p *CameraExtensionsProxyServiceProxy) ReleaseSession(
 	}()
 	_data.WriteInterfaceToken(DescriptorICameraExtensionsProxyService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceReleaseSession, TransactionICameraExtensionsProxyServiceReleaseSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceReleaseSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceReleaseSession, _err)
 	}
@@ -384,7 +384,7 @@ func (p *CameraExtensionsProxyServiceProxy) InitializePreviewExtension(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceInitializePreviewExtension, TransactionICameraExtensionsProxyServiceInitializePreviewExtension)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceInitializePreviewExtension)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceInitializePreviewExtension, _err)
 	}
@@ -456,7 +456,7 @@ func (p *CameraExtensionsProxyServiceProxy) InitializeImageExtension(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceInitializeImageExtension, TransactionICameraExtensionsProxyServiceInitializeImageExtension)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceInitializeImageExtension)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceInitializeImageExtension, _err)
 	}
@@ -528,7 +528,7 @@ func (p *CameraExtensionsProxyServiceProxy) InitializeAdvancedExtension(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceInitializeAdvancedExtension, TransactionICameraExtensionsProxyServiceInitializeAdvancedExtension)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceInitializeAdvancedExtension)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceInitializeAdvancedExtension, _err)
 	}

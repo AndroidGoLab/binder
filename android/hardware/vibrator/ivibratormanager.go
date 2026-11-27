@@ -77,7 +77,7 @@ func (p *VibratorManagerProxy) GetCapabilities(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVibratorManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibratorManager, MethodIVibratorManagerGetCapabilities, TransactionIVibratorManagerGetCapabilities)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVibratorManager, MethodIVibratorManagerGetCapabilities, TransactionIVibratorManagerGetCapabilities)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVibratorManager, MethodIVibratorManagerGetCapabilities, _err)
 	}
@@ -121,7 +121,7 @@ func (p *VibratorManagerProxy) GetVibratorIds(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVibratorManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibratorManager, MethodIVibratorManagerGetVibratorIds, TransactionIVibratorManagerGetVibratorIds)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVibratorManager, MethodIVibratorManagerGetVibratorIds, TransactionIVibratorManagerGetVibratorIds)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVibratorManager, MethodIVibratorManagerGetVibratorIds, _err)
 	}
@@ -198,7 +198,7 @@ func (p *VibratorManagerProxy) GetVibrator(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibratorManager, MethodIVibratorManagerGetVibrator, TransactionIVibratorManagerGetVibrator)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVibratorManager, MethodIVibratorManagerGetVibrator, TransactionIVibratorManagerGetVibrator)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVibratorManager, MethodIVibratorManagerGetVibrator, _err)
 	}
@@ -276,7 +276,7 @@ func (p *VibratorManagerProxy) PrepareSynced(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibratorManager, MethodIVibratorManagerPrepareSynced, TransactionIVibratorManagerPrepareSynced)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVibratorManager, MethodIVibratorManagerPrepareSynced, TransactionIVibratorManagerPrepareSynced)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVibratorManager, MethodIVibratorManagerPrepareSynced, _err)
 	}
@@ -339,7 +339,7 @@ func (p *VibratorManagerProxy) TriggerSynced(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibratorManager, MethodIVibratorManagerTriggerSynced, TransactionIVibratorManagerTriggerSynced)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVibratorManager, MethodIVibratorManagerTriggerSynced, TransactionIVibratorManagerTriggerSynced)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVibratorManager, MethodIVibratorManagerTriggerSynced, _err)
 	}
@@ -383,7 +383,7 @@ func (p *VibratorManagerProxy) CancelSynced(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVibratorManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibratorManager, MethodIVibratorManagerCancelSynced, TransactionIVibratorManagerCancelSynced)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVibratorManager, MethodIVibratorManagerCancelSynced, TransactionIVibratorManagerCancelSynced)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVibratorManager, MethodIVibratorManagerCancelSynced, _err)
 	}
@@ -452,9 +452,7 @@ func (s *VibratorManagerStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(_item)

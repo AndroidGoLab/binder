@@ -57,9 +57,7 @@ func (s *Call) MarshalParcel(
 	p.WriteInt32(s.NumberPresentation)
 	p.WriteString16(s.Name)
 	p.WriteInt32(s.NamePresentation)
-	if s.UusInfo == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.UusInfo)))
 		for _, _item := range s.UusInfo {
 			p.WriteInt32(1)

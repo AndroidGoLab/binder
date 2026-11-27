@@ -23,9 +23,7 @@ func (s *ProgramSelector) MarshalParcel(
 	if _err := s.PrimaryId.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	if s.SecondaryIds == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.SecondaryIds)))
 		for _, _item := range s.SecondaryIds {
 			p.WriteInt32(1)

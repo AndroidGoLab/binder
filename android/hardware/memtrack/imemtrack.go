@@ -75,7 +75,7 @@ func (p *MemtrackProxy) GetMemory(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMemtrack, MethodIMemtrackGetMemory, TransactionIMemtrackGetMemory)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIMemtrack, MethodIMemtrackGetMemory, TransactionIMemtrackGetMemory)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMemtrack, MethodIMemtrackGetMemory, _err)
 	}
@@ -137,7 +137,7 @@ func (p *MemtrackProxy) GetGpuDeviceInfo(
 	}()
 	_data.WriteInterfaceToken(DescriptorIMemtrack)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMemtrack, MethodIMemtrackGetGpuDeviceInfo, TransactionIMemtrackGetGpuDeviceInfo)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIMemtrack, MethodIMemtrackGetGpuDeviceInfo, TransactionIMemtrackGetGpuDeviceInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMemtrack, MethodIMemtrackGetGpuDeviceInfo, _err)
 	}
@@ -228,9 +228,7 @@ func (s *MemtrackStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -248,9 +246,7 @@ func (s *MemtrackStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)

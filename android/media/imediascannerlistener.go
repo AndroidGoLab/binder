@@ -79,7 +79,7 @@ func (p *MediaScannerListenerProxy) ScanCompleted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaScannerListener, MethodIMediaScannerListenerScanCompleted, TransactionIMediaScannerListenerScanCompleted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaScannerListener, MethodIMediaScannerListenerScanCompleted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaScannerListener, MethodIMediaScannerListenerScanCompleted, _err)
 	}

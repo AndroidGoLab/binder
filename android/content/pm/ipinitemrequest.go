@@ -65,7 +65,7 @@ func (p *PinItemRequestProxy) IsValid(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPinItemRequest)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPinItemRequest, MethodIPinItemRequestIsValid, TransactionIPinItemRequestIsValid)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPinItemRequest, MethodIPinItemRequestIsValid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPinItemRequest, MethodIPinItemRequestIsValid, _err)
 	}
@@ -135,7 +135,7 @@ func (p *PinItemRequestProxy) Accept(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPinItemRequest, MethodIPinItemRequestAccept, TransactionIPinItemRequestAccept)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPinItemRequest, MethodIPinItemRequestAccept)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPinItemRequest, MethodIPinItemRequestAccept, _err)
 	}
@@ -184,7 +184,7 @@ func (p *PinItemRequestProxy) GetShortcutInfo(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPinItemRequest)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPinItemRequest, MethodIPinItemRequestGetShortcutInfo, TransactionIPinItemRequestGetShortcutInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPinItemRequest, MethodIPinItemRequestGetShortcutInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPinItemRequest, MethodIPinItemRequestGetShortcutInfo, _err)
 	}
@@ -233,7 +233,7 @@ func (p *PinItemRequestProxy) GetAppWidgetProviderInfo(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPinItemRequest)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPinItemRequest, MethodIPinItemRequestGetAppWidgetProviderInfo, TransactionIPinItemRequestGetAppWidgetProviderInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPinItemRequest, MethodIPinItemRequestGetAppWidgetProviderInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPinItemRequest, MethodIPinItemRequestGetAppWidgetProviderInfo, _err)
 	}
@@ -286,7 +286,7 @@ func (p *PinItemRequestProxy) GetExtras(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPinItemRequest)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPinItemRequest, MethodIPinItemRequestGetExtras, TransactionIPinItemRequestGetExtras)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPinItemRequest, MethodIPinItemRequestGetExtras)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPinItemRequest, MethodIPinItemRequestGetExtras, _err)
 	}

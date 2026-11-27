@@ -99,7 +99,7 @@ func (p *VoldListenerProxy) OnDiskCreated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoldListener, MethodIVoldListenerOnDiskCreated, TransactionIVoldListenerOnDiskCreated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoldListener, MethodIVoldListenerOnDiskCreated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoldListener, MethodIVoldListenerOnDiskCreated, _err)
 	}
@@ -143,7 +143,7 @@ func (p *VoldListenerProxy) OnDiskScanned(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoldListener, MethodIVoldListenerOnDiskScanned, TransactionIVoldListenerOnDiskScanned)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoldListener, MethodIVoldListenerOnDiskScanned)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoldListener, MethodIVoldListenerOnDiskScanned, _err)
 	}
@@ -202,7 +202,7 @@ func (p *VoldListenerProxy) OnDiskMetadataChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoldListener, MethodIVoldListenerOnDiskMetadataChanged, TransactionIVoldListenerOnDiskMetadataChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoldListener, MethodIVoldListenerOnDiskMetadataChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoldListener, MethodIVoldListenerOnDiskMetadataChanged, _err)
 	}
@@ -246,7 +246,7 @@ func (p *VoldListenerProxy) OnDiskDestroyed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoldListener, MethodIVoldListenerOnDiskDestroyed, TransactionIVoldListenerOnDiskDestroyed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoldListener, MethodIVoldListenerOnDiskDestroyed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoldListener, MethodIVoldListenerOnDiskDestroyed, _err)
 	}
@@ -310,7 +310,7 @@ func (p *VoldListenerProxy) OnVolumeCreated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoldListener, MethodIVoldListenerOnVolumeCreated, TransactionIVoldListenerOnVolumeCreated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoldListener, MethodIVoldListenerOnVolumeCreated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoldListener, MethodIVoldListenerOnVolumeCreated, _err)
 	}
@@ -364,7 +364,7 @@ func (p *VoldListenerProxy) OnVolumeStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoldListener, MethodIVoldListenerOnVolumeStateChanged, TransactionIVoldListenerOnVolumeStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoldListener, MethodIVoldListenerOnVolumeStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoldListener, MethodIVoldListenerOnVolumeStateChanged, _err)
 	}
@@ -423,7 +423,7 @@ func (p *VoldListenerProxy) OnVolumeMetadataChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoldListener, MethodIVoldListenerOnVolumeMetadataChanged, TransactionIVoldListenerOnVolumeMetadataChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoldListener, MethodIVoldListenerOnVolumeMetadataChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoldListener, MethodIVoldListenerOnVolumeMetadataChanged, _err)
 	}
@@ -472,7 +472,7 @@ func (p *VoldListenerProxy) OnVolumePathChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoldListener, MethodIVoldListenerOnVolumePathChanged, TransactionIVoldListenerOnVolumePathChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoldListener, MethodIVoldListenerOnVolumePathChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoldListener, MethodIVoldListenerOnVolumePathChanged, _err)
 	}
@@ -521,7 +521,7 @@ func (p *VoldListenerProxy) OnVolumeInternalPathChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoldListener, MethodIVoldListenerOnVolumeInternalPathChanged, TransactionIVoldListenerOnVolumeInternalPathChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoldListener, MethodIVoldListenerOnVolumeInternalPathChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoldListener, MethodIVoldListenerOnVolumeInternalPathChanged, _err)
 	}
@@ -565,7 +565,7 @@ func (p *VoldListenerProxy) OnVolumeDestroyed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoldListener, MethodIVoldListenerOnVolumeDestroyed, TransactionIVoldListenerOnVolumeDestroyed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoldListener, MethodIVoldListenerOnVolumeDestroyed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoldListener, MethodIVoldListenerOnVolumeDestroyed, _err)
 	}

@@ -115,7 +115,7 @@ func (p *TrustManagerProxy) ReportUnlockAttempt(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustManager, MethodITrustManagerReportUnlockAttempt, TransactionITrustManagerReportUnlockAttempt)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustManager, MethodITrustManagerReportUnlockAttempt)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustManager, MethodITrustManagerReportUnlockAttempt, _err)
 	}
@@ -175,7 +175,7 @@ func (p *TrustManagerProxy) ReportUserRequestedUnlock(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustManager, MethodITrustManagerReportUserRequestedUnlock, TransactionITrustManagerReportUserRequestedUnlock)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustManager, MethodITrustManagerReportUserRequestedUnlock)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustManager, MethodITrustManagerReportUserRequestedUnlock, _err)
 	}
@@ -230,7 +230,7 @@ func (p *TrustManagerProxy) ReportUserMayRequestUnlock(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustManager, MethodITrustManagerReportUserMayRequestUnlock, TransactionITrustManagerReportUserMayRequestUnlock)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustManager, MethodITrustManagerReportUserMayRequestUnlock)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustManager, MethodITrustManagerReportUserMayRequestUnlock, _err)
 	}
@@ -290,7 +290,7 @@ func (p *TrustManagerProxy) ReportUnlockLockout(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustManager, MethodITrustManagerReportUnlockLockout, TransactionITrustManagerReportUnlockLockout)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustManager, MethodITrustManagerReportUnlockLockout)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustManager, MethodITrustManagerReportUnlockLockout, _err)
 	}
@@ -345,7 +345,7 @@ func (p *TrustManagerProxy) ReportEnabledTrustAgentsChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustManager, MethodITrustManagerReportEnabledTrustAgentsChanged, TransactionITrustManagerReportEnabledTrustAgentsChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustManager, MethodITrustManagerReportEnabledTrustAgentsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustManager, MethodITrustManagerReportEnabledTrustAgentsChanged, _err)
 	}
@@ -408,7 +408,7 @@ func (p *TrustManagerProxy) RegisterTrustListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustManager, MethodITrustManagerRegisterTrustListener, TransactionITrustManagerRegisterTrustListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustManager, MethodITrustManagerRegisterTrustListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustManager, MethodITrustManagerRegisterTrustListener, _err)
 	}
@@ -476,7 +476,7 @@ func (p *TrustManagerProxy) UnregisterTrustListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustManager, MethodITrustManagerUnregisterTrustListener, TransactionITrustManagerUnregisterTrustListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustManager, MethodITrustManagerUnregisterTrustListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustManager, MethodITrustManagerUnregisterTrustListener, _err)
 	}
@@ -520,7 +520,7 @@ func (p *TrustManagerProxy) ReportKeyguardShowingChanged(
 	}()
 	_data.WriteInterfaceToken(DescriptorITrustManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustManager, MethodITrustManagerReportKeyguardShowingChanged, TransactionITrustManagerReportKeyguardShowingChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustManager, MethodITrustManagerReportKeyguardShowingChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustManager, MethodITrustManagerReportKeyguardShowingChanged, _err)
 	}
@@ -580,7 +580,7 @@ func (p *TrustManagerProxy) SetDeviceLockedForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustManager, MethodITrustManagerSetDeviceLockedForUser, TransactionITrustManagerSetDeviceLockedForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustManager, MethodITrustManagerSetDeviceLockedForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustManager, MethodITrustManagerSetDeviceLockedForUser, _err)
 	}
@@ -640,7 +640,7 @@ func (p *TrustManagerProxy) IsDeviceLocked(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustManager, MethodITrustManagerIsDeviceLocked, TransactionITrustManagerIsDeviceLocked)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustManager, MethodITrustManagerIsDeviceLocked)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITrustManager, MethodITrustManagerIsDeviceLocked, _err)
 	}
@@ -705,7 +705,7 @@ func (p *TrustManagerProxy) IsDeviceSecure(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustManager, MethodITrustManagerIsDeviceSecure, TransactionITrustManagerIsDeviceSecure)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustManager, MethodITrustManagerIsDeviceSecure)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITrustManager, MethodITrustManagerIsDeviceSecure, _err)
 	}
@@ -765,7 +765,7 @@ func (p *TrustManagerProxy) IsTrustUsuallyManaged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustManager, MethodITrustManagerIsTrustUsuallyManaged, TransactionITrustManagerIsTrustUsuallyManaged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustManager, MethodITrustManagerIsTrustUsuallyManaged)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITrustManager, MethodITrustManagerIsTrustUsuallyManaged, _err)
 	}
@@ -836,7 +836,7 @@ func (p *TrustManagerProxy) UnlockedByBiometricForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustManager, MethodITrustManagerUnlockedByBiometricForUser, TransactionITrustManagerUnlockedByBiometricForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustManager, MethodITrustManagerUnlockedByBiometricForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustManager, MethodITrustManagerUnlockedByBiometricForUser, _err)
 	}
@@ -902,7 +902,7 @@ func (p *TrustManagerProxy) ClearAllBiometricRecognized(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustManager, MethodITrustManagerClearAllBiometricRecognized, TransactionITrustManagerClearAllBiometricRecognized)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustManager, MethodITrustManagerClearAllBiometricRecognized)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustManager, MethodITrustManagerClearAllBiometricRecognized, _err)
 	}
@@ -957,7 +957,7 @@ func (p *TrustManagerProxy) IsActiveUnlockRunning(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustManager, MethodITrustManagerIsActiveUnlockRunning, TransactionITrustManagerIsActiveUnlockRunning)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustManager, MethodITrustManagerIsActiveUnlockRunning)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITrustManager, MethodITrustManagerIsActiveUnlockRunning, _err)
 	}

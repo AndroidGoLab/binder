@@ -51,7 +51,7 @@ func (p *UndoMediaTransferCallbackProxy) OnUndoTriggered(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUndoMediaTransferCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUndoMediaTransferCallback, MethodIUndoMediaTransferCallbackOnUndoTriggered, TransactionIUndoMediaTransferCallbackOnUndoTriggered)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUndoMediaTransferCallback, MethodIUndoMediaTransferCallbackOnUndoTriggered)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUndoMediaTransferCallback, MethodIUndoMediaTransferCallbackOnUndoTriggered, _err)
 	}

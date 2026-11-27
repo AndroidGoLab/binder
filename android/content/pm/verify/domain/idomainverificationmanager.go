@@ -76,7 +76,7 @@ func (p *DomainVerificationManagerProxy) QueryValidVerificationPackageNames(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDomainVerificationManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerQueryValidVerificationPackageNames, TransactionIDomainVerificationManagerQueryValidVerificationPackageNames)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerQueryValidVerificationPackageNames)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerQueryValidVerificationPackageNames, _err)
 	}
@@ -149,7 +149,7 @@ func (p *DomainVerificationManagerProxy) GetDomainVerificationInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerGetDomainVerificationInfo, TransactionIDomainVerificationManagerGetDomainVerificationInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerGetDomainVerificationInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerGetDomainVerificationInfo, _err)
 	}
@@ -219,7 +219,7 @@ func (p *DomainVerificationManagerProxy) GetDomainVerificationUserState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerGetDomainVerificationUserState, TransactionIDomainVerificationManagerGetDomainVerificationUserState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerGetDomainVerificationUserState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerGetDomainVerificationUserState, _err)
 	}
@@ -289,7 +289,7 @@ func (p *DomainVerificationManagerProxy) GetOwnersForDomain(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerGetOwnersForDomain, TransactionIDomainVerificationManagerGetOwnersForDomain)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerGetOwnersForDomain)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerGetOwnersForDomain, _err)
 	}
@@ -383,7 +383,7 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerSetDomainVerificationStatus, TransactionIDomainVerificationManagerSetDomainVerificationStatus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerSetDomainVerificationStatus)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerSetDomainVerificationStatus, _err)
 	}
@@ -453,7 +453,7 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationLinkHandlingAllowe
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerSetDomainVerificationLinkHandlingAllowed, TransactionIDomainVerificationManagerSetDomainVerificationLinkHandlingAllowed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerSetDomainVerificationLinkHandlingAllowed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerSetDomainVerificationLinkHandlingAllowed, _err)
 	}
@@ -529,7 +529,7 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationUserSelection(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerSetDomainVerificationUserSelection, TransactionIDomainVerificationManagerSetDomainVerificationUserSelection)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerSetDomainVerificationUserSelection)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerSetDomainVerificationUserSelection, _err)
 	}
@@ -604,7 +604,7 @@ func (p *DomainVerificationManagerProxy) SetUriRelativeFilterGroups(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerSetUriRelativeFilterGroups, TransactionIDomainVerificationManagerSetUriRelativeFilterGroups)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerSetUriRelativeFilterGroups)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerSetUriRelativeFilterGroups, _err)
 	}
@@ -660,7 +660,9 @@ func (p *DomainVerificationManagerProxy) GetUriRelativeFilterGroups(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
-		{
+		if domains == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(domains)))
 			for _, _item := range domains {
 				_data.WriteString16(_item)
@@ -673,7 +675,9 @@ func (p *DomainVerificationManagerProxy) GetUriRelativeFilterGroups(
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
-				{
+				if domains == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(domains)))
 					for _, _item := range domains {
 						_data.WriteString16(_item)
@@ -683,7 +687,7 @@ func (p *DomainVerificationManagerProxy) GetUriRelativeFilterGroups(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerGetUriRelativeFilterGroups, TransactionIDomainVerificationManagerGetUriRelativeFilterGroups)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerGetUriRelativeFilterGroups)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerGetUriRelativeFilterGroups, _err)
 	}

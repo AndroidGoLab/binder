@@ -60,7 +60,7 @@ func (p *BluetoothA2dpProxy) IsEnabled(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothA2dp)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothA2dp, MethodIBluetoothA2dpIsEnabled, TransactionIBluetoothA2dpIsEnabled)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothA2dp, MethodIBluetoothA2dpIsEnabled, TransactionIBluetoothA2dpIsEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothA2dp, MethodIBluetoothA2dpIsEnabled, _err)
 	}
@@ -120,7 +120,7 @@ func (p *BluetoothA2dpProxy) SetEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothA2dp, MethodIBluetoothA2dpSetEnabled, TransactionIBluetoothA2dpSetEnabled)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothA2dp, MethodIBluetoothA2dpSetEnabled, TransactionIBluetoothA2dpSetEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothA2dp, MethodIBluetoothA2dpSetEnabled, _err)
 	}
@@ -159,7 +159,7 @@ func (p *BluetoothA2dpProxy) SupportsOffloadReconfiguration(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothA2dp)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothA2dp, MethodIBluetoothA2dpSupportsOffloadReconfiguration, TransactionIBluetoothA2dpSupportsOffloadReconfiguration)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothA2dp, MethodIBluetoothA2dpSupportsOffloadReconfiguration, TransactionIBluetoothA2dpSupportsOffloadReconfiguration)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothA2dp, MethodIBluetoothA2dpSupportsOffloadReconfiguration, _err)
 	}
@@ -235,7 +235,7 @@ func (p *BluetoothA2dpProxy) ReconfigureOffload(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothA2dp, MethodIBluetoothA2dpReconfigureOffload, TransactionIBluetoothA2dpReconfigureOffload)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothA2dp, MethodIBluetoothA2dpReconfigureOffload, TransactionIBluetoothA2dpReconfigureOffload)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothA2dp, MethodIBluetoothA2dpReconfigureOffload, _err)
 	}

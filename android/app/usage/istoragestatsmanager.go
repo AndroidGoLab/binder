@@ -109,7 +109,7 @@ func (p *StorageStatsManagerProxy) IsQuotaSupported(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageStatsManager, MethodIStorageStatsManagerIsQuotaSupported, TransactionIStorageStatsManagerIsQuotaSupported)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerIsQuotaSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageStatsManager, MethodIStorageStatsManagerIsQuotaSupported, _err)
 	}
@@ -174,7 +174,7 @@ func (p *StorageStatsManagerProxy) IsReservedSupported(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageStatsManager, MethodIStorageStatsManagerIsReservedSupported, TransactionIStorageStatsManagerIsReservedSupported)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerIsReservedSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageStatsManager, MethodIStorageStatsManagerIsReservedSupported, _err)
 	}
@@ -239,7 +239,7 @@ func (p *StorageStatsManagerProxy) GetTotalBytes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageStatsManager, MethodIStorageStatsManagerGetTotalBytes, TransactionIStorageStatsManagerGetTotalBytes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerGetTotalBytes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageStatsManager, MethodIStorageStatsManagerGetTotalBytes, _err)
 	}
@@ -304,7 +304,7 @@ func (p *StorageStatsManagerProxy) GetFreeBytes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageStatsManager, MethodIStorageStatsManagerGetFreeBytes, TransactionIStorageStatsManagerGetFreeBytes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerGetFreeBytes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageStatsManager, MethodIStorageStatsManagerGetFreeBytes, _err)
 	}
@@ -369,7 +369,7 @@ func (p *StorageStatsManagerProxy) GetCacheBytes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageStatsManager, MethodIStorageStatsManagerGetCacheBytes, TransactionIStorageStatsManagerGetCacheBytes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerGetCacheBytes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageStatsManager, MethodIStorageStatsManagerGetCacheBytes, _err)
 	}
@@ -439,7 +439,7 @@ func (p *StorageStatsManagerProxy) GetCacheQuotaBytes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageStatsManager, MethodIStorageStatsManagerGetCacheQuotaBytes, TransactionIStorageStatsManagerGetCacheQuotaBytes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerGetCacheQuotaBytes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageStatsManager, MethodIStorageStatsManagerGetCacheQuotaBytes, _err)
 	}
@@ -513,7 +513,7 @@ func (p *StorageStatsManagerProxy) QueryStatsForPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryStatsForPackage, TransactionIStorageStatsManagerQueryStatsForPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryStatsForPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryStatsForPackage, _err)
 	}
@@ -588,7 +588,7 @@ func (p *StorageStatsManagerProxy) QueryStatsForUid(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryStatsForUid, TransactionIStorageStatsManagerQueryStatsForUid)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryStatsForUid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryStatsForUid, _err)
 	}
@@ -662,7 +662,7 @@ func (p *StorageStatsManagerProxy) QueryStatsForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryStatsForUser, TransactionIStorageStatsManagerQueryStatsForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryStatsForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryStatsForUser, _err)
 	}
@@ -736,7 +736,7 @@ func (p *StorageStatsManagerProxy) QueryExternalStatsForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryExternalStatsForUser, TransactionIStorageStatsManagerQueryExternalStatsForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryExternalStatsForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryExternalStatsForUser, _err)
 	}
@@ -815,7 +815,7 @@ func (p *StorageStatsManagerProxy) QueryCratesForPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryCratesForPackage, TransactionIStorageStatsManagerQueryCratesForPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryCratesForPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryCratesForPackage, _err)
 	}
@@ -890,7 +890,7 @@ func (p *StorageStatsManagerProxy) QueryCratesForUid(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryCratesForUid, TransactionIStorageStatsManagerQueryCratesForUid)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryCratesForUid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryCratesForUid, _err)
 	}
@@ -964,7 +964,7 @@ func (p *StorageStatsManagerProxy) QueryCratesForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryCratesForUser, TransactionIStorageStatsManagerQueryCratesForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryCratesForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryCratesForUser, _err)
 	}

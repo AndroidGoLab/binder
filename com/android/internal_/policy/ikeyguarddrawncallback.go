@@ -51,7 +51,7 @@ func (p *KeyguardDrawnCallbackProxy) OnDrawn(
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardDrawnCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardDrawnCallback, MethodIKeyguardDrawnCallbackOnDrawn, TransactionIKeyguardDrawnCallbackOnDrawn)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardDrawnCallback, MethodIKeyguardDrawnCallbackOnDrawn)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardDrawnCallback, MethodIKeyguardDrawnCallbackOnDrawn, _err)
 	}

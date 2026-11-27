@@ -67,7 +67,7 @@ func (p *WakeLockCallbackProxy) OnStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWakeLockCallback, MethodIWakeLockCallbackOnStateChanged, TransactionIWakeLockCallbackOnStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWakeLockCallback, MethodIWakeLockCallbackOnStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWakeLockCallback, MethodIWakeLockCallbackOnStateChanged, _err)
 	}

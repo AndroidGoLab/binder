@@ -99,36 +99,28 @@ func (u *RadioAccessSpecifierBands) MarshalParcel(
 	case RadioAccessSpecifierBandsTagNoinit:
 		p.WriteBool(u.Noinit)
 	case RadioAccessSpecifierBandsTagGeranBands:
-		if u.GeranBands == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.GeranBands)))
 			for _, _item := range u.GeranBands {
 				p.WriteInt32(int32(_item))
 			}
 		}
 	case RadioAccessSpecifierBandsTagUtranBands:
-		if u.UtranBands == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.UtranBands)))
 			for _, _item := range u.UtranBands {
 				p.WriteInt32(int32(_item))
 			}
 		}
 	case RadioAccessSpecifierBandsTagEutranBands:
-		if u.EutranBands == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.EutranBands)))
 			for _, _item := range u.EutranBands {
 				p.WriteInt32(int32(_item))
 			}
 		}
 	case RadioAccessSpecifierBandsTagNgranBands:
-		if u.NgranBands == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.NgranBands)))
 			for _, _item := range u.NgranBands {
 				p.WriteInt32(int32(_item))

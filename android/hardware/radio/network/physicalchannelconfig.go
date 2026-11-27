@@ -33,9 +33,7 @@ func (s *PhysicalChannelConfig) MarshalParcel(
 	p.WriteInt32(s.UplinkChannelNumber)
 	p.WriteInt32(s.CellBandwidthDownlinkKhz)
 	p.WriteInt32(s.CellBandwidthUplinkKhz)
-	if s.ContextIds == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.ContextIds)))
 		for _, _item := range s.ContextIds {
 			p.WriteInt32(_item)

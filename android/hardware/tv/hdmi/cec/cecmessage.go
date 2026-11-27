@@ -26,7 +26,11 @@ func (s *CecMessage) MarshalParcel(
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WritePaddedByte(byte(s.Initiator))
 	p.WritePaddedByte(byte(s.Destination))
-	p.WriteByteArray(s.Body)
+	if s.Body == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Body)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

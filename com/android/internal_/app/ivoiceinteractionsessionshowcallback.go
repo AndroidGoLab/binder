@@ -54,7 +54,7 @@ func (p *VoiceInteractionSessionShowCallbackProxy) OnFailed(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionSessionShowCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractionSessionShowCallback, MethodIVoiceInteractionSessionShowCallbackOnFailed, TransactionIVoiceInteractionSessionShowCallbackOnFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionSessionShowCallback, MethodIVoiceInteractionSessionShowCallbackOnFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionSessionShowCallback, MethodIVoiceInteractionSessionShowCallbackOnFailed, _err)
 	}
@@ -82,7 +82,7 @@ func (p *VoiceInteractionSessionShowCallbackProxy) OnShown(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionSessionShowCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractionSessionShowCallback, MethodIVoiceInteractionSessionShowCallbackOnShown, TransactionIVoiceInteractionSessionShowCallbackOnShown)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionSessionShowCallback, MethodIVoiceInteractionSessionShowCallbackOnShown)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionSessionShowCallback, MethodIVoiceInteractionSessionShowCallbackOnShown, _err)
 	}

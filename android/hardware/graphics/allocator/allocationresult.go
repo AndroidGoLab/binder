@@ -21,9 +21,7 @@ func (s *AllocationResult) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.Stride)
-	if s.Buffers == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Buffers)))
 		for _, _item := range s.Buffers {
 			p.WriteInt32(1)

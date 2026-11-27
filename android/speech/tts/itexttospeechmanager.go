@@ -80,7 +80,7 @@ func (p *TextToSpeechManagerProxy) CreateSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextToSpeechManager, MethodITextToSpeechManagerCreateSession, TransactionITextToSpeechManagerCreateSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechManager, MethodITextToSpeechManagerCreateSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechManager, MethodITextToSpeechManagerCreateSession, _err)
 	}

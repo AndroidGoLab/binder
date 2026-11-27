@@ -23,9 +23,7 @@ func (s *UserIdentificationResponse) MarshalParcel(
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.RequestId)
 	p.WriteInt32(s.NumberAssociation)
-	if s.Associations == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Associations)))
 		for _, _item := range s.Associations {
 			p.WriteInt32(1)

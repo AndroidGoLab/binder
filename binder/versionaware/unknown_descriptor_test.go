@@ -28,14 +28,14 @@ func TestResolveCodeUnknownDescriptor(t *testing.T) {
 	require.NotErrorIs(t, err, binder.ErrUnknownDescriptor)
 
 	remote := binder.NewProxyBinder(tr, binder.CallerIdentity{}, 1)
-	code, err := binder.ResolveCode(ctx, remote, "android.hardware.power.stats.IPowerStats", "getEnergyMeterInfo", binder.FirstCallTransaction+4)
+	code, err := binder.ResolveCodeOrCompiled(ctx, remote, "android.hardware.power.stats.IPowerStats", "getEnergyMeterInfo", binder.FirstCallTransaction+4)
 	require.NoError(t, err)
 	require.Equal(t, binder.FirstCallTransaction+4, code)
 
-	code, err = binder.ResolveCode(ctx, remote, "android.app.IFoo", "doThing", binder.FirstCallTransaction+9)
+	code, err = binder.ResolveCodeOrCompiled(ctx, remote, "android.app.IFoo", "doThing", binder.FirstCallTransaction+9)
 	require.NoError(t, err)
 	require.Equal(t, binder.FirstCallTransaction+3, code)
 
-	_, err = binder.ResolveCode(ctx, remote, "android.app.IFoo", "missing", binder.FirstCallTransaction+9)
+	_, err = binder.ResolveCodeOrCompiled(ctx, remote, "android.app.IFoo", "missing", binder.FirstCallTransaction+9)
 	require.Error(t, err)
 }

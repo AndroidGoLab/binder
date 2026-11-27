@@ -137,7 +137,7 @@ func (p *SessionProxy) SendEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISession, MethodISessionSendEvent, TransactionISessionSendEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISession, MethodISessionSendEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISession, MethodISessionSendEvent, _err)
 	}
@@ -185,7 +185,7 @@ func (p *SessionProxy) GetController(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISession, MethodISessionGetController, TransactionISessionGetController)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISession, MethodISessionGetController)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISession, MethodISessionGetController, _err)
 	}
@@ -253,7 +253,7 @@ func (p *SessionProxy) SetFlags(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISession, MethodISessionSetFlags, TransactionISessionSetFlags)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISession, MethodISessionSetFlags)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISession, MethodISessionSetFlags, _err)
 	}
@@ -308,7 +308,7 @@ func (p *SessionProxy) SetActive(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISession, MethodISessionSetActive, TransactionISessionSetActive)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISession, MethodISessionSetActive)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISession, MethodISessionSetActive, _err)
 	}
@@ -373,7 +373,7 @@ func (p *SessionProxy) SetMediaButtonReceiver(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISession, MethodISessionSetMediaButtonReceiver, TransactionISessionSetMediaButtonReceiver)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISession, MethodISessionSetMediaButtonReceiver)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISession, MethodISessionSetMediaButtonReceiver, _err)
 	}
@@ -439,7 +439,7 @@ func (p *SessionProxy) SetMediaButtonBroadcastReceiver(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISession, MethodISessionSetMediaButtonBroadcastReceiver, TransactionISessionSetMediaButtonBroadcastReceiver)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISession, MethodISessionSetMediaButtonBroadcastReceiver)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISession, MethodISessionSetMediaButtonBroadcastReceiver, _err)
 	}
@@ -504,7 +504,7 @@ func (p *SessionProxy) SetLaunchPendingIntent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISession, MethodISessionSetLaunchPendingIntent, TransactionISessionSetLaunchPendingIntent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISession, MethodISessionSetLaunchPendingIntent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISession, MethodISessionSetLaunchPendingIntent, _err)
 	}
@@ -548,7 +548,7 @@ func (p *SessionProxy) DestroySession(
 	}()
 	_data.WriteInterfaceToken(DescriptorISession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISession, MethodISessionDestroySession, TransactionISessionDestroySession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISession, MethodISessionDestroySession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISession, MethodISessionDestroySession, _err)
 	}
@@ -619,7 +619,7 @@ func (p *SessionProxy) SetMetadata(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISession, MethodISessionSetMetadata, TransactionISessionSetMetadata)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISession, MethodISessionSetMetadata)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISession, MethodISessionSetMetadata, _err)
 	}
@@ -684,7 +684,7 @@ func (p *SessionProxy) SetPlaybackState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISession, MethodISessionSetPlaybackState, TransactionISessionSetPlaybackState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISession, MethodISessionSetPlaybackState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISession, MethodISessionSetPlaybackState, _err)
 	}
@@ -728,7 +728,7 @@ func (p *SessionProxy) ResetQueue(
 	}()
 	_data.WriteInterfaceToken(DescriptorISession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISession, MethodISessionResetQueue, TransactionISessionResetQueue)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISession, MethodISessionResetQueue)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISession, MethodISessionResetQueue, _err)
 	}
@@ -771,7 +771,7 @@ func (p *SessionProxy) GetBinderForSetQueue(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISession, MethodISessionGetBinderForSetQueue, TransactionISessionGetBinderForSetQueue)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISession, MethodISessionGetBinderForSetQueue)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISession, MethodISessionGetBinderForSetQueue, _err)
 	}
@@ -841,7 +841,7 @@ func (p *SessionProxy) SetQueueTitle(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISession, MethodISessionSetQueueTitle, TransactionISessionSetQueueTitle)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISession, MethodISessionSetQueueTitle)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISession, MethodISessionSetQueueTitle, _err)
 	}
@@ -911,7 +911,7 @@ func (p *SessionProxy) SetExtras(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISession, MethodISessionSetExtras, TransactionISessionSetExtras)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISession, MethodISessionSetExtras)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISession, MethodISessionSetExtras, _err)
 	}
@@ -971,7 +971,7 @@ func (p *SessionProxy) SetRatingType(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISession, MethodISessionSetRatingType, TransactionISessionSetRatingType)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISession, MethodISessionSetRatingType)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISession, MethodISessionSetRatingType, _err)
 	}
@@ -1032,7 +1032,7 @@ func (p *SessionProxy) SetPlaybackToLocal(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISession, MethodISessionSetPlaybackToLocal, TransactionISessionSetPlaybackToLocal)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISession, MethodISessionSetPlaybackToLocal)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISession, MethodISessionSetPlaybackToLocal, _err)
 	}
@@ -1097,7 +1097,7 @@ func (p *SessionProxy) SetPlaybackToRemote(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISession, MethodISessionSetPlaybackToRemote, TransactionISessionSetPlaybackToRemote)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISession, MethodISessionSetPlaybackToRemote)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISession, MethodISessionSetPlaybackToRemote, _err)
 	}
@@ -1152,7 +1152,7 @@ func (p *SessionProxy) SetCurrentVolume(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISession, MethodISessionSetCurrentVolume, TransactionISessionSetCurrentVolume)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISession, MethodISessionSetCurrentVolume)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISession, MethodISessionSetCurrentVolume, _err)
 	}

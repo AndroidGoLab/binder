@@ -69,8 +69,24 @@ func (p *ProcessStatsProxy) GetCurrentStats(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIProcessStats)
+	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIProcessStats, MethodIProcessStatsGetCurrentStats)
+	_compiledDescs := []string{
+		"Ljava/util/List;",
+	}
+	_sent0 := true
+	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	} else {
+		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent0 = false
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 0:
+				_sent0 = true
+			}
+		}
+	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProcessStats, MethodIProcessStatsGetCurrentStats, TransactionIProcessStatsGetCurrentStats)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProcessStats, MethodIProcessStatsGetCurrentStats)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIProcessStats, MethodIProcessStatsGetCurrentStats, _err)
 	}
@@ -99,19 +115,21 @@ func (p *ProcessStatsProxy) GetCurrentStats(
 	if _err != nil {
 		return _result, _err
 	}
-	_outCount0, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _outCount0 > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _outCount0)
-	}
-	if _outCount0 >= 0 {
-		(*historic) = make([]int32, _outCount0)
-		for _i := int32(0); _i < _outCount0; _i++ {
-			(*historic)[_i], _err = _reply.ReadParcelFileDescriptor()
-			if _err != nil {
-				return _result, _err
+	if _sent0 {
+		_outCount0, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _result, _err
+		}
+		if _outCount0 > 1000000 {
+			return _result, fmt.Errorf("array count too large: %d", _outCount0)
+		}
+		if _outCount0 >= 0 {
+			(*historic) = make([]int32, _outCount0)
+			for _i := int32(0); _i < _outCount0; _i++ {
+				(*historic)[_i], _err = _reply.ReadParcelFileDescriptor()
+				if _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -146,7 +164,7 @@ func (p *ProcessStatsProxy) GetStatsOverTime(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProcessStats, MethodIProcessStatsGetStatsOverTime, TransactionIProcessStatsGetStatsOverTime)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProcessStats, MethodIProcessStatsGetStatsOverTime)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIProcessStats, MethodIProcessStatsGetStatsOverTime, _err)
 	}
@@ -190,7 +208,7 @@ func (p *ProcessStatsProxy) GetCurrentMemoryState(
 	}()
 	_data.WriteInterfaceToken(DescriptorIProcessStats)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProcessStats, MethodIProcessStatsGetCurrentMemoryState, TransactionIProcessStatsGetCurrentMemoryState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProcessStats, MethodIProcessStatsGetCurrentMemoryState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIProcessStats, MethodIProcessStatsGetCurrentMemoryState, _err)
 	}
@@ -245,13 +263,16 @@ func (p *ProcessStatsProxy) GetCommittedStats(
 		"J",
 		"I",
 		"Z",
+		"Ljava/util/List;",
 	}
+	_sent3 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(highWaterMarkMs)
 		_data.WriteInt32(section)
 		_data.WriteBool(doAggregate)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent3 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
@@ -260,11 +281,13 @@ func (p *ProcessStatsProxy) GetCommittedStats(
 				_data.WriteInt32(section)
 			case 2:
 				_data.WriteBool(doAggregate)
+			case 3:
+				_sent3 = true
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProcessStats, MethodIProcessStatsGetCommittedStats, TransactionIProcessStatsGetCommittedStats)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProcessStats, MethodIProcessStatsGetCommittedStats)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIProcessStats, MethodIProcessStatsGetCommittedStats, _err)
 	}
@@ -293,19 +316,21 @@ func (p *ProcessStatsProxy) GetCommittedStats(
 	if _err != nil {
 		return _result, _err
 	}
-	_outCount0, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _outCount0 > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _outCount0)
-	}
-	if _outCount0 >= 0 {
-		(*committedStats) = make([]int32, _outCount0)
-		for _i := int32(0); _i < _outCount0; _i++ {
-			(*committedStats)[_i], _err = _reply.ReadParcelFileDescriptor()
-			if _err != nil {
-				return _result, _err
+	if _sent3 {
+		_outCount0, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _result, _err
+		}
+		if _outCount0 > 1000000 {
+			return _result, fmt.Errorf("array count too large: %d", _outCount0)
+		}
+		if _outCount0 >= 0 {
+			(*committedStats) = make([]int32, _outCount0)
+			for _i := int32(0); _i < _outCount0; _i++ {
+				(*committedStats)[_i], _err = _reply.ReadParcelFileDescriptor()
+				if _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -339,13 +364,19 @@ func (p *ProcessStatsProxy) GetCommittedStatsMerged(
 		"J",
 		"I",
 		"Z",
+		"Ljava/util/List;",
+		"Lcom/android/internal/app/procstats/ProcessStats;",
 	}
+	_sent3 := true
+	_sent4 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(highWaterMarkMs)
 		_data.WriteInt32(section)
 		_data.WriteBool(doAggregate)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent3 = false
+		_sent4 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
@@ -354,11 +385,15 @@ func (p *ProcessStatsProxy) GetCommittedStatsMerged(
 				_data.WriteInt32(section)
 			case 2:
 				_data.WriteBool(doAggregate)
+			case 3:
+				_sent3 = true
+			case 4:
+				_sent4 = true
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProcessStats, MethodIProcessStatsGetCommittedStatsMerged, TransactionIProcessStatsGetCommittedStatsMerged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProcessStats, MethodIProcessStatsGetCommittedStatsMerged)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIProcessStats, MethodIProcessStatsGetCommittedStatsMerged, _err)
 	}
@@ -387,30 +422,34 @@ func (p *ProcessStatsProxy) GetCommittedStatsMerged(
 	if _err != nil {
 		return _result, _err
 	}
-	_outCount0, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _outCount0 > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _outCount0)
-	}
-	if _outCount0 >= 0 {
-		(*committedStats) = make([]int32, _outCount0)
-		for _i := int32(0); _i < _outCount0; _i++ {
-			(*committedStats)[_i], _err = _reply.ReadParcelFileDescriptor()
-			if _err != nil {
-				return _result, _err
-			}
-		}
-	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
+	if _sent3 {
+		_outCount0, _err := _reply.ReadInt32()
 		if _err != nil {
 			return _result, _err
 		}
-		if _nullInd != 0 {
-			if _err = (*mergedStats).UnmarshalParcel(_reply); _err != nil {
+		if _outCount0 > 1000000 {
+			return _result, fmt.Errorf("array count too large: %d", _outCount0)
+		}
+		if _outCount0 >= 0 {
+			(*committedStats) = make([]int32, _outCount0)
+			for _i := int32(0); _i < _outCount0; _i++ {
+				(*committedStats)[_i], _err = _reply.ReadParcelFileDescriptor()
+				if _err != nil {
+					return _result, _err
+				}
+			}
+		}
+	}
+	if _sent4 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*mergedStats).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -429,7 +468,7 @@ func (p *ProcessStatsProxy) GetMinAssociationDumpDuration(
 	}()
 	_data.WriteInterfaceToken(DescriptorIProcessStats)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProcessStats, MethodIProcessStatsGetMinAssociationDumpDuration, TransactionIProcessStatsGetMinAssociationDumpDuration)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProcessStats, MethodIProcessStatsGetMinAssociationDumpDuration)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIProcessStats, MethodIProcessStatsGetMinAssociationDumpDuration, _err)
 	}

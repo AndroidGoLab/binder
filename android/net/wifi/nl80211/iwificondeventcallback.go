@@ -67,7 +67,7 @@ func (p *WificondEventCallbackProxy) OnRegDomainChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWificondEventCallback, MethodIWificondEventCallbackOnRegDomainChanged, TransactionIWificondEventCallbackOnRegDomainChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWificondEventCallback, MethodIWificondEventCallbackOnRegDomainChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWificondEventCallback, MethodIWificondEventCallbackOnRegDomainChanged, _err)
 	}

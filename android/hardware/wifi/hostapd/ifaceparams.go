@@ -27,9 +27,7 @@ func (s *IfaceParams) MarshalParcel(
 	if _err := s.HwModeParams.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	if s.ChannelParams == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.ChannelParams)))
 		for _, _item := range s.ChannelParams {
 			p.WriteInt32(1)

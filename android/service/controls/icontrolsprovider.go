@@ -85,7 +85,7 @@ func (p *ControlsProviderProxy) Load(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIControlsProvider, MethodIControlsProviderLoad, TransactionIControlsProviderLoad)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIControlsProvider, MethodIControlsProviderLoad)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIControlsProvider, MethodIControlsProviderLoad, _err)
 	}
@@ -137,7 +137,7 @@ func (p *ControlsProviderProxy) LoadSuggested(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIControlsProvider, MethodIControlsProviderLoadSuggested, TransactionIControlsProviderLoadSuggested)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIControlsProvider, MethodIControlsProviderLoadSuggested)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIControlsProvider, MethodIControlsProviderLoadSuggested, _err)
 	}
@@ -176,7 +176,9 @@ func (p *ControlsProviderProxy) Subscribe(
 		"Landroid/service/controls/IControlsSubscriber;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if controlIds == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(controlIds)))
 			for _, _item := range controlIds {
 				_data.WriteString16(_item)
@@ -190,7 +192,9 @@ func (p *ControlsProviderProxy) Subscribe(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if controlIds == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(controlIds)))
 					for _, _item := range controlIds {
 						_data.WriteString16(_item)
@@ -204,7 +208,7 @@ func (p *ControlsProviderProxy) Subscribe(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIControlsProvider, MethodIControlsProviderSubscribe, TransactionIControlsProviderSubscribe)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIControlsProvider, MethodIControlsProviderSubscribe)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIControlsProvider, MethodIControlsProviderSubscribe, _err)
 	}
@@ -272,7 +276,7 @@ func (p *ControlsProviderProxy) Action(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIControlsProvider, MethodIControlsProviderAction, TransactionIControlsProviderAction)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIControlsProvider, MethodIControlsProviderAction)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIControlsProvider, MethodIControlsProviderAction, _err)
 	}

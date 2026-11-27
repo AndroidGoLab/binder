@@ -85,7 +85,7 @@ func (p *VolumeControllerProxy) DisplaySafeVolumeWarning(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVolumeController, MethodIVolumeControllerDisplaySafeVolumeWarning, TransactionIVolumeControllerDisplaySafeVolumeWarning)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVolumeController, MethodIVolumeControllerDisplaySafeVolumeWarning)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVolumeController, MethodIVolumeControllerDisplaySafeVolumeWarning, _err)
 	}
@@ -134,7 +134,7 @@ func (p *VolumeControllerProxy) VolumeChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVolumeController, MethodIVolumeControllerVolumeChanged, TransactionIVolumeControllerVolumeChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVolumeController, MethodIVolumeControllerVolumeChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVolumeController, MethodIVolumeControllerVolumeChanged, _err)
 	}
@@ -178,7 +178,7 @@ func (p *VolumeControllerProxy) MasterMuteChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVolumeController, MethodIVolumeControllerMasterMuteChanged, TransactionIVolumeControllerMasterMuteChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVolumeController, MethodIVolumeControllerMasterMuteChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVolumeController, MethodIVolumeControllerMasterMuteChanged, _err)
 	}
@@ -222,7 +222,7 @@ func (p *VolumeControllerProxy) SetLayoutDirection(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVolumeController, MethodIVolumeControllerSetLayoutDirection, TransactionIVolumeControllerSetLayoutDirection)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVolumeController, MethodIVolumeControllerSetLayoutDirection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVolumeController, MethodIVolumeControllerSetLayoutDirection, _err)
 	}
@@ -250,7 +250,7 @@ func (p *VolumeControllerProxy) Dismiss(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVolumeController)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVolumeController, MethodIVolumeControllerDismiss, TransactionIVolumeControllerDismiss)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVolumeController, MethodIVolumeControllerDismiss)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVolumeController, MethodIVolumeControllerDismiss, _err)
 	}
@@ -294,7 +294,7 @@ func (p *VolumeControllerProxy) SetA11yMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVolumeController, MethodIVolumeControllerSetA11yMode, TransactionIVolumeControllerSetA11yMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVolumeController, MethodIVolumeControllerSetA11yMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVolumeController, MethodIVolumeControllerSetA11yMode, _err)
 	}
@@ -343,7 +343,7 @@ func (p *VolumeControllerProxy) DisplayCsdWarning(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVolumeController, MethodIVolumeControllerDisplayCsdWarning, TransactionIVolumeControllerDisplayCsdWarning)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVolumeController, MethodIVolumeControllerDisplayCsdWarning)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVolumeController, MethodIVolumeControllerDisplayCsdWarning, _err)
 	}

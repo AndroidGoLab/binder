@@ -27,7 +27,11 @@ func (s *CdmaSmsSubaddress) MarshalParcel(
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.SubaddressType)
 	p.WriteBool(s.Odd)
-	p.WriteByteArray(s.Digits)
+	if s.Digits == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Digits)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

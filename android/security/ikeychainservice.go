@@ -154,7 +154,7 @@ func (p *KeyChainServiceProxy) RequestPrivateKey(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceRequestPrivateKey, TransactionIKeyChainServiceRequestPrivateKey)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceRequestPrivateKey)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceRequestPrivateKey, _err)
 	}
@@ -214,7 +214,7 @@ func (p *KeyChainServiceProxy) GetCertificate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceGetCertificate, TransactionIKeyChainServiceGetCertificate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetCertificate)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceGetCertificate, _err)
 	}
@@ -274,7 +274,7 @@ func (p *KeyChainServiceProxy) GetCaCertificates(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceGetCaCertificates, TransactionIKeyChainServiceGetCaCertificates)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetCaCertificates)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceGetCaCertificates, _err)
 	}
@@ -334,7 +334,7 @@ func (p *KeyChainServiceProxy) IsUserSelectable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceIsUserSelectable, TransactionIKeyChainServiceIsUserSelectable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceIsUserSelectable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceIsUserSelectable, _err)
 	}
@@ -399,7 +399,7 @@ func (p *KeyChainServiceProxy) SetUserSelectable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceSetUserSelectable, TransactionIKeyChainServiceSetUserSelectable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceSetUserSelectable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceSetUserSelectable, _err)
 	}
@@ -465,7 +465,7 @@ func (p *KeyChainServiceProxy) GenerateKeyPair(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceGenerateKeyPair, TransactionIKeyChainServiceGenerateKeyPair)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGenerateKeyPair)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceGenerateKeyPair, _err)
 	}
@@ -519,16 +519,8 @@ func (p *KeyChainServiceProxy) SetKeyPairCertificate(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(alias)
-		if userCert == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(userCert)
-		}
-		if certChain == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(certChain)
-		}
+		_data.WriteByteArray(userCert)
+		_data.WriteByteArray(certChain)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -536,22 +528,14 @@ func (p *KeyChainServiceProxy) SetKeyPairCertificate(
 			case 0:
 				_data.WriteString16(alias)
 			case 1:
-				if userCert == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(userCert)
-				}
+				_data.WriteByteArray(userCert)
 			case 2:
-				if certChain == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(certChain)
-				}
+				_data.WriteByteArray(certChain)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceSetKeyPairCertificate, TransactionIKeyChainServiceSetKeyPairCertificate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceSetKeyPairCertificate)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceSetKeyPairCertificate, _err)
 	}
@@ -600,26 +584,18 @@ func (p *KeyChainServiceProxy) InstallCaCertificate(
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if caCertificate == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(caCertificate)
-		}
+		_data.WriteByteArray(caCertificate)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if caCertificate == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(caCertificate)
-				}
+				_data.WriteByteArray(caCertificate)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceInstallCaCertificate, TransactionIKeyChainServiceInstallCaCertificate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceInstallCaCertificate)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceInstallCaCertificate, _err)
 	}
@@ -676,21 +652,9 @@ func (p *KeyChainServiceProxy) InstallKeyPair(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if privateKey == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(privateKey)
-		}
-		if userCert == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(userCert)
-		}
-		if certChain == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(certChain)
-		}
+		_data.WriteByteArray(privateKey)
+		_data.WriteByteArray(userCert)
+		_data.WriteByteArray(certChain)
 		_data.WriteString16(alias)
 		_data.WriteInt32(uid)
 	} else {
@@ -698,23 +662,11 @@ func (p *KeyChainServiceProxy) InstallKeyPair(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if privateKey == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(privateKey)
-				}
+				_data.WriteByteArray(privateKey)
 			case 1:
-				if userCert == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(userCert)
-				}
+				_data.WriteByteArray(userCert)
 			case 2:
-				if certChain == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(certChain)
-				}
+				_data.WriteByteArray(certChain)
 			case 3:
 				_data.WriteString16(alias)
 			case 4:
@@ -723,7 +675,7 @@ func (p *KeyChainServiceProxy) InstallKeyPair(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceInstallKeyPair, TransactionIKeyChainServiceInstallKeyPair)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceInstallKeyPair)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceInstallKeyPair, _err)
 	}
@@ -783,7 +735,7 @@ func (p *KeyChainServiceProxy) RemoveKeyPair(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceRemoveKeyPair, TransactionIKeyChainServiceRemoveKeyPair)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceRemoveKeyPair)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceRemoveKeyPair, _err)
 	}
@@ -843,7 +795,7 @@ func (p *KeyChainServiceProxy) ContainsKeyPair(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceContainsKeyPair, TransactionIKeyChainServiceContainsKeyPair)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceContainsKeyPair)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceContainsKeyPair, _err)
 	}
@@ -903,7 +855,7 @@ func (p *KeyChainServiceProxy) GetGrants(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceGetGrants, TransactionIKeyChainServiceGetGrants)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetGrants)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceGetGrants, _err)
 	}
@@ -976,7 +928,7 @@ func (p *KeyChainServiceProxy) DeleteCaCertificate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceDeleteCaCertificate, TransactionIKeyChainServiceDeleteCaCertificate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceDeleteCaCertificate)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceDeleteCaCertificate, _err)
 	}
@@ -1020,7 +972,7 @@ func (p *KeyChainServiceProxy) Reset(
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceReset, TransactionIKeyChainServiceReset)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceReset)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceReset, _err)
 	}
@@ -1064,7 +1016,7 @@ func (p *KeyChainServiceProxy) GetUserCaAliases(
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceGetUserCaAliases, TransactionIKeyChainServiceGetUserCaAliases)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetUserCaAliases)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceGetUserCaAliases, _err)
 	}
@@ -1113,7 +1065,7 @@ func (p *KeyChainServiceProxy) GetSystemCaAliases(
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceGetSystemCaAliases, TransactionIKeyChainServiceGetSystemCaAliases)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetSystemCaAliases)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceGetSystemCaAliases, _err)
 	}
@@ -1178,7 +1130,7 @@ func (p *KeyChainServiceProxy) ContainsCaAlias(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceContainsCaAlias, TransactionIKeyChainServiceContainsCaAlias)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceContainsCaAlias)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceContainsCaAlias, _err)
 	}
@@ -1243,7 +1195,7 @@ func (p *KeyChainServiceProxy) GetEncodedCaCertificate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceGetEncodedCaCertificate, TransactionIKeyChainServiceGetEncodedCaCertificate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetEncodedCaCertificate)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceGetEncodedCaCertificate, _err)
 	}
@@ -1308,7 +1260,7 @@ func (p *KeyChainServiceProxy) GetCaCertificateChainAliases(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceGetCaCertificateChainAliases, TransactionIKeyChainServiceGetCaCertificateChainAliases)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetCaCertificateChainAliases)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceGetCaCertificateChainAliases, _err)
 	}
@@ -1392,7 +1344,7 @@ func (p *KeyChainServiceProxy) SetCredentialManagementApp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceSetCredentialManagementApp, TransactionIKeyChainServiceSetCredentialManagementApp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceSetCredentialManagementApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceSetCredentialManagementApp, _err)
 	}
@@ -1431,7 +1383,7 @@ func (p *KeyChainServiceProxy) HasCredentialManagementApp(
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceHasCredentialManagementApp, TransactionIKeyChainServiceHasCredentialManagementApp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceHasCredentialManagementApp)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceHasCredentialManagementApp, _err)
 	}
@@ -1475,7 +1427,7 @@ func (p *KeyChainServiceProxy) GetCredentialManagementAppPackageName(
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceGetCredentialManagementAppPackageName, TransactionIKeyChainServiceGetCredentialManagementAppPackageName)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetCredentialManagementAppPackageName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceGetCredentialManagementAppPackageName, _err)
 	}
@@ -1519,7 +1471,7 @@ func (p *KeyChainServiceProxy) GetCredentialManagementAppPolicy(
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceGetCredentialManagementAppPolicy, TransactionIKeyChainServiceGetCredentialManagementAppPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetCredentialManagementAppPolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceGetCredentialManagementAppPolicy, _err)
 	}
@@ -1595,7 +1547,7 @@ func (p *KeyChainServiceProxy) GetPredefinedAliasForPackageAndUri(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceGetPredefinedAliasForPackageAndUri, TransactionIKeyChainServiceGetPredefinedAliasForPackageAndUri)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetPredefinedAliasForPackageAndUri)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceGetPredefinedAliasForPackageAndUri, _err)
 	}
@@ -1639,7 +1591,7 @@ func (p *KeyChainServiceProxy) RemoveCredentialManagementApp(
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceRemoveCredentialManagementApp, TransactionIKeyChainServiceRemoveCredentialManagementApp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceRemoveCredentialManagementApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceRemoveCredentialManagementApp, _err)
 	}
@@ -1694,7 +1646,7 @@ func (p *KeyChainServiceProxy) IsCredentialManagementApp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceIsCredentialManagementApp, TransactionIKeyChainServiceIsCredentialManagementApp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceIsCredentialManagementApp)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceIsCredentialManagementApp, _err)
 	}
@@ -1764,7 +1716,7 @@ func (p *KeyChainServiceProxy) SetGrant(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceSetGrant, TransactionIKeyChainServiceSetGrant)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceSetGrant)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceSetGrant, _err)
 	}
@@ -1829,7 +1781,7 @@ func (p *KeyChainServiceProxy) HasGrant(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceHasGrant, TransactionIKeyChainServiceHasGrant)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceHasGrant)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceHasGrant, _err)
 	}
@@ -1889,7 +1841,7 @@ func (p *KeyChainServiceProxy) GetWifiKeyGrantAsUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyChainService, MethodIKeyChainServiceGetWifiKeyGrantAsUser, TransactionIKeyChainServiceGetWifiKeyGrantAsUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetWifiKeyGrantAsUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceGetWifiKeyGrantAsUser, _err)
 	}

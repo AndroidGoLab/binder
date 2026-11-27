@@ -63,7 +63,7 @@ func (p *NetworkWatchlistManagerProxy) StartWatchlistLogging(
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkWatchlistManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkWatchlistManager, MethodINetworkWatchlistManagerStartWatchlistLogging, TransactionINetworkWatchlistManagerStartWatchlistLogging)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkWatchlistManager, MethodINetworkWatchlistManagerStartWatchlistLogging)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkWatchlistManager, MethodINetworkWatchlistManagerStartWatchlistLogging, _err)
 	}
@@ -107,7 +107,7 @@ func (p *NetworkWatchlistManagerProxy) StopWatchlistLogging(
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkWatchlistManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkWatchlistManager, MethodINetworkWatchlistManagerStopWatchlistLogging, TransactionINetworkWatchlistManagerStopWatchlistLogging)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkWatchlistManager, MethodINetworkWatchlistManagerStopWatchlistLogging)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkWatchlistManager, MethodINetworkWatchlistManagerStopWatchlistLogging, _err)
 	}
@@ -151,7 +151,7 @@ func (p *NetworkWatchlistManagerProxy) ReloadWatchlist(
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkWatchlistManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkWatchlistManager, MethodINetworkWatchlistManagerReloadWatchlist, TransactionINetworkWatchlistManagerReloadWatchlist)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkWatchlistManager, MethodINetworkWatchlistManagerReloadWatchlist)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkWatchlistManager, MethodINetworkWatchlistManagerReloadWatchlist, _err)
 	}
@@ -190,7 +190,7 @@ func (p *NetworkWatchlistManagerProxy) ReportWatchlistIfNecessary(
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkWatchlistManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkWatchlistManager, MethodINetworkWatchlistManagerReportWatchlistIfNecessary, TransactionINetworkWatchlistManagerReportWatchlistIfNecessary)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkWatchlistManager, MethodINetworkWatchlistManagerReportWatchlistIfNecessary)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkWatchlistManager, MethodINetworkWatchlistManagerReportWatchlistIfNecessary, _err)
 	}
@@ -229,7 +229,7 @@ func (p *NetworkWatchlistManagerProxy) GetWatchlistConfigHash(
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkWatchlistManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkWatchlistManager, MethodINetworkWatchlistManagerGetWatchlistConfigHash, TransactionINetworkWatchlistManagerGetWatchlistConfigHash)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkWatchlistManager, MethodINetworkWatchlistManagerGetWatchlistConfigHash)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkWatchlistManager, MethodINetworkWatchlistManagerGetWatchlistConfigHash, _err)
 	}

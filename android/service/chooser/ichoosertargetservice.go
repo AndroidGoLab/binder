@@ -98,7 +98,7 @@ func (p *ChooserTargetServiceProxy) GetChooserTargets(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIChooserTargetService, MethodIChooserTargetServiceGetChooserTargets, TransactionIChooserTargetServiceGetChooserTargets)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIChooserTargetService, MethodIChooserTargetServiceGetChooserTargets)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIChooserTargetService, MethodIChooserTargetServiceGetChooserTargets, _err)
 	}

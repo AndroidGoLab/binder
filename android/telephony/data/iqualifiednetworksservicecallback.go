@@ -66,7 +66,9 @@ func (p *QualifiedNetworksServiceCallbackProxy) OnQualifiedNetworkTypesChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(apnTypes)
-		{
+		if qualifiedNetworkTypes == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(qualifiedNetworkTypes)))
 			for _, _item := range qualifiedNetworkTypes {
 				_data.WriteInt32(_item)
@@ -79,7 +81,9 @@ func (p *QualifiedNetworksServiceCallbackProxy) OnQualifiedNetworkTypesChanged(
 			case 0:
 				_data.WriteInt32(apnTypes)
 			case 1:
-				{
+				if qualifiedNetworkTypes == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(qualifiedNetworkTypes)))
 					for _, _item := range qualifiedNetworkTypes {
 						_data.WriteInt32(_item)
@@ -89,7 +93,7 @@ func (p *QualifiedNetworksServiceCallbackProxy) OnQualifiedNetworkTypesChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQualifiedNetworksServiceCallback, MethodIQualifiedNetworksServiceCallbackOnQualifiedNetworkTypesChanged, TransactionIQualifiedNetworksServiceCallbackOnQualifiedNetworkTypesChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQualifiedNetworksServiceCallback, MethodIQualifiedNetworksServiceCallbackOnQualifiedNetworkTypesChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQualifiedNetworksServiceCallback, MethodIQualifiedNetworksServiceCallbackOnQualifiedNetworkTypesChanged, _err)
 	}
@@ -146,7 +150,7 @@ func (p *QualifiedNetworksServiceCallbackProxy) OnNetworkValidationRequested(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQualifiedNetworksServiceCallback, MethodIQualifiedNetworksServiceCallbackOnNetworkValidationRequested, TransactionIQualifiedNetworksServiceCallbackOnNetworkValidationRequested)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQualifiedNetworksServiceCallback, MethodIQualifiedNetworksServiceCallbackOnNetworkValidationRequested)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQualifiedNetworksServiceCallback, MethodIQualifiedNetworksServiceCallbackOnNetworkValidationRequested, _err)
 	}
@@ -195,7 +199,7 @@ func (p *QualifiedNetworksServiceCallbackProxy) OnReconnectQualifedNetworkType(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQualifiedNetworksServiceCallback, MethodIQualifiedNetworksServiceCallbackOnReconnectQualifedNetworkType, TransactionIQualifiedNetworksServiceCallbackOnReconnectQualifedNetworkType)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQualifiedNetworksServiceCallback, MethodIQualifiedNetworksServiceCallbackOnReconnectQualifedNetworkType)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQualifiedNetworksServiceCallback, MethodIQualifiedNetworksServiceCallbackOnReconnectQualifedNetworkType, _err)
 	}

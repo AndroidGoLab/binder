@@ -78,7 +78,7 @@ func (p *GroupCallCallbackProxy) OnError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGroupCallCallback, MethodIGroupCallCallbackOnError, TransactionIGroupCallCallbackOnError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGroupCallCallback, MethodIGroupCallCallbackOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGroupCallCallback, MethodIGroupCallCallbackOnError, _err)
 	}
@@ -127,7 +127,7 @@ func (p *GroupCallCallbackProxy) OnGroupCallStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGroupCallCallback, MethodIGroupCallCallbackOnGroupCallStateChanged, TransactionIGroupCallCallbackOnGroupCallStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGroupCallCallback, MethodIGroupCallCallbackOnGroupCallStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGroupCallCallback, MethodIGroupCallCallbackOnGroupCallStateChanged, _err)
 	}
@@ -171,7 +171,7 @@ func (p *GroupCallCallbackProxy) OnBroadcastSignalStrengthUpdated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGroupCallCallback, MethodIGroupCallCallbackOnBroadcastSignalStrengthUpdated, TransactionIGroupCallCallbackOnBroadcastSignalStrengthUpdated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGroupCallCallback, MethodIGroupCallCallbackOnBroadcastSignalStrengthUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGroupCallCallback, MethodIGroupCallCallbackOnBroadcastSignalStrengthUpdated, _err)
 	}

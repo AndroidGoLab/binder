@@ -20,9 +20,7 @@ func (s *IWifiChipChipMode) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.Id)
-	if s.AvailableCombinations == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.AvailableCombinations)))
 		for _, _item := range s.AvailableCombinations {
 			p.WriteInt32(1)

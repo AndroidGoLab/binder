@@ -84,7 +84,7 @@ func (p *InterfaceEventCallbackProxy) OnClientInterfaceReady(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInterfaceEventCallback, MethodIInterfaceEventCallbackOnClientInterfaceReady, TransactionIInterfaceEventCallbackOnClientInterfaceReady)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInterfaceEventCallback, MethodIInterfaceEventCallbackOnClientInterfaceReady)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInterfaceEventCallback, MethodIInterfaceEventCallbackOnClientInterfaceReady, _err)
 	}
@@ -136,7 +136,7 @@ func (p *InterfaceEventCallbackProxy) OnApInterfaceReady(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInterfaceEventCallback, MethodIInterfaceEventCallbackOnApInterfaceReady, TransactionIInterfaceEventCallbackOnApInterfaceReady)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInterfaceEventCallback, MethodIInterfaceEventCallbackOnApInterfaceReady)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInterfaceEventCallback, MethodIInterfaceEventCallbackOnApInterfaceReady, _err)
 	}
@@ -188,7 +188,7 @@ func (p *InterfaceEventCallbackProxy) OnClientTorndownEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInterfaceEventCallback, MethodIInterfaceEventCallbackOnClientTorndownEvent, TransactionIInterfaceEventCallbackOnClientTorndownEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInterfaceEventCallback, MethodIInterfaceEventCallbackOnClientTorndownEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInterfaceEventCallback, MethodIInterfaceEventCallbackOnClientTorndownEvent, _err)
 	}
@@ -240,7 +240,7 @@ func (p *InterfaceEventCallbackProxy) OnApTorndownEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInterfaceEventCallback, MethodIInterfaceEventCallbackOnApTorndownEvent, TransactionIInterfaceEventCallbackOnApTorndownEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInterfaceEventCallback, MethodIInterfaceEventCallbackOnApTorndownEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInterfaceEventCallback, MethodIInterfaceEventCallbackOnApTorndownEvent, _err)
 	}

@@ -537,7 +537,13 @@ func newCmdAndroidHardwareIdentityIIdentityCredential_FinishRetrieval() *cobra.C
 			svcProxy := identity.NewIdentityCredentialProxy(svc)
 
 			var flagMac []byte
+			if _n, _ := cmd.Flags().GetInt32("mac-length"); _n > 0 {
+				flagMac = make([]byte, _n)
+			}
 			var flagDeviceNameSpaces []byte
+			if _n, _ := cmd.Flags().GetInt32("device-name-spaces-length"); _n > 0 {
+				flagDeviceNameSpaces = make([]byte, _n)
+			}
 			err = svcProxy.FinishRetrieval(ctx, &flagMac, &flagDeviceNameSpaces)
 			if err != nil {
 				return fmt.Errorf("android.hardware.identity.IIdentityCredential.FinishRetrieval: %w", err)
@@ -555,6 +561,8 @@ func newCmdAndroidHardwareIdentityIIdentityCredential_FinishRetrieval() *cobra.C
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("mac-length", 0, "number of mac elements to request (out array)")
+	cmd.Flags().Int32("device-name-spaces-length", 0, "number of deviceNameSpaces elements to request (out array)")
 
 	return cmd
 }
@@ -586,6 +594,9 @@ func newCmdAndroidHardwareIdentityIIdentityCredential_GenerateSigningKeyPair() *
 			svcProxy := identity.NewIdentityCredentialProxy(svc)
 
 			var flagSigningKeyBlob []byte
+			if _n, _ := cmd.Flags().GetInt32("signing-key-blob-length"); _n > 0 {
+				flagSigningKeyBlob = make([]byte, _n)
+			}
 			result, err := svcProxy.GenerateSigningKeyPair(ctx, &flagSigningKeyBlob)
 			if err != nil {
 				return fmt.Errorf("android.hardware.identity.IIdentityCredential.GenerateSigningKeyPair: %w", err)
@@ -602,6 +613,7 @@ func newCmdAndroidHardwareIdentityIIdentityCredential_GenerateSigningKeyPair() *
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("signing-key-blob-length", 0, "number of signingKeyBlob elements to request (out array)")
 
 	return cmd
 }
@@ -900,8 +912,17 @@ func newCmdAndroidHardwareIdentityIIdentityCredential_FinishRetrievalWithSignatu
 			svcProxy := identity.NewIdentityCredentialProxy(svc)
 
 			var flagMac []byte
+			if _n, _ := cmd.Flags().GetInt32("mac-length"); _n > 0 {
+				flagMac = make([]byte, _n)
+			}
 			var flagDeviceNameSpaces []byte
+			if _n, _ := cmd.Flags().GetInt32("device-name-spaces-length"); _n > 0 {
+				flagDeviceNameSpaces = make([]byte, _n)
+			}
 			var flagEcdsaSignature []byte
+			if _n, _ := cmd.Flags().GetInt32("ecdsa-signature-length"); _n > 0 {
+				flagEcdsaSignature = make([]byte, _n)
+			}
 			err = svcProxy.FinishRetrievalWithSignature(ctx, &flagMac, &flagDeviceNameSpaces, &flagEcdsaSignature)
 			if err != nil {
 				return fmt.Errorf("android.hardware.identity.IIdentityCredential.FinishRetrievalWithSignature: %w", err)
@@ -920,6 +941,9 @@ func newCmdAndroidHardwareIdentityIIdentityCredential_FinishRetrievalWithSignatu
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("mac-length", 0, "number of mac elements to request (out array)")
+	cmd.Flags().Int32("device-name-spaces-length", 0, "number of deviceNameSpaces elements to request (out array)")
+	cmd.Flags().Int32("ecdsa-signature-length", 0, "number of ecdsaSignature elements to request (out array)")
 
 	return cmd
 }
@@ -1851,7 +1875,13 @@ func newCmdAndroidHardwareIdentityIWritableIdentityCredential_FinishAddingEntrie
 			svcProxy := identity.NewWritableIdentityCredentialProxy(svc)
 
 			var flagCredentialData []byte
+			if _n, _ := cmd.Flags().GetInt32("credential-data-length"); _n > 0 {
+				flagCredentialData = make([]byte, _n)
+			}
 			var flagProofOfProvisioningSignature []byte
+			if _n, _ := cmd.Flags().GetInt32("proof-of-provisioning-signature-length"); _n > 0 {
+				flagProofOfProvisioningSignature = make([]byte, _n)
+			}
 			err = svcProxy.FinishAddingEntries(ctx, &flagCredentialData, &flagProofOfProvisioningSignature)
 			if err != nil {
 				return fmt.Errorf("android.hardware.identity.IWritableIdentityCredential.FinishAddingEntries: %w", err)
@@ -1869,6 +1899,8 @@ func newCmdAndroidHardwareIdentityIWritableIdentityCredential_FinishAddingEntrie
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("credential-data-length", 0, "number of credentialData elements to request (out array)")
+	cmd.Flags().Int32("proof-of-provisioning-signature-length", 0, "number of proofOfProvisioningSignature elements to request (out array)")
 
 	return cmd
 }

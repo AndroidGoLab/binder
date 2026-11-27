@@ -90,7 +90,7 @@ func (p *TextToSpeechSessionCallbackProxy) OnConnected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextToSpeechSessionCallback, MethodITextToSpeechSessionCallbackOnConnected, TransactionITextToSpeechSessionCallbackOnConnected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechSessionCallback, MethodITextToSpeechSessionCallbackOnConnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechSessionCallback, MethodITextToSpeechSessionCallbackOnConnected, _err)
 	}
@@ -118,7 +118,7 @@ func (p *TextToSpeechSessionCallbackProxy) OnDisconnected(
 	}()
 	_data.WriteInterfaceToken(DescriptorITextToSpeechSessionCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextToSpeechSessionCallback, MethodITextToSpeechSessionCallbackOnDisconnected, TransactionITextToSpeechSessionCallbackOnDisconnected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechSessionCallback, MethodITextToSpeechSessionCallbackOnDisconnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechSessionCallback, MethodITextToSpeechSessionCallbackOnDisconnected, _err)
 	}
@@ -162,7 +162,7 @@ func (p *TextToSpeechSessionCallbackProxy) OnError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextToSpeechSessionCallback, MethodITextToSpeechSessionCallbackOnError, TransactionITextToSpeechSessionCallbackOnError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechSessionCallback, MethodITextToSpeechSessionCallbackOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechSessionCallback, MethodITextToSpeechSessionCallbackOnError, _err)
 	}

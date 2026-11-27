@@ -78,7 +78,7 @@ func (p *DisplayChangeWindowCallbackProxy) ContinueDisplayChange(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayChangeWindowCallback, MethodIDisplayChangeWindowCallbackContinueDisplayChange, TransactionIDisplayChangeWindowCallbackContinueDisplayChange)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayChangeWindowCallback, MethodIDisplayChangeWindowCallbackContinueDisplayChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayChangeWindowCallback, MethodIDisplayChangeWindowCallbackContinueDisplayChange, _err)
 	}

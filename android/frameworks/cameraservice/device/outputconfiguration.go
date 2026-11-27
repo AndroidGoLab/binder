@@ -27,9 +27,7 @@ func (s *OutputConfiguration) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.WindowHandles == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.WindowHandles)))
 		for _, _item := range s.WindowHandles {
 			p.WriteInt32(1)
@@ -44,9 +42,7 @@ func (s *OutputConfiguration) MarshalParcel(
 	p.WriteInt32(s.Width)
 	p.WriteInt32(s.Height)
 	p.WriteBool(s.IsDeferred)
-	if s.Surfaces == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Surfaces)))
 		for _, _item := range s.Surfaces {
 			p.WriteInt32(1)

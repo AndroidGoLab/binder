@@ -67,7 +67,7 @@ func (p *RemoteMagnificationAnimationCallbackProxy) OnResult(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteMagnificationAnimationCallback, MethodIRemoteMagnificationAnimationCallbackOnResult, TransactionIRemoteMagnificationAnimationCallbackOnResult)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteMagnificationAnimationCallback, MethodIRemoteMagnificationAnimationCallbackOnResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteMagnificationAnimationCallback, MethodIRemoteMagnificationAnimationCallbackOnResult, _err)
 	}

@@ -78,7 +78,7 @@ func (p *RebootEscrowProxy) StoreKey(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRebootEscrow, MethodIRebootEscrowStoreKey, TransactionIRebootEscrowStoreKey)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRebootEscrow, MethodIRebootEscrowStoreKey, TransactionIRebootEscrowStoreKey)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRebootEscrow, MethodIRebootEscrowStoreKey, _err)
 	}
@@ -117,7 +117,7 @@ func (p *RebootEscrowProxy) RetrieveKey(
 	}()
 	_data.WriteInterfaceToken(DescriptorIRebootEscrow)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRebootEscrow, MethodIRebootEscrowRetrieveKey, TransactionIRebootEscrowRetrieveKey)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRebootEscrow, MethodIRebootEscrowRetrieveKey, TransactionIRebootEscrowRetrieveKey)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRebootEscrow, MethodIRebootEscrowRetrieveKey, _err)
 	}
@@ -198,7 +198,11 @@ func (s *RebootEscrowStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

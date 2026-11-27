@@ -20,7 +20,11 @@ func (s *WifiInformationElement) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WritePaddedByte(s.Id)
-	p.WriteByteArray(s.Data)
+	if s.Data == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Data)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

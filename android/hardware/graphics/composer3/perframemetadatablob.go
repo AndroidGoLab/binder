@@ -20,7 +20,11 @@ func (s *PerFrameMetadataBlob) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(int32(s.Key))
-	p.WriteByteArray(s.Blob)
+	if s.Blob == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Blob)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

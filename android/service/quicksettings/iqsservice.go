@@ -107,7 +107,7 @@ func (p *QSServiceProxy) GetTile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQSService, MethodIQSServiceGetTile, TransactionIQSServiceGetTile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQSService, MethodIQSServiceGetTile)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIQSService, MethodIQSServiceGetTile, _err)
 	}
@@ -196,7 +196,7 @@ func (p *QSServiceProxy) UpdateQsTile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQSService, MethodIQSServiceUpdateQsTile, TransactionIQSServiceUpdateQsTile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQSService, MethodIQSServiceUpdateQsTile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQSService, MethodIQSServiceUpdateQsTile, _err)
 	}
@@ -280,7 +280,7 @@ func (p *QSServiceProxy) UpdateStatusIcon(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQSService, MethodIQSServiceUpdateStatusIcon, TransactionIQSServiceUpdateStatusIcon)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQSService, MethodIQSServiceUpdateStatusIcon)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQSService, MethodIQSServiceUpdateStatusIcon, _err)
 	}
@@ -348,7 +348,7 @@ func (p *QSServiceProxy) OnShowDialog(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQSService, MethodIQSServiceOnShowDialog, TransactionIQSServiceOnShowDialog)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQSService, MethodIQSServiceOnShowDialog)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQSService, MethodIQSServiceOnShowDialog, _err)
 	}
@@ -416,7 +416,7 @@ func (p *QSServiceProxy) OnStartActivity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQSService, MethodIQSServiceOnStartActivity, TransactionIQSServiceOnStartActivity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQSService, MethodIQSServiceOnStartActivity)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQSService, MethodIQSServiceOnStartActivity, _err)
 	}
@@ -495,7 +495,7 @@ func (p *QSServiceProxy) StartActivity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQSService, MethodIQSServiceStartActivity, TransactionIQSServiceStartActivity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQSService, MethodIQSServiceStartActivity)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQSService, MethodIQSServiceStartActivity, _err)
 	}
@@ -539,7 +539,7 @@ func (p *QSServiceProxy) IsLocked(
 	}()
 	_data.WriteInterfaceToken(DescriptorIQSService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQSService, MethodIQSServiceIsLocked, TransactionIQSServiceIsLocked)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQSService, MethodIQSServiceIsLocked)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIQSService, MethodIQSServiceIsLocked, _err)
 	}
@@ -583,7 +583,7 @@ func (p *QSServiceProxy) IsSecure(
 	}()
 	_data.WriteInterfaceToken(DescriptorIQSService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQSService, MethodIQSServiceIsSecure, TransactionIQSServiceIsSecure)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQSService, MethodIQSServiceIsSecure)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIQSService, MethodIQSServiceIsSecure, _err)
 	}
@@ -651,7 +651,7 @@ func (p *QSServiceProxy) StartUnlockAndRun(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQSService, MethodIQSServiceStartUnlockAndRun, TransactionIQSServiceStartUnlockAndRun)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQSService, MethodIQSServiceStartUnlockAndRun)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQSService, MethodIQSServiceStartUnlockAndRun, _err)
 	}
@@ -719,7 +719,7 @@ func (p *QSServiceProxy) OnDialogHidden(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQSService, MethodIQSServiceOnDialogHidden, TransactionIQSServiceOnDialogHidden)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQSService, MethodIQSServiceOnDialogHidden)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQSService, MethodIQSServiceOnDialogHidden, _err)
 	}
@@ -787,7 +787,7 @@ func (p *QSServiceProxy) OnStartSuccessful(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQSService, MethodIQSServiceOnStartSuccessful, TransactionIQSServiceOnStartSuccessful)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQSService, MethodIQSServiceOnStartSuccessful)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQSService, MethodIQSServiceOnStartSuccessful, _err)
 	}

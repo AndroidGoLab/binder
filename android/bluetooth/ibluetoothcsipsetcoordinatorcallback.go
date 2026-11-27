@@ -78,7 +78,7 @@ func (p *BluetoothCsipSetCoordinatorCallbackProxy) OnCsisSetMemberAvailable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothCsipSetCoordinatorCallback, MethodIBluetoothCsipSetCoordinatorCallbackOnCsisSetMemberAvailable, TransactionIBluetoothCsipSetCoordinatorCallbackOnCsisSetMemberAvailable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothCsipSetCoordinatorCallback, MethodIBluetoothCsipSetCoordinatorCallbackOnCsisSetMemberAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothCsipSetCoordinatorCallback, MethodIBluetoothCsipSetCoordinatorCallbackOnCsisSetMemberAvailable, _err)
 	}

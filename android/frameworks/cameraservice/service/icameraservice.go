@@ -89,7 +89,7 @@ func (p *CameraServiceProxy) AddListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraService, MethodICameraServiceAddListener, TransactionICameraServiceAddListener)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraService, MethodICameraServiceAddListener, TransactionICameraServiceAddListener)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraService, MethodICameraServiceAddListener, _err)
 	}
@@ -185,7 +185,7 @@ func (p *CameraServiceProxy) ConnectDevice(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraService, MethodICameraServiceConnectDevice, TransactionICameraServiceConnectDevice)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraService, MethodICameraServiceConnectDevice, TransactionICameraServiceConnectDevice)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraService, MethodICameraServiceConnectDevice, _err)
 	}
@@ -253,7 +253,7 @@ func (p *CameraServiceProxy) GetCameraCharacteristics(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraService, MethodICameraServiceGetCameraCharacteristics, TransactionICameraServiceGetCameraCharacteristics)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraService, MethodICameraServiceGetCameraCharacteristics, TransactionICameraServiceGetCameraCharacteristics)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraService, MethodICameraServiceGetCameraCharacteristics, _err)
 	}
@@ -302,7 +302,7 @@ func (p *CameraServiceProxy) GetCameraVendorTagSections(
 	}()
 	_data.WriteInterfaceToken(DescriptorICameraService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraService, MethodICameraServiceGetCameraVendorTagSections, TransactionICameraServiceGetCameraVendorTagSections)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraService, MethodICameraServiceGetCameraVendorTagSections, TransactionICameraServiceGetCameraVendorTagSections)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraService, MethodICameraServiceGetCameraVendorTagSections, _err)
 	}
@@ -388,7 +388,7 @@ func (p *CameraServiceProxy) RemoveListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraService, MethodICameraServiceRemoveListener, TransactionICameraServiceRemoveListener)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraService, MethodICameraServiceRemoveListener, TransactionICameraServiceRemoveListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraService, MethodICameraServiceRemoveListener, _err)
 	}
@@ -472,9 +472,7 @@ func (s *CameraServiceStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -547,9 +545,7 @@ func (s *CameraServiceStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)

@@ -13940,6 +13940,9 @@ func newCmdAndroidViewIWindowSession_AddToDisplay() *cobra.Command {
 			var flagActiveControls view.InsetsSourceControlArray
 			var flagAttachedFrame graphics.Rect
 			var flagSizeCompatScale []float32
+			if _n, _ := cmd.Flags().GetInt32("size-compat-scale-length"); _n > 0 {
+				flagSizeCompatScale = make([]float32, _n)
+			}
 			result, err := svcProxy.AddToDisplay(ctx, flagWindow, flagAttrs, flagViewVisibility, flagLayerStackId, flagRequestedVisibleTypes, &flagOutInputChannel, &flagInsetsState, &flagActiveControls, &flagAttachedFrame, &flagSizeCompatScale)
 			if err != nil {
 				return fmt.Errorf("android.view.IWindowSession.AddToDisplay: %w", err)
@@ -13968,6 +13971,7 @@ func newCmdAndroidViewIWindowSession_AddToDisplay() *cobra.Command {
 	_ = cmd.MarkFlagRequired("layerStackId")
 	cmd.Flags().Int32("requestedVisibleTypes", 0, "requestedVisibleTypes (int32)")
 	_ = cmd.MarkFlagRequired("requestedVisibleTypes")
+	cmd.Flags().Int32("size-compat-scale-length", 0, "number of sizeCompatScale elements to request (out array)")
 
 	return cmd
 }
@@ -14030,6 +14034,9 @@ func newCmdAndroidViewIWindowSession_AddToDisplayAsUser() *cobra.Command {
 			var flagActiveControls view.InsetsSourceControlArray
 			var flagAttachedFrame graphics.Rect
 			var flagSizeCompatScale []float32
+			if _n, _ := cmd.Flags().GetInt32("size-compat-scale-length"); _n > 0 {
+				flagSizeCompatScale = make([]float32, _n)
+			}
 			result, err := svcProxy.AddToDisplayAsUser(ctx, flagWindow, flagAttrs, flagViewVisibility, flagLayerStackId, flagRequestedVisibleTypes, &flagOutInputChannel, &flagInsetsState, &flagActiveControls, &flagAttachedFrame, &flagSizeCompatScale)
 			if err != nil {
 				return fmt.Errorf("android.view.IWindowSession.AddToDisplayAsUser: %w", err)
@@ -14058,6 +14065,7 @@ func newCmdAndroidViewIWindowSession_AddToDisplayAsUser() *cobra.Command {
 	_ = cmd.MarkFlagRequired("layerStackId")
 	cmd.Flags().Int32("requestedVisibleTypes", 0, "requestedVisibleTypes (int32)")
 	_ = cmd.MarkFlagRequired("requestedVisibleTypes")
+	cmd.Flags().Int32("size-compat-scale-length", 0, "number of sizeCompatScale elements to request (out array)")
 
 	return cmd
 }
@@ -14113,6 +14121,9 @@ func newCmdAndroidViewIWindowSession_AddToDisplayWithoutInputChannel() *cobra.Co
 			var flagInsetsState view.InsetsState
 			var flagAttachedFrame graphics.Rect
 			var flagSizeCompatScale []float32
+			if _n, _ := cmd.Flags().GetInt32("size-compat-scale-length"); _n > 0 {
+				flagSizeCompatScale = make([]float32, _n)
+			}
 			result, err := svcProxy.AddToDisplayWithoutInputChannel(ctx, flagWindow, flagAttrs, flagViewVisibility, flagLayerStackId, &flagInsetsState, &flagAttachedFrame, &flagSizeCompatScale)
 			if err != nil {
 				return fmt.Errorf("android.view.IWindowSession.AddToDisplayWithoutInputChannel: %w", err)
@@ -14137,6 +14148,7 @@ func newCmdAndroidViewIWindowSession_AddToDisplayWithoutInputChannel() *cobra.Co
 	_ = cmd.MarkFlagRequired("viewVisibility")
 	cmd.Flags().Int32("layerStackId", 0, "layerStackId (int32)")
 	_ = cmd.MarkFlagRequired("layerStackId")
+	cmd.Flags().Int32("size-compat-scale-length", 0, "number of sizeCompatScale elements to request (out array)")
 
 	return cmd
 }

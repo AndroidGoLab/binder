@@ -78,7 +78,7 @@ func (p *DisplayPortAltModeInfoListenerProxy) OnDisplayPortAltModeInfoChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayPortAltModeInfoListener, MethodIDisplayPortAltModeInfoListenerOnDisplayPortAltModeInfoChanged, TransactionIDisplayPortAltModeInfoListenerOnDisplayPortAltModeInfoChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayPortAltModeInfoListener, MethodIDisplayPortAltModeInfoListenerOnDisplayPortAltModeInfoChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayPortAltModeInfoListener, MethodIDisplayPortAltModeInfoListenerOnDisplayPortAltModeInfoChanged, _err)
 	}

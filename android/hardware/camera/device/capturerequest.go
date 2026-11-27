@@ -37,9 +37,7 @@ func (s *CaptureRequest) MarshalParcel(
 	}
 	p.WriteInt32(s.InputWidth)
 	p.WriteInt32(s.InputHeight)
-	if s.OutputBuffers == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.OutputBuffers)))
 		for _, _item := range s.OutputBuffers {
 			p.WriteInt32(1)
@@ -48,9 +46,7 @@ func (s *CaptureRequest) MarshalParcel(
 			}
 		}
 	}
-	if s.PhysicalCameraSettings == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.PhysicalCameraSettings)))
 		for _, _item := range s.PhysicalCameraSettings {
 			p.WriteInt32(1)

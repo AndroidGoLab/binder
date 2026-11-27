@@ -82,7 +82,7 @@ func (p *HintSessionProxy) UpdateTargetWorkDuration(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHintSession, MethodIHintSessionUpdateTargetWorkDuration, TransactionIHintSessionUpdateTargetWorkDuration)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHintSession, MethodIHintSessionUpdateTargetWorkDuration)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHintSession, MethodIHintSessionUpdateTargetWorkDuration, _err)
 	}
@@ -117,13 +117,17 @@ func (p *HintSessionProxy) ReportActualWorkDuration(
 		"[J",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if actualDurationNanos == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(actualDurationNanos)))
 			for _, _item := range actualDurationNanos {
 				_data.WriteInt64(_item)
 			}
 		}
-		{
+		if timeStampNanos == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(timeStampNanos)))
 			for _, _item := range timeStampNanos {
 				_data.WriteInt64(_item)
@@ -134,14 +138,18 @@ func (p *HintSessionProxy) ReportActualWorkDuration(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if actualDurationNanos == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(actualDurationNanos)))
 					for _, _item := range actualDurationNanos {
 						_data.WriteInt64(_item)
 					}
 				}
 			case 1:
-				{
+				if timeStampNanos == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(timeStampNanos)))
 					for _, _item := range timeStampNanos {
 						_data.WriteInt64(_item)
@@ -151,7 +159,7 @@ func (p *HintSessionProxy) ReportActualWorkDuration(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHintSession, MethodIHintSessionReportActualWorkDuration, TransactionIHintSessionReportActualWorkDuration)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHintSession, MethodIHintSessionReportActualWorkDuration)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHintSession, MethodIHintSessionReportActualWorkDuration, _err)
 	}
@@ -179,7 +187,7 @@ func (p *HintSessionProxy) Close(
 	}()
 	_data.WriteInterfaceToken(DescriptorIHintSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHintSession, MethodIHintSessionClose, TransactionIHintSessionClose)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHintSession, MethodIHintSessionClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHintSession, MethodIHintSessionClose, _err)
 	}
@@ -223,7 +231,7 @@ func (p *HintSessionProxy) SendHint(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHintSession, MethodIHintSessionSendHint, TransactionIHintSessionSendHint)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHintSession, MethodIHintSessionSendHint)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHintSession, MethodIHintSessionSendHint, _err)
 	}
@@ -272,7 +280,7 @@ func (p *HintSessionProxy) SetMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHintSession, MethodIHintSessionSetMode, TransactionIHintSessionSetMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHintSession, MethodIHintSessionSetMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHintSession, MethodIHintSessionSetMode, _err)
 	}
@@ -305,7 +313,9 @@ func (p *HintSessionProxy) ReportActualWorkDuration2(
 		"[Landroid/os/WorkDuration;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if workDurations == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(workDurations)))
 			for _, _item := range workDurations {
 				_data.WriteInt32(1)
@@ -319,7 +329,9 @@ func (p *HintSessionProxy) ReportActualWorkDuration2(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if workDurations == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(workDurations)))
 					for _, _item := range workDurations {
 						_data.WriteInt32(1)
@@ -332,7 +344,7 @@ func (p *HintSessionProxy) ReportActualWorkDuration2(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHintSession, MethodIHintSessionReportActualWorkDuration2, TransactionIHintSessionReportActualWorkDuration2)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHintSession, MethodIHintSessionReportActualWorkDuration2)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHintSession, MethodIHintSessionReportActualWorkDuration2, _err)
 	}

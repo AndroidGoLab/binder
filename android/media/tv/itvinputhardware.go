@@ -91,7 +91,7 @@ func (p *TvInputHardwareProxy) SetSurface(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputHardware, MethodITvInputHardwareSetSurface, TransactionITvInputHardwareSetSurface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputHardware, MethodITvInputHardwareSetSurface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputHardware, MethodITvInputHardwareSetSurface, _err)
 	}
@@ -151,7 +151,7 @@ func (p *TvInputHardwareProxy) SetStreamVolume(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputHardware, MethodITvInputHardwareSetStreamVolume, TransactionITvInputHardwareSetStreamVolume)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputHardware, MethodITvInputHardwareSetStreamVolume)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputHardware, MethodITvInputHardwareSetStreamVolume, _err)
 	}
@@ -226,7 +226,7 @@ func (p *TvInputHardwareProxy) OverrideAudioSink(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputHardware, MethodITvInputHardwareOverrideAudioSink, TransactionITvInputHardwareOverrideAudioSink)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputHardware, MethodITvInputHardwareOverrideAudioSink)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputHardware, MethodITvInputHardwareOverrideAudioSink, _err)
 	}

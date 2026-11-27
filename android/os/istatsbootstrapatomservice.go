@@ -73,7 +73,7 @@ func (p *StatsBootstrapAtomServiceProxy) ReportBootstrapAtom(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStatsBootstrapAtomService, MethodIStatsBootstrapAtomServiceReportBootstrapAtom, TransactionIStatsBootstrapAtomServiceReportBootstrapAtom)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatsBootstrapAtomService, MethodIStatsBootstrapAtomServiceReportBootstrapAtom)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStatsBootstrapAtomService, MethodIStatsBootstrapAtomServiceReportBootstrapAtom, _err)
 	}

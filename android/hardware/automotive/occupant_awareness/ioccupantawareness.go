@@ -73,7 +73,7 @@ func (p *OccupantAwarenessProxy) StartDetection(
 	}()
 	_data.WriteInterfaceToken(DescriptorIOccupantAwareness)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOccupantAwareness, MethodIOccupantAwarenessStartDetection, TransactionIOccupantAwarenessStartDetection)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIOccupantAwareness, MethodIOccupantAwarenessStartDetection, TransactionIOccupantAwarenessStartDetection)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOccupantAwareness, MethodIOccupantAwarenessStartDetection, _err)
 	}
@@ -118,7 +118,7 @@ func (p *OccupantAwarenessProxy) StopDetection(
 	}()
 	_data.WriteInterfaceToken(DescriptorIOccupantAwareness)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOccupantAwareness, MethodIOccupantAwarenessStopDetection, TransactionIOccupantAwarenessStopDetection)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIOccupantAwareness, MethodIOccupantAwarenessStopDetection, TransactionIOccupantAwarenessStopDetection)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOccupantAwareness, MethodIOccupantAwarenessStopDetection, _err)
 	}
@@ -179,7 +179,7 @@ func (p *OccupantAwarenessProxy) GetCapabilityForRole(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOccupantAwareness, MethodIOccupantAwarenessGetCapabilityForRole, TransactionIOccupantAwarenessGetCapabilityForRole)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIOccupantAwareness, MethodIOccupantAwarenessGetCapabilityForRole, TransactionIOccupantAwarenessGetCapabilityForRole)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOccupantAwareness, MethodIOccupantAwarenessGetCapabilityForRole, _err)
 	}
@@ -244,7 +244,7 @@ func (p *OccupantAwarenessProxy) GetState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOccupantAwareness, MethodIOccupantAwarenessGetState, TransactionIOccupantAwarenessGetState)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIOccupantAwareness, MethodIOccupantAwarenessGetState, TransactionIOccupantAwarenessGetState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOccupantAwareness, MethodIOccupantAwarenessGetState, _err)
 	}
@@ -313,7 +313,7 @@ func (p *OccupantAwarenessProxy) SetCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOccupantAwareness, MethodIOccupantAwarenessSetCallback, TransactionIOccupantAwarenessSetCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIOccupantAwareness, MethodIOccupantAwarenessSetCallback, TransactionIOccupantAwarenessSetCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOccupantAwareness, MethodIOccupantAwarenessSetCallback, _err)
 	}
@@ -360,8 +360,24 @@ func (p *OccupantAwarenessProxy) GetLatestDetection(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOccupantAwareness)
+	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOccupantAwareness, MethodIOccupantAwarenessGetLatestDetection)
+	_compiledDescs := []string{
+		"Landroid/hardware/automotive/occupant_awareness/OccupantDetections;",
+	}
+	_sent0 := true
+	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	} else {
+		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent0 = false
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 0:
+				_sent0 = true
+			}
+		}
+	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOccupantAwareness, MethodIOccupantAwarenessGetLatestDetection, TransactionIOccupantAwarenessGetLatestDetection)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIOccupantAwareness, MethodIOccupantAwarenessGetLatestDetection, TransactionIOccupantAwarenessGetLatestDetection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOccupantAwareness, MethodIOccupantAwarenessGetLatestDetection, _err)
 	}
@@ -385,14 +401,16 @@ func (p *OccupantAwarenessProxy) GetLatestDetection(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _err
-		}
-		if _nullInd != 0 {
-			if _err = (*detections).UnmarshalParcel(_reply); _err != nil {
+	if _sent0 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _err
+			}
+			if _nullInd != 0 {
+				if _err = (*detections).UnmarshalParcel(_reply); _err != nil {
+					return _err
+				}
 			}
 		}
 	}

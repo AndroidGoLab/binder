@@ -73,7 +73,7 @@ func (p *ThermalEventListenerProxy) NotifyThrottling(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIThermalEventListener, MethodIThermalEventListenerNotifyThrottling, TransactionIThermalEventListenerNotifyThrottling)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIThermalEventListener, MethodIThermalEventListenerNotifyThrottling)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIThermalEventListener, MethodIThermalEventListenerNotifyThrottling, _err)
 	}

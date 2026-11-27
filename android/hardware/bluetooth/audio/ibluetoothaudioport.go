@@ -70,7 +70,7 @@ func (p *BluetoothAudioPortProxy) GetPresentationPosition(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothAudioPort)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAudioPort, MethodIBluetoothAudioPortGetPresentationPosition, TransactionIBluetoothAudioPortGetPresentationPosition)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothAudioPort, MethodIBluetoothAudioPortGetPresentationPosition, TransactionIBluetoothAudioPortGetPresentationPosition)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAudioPort, MethodIBluetoothAudioPortGetPresentationPosition, _err)
 	}
@@ -135,7 +135,7 @@ func (p *BluetoothAudioPortProxy) StartStream(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAudioPort, MethodIBluetoothAudioPortStartStream, TransactionIBluetoothAudioPortStartStream)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothAudioPort, MethodIBluetoothAudioPortStartStream, TransactionIBluetoothAudioPortStartStream)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAudioPort, MethodIBluetoothAudioPortStartStream, _err)
 	}
@@ -174,7 +174,7 @@ func (p *BluetoothAudioPortProxy) StopStream(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothAudioPort)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAudioPort, MethodIBluetoothAudioPortStopStream, TransactionIBluetoothAudioPortStopStream)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothAudioPort, MethodIBluetoothAudioPortStopStream, TransactionIBluetoothAudioPortStopStream)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAudioPort, MethodIBluetoothAudioPortStopStream, _err)
 	}
@@ -213,7 +213,7 @@ func (p *BluetoothAudioPortProxy) SuspendStream(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothAudioPort)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAudioPort, MethodIBluetoothAudioPortSuspendStream, TransactionIBluetoothAudioPortSuspendStream)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothAudioPort, MethodIBluetoothAudioPortSuspendStream, TransactionIBluetoothAudioPortSuspendStream)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAudioPort, MethodIBluetoothAudioPortSuspendStream, _err)
 	}
@@ -274,7 +274,7 @@ func (p *BluetoothAudioPortProxy) UpdateSourceMetadata(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAudioPort, MethodIBluetoothAudioPortUpdateSourceMetadata, TransactionIBluetoothAudioPortUpdateSourceMetadata)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothAudioPort, MethodIBluetoothAudioPortUpdateSourceMetadata, TransactionIBluetoothAudioPortUpdateSourceMetadata)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAudioPort, MethodIBluetoothAudioPortUpdateSourceMetadata, _err)
 	}
@@ -335,7 +335,7 @@ func (p *BluetoothAudioPortProxy) UpdateSinkMetadata(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAudioPort, MethodIBluetoothAudioPortUpdateSinkMetadata, TransactionIBluetoothAudioPortUpdateSinkMetadata)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothAudioPort, MethodIBluetoothAudioPortUpdateSinkMetadata, TransactionIBluetoothAudioPortUpdateSinkMetadata)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAudioPort, MethodIBluetoothAudioPortUpdateSinkMetadata, _err)
 	}
@@ -390,7 +390,7 @@ func (p *BluetoothAudioPortProxy) SetLatencyMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothAudioPort, MethodIBluetoothAudioPortSetLatencyMode, TransactionIBluetoothAudioPortSetLatencyMode)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothAudioPort, MethodIBluetoothAudioPortSetLatencyMode, TransactionIBluetoothAudioPortSetLatencyMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAudioPort, MethodIBluetoothAudioPortSetLatencyMode, _err)
 	}

@@ -99,7 +99,7 @@ func (p *OnDeviceIntelligenceManagerProxy) GetVersion(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerGetVersion, TransactionIOnDeviceIntelligenceManagerGetVersion)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerGetVersion)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerGetVersion, _err)
 	}
@@ -156,7 +156,7 @@ func (p *OnDeviceIntelligenceManagerProxy) GetFeature(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerGetFeature, TransactionIOnDeviceIntelligenceManagerGetFeature)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerGetFeature)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerGetFeature, _err)
 	}
@@ -208,7 +208,7 @@ func (p *OnDeviceIntelligenceManagerProxy) ListFeatures(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerListFeatures, TransactionIOnDeviceIntelligenceManagerListFeatures)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerListFeatures)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerListFeatures, _err)
 	}
@@ -271,7 +271,7 @@ func (p *OnDeviceIntelligenceManagerProxy) GetFeatureDetails(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerGetFeatureDetails, TransactionIOnDeviceIntelligenceManagerGetFeatureDetails)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerGetFeatureDetails)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerGetFeatureDetails, _err)
 	}
@@ -343,7 +343,7 @@ func (p *OnDeviceIntelligenceManagerProxy) RequestFeatureDownload(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerRequestFeatureDownload, TransactionIOnDeviceIntelligenceManagerRequestFeatureDownload)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerRequestFeatureDownload)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerRequestFeatureDownload, _err)
 	}
@@ -426,7 +426,7 @@ func (p *OnDeviceIntelligenceManagerProxy) RequestTokenCount(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerRequestTokenCount, TransactionIOnDeviceIntelligenceManagerRequestTokenCount)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerRequestTokenCount)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerRequestTokenCount, _err)
 	}
@@ -523,7 +523,7 @@ func (p *OnDeviceIntelligenceManagerProxy) ProcessRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerProcessRequest, TransactionIOnDeviceIntelligenceManagerProcessRequest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerProcessRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerProcessRequest, _err)
 	}
@@ -620,7 +620,7 @@ func (p *OnDeviceIntelligenceManagerProxy) ProcessRequestStreaming(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerProcessRequestStreaming, TransactionIOnDeviceIntelligenceManagerProcessRequestStreaming)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerProcessRequestStreaming)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerProcessRequestStreaming, _err)
 	}

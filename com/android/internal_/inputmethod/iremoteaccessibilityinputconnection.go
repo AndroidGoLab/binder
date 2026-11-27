@@ -125,7 +125,7 @@ func (p *RemoteAccessibilityInputConnectionProxy) CommitText(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteAccessibilityInputConnection, MethodIRemoteAccessibilityInputConnectionCommitText, TransactionIRemoteAccessibilityInputConnectionCommitText)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteAccessibilityInputConnection, MethodIRemoteAccessibilityInputConnectionCommitText)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteAccessibilityInputConnection, MethodIRemoteAccessibilityInputConnectionCommitText, _err)
 	}
@@ -185,7 +185,7 @@ func (p *RemoteAccessibilityInputConnectionProxy) SetSelection(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteAccessibilityInputConnection, MethodIRemoteAccessibilityInputConnectionSetSelection, TransactionIRemoteAccessibilityInputConnectionSetSelection)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteAccessibilityInputConnection, MethodIRemoteAccessibilityInputConnectionSetSelection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteAccessibilityInputConnection, MethodIRemoteAccessibilityInputConnectionSetSelection, _err)
 	}
@@ -261,7 +261,7 @@ func (p *RemoteAccessibilityInputConnectionProxy) GetSurroundingText(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteAccessibilityInputConnection, MethodIRemoteAccessibilityInputConnectionGetSurroundingText, TransactionIRemoteAccessibilityInputConnectionGetSurroundingText)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteAccessibilityInputConnection, MethodIRemoteAccessibilityInputConnectionGetSurroundingText)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteAccessibilityInputConnection, MethodIRemoteAccessibilityInputConnectionGetSurroundingText, _err)
 	}
@@ -321,7 +321,7 @@ func (p *RemoteAccessibilityInputConnectionProxy) DeleteSurroundingText(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteAccessibilityInputConnection, MethodIRemoteAccessibilityInputConnectionDeleteSurroundingText, TransactionIRemoteAccessibilityInputConnectionDeleteSurroundingText)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteAccessibilityInputConnection, MethodIRemoteAccessibilityInputConnectionDeleteSurroundingText)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteAccessibilityInputConnection, MethodIRemoteAccessibilityInputConnectionDeleteSurroundingText, _err)
 	}
@@ -382,7 +382,7 @@ func (p *RemoteAccessibilityInputConnectionProxy) SendKeyEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteAccessibilityInputConnection, MethodIRemoteAccessibilityInputConnectionSendKeyEvent, TransactionIRemoteAccessibilityInputConnectionSendKeyEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteAccessibilityInputConnection, MethodIRemoteAccessibilityInputConnectionSendKeyEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteAccessibilityInputConnection, MethodIRemoteAccessibilityInputConnectionSendKeyEvent, _err)
 	}
@@ -437,7 +437,7 @@ func (p *RemoteAccessibilityInputConnectionProxy) PerformEditorAction(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteAccessibilityInputConnection, MethodIRemoteAccessibilityInputConnectionPerformEditorAction, TransactionIRemoteAccessibilityInputConnectionPerformEditorAction)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteAccessibilityInputConnection, MethodIRemoteAccessibilityInputConnectionPerformEditorAction)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteAccessibilityInputConnection, MethodIRemoteAccessibilityInputConnectionPerformEditorAction, _err)
 	}
@@ -492,7 +492,7 @@ func (p *RemoteAccessibilityInputConnectionProxy) PerformContextMenuAction(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteAccessibilityInputConnection, MethodIRemoteAccessibilityInputConnectionPerformContextMenuAction, TransactionIRemoteAccessibilityInputConnectionPerformContextMenuAction)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteAccessibilityInputConnection, MethodIRemoteAccessibilityInputConnectionPerformContextMenuAction)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteAccessibilityInputConnection, MethodIRemoteAccessibilityInputConnectionPerformContextMenuAction, _err)
 	}
@@ -558,7 +558,7 @@ func (p *RemoteAccessibilityInputConnectionProxy) GetCursorCapsMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteAccessibilityInputConnection, MethodIRemoteAccessibilityInputConnectionGetCursorCapsMode, TransactionIRemoteAccessibilityInputConnectionGetCursorCapsMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteAccessibilityInputConnection, MethodIRemoteAccessibilityInputConnectionGetCursorCapsMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteAccessibilityInputConnection, MethodIRemoteAccessibilityInputConnectionGetCursorCapsMode, _err)
 	}
@@ -613,7 +613,7 @@ func (p *RemoteAccessibilityInputConnectionProxy) ClearMetaKeyStates(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteAccessibilityInputConnection, MethodIRemoteAccessibilityInputConnectionClearMetaKeyStates, TransactionIRemoteAccessibilityInputConnectionClearMetaKeyStates)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteAccessibilityInputConnection, MethodIRemoteAccessibilityInputConnectionClearMetaKeyStates)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteAccessibilityInputConnection, MethodIRemoteAccessibilityInputConnectionClearMetaKeyStates, _err)
 	}

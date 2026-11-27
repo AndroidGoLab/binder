@@ -128,7 +128,7 @@ func (p *ClipboardProxy) SetPrimaryClip(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIClipboard, MethodIClipboardSetPrimaryClip, TransactionIClipboardSetPrimaryClip)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClipboard, MethodIClipboardSetPrimaryClip)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIClipboard, MethodIClipboardSetPrimaryClip, _err)
 	}
@@ -221,7 +221,7 @@ func (p *ClipboardProxy) SetPrimaryClipAsPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIClipboard, MethodIClipboardSetPrimaryClipAsPackage, TransactionIClipboardSetPrimaryClipAsPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClipboard, MethodIClipboardSetPrimaryClipAsPackage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIClipboard, MethodIClipboardSetPrimaryClipAsPackage, _err)
 	}
@@ -294,7 +294,7 @@ func (p *ClipboardProxy) ClearPrimaryClip(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIClipboard, MethodIClipboardClearPrimaryClip, TransactionIClipboardClearPrimaryClip)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClipboard, MethodIClipboardClearPrimaryClip)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIClipboard, MethodIClipboardClearPrimaryClip, _err)
 	}
@@ -367,7 +367,7 @@ func (p *ClipboardProxy) GetPrimaryClip(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIClipboard, MethodIClipboardGetPrimaryClip, TransactionIClipboardGetPrimaryClip)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClipboard, MethodIClipboardGetPrimaryClip)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIClipboard, MethodIClipboardGetPrimaryClip, _err)
 	}
@@ -454,7 +454,7 @@ func (p *ClipboardProxy) GetPrimaryClipDescription(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIClipboard, MethodIClipboardGetPrimaryClipDescription, TransactionIClipboardGetPrimaryClipDescription)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClipboard, MethodIClipboardGetPrimaryClipDescription)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIClipboard, MethodIClipboardGetPrimaryClipDescription, _err)
 	}
@@ -537,7 +537,7 @@ func (p *ClipboardProxy) HasPrimaryClip(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIClipboard, MethodIClipboardHasPrimaryClip, TransactionIClipboardHasPrimaryClip)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClipboard, MethodIClipboardHasPrimaryClip)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIClipboard, MethodIClipboardHasPrimaryClip, _err)
 	}
@@ -623,7 +623,7 @@ func (p *ClipboardProxy) AddPrimaryClipChangedListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIClipboard, MethodIClipboardAddPrimaryClipChangedListener, TransactionIClipboardAddPrimaryClipChangedListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClipboard, MethodIClipboardAddPrimaryClipChangedListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIClipboard, MethodIClipboardAddPrimaryClipChangedListener, _err)
 	}
@@ -709,7 +709,7 @@ func (p *ClipboardProxy) RemovePrimaryClipChangedListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIClipboard, MethodIClipboardRemovePrimaryClipChangedListener, TransactionIClipboardRemovePrimaryClipChangedListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClipboard, MethodIClipboardRemovePrimaryClipChangedListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIClipboard, MethodIClipboardRemovePrimaryClipChangedListener, _err)
 	}
@@ -782,7 +782,7 @@ func (p *ClipboardProxy) HasClipboardText(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIClipboard, MethodIClipboardHasClipboardText, TransactionIClipboardHasClipboardText)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClipboard, MethodIClipboardHasClipboardText)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIClipboard, MethodIClipboardHasClipboardText, _err)
 	}
@@ -855,7 +855,7 @@ func (p *ClipboardProxy) GetPrimaryClipSource(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIClipboard, MethodIClipboardGetPrimaryClipSource, TransactionIClipboardGetPrimaryClipSource)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClipboard, MethodIClipboardGetPrimaryClipSource)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIClipboard, MethodIClipboardGetPrimaryClipSource, _err)
 	}
@@ -915,7 +915,7 @@ func (p *ClipboardProxy) AreClipboardAccessNotificationsEnabledForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIClipboard, MethodIClipboardAreClipboardAccessNotificationsEnabledForUser, TransactionIClipboardAreClipboardAccessNotificationsEnabledForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClipboard, MethodIClipboardAreClipboardAccessNotificationsEnabledForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIClipboard, MethodIClipboardAreClipboardAccessNotificationsEnabledForUser, _err)
 	}
@@ -980,7 +980,7 @@ func (p *ClipboardProxy) SetClipboardAccessNotificationsEnabledForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIClipboard, MethodIClipboardSetClipboardAccessNotificationsEnabledForUser, TransactionIClipboardSetClipboardAccessNotificationsEnabledForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClipboard, MethodIClipboardSetClipboardAccessNotificationsEnabledForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIClipboard, MethodIClipboardSetClipboardAccessNotificationsEnabledForUser, _err)
 	}

@@ -32,9 +32,7 @@ func (s *IBluetoothAudioProviderLeAudioBroadcastConfigurationSetting) MarshalPar
 	p.WriteInt32(s.MaxSduOctets)
 	p.WriteInt32(s.MaxTransportLatencyMs)
 	p.WriteInt32(s.RetransmitionNum)
-	if s.Phy == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Phy)))
 		for _, _item := range s.Phy {
 			p.WritePaddedByte(byte(_item))
@@ -50,9 +48,7 @@ func (s *IBluetoothAudioProviderLeAudioBroadcastConfigurationSetting) MarshalPar
 			return _err
 		}
 	}
-	if s.SubgroupsConfigurations == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.SubgroupsConfigurations)))
 		for _, _item := range s.SubgroupsConfigurations {
 			p.WriteInt32(1)

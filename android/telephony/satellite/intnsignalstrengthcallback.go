@@ -73,7 +73,7 @@ func (p *NtnSignalStrengthCallbackProxy) OnNtnSignalStrengthChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINtnSignalStrengthCallback, MethodINtnSignalStrengthCallbackOnNtnSignalStrengthChanged, TransactionINtnSignalStrengthCallbackOnNtnSignalStrengthChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINtnSignalStrengthCallback, MethodINtnSignalStrengthCallbackOnNtnSignalStrengthChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINtnSignalStrengthCallback, MethodINtnSignalStrengthCallbackOnNtnSignalStrengthChanged, _err)
 	}

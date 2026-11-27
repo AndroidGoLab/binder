@@ -51,7 +51,7 @@ func (p *RecommendationsChangeListenerProxy) OnRecommendationsChanged(
 	}()
 	_data.WriteInterfaceToken(DescriptorIRecommendationsChangeListener)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecommendationsChangeListener, MethodIRecommendationsChangeListenerOnRecommendationsChanged, TransactionIRecommendationsChangeListenerOnRecommendationsChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecommendationsChangeListener, MethodIRecommendationsChangeListenerOnRecommendationsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecommendationsChangeListener, MethodIRecommendationsChangeListenerOnRecommendationsChanged, _err)
 	}

@@ -117,7 +117,7 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingSetStarted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingSetStarted, TransactionIAdvertisingSetCallbackOnAdvertisingSetStarted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingSetStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingSetStarted, _err)
 	}
@@ -171,7 +171,7 @@ func (p *AdvertisingSetCallbackProxy) OnOwnAddressRead(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnOwnAddressRead, TransactionIAdvertisingSetCallbackOnOwnAddressRead)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnOwnAddressRead)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnOwnAddressRead, _err)
 	}
@@ -215,7 +215,7 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingSetStopped(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingSetStopped, TransactionIAdvertisingSetCallbackOnAdvertisingSetStopped)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingSetStopped)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingSetStopped, _err)
 	}
@@ -269,7 +269,7 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingEnabled, TransactionIAdvertisingSetCallbackOnAdvertisingEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingEnabled, _err)
 	}
@@ -318,7 +318,7 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingDataSet(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingDataSet, TransactionIAdvertisingSetCallbackOnAdvertisingDataSet)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingDataSet)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingDataSet, _err)
 	}
@@ -367,7 +367,7 @@ func (p *AdvertisingSetCallbackProxy) OnScanResponseDataSet(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnScanResponseDataSet, TransactionIAdvertisingSetCallbackOnScanResponseDataSet)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnScanResponseDataSet)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnScanResponseDataSet, _err)
 	}
@@ -421,7 +421,7 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingParametersUpdated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingParametersUpdated, TransactionIAdvertisingSetCallbackOnAdvertisingParametersUpdated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingParametersUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingParametersUpdated, _err)
 	}
@@ -470,7 +470,7 @@ func (p *AdvertisingSetCallbackProxy) OnPeriodicAdvertisingParametersUpdated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnPeriodicAdvertisingParametersUpdated, TransactionIAdvertisingSetCallbackOnPeriodicAdvertisingParametersUpdated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnPeriodicAdvertisingParametersUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnPeriodicAdvertisingParametersUpdated, _err)
 	}
@@ -519,7 +519,7 @@ func (p *AdvertisingSetCallbackProxy) OnPeriodicAdvertisingDataSet(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnPeriodicAdvertisingDataSet, TransactionIAdvertisingSetCallbackOnPeriodicAdvertisingDataSet)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnPeriodicAdvertisingDataSet)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnPeriodicAdvertisingDataSet, _err)
 	}
@@ -573,7 +573,7 @@ func (p *AdvertisingSetCallbackProxy) OnPeriodicAdvertisingEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnPeriodicAdvertisingEnabled, TransactionIAdvertisingSetCallbackOnPeriodicAdvertisingEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnPeriodicAdvertisingEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnPeriodicAdvertisingEnabled, _err)
 	}

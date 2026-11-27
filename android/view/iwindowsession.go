@@ -217,7 +217,17 @@ func (p *WindowSessionProxy) AddToDisplay(
 		"I",
 		"I",
 		"I",
+		"Landroid/view/InputChannel;",
+		"Landroid/view/InsetsState;",
+		"Landroid/view/InsetsSourceControl$Array;",
+		"Landroid/graphics/Rect;",
+		"[F",
 	}
+	_sent5 := true
+	_sent6 := true
+	_sent7 := true
+	_sent8 := true
+	_sent9 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -232,6 +242,11 @@ func (p *WindowSessionProxy) AddToDisplay(
 		_data.WriteInt32(int32(len((*sizeCompatScale))))
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent5 = false
+		_sent6 = false
+		_sent7 = false
+		_sent8 = false
+		_sent9 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
@@ -249,12 +264,22 @@ func (p *WindowSessionProxy) AddToDisplay(
 				_data.WriteInt32(layerStackId)
 			case 4:
 				_data.WriteInt32(requestedVisibleTypes)
+			case 5:
+				_sent5 = true
+			case 6:
+				_sent6 = true
+			case 7:
+				_sent7 = true
+			case 8:
+				_sent8 = true
+			case 9:
+				_sent9 = true
+				_data.WriteInt32(int32(len((*sizeCompatScale))))
 			}
 		}
-		_data.WriteInt32(int32(len((*sizeCompatScale))))
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionAddToDisplay, TransactionIWindowSessionAddToDisplay)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionAddToDisplay)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionAddToDisplay, _err)
 	}
@@ -288,63 +313,73 @@ func (p *WindowSessionProxy) AddToDisplay(
 	if _err != nil {
 		return _result, _err
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*outInputChannel).UnmarshalParcel(_reply); _err != nil {
-				return _result, _err
-			}
-		}
-	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*insetsState).UnmarshalParcel(_reply); _err != nil {
-				return _result, _err
-			}
-		}
-	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*activeControls).UnmarshalParcel(_reply); _err != nil {
-				return _result, _err
-			}
-		}
-	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*attachedFrame).UnmarshalParcel(_reply); _err != nil {
-				return _result, _err
-			}
-		}
-	}
-	_outCount0, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _outCount0 > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _outCount0)
-	}
-	if _outCount0 >= 0 {
-		(*sizeCompatScale) = make([]float32, _outCount0)
-		for _i := int32(0); _i < _outCount0; _i++ {
-			(*sizeCompatScale)[_i], _err = _reply.ReadFloat32()
+	if _sent5 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
 				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*outInputChannel).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
+			}
+		}
+	}
+	if _sent6 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
+				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*insetsState).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
+			}
+		}
+	}
+	if _sent7 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
+				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*activeControls).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
+			}
+		}
+	}
+	if _sent8 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
+				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*attachedFrame).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
+			}
+		}
+	}
+	if _sent9 {
+		_outCount0, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _result, _err
+		}
+		if _outCount0 > 1000000 {
+			return _result, fmt.Errorf("array count too large: %d", _outCount0)
+		}
+		if _outCount0 >= 0 {
+			(*sizeCompatScale) = make([]float32, _outCount0)
+			for _i := int32(0); _i < _outCount0; _i++ {
+				(*sizeCompatScale)[_i], _err = _reply.ReadFloat32()
+				if _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -400,7 +435,17 @@ func (p *WindowSessionProxy) AddToDisplayAsUser(
 		"I",
 		"I",
 		"I",
+		"Landroid/view/InputChannel;",
+		"Landroid/view/InsetsState;",
+		"Landroid/view/InsetsSourceControl$Array;",
+		"Landroid/graphics/Rect;",
+		"[F",
 	}
+	_sent6 := true
+	_sent7 := true
+	_sent8 := true
+	_sent9 := true
+	_sent10 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -416,6 +461,11 @@ func (p *WindowSessionProxy) AddToDisplayAsUser(
 		_data.WriteInt32(int32(len((*sizeCompatScale))))
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent6 = false
+		_sent7 = false
+		_sent8 = false
+		_sent9 = false
+		_sent10 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
@@ -435,12 +485,22 @@ func (p *WindowSessionProxy) AddToDisplayAsUser(
 				_data.WriteInt32(_identity.UserID)
 			case 5:
 				_data.WriteInt32(requestedVisibleTypes)
+			case 6:
+				_sent6 = true
+			case 7:
+				_sent7 = true
+			case 8:
+				_sent8 = true
+			case 9:
+				_sent9 = true
+			case 10:
+				_sent10 = true
+				_data.WriteInt32(int32(len((*sizeCompatScale))))
 			}
 		}
-		_data.WriteInt32(int32(len((*sizeCompatScale))))
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionAddToDisplayAsUser, TransactionIWindowSessionAddToDisplayAsUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionAddToDisplayAsUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionAddToDisplayAsUser, _err)
 	}
@@ -474,63 +534,73 @@ func (p *WindowSessionProxy) AddToDisplayAsUser(
 	if _err != nil {
 		return _result, _err
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*outInputChannel).UnmarshalParcel(_reply); _err != nil {
-				return _result, _err
-			}
-		}
-	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*insetsState).UnmarshalParcel(_reply); _err != nil {
-				return _result, _err
-			}
-		}
-	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*activeControls).UnmarshalParcel(_reply); _err != nil {
-				return _result, _err
-			}
-		}
-	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*attachedFrame).UnmarshalParcel(_reply); _err != nil {
-				return _result, _err
-			}
-		}
-	}
-	_outCount0, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _outCount0 > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _outCount0)
-	}
-	if _outCount0 >= 0 {
-		(*sizeCompatScale) = make([]float32, _outCount0)
-		for _i := int32(0); _i < _outCount0; _i++ {
-			(*sizeCompatScale)[_i], _err = _reply.ReadFloat32()
+	if _sent6 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
 				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*outInputChannel).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
+			}
+		}
+	}
+	if _sent7 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
+				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*insetsState).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
+			}
+		}
+	}
+	if _sent8 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
+				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*activeControls).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
+			}
+		}
+	}
+	if _sent9 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
+				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*attachedFrame).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
+			}
+		}
+	}
+	if _sent10 {
+		_outCount0, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _result, _err
+		}
+		if _outCount0 > 1000000 {
+			return _result, fmt.Errorf("array count too large: %d", _outCount0)
+		}
+		if _outCount0 >= 0 {
+			(*sizeCompatScale) = make([]float32, _outCount0)
+			for _i := int32(0); _i < _outCount0; _i++ {
+				(*sizeCompatScale)[_i], _err = _reply.ReadFloat32()
+				if _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -574,7 +644,13 @@ func (p *WindowSessionProxy) AddToDisplayWithoutInputChannel(
 		"Landroid/view/WindowManager$LayoutParams;",
 		"I",
 		"I",
+		"Landroid/view/InsetsState;",
+		"Landroid/graphics/Rect;",
+		"[F",
 	}
+	_sent4 := true
+	_sent5 := true
+	_sent6 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -588,6 +664,9 @@ func (p *WindowSessionProxy) AddToDisplayWithoutInputChannel(
 		_data.WriteInt32(int32(len((*sizeCompatScale))))
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent4 = false
+		_sent5 = false
+		_sent6 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
@@ -603,12 +682,18 @@ func (p *WindowSessionProxy) AddToDisplayWithoutInputChannel(
 				_data.WriteInt32(viewVisibility)
 			case 3:
 				_data.WriteInt32(layerStackId)
+			case 4:
+				_sent4 = true
+			case 5:
+				_sent5 = true
+			case 6:
+				_sent6 = true
+				_data.WriteInt32(int32(len((*sizeCompatScale))))
 			}
 		}
-		_data.WriteInt32(int32(len((*sizeCompatScale))))
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionAddToDisplayWithoutInputChannel, TransactionIWindowSessionAddToDisplayWithoutInputChannel)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionAddToDisplayWithoutInputChannel)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionAddToDisplayWithoutInputChannel, _err)
 	}
@@ -642,41 +727,47 @@ func (p *WindowSessionProxy) AddToDisplayWithoutInputChannel(
 	if _err != nil {
 		return _result, _err
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*insetsState).UnmarshalParcel(_reply); _err != nil {
-				return _result, _err
-			}
-		}
-	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*attachedFrame).UnmarshalParcel(_reply); _err != nil {
-				return _result, _err
-			}
-		}
-	}
-	_outCount0, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _outCount0 > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _outCount0)
-	}
-	if _outCount0 >= 0 {
-		(*sizeCompatScale) = make([]float32, _outCount0)
-		for _i := int32(0); _i < _outCount0; _i++ {
-			(*sizeCompatScale)[_i], _err = _reply.ReadFloat32()
+	if _sent4 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
 			if _err != nil {
 				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*insetsState).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
+			}
+		}
+	}
+	if _sent5 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
+				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*attachedFrame).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
+			}
+		}
+	}
+	if _sent6 {
+		_outCount0, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _result, _err
+		}
+		if _outCount0 > 1000000 {
+			return _result, fmt.Errorf("array count too large: %d", _outCount0)
+		}
+		if _outCount0 >= 0 {
+			(*sizeCompatScale) = make([]float32, _outCount0)
+			for _i := int32(0); _i < _outCount0; _i++ {
+				(*sizeCompatScale)[_i], _err = _reply.ReadFloat32()
+				if _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -719,7 +810,7 @@ func (p *WindowSessionProxy) Remove(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionRemove, TransactionIWindowSessionRemove)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionRemove)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionRemove, _err)
 	}
@@ -808,7 +899,19 @@ func (p *WindowSessionProxy) Relayout(
 		"I",
 		"I",
 		"I",
+		"Landroid/window/ClientWindowFrames;",
+		"Landroid/util/MergedConfiguration;",
+		"Landroid/view/SurfaceControl;",
+		"Landroid/view/InsetsState;",
+		"Landroid/view/InsetsSourceControl$Array;",
+		"Landroid/os/Bundle;",
 	}
+	_sent8 := true
+	_sent9 := true
+	_sent10 := true
+	_sent11 := true
+	_sent12 := true
+	_sent13 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -825,6 +928,12 @@ func (p *WindowSessionProxy) Relayout(
 		_data.WriteInt32(lastSyncSeqId)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent8 = false
+		_sent9 = false
+		_sent10 = false
+		_sent11 = false
+		_sent12 = false
+		_sent13 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
@@ -848,11 +957,23 @@ func (p *WindowSessionProxy) Relayout(
 				_data.WriteInt32(seq)
 			case 7:
 				_data.WriteInt32(lastSyncSeqId)
+			case 8:
+				_sent8 = true
+			case 9:
+				_sent9 = true
+			case 10:
+				_sent10 = true
+			case 11:
+				_sent11 = true
+			case 12:
+				_sent12 = true
+			case 13:
+				_sent13 = true
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionRelayout, TransactionIWindowSessionRelayout)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionRelayout)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionRelayout, _err)
 	}
@@ -886,69 +1007,81 @@ func (p *WindowSessionProxy) Relayout(
 	if _err != nil {
 		return _result, _err
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*outFrames).UnmarshalParcel(_reply); _err != nil {
+	if _sent8 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*outFrames).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*outMergedConfiguration).UnmarshalParcel(_reply); _err != nil {
+	if _sent9 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*outMergedConfiguration).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*outSurfaceControl).UnmarshalParcel(_reply); _err != nil {
+	if _sent10 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*outSurfaceControl).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*insetsState).UnmarshalParcel(_reply); _err != nil {
+	if _sent11 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*insetsState).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*activeControls).UnmarshalParcel(_reply); _err != nil {
+	if _sent12 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*activeControls).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*bundle).UnmarshalParcel(_reply); _err != nil {
+	if _sent13 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*bundle).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -1032,7 +1165,7 @@ func (p *WindowSessionProxy) RelayoutAsync(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionRelayoutAsync, TransactionIWindowSessionRelayoutAsync)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionRelayoutAsync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionRelayoutAsync, _err)
 	}
@@ -1084,7 +1217,7 @@ func (p *WindowSessionProxy) OutOfMemory(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionOutOfMemory, TransactionIWindowSessionOutOfMemory)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionOutOfMemory)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionOutOfMemory, _err)
 	}
@@ -1195,7 +1328,7 @@ func (p *WindowSessionProxy) SetInsets(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionSetInsets, TransactionIWindowSessionSetInsets)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionSetInsets)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionSetInsets, _err)
 	}
@@ -1263,7 +1396,7 @@ func (p *WindowSessionProxy) FinishDrawing(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionFinishDrawing, TransactionIWindowSessionFinishDrawing)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionFinishDrawing)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionFinishDrawing, _err)
 	}
@@ -1317,7 +1450,7 @@ func (p *WindowSessionProxy) PerformHapticFeedback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionPerformHapticFeedback, TransactionIWindowSessionPerformHapticFeedback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionPerformHapticFeedback)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionPerformHapticFeedback, _err)
 	}
@@ -1387,7 +1520,7 @@ func (p *WindowSessionProxy) PerformHapticFeedbackAsync(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionPerformHapticFeedbackAsync, TransactionIWindowSessionPerformHapticFeedbackAsync)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionPerformHapticFeedbackAsync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionPerformHapticFeedbackAsync, _err)
 	}
@@ -1501,7 +1634,7 @@ func (p *WindowSessionProxy) PerformDrag(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionPerformDrag, TransactionIWindowSessionPerformDrag)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionPerformDrag)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionPerformDrag, _err)
 	}
@@ -1585,7 +1718,7 @@ func (p *WindowSessionProxy) DropForAccessibility(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionDropForAccessibility, TransactionIWindowSessionDropForAccessibility)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionDropForAccessibility)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionDropForAccessibility, _err)
 	}
@@ -1663,7 +1796,7 @@ func (p *WindowSessionProxy) ReportDropResult(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionReportDropResult, TransactionIWindowSessionReportDropResult)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionReportDropResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionReportDropResult, _err)
 	}
@@ -1720,7 +1853,7 @@ func (p *WindowSessionProxy) CancelDragAndDrop(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionCancelDragAndDrop, TransactionIWindowSessionCancelDragAndDrop)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionCancelDragAndDrop)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionCancelDragAndDrop, _err)
 	}
@@ -1772,7 +1905,7 @@ func (p *WindowSessionProxy) DragRecipientEntered(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionDragRecipientEntered, TransactionIWindowSessionDragRecipientEntered)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionDragRecipientEntered)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionDragRecipientEntered, _err)
 	}
@@ -1824,7 +1957,7 @@ func (p *WindowSessionProxy) DragRecipientExited(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionDragRecipientExited, TransactionIWindowSessionDragRecipientExited)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionDragRecipientExited)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionDragRecipientExited, _err)
 	}
@@ -1896,7 +2029,7 @@ func (p *WindowSessionProxy) SetWallpaperPosition(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionSetWallpaperPosition, TransactionIWindowSessionSetWallpaperPosition)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionSetWallpaperPosition)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionSetWallpaperPosition, _err)
 	}
@@ -1953,7 +2086,7 @@ func (p *WindowSessionProxy) SetWallpaperZoomOut(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionSetWallpaperZoomOut, TransactionIWindowSessionSetWallpaperZoomOut)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionSetWallpaperZoomOut)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionSetWallpaperZoomOut, _err)
 	}
@@ -2010,7 +2143,7 @@ func (p *WindowSessionProxy) SetShouldZoomOutWallpaper(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionSetShouldZoomOutWallpaper, TransactionIWindowSessionSetShouldZoomOutWallpaper)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionSetShouldZoomOutWallpaper)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionSetShouldZoomOutWallpaper, _err)
 	}
@@ -2062,7 +2195,7 @@ func (p *WindowSessionProxy) WallpaperOffsetsComplete(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionWallpaperOffsetsComplete, TransactionIWindowSessionWallpaperOffsetsComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionWallpaperOffsetsComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionWallpaperOffsetsComplete, _err)
 	}
@@ -2124,7 +2257,7 @@ func (p *WindowSessionProxy) SetWallpaperDisplayOffset(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionSetWallpaperDisplayOffset, TransactionIWindowSessionSetWallpaperDisplayOffset)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionSetWallpaperDisplayOffset)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionSetWallpaperDisplayOffset, _err)
 	}
@@ -2212,7 +2345,7 @@ func (p *WindowSessionProxy) SendWallpaperCommand(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionSendWallpaperCommand, TransactionIWindowSessionSendWallpaperCommand)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionSendWallpaperCommand)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionSendWallpaperCommand, _err)
 	}
@@ -2275,7 +2408,7 @@ func (p *WindowSessionProxy) WallpaperCommandComplete(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionWallpaperCommandComplete, TransactionIWindowSessionWallpaperCommandComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionWallpaperCommandComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionWallpaperCommandComplete, _err)
 	}
@@ -2338,7 +2471,7 @@ func (p *WindowSessionProxy) OnRectangleOnScreenRequested(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionOnRectangleOnScreenRequested, TransactionIWindowSessionOnRectangleOnScreenRequested)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionOnRectangleOnScreenRequested)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionOnRectangleOnScreenRequested, _err)
 	}
@@ -2390,7 +2523,7 @@ func (p *WindowSessionProxy) GetWindowId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionGetWindowId, TransactionIWindowSessionGetWindowId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionGetWindowId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionGetWindowId, _err)
 	}
@@ -2466,7 +2599,7 @@ func (p *WindowSessionProxy) PokeDrawLock(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionPokeDrawLock, TransactionIWindowSessionPokeDrawLock)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionPokeDrawLock)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionPokeDrawLock, _err)
 	}
@@ -2544,7 +2677,7 @@ func (p *WindowSessionProxy) StartMovingTask(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionStartMovingTask, TransactionIWindowSessionStartMovingTask)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionStartMovingTask)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionStartMovingTask, _err)
 	}
@@ -2617,7 +2750,7 @@ func (p *WindowSessionProxy) FinishMovingTask(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionFinishMovingTask, TransactionIWindowSessionFinishMovingTask)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionFinishMovingTask)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionFinishMovingTask, _err)
 	}
@@ -2669,7 +2802,7 @@ func (p *WindowSessionProxy) UpdatePointerIcon(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionUpdatePointerIcon, TransactionIWindowSessionUpdatePointerIcon)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionUpdatePointerIcon)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionUpdatePointerIcon, _err)
 	}
@@ -2732,7 +2865,7 @@ func (p *WindowSessionProxy) UpdateTapExcludeRegion(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionUpdateTapExcludeRegion, TransactionIWindowSessionUpdateTapExcludeRegion)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionUpdateTapExcludeRegion)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionUpdateTapExcludeRegion, _err)
 	}
@@ -2789,7 +2922,7 @@ func (p *WindowSessionProxy) UpdateRequestedVisibleTypes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionUpdateRequestedVisibleTypes, TransactionIWindowSessionUpdateRequestedVisibleTypes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionUpdateRequestedVisibleTypes)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionUpdateRequestedVisibleTypes, _err)
 	}
@@ -2831,7 +2964,9 @@ func (p *WindowSessionProxy) ReportSystemGestureExclusionChanged(
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 			return _err
 		}
-		{
+		if exclusionRects == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(exclusionRects)))
 			for _, _item := range exclusionRects {
 				_data.WriteInt32(1)
@@ -2849,7 +2984,9 @@ func (p *WindowSessionProxy) ReportSystemGestureExclusionChanged(
 					return _err
 				}
 			case 1:
-				{
+				if exclusionRects == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(exclusionRects)))
 					for _, _item := range exclusionRects {
 						_data.WriteInt32(1)
@@ -2862,7 +2999,7 @@ func (p *WindowSessionProxy) ReportSystemGestureExclusionChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionReportSystemGestureExclusionChanged, TransactionIWindowSessionReportSystemGestureExclusionChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionReportSystemGestureExclusionChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionReportSystemGestureExclusionChanged, _err)
 	}
@@ -2919,7 +3056,7 @@ func (p *WindowSessionProxy) ReportDecorViewGestureInterceptionChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionReportDecorViewGestureInterceptionChanged, TransactionIWindowSessionReportDecorViewGestureInterceptionChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionReportDecorViewGestureInterceptionChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionReportDecorViewGestureInterceptionChanged, _err)
 	}
@@ -2963,7 +3100,9 @@ func (p *WindowSessionProxy) ReportKeepClearAreasChanged(
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(window), p.Remote.Transport()); _err != nil {
 			return _err
 		}
-		{
+		if restricted == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(restricted)))
 			for _, _item := range restricted {
 				_data.WriteInt32(1)
@@ -2972,7 +3111,9 @@ func (p *WindowSessionProxy) ReportKeepClearAreasChanged(
 				}
 			}
 		}
-		{
+		if unrestricted == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(unrestricted)))
 			for _, _item := range unrestricted {
 				_data.WriteInt32(1)
@@ -2990,7 +3131,9 @@ func (p *WindowSessionProxy) ReportKeepClearAreasChanged(
 					return _err
 				}
 			case 1:
-				{
+				if restricted == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(restricted)))
 					for _, _item := range restricted {
 						_data.WriteInt32(1)
@@ -3000,7 +3143,9 @@ func (p *WindowSessionProxy) ReportKeepClearAreasChanged(
 					}
 				}
 			case 2:
-				{
+				if unrestricted == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(unrestricted)))
 					for _, _item := range unrestricted {
 						_data.WriteInt32(1)
@@ -3013,7 +3158,7 @@ func (p *WindowSessionProxy) ReportKeepClearAreasChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionReportKeepClearAreasChanged, TransactionIWindowSessionReportKeepClearAreasChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionReportKeepClearAreasChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionReportKeepClearAreasChanged, _err)
 	}
@@ -3072,7 +3217,9 @@ func (p *WindowSessionProxy) GrantInputChannel(
 		"Landroid/os/IBinder;",
 		"Landroid/window/InputTransferToken;",
 		"Ljava/lang/String;",
+		"Landroid/view/InputChannel;",
 	}
+	_sent11 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
 		_data.WriteInt32(1)
@@ -3104,6 +3251,7 @@ func (p *WindowSessionProxy) GrantInputChannel(
 		_data.WriteString16(inputHandleName)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent11 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
@@ -3145,11 +3293,13 @@ func (p *WindowSessionProxy) GrantInputChannel(
 				}
 			case 10:
 				_data.WriteString16(inputHandleName)
+			case 11:
+				_sent11 = true
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionGrantInputChannel, TransactionIWindowSessionGrantInputChannel)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionGrantInputChannel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionGrantInputChannel, _err)
 	}
@@ -3178,14 +3328,16 @@ func (p *WindowSessionProxy) GrantInputChannel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _err
-		}
-		if _nullInd != 0 {
-			if _err = (*outInputChannel).UnmarshalParcel(_reply); _err != nil {
+	if _sent11 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _err
+			}
+			if _nullInd != 0 {
+				if _err = (*outInputChannel).UnmarshalParcel(_reply); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -3270,7 +3422,7 @@ func (p *WindowSessionProxy) UpdateInputChannel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionUpdateInputChannel, TransactionIWindowSessionUpdateInputChannel)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionUpdateInputChannel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionUpdateInputChannel, _err)
 	}
@@ -3338,7 +3490,7 @@ func (p *WindowSessionProxy) GrantEmbeddedWindowFocus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionGrantEmbeddedWindowFocus, TransactionIWindowSessionGrantEmbeddedWindowFocus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionGrantEmbeddedWindowFocus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionGrantEmbeddedWindowFocus, _err)
 	}
@@ -3433,7 +3585,7 @@ func (p *WindowSessionProxy) GenerateDisplayHash(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionGenerateDisplayHash, TransactionIWindowSessionGenerateDisplayHash)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionGenerateDisplayHash)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionGenerateDisplayHash, _err)
 	}
@@ -3496,7 +3648,7 @@ func (p *WindowSessionProxy) SetOnBackInvokedCallbackInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionSetOnBackInvokedCallbackInfo, TransactionIWindowSessionSetOnBackInvokedCallbackInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionSetOnBackInvokedCallbackInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionSetOnBackInvokedCallbackInfo, _err)
 	}
@@ -3548,7 +3700,7 @@ func (p *WindowSessionProxy) ClearTouchableRegion(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionClearTouchableRegion, TransactionIWindowSessionClearTouchableRegion)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionClearTouchableRegion)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionClearTouchableRegion, _err)
 	}
@@ -3616,7 +3768,7 @@ func (p *WindowSessionProxy) CancelDraw(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionCancelDraw, TransactionIWindowSessionCancelDraw)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionCancelDraw)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionCancelDraw, _err)
 	}
@@ -3694,7 +3846,7 @@ func (p *WindowSessionProxy) MoveFocusToAdjacentWindow(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowSession, MethodIWindowSessionMoveFocusToAdjacentWindow, TransactionIWindowSessionMoveFocusToAdjacentWindow)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowSession, MethodIWindowSessionMoveFocusToAdjacentWindow)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowSession, MethodIWindowSessionMoveFocusToAdjacentWindow, _err)
 	}

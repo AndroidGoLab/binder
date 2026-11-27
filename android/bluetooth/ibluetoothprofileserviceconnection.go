@@ -90,7 +90,7 @@ func (p *BluetoothProfileServiceConnectionProxy) OnServiceConnected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothProfileServiceConnection, MethodIBluetoothProfileServiceConnectionOnServiceConnected, TransactionIBluetoothProfileServiceConnectionOnServiceConnected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothProfileServiceConnection, MethodIBluetoothProfileServiceConnectionOnServiceConnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothProfileServiceConnection, MethodIBluetoothProfileServiceConnectionOnServiceConnected, _err)
 	}
@@ -140,7 +140,7 @@ func (p *BluetoothProfileServiceConnectionProxy) OnServiceDisconnected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothProfileServiceConnection, MethodIBluetoothProfileServiceConnectionOnServiceDisconnected, TransactionIBluetoothProfileServiceConnectionOnServiceDisconnected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothProfileServiceConnection, MethodIBluetoothProfileServiceConnectionOnServiceDisconnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothProfileServiceConnection, MethodIBluetoothProfileServiceConnectionOnServiceDisconnected, _err)
 	}

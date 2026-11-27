@@ -73,7 +73,7 @@ func (p *WindowInfosListenerProxy) OnWindowInfosChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowInfosListener, MethodIWindowInfosListenerOnWindowInfosChanged, TransactionIWindowInfosListenerOnWindowInfosChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowInfosListener, MethodIWindowInfosListenerOnWindowInfosChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowInfosListener, MethodIWindowInfosListenerOnWindowInfosChanged, _err)
 	}

@@ -22,9 +22,7 @@ func (s *EvsEventDesc) MarshalParcel(
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(int32(s.AType))
 	p.WriteString16(s.DeviceId)
-	if s.Payload == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Payload)))
 		for _, _item := range s.Payload {
 			p.WriteInt32(_item)

@@ -74,7 +74,7 @@ func (p *VehicleProxy) GetAllPropConfigs(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVehicle)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVehicle, MethodIVehicleGetAllPropConfigs, TransactionIVehicleGetAllPropConfigs)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVehicle, MethodIVehicleGetAllPropConfigs, TransactionIVehicleGetAllPropConfigs)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVehicle, MethodIVehicleGetAllPropConfigs, _err)
 	}
@@ -149,7 +149,7 @@ func (p *VehicleProxy) GetPropConfigs(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVehicle, MethodIVehicleGetPropConfigs, TransactionIVehicleGetPropConfigs)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVehicle, MethodIVehicleGetPropConfigs, TransactionIVehicleGetPropConfigs)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVehicle, MethodIVehicleGetPropConfigs, _err)
 	}
@@ -233,7 +233,7 @@ func (p *VehicleProxy) GetValues(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVehicle, MethodIVehicleGetValues, TransactionIVehicleGetValues)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVehicle, MethodIVehicleGetValues, TransactionIVehicleGetValues)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVehicle, MethodIVehicleGetValues, _err)
 	}
@@ -312,7 +312,7 @@ func (p *VehicleProxy) SetValues(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVehicle, MethodIVehicleSetValues, TransactionIVehicleSetValues)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVehicle, MethodIVehicleSetValues, TransactionIVehicleSetValues)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVehicle, MethodIVehicleSetValues, _err)
 	}
@@ -406,7 +406,7 @@ func (p *VehicleProxy) Subscribe(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVehicle, MethodIVehicleSubscribe, TransactionIVehicleSubscribe)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVehicle, MethodIVehicleSubscribe, TransactionIVehicleSubscribe)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVehicle, MethodIVehicleSubscribe, _err)
 	}
@@ -489,7 +489,7 @@ func (p *VehicleProxy) Unsubscribe(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVehicle, MethodIVehicleUnsubscribe, TransactionIVehicleUnsubscribe)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVehicle, MethodIVehicleUnsubscribe, TransactionIVehicleUnsubscribe)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVehicle, MethodIVehicleUnsubscribe, _err)
 	}
@@ -562,7 +562,7 @@ func (p *VehicleProxy) ReturnSharedMemory(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVehicle, MethodIVehicleReturnSharedMemory, TransactionIVehicleReturnSharedMemory)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVehicle, MethodIVehicleReturnSharedMemory, TransactionIVehicleReturnSharedMemory)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVehicle, MethodIVehicleReturnSharedMemory, _err)
 	}

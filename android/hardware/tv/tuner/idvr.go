@@ -79,8 +79,24 @@ func (p *DvrProxy) GetQueueDesc(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDvr)
+	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDvr, MethodIDvrGetQueueDesc)
+	_compiledDescs := []string{
+		"Landroid/hardware/common/fmq/MQDescriptor;",
+	}
+	_sent0 := true
+	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	} else {
+		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent0 = false
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 0:
+				_sent0 = true
+			}
+		}
+	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDvr, MethodIDvrGetQueueDesc, TransactionIDvrGetQueueDesc)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDvr, MethodIDvrGetQueueDesc, TransactionIDvrGetQueueDesc)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDvr, MethodIDvrGetQueueDesc, _err)
 	}
@@ -104,14 +120,16 @@ func (p *DvrProxy) GetQueueDesc(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _err
-		}
-		if _nullInd != 0 {
-			if _err = (*queue).UnmarshalParcel(_reply); _err != nil {
+	if _sent0 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _err
+			}
+			if _nullInd != 0 {
+				if _err = (*queue).UnmarshalParcel(_reply); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -152,7 +170,7 @@ func (p *DvrProxy) Configure(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDvr, MethodIDvrConfigure, TransactionIDvrConfigure)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDvr, MethodIDvrConfigure, TransactionIDvrConfigure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDvr, MethodIDvrConfigure, _err)
 	}
@@ -215,7 +233,7 @@ func (p *DvrProxy) AttachFilter(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDvr, MethodIDvrAttachFilter, TransactionIDvrAttachFilter)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDvr, MethodIDvrAttachFilter, TransactionIDvrAttachFilter)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDvr, MethodIDvrAttachFilter, _err)
 	}
@@ -283,7 +301,7 @@ func (p *DvrProxy) DetachFilter(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDvr, MethodIDvrDetachFilter, TransactionIDvrDetachFilter)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDvr, MethodIDvrDetachFilter, TransactionIDvrDetachFilter)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDvr, MethodIDvrDetachFilter, _err)
 	}
@@ -327,7 +345,7 @@ func (p *DvrProxy) Start(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDvr)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDvr, MethodIDvrStart, TransactionIDvrStart)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDvr, MethodIDvrStart, TransactionIDvrStart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDvr, MethodIDvrStart, _err)
 	}
@@ -366,7 +384,7 @@ func (p *DvrProxy) Stop(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDvr)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDvr, MethodIDvrStop, TransactionIDvrStop)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDvr, MethodIDvrStop, TransactionIDvrStop)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDvr, MethodIDvrStop, _err)
 	}
@@ -405,7 +423,7 @@ func (p *DvrProxy) Flush(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDvr)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDvr, MethodIDvrFlush, TransactionIDvrFlush)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDvr, MethodIDvrFlush, TransactionIDvrFlush)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDvr, MethodIDvrFlush, _err)
 	}
@@ -444,7 +462,7 @@ func (p *DvrProxy) Close(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDvr)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDvr, MethodIDvrClose, TransactionIDvrClose)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDvr, MethodIDvrClose, TransactionIDvrClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDvr, MethodIDvrClose, _err)
 	}
@@ -499,7 +517,7 @@ func (p *DvrProxy) SetStatusCheckIntervalHint(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDvr, MethodIDvrSetStatusCheckIntervalHint, TransactionIDvrSetStatusCheckIntervalHint)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDvr, MethodIDvrSetStatusCheckIntervalHint, TransactionIDvrSetStatusCheckIntervalHint)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDvr, MethodIDvrSetStatusCheckIntervalHint, _err)
 	}

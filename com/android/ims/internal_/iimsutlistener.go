@@ -106,7 +106,7 @@ func (p *ImsUtListenerProxy) UtConfigurationUpdated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationUpdated, TransactionIImsUtListenerUtConfigurationUpdated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationUpdated, _err)
 	}
@@ -174,7 +174,7 @@ func (p *ImsUtListenerProxy) UtConfigurationUpdateFailed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationUpdateFailed, TransactionIImsUtListenerUtConfigurationUpdateFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationUpdateFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationUpdateFailed, _err)
 	}
@@ -242,7 +242,7 @@ func (p *ImsUtListenerProxy) UtConfigurationQueried(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationQueried, TransactionIImsUtListenerUtConfigurationQueried)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationQueried)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationQueried, _err)
 	}
@@ -310,7 +310,7 @@ func (p *ImsUtListenerProxy) UtConfigurationQueryFailed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationQueryFailed, TransactionIImsUtListenerUtConfigurationQueryFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationQueryFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationQueryFailed, _err)
 	}
@@ -365,7 +365,7 @@ func (p *ImsUtListenerProxy) LineIdentificationSupplementaryServiceResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsUtListener, MethodIImsUtListenerLineIdentificationSupplementaryServiceResponse, TransactionIImsUtListenerLineIdentificationSupplementaryServiceResponse)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUtListener, MethodIImsUtListenerLineIdentificationSupplementaryServiceResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUtListener, MethodIImsUtListenerLineIdentificationSupplementaryServiceResponse, _err)
 	}
@@ -410,7 +410,9 @@ func (p *ImsUtListenerProxy) UtConfigurationCallBarringQueried(
 			return _err
 		}
 		_data.WriteInt32(id)
-		{
+		if cbInfo == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(cbInfo)))
 			for _, _item := range cbInfo {
 				_data.WriteInt32(1)
@@ -430,7 +432,9 @@ func (p *ImsUtListenerProxy) UtConfigurationCallBarringQueried(
 			case 1:
 				_data.WriteInt32(id)
 			case 2:
-				{
+				if cbInfo == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(cbInfo)))
 					for _, _item := range cbInfo {
 						_data.WriteInt32(1)
@@ -443,7 +447,7 @@ func (p *ImsUtListenerProxy) UtConfigurationCallBarringQueried(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationCallBarringQueried, TransactionIImsUtListenerUtConfigurationCallBarringQueried)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationCallBarringQueried)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationCallBarringQueried, _err)
 	}
@@ -488,7 +492,9 @@ func (p *ImsUtListenerProxy) UtConfigurationCallForwardQueried(
 			return _err
 		}
 		_data.WriteInt32(id)
-		{
+		if cfInfo == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(cfInfo)))
 			for _, _item := range cfInfo {
 				_data.WriteInt32(1)
@@ -508,7 +514,9 @@ func (p *ImsUtListenerProxy) UtConfigurationCallForwardQueried(
 			case 1:
 				_data.WriteInt32(id)
 			case 2:
-				{
+				if cfInfo == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(cfInfo)))
 					for _, _item := range cfInfo {
 						_data.WriteInt32(1)
@@ -521,7 +529,7 @@ func (p *ImsUtListenerProxy) UtConfigurationCallForwardQueried(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationCallForwardQueried, TransactionIImsUtListenerUtConfigurationCallForwardQueried)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationCallForwardQueried)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationCallForwardQueried, _err)
 	}
@@ -566,7 +574,9 @@ func (p *ImsUtListenerProxy) UtConfigurationCallWaitingQueried(
 			return _err
 		}
 		_data.WriteInt32(id)
-		{
+		if cwInfo == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(cwInfo)))
 			for _, _item := range cwInfo {
 				_data.WriteInt32(1)
@@ -586,7 +596,9 @@ func (p *ImsUtListenerProxy) UtConfigurationCallWaitingQueried(
 			case 1:
 				_data.WriteInt32(id)
 			case 2:
-				{
+				if cwInfo == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(cwInfo)))
 					for _, _item := range cwInfo {
 						_data.WriteInt32(1)
@@ -599,7 +611,7 @@ func (p *ImsUtListenerProxy) UtConfigurationCallWaitingQueried(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationCallWaitingQueried, TransactionIImsUtListenerUtConfigurationCallWaitingQueried)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationCallWaitingQueried)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationCallWaitingQueried, _err)
 	}
@@ -649,7 +661,7 @@ func (p *ImsUtListenerProxy) OnSupplementaryServiceIndication(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsUtListener, MethodIImsUtListenerOnSupplementaryServiceIndication, TransactionIImsUtListenerOnSupplementaryServiceIndication)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUtListener, MethodIImsUtListenerOnSupplementaryServiceIndication)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUtListener, MethodIImsUtListenerOnSupplementaryServiceIndication, _err)
 	}

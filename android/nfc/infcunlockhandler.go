@@ -77,7 +77,7 @@ func (p *NfcUnlockHandlerProxy) OnUnlockAttempted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcUnlockHandler, MethodINfcUnlockHandlerOnUnlockAttempted, TransactionINfcUnlockHandlerOnUnlockAttempted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcUnlockHandler, MethodINfcUnlockHandlerOnUnlockAttempted)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcUnlockHandler, MethodINfcUnlockHandlerOnUnlockAttempted, _err)
 	}

@@ -42,12 +42,32 @@ func (s *NanDiscoveryCommonConfig) MarshalParcel(
 	p.WriteInt32(int32(s.TtlSec))
 	p.WriteInt32(int32(s.DiscoveryWindowPeriod))
 	p.WritePaddedByte(s.DiscoveryCount)
-	p.WriteByteArray(s.ServiceName)
+	if s.ServiceName == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.ServiceName)
+	}
 	p.WriteInt32(int32(s.DiscoveryMatchIndicator))
-	p.WriteByteArray(s.ServiceSpecificInfo)
-	p.WriteByteArray(s.ExtendedServiceSpecificInfo)
-	p.WriteByteArray(s.RxMatchFilter)
-	p.WriteByteArray(s.TxMatchFilter)
+	if s.ServiceSpecificInfo == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.ServiceSpecificInfo)
+	}
+	if s.ExtendedServiceSpecificInfo == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.ExtendedServiceSpecificInfo)
+	}
+	if s.RxMatchFilter == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.RxMatchFilter)
+	}
+	if s.TxMatchFilter == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.TxMatchFilter)
+	}
 	p.WriteBool(s.UseRssiThreshold)
 	p.WriteBool(s.DisableDiscoveryTerminationIndication)
 	p.WriteBool(s.DisableMatchExpirationIndication)

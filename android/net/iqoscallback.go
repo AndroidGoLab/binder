@@ -94,7 +94,7 @@ func (p *QosCallbackProxy) OnQosEpsBearerSessionAvailable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQosCallback, MethodIQosCallbackOnQosEpsBearerSessionAvailable, TransactionIQosCallbackOnQosEpsBearerSessionAvailable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQosCallback, MethodIQosCallbackOnQosEpsBearerSessionAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQosCallback, MethodIQosCallbackOnQosEpsBearerSessionAvailable, _err)
 	}
@@ -155,7 +155,7 @@ func (p *QosCallbackProxy) OnNrQosSessionAvailable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQosCallback, MethodIQosCallbackOnNrQosSessionAvailable, TransactionIQosCallbackOnNrQosSessionAvailable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQosCallback, MethodIQosCallbackOnNrQosSessionAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQosCallback, MethodIQosCallbackOnNrQosSessionAvailable, _err)
 	}
@@ -205,7 +205,7 @@ func (p *QosCallbackProxy) OnQosSessionLost(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQosCallback, MethodIQosCallbackOnQosSessionLost, TransactionIQosCallbackOnQosSessionLost)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQosCallback, MethodIQosCallbackOnQosSessionLost)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQosCallback, MethodIQosCallbackOnQosSessionLost, _err)
 	}
@@ -249,7 +249,7 @@ func (p *QosCallbackProxy) OnError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIQosCallback, MethodIQosCallbackOnError, TransactionIQosCallbackOnError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQosCallback, MethodIQosCallbackOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQosCallback, MethodIQosCallbackOnError, _err)
 	}

@@ -36,7 +36,7 @@ func (t *providerCallTransport) Transact(
 func TestContentProviderCallWire(t *testing.T) {
 	ctx := context.Background()
 	result := &os.Bundle{}
-	result.Put("value", "600000")
+	require.NoError(t, result.Put("value", "600000"))
 	reply := parcel.New()
 	binder.WriteStatus(reply, nil)
 	require.NoError(t, os.WriteBundle(ctx, reply, result))

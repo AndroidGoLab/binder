@@ -57,7 +57,9 @@ func (p *SrvccStartedCallbackProxy) OnSrvccCallNotified(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if profiles == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(profiles)))
 			for _, _item := range profiles {
 				_data.WriteInt32(1)
@@ -71,7 +73,9 @@ func (p *SrvccStartedCallbackProxy) OnSrvccCallNotified(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if profiles == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(profiles)))
 					for _, _item := range profiles {
 						_data.WriteInt32(1)
@@ -84,7 +88,7 @@ func (p *SrvccStartedCallbackProxy) OnSrvccCallNotified(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISrvccStartedCallback, MethodISrvccStartedCallbackOnSrvccCallNotified, TransactionISrvccStartedCallbackOnSrvccCallNotified)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISrvccStartedCallback, MethodISrvccStartedCallbackOnSrvccCallNotified)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISrvccStartedCallback, MethodISrvccStartedCallbackOnSrvccCallNotified, _err)
 	}

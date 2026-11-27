@@ -87,7 +87,7 @@ func (p *RestrictionsManagerProxy) GetApplicationRestrictions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRestrictionsManager, MethodIRestrictionsManagerGetApplicationRestrictions, TransactionIRestrictionsManagerGetApplicationRestrictions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRestrictionsManager, MethodIRestrictionsManagerGetApplicationRestrictions)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRestrictionsManager, MethodIRestrictionsManagerGetApplicationRestrictions, _err)
 	}
@@ -166,7 +166,7 @@ func (p *RestrictionsManagerProxy) GetApplicationRestrictionsPerAdminForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRestrictionsManager, MethodIRestrictionsManagerGetApplicationRestrictionsPerAdminForUser, TransactionIRestrictionsManagerGetApplicationRestrictionsPerAdminForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRestrictionsManager, MethodIRestrictionsManagerGetApplicationRestrictionsPerAdminForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRestrictionsManager, MethodIRestrictionsManagerGetApplicationRestrictionsPerAdminForUser, _err)
 	}
@@ -233,7 +233,7 @@ func (p *RestrictionsManagerProxy) HasRestrictionsProvider(
 	}()
 	_data.WriteInterfaceToken(DescriptorIRestrictionsManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRestrictionsManager, MethodIRestrictionsManagerHasRestrictionsProvider, TransactionIRestrictionsManagerHasRestrictionsProvider)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRestrictionsManager, MethodIRestrictionsManagerHasRestrictionsProvider)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRestrictionsManager, MethodIRestrictionsManagerHasRestrictionsProvider, _err)
 	}
@@ -314,7 +314,7 @@ func (p *RestrictionsManagerProxy) RequestPermission(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRestrictionsManager, MethodIRestrictionsManagerRequestPermission, TransactionIRestrictionsManagerRequestPermission)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRestrictionsManager, MethodIRestrictionsManagerRequestPermission)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRestrictionsManager, MethodIRestrictionsManagerRequestPermission, _err)
 	}
@@ -380,7 +380,7 @@ func (p *RestrictionsManagerProxy) NotifyPermissionResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRestrictionsManager, MethodIRestrictionsManagerNotifyPermissionResponse, TransactionIRestrictionsManagerNotifyPermissionResponse)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRestrictionsManager, MethodIRestrictionsManagerNotifyPermissionResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRestrictionsManager, MethodIRestrictionsManagerNotifyPermissionResponse, _err)
 	}
@@ -423,7 +423,7 @@ func (p *RestrictionsManagerProxy) CreateLocalApprovalIntent(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRestrictionsManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRestrictionsManager, MethodIRestrictionsManagerCreateLocalApprovalIntent, TransactionIRestrictionsManagerCreateLocalApprovalIntent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRestrictionsManager, MethodIRestrictionsManagerCreateLocalApprovalIntent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRestrictionsManager, MethodIRestrictionsManagerCreateLocalApprovalIntent, _err)
 	}

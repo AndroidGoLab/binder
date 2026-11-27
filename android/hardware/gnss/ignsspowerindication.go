@@ -78,7 +78,7 @@ func (p *GnssPowerIndicationProxy) SetCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssPowerIndication, MethodIGnssPowerIndicationSetCallback, TransactionIGnssPowerIndicationSetCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssPowerIndication, MethodIGnssPowerIndicationSetCallback, TransactionIGnssPowerIndicationSetCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssPowerIndication, MethodIGnssPowerIndicationSetCallback, _err)
 	}
@@ -122,7 +122,7 @@ func (p *GnssPowerIndicationProxy) RequestGnssPowerStats(
 	}()
 	_data.WriteInterfaceToken(DescriptorIGnssPowerIndication)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssPowerIndication, MethodIGnssPowerIndicationRequestGnssPowerStats, TransactionIGnssPowerIndicationRequestGnssPowerStats)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssPowerIndication, MethodIGnssPowerIndicationRequestGnssPowerStats, TransactionIGnssPowerIndicationRequestGnssPowerStats)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssPowerIndication, MethodIGnssPowerIndicationRequestGnssPowerStats, _err)
 	}

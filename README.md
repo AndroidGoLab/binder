@@ -2099,8 +2099,12 @@ existing error or logged without changing a successful call's outcome.
 | Nullable types    | `@nullable String desc;`                        | `*string`                                  |
 | Constants         | `const int VERSION = 1;`                        | Package-level `const`                      |
 | Nested types      | Parcelable inside interface                     | Separate file, qualified name              |
-| In/out/inout      | `void read(out byte[] buf);`                    | Bidirectional parcel marshaling            |
+| In/out/inout      | `void read(out byte[] buf);`                    | Pointer parameter; reply value written back |
 | Annotations       | `@nullable`, `@utf8InCpp`, `@Backing`           | Affects type mapping and codegen           |
+
+**Out and inout parameters** are pointer destinations: `ListAudioPorts(ctx, role, type, &count, &ports)` writes the reply values into `count` and `ports`. For an `out T[]` parameter the proxy sends `len(*ports)` as the requested length (nil requests 0). A Java server allocates exactly that many elements and fills them; a native (C++/NDK) server may resize or append to the vector it receives, so for such methods pass an empty slice and size the request through the method's own count parameter, as `AudioSystem::listAudioPorts` does.
+
+**Nil arrays**: for Java framework interfaces a nil Go slice is sent as a null array (Java accepts null and some services treat it specially, e.g. `getPackagesForOps(null)` means all ops), and an empty slice as length 0. For `@VintfStability` interfaces and parcelables (NDK/C++ backend), a nil slice for a non-`@nullable` array is sent as empty, since those servers reject null with `UNEXPECTED_NULL`; `@nullable` arrays still send null.
 
 ## Code Generation
 
@@ -2148,7 +2152,9 @@ Each binder method has a numeric transaction code that can differ between Androi
 
 3. **Live transaction probing** (last resort) — sends a test transaction (`isUserAMonkey()` on ActivityManager) with each candidate code and picks the one that returns a valid response. Used only to distinguish between AOSP revisions when ELF inspection is ambiguous.
 
-Methods 2 and 3 exist only for environments where framework JARs are unavailable. On a standard Android device, all transaction codes are resolved dynamically from the device's own JARs.
+Methods 2 and 3 exist only for environments where framework JARs are unavailable. On a standard Android device, the codes of framework interfaces are resolved dynamically from the device's own JARs; a descriptor that is not found is an error.
+
+`@VintfStability` interfaces (stable AIDL HALs such as `android.hardware.power.stats.IPowerStats`) are not in framework JARs. Their codes are frozen by versioned AIDL, so their generated proxies call `binder.ResolveCodeOrCompiled`: when the device has no table for the descriptor at all (`binder.ErrUnknownDescriptor`), they use the compiled transaction constants. Every other interface resolves strictly.
 
 ## Testing and Verification
 

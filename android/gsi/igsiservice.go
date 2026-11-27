@@ -157,7 +157,7 @@ func (p *GsiServiceProxy) CommitGsiChunkFromStream(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceCommitGsiChunkFromStream, TransactionIGsiServiceCommitGsiChunkFromStream)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceCommitGsiChunkFromStream)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceCommitGsiChunkFromStream, _err)
 	}
@@ -201,7 +201,7 @@ func (p *GsiServiceProxy) GetInstallProgress(
 	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceGetInstallProgress, TransactionIGsiServiceGetInstallProgress)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceGetInstallProgress)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceGetInstallProgress, _err)
 	}
@@ -271,7 +271,7 @@ func (p *GsiServiceProxy) SetGsiAshmem(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceSetGsiAshmem, TransactionIGsiServiceSetGsiAshmem)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceSetGsiAshmem)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceSetGsiAshmem, _err)
 	}
@@ -331,7 +331,7 @@ func (p *GsiServiceProxy) CommitGsiChunkFromAshmem(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceCommitGsiChunkFromAshmem, TransactionIGsiServiceCommitGsiChunkFromAshmem)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceCommitGsiChunkFromAshmem)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceCommitGsiChunkFromAshmem, _err)
 	}
@@ -396,7 +396,7 @@ func (p *GsiServiceProxy) EnableGsi(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceEnableGsi, TransactionIGsiServiceEnableGsi)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceEnableGsi)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceEnableGsi, _err)
 	}
@@ -474,7 +474,7 @@ func (p *GsiServiceProxy) EnableGsiAsync(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceEnableGsiAsync, TransactionIGsiServiceEnableGsiAsync)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceEnableGsiAsync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceEnableGsiAsync, _err)
 	}
@@ -502,7 +502,7 @@ func (p *GsiServiceProxy) IsGsiEnabled(
 	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceIsGsiEnabled, TransactionIGsiServiceIsGsiEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceIsGsiEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceIsGsiEnabled, _err)
 	}
@@ -546,7 +546,7 @@ func (p *GsiServiceProxy) CancelGsiInstall(
 	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceCancelGsiInstall, TransactionIGsiServiceCancelGsiInstall)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceCancelGsiInstall)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceCancelGsiInstall, _err)
 	}
@@ -590,7 +590,7 @@ func (p *GsiServiceProxy) IsGsiInstallInProgress(
 	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceIsGsiInstallInProgress, TransactionIGsiServiceIsGsiInstallInProgress)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceIsGsiInstallInProgress)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceIsGsiInstallInProgress, _err)
 	}
@@ -634,7 +634,7 @@ func (p *GsiServiceProxy) RemoveGsi(
 	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceRemoveGsi, TransactionIGsiServiceRemoveGsi)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceRemoveGsi)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceRemoveGsi, _err)
 	}
@@ -702,7 +702,7 @@ func (p *GsiServiceProxy) RemoveGsiAsync(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceRemoveGsiAsync, TransactionIGsiServiceRemoveGsiAsync)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceRemoveGsiAsync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceRemoveGsiAsync, _err)
 	}
@@ -730,7 +730,7 @@ func (p *GsiServiceProxy) DisableGsi(
 	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceDisableGsi, TransactionIGsiServiceDisableGsi)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceDisableGsi)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceDisableGsi, _err)
 	}
@@ -774,7 +774,7 @@ func (p *GsiServiceProxy) IsGsiInstalled(
 	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceIsGsiInstalled, TransactionIGsiServiceIsGsiInstalled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceIsGsiInstalled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceIsGsiInstalled, _err)
 	}
@@ -818,7 +818,7 @@ func (p *GsiServiceProxy) IsGsiRunning(
 	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceIsGsiRunning, TransactionIGsiServiceIsGsiRunning)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceIsGsiRunning)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceIsGsiRunning, _err)
 	}
@@ -862,7 +862,7 @@ func (p *GsiServiceProxy) GetActiveDsuSlot(
 	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceGetActiveDsuSlot, TransactionIGsiServiceGetActiveDsuSlot)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceGetActiveDsuSlot)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceGetActiveDsuSlot, _err)
 	}
@@ -906,7 +906,7 @@ func (p *GsiServiceProxy) GetInstalledGsiImageDir(
 	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceGetInstalledGsiImageDir, TransactionIGsiServiceGetInstalledGsiImageDir)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceGetInstalledGsiImageDir)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceGetInstalledGsiImageDir, _err)
 	}
@@ -950,7 +950,7 @@ func (p *GsiServiceProxy) GetInstalledDsuSlots(
 	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceGetInstalledDsuSlots, TransactionIGsiServiceGetInstalledDsuSlots)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceGetInstalledDsuSlots)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceGetInstalledDsuSlots, _err)
 	}
@@ -1023,7 +1023,7 @@ func (p *GsiServiceProxy) OpenInstall(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceOpenInstall, TransactionIGsiServiceOpenInstall)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceOpenInstall)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceOpenInstall, _err)
 	}
@@ -1067,7 +1067,7 @@ func (p *GsiServiceProxy) CloseInstall(
 	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceCloseInstall, TransactionIGsiServiceCloseInstall)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceCloseInstall)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceCloseInstall, _err)
 	}
@@ -1137,7 +1137,7 @@ func (p *GsiServiceProxy) CreatePartition(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceCreatePartition, TransactionIGsiServiceCreatePartition)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceCreatePartition)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceCreatePartition, _err)
 	}
@@ -1181,7 +1181,7 @@ func (p *GsiServiceProxy) ClosePartition(
 	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceClosePartition, TransactionIGsiServiceClosePartition)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceClosePartition)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceClosePartition, _err)
 	}
@@ -1241,7 +1241,7 @@ func (p *GsiServiceProxy) ZeroPartition(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceZeroPartition, TransactionIGsiServiceZeroPartition)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceZeroPartition)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceZeroPartition, _err)
 	}
@@ -1305,7 +1305,7 @@ func (p *GsiServiceProxy) OpenImageService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceOpenImageService, TransactionIGsiServiceOpenImageService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceOpenImageService)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceOpenImageService, _err)
 	}
@@ -1357,7 +1357,7 @@ func (p *GsiServiceProxy) DumpDeviceMapperDevices(
 	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceDumpDeviceMapperDevices, TransactionIGsiServiceDumpDeviceMapperDevices)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceDumpDeviceMapperDevices)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceDumpDeviceMapperDevices, _err)
 	}
@@ -1404,8 +1404,24 @@ func (p *GsiServiceProxy) GetAvbPublicKey(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
+	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGsiService, MethodIGsiServiceGetAvbPublicKey)
+	_compiledDescs := []string{
+		"Landroid/gsi/AvbPublicKey;",
+	}
+	_sent0 := true
+	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	} else {
+		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent0 = false
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 0:
+				_sent0 = true
+			}
+		}
+	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceGetAvbPublicKey, TransactionIGsiServiceGetAvbPublicKey)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceGetAvbPublicKey)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceGetAvbPublicKey, _err)
 	}
@@ -1434,14 +1450,16 @@ func (p *GsiServiceProxy) GetAvbPublicKey(
 	if _err != nil {
 		return _result, _err
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*dst).UnmarshalParcel(_reply); _err != nil {
+	if _sent0 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*dst).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -1460,7 +1478,7 @@ func (p *GsiServiceProxy) SuggestScratchSize(
 	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGsiService, MethodIGsiServiceSuggestScratchSize, TransactionIGsiServiceSuggestScratchSize)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceSuggestScratchSize)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceSuggestScratchSize, _err)
 	}

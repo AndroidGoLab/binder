@@ -92,7 +92,7 @@ func (p *PresenceListenerProxy) GetVersionCb(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPresenceListener, MethodIPresenceListenerGetVersionCb, TransactionIPresenceListenerGetVersionCb)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPresenceListener, MethodIPresenceListenerGetVersionCb)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPresenceListener, MethodIPresenceListenerGetVersionCb, _err)
 	}
@@ -153,7 +153,7 @@ func (p *PresenceListenerProxy) ServiceAvailable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPresenceListener, MethodIPresenceListenerServiceAvailable, TransactionIPresenceListenerServiceAvailable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPresenceListener, MethodIPresenceListenerServiceAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPresenceListener, MethodIPresenceListenerServiceAvailable, _err)
 	}
@@ -214,7 +214,7 @@ func (p *PresenceListenerProxy) ServiceUnAvailable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPresenceListener, MethodIPresenceListenerServiceUnAvailable, TransactionIPresenceListenerServiceUnAvailable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPresenceListener, MethodIPresenceListenerServiceUnAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPresenceListener, MethodIPresenceListenerServiceUnAvailable, _err)
 	}
@@ -275,7 +275,7 @@ func (p *PresenceListenerProxy) PublishTriggering(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPresenceListener, MethodIPresenceListenerPublishTriggering, TransactionIPresenceListenerPublishTriggering)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPresenceListener, MethodIPresenceListenerPublishTriggering)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPresenceListener, MethodIPresenceListenerPublishTriggering, _err)
 	}
@@ -336,7 +336,7 @@ func (p *PresenceListenerProxy) CmdStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPresenceListener, MethodIPresenceListenerCmdStatus, TransactionIPresenceListenerCmdStatus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPresenceListener, MethodIPresenceListenerCmdStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPresenceListener, MethodIPresenceListenerCmdStatus, _err)
 	}
@@ -397,7 +397,7 @@ func (p *PresenceListenerProxy) SipResponseReceived(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPresenceListener, MethodIPresenceListenerSipResponseReceived, TransactionIPresenceListenerSipResponseReceived)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPresenceListener, MethodIPresenceListenerSipResponseReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPresenceListener, MethodIPresenceListenerSipResponseReceived, _err)
 	}
@@ -444,7 +444,9 @@ func (p *PresenceListenerProxy) CapInfoReceived(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(presentityURI)
-		{
+		if tupleInfo == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(tupleInfo)))
 			for _, _item := range tupleInfo {
 				_data.WriteInt32(1)
@@ -460,7 +462,9 @@ func (p *PresenceListenerProxy) CapInfoReceived(
 			case 0:
 				_data.WriteString16(presentityURI)
 			case 1:
-				{
+				if tupleInfo == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(tupleInfo)))
 					for _, _item := range tupleInfo {
 						_data.WriteInt32(1)
@@ -473,7 +477,7 @@ func (p *PresenceListenerProxy) CapInfoReceived(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPresenceListener, MethodIPresenceListenerCapInfoReceived, TransactionIPresenceListenerCapInfoReceived)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPresenceListener, MethodIPresenceListenerCapInfoReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPresenceListener, MethodIPresenceListenerCapInfoReceived, _err)
 	}
@@ -523,7 +527,9 @@ func (p *PresenceListenerProxy) ListCapInfoReceived(
 		if _err := rlmiInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		{
+		if resInfo == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(resInfo)))
 			for _, _item := range resInfo {
 				_data.WriteInt32(1)
@@ -542,7 +548,9 @@ func (p *PresenceListenerProxy) ListCapInfoReceived(
 					return _err
 				}
 			case 1:
-				{
+				if resInfo == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(resInfo)))
 					for _, _item := range resInfo {
 						_data.WriteInt32(1)
@@ -555,7 +563,7 @@ func (p *PresenceListenerProxy) ListCapInfoReceived(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPresenceListener, MethodIPresenceListenerListCapInfoReceived, TransactionIPresenceListenerListCapInfoReceived)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPresenceListener, MethodIPresenceListenerListCapInfoReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPresenceListener, MethodIPresenceListenerListCapInfoReceived, _err)
 	}
@@ -594,7 +602,7 @@ func (p *PresenceListenerProxy) UnpublishMessageSent(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPresenceListener)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPresenceListener, MethodIPresenceListenerUnpublishMessageSent, TransactionIPresenceListenerUnpublishMessageSent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPresenceListener, MethodIPresenceListenerUnpublishMessageSent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPresenceListener, MethodIPresenceListenerUnpublishMessageSent, _err)
 	}

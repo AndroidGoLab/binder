@@ -20,10 +20,12 @@ func (s *KeyCreationResult) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	p.WriteByteArray(s.KeyBlob)
-	if s.KeyCharacteristics == nil {
-		p.WriteInt32(-1)
+	if s.KeyBlob == nil {
+		p.WriteInt32(0)
 	} else {
+		p.WriteByteArray(s.KeyBlob)
+	}
+	{
 		p.WriteInt32(int32(len(s.KeyCharacteristics)))
 		for _, _item := range s.KeyCharacteristics {
 			p.WriteInt32(1)
@@ -32,9 +34,7 @@ func (s *KeyCreationResult) MarshalParcel(
 			}
 		}
 	}
-	if s.CertificateChain == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.CertificateChain)))
 		for _, _item := range s.CertificateChain {
 			p.WriteInt32(1)

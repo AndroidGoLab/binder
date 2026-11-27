@@ -176,7 +176,7 @@ func (p *DeviceProxy) Allocate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevice, MethodIDeviceAllocate, TransactionIDeviceAllocate)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDevice, MethodIDeviceAllocate, TransactionIDeviceAllocate)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevice, MethodIDeviceAllocate, _err)
 	}
@@ -230,7 +230,7 @@ func (p *DeviceProxy) GetCapabilities(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevice)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevice, MethodIDeviceGetCapabilities, TransactionIDeviceGetCapabilities)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDevice, MethodIDeviceGetCapabilities, TransactionIDeviceGetCapabilities)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevice, MethodIDeviceGetCapabilities, _err)
 	}
@@ -279,7 +279,7 @@ func (p *DeviceProxy) GetNumberOfCacheFilesNeeded(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevice)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevice, MethodIDeviceGetNumberOfCacheFilesNeeded, TransactionIDeviceGetNumberOfCacheFilesNeeded)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDevice, MethodIDeviceGetNumberOfCacheFilesNeeded, TransactionIDeviceGetNumberOfCacheFilesNeeded)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevice, MethodIDeviceGetNumberOfCacheFilesNeeded, _err)
 	}
@@ -328,7 +328,7 @@ func (p *DeviceProxy) GetSupportedExtensions(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevice)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevice, MethodIDeviceGetSupportedExtensions, TransactionIDeviceGetSupportedExtensions)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDevice, MethodIDeviceGetSupportedExtensions, TransactionIDeviceGetSupportedExtensions)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevice, MethodIDeviceGetSupportedExtensions, _err)
 	}
@@ -412,7 +412,7 @@ func (p *DeviceProxy) GetSupportedOperations(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevice, MethodIDeviceGetSupportedOperations, TransactionIDeviceGetSupportedOperations)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDevice, MethodIDeviceGetSupportedOperations, TransactionIDeviceGetSupportedOperations)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevice, MethodIDeviceGetSupportedOperations, _err)
 	}
@@ -469,7 +469,7 @@ func (p *DeviceProxy) GetType(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevice)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevice, MethodIDeviceGetType, TransactionIDeviceGetType)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDevice, MethodIDeviceGetType, TransactionIDeviceGetType)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevice, MethodIDeviceGetType, _err)
 	}
@@ -514,7 +514,7 @@ func (p *DeviceProxy) GetVersionString(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevice)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevice, MethodIDeviceGetVersionString, TransactionIDeviceGetVersionString)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDevice, MethodIDeviceGetVersionString, TransactionIDeviceGetVersionString)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevice, MethodIDeviceGetVersionString, _err)
 	}
@@ -651,7 +651,7 @@ func (p *DeviceProxy) PrepareModel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevice, MethodIDevicePrepareModel, TransactionIDevicePrepareModel)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDevice, MethodIDevicePrepareModel, TransactionIDevicePrepareModel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevice, MethodIDevicePrepareModel, _err)
 	}
@@ -767,7 +767,7 @@ func (p *DeviceProxy) PrepareModelFromCache(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevice, MethodIDevicePrepareModelFromCache, TransactionIDevicePrepareModelFromCache)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDevice, MethodIDevicePrepareModelFromCache, TransactionIDevicePrepareModelFromCache)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevice, MethodIDevicePrepareModelFromCache, _err)
 	}
@@ -857,7 +857,7 @@ func (p *DeviceProxy) PrepareModelWithConfig(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDevice, MethodIDevicePrepareModelWithConfig, TransactionIDevicePrepareModelWithConfig)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDevice, MethodIDevicePrepareModelWithConfig, TransactionIDevicePrepareModelWithConfig)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevice, MethodIDevicePrepareModelWithConfig, _err)
 	}
@@ -1055,9 +1055,7 @@ func (s *DeviceStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -1087,9 +1085,7 @@ func (s *DeviceStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteBool(_item)

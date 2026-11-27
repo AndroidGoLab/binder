@@ -329,7 +329,7 @@ func (p *ConnectivityManagerProxy) GetActiveNetwork(
 	}()
 	_data.WriteInterfaceToken(DescriptorIConnectivityManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerGetActiveNetwork, TransactionIConnectivityManagerGetActiveNetwork)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetActiveNetwork)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerGetActiveNetwork, _err)
 	}
@@ -399,7 +399,7 @@ func (p *ConnectivityManagerProxy) GetActiveNetworkForUid(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerGetActiveNetworkForUid, TransactionIConnectivityManagerGetActiveNetworkForUid)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetActiveNetworkForUid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerGetActiveNetworkForUid, _err)
 	}
@@ -448,7 +448,7 @@ func (p *ConnectivityManagerProxy) GetActiveNetworkInfo(
 	}()
 	_data.WriteInterfaceToken(DescriptorIConnectivityManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerGetActiveNetworkInfo, TransactionIConnectivityManagerGetActiveNetworkInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetActiveNetworkInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerGetActiveNetworkInfo, _err)
 	}
@@ -518,7 +518,7 @@ func (p *ConnectivityManagerProxy) GetActiveNetworkInfoForUid(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerGetActiveNetworkInfoForUid, TransactionIConnectivityManagerGetActiveNetworkInfoForUid)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetActiveNetworkInfoForUid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerGetActiveNetworkInfoForUid, _err)
 	}
@@ -583,7 +583,7 @@ func (p *ConnectivityManagerProxy) GetNetworkInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerGetNetworkInfo, TransactionIConnectivityManagerGetNetworkInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetNetworkInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerGetNetworkInfo, _err)
 	}
@@ -664,7 +664,7 @@ func (p *ConnectivityManagerProxy) GetNetworkInfoForUid(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerGetNetworkInfoForUid, TransactionIConnectivityManagerGetNetworkInfoForUid)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetNetworkInfoForUid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerGetNetworkInfoForUid, _err)
 	}
@@ -713,7 +713,7 @@ func (p *ConnectivityManagerProxy) GetAllNetworkInfo(
 	}()
 	_data.WriteInterfaceToken(DescriptorIConnectivityManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerGetAllNetworkInfo, TransactionIConnectivityManagerGetAllNetworkInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetAllNetworkInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerGetAllNetworkInfo, _err)
 	}
@@ -781,7 +781,7 @@ func (p *ConnectivityManagerProxy) GetNetworkForType(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerGetNetworkForType, TransactionIConnectivityManagerGetNetworkForType)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetNetworkForType)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerGetNetworkForType, _err)
 	}
@@ -830,7 +830,7 @@ func (p *ConnectivityManagerProxy) GetAllNetworks(
 	}()
 	_data.WriteInterfaceToken(DescriptorIConnectivityManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerGetAllNetworks, TransactionIConnectivityManagerGetAllNetworks)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetAllNetworks)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerGetAllNetworks, _err)
 	}
@@ -918,7 +918,7 @@ func (p *ConnectivityManagerProxy) GetDefaultNetworkCapabilitiesForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerGetDefaultNetworkCapabilitiesForUser, TransactionIConnectivityManagerGetDefaultNetworkCapabilitiesForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetDefaultNetworkCapabilitiesForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerGetDefaultNetworkCapabilitiesForUser, _err)
 	}
@@ -986,7 +986,7 @@ func (p *ConnectivityManagerProxy) IsNetworkSupported(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerIsNetworkSupported, TransactionIConnectivityManagerIsNetworkSupported)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerIsNetworkSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerIsNetworkSupported, _err)
 	}
@@ -1030,7 +1030,7 @@ func (p *ConnectivityManagerProxy) GetActiveLinkProperties(
 	}()
 	_data.WriteInterfaceToken(DescriptorIConnectivityManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerGetActiveLinkProperties, TransactionIConnectivityManagerGetActiveLinkProperties)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetActiveLinkProperties)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerGetActiveLinkProperties, _err)
 	}
@@ -1095,7 +1095,7 @@ func (p *ConnectivityManagerProxy) GetLinkPropertiesForType(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerGetLinkPropertiesForType, TransactionIConnectivityManagerGetLinkPropertiesForType)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetLinkPropertiesForType)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerGetLinkPropertiesForType, _err)
 	}
@@ -1166,7 +1166,7 @@ func (p *ConnectivityManagerProxy) GetLinkProperties(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerGetLinkProperties, TransactionIConnectivityManagerGetLinkProperties)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetLinkProperties)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerGetLinkProperties, _err)
 	}
@@ -1249,7 +1249,7 @@ func (p *ConnectivityManagerProxy) GetRedactedLinkPropertiesForPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerGetRedactedLinkPropertiesForPackage, TransactionIConnectivityManagerGetRedactedLinkPropertiesForPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetRedactedLinkPropertiesForPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerGetRedactedLinkPropertiesForPackage, _err)
 	}
@@ -1330,7 +1330,7 @@ func (p *ConnectivityManagerProxy) GetNetworkCapabilities(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerGetNetworkCapabilities, TransactionIConnectivityManagerGetNetworkCapabilities)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetNetworkCapabilities)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerGetNetworkCapabilities, _err)
 	}
@@ -1413,7 +1413,7 @@ func (p *ConnectivityManagerProxy) GetRedactedNetworkCapabilitiesForPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerGetRedactedNetworkCapabilitiesForPackage, TransactionIConnectivityManagerGetRedactedNetworkCapabilitiesForPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetRedactedNetworkCapabilitiesForPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerGetRedactedNetworkCapabilitiesForPackage, _err)
 	}
@@ -1462,7 +1462,7 @@ func (p *ConnectivityManagerProxy) GetAllNetworkState(
 	}()
 	_data.WriteInterfaceToken(DescriptorIConnectivityManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerGetAllNetworkState, TransactionIConnectivityManagerGetAllNetworkState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetAllNetworkState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerGetAllNetworkState, _err)
 	}
@@ -1514,7 +1514,7 @@ func (p *ConnectivityManagerProxy) GetAllNetworkStateSnapshots(
 	}()
 	_data.WriteInterfaceToken(DescriptorIConnectivityManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerGetAllNetworkStateSnapshots, TransactionIConnectivityManagerGetAllNetworkStateSnapshots)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetAllNetworkStateSnapshots)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerGetAllNetworkStateSnapshots, _err)
 	}
@@ -1566,7 +1566,7 @@ func (p *ConnectivityManagerProxy) IsActiveNetworkMetered(
 	}()
 	_data.WriteInterfaceToken(DescriptorIConnectivityManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerIsActiveNetworkMetered, TransactionIConnectivityManagerIsActiveNetworkMetered)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerIsActiveNetworkMetered)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerIsActiveNetworkMetered, _err)
 	}
@@ -1622,11 +1622,7 @@ func (p *ConnectivityManagerProxy) RequestRouteToHostAddress(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(networkType)
-		if hostAddress == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(hostAddress)
-		}
+		_data.WriteByteArray(hostAddress)
 		_data.WriteString16(callingPackageName)
 		_data.WriteString16(callingAttributionTag)
 	} else {
@@ -1636,11 +1632,7 @@ func (p *ConnectivityManagerProxy) RequestRouteToHostAddress(
 			case 0:
 				_data.WriteInt32(networkType)
 			case 1:
-				if hostAddress == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(hostAddress)
-				}
+				_data.WriteByteArray(hostAddress)
 			case 2:
 				_data.WriteString16(callingPackageName)
 			case 3:
@@ -1649,7 +1641,7 @@ func (p *ConnectivityManagerProxy) RequestRouteToHostAddress(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerRequestRouteToHostAddress, TransactionIConnectivityManagerRequestRouteToHostAddress)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerRequestRouteToHostAddress)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerRequestRouteToHostAddress, _err)
 	}
@@ -1709,7 +1701,7 @@ func (p *ConnectivityManagerProxy) GetLastTetherError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerGetLastTetherError, TransactionIConnectivityManagerGetLastTetherError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetLastTetherError)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerGetLastTetherError, _err)
 	}
@@ -1753,7 +1745,7 @@ func (p *ConnectivityManagerProxy) GetTetherableIfaces(
 	}()
 	_data.WriteInterfaceToken(DescriptorIConnectivityManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerGetTetherableIfaces, TransactionIConnectivityManagerGetTetherableIfaces)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetTetherableIfaces)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerGetTetherableIfaces, _err)
 	}
@@ -1810,7 +1802,7 @@ func (p *ConnectivityManagerProxy) GetTetheredIfaces(
 	}()
 	_data.WriteInterfaceToken(DescriptorIConnectivityManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerGetTetheredIfaces, TransactionIConnectivityManagerGetTetheredIfaces)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetTetheredIfaces)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerGetTetheredIfaces, _err)
 	}
@@ -1867,7 +1859,7 @@ func (p *ConnectivityManagerProxy) GetTetheringErroredIfaces(
 	}()
 	_data.WriteInterfaceToken(DescriptorIConnectivityManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerGetTetheringErroredIfaces, TransactionIConnectivityManagerGetTetheringErroredIfaces)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetTetheringErroredIfaces)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerGetTetheringErroredIfaces, _err)
 	}
@@ -1924,7 +1916,7 @@ func (p *ConnectivityManagerProxy) GetTetherableUsbRegexs(
 	}()
 	_data.WriteInterfaceToken(DescriptorIConnectivityManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerGetTetherableUsbRegexs, TransactionIConnectivityManagerGetTetherableUsbRegexs)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetTetherableUsbRegexs)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerGetTetherableUsbRegexs, _err)
 	}
@@ -1981,7 +1973,7 @@ func (p *ConnectivityManagerProxy) GetTetherableWifiRegexs(
 	}()
 	_data.WriteInterfaceToken(DescriptorIConnectivityManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerGetTetherableWifiRegexs, TransactionIConnectivityManagerGetTetherableWifiRegexs)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetTetherableWifiRegexs)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerGetTetherableWifiRegexs, _err)
 	}
@@ -2059,7 +2051,7 @@ func (p *ConnectivityManagerProxy) ReportInetCondition(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerReportInetCondition, TransactionIConnectivityManagerReportInetCondition)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerReportInetCondition)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerReportInetCondition, _err)
 	}
@@ -2125,7 +2117,7 @@ func (p *ConnectivityManagerProxy) ReportNetworkConnectivity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerReportNetworkConnectivity, TransactionIConnectivityManagerReportNetworkConnectivity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerReportNetworkConnectivity)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerReportNetworkConnectivity, _err)
 	}
@@ -2164,7 +2156,7 @@ func (p *ConnectivityManagerProxy) GetGlobalProxy(
 	}()
 	_data.WriteInterfaceToken(DescriptorIConnectivityManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerGetGlobalProxy, TransactionIConnectivityManagerGetGlobalProxy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetGlobalProxy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerGetGlobalProxy, _err)
 	}
@@ -2232,7 +2224,7 @@ func (p *ConnectivityManagerProxy) SetGlobalProxy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerSetGlobalProxy, TransactionIConnectivityManagerSetGlobalProxy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerSetGlobalProxy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerSetGlobalProxy, _err)
 	}
@@ -2293,7 +2285,7 @@ func (p *ConnectivityManagerProxy) GetProxyForNetwork(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerGetProxyForNetwork, TransactionIConnectivityManagerGetProxyForNetwork)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetProxyForNetwork)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerGetProxyForNetwork, _err)
 	}
@@ -2350,7 +2342,9 @@ func (p *ConnectivityManagerProxy) SetRequireVpnForUids(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(requireVpn)
-		{
+		if ranges == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(ranges)))
 			for _, _item := range ranges {
 				_data.WriteInt32(1)
@@ -2366,7 +2360,9 @@ func (p *ConnectivityManagerProxy) SetRequireVpnForUids(
 			case 0:
 				_data.WriteBool(requireVpn)
 			case 1:
-				{
+				if ranges == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(ranges)))
 					for _, _item := range ranges {
 						_data.WriteInt32(1)
@@ -2379,7 +2375,7 @@ func (p *ConnectivityManagerProxy) SetRequireVpnForUids(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerSetRequireVpnForUids, TransactionIConnectivityManagerSetRequireVpnForUids)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerSetRequireVpnForUids)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerSetRequireVpnForUids, _err)
 	}
@@ -2434,7 +2430,7 @@ func (p *ConnectivityManagerProxy) SetLegacyLockdownVpnEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerSetLegacyLockdownVpnEnabled, TransactionIConnectivityManagerSetLegacyLockdownVpnEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerSetLegacyLockdownVpnEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerSetLegacyLockdownVpnEnabled, _err)
 	}
@@ -2499,7 +2495,7 @@ func (p *ConnectivityManagerProxy) SetProvisioningNotificationVisible(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerSetProvisioningNotificationVisible, TransactionIConnectivityManagerSetProvisioningNotificationVisible)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerSetProvisioningNotificationVisible)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerSetProvisioningNotificationVisible, _err)
 	}
@@ -2554,7 +2550,7 @@ func (p *ConnectivityManagerProxy) SetAirplaneMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerSetAirplaneMode, TransactionIConnectivityManagerSetAirplaneMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerSetAirplaneMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerSetAirplaneMode, _err)
 	}
@@ -2615,7 +2611,7 @@ func (p *ConnectivityManagerProxy) RequestBandwidthUpdate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerRequestBandwidthUpdate, TransactionIConnectivityManagerRequestBandwidthUpdate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerRequestBandwidthUpdate)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerRequestBandwidthUpdate, _err)
 	}
@@ -2690,7 +2686,7 @@ func (p *ConnectivityManagerProxy) RegisterNetworkProvider(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerRegisterNetworkProvider, TransactionIConnectivityManagerRegisterNetworkProvider)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerRegisterNetworkProvider)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerRegisterNetworkProvider, _err)
 	}
@@ -2765,7 +2761,7 @@ func (p *ConnectivityManagerProxy) UnregisterNetworkProvider(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerUnregisterNetworkProvider, TransactionIConnectivityManagerUnregisterNetworkProvider)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerUnregisterNetworkProvider)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerUnregisterNetworkProvider, _err)
 	}
@@ -2828,7 +2824,7 @@ func (p *ConnectivityManagerProxy) DeclareNetworkRequestUnfulfillable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerDeclareNetworkRequestUnfulfillable, TransactionIConnectivityManagerDeclareNetworkRequestUnfulfillable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerDeclareNetworkRequestUnfulfillable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerDeclareNetworkRequestUnfulfillable, _err)
 	}
@@ -2947,7 +2943,7 @@ func (p *ConnectivityManagerProxy) RegisterNetworkAgent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerRegisterNetworkAgent, TransactionIConnectivityManagerRegisterNetworkAgent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerRegisterNetworkAgent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerRegisterNetworkAgent, _err)
 	}
@@ -3079,7 +3075,7 @@ func (p *ConnectivityManagerProxy) RequestNetwork(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerRequestNetwork, TransactionIConnectivityManagerRequestNetwork)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerRequestNetwork)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerRequestNetwork, _err)
 	}
@@ -3177,7 +3173,7 @@ func (p *ConnectivityManagerProxy) PendingRequestForNetwork(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerPendingRequestForNetwork, TransactionIConnectivityManagerPendingRequestForNetwork)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerPendingRequestForNetwork)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerPendingRequestForNetwork, _err)
 	}
@@ -3257,7 +3253,7 @@ func (p *ConnectivityManagerProxy) ReleasePendingNetworkRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerReleasePendingNetworkRequest, TransactionIConnectivityManagerReleasePendingNetworkRequest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerReleasePendingNetworkRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerReleasePendingNetworkRequest, _err)
 	}
@@ -3359,7 +3355,7 @@ func (p *ConnectivityManagerProxy) ListenForNetwork(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerListenForNetwork, TransactionIConnectivityManagerListenForNetwork)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerListenForNetwork)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerListenForNetwork, _err)
 	}
@@ -3457,7 +3453,7 @@ func (p *ConnectivityManagerProxy) PendingListenForNetwork(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerPendingListenForNetwork, TransactionIConnectivityManagerPendingListenForNetwork)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerPendingListenForNetwork)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerPendingListenForNetwork, _err)
 	}
@@ -3520,7 +3516,7 @@ func (p *ConnectivityManagerProxy) ReleaseNetworkRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerReleaseNetworkRequest, TransactionIConnectivityManagerReleaseNetworkRequest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerReleaseNetworkRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerReleaseNetworkRequest, _err)
 	}
@@ -3591,7 +3587,7 @@ func (p *ConnectivityManagerProxy) SetAcceptUnvalidated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerSetAcceptUnvalidated, TransactionIConnectivityManagerSetAcceptUnvalidated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerSetAcceptUnvalidated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerSetAcceptUnvalidated, _err)
 	}
@@ -3662,7 +3658,7 @@ func (p *ConnectivityManagerProxy) SetAcceptPartialConnectivity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerSetAcceptPartialConnectivity, TransactionIConnectivityManagerSetAcceptPartialConnectivity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerSetAcceptPartialConnectivity)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerSetAcceptPartialConnectivity, _err)
 	}
@@ -3723,7 +3719,7 @@ func (p *ConnectivityManagerProxy) SetAvoidUnvalidated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerSetAvoidUnvalidated, TransactionIConnectivityManagerSetAvoidUnvalidated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerSetAvoidUnvalidated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerSetAvoidUnvalidated, _err)
 	}
@@ -3784,7 +3780,7 @@ func (p *ConnectivityManagerProxy) StartCaptivePortalApp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerStartCaptivePortalApp, TransactionIConnectivityManagerStartCaptivePortalApp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerStartCaptivePortalApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerStartCaptivePortalApp, _err)
 	}
@@ -3860,7 +3856,7 @@ func (p *ConnectivityManagerProxy) StartCaptivePortalAppInternal(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerStartCaptivePortalAppInternal, TransactionIConnectivityManagerStartCaptivePortalAppInternal)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerStartCaptivePortalAppInternal)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerStartCaptivePortalAppInternal, _err)
 	}
@@ -3904,7 +3900,7 @@ func (p *ConnectivityManagerProxy) ShouldAvoidBadWifi(
 	}()
 	_data.WriteInterfaceToken(DescriptorIConnectivityManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerShouldAvoidBadWifi, TransactionIConnectivityManagerShouldAvoidBadWifi)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerShouldAvoidBadWifi)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerShouldAvoidBadWifi, _err)
 	}
@@ -3970,7 +3966,7 @@ func (p *ConnectivityManagerProxy) GetMultipathPreference(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerGetMultipathPreference, TransactionIConnectivityManagerGetMultipathPreference)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetMultipathPreference)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerGetMultipathPreference, _err)
 	}
@@ -4014,7 +4010,7 @@ func (p *ConnectivityManagerProxy) GetDefaultRequest(
 	}()
 	_data.WriteInterfaceToken(DescriptorIConnectivityManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerGetDefaultRequest, TransactionIConnectivityManagerGetDefaultRequest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetDefaultRequest)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerGetDefaultRequest, _err)
 	}
@@ -4079,7 +4075,7 @@ func (p *ConnectivityManagerProxy) GetRestoreDefaultNetworkDelay(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerGetRestoreDefaultNetworkDelay, TransactionIConnectivityManagerGetRestoreDefaultNetworkDelay)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetRestoreDefaultNetworkDelay)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerGetRestoreDefaultNetworkDelay, _err)
 	}
@@ -4123,7 +4119,7 @@ func (p *ConnectivityManagerProxy) FactoryReset(
 	}()
 	_data.WriteInterfaceToken(DescriptorIConnectivityManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerFactoryReset, TransactionIConnectivityManagerFactoryReset)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerFactoryReset)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerFactoryReset, _err)
 	}
@@ -4217,7 +4213,7 @@ func (p *ConnectivityManagerProxy) StartNattKeepalive(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerStartNattKeepalive, TransactionIConnectivityManagerStartNattKeepalive)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerStartNattKeepalive)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerStartNattKeepalive, _err)
 	}
@@ -4337,7 +4333,7 @@ func (p *ConnectivityManagerProxy) StartNattKeepaliveWithFd(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerStartNattKeepaliveWithFd, TransactionIConnectivityManagerStartNattKeepaliveWithFd)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerStartNattKeepaliveWithFd)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerStartNattKeepaliveWithFd, _err)
 	}
@@ -4426,7 +4422,7 @@ func (p *ConnectivityManagerProxy) StartTcpKeepalive(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerStartTcpKeepalive, TransactionIConnectivityManagerStartTcpKeepalive)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerStartTcpKeepalive)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerStartTcpKeepalive, _err)
 	}
@@ -4494,7 +4490,7 @@ func (p *ConnectivityManagerProxy) StopKeepalive(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerStopKeepalive, TransactionIConnectivityManagerStopKeepalive)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerStopKeepalive)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerStopKeepalive, _err)
 	}
@@ -4538,7 +4534,7 @@ func (p *ConnectivityManagerProxy) GetSupportedKeepalives(
 	}()
 	_data.WriteInterfaceToken(DescriptorIConnectivityManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerGetSupportedKeepalives, TransactionIConnectivityManagerGetSupportedKeepalives)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetSupportedKeepalives)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerGetSupportedKeepalives, _err)
 	}
@@ -4595,7 +4591,7 @@ func (p *ConnectivityManagerProxy) GetCaptivePortalServerUrl(
 	}()
 	_data.WriteInterfaceToken(DescriptorIConnectivityManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerGetCaptivePortalServerUrl, TransactionIConnectivityManagerGetCaptivePortalServerUrl)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetCaptivePortalServerUrl)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerGetCaptivePortalServerUrl, _err)
 	}
@@ -4639,7 +4635,7 @@ func (p *ConnectivityManagerProxy) GetNetworkWatchlistConfigHash(
 	}()
 	_data.WriteInterfaceToken(DescriptorIConnectivityManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerGetNetworkWatchlistConfigHash, TransactionIConnectivityManagerGetNetworkWatchlistConfigHash)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetNetworkWatchlistConfigHash)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerGetNetworkWatchlistConfigHash, _err)
 	}
@@ -4702,7 +4698,7 @@ func (p *ConnectivityManagerProxy) GetConnectionOwnerUid(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerGetConnectionOwnerUid, TransactionIConnectivityManagerGetConnectionOwnerUid)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetConnectionOwnerUid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerGetConnectionOwnerUid, _err)
 	}
@@ -4783,7 +4779,7 @@ func (p *ConnectivityManagerProxy) RegisterConnectivityDiagnosticsCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerRegisterConnectivityDiagnosticsCallback, TransactionIConnectivityManagerRegisterConnectivityDiagnosticsCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerRegisterConnectivityDiagnosticsCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerRegisterConnectivityDiagnosticsCallback, _err)
 	}
@@ -4851,7 +4847,7 @@ func (p *ConnectivityManagerProxy) UnregisterConnectivityDiagnosticsCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerUnregisterConnectivityDiagnosticsCallback, TransactionIConnectivityManagerUnregisterConnectivityDiagnosticsCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerUnregisterConnectivityDiagnosticsCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerUnregisterConnectivityDiagnosticsCallback, _err)
 	}
@@ -4899,7 +4895,7 @@ func (p *ConnectivityManagerProxy) StartOrGetTestNetworkService(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIConnectivityManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerStartOrGetTestNetworkService, TransactionIConnectivityManagerStartOrGetTestNetworkService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerStartOrGetTestNetworkService)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerStartOrGetTestNetworkService, _err)
 	}
@@ -4992,7 +4988,7 @@ func (p *ConnectivityManagerProxy) SimulateDataStall(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerSimulateDataStall, TransactionIConnectivityManagerSimulateDataStall)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerSimulateDataStall)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerSimulateDataStall, _err)
 	}
@@ -5031,7 +5027,7 @@ func (p *ConnectivityManagerProxy) SystemReady(
 	}()
 	_data.WriteInterfaceToken(DescriptorIConnectivityManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerSystemReady, TransactionIConnectivityManagerSystemReady)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerSystemReady)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerSystemReady, _err)
 	}
@@ -5094,7 +5090,7 @@ func (p *ConnectivityManagerProxy) RegisterNetworkActivityListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerRegisterNetworkActivityListener, TransactionIConnectivityManagerRegisterNetworkActivityListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerRegisterNetworkActivityListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerRegisterNetworkActivityListener, _err)
 	}
@@ -5162,7 +5158,7 @@ func (p *ConnectivityManagerProxy) UnregisterNetworkActivityListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerUnregisterNetworkActivityListener, TransactionIConnectivityManagerUnregisterNetworkActivityListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerUnregisterNetworkActivityListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerUnregisterNetworkActivityListener, _err)
 	}
@@ -5206,7 +5202,7 @@ func (p *ConnectivityManagerProxy) IsDefaultNetworkActive(
 	}()
 	_data.WriteInterfaceToken(DescriptorIConnectivityManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerIsDefaultNetworkActive, TransactionIConnectivityManagerIsDefaultNetworkActive)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerIsDefaultNetworkActive)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerIsDefaultNetworkActive, _err)
 	}
@@ -5285,7 +5281,7 @@ func (p *ConnectivityManagerProxy) RegisterQosSocketCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerRegisterQosSocketCallback, TransactionIConnectivityManagerRegisterQosSocketCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerRegisterQosSocketCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerRegisterQosSocketCallback, _err)
 	}
@@ -5353,7 +5349,7 @@ func (p *ConnectivityManagerProxy) UnregisterQosCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerUnregisterQosCallback, TransactionIConnectivityManagerUnregisterQosCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerUnregisterQosCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerUnregisterQosCallback, _err)
 	}
@@ -5429,7 +5425,7 @@ func (p *ConnectivityManagerProxy) SetOemNetworkPreference(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerSetOemNetworkPreference, TransactionIConnectivityManagerSetOemNetworkPreference)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerSetOemNetworkPreference)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerSetOemNetworkPreference, _err)
 	}
@@ -5524,7 +5520,7 @@ func (p *ConnectivityManagerProxy) SetProfileNetworkPreferences(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerSetProfileNetworkPreferences, TransactionIConnectivityManagerSetProfileNetworkPreferences)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerSetProfileNetworkPreferences)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerSetProfileNetworkPreferences, _err)
 	}
@@ -5568,7 +5564,7 @@ func (p *ConnectivityManagerProxy) GetRestrictBackgroundStatusByCaller(
 	}()
 	_data.WriteInterfaceToken(DescriptorIConnectivityManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerGetRestrictBackgroundStatusByCaller, TransactionIConnectivityManagerGetRestrictBackgroundStatusByCaller)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetRestrictBackgroundStatusByCaller)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerGetRestrictBackgroundStatusByCaller, _err)
 	}
@@ -5660,7 +5656,7 @@ func (p *ConnectivityManagerProxy) OfferNetwork(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerOfferNetwork, TransactionIConnectivityManagerOfferNetwork)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerOfferNetwork)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerOfferNetwork, _err)
 	}
@@ -5728,7 +5724,7 @@ func (p *ConnectivityManagerProxy) UnofferNetwork(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerUnofferNetwork, TransactionIConnectivityManagerUnofferNetwork)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerUnofferNetwork)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerUnofferNetwork, _err)
 	}
@@ -5788,7 +5784,7 @@ func (p *ConnectivityManagerProxy) SetTestAllowBadWifiUntil(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerSetTestAllowBadWifiUntil, TransactionIConnectivityManagerSetTestAllowBadWifiUntil)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerSetTestAllowBadWifiUntil)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerSetTestAllowBadWifiUntil, _err)
 	}
@@ -5843,7 +5839,7 @@ func (p *ConnectivityManagerProxy) SetDataSaverEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerSetDataSaverEnabled, TransactionIConnectivityManagerSetDataSaverEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerSetDataSaverEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerSetDataSaverEnabled, _err)
 	}
@@ -5903,7 +5899,7 @@ func (p *ConnectivityManagerProxy) UpdateMeteredNetworkAllowList(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerUpdateMeteredNetworkAllowList, TransactionIConnectivityManagerUpdateMeteredNetworkAllowList)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerUpdateMeteredNetworkAllowList)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerUpdateMeteredNetworkAllowList, _err)
 	}
@@ -5963,7 +5959,7 @@ func (p *ConnectivityManagerProxy) UpdateMeteredNetworkDenyList(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerUpdateMeteredNetworkDenyList, TransactionIConnectivityManagerUpdateMeteredNetworkDenyList)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerUpdateMeteredNetworkDenyList)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerUpdateMeteredNetworkDenyList, _err)
 	}
@@ -6028,7 +6024,7 @@ func (p *ConnectivityManagerProxy) SetUidFirewallRule(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerSetUidFirewallRule, TransactionIConnectivityManagerSetUidFirewallRule)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerSetUidFirewallRule)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerSetUidFirewallRule, _err)
 	}
@@ -6088,7 +6084,7 @@ func (p *ConnectivityManagerProxy) GetUidFirewallRule(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerGetUidFirewallRule, TransactionIConnectivityManagerGetUidFirewallRule)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetUidFirewallRule)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerGetUidFirewallRule, _err)
 	}
@@ -6153,7 +6149,7 @@ func (p *ConnectivityManagerProxy) SetFirewallChainEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerSetFirewallChainEnabled, TransactionIConnectivityManagerSetFirewallChainEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerSetFirewallChainEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerSetFirewallChainEnabled, _err)
 	}
@@ -6208,7 +6204,7 @@ func (p *ConnectivityManagerProxy) GetFirewallChainEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerGetFirewallChainEnabled, TransactionIConnectivityManagerGetFirewallChainEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetFirewallChainEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerGetFirewallChainEnabled, _err)
 	}
@@ -6260,7 +6256,9 @@ func (p *ConnectivityManagerProxy) ReplaceFirewallChain(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(chain)
-		{
+		if uids == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(uids)))
 			for _, _item := range uids {
 				_data.WriteInt32(_item)
@@ -6273,7 +6271,9 @@ func (p *ConnectivityManagerProxy) ReplaceFirewallChain(
 			case 0:
 				_data.WriteInt32(chain)
 			case 1:
-				{
+				if uids == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(uids)))
 					for _, _item := range uids {
 						_data.WriteInt32(_item)
@@ -6283,7 +6283,7 @@ func (p *ConnectivityManagerProxy) ReplaceFirewallChain(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerReplaceFirewallChain, TransactionIConnectivityManagerReplaceFirewallChain)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerReplaceFirewallChain)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerReplaceFirewallChain, _err)
 	}
@@ -6326,7 +6326,7 @@ func (p *ConnectivityManagerProxy) GetCompanionDeviceManagerProxyService(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIConnectivityManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerGetCompanionDeviceManagerProxyService, TransactionIConnectivityManagerGetCompanionDeviceManagerProxyService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetCompanionDeviceManagerProxyService)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerGetCompanionDeviceManagerProxyService, _err)
 	}
@@ -6384,7 +6384,9 @@ func (p *ConnectivityManagerProxy) SetVpnNetworkPreference(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(session)
-		{
+		if ranges == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(ranges)))
 			for _, _item := range ranges {
 				_data.WriteInt32(1)
@@ -6400,7 +6402,9 @@ func (p *ConnectivityManagerProxy) SetVpnNetworkPreference(
 			case 0:
 				_data.WriteString16(session)
 			case 1:
-				{
+				if ranges == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(ranges)))
 					for _, _item := range ranges {
 						_data.WriteInt32(1)
@@ -6413,7 +6417,7 @@ func (p *ConnectivityManagerProxy) SetVpnNetworkPreference(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerSetVpnNetworkPreference, TransactionIConnectivityManagerSetVpnNetworkPreference)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerSetVpnNetworkPreference)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerSetVpnNetworkPreference, _err)
 	}
@@ -6468,7 +6472,7 @@ func (p *ConnectivityManagerProxy) SetTestLowTcpPollingTimerForKeepalive(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerSetTestLowTcpPollingTimerForKeepalive, TransactionIConnectivityManagerSetTestLowTcpPollingTimerForKeepalive)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerSetTestLowTcpPollingTimerForKeepalive)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerSetTestLowTcpPollingTimerForKeepalive, _err)
 	}
@@ -6511,7 +6515,7 @@ func (p *ConnectivityManagerProxy) GetRoutingCoordinatorService(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIConnectivityManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityManager, MethodIConnectivityManagerGetRoutingCoordinatorService, TransactionIConnectivityManagerGetRoutingCoordinatorService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityManager, MethodIConnectivityManagerGetRoutingCoordinatorService)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityManager, MethodIConnectivityManagerGetRoutingCoordinatorService, _err)
 	}

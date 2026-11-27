@@ -25,7 +25,11 @@ func (s *A2dpRemoteCapabilities) MarshalParcel(
 	if _err := s.Id.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	p.WriteByteArray(s.Capabilities)
+	if s.Capabilities == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Capabilities)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

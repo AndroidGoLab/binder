@@ -38,9 +38,7 @@ func (s *NetworkScanRequest) MarshalParcel(
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.Type)
 	p.WriteInt32(s.Interval)
-	if s.Specifiers == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Specifiers)))
 		for _, _item := range s.Specifiers {
 			p.WriteInt32(1)
@@ -52,9 +50,7 @@ func (s *NetworkScanRequest) MarshalParcel(
 	p.WriteInt32(s.MaxSearchTime)
 	p.WriteBool(s.IncrementalResults)
 	p.WriteInt32(s.IncrementalResultsPeriodicity)
-	if s.MccMncs == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.MccMncs)))
 		for _, _item := range s.MccMncs {
 			p.WriteString16(_item)

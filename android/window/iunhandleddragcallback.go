@@ -67,7 +67,7 @@ func (p *UnhandledDragCallbackProxy) NotifyUnhandledDropComplete(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUnhandledDragCallback, MethodIUnhandledDragCallbackNotifyUnhandledDropComplete, TransactionIUnhandledDragCallbackNotifyUnhandledDropComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUnhandledDragCallback, MethodIUnhandledDragCallbackNotifyUnhandledDropComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUnhandledDragCallback, MethodIUnhandledDragCallbackNotifyUnhandledDropComplete, _err)
 	}

@@ -51,7 +51,7 @@ func (p *CameraOfflineSessionProxy) Disconnect(
 	}()
 	_data.WriteInterfaceToken(DescriptorICameraOfflineSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraOfflineSession, MethodICameraOfflineSessionDisconnect, TransactionICameraOfflineSessionDisconnect)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraOfflineSession, MethodICameraOfflineSessionDisconnect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraOfflineSession, MethodICameraOfflineSessionDisconnect, _err)
 	}

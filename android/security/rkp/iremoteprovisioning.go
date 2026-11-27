@@ -80,7 +80,7 @@ func (p *RemoteProvisioningProxy) GetRegistration(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteProvisioning, MethodIRemoteProvisioningGetRegistration, TransactionIRemoteProvisioningGetRegistration)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteProvisioning, MethodIRemoteProvisioningGetRegistration)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteProvisioning, MethodIRemoteProvisioningGetRegistration, _err)
 	}

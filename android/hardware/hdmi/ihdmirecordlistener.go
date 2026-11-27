@@ -76,7 +76,7 @@ func (p *HdmiRecordListenerProxy) GetOneTouchRecordSource(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiRecordListener, MethodIHdmiRecordListenerGetOneTouchRecordSource, TransactionIHdmiRecordListenerGetOneTouchRecordSource)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiRecordListener, MethodIHdmiRecordListenerGetOneTouchRecordSource)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiRecordListener, MethodIHdmiRecordListenerGetOneTouchRecordSource, _err)
 	}
@@ -141,7 +141,7 @@ func (p *HdmiRecordListenerProxy) OnOneTouchRecordResult(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiRecordListener, MethodIHdmiRecordListenerOnOneTouchRecordResult, TransactionIHdmiRecordListenerOnOneTouchRecordResult)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiRecordListener, MethodIHdmiRecordListenerOnOneTouchRecordResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiRecordListener, MethodIHdmiRecordListenerOnOneTouchRecordResult, _err)
 	}
@@ -201,7 +201,7 @@ func (p *HdmiRecordListenerProxy) OnTimerRecordingResult(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiRecordListener, MethodIHdmiRecordListenerOnTimerRecordingResult, TransactionIHdmiRecordListenerOnTimerRecordingResult)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiRecordListener, MethodIHdmiRecordListenerOnTimerRecordingResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiRecordListener, MethodIHdmiRecordListenerOnTimerRecordingResult, _err)
 	}
@@ -261,7 +261,7 @@ func (p *HdmiRecordListenerProxy) OnClearTimerRecordingResult(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiRecordListener, MethodIHdmiRecordListenerOnClearTimerRecordingResult, TransactionIHdmiRecordListenerOnClearTimerRecordingResult)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiRecordListener, MethodIHdmiRecordListenerOnClearTimerRecordingResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiRecordListener, MethodIHdmiRecordListenerOnClearTimerRecordingResult, _err)
 	}

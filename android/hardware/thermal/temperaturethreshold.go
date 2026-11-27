@@ -23,17 +23,13 @@ func (s *TemperatureThreshold) MarshalParcel(
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(int32(s.Type))
 	p.WriteString16(s.Name)
-	if s.HotThrottlingThresholds == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.HotThrottlingThresholds)))
 		for _, _item := range s.HotThrottlingThresholds {
 			p.WriteFloat32(_item)
 		}
 	}
-	if s.ColdThrottlingThresholds == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.ColdThrottlingThresholds)))
 		for _, _item := range s.ColdThrottlingThresholds {
 			p.WriteFloat32(_item)

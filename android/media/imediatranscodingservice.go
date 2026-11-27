@@ -100,7 +100,7 @@ func (p *MediaTranscodingServiceProxy) RegisterClient(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaTranscodingService, MethodIMediaTranscodingServiceRegisterClient, TransactionIMediaTranscodingServiceRegisterClient)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaTranscodingService, MethodIMediaTranscodingServiceRegisterClient)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaTranscodingService, MethodIMediaTranscodingServiceRegisterClient, _err)
 	}
@@ -152,7 +152,7 @@ func (p *MediaTranscodingServiceProxy) GetNumOfClients(
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaTranscodingService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaTranscodingService, MethodIMediaTranscodingServiceGetNumOfClients, TransactionIMediaTranscodingServiceGetNumOfClients)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaTranscodingService, MethodIMediaTranscodingServiceGetNumOfClients)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaTranscodingService, MethodIMediaTranscodingServiceGetNumOfClients, _err)
 	}

@@ -101,7 +101,7 @@ func (p *DreamServiceProxy) Attach(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDreamService, MethodIDreamServiceAttach, TransactionIDreamServiceAttach)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamService, MethodIDreamServiceAttach)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamService, MethodIDreamServiceAttach, _err)
 	}
@@ -129,7 +129,7 @@ func (p *DreamServiceProxy) Detach(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDreamService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDreamService, MethodIDreamServiceDetach, TransactionIDreamServiceDetach)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamService, MethodIDreamServiceDetach)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamService, MethodIDreamServiceDetach, _err)
 	}
@@ -157,7 +157,7 @@ func (p *DreamServiceProxy) WakeUp(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDreamService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDreamService, MethodIDreamServiceWakeUp, TransactionIDreamServiceWakeUp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamService, MethodIDreamServiceWakeUp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamService, MethodIDreamServiceWakeUp, _err)
 	}

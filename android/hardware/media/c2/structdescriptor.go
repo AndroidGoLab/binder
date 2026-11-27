@@ -20,9 +20,7 @@ func (s *StructDescriptor) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.Type)
-	if s.Fields == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Fields)))
 		for _, _item := range s.Fields {
 			p.WriteInt32(1)

@@ -91,7 +91,7 @@ func (p *SplitSelectListenerProxy) OnRequestSplitSelect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISplitSelectListener, MethodISplitSelectListenerOnRequestSplitSelect, TransactionISplitSelectListenerOnRequestSplitSelect)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISplitSelectListener, MethodISplitSelectListenerOnRequestSplitSelect)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISplitSelectListener, MethodISplitSelectListenerOnRequestSplitSelect, _err)
 	}

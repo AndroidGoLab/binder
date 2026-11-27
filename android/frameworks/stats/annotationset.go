@@ -20,9 +20,7 @@ func (s *AnnotationSet) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.ValueIndex)
-	if s.Annotations == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Annotations)))
 		for _, _item := range s.Annotations {
 			p.WriteInt32(1)

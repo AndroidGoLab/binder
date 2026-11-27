@@ -22,9 +22,7 @@ func (s *AudioHalEngineConfig) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.DefaultProductStrategyId)
-	if s.ProductStrategies == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.ProductStrategies)))
 		for _, _item := range s.ProductStrategies {
 			p.WriteInt32(1)
@@ -33,9 +31,7 @@ func (s *AudioHalEngineConfig) MarshalParcel(
 			}
 		}
 	}
-	if s.VolumeGroups == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.VolumeGroups)))
 		for _, _item := range s.VolumeGroups {
 			p.WriteInt32(1)

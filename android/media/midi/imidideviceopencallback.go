@@ -84,7 +84,7 @@ func (p *MidiDeviceOpenCallbackProxy) OnDeviceOpened(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMidiDeviceOpenCallback, MethodIMidiDeviceOpenCallbackOnDeviceOpened, TransactionIMidiDeviceOpenCallbackOnDeviceOpened)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMidiDeviceOpenCallback, MethodIMidiDeviceOpenCallbackOnDeviceOpened)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMidiDeviceOpenCallback, MethodIMidiDeviceOpenCallbackOnDeviceOpened, _err)
 	}

@@ -84,7 +84,7 @@ func (p *RemoteStorageServiceProxy) GetReadOnlyFileDescriptor(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteStorageService, MethodIRemoteStorageServiceGetReadOnlyFileDescriptor, TransactionIRemoteStorageServiceGetReadOnlyFileDescriptor)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteStorageService, MethodIRemoteStorageServiceGetReadOnlyFileDescriptor)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteStorageService, MethodIRemoteStorageServiceGetReadOnlyFileDescriptor, _err)
 	}
@@ -149,7 +149,7 @@ func (p *RemoteStorageServiceProxy) GetReadOnlyFeatureFileDescriptorMap(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteStorageService, MethodIRemoteStorageServiceGetReadOnlyFeatureFileDescriptorMap, TransactionIRemoteStorageServiceGetReadOnlyFeatureFileDescriptorMap)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteStorageService, MethodIRemoteStorageServiceGetReadOnlyFeatureFileDescriptorMap)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteStorageService, MethodIRemoteStorageServiceGetReadOnlyFeatureFileDescriptorMap, _err)
 	}

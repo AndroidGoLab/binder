@@ -75,7 +75,7 @@ func (p *SoundDoseCallbackProxy) OnMomentaryExposure(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundDoseCallback, MethodISoundDoseCallbackOnMomentaryExposure, TransactionISoundDoseCallbackOnMomentaryExposure)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundDoseCallback, MethodISoundDoseCallbackOnMomentaryExposure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundDoseCallback, MethodISoundDoseCallbackOnMomentaryExposure, _err)
 	}
@@ -111,7 +111,9 @@ func (p *SoundDoseCallbackProxy) OnNewCsdValue(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteFloat32(currentCsd)
-		{
+		if records == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(records)))
 			for _, _item := range records {
 				_data.WriteInt32(1)
@@ -127,7 +129,9 @@ func (p *SoundDoseCallbackProxy) OnNewCsdValue(
 			case 0:
 				_data.WriteFloat32(currentCsd)
 			case 1:
-				{
+				if records == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(records)))
 					for _, _item := range records {
 						_data.WriteInt32(1)
@@ -140,7 +144,7 @@ func (p *SoundDoseCallbackProxy) OnNewCsdValue(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundDoseCallback, MethodISoundDoseCallbackOnNewCsdValue, TransactionISoundDoseCallbackOnNewCsdValue)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundDoseCallback, MethodISoundDoseCallbackOnNewCsdValue)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundDoseCallback, MethodISoundDoseCallbackOnNewCsdValue, _err)
 	}

@@ -65,7 +65,9 @@ func (p *ResourceObserverProxy) OnStatusChanged(
 		_data.WriteInt64(int64(event))
 		_data.WriteInt32(uid)
 		_data.WriteInt32(pid)
-		{
+		if observables == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(observables)))
 			for _, _item := range observables {
 				_data.WriteInt32(1)
@@ -85,7 +87,9 @@ func (p *ResourceObserverProxy) OnStatusChanged(
 			case 2:
 				_data.WriteInt32(pid)
 			case 3:
-				{
+				if observables == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(observables)))
 					for _, _item := range observables {
 						_data.WriteInt32(1)
@@ -98,7 +102,7 @@ func (p *ResourceObserverProxy) OnStatusChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIResourceObserver, MethodIResourceObserverOnStatusChanged, TransactionIResourceObserverOnStatusChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIResourceObserver, MethodIResourceObserverOnStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIResourceObserver, MethodIResourceObserverOnStatusChanged, _err)
 	}

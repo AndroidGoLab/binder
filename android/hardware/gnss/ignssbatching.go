@@ -94,7 +94,7 @@ func (p *GnssBatchingProxy) Init(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssBatching, MethodIGnssBatchingInit, TransactionIGnssBatchingInit)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssBatching, MethodIGnssBatchingInit, TransactionIGnssBatchingInit)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssBatching, MethodIGnssBatchingInit, _err)
 	}
@@ -138,7 +138,7 @@ func (p *GnssBatchingProxy) GetBatchSize(
 	}()
 	_data.WriteInterfaceToken(DescriptorIGnssBatching)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssBatching, MethodIGnssBatchingGetBatchSize, TransactionIGnssBatchingGetBatchSize)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssBatching, MethodIGnssBatchingGetBatchSize, TransactionIGnssBatchingGetBatchSize)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssBatching, MethodIGnssBatchingGetBatchSize, _err)
 	}
@@ -204,7 +204,7 @@ func (p *GnssBatchingProxy) Start(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssBatching, MethodIGnssBatchingStart, TransactionIGnssBatchingStart)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssBatching, MethodIGnssBatchingStart, TransactionIGnssBatchingStart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssBatching, MethodIGnssBatchingStart, _err)
 	}
@@ -243,7 +243,7 @@ func (p *GnssBatchingProxy) Flush(
 	}()
 	_data.WriteInterfaceToken(DescriptorIGnssBatching)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssBatching, MethodIGnssBatchingFlush, TransactionIGnssBatchingFlush)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssBatching, MethodIGnssBatchingFlush, TransactionIGnssBatchingFlush)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssBatching, MethodIGnssBatchingFlush, _err)
 	}
@@ -282,7 +282,7 @@ func (p *GnssBatchingProxy) Stop(
 	}()
 	_data.WriteInterfaceToken(DescriptorIGnssBatching)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssBatching, MethodIGnssBatchingStop, TransactionIGnssBatchingStop)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssBatching, MethodIGnssBatchingStop, TransactionIGnssBatchingStop)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssBatching, MethodIGnssBatchingStop, _err)
 	}
@@ -321,7 +321,7 @@ func (p *GnssBatchingProxy) Cleanup(
 	}()
 	_data.WriteInterfaceToken(DescriptorIGnssBatching)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssBatching, MethodIGnssBatchingCleanup, TransactionIGnssBatchingCleanup)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssBatching, MethodIGnssBatchingCleanup, TransactionIGnssBatchingCleanup)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssBatching, MethodIGnssBatchingCleanup, _err)
 	}

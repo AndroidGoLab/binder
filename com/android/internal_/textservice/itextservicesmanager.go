@@ -93,7 +93,7 @@ func (p *TextServicesManagerProxy) GetCurrentSpellChecker(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextServicesManager, MethodITextServicesManagerGetCurrentSpellChecker, TransactionITextServicesManagerGetCurrentSpellChecker)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextServicesManager, MethodITextServicesManagerGetCurrentSpellChecker)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITextServicesManager, MethodITextServicesManagerGetCurrentSpellChecker, _err)
 	}
@@ -168,7 +168,7 @@ func (p *TextServicesManagerProxy) GetCurrentSpellCheckerSubtype(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextServicesManager, MethodITextServicesManagerGetCurrentSpellCheckerSubtype, TransactionITextServicesManagerGetCurrentSpellCheckerSubtype)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextServicesManager, MethodITextServicesManagerGetCurrentSpellCheckerSubtype)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITextServicesManager, MethodITextServicesManagerGetCurrentSpellCheckerSubtype, _err)
 	}
@@ -281,7 +281,7 @@ func (p *TextServicesManagerProxy) GetSpellCheckerService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextServicesManager, MethodITextServicesManagerGetSpellCheckerService, TransactionITextServicesManagerGetSpellCheckerService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextServicesManager, MethodITextServicesManagerGetSpellCheckerService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextServicesManager, MethodITextServicesManagerGetSpellCheckerService, _err)
 	}
@@ -338,7 +338,7 @@ func (p *TextServicesManagerProxy) FinishSpellCheckerService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextServicesManager, MethodITextServicesManagerFinishSpellCheckerService, TransactionITextServicesManagerFinishSpellCheckerService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextServicesManager, MethodITextServicesManagerFinishSpellCheckerService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextServicesManager, MethodITextServicesManagerFinishSpellCheckerService, _err)
 	}
@@ -382,7 +382,7 @@ func (p *TextServicesManagerProxy) IsSpellCheckerEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextServicesManager, MethodITextServicesManagerIsSpellCheckerEnabled, TransactionITextServicesManagerIsSpellCheckerEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextServicesManager, MethodITextServicesManagerIsSpellCheckerEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITextServicesManager, MethodITextServicesManagerIsSpellCheckerEnabled, _err)
 	}
@@ -446,7 +446,7 @@ func (p *TextServicesManagerProxy) GetEnabledSpellCheckers(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextServicesManager, MethodITextServicesManagerGetEnabledSpellCheckers, TransactionITextServicesManagerGetEnabledSpellCheckers)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextServicesManager, MethodITextServicesManagerGetEnabledSpellCheckers)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITextServicesManager, MethodITextServicesManagerGetEnabledSpellCheckers, _err)
 	}

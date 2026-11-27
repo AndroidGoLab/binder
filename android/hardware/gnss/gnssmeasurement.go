@@ -112,9 +112,7 @@ func (s *GnssMeasurement) MarshalParcel(
 	if _err := s.SatellitePvt.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	if s.CorrelationVectors == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.CorrelationVectors)))
 		for _, _item := range s.CorrelationVectors {
 			p.WriteInt32(1)

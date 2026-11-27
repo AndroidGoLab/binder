@@ -51,7 +51,7 @@ func (p *ImsStreamMediaSessionProxy) Close(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsStreamMediaSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsStreamMediaSession, MethodIImsStreamMediaSessionClose, TransactionIImsStreamMediaSessionClose)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsStreamMediaSession, MethodIImsStreamMediaSessionClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsStreamMediaSession, MethodIImsStreamMediaSessionClose, _err)
 	}

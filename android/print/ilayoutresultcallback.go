@@ -90,7 +90,7 @@ func (p *LayoutResultCallbackProxy) OnLayoutStarted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILayoutResultCallback, MethodILayoutResultCallbackOnLayoutStarted, TransactionILayoutResultCallbackOnLayoutStarted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILayoutResultCallback, MethodILayoutResultCallbackOnLayoutStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILayoutResultCallback, MethodILayoutResultCallbackOnLayoutStarted, _err)
 	}
@@ -150,7 +150,7 @@ func (p *LayoutResultCallbackProxy) OnLayoutFinished(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILayoutResultCallback, MethodILayoutResultCallbackOnLayoutFinished, TransactionILayoutResultCallbackOnLayoutFinished)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILayoutResultCallback, MethodILayoutResultCallbackOnLayoutFinished)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILayoutResultCallback, MethodILayoutResultCallbackOnLayoutFinished, _err)
 	}
@@ -203,7 +203,7 @@ func (p *LayoutResultCallbackProxy) OnLayoutFailed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILayoutResultCallback, MethodILayoutResultCallbackOnLayoutFailed, TransactionILayoutResultCallbackOnLayoutFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILayoutResultCallback, MethodILayoutResultCallbackOnLayoutFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILayoutResultCallback, MethodILayoutResultCallbackOnLayoutFailed, _err)
 	}
@@ -247,7 +247,7 @@ func (p *LayoutResultCallbackProxy) OnLayoutCanceled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILayoutResultCallback, MethodILayoutResultCallbackOnLayoutCanceled, TransactionILayoutResultCallbackOnLayoutCanceled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILayoutResultCallback, MethodILayoutResultCallbackOnLayoutCanceled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILayoutResultCallback, MethodILayoutResultCallbackOnLayoutCanceled, _err)
 	}

@@ -82,7 +82,7 @@ func (p *AudioInputCallbackProxy) OnDescriptionChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioInputCallback, MethodIAudioInputCallbackOnDescriptionChanged, TransactionIAudioInputCallbackOnDescriptionChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioInputCallback, MethodIAudioInputCallbackOnDescriptionChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioInputCallback, MethodIAudioInputCallbackOnDescriptionChanged, _err)
 	}
@@ -126,7 +126,7 @@ func (p *AudioInputCallbackProxy) OnStatusChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioInputCallback, MethodIAudioInputCallbackOnStatusChanged, TransactionIAudioInputCallbackOnStatusChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioInputCallback, MethodIAudioInputCallbackOnStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioInputCallback, MethodIAudioInputCallbackOnStatusChanged, _err)
 	}
@@ -180,7 +180,7 @@ func (p *AudioInputCallbackProxy) OnStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioInputCallback, MethodIAudioInputCallbackOnStateChanged, TransactionIAudioInputCallbackOnStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioInputCallback, MethodIAudioInputCallbackOnStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioInputCallback, MethodIAudioInputCallbackOnStateChanged, _err)
 	}
@@ -208,7 +208,7 @@ func (p *AudioInputCallbackProxy) OnSetGainSettingFailed(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioInputCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioInputCallback, MethodIAudioInputCallbackOnSetGainSettingFailed, TransactionIAudioInputCallbackOnSetGainSettingFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioInputCallback, MethodIAudioInputCallbackOnSetGainSettingFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioInputCallback, MethodIAudioInputCallbackOnSetGainSettingFailed, _err)
 	}
@@ -236,7 +236,7 @@ func (p *AudioInputCallbackProxy) OnSetGainModeFailed(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioInputCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioInputCallback, MethodIAudioInputCallbackOnSetGainModeFailed, TransactionIAudioInputCallbackOnSetGainModeFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioInputCallback, MethodIAudioInputCallbackOnSetGainModeFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioInputCallback, MethodIAudioInputCallbackOnSetGainModeFailed, _err)
 	}
@@ -264,7 +264,7 @@ func (p *AudioInputCallbackProxy) OnSetMuteFailed(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioInputCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioInputCallback, MethodIAudioInputCallbackOnSetMuteFailed, TransactionIAudioInputCallbackOnSetMuteFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioInputCallback, MethodIAudioInputCallbackOnSetMuteFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioInputCallback, MethodIAudioInputCallbackOnSetMuteFailed, _err)
 	}

@@ -102,7 +102,7 @@ func (p *StreamOutProxy) GetStreamCommon(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIStreamOut)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutGetStreamCommon, TransactionIStreamOutGetStreamCommon)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutGetStreamCommon, TransactionIStreamOutGetStreamCommon)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamOut, MethodIStreamOutGetStreamCommon, _err)
 	}
@@ -176,7 +176,7 @@ func (p *StreamOutProxy) UpdateMetadata(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutUpdateMetadata, TransactionIStreamOutUpdateMetadata)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutUpdateMetadata, TransactionIStreamOutUpdateMetadata)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamOut, MethodIStreamOutUpdateMetadata, _err)
 	}
@@ -237,7 +237,7 @@ func (p *StreamOutProxy) UpdateOffloadMetadata(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutUpdateOffloadMetadata, TransactionIStreamOutUpdateOffloadMetadata)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutUpdateOffloadMetadata, TransactionIStreamOutUpdateOffloadMetadata)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamOut, MethodIStreamOutUpdateOffloadMetadata, _err)
 	}
@@ -276,7 +276,7 @@ func (p *StreamOutProxy) GetHwVolume(
 	}()
 	_data.WriteInterfaceToken(DescriptorIStreamOut)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutGetHwVolume, TransactionIStreamOutGetHwVolume)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutGetHwVolume, TransactionIStreamOutGetHwVolume)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamOut, MethodIStreamOutGetHwVolume, _err)
 	}
@@ -359,7 +359,7 @@ func (p *StreamOutProxy) SetHwVolume(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutSetHwVolume, TransactionIStreamOutSetHwVolume)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutSetHwVolume, TransactionIStreamOutSetHwVolume)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamOut, MethodIStreamOutSetHwVolume, _err)
 	}
@@ -398,7 +398,7 @@ func (p *StreamOutProxy) GetAudioDescriptionMixLevel(
 	}()
 	_data.WriteInterfaceToken(DescriptorIStreamOut)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutGetAudioDescriptionMixLevel, TransactionIStreamOutGetAudioDescriptionMixLevel)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutGetAudioDescriptionMixLevel, TransactionIStreamOutGetAudioDescriptionMixLevel)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamOut, MethodIStreamOutGetAudioDescriptionMixLevel, _err)
 	}
@@ -458,7 +458,7 @@ func (p *StreamOutProxy) SetAudioDescriptionMixLevel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutSetAudioDescriptionMixLevel, TransactionIStreamOutSetAudioDescriptionMixLevel)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutSetAudioDescriptionMixLevel, TransactionIStreamOutSetAudioDescriptionMixLevel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamOut, MethodIStreamOutSetAudioDescriptionMixLevel, _err)
 	}
@@ -497,7 +497,7 @@ func (p *StreamOutProxy) GetDualMonoMode(
 	}()
 	_data.WriteInterfaceToken(DescriptorIStreamOut)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutGetDualMonoMode, TransactionIStreamOutGetDualMonoMode)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutGetDualMonoMode, TransactionIStreamOutGetDualMonoMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamOut, MethodIStreamOutGetDualMonoMode, _err)
 	}
@@ -558,7 +558,7 @@ func (p *StreamOutProxy) SetDualMonoMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutSetDualMonoMode, TransactionIStreamOutSetDualMonoMode)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutSetDualMonoMode, TransactionIStreamOutSetDualMonoMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamOut, MethodIStreamOutSetDualMonoMode, _err)
 	}
@@ -597,7 +597,7 @@ func (p *StreamOutProxy) GetRecommendedLatencyModes(
 	}()
 	_data.WriteInterfaceToken(DescriptorIStreamOut)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutGetRecommendedLatencyModes, TransactionIStreamOutGetRecommendedLatencyModes)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutGetRecommendedLatencyModes, TransactionIStreamOutGetRecommendedLatencyModes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamOut, MethodIStreamOutGetRecommendedLatencyModes, _err)
 	}
@@ -671,7 +671,7 @@ func (p *StreamOutProxy) SetLatencyMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutSetLatencyMode, TransactionIStreamOutSetLatencyMode)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutSetLatencyMode, TransactionIStreamOutSetLatencyMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamOut, MethodIStreamOutSetLatencyMode, _err)
 	}
@@ -710,7 +710,7 @@ func (p *StreamOutProxy) GetPlaybackRateParameters(
 	}()
 	_data.WriteInterfaceToken(DescriptorIStreamOut)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutGetPlaybackRateParameters, TransactionIStreamOutGetPlaybackRateParameters)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutGetPlaybackRateParameters, TransactionIStreamOutGetPlaybackRateParameters)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamOut, MethodIStreamOutGetPlaybackRateParameters, _err)
 	}
@@ -781,7 +781,7 @@ func (p *StreamOutProxy) SetPlaybackRateParameters(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutSetPlaybackRateParameters, TransactionIStreamOutSetPlaybackRateParameters)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutSetPlaybackRateParameters, TransactionIStreamOutSetPlaybackRateParameters)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamOut, MethodIStreamOutSetPlaybackRateParameters, _err)
 	}
@@ -841,7 +841,7 @@ func (p *StreamOutProxy) SelectPresentation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutSelectPresentation, TransactionIStreamOutSelectPresentation)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutSelectPresentation, TransactionIStreamOutSelectPresentation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamOut, MethodIStreamOutSelectPresentation, _err)
 	}
@@ -965,9 +965,7 @@ func (s *StreamOutStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteFloat32(_item)
@@ -1057,9 +1055,7 @@ func (s *StreamOutStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WritePaddedByte(byte(_item))

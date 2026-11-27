@@ -79,7 +79,7 @@ func (p *TrustListenerProxy) OnEnabledTrustAgentsChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustListener, MethodITrustListenerOnEnabledTrustAgentsChanged, TransactionITrustListenerOnEnabledTrustAgentsChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustListener, MethodITrustListenerOnEnabledTrustAgentsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustListener, MethodITrustListenerOnEnabledTrustAgentsChanged, _err)
 	}
@@ -124,7 +124,9 @@ func (p *TrustListenerProxy) OnTrustChanged(
 		_data.WriteBool(newlyUnlocked)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(flags)
-		{
+		if trustGrantedMessages == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(trustGrantedMessages)))
 			for _, _item := range trustGrantedMessages {
 				_data.WriteString16(_item)
@@ -143,7 +145,9 @@ func (p *TrustListenerProxy) OnTrustChanged(
 			case 3:
 				_data.WriteInt32(flags)
 			case 4:
-				{
+				if trustGrantedMessages == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(trustGrantedMessages)))
 					for _, _item := range trustGrantedMessages {
 						_data.WriteString16(_item)
@@ -153,7 +157,7 @@ func (p *TrustListenerProxy) OnTrustChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustListener, MethodITrustListenerOnTrustChanged, TransactionITrustListenerOnTrustChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustListener, MethodITrustListenerOnTrustChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustListener, MethodITrustListenerOnTrustChanged, _err)
 	}
@@ -202,7 +206,7 @@ func (p *TrustListenerProxy) OnTrustManagedChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustListener, MethodITrustListenerOnTrustManagedChanged, TransactionITrustListenerOnTrustManagedChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustListener, MethodITrustListenerOnTrustManagedChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustListener, MethodITrustListenerOnTrustManagedChanged, _err)
 	}
@@ -250,7 +254,7 @@ func (p *TrustListenerProxy) OnTrustError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustListener, MethodITrustListenerOnTrustError, TransactionITrustListenerOnTrustError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustListener, MethodITrustListenerOnTrustError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustListener, MethodITrustListenerOnTrustError, _err)
 	}
@@ -299,7 +303,7 @@ func (p *TrustListenerProxy) OnIsActiveUnlockRunningChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustListener, MethodITrustListenerOnIsActiveUnlockRunningChanged, TransactionITrustListenerOnIsActiveUnlockRunningChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustListener, MethodITrustListenerOnIsActiveUnlockRunningChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustListener, MethodITrustListenerOnIsActiveUnlockRunningChanged, _err)
 	}

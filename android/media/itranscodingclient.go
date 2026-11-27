@@ -73,7 +73,9 @@ func (p *TranscodingClientProxy) SubmitRequest(
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITranscodingClient, MethodITranscodingClientSubmitRequest)
 	_compiledDescs := []string{
 		"Landroid/media/TranscodingRequestParcel;",
+		"Landroid/media/TranscodingSessionParcel;",
 	}
+	_sent1 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
@@ -81,6 +83,7 @@ func (p *TranscodingClientProxy) SubmitRequest(
 		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent1 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
@@ -88,11 +91,13 @@ func (p *TranscodingClientProxy) SubmitRequest(
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
+			case 1:
+				_sent1 = true
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranscodingClient, MethodITranscodingClientSubmitRequest, TransactionITranscodingClientSubmitRequest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranscodingClient, MethodITranscodingClientSubmitRequest)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITranscodingClient, MethodITranscodingClientSubmitRequest, _err)
 	}
@@ -121,14 +126,16 @@ func (p *TranscodingClientProxy) SubmitRequest(
 	if _err != nil {
 		return _result, _err
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*session).UnmarshalParcel(_reply); _err != nil {
+	if _sent1 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*session).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -163,7 +170,7 @@ func (p *TranscodingClientProxy) CancelSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranscodingClient, MethodITranscodingClientCancelSession, TransactionITranscodingClientCancelSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranscodingClient, MethodITranscodingClientCancelSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITranscodingClient, MethodITranscodingClientCancelSession, _err)
 	}
@@ -214,20 +221,25 @@ func (p *TranscodingClientProxy) GetSessionWithId(
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITranscodingClient, MethodITranscodingClientGetSessionWithId)
 	_compiledDescs := []string{
 		"I",
+		"Landroid/media/TranscodingSessionParcel;",
 	}
+	_sent1 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionId)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent1 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(sessionId)
+			case 1:
+				_sent1 = true
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranscodingClient, MethodITranscodingClientGetSessionWithId, TransactionITranscodingClientGetSessionWithId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranscodingClient, MethodITranscodingClientGetSessionWithId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITranscodingClient, MethodITranscodingClientGetSessionWithId, _err)
 	}
@@ -256,14 +268,16 @@ func (p *TranscodingClientProxy) GetSessionWithId(
 	if _err != nil {
 		return _result, _err
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*session).UnmarshalParcel(_reply); _err != nil {
+	if _sent1 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*session).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -303,7 +317,7 @@ func (p *TranscodingClientProxy) AddClientUid(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranscodingClient, MethodITranscodingClientAddClientUid, TransactionITranscodingClientAddClientUid)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranscodingClient, MethodITranscodingClientAddClientUid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITranscodingClient, MethodITranscodingClientAddClientUid, _err)
 	}
@@ -363,7 +377,7 @@ func (p *TranscodingClientProxy) GetClientUids(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranscodingClient, MethodITranscodingClientGetClientUids, TransactionITranscodingClientGetClientUids)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranscodingClient, MethodITranscodingClientGetClientUids)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITranscodingClient, MethodITranscodingClientGetClientUids, _err)
 	}
@@ -420,7 +434,7 @@ func (p *TranscodingClientProxy) Unregister(
 	}()
 	_data.WriteInterfaceToken(DescriptorITranscodingClient)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranscodingClient, MethodITranscodingClientUnregister, TransactionITranscodingClientUnregister)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranscodingClient, MethodITranscodingClientUnregister)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranscodingClient, MethodITranscodingClientUnregister, _err)
 	}

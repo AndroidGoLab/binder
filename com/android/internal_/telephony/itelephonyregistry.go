@@ -247,7 +247,7 @@ func (p *TelephonyRegistryProxy) AddOnSubscriptionsChangedListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryAddOnSubscriptionsChangedListener, TransactionITelephonyRegistryAddOnSubscriptionsChangedListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryAddOnSubscriptionsChangedListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryAddOnSubscriptionsChangedListener, _err)
 	}
@@ -325,7 +325,7 @@ func (p *TelephonyRegistryProxy) AddOnOpportunisticSubscriptionsChangedListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryAddOnOpportunisticSubscriptionsChangedListener, TransactionITelephonyRegistryAddOnOpportunisticSubscriptionsChangedListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryAddOnOpportunisticSubscriptionsChangedListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryAddOnOpportunisticSubscriptionsChangedListener, _err)
 	}
@@ -398,7 +398,7 @@ func (p *TelephonyRegistryProxy) RemoveOnSubscriptionsChangedListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryRemoveOnSubscriptionsChangedListener, TransactionITelephonyRegistryRemoveOnSubscriptionsChangedListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryRemoveOnSubscriptionsChangedListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryRemoveOnSubscriptionsChangedListener, _err)
 	}
@@ -473,7 +473,9 @@ func (p *TelephonyRegistryProxy) ListenWithEventList(
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
-		{
+		if events == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(events)))
 			for _, _item := range events {
 				_data.WriteInt32(_item)
@@ -499,7 +501,9 @@ func (p *TelephonyRegistryProxy) ListenWithEventList(
 					return _err
 				}
 			case 6:
-				{
+				if events == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(events)))
 					for _, _item := range events {
 						_data.WriteInt32(_item)
@@ -511,7 +515,7 @@ func (p *TelephonyRegistryProxy) ListenWithEventList(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryListenWithEventList, TransactionITelephonyRegistryListenWithEventList)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryListenWithEventList)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryListenWithEventList, _err)
 	}
@@ -576,7 +580,7 @@ func (p *TelephonyRegistryProxy) NotifyCallStateForAllSubs(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyCallStateForAllSubs, TransactionITelephonyRegistryNotifyCallStateForAllSubs)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyCallStateForAllSubs)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyCallStateForAllSubs, _err)
 	}
@@ -646,7 +650,7 @@ func (p *TelephonyRegistryProxy) NotifyCallState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyCallState, TransactionITelephonyRegistryNotifyCallState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyCallState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyCallState, _err)
 	}
@@ -717,7 +721,7 @@ func (p *TelephonyRegistryProxy) NotifyServiceStateForPhoneId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyServiceStateForPhoneId, TransactionITelephonyRegistryNotifyServiceStateForPhoneId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyServiceStateForPhoneId)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyServiceStateForPhoneId, _err)
 	}
@@ -788,7 +792,7 @@ func (p *TelephonyRegistryProxy) NotifySignalStrengthForPhoneId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifySignalStrengthForPhoneId, TransactionITelephonyRegistryNotifySignalStrengthForPhoneId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifySignalStrengthForPhoneId)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifySignalStrengthForPhoneId, _err)
 	}
@@ -853,7 +857,7 @@ func (p *TelephonyRegistryProxy) NotifyMessageWaitingChangedForPhoneId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyMessageWaitingChangedForPhoneId, TransactionITelephonyRegistryNotifyMessageWaitingChangedForPhoneId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyMessageWaitingChangedForPhoneId)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyMessageWaitingChangedForPhoneId, _err)
 	}
@@ -908,7 +912,7 @@ func (p *TelephonyRegistryProxy) NotifyCallForwardingChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyCallForwardingChanged, TransactionITelephonyRegistryNotifyCallForwardingChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyCallForwardingChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyCallForwardingChanged, _err)
 	}
@@ -968,7 +972,7 @@ func (p *TelephonyRegistryProxy) NotifyCallForwardingChangedForSubscriber(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyCallForwardingChangedForSubscriber, TransactionITelephonyRegistryNotifyCallForwardingChangedForSubscriber)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyCallForwardingChangedForSubscriber)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyCallForwardingChangedForSubscriber, _err)
 	}
@@ -1028,7 +1032,7 @@ func (p *TelephonyRegistryProxy) NotifyDataActivityForSubscriber(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyDataActivityForSubscriber, TransactionITelephonyRegistryNotifyDataActivityForSubscriber)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyDataActivityForSubscriber)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyDataActivityForSubscriber, _err)
 	}
@@ -1093,7 +1097,7 @@ func (p *TelephonyRegistryProxy) NotifyDataActivityForSubscriberWithSlot(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyDataActivityForSubscriberWithSlot, TransactionITelephonyRegistryNotifyDataActivityForSubscriberWithSlot)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyDataActivityForSubscriberWithSlot)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyDataActivityForSubscriberWithSlot, _err)
 	}
@@ -1164,7 +1168,7 @@ func (p *TelephonyRegistryProxy) NotifyDataConnectionForSubscriber(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyDataConnectionForSubscriber, TransactionITelephonyRegistryNotifyDataConnectionForSubscriber)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyDataConnectionForSubscriber)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyDataConnectionForSubscriber, _err)
 	}
@@ -1230,7 +1234,7 @@ func (p *TelephonyRegistryProxy) NotifyCellLocationForSubscriber(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyCellLocationForSubscriber, TransactionITelephonyRegistryNotifyCellLocationForSubscriber)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyCellLocationForSubscriber)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyCellLocationForSubscriber, _err)
 	}
@@ -1274,7 +1278,9 @@ func (p *TelephonyRegistryProxy) NotifyCellInfo(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if cellInfo == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(cellInfo)))
 			for _, _item := range cellInfo {
 				_data.WriteInt32(1)
@@ -1288,7 +1294,9 @@ func (p *TelephonyRegistryProxy) NotifyCellInfo(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if cellInfo == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(cellInfo)))
 					for _, _item := range cellInfo {
 						_data.WriteInt32(1)
@@ -1301,7 +1309,7 @@ func (p *TelephonyRegistryProxy) NotifyCellInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyCellInfo, TransactionITelephonyRegistryNotifyCellInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyCellInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyCellInfo, _err)
 	}
@@ -1357,25 +1365,33 @@ func (p *TelephonyRegistryProxy) NotifyPreciseCallState(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(phoneId)
 		_data.WriteInt32(subId)
-		{
+		if callStates == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(callStates)))
 			for _, _item := range callStates {
 				_data.WriteInt32(_item)
 			}
 		}
-		{
+		if imsCallIds == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(imsCallIds)))
 			for _, _item := range imsCallIds {
 				_data.WriteString16(_item)
 			}
 		}
-		{
+		if imsCallServiceTypes == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(imsCallServiceTypes)))
 			for _, _item := range imsCallServiceTypes {
 				_data.WriteInt32(_item)
 			}
 		}
-		{
+		if imsCallTypes == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(imsCallTypes)))
 			for _, _item := range imsCallTypes {
 				_data.WriteInt32(_item)
@@ -1390,28 +1406,36 @@ func (p *TelephonyRegistryProxy) NotifyPreciseCallState(
 			case 1:
 				_data.WriteInt32(subId)
 			case 2:
-				{
+				if callStates == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(callStates)))
 					for _, _item := range callStates {
 						_data.WriteInt32(_item)
 					}
 				}
 			case 3:
-				{
+				if imsCallIds == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(imsCallIds)))
 					for _, _item := range imsCallIds {
 						_data.WriteString16(_item)
 					}
 				}
 			case 4:
-				{
+				if imsCallServiceTypes == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(imsCallServiceTypes)))
 					for _, _item := range imsCallServiceTypes {
 						_data.WriteInt32(_item)
 					}
 				}
 			case 5:
-				{
+				if imsCallTypes == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(imsCallTypes)))
 					for _, _item := range imsCallTypes {
 						_data.WriteInt32(_item)
@@ -1421,7 +1445,7 @@ func (p *TelephonyRegistryProxy) NotifyPreciseCallState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyPreciseCallState, TransactionITelephonyRegistryNotifyPreciseCallState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyPreciseCallState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyPreciseCallState, _err)
 	}
@@ -1491,7 +1515,7 @@ func (p *TelephonyRegistryProxy) NotifyDisconnectCause(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyDisconnectCause, TransactionITelephonyRegistryNotifyDisconnectCause)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyDisconnectCause)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyDisconnectCause, _err)
 	}
@@ -1538,7 +1562,9 @@ func (p *TelephonyRegistryProxy) NotifyCellInfoForSubscriber(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
-		{
+		if cellInfo == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(cellInfo)))
 			for _, _item := range cellInfo {
 				_data.WriteInt32(1)
@@ -1554,7 +1580,9 @@ func (p *TelephonyRegistryProxy) NotifyCellInfoForSubscriber(
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
-				{
+				if cellInfo == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(cellInfo)))
 					for _, _item := range cellInfo {
 						_data.WriteInt32(1)
@@ -1567,7 +1595,7 @@ func (p *TelephonyRegistryProxy) NotifyCellInfoForSubscriber(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyCellInfoForSubscriber, TransactionITelephonyRegistryNotifyCellInfoForSubscriber)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyCellInfoForSubscriber)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyCellInfoForSubscriber, _err)
 	}
@@ -1627,7 +1655,7 @@ func (p *TelephonyRegistryProxy) NotifySrvccStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifySrvccStateChanged, TransactionITelephonyRegistryNotifySrvccStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifySrvccStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifySrvccStateChanged, _err)
 	}
@@ -1697,7 +1725,7 @@ func (p *TelephonyRegistryProxy) NotifySimActivationStateChangedForPhoneId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifySimActivationStateChangedForPhoneId, TransactionITelephonyRegistryNotifySimActivationStateChangedForPhoneId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifySimActivationStateChangedForPhoneId)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifySimActivationStateChangedForPhoneId, _err)
 	}
@@ -1747,11 +1775,7 @@ func (p *TelephonyRegistryProxy) NotifyOemHookRawEventForSubscriber(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(phoneId)
 		_data.WriteInt32(subId)
-		if rawData == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(rawData)
-		}
+		_data.WriteByteArray(rawData)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -1761,16 +1785,12 @@ func (p *TelephonyRegistryProxy) NotifyOemHookRawEventForSubscriber(
 			case 1:
 				_data.WriteInt32(subId)
 			case 2:
-				if rawData == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(rawData)
-				}
+				_data.WriteByteArray(rawData)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyOemHookRawEventForSubscriber, TransactionITelephonyRegistryNotifyOemHookRawEventForSubscriber)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyOemHookRawEventForSubscriber)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyOemHookRawEventForSubscriber, _err)
 	}
@@ -1809,7 +1829,7 @@ func (p *TelephonyRegistryProxy) NotifySubscriptionInfoChanged(
 	}()
 	_data.WriteInterfaceToken(DescriptorITelephonyRegistry)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifySubscriptionInfoChanged, TransactionITelephonyRegistryNotifySubscriptionInfoChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifySubscriptionInfoChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifySubscriptionInfoChanged, _err)
 	}
@@ -1848,7 +1868,7 @@ func (p *TelephonyRegistryProxy) NotifyOpportunisticSubscriptionInfoChanged(
 	}()
 	_data.WriteInterfaceToken(DescriptorITelephonyRegistry)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyOpportunisticSubscriptionInfoChanged, TransactionITelephonyRegistryNotifyOpportunisticSubscriptionInfoChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyOpportunisticSubscriptionInfoChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyOpportunisticSubscriptionInfoChanged, _err)
 	}
@@ -1903,7 +1923,7 @@ func (p *TelephonyRegistryProxy) NotifyCarrierNetworkChange(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyCarrierNetworkChange, TransactionITelephonyRegistryNotifyCarrierNetworkChange)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyCarrierNetworkChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyCarrierNetworkChange, _err)
 	}
@@ -1963,7 +1983,7 @@ func (p *TelephonyRegistryProxy) NotifyCarrierNetworkChangeWithSubId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyCarrierNetworkChangeWithSubId, TransactionITelephonyRegistryNotifyCarrierNetworkChangeWithSubId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyCarrierNetworkChangeWithSubId)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyCarrierNetworkChangeWithSubId, _err)
 	}
@@ -2028,7 +2048,7 @@ func (p *TelephonyRegistryProxy) NotifyUserMobileDataStateChangedForPhoneId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyUserMobileDataStateChangedForPhoneId, TransactionITelephonyRegistryNotifyUserMobileDataStateChangedForPhoneId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyUserMobileDataStateChangedForPhoneId)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyUserMobileDataStateChangedForPhoneId, _err)
 	}
@@ -2099,7 +2119,7 @@ func (p *TelephonyRegistryProxy) NotifyDisplayInfoChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyDisplayInfoChanged, TransactionITelephonyRegistryNotifyDisplayInfoChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyDisplayInfoChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyDisplayInfoChanged, _err)
 	}
@@ -2160,7 +2180,7 @@ func (p *TelephonyRegistryProxy) NotifyPhoneCapabilityChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyPhoneCapabilityChanged, TransactionITelephonyRegistryNotifyPhoneCapabilityChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyPhoneCapabilityChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyPhoneCapabilityChanged, _err)
 	}
@@ -2215,7 +2235,7 @@ func (p *TelephonyRegistryProxy) NotifyActiveDataSubIdChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyActiveDataSubIdChanged, TransactionITelephonyRegistryNotifyActiveDataSubIdChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyActiveDataSubIdChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyActiveDataSubIdChanged, _err)
 	}
@@ -2280,7 +2300,7 @@ func (p *TelephonyRegistryProxy) NotifyRadioPowerStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyRadioPowerStateChanged, TransactionITelephonyRegistryNotifyRadioPowerStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyRadioPowerStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyRadioPowerStateChanged, _err)
 	}
@@ -2340,7 +2360,7 @@ func (p *TelephonyRegistryProxy) NotifyEmergencyNumberList(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyEmergencyNumberList, TransactionITelephonyRegistryNotifyEmergencyNumberList)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyEmergencyNumberList)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyEmergencyNumberList, _err)
 	}
@@ -2411,7 +2431,7 @@ func (p *TelephonyRegistryProxy) NotifyOutgoingEmergencyCall(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyOutgoingEmergencyCall, TransactionITelephonyRegistryNotifyOutgoingEmergencyCall)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyOutgoingEmergencyCall)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyOutgoingEmergencyCall, _err)
 	}
@@ -2482,7 +2502,7 @@ func (p *TelephonyRegistryProxy) NotifyOutgoingEmergencySms(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyOutgoingEmergencySms, TransactionITelephonyRegistryNotifyOutgoingEmergencySms)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyOutgoingEmergencySms)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyOutgoingEmergencySms, _err)
 	}
@@ -2558,7 +2578,7 @@ func (p *TelephonyRegistryProxy) NotifyCallQualityChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyCallQualityChanged, TransactionITelephonyRegistryNotifyCallQualityChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyCallQualityChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyCallQualityChanged, _err)
 	}
@@ -2629,7 +2649,7 @@ func (p *TelephonyRegistryProxy) NotifyMediaQualityStatusChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyMediaQualityStatusChanged, TransactionITelephonyRegistryNotifyMediaQualityStatusChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyMediaQualityStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyMediaQualityStatusChanged, _err)
 	}
@@ -2695,7 +2715,7 @@ func (p *TelephonyRegistryProxy) NotifyImsDisconnectCause(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyImsDisconnectCause, TransactionITelephonyRegistryNotifyImsDisconnectCause)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyImsDisconnectCause)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyImsDisconnectCause, _err)
 	}
@@ -2786,7 +2806,7 @@ func (p *TelephonyRegistryProxy) NotifyRegistrationFailed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyRegistrationFailed, TransactionITelephonyRegistryNotifyRegistrationFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyRegistrationFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyRegistrationFailed, _err)
 	}
@@ -2857,7 +2877,7 @@ func (p *TelephonyRegistryProxy) NotifyBarringInfoChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyBarringInfoChanged, TransactionITelephonyRegistryNotifyBarringInfoChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyBarringInfoChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyBarringInfoChanged, _err)
 	}
@@ -2907,7 +2927,9 @@ func (p *TelephonyRegistryProxy) NotifyPhysicalChannelConfigForSubscriber(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(phoneId)
 		_data.WriteInt32(subId)
-		{
+		if configs == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(configs)))
 			for _, _item := range configs {
 				_data.WriteInt32(1)
@@ -2925,7 +2947,9 @@ func (p *TelephonyRegistryProxy) NotifyPhysicalChannelConfigForSubscriber(
 			case 1:
 				_data.WriteInt32(subId)
 			case 2:
-				{
+				if configs == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(configs)))
 					for _, _item := range configs {
 						_data.WriteInt32(1)
@@ -2938,7 +2962,7 @@ func (p *TelephonyRegistryProxy) NotifyPhysicalChannelConfigForSubscriber(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyPhysicalChannelConfigForSubscriber, TransactionITelephonyRegistryNotifyPhysicalChannelConfigForSubscriber)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyPhysicalChannelConfigForSubscriber)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyPhysicalChannelConfigForSubscriber, _err)
 	}
@@ -3008,7 +3032,7 @@ func (p *TelephonyRegistryProxy) NotifyDataEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyDataEnabled, TransactionITelephonyRegistryNotifyDataEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyDataEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyDataEnabled, _err)
 	}
@@ -3078,7 +3102,7 @@ func (p *TelephonyRegistryProxy) NotifyAllowedNetworkTypesChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyAllowedNetworkTypesChanged, TransactionITelephonyRegistryNotifyAllowedNetworkTypesChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyAllowedNetworkTypesChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyAllowedNetworkTypesChanged, _err)
 	}
@@ -3128,7 +3152,9 @@ func (p *TelephonyRegistryProxy) NotifyLinkCapacityEstimateChanged(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(phoneId)
 		_data.WriteInt32(subId)
-		{
+		if linkCapacityEstimateList == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(linkCapacityEstimateList)))
 			for _, _item := range linkCapacityEstimateList {
 				_data.WriteInt32(1)
@@ -3146,7 +3172,9 @@ func (p *TelephonyRegistryProxy) NotifyLinkCapacityEstimateChanged(
 			case 1:
 				_data.WriteInt32(subId)
 			case 2:
-				{
+				if linkCapacityEstimateList == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(linkCapacityEstimateList)))
 					for _, _item := range linkCapacityEstimateList {
 						_data.WriteInt32(1)
@@ -3159,7 +3187,7 @@ func (p *TelephonyRegistryProxy) NotifyLinkCapacityEstimateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyLinkCapacityEstimateChanged, TransactionITelephonyRegistryNotifyLinkCapacityEstimateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyLinkCapacityEstimateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyLinkCapacityEstimateChanged, _err)
 	}
@@ -3203,7 +3231,9 @@ func (p *TelephonyRegistryProxy) NotifySimultaneousCellularCallingSubscriptionsC
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if subIds == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(subIds)))
 			for _, _item := range subIds {
 				_data.WriteInt32(_item)
@@ -3214,7 +3244,9 @@ func (p *TelephonyRegistryProxy) NotifySimultaneousCellularCallingSubscriptionsC
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if subIds == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(subIds)))
 					for _, _item := range subIds {
 						_data.WriteInt32(_item)
@@ -3224,7 +3256,7 @@ func (p *TelephonyRegistryProxy) NotifySimultaneousCellularCallingSubscriptionsC
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifySimultaneousCellularCallingSubscriptionsChanged, TransactionITelephonyRegistryNotifySimultaneousCellularCallingSubscriptionsChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifySimultaneousCellularCallingSubscriptionsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifySimultaneousCellularCallingSubscriptionsChanged, _err)
 	}
@@ -3302,7 +3334,7 @@ func (p *TelephonyRegistryProxy) AddCarrierPrivilegesCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryAddCarrierPrivilegesCallback, TransactionITelephonyRegistryAddCarrierPrivilegesCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryAddCarrierPrivilegesCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryAddCarrierPrivilegesCallback, _err)
 	}
@@ -3375,7 +3407,7 @@ func (p *TelephonyRegistryProxy) RemoveCarrierPrivilegesCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryRemoveCarrierPrivilegesCallback, TransactionITelephonyRegistryRemoveCarrierPrivilegesCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryRemoveCarrierPrivilegesCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryRemoveCarrierPrivilegesCallback, _err)
 	}
@@ -3429,13 +3461,17 @@ func (p *TelephonyRegistryProxy) NotifyCarrierPrivilegesChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(phoneId)
-		{
+		if privilegedPackageNames == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(privilegedPackageNames)))
 			for _, _item := range privilegedPackageNames {
 				_data.WriteString16(_item)
 			}
 		}
-		{
+		if privilegedUids == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(privilegedUids)))
 			for _, _item := range privilegedUids {
 				_data.WriteInt32(_item)
@@ -3448,14 +3484,18 @@ func (p *TelephonyRegistryProxy) NotifyCarrierPrivilegesChanged(
 			case 0:
 				_data.WriteInt32(phoneId)
 			case 1:
-				{
+				if privilegedPackageNames == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(privilegedPackageNames)))
 					for _, _item := range privilegedPackageNames {
 						_data.WriteString16(_item)
 					}
 				}
 			case 2:
-				{
+				if privilegedUids == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(privilegedUids)))
 					for _, _item := range privilegedUids {
 						_data.WriteInt32(_item)
@@ -3465,7 +3505,7 @@ func (p *TelephonyRegistryProxy) NotifyCarrierPrivilegesChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyCarrierPrivilegesChanged, TransactionITelephonyRegistryNotifyCarrierPrivilegesChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyCarrierPrivilegesChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyCarrierPrivilegesChanged, _err)
 	}
@@ -3530,7 +3570,7 @@ func (p *TelephonyRegistryProxy) NotifyCarrierServiceChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyCarrierServiceChanged, TransactionITelephonyRegistryNotifyCarrierServiceChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyCarrierServiceChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyCarrierServiceChanged, _err)
 	}
@@ -3603,7 +3643,7 @@ func (p *TelephonyRegistryProxy) AddCarrierConfigChangeListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryAddCarrierConfigChangeListener, TransactionITelephonyRegistryAddCarrierConfigChangeListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryAddCarrierConfigChangeListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryAddCarrierConfigChangeListener, _err)
 	}
@@ -3676,7 +3716,7 @@ func (p *TelephonyRegistryProxy) RemoveCarrierConfigChangeListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryRemoveCarrierConfigChangeListener, TransactionITelephonyRegistryRemoveCarrierConfigChangeListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryRemoveCarrierConfigChangeListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryRemoveCarrierConfigChangeListener, _err)
 	}
@@ -3751,7 +3791,7 @@ func (p *TelephonyRegistryProxy) NotifyCarrierConfigChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyCarrierConfigChanged, TransactionITelephonyRegistryNotifyCarrierConfigChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyCarrierConfigChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyCarrierConfigChanged, _err)
 	}
@@ -3816,7 +3856,7 @@ func (p *TelephonyRegistryProxy) NotifyCallbackModeStarted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyCallbackModeStarted, TransactionITelephonyRegistryNotifyCallbackModeStarted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyCallbackModeStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyCallbackModeStarted, _err)
 	}
@@ -3886,7 +3926,7 @@ func (p *TelephonyRegistryProxy) NotifyCallbackModeStopped(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyCallbackModeStopped, TransactionITelephonyRegistryNotifyCallbackModeStopped)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyCallbackModeStopped)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyCallbackModeStopped, _err)
 	}
@@ -3946,7 +3986,7 @@ func (p *TelephonyRegistryProxy) NotifyCarrierRoamingNtnModeChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyCarrierRoamingNtnModeChanged, TransactionITelephonyRegistryNotifyCarrierRoamingNtnModeChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyCarrierRoamingNtnModeChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephonyRegistry, MethodITelephonyRegistryNotifyCarrierRoamingNtnModeChanged, _err)
 	}

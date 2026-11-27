@@ -88,7 +88,7 @@ func (p *CryptoPluginProxy) Decrypt(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICryptoPlugin, MethodICryptoPluginDecrypt, TransactionICryptoPluginDecrypt)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICryptoPlugin, MethodICryptoPluginDecrypt, TransactionICryptoPluginDecrypt)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICryptoPlugin, MethodICryptoPluginDecrypt, _err)
 	}
@@ -132,7 +132,7 @@ func (p *CryptoPluginProxy) GetLogMessages(
 	}()
 	_data.WriteInterfaceToken(DescriptorICryptoPlugin)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICryptoPlugin, MethodICryptoPluginGetLogMessages, TransactionICryptoPluginGetLogMessages)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICryptoPlugin, MethodICryptoPluginGetLogMessages, TransactionICryptoPluginGetLogMessages)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICryptoPlugin, MethodICryptoPluginGetLogMessages, _err)
 	}
@@ -215,7 +215,7 @@ func (p *CryptoPluginProxy) NotifyResolution(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICryptoPlugin, MethodICryptoPluginNotifyResolution, TransactionICryptoPluginNotifyResolution)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICryptoPlugin, MethodICryptoPluginNotifyResolution, TransactionICryptoPluginNotifyResolution)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICryptoPlugin, MethodICryptoPluginNotifyResolution, _err)
 	}
@@ -270,7 +270,7 @@ func (p *CryptoPluginProxy) RequiresSecureDecoderComponent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICryptoPlugin, MethodICryptoPluginRequiresSecureDecoderComponent, TransactionICryptoPluginRequiresSecureDecoderComponent)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICryptoPlugin, MethodICryptoPluginRequiresSecureDecoderComponent, TransactionICryptoPluginRequiresSecureDecoderComponent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICryptoPlugin, MethodICryptoPluginRequiresSecureDecoderComponent, _err)
 	}
@@ -338,7 +338,7 @@ func (p *CryptoPluginProxy) SetMediaDrmSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICryptoPlugin, MethodICryptoPluginSetMediaDrmSession, TransactionICryptoPluginSetMediaDrmSession)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICryptoPlugin, MethodICryptoPluginSetMediaDrmSession, TransactionICryptoPluginSetMediaDrmSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICryptoPlugin, MethodICryptoPluginSetMediaDrmSession, _err)
 	}
@@ -399,7 +399,7 @@ func (p *CryptoPluginProxy) SetSharedBufferBase(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICryptoPlugin, MethodICryptoPluginSetSharedBufferBase, TransactionICryptoPluginSetSharedBufferBase)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICryptoPlugin, MethodICryptoPluginSetSharedBufferBase, TransactionICryptoPluginSetSharedBufferBase)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICryptoPlugin, MethodICryptoPluginSetSharedBufferBase, _err)
 	}
@@ -480,9 +480,7 @@ func (s *CryptoPluginStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)

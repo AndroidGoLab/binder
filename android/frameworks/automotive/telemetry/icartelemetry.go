@@ -89,7 +89,7 @@ func (p *CarTelemetryProxy) Write(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarTelemetry, MethodICarTelemetryWrite, TransactionICarTelemetryWrite)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICarTelemetry, MethodICarTelemetryWrite, TransactionICarTelemetryWrite)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarTelemetry, MethodICarTelemetryWrite, _err)
 	}
@@ -163,7 +163,7 @@ func (p *CarTelemetryProxy) AddCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarTelemetry, MethodICarTelemetryAddCallback, TransactionICarTelemetryAddCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICarTelemetry, MethodICarTelemetryAddCallback, TransactionICarTelemetryAddCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarTelemetry, MethodICarTelemetryAddCallback, _err)
 	}
@@ -231,7 +231,7 @@ func (p *CarTelemetryProxy) RemoveCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarTelemetry, MethodICarTelemetryRemoveCallback, TransactionICarTelemetryRemoveCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICarTelemetry, MethodICarTelemetryRemoveCallback, TransactionICarTelemetryRemoveCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarTelemetry, MethodICarTelemetryRemoveCallback, _err)
 	}

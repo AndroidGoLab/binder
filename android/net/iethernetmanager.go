@@ -90,7 +90,7 @@ func (p *EthernetManagerProxy) GetAvailableInterfaces(
 	}()
 	_data.WriteInterfaceToken(DescriptorIEthernetManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEthernetManager, MethodIEthernetManagerGetAvailableInterfaces, TransactionIEthernetManagerGetAvailableInterfaces)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEthernetManager, MethodIEthernetManagerGetAvailableInterfaces)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEthernetManager, MethodIEthernetManagerGetAvailableInterfaces, _err)
 	}
@@ -163,7 +163,7 @@ func (p *EthernetManagerProxy) GetConfiguration(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEthernetManager, MethodIEthernetManagerGetConfiguration, TransactionIEthernetManagerGetConfiguration)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEthernetManager, MethodIEthernetManagerGetConfiguration)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEthernetManager, MethodIEthernetManagerGetConfiguration, _err)
 	}
@@ -236,7 +236,7 @@ func (p *EthernetManagerProxy) SetConfiguration(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEthernetManager, MethodIEthernetManagerSetConfiguration, TransactionIEthernetManagerSetConfiguration)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEthernetManager, MethodIEthernetManagerSetConfiguration)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEthernetManager, MethodIEthernetManagerSetConfiguration, _err)
 	}
@@ -291,7 +291,7 @@ func (p *EthernetManagerProxy) IsAvailable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEthernetManager, MethodIEthernetManagerIsAvailable, TransactionIEthernetManagerIsAvailable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEthernetManager, MethodIEthernetManagerIsAvailable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEthernetManager, MethodIEthernetManagerIsAvailable, _err)
 	}
@@ -359,7 +359,7 @@ func (p *EthernetManagerProxy) AddListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEthernetManager, MethodIEthernetManagerAddListener, TransactionIEthernetManagerAddListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEthernetManager, MethodIEthernetManagerAddListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEthernetManager, MethodIEthernetManagerAddListener, _err)
 	}
@@ -427,7 +427,7 @@ func (p *EthernetManagerProxy) RemoveListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEthernetManager, MethodIEthernetManagerRemoveListener, TransactionIEthernetManagerRemoveListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEthernetManager, MethodIEthernetManagerRemoveListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEthernetManager, MethodIEthernetManagerRemoveListener, _err)
 	}
@@ -487,7 +487,7 @@ func (p *EthernetManagerProxy) SetIncludeTestInterfaces(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEthernetManager, MethodIEthernetManagerSetIncludeTestInterfaces, TransactionIEthernetManagerSetIncludeTestInterfaces)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEthernetManager, MethodIEthernetManagerSetIncludeTestInterfaces)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEthernetManager, MethodIEthernetManagerSetIncludeTestInterfaces, _err)
 	}
@@ -550,7 +550,7 @@ func (p *EthernetManagerProxy) RequestTetheredInterface(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEthernetManager, MethodIEthernetManagerRequestTetheredInterface, TransactionIEthernetManagerRequestTetheredInterface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEthernetManager, MethodIEthernetManagerRequestTetheredInterface)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEthernetManager, MethodIEthernetManagerRequestTetheredInterface, _err)
 	}
@@ -618,7 +618,7 @@ func (p *EthernetManagerProxy) ReleaseTetheredInterface(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEthernetManager, MethodIEthernetManagerReleaseTetheredInterface, TransactionIEthernetManagerReleaseTetheredInterface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEthernetManager, MethodIEthernetManagerReleaseTetheredInterface)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEthernetManager, MethodIEthernetManagerReleaseTetheredInterface, _err)
 	}
@@ -699,7 +699,7 @@ func (p *EthernetManagerProxy) UpdateConfiguration(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEthernetManager, MethodIEthernetManagerUpdateConfiguration, TransactionIEthernetManagerUpdateConfiguration)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEthernetManager, MethodIEthernetManagerUpdateConfiguration)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEthernetManager, MethodIEthernetManagerUpdateConfiguration, _err)
 	}
@@ -772,7 +772,7 @@ func (p *EthernetManagerProxy) EnableInterface(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEthernetManager, MethodIEthernetManagerEnableInterface, TransactionIEthernetManagerEnableInterface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEthernetManager, MethodIEthernetManagerEnableInterface)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEthernetManager, MethodIEthernetManagerEnableInterface, _err)
 	}
@@ -845,7 +845,7 @@ func (p *EthernetManagerProxy) DisableInterface(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEthernetManager, MethodIEthernetManagerDisableInterface, TransactionIEthernetManagerDisableInterface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEthernetManager, MethodIEthernetManagerDisableInterface)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEthernetManager, MethodIEthernetManagerDisableInterface, _err)
 	}
@@ -905,7 +905,7 @@ func (p *EthernetManagerProxy) SetEthernetEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEthernetManager, MethodIEthernetManagerSetEthernetEnabled, TransactionIEthernetManagerSetEthernetEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEthernetManager, MethodIEthernetManagerSetEthernetEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEthernetManager, MethodIEthernetManagerSetEthernetEnabled, _err)
 	}
@@ -944,7 +944,7 @@ func (p *EthernetManagerProxy) GetInterfaceList(
 	}()
 	_data.WriteInterfaceToken(DescriptorIEthernetManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEthernetManager, MethodIEthernetManagerGetInterfaceList, TransactionIEthernetManagerGetInterfaceList)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEthernetManager, MethodIEthernetManagerGetInterfaceList)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEthernetManager, MethodIEthernetManagerGetInterfaceList, _err)
 	}

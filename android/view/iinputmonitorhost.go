@@ -54,7 +54,7 @@ func (p *InputMonitorHostProxy) PilferPointers(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputMonitorHost)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMonitorHost, MethodIInputMonitorHostPilferPointers, TransactionIInputMonitorHostPilferPointers)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMonitorHost, MethodIInputMonitorHostPilferPointers)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMonitorHost, MethodIInputMonitorHostPilferPointers, _err)
 	}
@@ -82,7 +82,7 @@ func (p *InputMonitorHostProxy) Dispose(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputMonitorHost)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMonitorHost, MethodIInputMonitorHostDispose, TransactionIInputMonitorHostDispose)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMonitorHost, MethodIInputMonitorHostDispose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMonitorHost, MethodIInputMonitorHostDispose, _err)
 	}

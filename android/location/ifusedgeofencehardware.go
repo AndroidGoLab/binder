@@ -67,7 +67,7 @@ func (p *FusedGeofenceHardwareProxy) IsSupported(
 	}()
 	_data.WriteInterfaceToken(DescriptorIFusedGeofenceHardware)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFusedGeofenceHardware, MethodIFusedGeofenceHardwareIsSupported, TransactionIFusedGeofenceHardwareIsSupported)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFusedGeofenceHardware, MethodIFusedGeofenceHardwareIsSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFusedGeofenceHardware, MethodIFusedGeofenceHardwareIsSupported, _err)
 	}
@@ -116,7 +116,9 @@ func (p *FusedGeofenceHardwareProxy) AddGeofences(
 		"[Landroid/hardware/location/GeofenceHardwareRequestParcelable;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if geofenceRequestsArray == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(geofenceRequestsArray)))
 			for _, _item := range geofenceRequestsArray {
 				_data.WriteInt32(1)
@@ -130,7 +132,9 @@ func (p *FusedGeofenceHardwareProxy) AddGeofences(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if geofenceRequestsArray == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(geofenceRequestsArray)))
 					for _, _item := range geofenceRequestsArray {
 						_data.WriteInt32(1)
@@ -143,7 +147,7 @@ func (p *FusedGeofenceHardwareProxy) AddGeofences(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFusedGeofenceHardware, MethodIFusedGeofenceHardwareAddGeofences, TransactionIFusedGeofenceHardwareAddGeofences)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFusedGeofenceHardware, MethodIFusedGeofenceHardwareAddGeofences)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFusedGeofenceHardware, MethodIFusedGeofenceHardwareAddGeofences, _err)
 	}
@@ -187,7 +191,9 @@ func (p *FusedGeofenceHardwareProxy) RemoveGeofences(
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if geofenceIds == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(geofenceIds)))
 			for _, _item := range geofenceIds {
 				_data.WriteInt32(_item)
@@ -198,7 +204,9 @@ func (p *FusedGeofenceHardwareProxy) RemoveGeofences(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if geofenceIds == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(geofenceIds)))
 					for _, _item := range geofenceIds {
 						_data.WriteInt32(_item)
@@ -208,7 +216,7 @@ func (p *FusedGeofenceHardwareProxy) RemoveGeofences(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFusedGeofenceHardware, MethodIFusedGeofenceHardwareRemoveGeofences, TransactionIFusedGeofenceHardwareRemoveGeofences)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFusedGeofenceHardware, MethodIFusedGeofenceHardwareRemoveGeofences)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFusedGeofenceHardware, MethodIFusedGeofenceHardwareRemoveGeofences, _err)
 	}
@@ -263,7 +271,7 @@ func (p *FusedGeofenceHardwareProxy) PauseMonitoringGeofence(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFusedGeofenceHardware, MethodIFusedGeofenceHardwarePauseMonitoringGeofence, TransactionIFusedGeofenceHardwarePauseMonitoringGeofence)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFusedGeofenceHardware, MethodIFusedGeofenceHardwarePauseMonitoringGeofence)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFusedGeofenceHardware, MethodIFusedGeofenceHardwarePauseMonitoringGeofence, _err)
 	}
@@ -323,7 +331,7 @@ func (p *FusedGeofenceHardwareProxy) ResumeMonitoringGeofence(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFusedGeofenceHardware, MethodIFusedGeofenceHardwareResumeMonitoringGeofence, TransactionIFusedGeofenceHardwareResumeMonitoringGeofence)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFusedGeofenceHardware, MethodIFusedGeofenceHardwareResumeMonitoringGeofence)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFusedGeofenceHardware, MethodIFusedGeofenceHardwareResumeMonitoringGeofence, _err)
 	}
@@ -403,7 +411,7 @@ func (p *FusedGeofenceHardwareProxy) ModifyGeofenceOptions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFusedGeofenceHardware, MethodIFusedGeofenceHardwareModifyGeofenceOptions, TransactionIFusedGeofenceHardwareModifyGeofenceOptions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFusedGeofenceHardware, MethodIFusedGeofenceHardwareModifyGeofenceOptions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFusedGeofenceHardware, MethodIFusedGeofenceHardwareModifyGeofenceOptions, _err)
 	}

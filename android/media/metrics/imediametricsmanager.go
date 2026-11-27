@@ -120,7 +120,7 @@ func (p *MediaMetricsManagerProxy) ReportPlaybackMetrics(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReportPlaybackMetrics, TransactionIMediaMetricsManagerReportPlaybackMetrics)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReportPlaybackMetrics)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReportPlaybackMetrics, _err)
 	}
@@ -175,7 +175,7 @@ func (p *MediaMetricsManagerProxy) GetPlaybackSessionId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerGetPlaybackSessionId, TransactionIMediaMetricsManagerGetPlaybackSessionId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerGetPlaybackSessionId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerGetPlaybackSessionId, _err)
 	}
@@ -235,7 +235,7 @@ func (p *MediaMetricsManagerProxy) GetRecordingSessionId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerGetRecordingSessionId, TransactionIMediaMetricsManagerGetRecordingSessionId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerGetRecordingSessionId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerGetRecordingSessionId, _err)
 	}
@@ -311,7 +311,7 @@ func (p *MediaMetricsManagerProxy) ReportNetworkEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReportNetworkEvent, TransactionIMediaMetricsManagerReportNetworkEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReportNetworkEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReportNetworkEvent, _err)
 	}
@@ -382,7 +382,7 @@ func (p *MediaMetricsManagerProxy) ReportPlaybackErrorEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReportPlaybackErrorEvent, TransactionIMediaMetricsManagerReportPlaybackErrorEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReportPlaybackErrorEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReportPlaybackErrorEvent, _err)
 	}
@@ -453,7 +453,7 @@ func (p *MediaMetricsManagerProxy) ReportPlaybackStateEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReportPlaybackStateEvent, TransactionIMediaMetricsManagerReportPlaybackStateEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReportPlaybackStateEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReportPlaybackStateEvent, _err)
 	}
@@ -524,7 +524,7 @@ func (p *MediaMetricsManagerProxy) ReportTrackChangeEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReportTrackChangeEvent, TransactionIMediaMetricsManagerReportTrackChangeEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReportTrackChangeEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReportTrackChangeEvent, _err)
 	}
@@ -595,7 +595,7 @@ func (p *MediaMetricsManagerProxy) ReportEditingEndedEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReportEditingEndedEvent, TransactionIMediaMetricsManagerReportEditingEndedEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReportEditingEndedEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReportEditingEndedEvent, _err)
 	}
@@ -650,7 +650,7 @@ func (p *MediaMetricsManagerProxy) GetTranscodingSessionId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerGetTranscodingSessionId, TransactionIMediaMetricsManagerGetTranscodingSessionId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerGetTranscodingSessionId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerGetTranscodingSessionId, _err)
 	}
@@ -710,7 +710,7 @@ func (p *MediaMetricsManagerProxy) GetEditingSessionId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerGetEditingSessionId, TransactionIMediaMetricsManagerGetEditingSessionId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerGetEditingSessionId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerGetEditingSessionId, _err)
 	}
@@ -770,7 +770,7 @@ func (p *MediaMetricsManagerProxy) GetBundleSessionId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerGetBundleSessionId, TransactionIMediaMetricsManagerGetBundleSessionId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerGetBundleSessionId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerGetBundleSessionId, _err)
 	}
@@ -846,7 +846,7 @@ func (p *MediaMetricsManagerProxy) ReportBundleMetrics(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReportBundleMetrics, TransactionIMediaMetricsManagerReportBundleMetrics)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReportBundleMetrics)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReportBundleMetrics, _err)
 	}
@@ -906,7 +906,7 @@ func (p *MediaMetricsManagerProxy) ReleaseSessionId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReleaseSessionId, TransactionIMediaMetricsManagerReleaseSessionId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReleaseSessionId)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReleaseSessionId, _err)
 	}

@@ -66,7 +66,7 @@ func (p *SecureElementChannelProxy) Close(
 	}()
 	_data.WriteInterfaceToken(DescriptorISecureElementChannel)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecureElementChannel, MethodISecureElementChannelClose, TransactionISecureElementChannelClose)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecureElementChannel, MethodISecureElementChannelClose, TransactionISecureElementChannelClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementChannel, MethodISecureElementChannelClose, _err)
 	}
@@ -105,7 +105,7 @@ func (p *SecureElementChannelProxy) IsClosed(
 	}()
 	_data.WriteInterfaceToken(DescriptorISecureElementChannel)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecureElementChannel, MethodISecureElementChannelIsClosed, TransactionISecureElementChannelIsClosed)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecureElementChannel, MethodISecureElementChannelIsClosed, TransactionISecureElementChannelIsClosed)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementChannel, MethodISecureElementChannelIsClosed, _err)
 	}
@@ -149,7 +149,7 @@ func (p *SecureElementChannelProxy) IsBasicChannel(
 	}()
 	_data.WriteInterfaceToken(DescriptorISecureElementChannel)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecureElementChannel, MethodISecureElementChannelIsBasicChannel, TransactionISecureElementChannelIsBasicChannel)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecureElementChannel, MethodISecureElementChannelIsBasicChannel, TransactionISecureElementChannelIsBasicChannel)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementChannel, MethodISecureElementChannelIsBasicChannel, _err)
 	}
@@ -193,7 +193,7 @@ func (p *SecureElementChannelProxy) GetSelectResponse(
 	}()
 	_data.WriteInterfaceToken(DescriptorISecureElementChannel)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecureElementChannel, MethodISecureElementChannelGetSelectResponse, TransactionISecureElementChannelGetSelectResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecureElementChannel, MethodISecureElementChannelGetSelectResponse, TransactionISecureElementChannelGetSelectResponse)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementChannel, MethodISecureElementChannelGetSelectResponse, _err)
 	}
@@ -261,7 +261,7 @@ func (p *SecureElementChannelProxy) Transmit(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecureElementChannel, MethodISecureElementChannelTransmit, TransactionISecureElementChannelTransmit)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecureElementChannel, MethodISecureElementChannelTransmit, TransactionISecureElementChannelTransmit)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementChannel, MethodISecureElementChannelTransmit, _err)
 	}
@@ -305,7 +305,7 @@ func (p *SecureElementChannelProxy) SelectNext(
 	}()
 	_data.WriteInterfaceToken(DescriptorISecureElementChannel)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecureElementChannel, MethodISecureElementChannelSelectNext, TransactionISecureElementChannelSelectNext)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecureElementChannel, MethodISecureElementChannelSelectNext, TransactionISecureElementChannelSelectNext)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementChannel, MethodISecureElementChannelSelectNext, _err)
 	}
@@ -398,7 +398,11 @@ func (s *SecureElementChannelStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionISecureElementChannelTransmit:
 		var _arg_command []byte
@@ -416,7 +420,11 @@ func (s *SecureElementChannelStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionISecureElementChannelSelectNext:
 		_result, _err := s.Impl.SelectNext(ctx)

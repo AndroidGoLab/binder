@@ -113,7 +113,7 @@ func (p *EffectProxy) Open(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEffect, MethodIEffectOpen, TransactionIEffectOpen)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEffect, MethodIEffectOpen, TransactionIEffectOpen)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEffect, MethodIEffectOpen, _err)
 	}
@@ -162,7 +162,7 @@ func (p *EffectProxy) Close(
 	}()
 	_data.WriteInterfaceToken(DescriptorIEffect)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEffect, MethodIEffectClose, TransactionIEffectClose)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEffect, MethodIEffectClose, TransactionIEffectClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEffect, MethodIEffectClose, _err)
 	}
@@ -201,7 +201,7 @@ func (p *EffectProxy) GetDescriptor(
 	}()
 	_data.WriteInterfaceToken(DescriptorIEffect)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEffect, MethodIEffectGetDescriptor, TransactionIEffectGetDescriptor)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEffect, MethodIEffectGetDescriptor, TransactionIEffectGetDescriptor)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEffect, MethodIEffectGetDescriptor, _err)
 	}
@@ -266,7 +266,7 @@ func (p *EffectProxy) Command(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEffect, MethodIEffectCommand, TransactionIEffectCommand)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEffect, MethodIEffectCommand, TransactionIEffectCommand)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEffect, MethodIEffectCommand, _err)
 	}
@@ -305,7 +305,7 @@ func (p *EffectProxy) GetState(
 	}()
 	_data.WriteInterfaceToken(DescriptorIEffect)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEffect, MethodIEffectGetState, TransactionIEffectGetState)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEffect, MethodIEffectGetState, TransactionIEffectGetState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEffect, MethodIEffectGetState, _err)
 	}
@@ -372,7 +372,7 @@ func (p *EffectProxy) SetParameter(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEffect, MethodIEffectSetParameter, TransactionIEffectSetParameter)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEffect, MethodIEffectSetParameter, TransactionIEffectSetParameter)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEffect, MethodIEffectSetParameter, _err)
 	}
@@ -433,7 +433,7 @@ func (p *EffectProxy) GetParameter(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEffect, MethodIEffectGetParameter, TransactionIEffectGetParameter)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEffect, MethodIEffectGetParameter, TransactionIEffectGetParameter)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEffect, MethodIEffectGetParameter, _err)
 	}
@@ -482,7 +482,7 @@ func (p *EffectProxy) Reopen(
 	}()
 	_data.WriteInterfaceToken(DescriptorIEffect)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEffect, MethodIEffectReopen, TransactionIEffectReopen)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEffect, MethodIEffectReopen, TransactionIEffectReopen)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEffect, MethodIEffectReopen, _err)
 	}

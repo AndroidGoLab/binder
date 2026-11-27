@@ -77,7 +77,7 @@ func (p *CarTelemetryCallbackProxy) OnChange(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarTelemetryCallback, MethodICarTelemetryCallbackOnChange, TransactionICarTelemetryCallbackOnChange)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICarTelemetryCallback, MethodICarTelemetryCallbackOnChange, TransactionICarTelemetryCallbackOnChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarTelemetryCallback, MethodICarTelemetryCallbackOnChange, _err)
 	}

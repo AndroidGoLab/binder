@@ -20,9 +20,7 @@ func (s *LeAudioBroadcastConfiguration) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(int32(s.CodecType))
-	if s.StreamMap == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.StreamMap)))
 		for _, _item := range s.StreamMap {
 			p.WriteInt32(1)

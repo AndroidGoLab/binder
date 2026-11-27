@@ -90,7 +90,7 @@ func (p *RemoteDisplayProviderProxy) SetCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderSetCallback, TransactionIRemoteDisplayProviderSetCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderSetCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderSetCallback, _err)
 	}
@@ -134,7 +134,7 @@ func (p *RemoteDisplayProviderProxy) SetDiscoveryMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderSetDiscoveryMode, TransactionIRemoteDisplayProviderSetDiscoveryMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderSetDiscoveryMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderSetDiscoveryMode, _err)
 	}
@@ -178,7 +178,7 @@ func (p *RemoteDisplayProviderProxy) Connect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderConnect, TransactionIRemoteDisplayProviderConnect)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderConnect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderConnect, _err)
 	}
@@ -222,7 +222,7 @@ func (p *RemoteDisplayProviderProxy) Disconnect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderDisconnect, TransactionIRemoteDisplayProviderDisconnect)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderDisconnect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderDisconnect, _err)
 	}
@@ -271,7 +271,7 @@ func (p *RemoteDisplayProviderProxy) SetVolume(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderSetVolume, TransactionIRemoteDisplayProviderSetVolume)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderSetVolume)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderSetVolume, _err)
 	}
@@ -320,7 +320,7 @@ func (p *RemoteDisplayProviderProxy) AdjustVolume(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderAdjustVolume, TransactionIRemoteDisplayProviderAdjustVolume)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderAdjustVolume)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderAdjustVolume, _err)
 	}

@@ -54,7 +54,7 @@ func (p *PnoScanEventProxy) OnPnoNetworkFound(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPnoScanEvent)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPnoScanEvent, MethodIPnoScanEventOnPnoNetworkFound, TransactionIPnoScanEventOnPnoNetworkFound)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPnoScanEvent, MethodIPnoScanEventOnPnoNetworkFound)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPnoScanEvent, MethodIPnoScanEventOnPnoNetworkFound, _err)
 	}
@@ -82,7 +82,7 @@ func (p *PnoScanEventProxy) OnPnoScanFailed(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPnoScanEvent)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPnoScanEvent, MethodIPnoScanEventOnPnoScanFailed, TransactionIPnoScanEventOnPnoScanFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPnoScanEvent, MethodIPnoScanEventOnPnoScanFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPnoScanEvent, MethodIPnoScanEventOnPnoScanFailed, _err)
 	}

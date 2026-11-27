@@ -24,7 +24,11 @@ func (s *PcoDataInfo) MarshalParcel(
 	p.WriteInt32(s.Cid)
 	p.WriteString16(s.BearerProto)
 	p.WriteInt32(s.PcoId)
-	p.WriteByteArray(s.Contents)
+	if s.Contents == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Contents)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

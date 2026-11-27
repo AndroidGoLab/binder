@@ -28,9 +28,7 @@ func (s *NetworkScanResult) MarshalParcel(
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.Status)
 	p.WriteInt32(int32(s.Error))
-	if s.NetworkInfos == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.NetworkInfos)))
 		for _, _item := range s.NetworkInfos {
 			p.WriteInt32(1)

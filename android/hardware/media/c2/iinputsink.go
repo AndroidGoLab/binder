@@ -73,7 +73,7 @@ func (p *InputSinkProxy) Queue(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputSink, MethodIInputSinkQueue, TransactionIInputSinkQueue)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIInputSink, MethodIInputSinkQueue, TransactionIInputSinkQueue)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputSink, MethodIInputSinkQueue, _err)
 	}

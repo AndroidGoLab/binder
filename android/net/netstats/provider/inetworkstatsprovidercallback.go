@@ -96,7 +96,7 @@ func (p *NetworkStatsProviderCallbackProxy) NotifyStatsUpdated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkStatsProviderCallback, MethodINetworkStatsProviderCallbackNotifyStatsUpdated, TransactionINetworkStatsProviderCallbackNotifyStatsUpdated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsProviderCallback, MethodINetworkStatsProviderCallbackNotifyStatsUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsProviderCallback, MethodINetworkStatsProviderCallbackNotifyStatsUpdated, _err)
 	}
@@ -124,7 +124,7 @@ func (p *NetworkStatsProviderCallbackProxy) NotifyAlertReached(
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkStatsProviderCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkStatsProviderCallback, MethodINetworkStatsProviderCallbackNotifyAlertReached, TransactionINetworkStatsProviderCallbackNotifyAlertReached)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsProviderCallback, MethodINetworkStatsProviderCallbackNotifyAlertReached)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsProviderCallback, MethodINetworkStatsProviderCallbackNotifyAlertReached, _err)
 	}
@@ -152,7 +152,7 @@ func (p *NetworkStatsProviderCallbackProxy) NotifyWarningReached(
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkStatsProviderCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkStatsProviderCallback, MethodINetworkStatsProviderCallbackNotifyWarningReached, TransactionINetworkStatsProviderCallbackNotifyWarningReached)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsProviderCallback, MethodINetworkStatsProviderCallbackNotifyWarningReached)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsProviderCallback, MethodINetworkStatsProviderCallbackNotifyWarningReached, _err)
 	}
@@ -180,7 +180,7 @@ func (p *NetworkStatsProviderCallbackProxy) NotifyLimitReached(
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkStatsProviderCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkStatsProviderCallback, MethodINetworkStatsProviderCallbackNotifyLimitReached, TransactionINetworkStatsProviderCallbackNotifyLimitReached)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsProviderCallback, MethodINetworkStatsProviderCallbackNotifyLimitReached)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsProviderCallback, MethodINetworkStatsProviderCallbackNotifyLimitReached, _err)
 	}
@@ -208,7 +208,7 @@ func (p *NetworkStatsProviderCallbackProxy) Unregister(
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkStatsProviderCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkStatsProviderCallback, MethodINetworkStatsProviderCallbackUnregister, TransactionINetworkStatsProviderCallbackUnregister)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsProviderCallback, MethodINetworkStatsProviderCallbackUnregister)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsProviderCallback, MethodINetworkStatsProviderCallbackUnregister, _err)
 	}

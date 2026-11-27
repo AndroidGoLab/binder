@@ -66,7 +66,7 @@ func (p *EffectProxy) Enable(
 	}()
 	_data.WriteInterfaceToken(DescriptorIEffect)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEffect, MethodIEffectEnable, TransactionIEffectEnable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEffect, MethodIEffectEnable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEffect, MethodIEffectEnable, _err)
 	}
@@ -110,7 +110,7 @@ func (p *EffectProxy) Disable(
 	}()
 	_data.WriteInterfaceToken(DescriptorIEffect)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEffect, MethodIEffectDisable, TransactionIEffectDisable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEffect, MethodIEffectDisable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEffect, MethodIEffectDisable, _err)
 	}
@@ -165,36 +165,33 @@ func (p *EffectProxy) Command(
 		"I",
 		"[B",
 		"I",
+		"[B",
 	}
+	_sent3 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cmdCode)
-		if cmdData == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(cmdData)
-		}
+		_data.WriteByteArray(cmdData)
 		_data.WriteInt32(maxResponseSize)
 		_data.WriteInt32(int32(len((*response))))
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent3 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(cmdCode)
 			case 1:
-				if cmdData == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(cmdData)
-				}
+				_data.WriteByteArray(cmdData)
 			case 2:
 				_data.WriteInt32(maxResponseSize)
+			case 3:
+				_sent3 = true
+				_data.WriteInt32(int32(len((*response))))
 			}
 		}
-		_data.WriteInt32(int32(len((*response))))
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEffect, MethodIEffectCommand, TransactionIEffectCommand)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEffect, MethodIEffectCommand)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEffect, MethodIEffectCommand, _err)
 	}
@@ -223,9 +220,11 @@ func (p *EffectProxy) Command(
 	if _err != nil {
 		return _result, _err
 	}
-	(*response), _err = _reply.ReadByteArray()
-	if _err != nil {
-		return _result, _err
+	if _sent3 {
+		(*response), _err = _reply.ReadByteArray()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 
 	return _result, nil
@@ -242,7 +241,7 @@ func (p *EffectProxy) Disconnect(
 	}()
 	_data.WriteInterfaceToken(DescriptorIEffect)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEffect, MethodIEffectDisconnect, TransactionIEffectDisconnect)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEffect, MethodIEffectDisconnect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEffect, MethodIEffectDisconnect, _err)
 	}
@@ -281,7 +280,7 @@ func (p *EffectProxy) GetCblk(
 	}()
 	_data.WriteInterfaceToken(DescriptorIEffect)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEffect, MethodIEffectGetCblk, TransactionIEffectGetCblk)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEffect, MethodIEffectGetCblk)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEffect, MethodIEffectGetCblk, _err)
 	}
@@ -333,8 +332,24 @@ func (p *EffectProxy) GetConfig(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIEffect)
+	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEffect, MethodIEffectGetConfig)
+	_compiledDescs := []string{
+		"Landroid/media/EffectConfig;",
+	}
+	_sent0 := true
+	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	} else {
+		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent0 = false
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 0:
+				_sent0 = true
+			}
+		}
+	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEffect, MethodIEffectGetConfig, TransactionIEffectGetConfig)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEffect, MethodIEffectGetConfig)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEffect, MethodIEffectGetConfig, _err)
 	}
@@ -363,14 +378,16 @@ func (p *EffectProxy) GetConfig(
 	if _err != nil {
 		return _result, _err
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*config).UnmarshalParcel(_reply); _err != nil {
+	if _sent0 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*config).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}

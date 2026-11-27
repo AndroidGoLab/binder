@@ -193,8 +193,24 @@ func (p *UsbManagerProxy) GetDeviceList(
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
+	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerGetDeviceList)
+	_compiledDescs := []string{
+		"Landroid/os/Bundle;",
+	}
+	_sent0 := true
+	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	} else {
+		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent0 = false
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 0:
+				_sent0 = true
+			}
+		}
+	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerGetDeviceList, TransactionIUsbManagerGetDeviceList)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerGetDeviceList)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerGetDeviceList, _err)
 	}
@@ -223,14 +239,16 @@ func (p *UsbManagerProxy) GetDeviceList(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _err
-		}
-		if _nullInd != 0 {
-			if _err = (*devices).UnmarshalParcel(_reply); _err != nil {
+	if _sent0 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _err
+			}
+			if _nullInd != 0 {
+				if _err = (*devices).UnmarshalParcel(_reply); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -270,7 +288,7 @@ func (p *UsbManagerProxy) OpenDevice(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerOpenDevice, TransactionIUsbManagerOpenDevice)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerOpenDevice)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerOpenDevice, _err)
 	}
@@ -318,7 +336,7 @@ func (p *UsbManagerProxy) GetCurrentAccessory(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerGetCurrentAccessory, TransactionIUsbManagerGetCurrentAccessory)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerGetCurrentAccessory)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerGetCurrentAccessory, _err)
 	}
@@ -398,7 +416,7 @@ func (p *UsbManagerProxy) OpenAccessory(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerOpenAccessory, TransactionIUsbManagerOpenAccessory)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerOpenAccessory)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerOpenAccessory, _err)
 	}
@@ -483,7 +501,7 @@ func (p *UsbManagerProxy) SetDevicePackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerSetDevicePackage, TransactionIUsbManagerSetDevicePackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerSetDevicePackage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerSetDevicePackage, _err)
 	}
@@ -563,7 +581,7 @@ func (p *UsbManagerProxy) SetAccessoryPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerSetAccessoryPackage, TransactionIUsbManagerSetAccessoryPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerSetAccessoryPackage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerSetAccessoryPackage, _err)
 	}
@@ -624,7 +642,9 @@ func (p *UsbManagerProxy) AddDevicePackagesToPreferenceDenied(
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		{
+		if packageNames == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -644,7 +664,9 @@ func (p *UsbManagerProxy) AddDevicePackagesToPreferenceDenied(
 					return _err
 				}
 			case 1:
-				{
+				if packageNames == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -659,7 +681,7 @@ func (p *UsbManagerProxy) AddDevicePackagesToPreferenceDenied(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerAddDevicePackagesToPreferenceDenied, TransactionIUsbManagerAddDevicePackagesToPreferenceDenied)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerAddDevicePackagesToPreferenceDenied)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerAddDevicePackagesToPreferenceDenied, _err)
 	}
@@ -720,7 +742,9 @@ func (p *UsbManagerProxy) AddAccessoryPackagesToPreferenceDenied(
 		if _err := accessory.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		{
+		if packageNames == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -740,7 +764,9 @@ func (p *UsbManagerProxy) AddAccessoryPackagesToPreferenceDenied(
 					return _err
 				}
 			case 1:
-				{
+				if packageNames == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -755,7 +781,7 @@ func (p *UsbManagerProxy) AddAccessoryPackagesToPreferenceDenied(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerAddAccessoryPackagesToPreferenceDenied, TransactionIUsbManagerAddAccessoryPackagesToPreferenceDenied)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerAddAccessoryPackagesToPreferenceDenied)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerAddAccessoryPackagesToPreferenceDenied, _err)
 	}
@@ -816,7 +842,9 @@ func (p *UsbManagerProxy) RemoveDevicePackagesFromPreferenceDenied(
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		{
+		if packageNames == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -836,7 +864,9 @@ func (p *UsbManagerProxy) RemoveDevicePackagesFromPreferenceDenied(
 					return _err
 				}
 			case 1:
-				{
+				if packageNames == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -851,7 +881,7 @@ func (p *UsbManagerProxy) RemoveDevicePackagesFromPreferenceDenied(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerRemoveDevicePackagesFromPreferenceDenied, TransactionIUsbManagerRemoveDevicePackagesFromPreferenceDenied)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerRemoveDevicePackagesFromPreferenceDenied)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerRemoveDevicePackagesFromPreferenceDenied, _err)
 	}
@@ -912,7 +942,9 @@ func (p *UsbManagerProxy) RemoveAccessoryPackagesFromPreferenceDenied(
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		{
+		if packageNames == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -932,7 +964,9 @@ func (p *UsbManagerProxy) RemoveAccessoryPackagesFromPreferenceDenied(
 					return _err
 				}
 			case 1:
-				{
+				if packageNames == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -947,7 +981,7 @@ func (p *UsbManagerProxy) RemoveAccessoryPackagesFromPreferenceDenied(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerRemoveAccessoryPackagesFromPreferenceDenied, TransactionIUsbManagerRemoveAccessoryPackagesFromPreferenceDenied)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerRemoveAccessoryPackagesFromPreferenceDenied)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerRemoveAccessoryPackagesFromPreferenceDenied, _err)
 	}
@@ -1038,7 +1072,7 @@ func (p *UsbManagerProxy) SetDevicePersistentPermission(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerSetDevicePersistentPermission, TransactionIUsbManagerSetDevicePersistentPermission)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerSetDevicePersistentPermission)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerSetDevicePersistentPermission, _err)
 	}
@@ -1129,7 +1163,7 @@ func (p *UsbManagerProxy) SetAccessoryPersistentPermission(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerSetAccessoryPersistentPermission, TransactionIUsbManagerSetAccessoryPersistentPermission)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerSetAccessoryPersistentPermission)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerSetAccessoryPersistentPermission, _err)
 	}
@@ -1204,7 +1238,7 @@ func (p *UsbManagerProxy) HasDevicePermission(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerHasDevicePermission, TransactionIUsbManagerHasDevicePermission)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerHasDevicePermission)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerHasDevicePermission, _err)
 	}
@@ -1294,7 +1328,7 @@ func (p *UsbManagerProxy) HasDevicePermissionWithIdentity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerHasDevicePermissionWithIdentity, TransactionIUsbManagerHasDevicePermissionWithIdentity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerHasDevicePermissionWithIdentity)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerHasDevicePermissionWithIdentity, _err)
 	}
@@ -1369,7 +1403,7 @@ func (p *UsbManagerProxy) HasAccessoryPermission(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerHasAccessoryPermission, TransactionIUsbManagerHasAccessoryPermission)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerHasAccessoryPermission)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerHasAccessoryPermission, _err)
 	}
@@ -1454,7 +1488,7 @@ func (p *UsbManagerProxy) HasAccessoryPermissionWithIdentity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerHasAccessoryPermissionWithIdentity, TransactionIUsbManagerHasAccessoryPermissionWithIdentity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerHasAccessoryPermissionWithIdentity)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerHasAccessoryPermissionWithIdentity, _err)
 	}
@@ -1545,7 +1579,7 @@ func (p *UsbManagerProxy) RequestDevicePermission(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerRequestDevicePermission, TransactionIUsbManagerRequestDevicePermission)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerRequestDevicePermission)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerRequestDevicePermission, _err)
 	}
@@ -1631,7 +1665,7 @@ func (p *UsbManagerProxy) RequestAccessoryPermission(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerRequestAccessoryPermission, TransactionIUsbManagerRequestAccessoryPermission)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerRequestAccessoryPermission)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerRequestAccessoryPermission, _err)
 	}
@@ -1706,7 +1740,7 @@ func (p *UsbManagerProxy) GrantDevicePermission(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerGrantDevicePermission, TransactionIUsbManagerGrantDevicePermission)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerGrantDevicePermission)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerGrantDevicePermission, _err)
 	}
@@ -1781,7 +1815,7 @@ func (p *UsbManagerProxy) GrantAccessoryPermission(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerGrantAccessoryPermission, TransactionIUsbManagerGrantAccessoryPermission)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerGrantAccessoryPermission)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerGrantAccessoryPermission, _err)
 	}
@@ -1846,7 +1880,7 @@ func (p *UsbManagerProxy) HasDefaults(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerHasDefaults, TransactionIUsbManagerHasDefaults)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerHasDefaults)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerHasDefaults, _err)
 	}
@@ -1911,7 +1945,7 @@ func (p *UsbManagerProxy) ClearDefaults(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerClearDefaults, TransactionIUsbManagerClearDefaults)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerClearDefaults)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerClearDefaults, _err)
 	}
@@ -1966,7 +2000,7 @@ func (p *UsbManagerProxy) IsFunctionEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerIsFunctionEnabled, TransactionIUsbManagerIsFunctionEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerIsFunctionEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerIsFunctionEnabled, _err)
 	}
@@ -2031,7 +2065,7 @@ func (p *UsbManagerProxy) SetCurrentFunctions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerSetCurrentFunctions, TransactionIUsbManagerSetCurrentFunctions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerSetCurrentFunctions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerSetCurrentFunctions, _err)
 	}
@@ -2096,7 +2130,7 @@ func (p *UsbManagerProxy) SetCurrentFunction(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerSetCurrentFunction, TransactionIUsbManagerSetCurrentFunction)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerSetCurrentFunction)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerSetCurrentFunction, _err)
 	}
@@ -2135,7 +2169,7 @@ func (p *UsbManagerProxy) GetCurrentFunctions(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerGetCurrentFunctions, TransactionIUsbManagerGetCurrentFunctions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerGetCurrentFunctions)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerGetCurrentFunctions, _err)
 	}
@@ -2179,7 +2213,7 @@ func (p *UsbManagerProxy) GetCurrentUsbSpeed(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerGetCurrentUsbSpeed, TransactionIUsbManagerGetCurrentUsbSpeed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerGetCurrentUsbSpeed)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerGetCurrentUsbSpeed, _err)
 	}
@@ -2223,7 +2257,7 @@ func (p *UsbManagerProxy) GetGadgetHalVersion(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerGetGadgetHalVersion, TransactionIUsbManagerGetGadgetHalVersion)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerGetGadgetHalVersion)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerGetGadgetHalVersion, _err)
 	}
@@ -2283,7 +2317,7 @@ func (p *UsbManagerProxy) SetScreenUnlockedFunctions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerSetScreenUnlockedFunctions, TransactionIUsbManagerSetScreenUnlockedFunctions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerSetScreenUnlockedFunctions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerSetScreenUnlockedFunctions, _err)
 	}
@@ -2322,7 +2356,7 @@ func (p *UsbManagerProxy) GetScreenUnlockedFunctions(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerGetScreenUnlockedFunctions, TransactionIUsbManagerGetScreenUnlockedFunctions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerGetScreenUnlockedFunctions)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerGetScreenUnlockedFunctions, _err)
 	}
@@ -2366,7 +2400,7 @@ func (p *UsbManagerProxy) ResetUsbGadget(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerResetUsbGadget, TransactionIUsbManagerResetUsbGadget)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerResetUsbGadget)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerResetUsbGadget, _err)
 	}
@@ -2439,7 +2473,7 @@ func (p *UsbManagerProxy) ResetUsbPort(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerResetUsbPort, TransactionIUsbManagerResetUsbPort)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerResetUsbPort)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerResetUsbPort, _err)
 	}
@@ -2522,7 +2556,7 @@ func (p *UsbManagerProxy) EnableUsbData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerEnableUsbData, TransactionIUsbManagerEnableUsbData)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerEnableUsbData)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerEnableUsbData, _err)
 	}
@@ -2605,7 +2639,7 @@ func (p *UsbManagerProxy) EnableUsbDataWhileDocked(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerEnableUsbDataWhileDocked, TransactionIUsbManagerEnableUsbDataWhileDocked)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerEnableUsbDataWhileDocked)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerEnableUsbDataWhileDocked, _err)
 	}
@@ -2649,7 +2683,7 @@ func (p *UsbManagerProxy) GetUsbHalVersion(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerGetUsbHalVersion, TransactionIUsbManagerGetUsbHalVersion)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerGetUsbHalVersion)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerGetUsbHalVersion, _err)
 	}
@@ -2709,7 +2743,7 @@ func (p *UsbManagerProxy) GetControlFd(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerGetControlFd, TransactionIUsbManagerGetControlFd)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerGetControlFd)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerGetControlFd, _err)
 	}
@@ -2753,7 +2787,7 @@ func (p *UsbManagerProxy) GetPorts(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerGetPorts, TransactionIUsbManagerGetPorts)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerGetPorts)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerGetPorts, _err)
 	}
@@ -2831,7 +2865,7 @@ func (p *UsbManagerProxy) GetPortStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerGetPortStatus, TransactionIUsbManagerGetPortStatus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerGetPortStatus)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerGetPortStatus, _err)
 	}
@@ -2896,7 +2930,7 @@ func (p *UsbManagerProxy) IsModeChangeSupported(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerIsModeChangeSupported, TransactionIUsbManagerIsModeChangeSupported)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerIsModeChangeSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerIsModeChangeSupported, _err)
 	}
@@ -2966,7 +3000,7 @@ func (p *UsbManagerProxy) SetPortRoles(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerSetPortRoles, TransactionIUsbManagerSetPortRoles)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerSetPortRoles)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerSetPortRoles, _err)
 	}
@@ -3044,7 +3078,7 @@ func (p *UsbManagerProxy) EnableLimitPowerTransfer(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerEnableLimitPowerTransfer, TransactionIUsbManagerEnableLimitPowerTransfer)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerEnableLimitPowerTransfer)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerEnableLimitPowerTransfer, _err)
 	}
@@ -3109,7 +3143,7 @@ func (p *UsbManagerProxy) EnableContaminantDetection(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerEnableContaminantDetection, TransactionIUsbManagerEnableContaminantDetection)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerEnableContaminantDetection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerEnableContaminantDetection, _err)
 	}
@@ -3170,7 +3204,7 @@ func (p *UsbManagerProxy) SetUsbDeviceConnectionHandler(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerSetUsbDeviceConnectionHandler, TransactionIUsbManagerSetUsbDeviceConnectionHandler)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerSetUsbDeviceConnectionHandler)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerSetUsbDeviceConnectionHandler, _err)
 	}
@@ -3233,7 +3267,7 @@ func (p *UsbManagerProxy) RegisterForDisplayPortEvents(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerRegisterForDisplayPortEvents, TransactionIUsbManagerRegisterForDisplayPortEvents)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerRegisterForDisplayPortEvents)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerRegisterForDisplayPortEvents, _err)
 	}
@@ -3306,7 +3340,7 @@ func (p *UsbManagerProxy) UnregisterForDisplayPortEvents(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbManager, MethodIUsbManagerUnregisterForDisplayPortEvents, TransactionIUsbManagerUnregisterForDisplayPortEvents)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerUnregisterForDisplayPortEvents)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerUnregisterForDisplayPortEvents, _err)
 	}

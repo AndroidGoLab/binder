@@ -77,7 +77,7 @@ func (p *AAudioClientProxy) OnStreamChange(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAAudioClient, MethodIAAudioClientOnStreamChange, TransactionIAAudioClientOnStreamChange)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAAudioClient, MethodIAAudioClientOnStreamChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAAudioClient, MethodIAAudioClientOnStreamChange, _err)
 	}

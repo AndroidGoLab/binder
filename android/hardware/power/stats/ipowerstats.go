@@ -66,7 +66,7 @@ func (p *PowerStatsProxy) GetPowerEntityInfo(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPowerStats)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerStats, MethodIPowerStatsGetPowerEntityInfo, TransactionIPowerStatsGetPowerEntityInfo)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPowerStats, MethodIPowerStatsGetPowerEntityInfo, TransactionIPowerStatsGetPowerEntityInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerStats, MethodIPowerStatsGetPowerEntityInfo, _err)
 	}
@@ -154,7 +154,7 @@ func (p *PowerStatsProxy) GetStateResidency(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerStats, MethodIPowerStatsGetStateResidency, TransactionIPowerStatsGetStateResidency)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPowerStats, MethodIPowerStatsGetStateResidency, TransactionIPowerStatsGetStateResidency)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerStats, MethodIPowerStatsGetStateResidency, _err)
 	}
@@ -216,7 +216,7 @@ func (p *PowerStatsProxy) GetEnergyConsumerInfo(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPowerStats)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerStats, MethodIPowerStatsGetEnergyConsumerInfo, TransactionIPowerStatsGetEnergyConsumerInfo)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPowerStats, MethodIPowerStatsGetEnergyConsumerInfo, TransactionIPowerStatsGetEnergyConsumerInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerStats, MethodIPowerStatsGetEnergyConsumerInfo, _err)
 	}
@@ -304,7 +304,7 @@ func (p *PowerStatsProxy) GetEnergyConsumed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerStats, MethodIPowerStatsGetEnergyConsumed, TransactionIPowerStatsGetEnergyConsumed)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPowerStats, MethodIPowerStatsGetEnergyConsumed, TransactionIPowerStatsGetEnergyConsumed)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerStats, MethodIPowerStatsGetEnergyConsumed, _err)
 	}
@@ -366,7 +366,7 @@ func (p *PowerStatsProxy) GetEnergyMeterInfo(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPowerStats)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerStats, MethodIPowerStatsGetEnergyMeterInfo, TransactionIPowerStatsGetEnergyMeterInfo)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPowerStats, MethodIPowerStatsGetEnergyMeterInfo, TransactionIPowerStatsGetEnergyMeterInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerStats, MethodIPowerStatsGetEnergyMeterInfo, _err)
 	}
@@ -454,7 +454,7 @@ func (p *PowerStatsProxy) ReadEnergyMeter(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPowerStats, MethodIPowerStatsReadEnergyMeter, TransactionIPowerStatsReadEnergyMeter)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPowerStats, MethodIPowerStatsReadEnergyMeter, TransactionIPowerStatsReadEnergyMeter)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerStats, MethodIPowerStatsReadEnergyMeter, _err)
 	}
@@ -536,9 +536,7 @@ func (s *PowerStatsStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -575,9 +573,7 @@ func (s *PowerStatsStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -595,9 +591,7 @@ func (s *PowerStatsStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -634,9 +628,7 @@ func (s *PowerStatsStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -654,9 +646,7 @@ func (s *PowerStatsStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -693,9 +683,7 @@ func (s *PowerStatsStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)

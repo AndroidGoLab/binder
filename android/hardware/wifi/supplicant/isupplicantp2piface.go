@@ -289,7 +289,7 @@ func (p *SupplicantP2pIfaceProxy) AddBonjourService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceAddBonjourService, TransactionISupplicantP2pIfaceAddBonjourService)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceAddBonjourService, TransactionISupplicantP2pIfaceAddBonjourService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceAddBonjourService, _err)
 	}
@@ -349,7 +349,7 @@ func (p *SupplicantP2pIfaceProxy) AddGroup(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceAddGroup, TransactionISupplicantP2pIfaceAddGroup)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceAddGroup, TransactionISupplicantP2pIfaceAddGroup)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceAddGroup, _err)
 	}
@@ -445,7 +445,7 @@ func (p *SupplicantP2pIfaceProxy) AddGroupWithConfig(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceAddGroupWithConfig, TransactionISupplicantP2pIfaceAddGroupWithConfig)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceAddGroupWithConfig, TransactionISupplicantP2pIfaceAddGroupWithConfig)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceAddGroupWithConfig, _err)
 	}
@@ -488,7 +488,7 @@ func (p *SupplicantP2pIfaceProxy) AddNetwork(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pIface)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceAddNetwork, TransactionISupplicantP2pIfaceAddNetwork)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceAddNetwork, TransactionISupplicantP2pIfaceAddNetwork)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceAddNetwork, _err)
 	}
@@ -561,7 +561,7 @@ func (p *SupplicantP2pIfaceProxy) AddUpnpService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceAddUpnpService, TransactionISupplicantP2pIfaceAddUpnpService)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceAddUpnpService, TransactionISupplicantP2pIfaceAddUpnpService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceAddUpnpService, _err)
 	}
@@ -600,7 +600,7 @@ func (p *SupplicantP2pIfaceProxy) CancelConnect(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pIface)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceCancelConnect, TransactionISupplicantP2pIfaceCancelConnect)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceCancelConnect, TransactionISupplicantP2pIfaceCancelConnect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceCancelConnect, _err)
 	}
@@ -655,7 +655,7 @@ func (p *SupplicantP2pIfaceProxy) CancelServiceDiscovery(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceCancelServiceDiscovery, TransactionISupplicantP2pIfaceCancelServiceDiscovery)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceCancelServiceDiscovery, TransactionISupplicantP2pIfaceCancelServiceDiscovery)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceCancelServiceDiscovery, _err)
 	}
@@ -710,7 +710,7 @@ func (p *SupplicantP2pIfaceProxy) CancelWps(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceCancelWps, TransactionISupplicantP2pIfaceCancelWps)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceCancelWps, TransactionISupplicantP2pIfaceCancelWps)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceCancelWps, _err)
 	}
@@ -770,7 +770,7 @@ func (p *SupplicantP2pIfaceProxy) ConfigureExtListen(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceConfigureExtListen, TransactionISupplicantP2pIfaceConfigureExtListen)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceConfigureExtListen, TransactionISupplicantP2pIfaceConfigureExtListen)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceConfigureExtListen, _err)
 	}
@@ -858,7 +858,7 @@ func (p *SupplicantP2pIfaceProxy) Connect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceConnect, TransactionISupplicantP2pIfaceConnect)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceConnect, TransactionISupplicantP2pIfaceConnect)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceConnect, _err)
 	}
@@ -902,7 +902,7 @@ func (p *SupplicantP2pIfaceProxy) CreateNfcHandoverRequestMessage(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pIface)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceCreateNfcHandoverRequestMessage, TransactionISupplicantP2pIfaceCreateNfcHandoverRequestMessage)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceCreateNfcHandoverRequestMessage, TransactionISupplicantP2pIfaceCreateNfcHandoverRequestMessage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceCreateNfcHandoverRequestMessage, _err)
 	}
@@ -946,7 +946,7 @@ func (p *SupplicantP2pIfaceProxy) CreateNfcHandoverSelectMessage(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pIface)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceCreateNfcHandoverSelectMessage, TransactionISupplicantP2pIfaceCreateNfcHandoverSelectMessage)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceCreateNfcHandoverSelectMessage, TransactionISupplicantP2pIfaceCreateNfcHandoverSelectMessage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceCreateNfcHandoverSelectMessage, _err)
 	}
@@ -1006,7 +1006,7 @@ func (p *SupplicantP2pIfaceProxy) EnableWfd(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceEnableWfd, TransactionISupplicantP2pIfaceEnableWfd)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceEnableWfd, TransactionISupplicantP2pIfaceEnableWfd)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceEnableWfd, _err)
 	}
@@ -1061,7 +1061,7 @@ func (p *SupplicantP2pIfaceProxy) Find(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceFind, TransactionISupplicantP2pIfaceFind)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceFind, TransactionISupplicantP2pIfaceFind)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceFind, _err)
 	}
@@ -1100,7 +1100,7 @@ func (p *SupplicantP2pIfaceProxy) Flush(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pIface)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceFlush, TransactionISupplicantP2pIfaceFlush)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceFlush, TransactionISupplicantP2pIfaceFlush)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceFlush, _err)
 	}
@@ -1139,7 +1139,7 @@ func (p *SupplicantP2pIfaceProxy) FlushServices(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pIface)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceFlushServices, TransactionISupplicantP2pIfaceFlushServices)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceFlushServices, TransactionISupplicantP2pIfaceFlushServices)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceFlushServices, _err)
 	}
@@ -1178,7 +1178,7 @@ func (p *SupplicantP2pIfaceProxy) GetDeviceAddress(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pIface)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceGetDeviceAddress, TransactionISupplicantP2pIfaceGetDeviceAddress)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceGetDeviceAddress, TransactionISupplicantP2pIfaceGetDeviceAddress)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceGetDeviceAddress, _err)
 	}
@@ -1222,7 +1222,7 @@ func (p *SupplicantP2pIfaceProxy) GetEdmg(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pIface)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceGetEdmg, TransactionISupplicantP2pIfaceGetEdmg)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceGetEdmg, TransactionISupplicantP2pIfaceGetEdmg)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceGetEdmg, _err)
 	}
@@ -1290,7 +1290,7 @@ func (p *SupplicantP2pIfaceProxy) GetGroupCapability(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceGetGroupCapability, TransactionISupplicantP2pIfaceGetGroupCapability)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceGetGroupCapability, TransactionISupplicantP2pIfaceGetGroupCapability)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceGetGroupCapability, _err)
 	}
@@ -1335,7 +1335,7 @@ func (p *SupplicantP2pIfaceProxy) GetName(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pIface)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceGetName, TransactionISupplicantP2pIfaceGetName)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceGetName, TransactionISupplicantP2pIfaceGetName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceGetName, _err)
 	}
@@ -1399,7 +1399,7 @@ func (p *SupplicantP2pIfaceProxy) GetNetwork(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceGetNetwork, TransactionISupplicantP2pIfaceGetNetwork)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceGetNetwork, TransactionISupplicantP2pIfaceGetNetwork)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceGetNetwork, _err)
 	}
@@ -1475,7 +1475,7 @@ func (p *SupplicantP2pIfaceProxy) GetSsid(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceGetSsid, TransactionISupplicantP2pIfaceGetSsid)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceGetSsid, TransactionISupplicantP2pIfaceGetSsid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceGetSsid, _err)
 	}
@@ -1519,7 +1519,7 @@ func (p *SupplicantP2pIfaceProxy) GetType(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pIface)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceGetType, TransactionISupplicantP2pIfaceGetType)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceGetType, TransactionISupplicantP2pIfaceGetType)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceGetType, _err)
 	}
@@ -1606,7 +1606,7 @@ func (p *SupplicantP2pIfaceProxy) Invite(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceInvite, TransactionISupplicantP2pIfaceInvite)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceInvite, TransactionISupplicantP2pIfaceInvite)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceInvite, _err)
 	}
@@ -1645,7 +1645,7 @@ func (p *SupplicantP2pIfaceProxy) ListNetworks(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pIface)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceListNetworks, TransactionISupplicantP2pIfaceListNetworks)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceListNetworks, TransactionISupplicantP2pIfaceListNetworks)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceListNetworks, _err)
 	}
@@ -1731,7 +1731,7 @@ func (p *SupplicantP2pIfaceProxy) ProvisionDiscovery(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceProvisionDiscovery, TransactionISupplicantP2pIfaceProvisionDiscovery)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceProvisionDiscovery, TransactionISupplicantP2pIfaceProvisionDiscovery)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceProvisionDiscovery, _err)
 	}
@@ -1794,7 +1794,7 @@ func (p *SupplicantP2pIfaceProxy) RegisterCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceRegisterCallback, TransactionISupplicantP2pIfaceRegisterCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceRegisterCallback, TransactionISupplicantP2pIfaceRegisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceRegisterCallback, _err)
 	}
@@ -1867,7 +1867,7 @@ func (p *SupplicantP2pIfaceProxy) Reinvoke(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceReinvoke, TransactionISupplicantP2pIfaceReinvoke)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceReinvoke, TransactionISupplicantP2pIfaceReinvoke)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceReinvoke, _err)
 	}
@@ -1930,7 +1930,7 @@ func (p *SupplicantP2pIfaceProxy) Reject(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceReject, TransactionISupplicantP2pIfaceReject)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceReject, TransactionISupplicantP2pIfaceReject)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceReject, _err)
 	}
@@ -1993,7 +1993,7 @@ func (p *SupplicantP2pIfaceProxy) RemoveBonjourService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceRemoveBonjourService, TransactionISupplicantP2pIfaceRemoveBonjourService)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceRemoveBonjourService, TransactionISupplicantP2pIfaceRemoveBonjourService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceRemoveBonjourService, _err)
 	}
@@ -2048,7 +2048,7 @@ func (p *SupplicantP2pIfaceProxy) RemoveGroup(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceRemoveGroup, TransactionISupplicantP2pIfaceRemoveGroup)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceRemoveGroup, TransactionISupplicantP2pIfaceRemoveGroup)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceRemoveGroup, _err)
 	}
@@ -2103,7 +2103,7 @@ func (p *SupplicantP2pIfaceProxy) RemoveNetwork(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceRemoveNetwork, TransactionISupplicantP2pIfaceRemoveNetwork)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceRemoveNetwork, TransactionISupplicantP2pIfaceRemoveNetwork)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceRemoveNetwork, _err)
 	}
@@ -2163,7 +2163,7 @@ func (p *SupplicantP2pIfaceProxy) RemoveUpnpService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceRemoveUpnpService, TransactionISupplicantP2pIfaceRemoveUpnpService)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceRemoveUpnpService, TransactionISupplicantP2pIfaceRemoveUpnpService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceRemoveUpnpService, _err)
 	}
@@ -2226,7 +2226,7 @@ func (p *SupplicantP2pIfaceProxy) ReportNfcHandoverInitiation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceReportNfcHandoverInitiation, TransactionISupplicantP2pIfaceReportNfcHandoverInitiation)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceReportNfcHandoverInitiation, TransactionISupplicantP2pIfaceReportNfcHandoverInitiation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceReportNfcHandoverInitiation, _err)
 	}
@@ -2289,7 +2289,7 @@ func (p *SupplicantP2pIfaceProxy) ReportNfcHandoverResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceReportNfcHandoverResponse, TransactionISupplicantP2pIfaceReportNfcHandoverResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceReportNfcHandoverResponse, TransactionISupplicantP2pIfaceReportNfcHandoverResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceReportNfcHandoverResponse, _err)
 	}
@@ -2365,7 +2365,7 @@ func (p *SupplicantP2pIfaceProxy) RequestServiceDiscovery(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceRequestServiceDiscovery, TransactionISupplicantP2pIfaceRequestServiceDiscovery)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceRequestServiceDiscovery, TransactionISupplicantP2pIfaceRequestServiceDiscovery)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceRequestServiceDiscovery, _err)
 	}
@@ -2409,7 +2409,7 @@ func (p *SupplicantP2pIfaceProxy) SaveConfig(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pIface)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSaveConfig, TransactionISupplicantP2pIfaceSaveConfig)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSaveConfig, TransactionISupplicantP2pIfaceSaveConfig)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSaveConfig, _err)
 	}
@@ -2480,7 +2480,7 @@ func (p *SupplicantP2pIfaceProxy) SetDisallowedFrequencies(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetDisallowedFrequencies, TransactionISupplicantP2pIfaceSetDisallowedFrequencies)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetDisallowedFrequencies, TransactionISupplicantP2pIfaceSetDisallowedFrequencies)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetDisallowedFrequencies, _err)
 	}
@@ -2535,7 +2535,7 @@ func (p *SupplicantP2pIfaceProxy) SetEdmg(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetEdmg, TransactionISupplicantP2pIfaceSetEdmg)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetEdmg, TransactionISupplicantP2pIfaceSetEdmg)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetEdmg, _err)
 	}
@@ -2595,7 +2595,7 @@ func (p *SupplicantP2pIfaceProxy) SetGroupIdle(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetGroupIdle, TransactionISupplicantP2pIfaceSetGroupIdle)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetGroupIdle, TransactionISupplicantP2pIfaceSetGroupIdle)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetGroupIdle, _err)
 	}
@@ -2655,7 +2655,7 @@ func (p *SupplicantP2pIfaceProxy) SetListenChannel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetListenChannel, TransactionISupplicantP2pIfaceSetListenChannel)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetListenChannel, TransactionISupplicantP2pIfaceSetListenChannel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetListenChannel, _err)
 	}
@@ -2710,7 +2710,7 @@ func (p *SupplicantP2pIfaceProxy) SetMacRandomization(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetMacRandomization, TransactionISupplicantP2pIfaceSetMacRandomization)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetMacRandomization, TransactionISupplicantP2pIfaceSetMacRandomization)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetMacRandomization, _err)
 	}
@@ -2765,7 +2765,7 @@ func (p *SupplicantP2pIfaceProxy) SetMiracastMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetMiracastMode, TransactionISupplicantP2pIfaceSetMiracastMode)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetMiracastMode, TransactionISupplicantP2pIfaceSetMiracastMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetMiracastMode, _err)
 	}
@@ -2825,7 +2825,7 @@ func (p *SupplicantP2pIfaceProxy) SetPowerSave(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetPowerSave, TransactionISupplicantP2pIfaceSetPowerSave)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetPowerSave, TransactionISupplicantP2pIfaceSetPowerSave)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetPowerSave, _err)
 	}
@@ -2888,7 +2888,7 @@ func (p *SupplicantP2pIfaceProxy) SetSsidPostfix(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetSsidPostfix, TransactionISupplicantP2pIfaceSetSsidPostfix)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetSsidPostfix, TransactionISupplicantP2pIfaceSetSsidPostfix)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetSsidPostfix, _err)
 	}
@@ -2951,7 +2951,7 @@ func (p *SupplicantP2pIfaceProxy) SetWfdDeviceInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetWfdDeviceInfo, TransactionISupplicantP2pIfaceSetWfdDeviceInfo)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetWfdDeviceInfo, TransactionISupplicantP2pIfaceSetWfdDeviceInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetWfdDeviceInfo, _err)
 	}
@@ -3014,7 +3014,7 @@ func (p *SupplicantP2pIfaceProxy) SetWfdR2DeviceInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetWfdR2DeviceInfo, TransactionISupplicantP2pIfaceSetWfdR2DeviceInfo)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetWfdR2DeviceInfo, TransactionISupplicantP2pIfaceSetWfdR2DeviceInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetWfdR2DeviceInfo, _err)
 	}
@@ -3082,7 +3082,7 @@ func (p *SupplicantP2pIfaceProxy) RemoveClient(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceRemoveClient, TransactionISupplicantP2pIfaceRemoveClient)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceRemoveClient, TransactionISupplicantP2pIfaceRemoveClient)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceRemoveClient, _err)
 	}
@@ -3137,7 +3137,7 @@ func (p *SupplicantP2pIfaceProxy) SetWpsConfigMethods(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetWpsConfigMethods, TransactionISupplicantP2pIfaceSetWpsConfigMethods)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetWpsConfigMethods, TransactionISupplicantP2pIfaceSetWpsConfigMethods)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetWpsConfigMethods, _err)
 	}
@@ -3192,7 +3192,7 @@ func (p *SupplicantP2pIfaceProxy) SetWpsDeviceName(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetWpsDeviceName, TransactionISupplicantP2pIfaceSetWpsDeviceName)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetWpsDeviceName, TransactionISupplicantP2pIfaceSetWpsDeviceName)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetWpsDeviceName, _err)
 	}
@@ -3255,7 +3255,7 @@ func (p *SupplicantP2pIfaceProxy) SetWpsDeviceType(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetWpsDeviceType, TransactionISupplicantP2pIfaceSetWpsDeviceType)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetWpsDeviceType, TransactionISupplicantP2pIfaceSetWpsDeviceType)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetWpsDeviceType, _err)
 	}
@@ -3310,7 +3310,7 @@ func (p *SupplicantP2pIfaceProxy) SetWpsManufacturer(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetWpsManufacturer, TransactionISupplicantP2pIfaceSetWpsManufacturer)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetWpsManufacturer, TransactionISupplicantP2pIfaceSetWpsManufacturer)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetWpsManufacturer, _err)
 	}
@@ -3365,7 +3365,7 @@ func (p *SupplicantP2pIfaceProxy) SetWpsModelName(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetWpsModelName, TransactionISupplicantP2pIfaceSetWpsModelName)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetWpsModelName, TransactionISupplicantP2pIfaceSetWpsModelName)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetWpsModelName, _err)
 	}
@@ -3420,7 +3420,7 @@ func (p *SupplicantP2pIfaceProxy) SetWpsModelNumber(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetWpsModelNumber, TransactionISupplicantP2pIfaceSetWpsModelNumber)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetWpsModelNumber, TransactionISupplicantP2pIfaceSetWpsModelNumber)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetWpsModelNumber, _err)
 	}
@@ -3475,7 +3475,7 @@ func (p *SupplicantP2pIfaceProxy) SetWpsSerialNumber(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetWpsSerialNumber, TransactionISupplicantP2pIfaceSetWpsSerialNumber)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetWpsSerialNumber, TransactionISupplicantP2pIfaceSetWpsSerialNumber)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetWpsSerialNumber, _err)
 	}
@@ -3543,7 +3543,7 @@ func (p *SupplicantP2pIfaceProxy) StartWpsPbc(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceStartWpsPbc, TransactionISupplicantP2pIfaceStartWpsPbc)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceStartWpsPbc, TransactionISupplicantP2pIfaceStartWpsPbc)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceStartWpsPbc, _err)
 	}
@@ -3611,7 +3611,7 @@ func (p *SupplicantP2pIfaceProxy) StartWpsPinDisplay(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceStartWpsPinDisplay, TransactionISupplicantP2pIfaceStartWpsPinDisplay)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceStartWpsPinDisplay, TransactionISupplicantP2pIfaceStartWpsPinDisplay)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceStartWpsPinDisplay, _err)
 	}
@@ -3676,7 +3676,7 @@ func (p *SupplicantP2pIfaceProxy) StartWpsPinKeypad(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceStartWpsPinKeypad, TransactionISupplicantP2pIfaceStartWpsPinKeypad)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceStartWpsPinKeypad, TransactionISupplicantP2pIfaceStartWpsPinKeypad)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceStartWpsPinKeypad, _err)
 	}
@@ -3715,7 +3715,7 @@ func (p *SupplicantP2pIfaceProxy) StopFind(
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pIface)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceStopFind, TransactionISupplicantP2pIfaceStopFind)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceStopFind, TransactionISupplicantP2pIfaceStopFind)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceStopFind, _err)
 	}
@@ -3770,7 +3770,7 @@ func (p *SupplicantP2pIfaceProxy) FindOnSocialChannels(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceFindOnSocialChannels, TransactionISupplicantP2pIfaceFindOnSocialChannels)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceFindOnSocialChannels, TransactionISupplicantP2pIfaceFindOnSocialChannels)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceFindOnSocialChannels, _err)
 	}
@@ -3830,7 +3830,7 @@ func (p *SupplicantP2pIfaceProxy) FindOnSpecificFrequency(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceFindOnSpecificFrequency, TransactionISupplicantP2pIfaceFindOnSpecificFrequency)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceFindOnSpecificFrequency, TransactionISupplicantP2pIfaceFindOnSpecificFrequency)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceFindOnSpecificFrequency, _err)
 	}
@@ -3898,7 +3898,7 @@ func (p *SupplicantP2pIfaceProxy) SetVendorElements(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetVendorElements, TransactionISupplicantP2pIfaceSetVendorElements)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetVendorElements, TransactionISupplicantP2pIfaceSetVendorElements)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceSetVendorElements, _err)
 	}
@@ -3968,7 +3968,7 @@ func (p *SupplicantP2pIfaceProxy) ConfigureEapolIpAddressAllocationParams(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceConfigureEapolIpAddressAllocationParams, TransactionISupplicantP2pIfaceConfigureEapolIpAddressAllocationParams)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceConfigureEapolIpAddressAllocationParams, TransactionISupplicantP2pIfaceConfigureEapolIpAddressAllocationParams)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceConfigureEapolIpAddressAllocationParams, _err)
 	}
@@ -4029,7 +4029,7 @@ func (p *SupplicantP2pIfaceProxy) ConnectWithParams(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceConnectWithParams, TransactionISupplicantP2pIfaceConnectWithParams)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceConnectWithParams, TransactionISupplicantP2pIfaceConnectWithParams)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceConnectWithParams, _err)
 	}
@@ -4095,7 +4095,7 @@ func (p *SupplicantP2pIfaceProxy) FindWithParams(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceFindWithParams, TransactionISupplicantP2pIfaceFindWithParams)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceFindWithParams, TransactionISupplicantP2pIfaceFindWithParams)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceFindWithParams, _err)
 	}
@@ -4156,7 +4156,7 @@ func (p *SupplicantP2pIfaceProxy) ConfigureExtListenWithParams(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceConfigureExtListenWithParams, TransactionISupplicantP2pIfaceConfigureExtListenWithParams)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceConfigureExtListenWithParams, TransactionISupplicantP2pIfaceConfigureExtListenWithParams)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceConfigureExtListenWithParams, _err)
 	}
@@ -4217,7 +4217,7 @@ func (p *SupplicantP2pIfaceProxy) AddGroupWithConfigurationParams(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceAddGroupWithConfigurationParams, TransactionISupplicantP2pIfaceAddGroupWithConfigurationParams)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceAddGroupWithConfigurationParams, TransactionISupplicantP2pIfaceAddGroupWithConfigurationParams)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceAddGroupWithConfigurationParams, _err)
 	}
@@ -4278,7 +4278,7 @@ func (p *SupplicantP2pIfaceProxy) CreateGroupOwner(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceCreateGroupOwner, TransactionISupplicantP2pIfaceCreateGroupOwner)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceCreateGroupOwner, TransactionISupplicantP2pIfaceCreateGroupOwner)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceCreateGroupOwner, _err)
 	}
@@ -4551,7 +4551,11 @@ func (s *SupplicantP2pIfaceStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionISupplicantP2pIfaceCreateNfcHandoverSelectMessage:
 		_result, _err := s.Impl.CreateNfcHandoverSelectMessage(ctx)
@@ -4561,7 +4565,11 @@ func (s *SupplicantP2pIfaceStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionISupplicantP2pIfaceEnableWfd:
 		_arg_enable, _err := _data.ReadBool()
@@ -4615,7 +4623,11 @@ func (s *SupplicantP2pIfaceStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionISupplicantP2pIfaceGetEdmg:
 		_result, _err := s.Impl.GetEdmg(ctx)
@@ -4698,7 +4710,11 @@ func (s *SupplicantP2pIfaceStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionISupplicantP2pIfaceGetType:
 		_result, _err := s.Impl.GetType(ctx)
@@ -4747,9 +4763,7 @@ func (s *SupplicantP2pIfaceStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(_item)

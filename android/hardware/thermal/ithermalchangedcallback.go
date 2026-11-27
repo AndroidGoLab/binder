@@ -73,7 +73,7 @@ func (p *ThermalChangedCallbackProxy) NotifyThrottling(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIThermalChangedCallback, MethodIThermalChangedCallbackNotifyThrottling, TransactionIThermalChangedCallbackNotifyThrottling)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIThermalChangedCallback, MethodIThermalChangedCallbackNotifyThrottling, TransactionIThermalChangedCallbackNotifyThrottling)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIThermalChangedCallback, MethodIThermalChangedCallbackNotifyThrottling, _err)
 	}

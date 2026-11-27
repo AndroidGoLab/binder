@@ -31,7 +31,11 @@ func (s *SecureAccessControlProfile) MarshalParcel(
 	p.WriteBool(s.UserAuthenticationRequired)
 	p.WriteInt64(s.TimeoutMillis)
 	p.WriteInt64(s.SecureUserId)
-	p.WriteByteArray(s.Mac)
+	if s.Mac == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Mac)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

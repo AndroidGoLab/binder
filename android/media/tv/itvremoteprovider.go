@@ -78,7 +78,7 @@ func (p *TvRemoteProviderProxy) SetRemoteServiceInputSink(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvRemoteProvider, MethodITvRemoteProviderSetRemoteServiceInputSink, TransactionITvRemoteProviderSetRemoteServiceInputSink)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvRemoteProvider, MethodITvRemoteProviderSetRemoteServiceInputSink)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvRemoteProvider, MethodITvRemoteProviderSetRemoteServiceInputSink, _err)
 	}
@@ -130,7 +130,7 @@ func (p *TvRemoteProviderProxy) OnInputBridgeConnected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvRemoteProvider, MethodITvRemoteProviderOnInputBridgeConnected, TransactionITvRemoteProviderOnInputBridgeConnected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvRemoteProvider, MethodITvRemoteProviderOnInputBridgeConnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvRemoteProvider, MethodITvRemoteProviderOnInputBridgeConnected, _err)
 	}

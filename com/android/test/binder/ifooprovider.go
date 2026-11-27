@@ -61,7 +61,7 @@ func (p *FooProviderProxy) CreateFoo(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFooProvider)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFooProvider, MethodIFooProviderCreateFoo, TransactionIFooProviderCreateFoo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFooProvider, MethodIFooProviderCreateFoo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFooProvider, MethodIFooProviderCreateFoo, _err)
 	}
@@ -113,7 +113,7 @@ func (p *FooProviderProxy) IsFooGarbageCollected(
 	}()
 	_data.WriteInterfaceToken(DescriptorIFooProvider)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFooProvider, MethodIFooProviderIsFooGarbageCollected, TransactionIFooProviderIsFooGarbageCollected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFooProvider, MethodIFooProviderIsFooGarbageCollected)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFooProvider, MethodIFooProviderIsFooGarbageCollected, _err)
 	}
@@ -157,7 +157,7 @@ func (p *FooProviderProxy) KillProcess(
 	}()
 	_data.WriteInterfaceToken(DescriptorIFooProvider)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFooProvider, MethodIFooProviderKillProcess, TransactionIFooProviderKillProcess)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFooProvider, MethodIFooProviderKillProcess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFooProvider, MethodIFooProviderKillProcess, _err)
 	}

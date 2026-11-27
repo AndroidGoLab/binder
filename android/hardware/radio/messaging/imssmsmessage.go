@@ -26,9 +26,7 @@ func (s *ImsSmsMessage) MarshalParcel(
 	p.WriteInt32(int32(s.Tech))
 	p.WriteBool(s.Retry)
 	p.WriteInt32(s.MessageRef)
-	if s.CdmaMessage == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.CdmaMessage)))
 		for _, _item := range s.CdmaMessage {
 			p.WriteInt32(1)
@@ -37,9 +35,7 @@ func (s *ImsSmsMessage) MarshalParcel(
 			}
 		}
 	}
-	if s.GsmMessage == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.GsmMessage)))
 		for _, _item := range s.GsmMessage {
 			p.WriteInt32(1)

@@ -111,7 +111,7 @@ func (p *RecognitionListenerProxy) OnReadyForSpeech(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecognitionListener, MethodIRecognitionListenerOnReadyForSpeech, TransactionIRecognitionListenerOnReadyForSpeech)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionListener, MethodIRecognitionListenerOnReadyForSpeech)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionListener, MethodIRecognitionListenerOnReadyForSpeech, _err)
 	}
@@ -139,7 +139,7 @@ func (p *RecognitionListenerProxy) OnBeginningOfSpeech(
 	}()
 	_data.WriteInterfaceToken(DescriptorIRecognitionListener)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecognitionListener, MethodIRecognitionListenerOnBeginningOfSpeech, TransactionIRecognitionListenerOnBeginningOfSpeech)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionListener, MethodIRecognitionListenerOnBeginningOfSpeech)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionListener, MethodIRecognitionListenerOnBeginningOfSpeech, _err)
 	}
@@ -183,7 +183,7 @@ func (p *RecognitionListenerProxy) OnRmsChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecognitionListener, MethodIRecognitionListenerOnRmsChanged, TransactionIRecognitionListenerOnRmsChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionListener, MethodIRecognitionListenerOnRmsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionListener, MethodIRecognitionListenerOnRmsChanged, _err)
 	}
@@ -216,26 +216,18 @@ func (p *RecognitionListenerProxy) OnBufferReceived(
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if buffer == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(buffer)
-		}
+		_data.WriteByteArray(buffer)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if buffer == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(buffer)
-				}
+				_data.WriteByteArray(buffer)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecognitionListener, MethodIRecognitionListenerOnBufferReceived, TransactionIRecognitionListenerOnBufferReceived)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionListener, MethodIRecognitionListenerOnBufferReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionListener, MethodIRecognitionListenerOnBufferReceived, _err)
 	}
@@ -263,7 +255,7 @@ func (p *RecognitionListenerProxy) OnEndOfSpeech(
 	}()
 	_data.WriteInterfaceToken(DescriptorIRecognitionListener)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecognitionListener, MethodIRecognitionListenerOnEndOfSpeech, TransactionIRecognitionListenerOnEndOfSpeech)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionListener, MethodIRecognitionListenerOnEndOfSpeech)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionListener, MethodIRecognitionListenerOnEndOfSpeech, _err)
 	}
@@ -307,7 +299,7 @@ func (p *RecognitionListenerProxy) OnError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecognitionListener, MethodIRecognitionListenerOnError, TransactionIRecognitionListenerOnError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionListener, MethodIRecognitionListenerOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionListener, MethodIRecognitionListenerOnError, _err)
 	}
@@ -361,7 +353,7 @@ func (p *RecognitionListenerProxy) OnResults(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecognitionListener, MethodIRecognitionListenerOnResults, TransactionIRecognitionListenerOnResults)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionListener, MethodIRecognitionListenerOnResults)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionListener, MethodIRecognitionListenerOnResults, _err)
 	}
@@ -415,7 +407,7 @@ func (p *RecognitionListenerProxy) OnPartialResults(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecognitionListener, MethodIRecognitionListenerOnPartialResults, TransactionIRecognitionListenerOnPartialResults)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionListener, MethodIRecognitionListenerOnPartialResults)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionListener, MethodIRecognitionListenerOnPartialResults, _err)
 	}
@@ -469,7 +461,7 @@ func (p *RecognitionListenerProxy) OnSegmentResults(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecognitionListener, MethodIRecognitionListenerOnSegmentResults, TransactionIRecognitionListenerOnSegmentResults)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionListener, MethodIRecognitionListenerOnSegmentResults)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionListener, MethodIRecognitionListenerOnSegmentResults, _err)
 	}
@@ -497,7 +489,7 @@ func (p *RecognitionListenerProxy) OnEndOfSegmentedSession(
 	}()
 	_data.WriteInterfaceToken(DescriptorIRecognitionListener)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecognitionListener, MethodIRecognitionListenerOnEndOfSegmentedSession, TransactionIRecognitionListenerOnEndOfSegmentedSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionListener, MethodIRecognitionListenerOnEndOfSegmentedSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionListener, MethodIRecognitionListenerOnEndOfSegmentedSession, _err)
 	}
@@ -551,7 +543,7 @@ func (p *RecognitionListenerProxy) OnLanguageDetection(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecognitionListener, MethodIRecognitionListenerOnLanguageDetection, TransactionIRecognitionListenerOnLanguageDetection)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionListener, MethodIRecognitionListenerOnLanguageDetection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionListener, MethodIRecognitionListenerOnLanguageDetection, _err)
 	}
@@ -610,7 +602,7 @@ func (p *RecognitionListenerProxy) OnEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecognitionListener, MethodIRecognitionListenerOnEvent, TransactionIRecognitionListenerOnEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionListener, MethodIRecognitionListenerOnEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionListener, MethodIRecognitionListenerOnEvent, _err)
 	}

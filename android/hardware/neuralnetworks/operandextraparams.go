@@ -57,7 +57,11 @@ func (u *OperandExtraParams) MarshalParcel(
 			return _err
 		}
 	case OperandExtraParamsTagExtension:
-		p.WriteByteArray(u.Extension)
+		if u.Extension == nil {
+			p.WriteInt32(0)
+		} else {
+			p.WriteByteArray(u.Extension)
+		}
 	default:
 		return fmt.Errorf("unknown union tag %d for OperandExtraParams", u.Tag)
 	}

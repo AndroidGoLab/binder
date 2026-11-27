@@ -86,7 +86,7 @@ func (p *EvsCameraStreamProxy) DeliverFrame(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsCameraStream, MethodIEvsCameraStreamDeliverFrame, TransactionIEvsCameraStreamDeliverFrame)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsCameraStream, MethodIEvsCameraStreamDeliverFrame, TransactionIEvsCameraStreamDeliverFrame)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsCameraStream, MethodIEvsCameraStreamDeliverFrame, _err)
 	}
@@ -136,7 +136,7 @@ func (p *EvsCameraStreamProxy) Notify(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsCameraStream, MethodIEvsCameraStreamNotify, TransactionIEvsCameraStreamNotify)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsCameraStream, MethodIEvsCameraStreamNotify, TransactionIEvsCameraStreamNotify)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsCameraStream, MethodIEvsCameraStreamNotify, _err)
 	}

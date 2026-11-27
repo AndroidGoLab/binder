@@ -21,17 +21,13 @@ func (s *MutingInfo) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.ZoneId)
-	if s.DeviceAddressesToMute == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.DeviceAddressesToMute)))
 		for _, _item := range s.DeviceAddressesToMute {
 			p.WriteString16(_item)
 		}
 	}
-	if s.DeviceAddressesToUnmute == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.DeviceAddressesToUnmute)))
 		for _, _item := range s.DeviceAddressesToUnmute {
 			p.WriteString16(_item)

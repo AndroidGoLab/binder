@@ -81,7 +81,7 @@ func (p *GameServiceProxy) Connected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGameService, MethodIGameServiceConnected, TransactionIGameServiceConnected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameService, MethodIGameServiceConnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGameService, MethodIGameServiceConnected, _err)
 	}
@@ -109,7 +109,7 @@ func (p *GameServiceProxy) Disconnected(
 	}()
 	_data.WriteInterfaceToken(DescriptorIGameService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGameService, MethodIGameServiceDisconnected, TransactionIGameServiceDisconnected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameService, MethodIGameServiceDisconnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGameService, MethodIGameServiceDisconnected, _err)
 	}
@@ -159,7 +159,7 @@ func (p *GameServiceProxy) GameStarted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGameService, MethodIGameServiceGameStarted, TransactionIGameServiceGameStarted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameService, MethodIGameServiceGameStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGameService, MethodIGameServiceGameStarted, _err)
 	}

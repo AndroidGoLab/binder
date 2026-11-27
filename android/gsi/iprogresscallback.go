@@ -72,7 +72,7 @@ func (p *ProgressCallbackProxy) OnProgress(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProgressCallback, MethodIProgressCallbackOnProgress, TransactionIProgressCallbackOnProgress)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProgressCallback, MethodIProgressCallbackOnProgress)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProgressCallback, MethodIProgressCallbackOnProgress, _err)
 	}

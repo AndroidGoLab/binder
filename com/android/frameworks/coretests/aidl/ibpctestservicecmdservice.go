@@ -63,7 +63,7 @@ func (p *BpcTestServiceCmdServiceProxy) ForceGc(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBpcTestServiceCmdService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBpcTestServiceCmdService, MethodIBpcTestServiceCmdServiceForceGc, TransactionIBpcTestServiceCmdServiceForceGc)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBpcTestServiceCmdService, MethodIBpcTestServiceCmdServiceForceGc)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBpcTestServiceCmdService, MethodIBpcTestServiceCmdServiceForceGc, _err)
 	}
@@ -118,7 +118,7 @@ func (p *BpcTestServiceCmdServiceProxy) GetBinderProxyCount(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBpcTestServiceCmdService, MethodIBpcTestServiceCmdServiceGetBinderProxyCount, TransactionIBpcTestServiceCmdServiceGetBinderProxyCount)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBpcTestServiceCmdService, MethodIBpcTestServiceCmdServiceGetBinderProxyCount)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBpcTestServiceCmdService, MethodIBpcTestServiceCmdServiceGetBinderProxyCount, _err)
 	}
@@ -183,7 +183,7 @@ func (p *BpcTestServiceCmdServiceProxy) SetBinderProxyWatermarks(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBpcTestServiceCmdService, MethodIBpcTestServiceCmdServiceSetBinderProxyWatermarks, TransactionIBpcTestServiceCmdServiceSetBinderProxyWatermarks)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBpcTestServiceCmdService, MethodIBpcTestServiceCmdServiceSetBinderProxyWatermarks)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBpcTestServiceCmdService, MethodIBpcTestServiceCmdServiceSetBinderProxyWatermarks, _err)
 	}
@@ -238,7 +238,7 @@ func (p *BpcTestServiceCmdServiceProxy) EnableBinderProxyLimit(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBpcTestServiceCmdService, MethodIBpcTestServiceCmdServiceEnableBinderProxyLimit, TransactionIBpcTestServiceCmdServiceEnableBinderProxyLimit)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBpcTestServiceCmdService, MethodIBpcTestServiceCmdServiceEnableBinderProxyLimit)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBpcTestServiceCmdService, MethodIBpcTestServiceCmdServiceEnableBinderProxyLimit, _err)
 	}
@@ -301,7 +301,7 @@ func (p *BpcTestServiceCmdServiceProxy) SetBinderProxyCountCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBpcTestServiceCmdService, MethodIBpcTestServiceCmdServiceSetBinderProxyCountCallback, TransactionIBpcTestServiceCmdServiceSetBinderProxyCountCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBpcTestServiceCmdService, MethodIBpcTestServiceCmdServiceSetBinderProxyCountCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBpcTestServiceCmdService, MethodIBpcTestServiceCmdServiceSetBinderProxyCountCallback, _err)
 	}

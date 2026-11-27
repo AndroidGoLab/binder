@@ -76,7 +76,7 @@ func (p *TvInputCallbackProxy) Notify(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputCallback, MethodITvInputCallbackNotify, TransactionITvInputCallbackNotify)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITvInputCallback, MethodITvInputCallbackNotify, TransactionITvInputCallbackNotify)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputCallback, MethodITvInputCallbackNotify, _err)
 	}
@@ -137,7 +137,7 @@ func (p *TvInputCallbackProxy) NotifyTvMessageEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInputCallback, MethodITvInputCallbackNotifyTvMessageEvent, TransactionITvInputCallbackNotifyTvMessageEvent)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITvInputCallback, MethodITvInputCallbackNotifyTvMessageEvent, TransactionITvInputCallbackNotifyTvMessageEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputCallback, MethodITvInputCallbackNotifyTvMessageEvent, _err)
 	}

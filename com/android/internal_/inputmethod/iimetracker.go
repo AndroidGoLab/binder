@@ -111,7 +111,7 @@ func (p *ImeTrackerProxy) OnStart(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImeTracker, MethodIImeTrackerOnStart, TransactionIImeTrackerOnStart)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImeTracker, MethodIImeTrackerOnStart)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImeTracker, MethodIImeTrackerOnStart, _err)
 	}
@@ -189,7 +189,7 @@ func (p *ImeTrackerProxy) OnProgress(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImeTracker, MethodIImeTrackerOnProgress, TransactionIImeTrackerOnProgress)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImeTracker, MethodIImeTrackerOnProgress)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImeTracker, MethodIImeTrackerOnProgress, _err)
 	}
@@ -244,7 +244,7 @@ func (p *ImeTrackerProxy) OnFailed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImeTracker, MethodIImeTrackerOnFailed, TransactionIImeTrackerOnFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImeTracker, MethodIImeTrackerOnFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImeTracker, MethodIImeTrackerOnFailed, _err)
 	}
@@ -299,7 +299,7 @@ func (p *ImeTrackerProxy) OnCancelled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImeTracker, MethodIImeTrackerOnCancelled, TransactionIImeTrackerOnCancelled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImeTracker, MethodIImeTrackerOnCancelled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImeTracker, MethodIImeTrackerOnCancelled, _err)
 	}
@@ -349,7 +349,7 @@ func (p *ImeTrackerProxy) OnShown(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImeTracker, MethodIImeTrackerOnShown, TransactionIImeTrackerOnShown)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImeTracker, MethodIImeTrackerOnShown)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImeTracker, MethodIImeTrackerOnShown, _err)
 	}
@@ -399,7 +399,7 @@ func (p *ImeTrackerProxy) OnHidden(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImeTracker, MethodIImeTrackerOnHidden, TransactionIImeTrackerOnHidden)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImeTracker, MethodIImeTrackerOnHidden)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImeTracker, MethodIImeTrackerOnHidden, _err)
 	}
@@ -427,7 +427,7 @@ func (p *ImeTrackerProxy) HasPendingImeVisibilityRequests(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImeTracker)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImeTracker, MethodIImeTrackerHasPendingImeVisibilityRequests, TransactionIImeTrackerHasPendingImeVisibilityRequests)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImeTracker, MethodIImeTrackerHasPendingImeVisibilityRequests)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImeTracker, MethodIImeTrackerHasPendingImeVisibilityRequests, _err)
 	}

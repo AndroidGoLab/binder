@@ -730,7 +730,7 @@ func (p *PackageManagerProxy) CheckPackageStartable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerCheckPackageStartable, TransactionIPackageManagerCheckPackageStartable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerCheckPackageStartable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerCheckPackageStartable, _err)
 	}
@@ -790,7 +790,7 @@ func (p *PackageManagerProxy) IsPackageAvailable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerIsPackageAvailable, TransactionIPackageManagerIsPackageAvailable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerIsPackageAvailable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerIsPackageAvailable, _err)
 	}
@@ -860,7 +860,7 @@ func (p *PackageManagerProxy) GetPackageInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetPackageInfo, TransactionIPackageManagerGetPackageInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetPackageInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetPackageInfo, _err)
 	}
@@ -941,7 +941,7 @@ func (p *PackageManagerProxy) GetPackageInfoVersioned(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetPackageInfoVersioned, TransactionIPackageManagerGetPackageInfoVersioned)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetPackageInfoVersioned)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetPackageInfoVersioned, _err)
 	}
@@ -1016,7 +1016,7 @@ func (p *PackageManagerProxy) GetPackageUid(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetPackageUid, TransactionIPackageManagerGetPackageUid)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetPackageUid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetPackageUid, _err)
 	}
@@ -1086,7 +1086,7 @@ func (p *PackageManagerProxy) GetPackageGids(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetPackageGids, TransactionIPackageManagerGetPackageGids)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetPackageGids)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetPackageGids, _err)
 	}
@@ -1148,7 +1148,9 @@ func (p *PackageManagerProxy) CurrentToCanonicalPackageNames(
 		"[Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if names == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(names)))
 			for _, _item := range names {
 				_data.WriteString16(_item)
@@ -1159,7 +1161,9 @@ func (p *PackageManagerProxy) CurrentToCanonicalPackageNames(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if names == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(names)))
 					for _, _item := range names {
 						_data.WriteString16(_item)
@@ -1169,7 +1173,7 @@ func (p *PackageManagerProxy) CurrentToCanonicalPackageNames(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerCurrentToCanonicalPackageNames, TransactionIPackageManagerCurrentToCanonicalPackageNames)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerCurrentToCanonicalPackageNames)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerCurrentToCanonicalPackageNames, _err)
 	}
@@ -1231,7 +1235,9 @@ func (p *PackageManagerProxy) CanonicalToCurrentPackageNames(
 		"[Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if names == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(names)))
 			for _, _item := range names {
 				_data.WriteString16(_item)
@@ -1242,7 +1248,9 @@ func (p *PackageManagerProxy) CanonicalToCurrentPackageNames(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if names == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(names)))
 					for _, _item := range names {
 						_data.WriteString16(_item)
@@ -1252,7 +1260,7 @@ func (p *PackageManagerProxy) CanonicalToCurrentPackageNames(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerCanonicalToCurrentPackageNames, TransactionIPackageManagerCanonicalToCurrentPackageNames)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerCanonicalToCurrentPackageNames)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerCanonicalToCurrentPackageNames, _err)
 	}
@@ -1335,7 +1343,7 @@ func (p *PackageManagerProxy) GetApplicationInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetApplicationInfo, TransactionIPackageManagerGetApplicationInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetApplicationInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetApplicationInfo, _err)
 	}
@@ -1400,7 +1408,7 @@ func (p *PackageManagerProxy) GetTargetSdkVersion(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetTargetSdkVersion, TransactionIPackageManagerGetTargetSdkVersion)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetTargetSdkVersion)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetTargetSdkVersion, _err)
 	}
@@ -1476,7 +1484,7 @@ func (p *PackageManagerProxy) GetActivityInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetActivityInfo, TransactionIPackageManagerGetActivityInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetActivityInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetActivityInfo, _err)
 	}
@@ -1572,7 +1580,7 @@ func (p *PackageManagerProxy) ActivitySupportsIntentAsUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerActivitySupportsIntentAsUser, TransactionIPackageManagerActivitySupportsIntentAsUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerActivitySupportsIntentAsUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerActivitySupportsIntentAsUser, _err)
 	}
@@ -1653,7 +1661,7 @@ func (p *PackageManagerProxy) GetReceiverInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetReceiverInfo, TransactionIPackageManagerGetReceiverInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetReceiverInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetReceiverInfo, _err)
 	}
@@ -1734,7 +1742,7 @@ func (p *PackageManagerProxy) GetServiceInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetServiceInfo, TransactionIPackageManagerGetServiceInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetServiceInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetServiceInfo, _err)
 	}
@@ -1815,7 +1823,7 @@ func (p *PackageManagerProxy) GetProviderInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetProviderInfo, TransactionIPackageManagerGetProviderInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetProviderInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetProviderInfo, _err)
 	}
@@ -1880,7 +1888,7 @@ func (p *PackageManagerProxy) IsProtectedBroadcast(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerIsProtectedBroadcast, TransactionIPackageManagerIsProtectedBroadcast)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerIsProtectedBroadcast)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerIsProtectedBroadcast, _err)
 	}
@@ -1950,7 +1958,7 @@ func (p *PackageManagerProxy) CheckSignatures(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerCheckSignatures, TransactionIPackageManagerCheckSignatures)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerCheckSignatures)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerCheckSignatures, _err)
 	}
@@ -2015,7 +2023,7 @@ func (p *PackageManagerProxy) CheckUidSignatures(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerCheckUidSignatures, TransactionIPackageManagerCheckUidSignatures)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerCheckUidSignatures)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerCheckUidSignatures, _err)
 	}
@@ -2059,7 +2067,7 @@ func (p *PackageManagerProxy) GetAllPackages(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetAllPackages, TransactionIPackageManagerGetAllPackages)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetAllPackages)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetAllPackages, _err)
 	}
@@ -2132,7 +2140,7 @@ func (p *PackageManagerProxy) GetPackagesForUid(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetPackagesForUid, TransactionIPackageManagerGetPackagesForUid)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetPackagesForUid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetPackagesForUid, _err)
 	}
@@ -2205,7 +2213,7 @@ func (p *PackageManagerProxy) GetNameForUid(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetNameForUid, TransactionIPackageManagerGetNameForUid)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetNameForUid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetNameForUid, _err)
 	}
@@ -2254,7 +2262,9 @@ func (p *PackageManagerProxy) GetNamesForUids(
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if uids == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(uids)))
 			for _, _item := range uids {
 				_data.WriteInt32(_item)
@@ -2265,7 +2275,9 @@ func (p *PackageManagerProxy) GetNamesForUids(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if uids == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(uids)))
 					for _, _item := range uids {
 						_data.WriteInt32(_item)
@@ -2275,7 +2287,7 @@ func (p *PackageManagerProxy) GetNamesForUids(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetNamesForUids, TransactionIPackageManagerGetNamesForUids)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetNamesForUids)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetNamesForUids, _err)
 	}
@@ -2348,7 +2360,7 @@ func (p *PackageManagerProxy) GetUidForSharedUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetUidForSharedUser, TransactionIPackageManagerGetUidForSharedUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetUidForSharedUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetUidForSharedUser, _err)
 	}
@@ -2408,7 +2420,7 @@ func (p *PackageManagerProxy) GetFlagsForUid(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetFlagsForUid, TransactionIPackageManagerGetFlagsForUid)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetFlagsForUid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetFlagsForUid, _err)
 	}
@@ -2468,7 +2480,7 @@ func (p *PackageManagerProxy) GetPrivateFlagsForUid(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetPrivateFlagsForUid, TransactionIPackageManagerGetPrivateFlagsForUid)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetPrivateFlagsForUid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetPrivateFlagsForUid, _err)
 	}
@@ -2528,7 +2540,7 @@ func (p *PackageManagerProxy) IsUidPrivileged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerIsUidPrivileged, TransactionIPackageManagerIsUidPrivileged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerIsUidPrivileged)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerIsUidPrivileged, _err)
 	}
@@ -2613,7 +2625,7 @@ func (p *PackageManagerProxy) ResolveIntent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerResolveIntent, TransactionIPackageManagerResolveIntent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerResolveIntent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerResolveIntent, _err)
 	}
@@ -2698,7 +2710,7 @@ func (p *PackageManagerProxy) FindPersistentPreferredActivity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerFindPersistentPreferredActivity, TransactionIPackageManagerFindPersistentPreferredActivity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerFindPersistentPreferredActivity)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerFindPersistentPreferredActivity, _err)
 	}
@@ -2793,7 +2805,7 @@ func (p *PackageManagerProxy) CanForwardTo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerCanForwardTo, TransactionIPackageManagerCanForwardTo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerCanForwardTo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerCanForwardTo, _err)
 	}
@@ -2883,7 +2895,7 @@ func (p *PackageManagerProxy) QueryIntentActivities(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerQueryIntentActivities, TransactionIPackageManagerQueryIntentActivities)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerQueryIntentActivities)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerQueryIntentActivities, _err)
 	}
@@ -2962,7 +2974,9 @@ func (p *PackageManagerProxy) QueryIntentActivityOptions(
 		if _err := caller.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
-		{
+		if specifics == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(specifics)))
 			for _, _item := range specifics {
 				_data.WriteInt32(1)
@@ -2971,7 +2985,9 @@ func (p *PackageManagerProxy) QueryIntentActivityOptions(
 				}
 			}
 		}
-		{
+		if specificTypes == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(specificTypes)))
 			for _, _item := range specificTypes {
 				_data.WriteString16(_item)
@@ -2994,7 +3010,9 @@ func (p *PackageManagerProxy) QueryIntentActivityOptions(
 					return _result, _err
 				}
 			case 1:
-				{
+				if specifics == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(specifics)))
 					for _, _item := range specifics {
 						_data.WriteInt32(1)
@@ -3004,7 +3022,9 @@ func (p *PackageManagerProxy) QueryIntentActivityOptions(
 					}
 				}
 			case 2:
-				{
+				if specificTypes == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(specificTypes)))
 					for _, _item := range specificTypes {
 						_data.WriteString16(_item)
@@ -3025,7 +3045,7 @@ func (p *PackageManagerProxy) QueryIntentActivityOptions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerQueryIntentActivityOptions, TransactionIPackageManagerQueryIntentActivityOptions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerQueryIntentActivityOptions)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerQueryIntentActivityOptions, _err)
 	}
@@ -3120,7 +3140,7 @@ func (p *PackageManagerProxy) QueryIntentReceivers(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerQueryIntentReceivers, TransactionIPackageManagerQueryIntentReceivers)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerQueryIntentReceivers)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerQueryIntentReceivers, _err)
 	}
@@ -3215,7 +3235,7 @@ func (p *PackageManagerProxy) ResolveService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerResolveService, TransactionIPackageManagerResolveService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerResolveService)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerResolveService, _err)
 	}
@@ -3310,7 +3330,7 @@ func (p *PackageManagerProxy) QueryIntentServices(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerQueryIntentServices, TransactionIPackageManagerQueryIntentServices)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerQueryIntentServices)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerQueryIntentServices, _err)
 	}
@@ -3405,7 +3425,7 @@ func (p *PackageManagerProxy) QueryIntentContentProviders(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerQueryIntentContentProviders, TransactionIPackageManagerQueryIntentContentProviders)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerQueryIntentContentProviders)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerQueryIntentContentProviders, _err)
 	}
@@ -3480,7 +3500,7 @@ func (p *PackageManagerProxy) GetInstalledPackages(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetInstalledPackages, TransactionIPackageManagerGetInstalledPackages)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetInstalledPackages)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetInstalledPackages, _err)
 	}
@@ -3550,7 +3570,7 @@ func (p *PackageManagerProxy) GetAppMetadataFd(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetAppMetadataFd, TransactionIPackageManagerGetAppMetadataFd)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetAppMetadataFd)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetAppMetadataFd, _err)
 	}
@@ -3603,7 +3623,9 @@ func (p *PackageManagerProxy) GetPackagesHoldingPermissions(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if permissions == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(permissions)))
 			for _, _item := range permissions {
 				_data.WriteString16(_item)
@@ -3616,7 +3638,9 @@ func (p *PackageManagerProxy) GetPackagesHoldingPermissions(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if permissions == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(permissions)))
 					for _, _item := range permissions {
 						_data.WriteString16(_item)
@@ -3630,7 +3654,7 @@ func (p *PackageManagerProxy) GetPackagesHoldingPermissions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetPackagesHoldingPermissions, TransactionIPackageManagerGetPackagesHoldingPermissions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetPackagesHoldingPermissions)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetPackagesHoldingPermissions, _err)
 	}
@@ -3700,7 +3724,7 @@ func (p *PackageManagerProxy) GetInstalledApplications(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetInstalledApplications, TransactionIPackageManagerGetInstalledApplications)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetInstalledApplications)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetInstalledApplications, _err)
 	}
@@ -3765,7 +3789,7 @@ func (p *PackageManagerProxy) GetPersistentApplications(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetPersistentApplications, TransactionIPackageManagerGetPersistentApplications)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetPersistentApplications)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetPersistentApplications, _err)
 	}
@@ -3840,7 +3864,7 @@ func (p *PackageManagerProxy) ResolveContentProvider(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerResolveContentProvider, TransactionIPackageManagerResolveContentProvider)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerResolveContentProvider)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerResolveContentProvider, _err)
 	}
@@ -3901,14 +3925,20 @@ func (p *PackageManagerProxy) QuerySyncProviders(
 		"Ljava/util/List;",
 		"Ljava/util/List;",
 	}
+	_sent0 := true
+	_sent1 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if (*outNames) == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len((*outNames))))
 			for _, _item := range *outNames {
 				_data.WriteString16(_item)
 			}
 		}
-		{
+		if (*outInfo) == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len((*outInfo))))
 			for _, _item := range *outInfo {
 				_data.WriteInt32(1)
@@ -3919,17 +3949,25 @@ func (p *PackageManagerProxy) QuerySyncProviders(
 		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent0 = false
+		_sent1 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				_sent0 = true
+				if (*outNames) == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len((*outNames))))
 					for _, _item := range *outNames {
 						_data.WriteString16(_item)
 					}
 				}
 			case 1:
-				{
+				_sent1 = true
+				if (*outInfo) == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len((*outInfo))))
 					for _, _item := range *outInfo {
 						_data.WriteInt32(1)
@@ -3942,7 +3980,7 @@ func (p *PackageManagerProxy) QuerySyncProviders(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerQuerySyncProviders, TransactionIPackageManagerQuerySyncProviders)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerQuerySyncProviders)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerQuerySyncProviders, _err)
 	}
@@ -3966,37 +4004,41 @@ func (p *PackageManagerProxy) QuerySyncProviders(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_outCount0, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _err
-	}
-	if _outCount0 > 1000000 {
-		return fmt.Errorf("array count too large: %d", _outCount0)
-	}
-	if _outCount0 >= 0 {
-		(*outNames) = make([]string, _outCount0)
-		for _i := int32(0); _i < _outCount0; _i++ {
-			(*outNames)[_i], _err = _reply.ReadString16()
-			if _err != nil {
-				return _err
+	if _sent0 {
+		_outCount0, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _err
+		}
+		if _outCount0 > 1000000 {
+			return fmt.Errorf("array count too large: %d", _outCount0)
+		}
+		if _outCount0 >= 0 {
+			(*outNames) = make([]string, _outCount0)
+			for _i := int32(0); _i < _outCount0; _i++ {
+				(*outNames)[_i], _err = _reply.ReadString16()
+				if _err != nil {
+					return _err
+				}
 			}
 		}
 	}
-	_outCount1, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _err
-	}
-	if _outCount1 > 1000000 {
-		return fmt.Errorf("array count too large: %d", _outCount1)
-	}
-	if _outCount1 >= 0 {
-		(*outInfo) = make([]ProviderInfo, _outCount1)
-		for _i := int32(0); _i < _outCount1; _i++ {
-			if _, _err = _reply.ReadInt32(); _err != nil {
-				return _err
-			}
-			if _err = (*outInfo)[_i].UnmarshalParcel(_reply); _err != nil {
-				return _err
+	if _sent1 {
+		_outCount1, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _err
+		}
+		if _outCount1 > 1000000 {
+			return fmt.Errorf("array count too large: %d", _outCount1)
+		}
+		if _outCount1 >= 0 {
+			(*outInfo) = make([]ProviderInfo, _outCount1)
+			for _i := int32(0); _i < _outCount1; _i++ {
+				if _, _err = _reply.ReadInt32(); _err != nil {
+					return _err
+				}
+				if _err = (*outInfo)[_i].UnmarshalParcel(_reply); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -4046,7 +4088,7 @@ func (p *PackageManagerProxy) QueryContentProviders(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerQueryContentProviders, TransactionIPackageManagerQueryContentProviders)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerQueryContentProviders)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerQueryContentProviders, _err)
 	}
@@ -4127,7 +4169,7 @@ func (p *PackageManagerProxy) GetInstrumentationInfoAsUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetInstrumentationInfoAsUser, TransactionIPackageManagerGetInstrumentationInfoAsUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetInstrumentationInfoAsUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetInstrumentationInfoAsUser, _err)
 	}
@@ -4202,7 +4244,7 @@ func (p *PackageManagerProxy) QueryInstrumentationAsUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerQueryInstrumentationAsUser, TransactionIPackageManagerQueryInstrumentationAsUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerQueryInstrumentationAsUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerQueryInstrumentationAsUser, _err)
 	}
@@ -4272,7 +4314,7 @@ func (p *PackageManagerProxy) FinishPackageInstall(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerFinishPackageInstall, TransactionIPackageManagerFinishPackageInstall)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerFinishPackageInstall)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerFinishPackageInstall, _err)
 	}
@@ -4332,7 +4374,7 @@ func (p *PackageManagerProxy) SetInstallerPackageName(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerSetInstallerPackageName, TransactionIPackageManagerSetInstallerPackageName)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerSetInstallerPackageName)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerSetInstallerPackageName, _err)
 	}
@@ -4387,7 +4429,7 @@ func (p *PackageManagerProxy) RelinquishUpdateOwnership(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerRelinquishUpdateOwnership, TransactionIPackageManagerRelinquishUpdateOwnership)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerRelinquishUpdateOwnership)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerRelinquishUpdateOwnership, _err)
 	}
@@ -4452,7 +4494,7 @@ func (p *PackageManagerProxy) SetApplicationCategoryHint(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerSetApplicationCategoryHint, TransactionIPackageManagerSetApplicationCategoryHint)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerSetApplicationCategoryHint)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerSetApplicationCategoryHint, _err)
 	}
@@ -4535,7 +4577,7 @@ func (p *PackageManagerProxy) DeletePackageAsUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerDeletePackageAsUser, TransactionIPackageManagerDeletePackageAsUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerDeletePackageAsUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerDeletePackageAsUser, _err)
 	}
@@ -4624,7 +4666,7 @@ func (p *PackageManagerProxy) DeletePackageVersioned(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerDeletePackageVersioned, TransactionIPackageManagerDeletePackageVersioned)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerDeletePackageVersioned)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerDeletePackageVersioned, _err)
 	}
@@ -4708,7 +4750,7 @@ func (p *PackageManagerProxy) DeleteExistingPackageAsUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerDeleteExistingPackageAsUser, TransactionIPackageManagerDeleteExistingPackageAsUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerDeleteExistingPackageAsUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerDeleteExistingPackageAsUser, _err)
 	}
@@ -4768,7 +4810,7 @@ func (p *PackageManagerProxy) GetInstallerPackageName(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetInstallerPackageName, TransactionIPackageManagerGetInstallerPackageName)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetInstallerPackageName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetInstallerPackageName, _err)
 	}
@@ -4833,7 +4875,7 @@ func (p *PackageManagerProxy) GetInstallSourceInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetInstallSourceInfo, TransactionIPackageManagerGetInstallSourceInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetInstallSourceInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetInstallSourceInfo, _err)
 	}
@@ -4898,7 +4940,7 @@ func (p *PackageManagerProxy) ResetApplicationPreferences(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerResetApplicationPreferences, TransactionIPackageManagerResetApplicationPreferences)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerResetApplicationPreferences)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerResetApplicationPreferences, _err)
 	}
@@ -4973,7 +5015,7 @@ func (p *PackageManagerProxy) GetLastChosenActivity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetLastChosenActivity, TransactionIPackageManagerGetLastChosenActivity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetLastChosenActivity)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetLastChosenActivity, _err)
 	}
@@ -5090,7 +5132,7 @@ func (p *PackageManagerProxy) SetLastChosenActivity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerSetLastChosenActivity, TransactionIPackageManagerSetLastChosenActivity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerSetLastChosenActivity)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerSetLastChosenActivity, _err)
 	}
@@ -5154,7 +5196,9 @@ func (p *PackageManagerProxy) AddPreferredActivity(
 			return _err
 		}
 		_data.WriteInt32(match)
-		{
+		if set == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(set)))
 			for _, _item := range set {
 				_data.WriteInt32(1)
@@ -5181,7 +5225,9 @@ func (p *PackageManagerProxy) AddPreferredActivity(
 			case 1:
 				_data.WriteInt32(match)
 			case 2:
-				{
+				if set == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(set)))
 					for _, _item := range set {
 						_data.WriteInt32(1)
@@ -5203,7 +5249,7 @@ func (p *PackageManagerProxy) AddPreferredActivity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerAddPreferredActivity, TransactionIPackageManagerAddPreferredActivity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerAddPreferredActivity)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerAddPreferredActivity, _err)
 	}
@@ -5260,7 +5306,9 @@ func (p *PackageManagerProxy) ReplacePreferredActivity(
 			return _err
 		}
 		_data.WriteInt32(match)
-		{
+		if set == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(set)))
 			for _, _item := range set {
 				_data.WriteInt32(1)
@@ -5286,7 +5334,9 @@ func (p *PackageManagerProxy) ReplacePreferredActivity(
 			case 1:
 				_data.WriteInt32(match)
 			case 2:
-				{
+				if set == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(set)))
 					for _, _item := range set {
 						_data.WriteInt32(1)
@@ -5306,7 +5356,7 @@ func (p *PackageManagerProxy) ReplacePreferredActivity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerReplacePreferredActivity, TransactionIPackageManagerReplacePreferredActivity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerReplacePreferredActivity)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerReplacePreferredActivity, _err)
 	}
@@ -5361,7 +5411,7 @@ func (p *PackageManagerProxy) ClearPackagePreferredActivities(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerClearPackagePreferredActivities, TransactionIPackageManagerClearPackagePreferredActivities)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerClearPackagePreferredActivities)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerClearPackagePreferredActivities, _err)
 	}
@@ -5410,21 +5460,31 @@ func (p *PackageManagerProxy) GetPreferredActivities(
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManager, MethodIPackageManagerGetPreferredActivities)
 	_compiledDescs := []string{
+		"Ljava/util/List;",
+		"Ljava/util/List;",
 		"Ljava/lang/String;",
 	}
+	_sent0 := true
+	_sent1 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent0 = false
+		_sent1 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
+				_sent0 = true
+			case 1:
+				_sent1 = true
+			case 2:
 				_data.WriteString16(packageName)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetPreferredActivities, TransactionIPackageManagerGetPreferredActivities)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetPreferredActivities)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetPreferredActivities, _err)
 	}
@@ -5453,39 +5513,43 @@ func (p *PackageManagerProxy) GetPreferredActivities(
 	if _err != nil {
 		return _result, _err
 	}
-	_outCount0, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _outCount0 > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _outCount0)
-	}
-	if _outCount0 >= 0 {
-		(*outFilters) = make([]content.IntentFilter, _outCount0)
-		for _i := int32(0); _i < _outCount0; _i++ {
-			if _, _err = _reply.ReadInt32(); _err != nil {
-				return _result, _err
-			}
-			if _err = (*outFilters)[_i].UnmarshalParcel(_reply); _err != nil {
-				return _result, _err
+	if _sent0 {
+		_outCount0, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _result, _err
+		}
+		if _outCount0 > 1000000 {
+			return _result, fmt.Errorf("array count too large: %d", _outCount0)
+		}
+		if _outCount0 >= 0 {
+			(*outFilters) = make([]content.IntentFilter, _outCount0)
+			for _i := int32(0); _i < _outCount0; _i++ {
+				if _, _err = _reply.ReadInt32(); _err != nil {
+					return _result, _err
+				}
+				if _err = (*outFilters)[_i].UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
-	_outCount1, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _outCount1 > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _outCount1)
-	}
-	if _outCount1 >= 0 {
-		(*outActivities) = make([]content.ComponentName, _outCount1)
-		for _i := int32(0); _i < _outCount1; _i++ {
-			if _, _err = _reply.ReadInt32(); _err != nil {
-				return _result, _err
-			}
-			if _err = (*outActivities)[_i].UnmarshalParcel(_reply); _err != nil {
-				return _result, _err
+	if _sent1 {
+		_outCount1, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _result, _err
+		}
+		if _outCount1 > 1000000 {
+			return _result, fmt.Errorf("array count too large: %d", _outCount1)
+		}
+		if _outCount1 >= 0 {
+			(*outActivities) = make([]content.ComponentName, _outCount1)
+			for _i := int32(0); _i < _outCount1; _i++ {
+				if _, _err = _reply.ReadInt32(); _err != nil {
+					return _result, _err
+				}
+				if _err = (*outActivities)[_i].UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -5542,7 +5606,7 @@ func (p *PackageManagerProxy) AddPersistentPreferredActivity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerAddPersistentPreferredActivity, TransactionIPackageManagerAddPersistentPreferredActivity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerAddPersistentPreferredActivity)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerAddPersistentPreferredActivity, _err)
 	}
@@ -5602,7 +5666,7 @@ func (p *PackageManagerProxy) ClearPackagePersistentPreferredActivities(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerClearPackagePersistentPreferredActivities, TransactionIPackageManagerClearPackagePersistentPreferredActivities)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerClearPackagePersistentPreferredActivities)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerClearPackagePersistentPreferredActivities, _err)
 	}
@@ -5668,7 +5732,7 @@ func (p *PackageManagerProxy) ClearPersistentPreferredActivity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerClearPersistentPreferredActivity, TransactionIPackageManagerClearPersistentPreferredActivity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerClearPersistentPreferredActivity)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerClearPersistentPreferredActivity, _err)
 	}
@@ -5749,7 +5813,7 @@ func (p *PackageManagerProxy) AddCrossProfileIntentFilter(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerAddCrossProfileIntentFilter, TransactionIPackageManagerAddCrossProfileIntentFilter)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerAddCrossProfileIntentFilter)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerAddCrossProfileIntentFilter, _err)
 	}
@@ -5830,7 +5894,7 @@ func (p *PackageManagerProxy) RemoveCrossProfileIntentFilter(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerRemoveCrossProfileIntentFilter, TransactionIPackageManagerRemoveCrossProfileIntentFilter)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerRemoveCrossProfileIntentFilter)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerRemoveCrossProfileIntentFilter, _err)
 	}
@@ -5895,7 +5959,7 @@ func (p *PackageManagerProxy) ClearCrossProfileIntentFilters(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerClearCrossProfileIntentFilters, TransactionIPackageManagerClearCrossProfileIntentFilters)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerClearCrossProfileIntentFilters)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerClearCrossProfileIntentFilters, _err)
 	}
@@ -5943,7 +6007,9 @@ func (p *PackageManagerProxy) SetDistractingPackageRestrictionsAsUser(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if packageNames == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -5956,7 +6022,9 @@ func (p *PackageManagerProxy) SetDistractingPackageRestrictionsAsUser(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if packageNames == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -5970,7 +6038,7 @@ func (p *PackageManagerProxy) SetDistractingPackageRestrictionsAsUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerSetDistractingPackageRestrictionsAsUser, TransactionIPackageManagerSetDistractingPackageRestrictionsAsUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerSetDistractingPackageRestrictionsAsUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerSetDistractingPackageRestrictionsAsUser, _err)
 	}
@@ -6048,7 +6116,9 @@ func (p *PackageManagerProxy) SetPackagesSuspendedAsUser(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if packageNames == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -6076,7 +6146,9 @@ func (p *PackageManagerProxy) SetPackagesSuspendedAsUser(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if packageNames == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -6111,7 +6183,7 @@ func (p *PackageManagerProxy) SetPackagesSuspendedAsUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerSetPackagesSuspendedAsUser, TransactionIPackageManagerSetPackagesSuspendedAsUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerSetPackagesSuspendedAsUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerSetPackagesSuspendedAsUser, _err)
 	}
@@ -6175,7 +6247,9 @@ func (p *PackageManagerProxy) GetUnsuspendablePackagesForUser(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if packageNames == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -6187,7 +6261,9 @@ func (p *PackageManagerProxy) GetUnsuspendablePackagesForUser(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if packageNames == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -6199,7 +6275,7 @@ func (p *PackageManagerProxy) GetUnsuspendablePackagesForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetUnsuspendablePackagesForUser, TransactionIPackageManagerGetUnsuspendablePackagesForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetUnsuspendablePackagesForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetUnsuspendablePackagesForUser, _err)
 	}
@@ -6277,7 +6353,7 @@ func (p *PackageManagerProxy) IsPackageSuspendedForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerIsPackageSuspendedForUser, TransactionIPackageManagerIsPackageSuspendedForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerIsPackageSuspendedForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerIsPackageSuspendedForUser, _err)
 	}
@@ -6342,7 +6418,7 @@ func (p *PackageManagerProxy) IsPackageQuarantinedForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerIsPackageQuarantinedForUser, TransactionIPackageManagerIsPackageQuarantinedForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerIsPackageQuarantinedForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerIsPackageQuarantinedForUser, _err)
 	}
@@ -6407,7 +6483,7 @@ func (p *PackageManagerProxy) IsPackageStoppedForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerIsPackageStoppedForUser, TransactionIPackageManagerIsPackageStoppedForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerIsPackageStoppedForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerIsPackageStoppedForUser, _err)
 	}
@@ -6476,7 +6552,7 @@ func (p *PackageManagerProxy) GetSuspendedPackageAppExtras(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetSuspendedPackageAppExtras, TransactionIPackageManagerGetSuspendedPackageAppExtras)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetSuspendedPackageAppExtras)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetSuspendedPackageAppExtras, _err)
 	}
@@ -6551,7 +6627,7 @@ func (p *PackageManagerProxy) GetSuspendingPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetSuspendingPackage, TransactionIPackageManagerGetSuspendingPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetSuspendingPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetSuspendingPackage, _err)
 	}
@@ -6611,7 +6687,7 @@ func (p *PackageManagerProxy) GetPreferredActivityBackup(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetPreferredActivityBackup, TransactionIPackageManagerGetPreferredActivityBackup)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetPreferredActivityBackup)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetPreferredActivityBackup, _err)
 	}
@@ -6662,29 +6738,21 @@ func (p *PackageManagerProxy) RestorePreferredActivities(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if backup == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(backup)
-		}
+		_data.WriteByteArray(backup)
 		_data.WriteInt32(_identity.UserID)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if backup == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(backup)
-				}
+				_data.WriteByteArray(backup)
 			case 1:
 				_data.WriteInt32(_identity.UserID)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerRestorePreferredActivities, TransactionIPackageManagerRestorePreferredActivities)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerRestorePreferredActivities)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerRestorePreferredActivities, _err)
 	}
@@ -6739,7 +6807,7 @@ func (p *PackageManagerProxy) GetDefaultAppsBackup(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetDefaultAppsBackup, TransactionIPackageManagerGetDefaultAppsBackup)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetDefaultAppsBackup)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetDefaultAppsBackup, _err)
 	}
@@ -6790,29 +6858,21 @@ func (p *PackageManagerProxy) RestoreDefaultApps(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if backup == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(backup)
-		}
+		_data.WriteByteArray(backup)
 		_data.WriteInt32(_identity.UserID)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if backup == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(backup)
-				}
+				_data.WriteByteArray(backup)
 			case 1:
 				_data.WriteInt32(_identity.UserID)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerRestoreDefaultApps, TransactionIPackageManagerRestoreDefaultApps)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerRestoreDefaultApps)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerRestoreDefaultApps, _err)
 	}
@@ -6867,7 +6927,7 @@ func (p *PackageManagerProxy) GetDomainVerificationBackup(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetDomainVerificationBackup, TransactionIPackageManagerGetDomainVerificationBackup)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetDomainVerificationBackup)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetDomainVerificationBackup, _err)
 	}
@@ -6918,29 +6978,21 @@ func (p *PackageManagerProxy) RestoreDomainVerification(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if backup == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(backup)
-		}
+		_data.WriteByteArray(backup)
 		_data.WriteInt32(_identity.UserID)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if backup == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(backup)
-				}
+				_data.WriteByteArray(backup)
 			case 1:
 				_data.WriteInt32(_identity.UserID)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerRestoreDomainVerification, TransactionIPackageManagerRestoreDomainVerification)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerRestoreDomainVerification)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerRestoreDomainVerification, _err)
 	}
@@ -6986,8 +7038,24 @@ func (p *PackageManagerProxy) GetHomeActivities(
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
+	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManager, MethodIPackageManagerGetHomeActivities)
+	_compiledDescs := []string{
+		"Ljava/util/List;",
+	}
+	_sent0 := true
+	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	} else {
+		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent0 = false
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 0:
+				_sent0 = true
+			}
+		}
+	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetHomeActivities, TransactionIPackageManagerGetHomeActivities)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetHomeActivities)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetHomeActivities, _err)
 	}
@@ -7026,21 +7094,23 @@ func (p *PackageManagerProxy) GetHomeActivities(
 			return _result, _err
 		}
 	}
-	_outCount0, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _outCount0 > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _outCount0)
-	}
-	if _outCount0 >= 0 {
-		(*outHomeCandidates) = make([]ResolveInfo, _outCount0)
-		for _i := int32(0); _i < _outCount0; _i++ {
-			if _, _err = _reply.ReadInt32(); _err != nil {
-				return _result, _err
-			}
-			if _err = (*outHomeCandidates)[_i].UnmarshalParcel(_reply); _err != nil {
-				return _result, _err
+	if _sent0 {
+		_outCount0, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _result, _err
+		}
+		if _outCount0 > 1000000 {
+			return _result, fmt.Errorf("array count too large: %d", _outCount0)
+		}
+		if _outCount0 >= 0 {
+			(*outHomeCandidates) = make([]ResolveInfo, _outCount0)
+			for _i := int32(0); _i < _outCount0; _i++ {
+				if _, _err = _reply.ReadInt32(); _err != nil {
+					return _result, _err
+				}
+				if _err = (*outHomeCandidates)[_i].UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -7086,7 +7156,7 @@ func (p *PackageManagerProxy) SetHomeActivity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerSetHomeActivity, TransactionIPackageManagerSetHomeActivity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerSetHomeActivity)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerSetHomeActivity, _err)
 	}
@@ -7162,7 +7232,7 @@ func (p *PackageManagerProxy) OverrideLabelAndIcon(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerOverrideLabelAndIcon, TransactionIPackageManagerOverrideLabelAndIcon)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerOverrideLabelAndIcon)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerOverrideLabelAndIcon, _err)
 	}
@@ -7228,7 +7298,7 @@ func (p *PackageManagerProxy) RestoreLabelAndIcon(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerRestoreLabelAndIcon, TransactionIPackageManagerRestoreLabelAndIcon)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerRestoreLabelAndIcon)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerRestoreLabelAndIcon, _err)
 	}
@@ -7308,7 +7378,7 @@ func (p *PackageManagerProxy) SetComponentEnabledSetting(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerSetComponentEnabledSetting, TransactionIPackageManagerSetComponentEnabledSetting)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerSetComponentEnabledSetting)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerSetComponentEnabledSetting, _err)
 	}
@@ -7355,7 +7425,9 @@ func (p *PackageManagerProxy) SetComponentEnabledSettings(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if settings == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(settings)))
 			for _, _item := range settings {
 				_data.WriteInt32(1)
@@ -7371,7 +7443,9 @@ func (p *PackageManagerProxy) SetComponentEnabledSettings(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if settings == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(settings)))
 					for _, _item := range settings {
 						_data.WriteInt32(1)
@@ -7388,7 +7462,7 @@ func (p *PackageManagerProxy) SetComponentEnabledSettings(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerSetComponentEnabledSettings, TransactionIPackageManagerSetComponentEnabledSettings)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerSetComponentEnabledSettings)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerSetComponentEnabledSettings, _err)
 	}
@@ -7454,7 +7528,7 @@ func (p *PackageManagerProxy) GetComponentEnabledSetting(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetComponentEnabledSetting, TransactionIPackageManagerGetComponentEnabledSetting)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetComponentEnabledSetting)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetComponentEnabledSetting, _err)
 	}
@@ -7533,7 +7607,7 @@ func (p *PackageManagerProxy) SetApplicationEnabledSetting(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerSetApplicationEnabledSetting, TransactionIPackageManagerSetApplicationEnabledSetting)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerSetApplicationEnabledSetting)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerSetApplicationEnabledSetting, _err)
 	}
@@ -7593,7 +7667,7 @@ func (p *PackageManagerProxy) GetApplicationEnabledSetting(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetApplicationEnabledSetting, TransactionIPackageManagerGetApplicationEnabledSetting)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetApplicationEnabledSetting)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetApplicationEnabledSetting, _err)
 	}
@@ -7678,7 +7752,7 @@ func (p *PackageManagerProxy) LogAppProcessStartIfNeeded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerLogAppProcessStartIfNeeded, TransactionIPackageManagerLogAppProcessStartIfNeeded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerLogAppProcessStartIfNeeded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerLogAppProcessStartIfNeeded, _err)
 	}
@@ -7733,7 +7807,7 @@ func (p *PackageManagerProxy) FlushPackageRestrictionsAsUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerFlushPackageRestrictionsAsUser, TransactionIPackageManagerFlushPackageRestrictionsAsUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerFlushPackageRestrictionsAsUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerFlushPackageRestrictionsAsUser, _err)
 	}
@@ -7798,7 +7872,7 @@ func (p *PackageManagerProxy) SetPackageStoppedState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerSetPackageStoppedState, TransactionIPackageManagerSetPackageStoppedState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerSetPackageStoppedState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerSetPackageStoppedState, _err)
 	}
@@ -7876,7 +7950,7 @@ func (p *PackageManagerProxy) FreeStorageAndNotify(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerFreeStorageAndNotify, TransactionIPackageManagerFreeStorageAndNotify)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerFreeStorageAndNotify)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerFreeStorageAndNotify, _err)
 	}
@@ -7961,7 +8035,7 @@ func (p *PackageManagerProxy) FreeStorage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerFreeStorage, TransactionIPackageManagerFreeStorage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerFreeStorage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerFreeStorage, _err)
 	}
@@ -8034,7 +8108,7 @@ func (p *PackageManagerProxy) DeleteApplicationCacheFiles(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerDeleteApplicationCacheFiles, TransactionIPackageManagerDeleteApplicationCacheFiles)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerDeleteApplicationCacheFiles)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerDeleteApplicationCacheFiles, _err)
 	}
@@ -8112,7 +8186,7 @@ func (p *PackageManagerProxy) DeleteApplicationCacheFilesAsUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerDeleteApplicationCacheFilesAsUser, TransactionIPackageManagerDeleteApplicationCacheFilesAsUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerDeleteApplicationCacheFilesAsUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerDeleteApplicationCacheFilesAsUser, _err)
 	}
@@ -8190,7 +8264,7 @@ func (p *PackageManagerProxy) ClearApplicationUserData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerClearApplicationUserData, TransactionIPackageManagerClearApplicationUserData)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerClearApplicationUserData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerClearApplicationUserData, _err)
 	}
@@ -8250,7 +8324,7 @@ func (p *PackageManagerProxy) ClearApplicationProfileData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerClearApplicationProfileData, TransactionIPackageManagerClearApplicationProfileData)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerClearApplicationProfileData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerClearApplicationProfileData, _err)
 	}
@@ -8323,7 +8397,7 @@ func (p *PackageManagerProxy) GetPackageSizeInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetPackageSizeInfo, TransactionIPackageManagerGetPackageSizeInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetPackageSizeInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetPackageSizeInfo, _err)
 	}
@@ -8367,7 +8441,7 @@ func (p *PackageManagerProxy) GetSystemSharedLibraryNames(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetSystemSharedLibraryNames, TransactionIPackageManagerGetSystemSharedLibraryNames)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetSystemSharedLibraryNames)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetSystemSharedLibraryNames, _err)
 	}
@@ -8424,7 +8498,7 @@ func (p *PackageManagerProxy) GetSystemSharedLibraryNamesAndPaths(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetSystemSharedLibraryNamesAndPaths, TransactionIPackageManagerGetSystemSharedLibraryNamesAndPaths)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetSystemSharedLibraryNamesAndPaths)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetSystemSharedLibraryNamesAndPaths, _err)
 	}
@@ -8484,7 +8558,7 @@ func (p *PackageManagerProxy) GetSystemAvailableFeatures(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetSystemAvailableFeatures, TransactionIPackageManagerGetSystemAvailableFeatures)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetSystemAvailableFeatures)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetSystemAvailableFeatures, _err)
 	}
@@ -8554,7 +8628,7 @@ func (p *PackageManagerProxy) HasSystemFeature(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerHasSystemFeature, TransactionIPackageManagerHasSystemFeature)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerHasSystemFeature)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerHasSystemFeature, _err)
 	}
@@ -8598,7 +8672,7 @@ func (p *PackageManagerProxy) GetInitialNonStoppedSystemPackages(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetInitialNonStoppedSystemPackages, TransactionIPackageManagerGetInitialNonStoppedSystemPackages)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetInitialNonStoppedSystemPackages)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetInitialNonStoppedSystemPackages, _err)
 	}
@@ -8655,7 +8729,7 @@ func (p *PackageManagerProxy) EnterSafeMode(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerEnterSafeMode, TransactionIPackageManagerEnterSafeMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerEnterSafeMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerEnterSafeMode, _err)
 	}
@@ -8694,7 +8768,7 @@ func (p *PackageManagerProxy) IsSafeMode(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerIsSafeMode, TransactionIPackageManagerIsSafeMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerIsSafeMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerIsSafeMode, _err)
 	}
@@ -8738,7 +8812,7 @@ func (p *PackageManagerProxy) HasSystemUidErrors(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerHasSystemUidErrors, TransactionIPackageManagerHasSystemUidErrors)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerHasSystemUidErrors)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerHasSystemUidErrors, _err)
 	}
@@ -8803,7 +8877,7 @@ func (p *PackageManagerProxy) NotifyPackageUse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerNotifyPackageUse, TransactionIPackageManagerNotifyPackageUse)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerNotifyPackageUse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerNotifyPackageUse, _err)
 	}
@@ -8873,7 +8947,7 @@ func (p *PackageManagerProxy) NotifyDexLoad(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerNotifyDexLoad, TransactionIPackageManagerNotifyDexLoad)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerNotifyDexLoad)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerNotifyDexLoad, _err)
 	}
@@ -8940,7 +9014,7 @@ func (p *PackageManagerProxy) RegisterDexModule(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerRegisterDexModule, TransactionIPackageManagerRegisterDexModule)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerRegisterDexModule)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerRegisterDexModule, _err)
 	}
@@ -9009,7 +9083,7 @@ func (p *PackageManagerProxy) PerformDexOptMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerPerformDexOptMode, TransactionIPackageManagerPerformDexOptMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerPerformDexOptMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerPerformDexOptMode, _err)
 	}
@@ -9079,7 +9153,7 @@ func (p *PackageManagerProxy) PerformDexOptSecondary(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerPerformDexOptSecondary, TransactionIPackageManagerPerformDexOptSecondary)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerPerformDexOptSecondary)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerPerformDexOptSecondary, _err)
 	}
@@ -9139,7 +9213,7 @@ func (p *PackageManagerProxy) GetMoveStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetMoveStatus, TransactionIPackageManagerGetMoveStatus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetMoveStatus)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetMoveStatus, _err)
 	}
@@ -9207,7 +9281,7 @@ func (p *PackageManagerProxy) RegisterMoveCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerRegisterMoveCallback, TransactionIPackageManagerRegisterMoveCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerRegisterMoveCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerRegisterMoveCallback, _err)
 	}
@@ -9275,7 +9349,7 @@ func (p *PackageManagerProxy) UnregisterMoveCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerUnregisterMoveCallback, TransactionIPackageManagerUnregisterMoveCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerUnregisterMoveCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerUnregisterMoveCallback, _err)
 	}
@@ -9340,7 +9414,7 @@ func (p *PackageManagerProxy) MovePackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerMovePackage, TransactionIPackageManagerMovePackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerMovePackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerMovePackage, _err)
 	}
@@ -9400,7 +9474,7 @@ func (p *PackageManagerProxy) MovePrimaryStorage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerMovePrimaryStorage, TransactionIPackageManagerMovePrimaryStorage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerMovePrimaryStorage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerMovePrimaryStorage, _err)
 	}
@@ -9460,7 +9534,7 @@ func (p *PackageManagerProxy) SetInstallLocation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerSetInstallLocation, TransactionIPackageManagerSetInstallLocation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerSetInstallLocation)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerSetInstallLocation, _err)
 	}
@@ -9504,7 +9578,7 @@ func (p *PackageManagerProxy) GetInstallLocation(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetInstallLocation, TransactionIPackageManagerGetInstallLocation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetInstallLocation)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetInstallLocation, _err)
 	}
@@ -9565,7 +9639,9 @@ func (p *PackageManagerProxy) InstallExistingPackageAsUser(
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(installFlags)
 		_data.WriteInt32(installReason)
-		{
+		if whiteListedPermissions == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(whiteListedPermissions)))
 			for _, _item := range whiteListedPermissions {
 				_data.WriteString16(_item)
@@ -9584,7 +9660,9 @@ func (p *PackageManagerProxy) InstallExistingPackageAsUser(
 			case 3:
 				_data.WriteInt32(installReason)
 			case 4:
-				{
+				if whiteListedPermissions == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(whiteListedPermissions)))
 					for _, _item := range whiteListedPermissions {
 						_data.WriteString16(_item)
@@ -9594,7 +9672,7 @@ func (p *PackageManagerProxy) InstallExistingPackageAsUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerInstallExistingPackageAsUser, TransactionIPackageManagerInstallExistingPackageAsUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerInstallExistingPackageAsUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerInstallExistingPackageAsUser, _err)
 	}
@@ -9659,7 +9737,7 @@ func (p *PackageManagerProxy) VerifyPendingInstall(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerVerifyPendingInstall, TransactionIPackageManagerVerifyPendingInstall)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerVerifyPendingInstall)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerVerifyPendingInstall, _err)
 	}
@@ -9724,7 +9802,7 @@ func (p *PackageManagerProxy) ExtendVerificationTimeout(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerExtendVerificationTimeout, TransactionIPackageManagerExtendVerificationTimeout)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerExtendVerificationTimeout)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerExtendVerificationTimeout, _err)
 	}
@@ -9774,7 +9852,9 @@ func (p *PackageManagerProxy) VerifyIntentFilter(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(id)
 		_data.WriteInt32(verificationCode)
-		{
+		if failedDomains == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(failedDomains)))
 			for _, _item := range failedDomains {
 				_data.WriteString16(_item)
@@ -9789,7 +9869,9 @@ func (p *PackageManagerProxy) VerifyIntentFilter(
 			case 1:
 				_data.WriteInt32(verificationCode)
 			case 2:
-				{
+				if failedDomains == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(failedDomains)))
 					for _, _item := range failedDomains {
 						_data.WriteString16(_item)
@@ -9799,7 +9881,7 @@ func (p *PackageManagerProxy) VerifyIntentFilter(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerVerifyIntentFilter, TransactionIPackageManagerVerifyIntentFilter)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerVerifyIntentFilter)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerVerifyIntentFilter, _err)
 	}
@@ -9859,7 +9941,7 @@ func (p *PackageManagerProxy) GetIntentVerificationStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetIntentVerificationStatus, TransactionIPackageManagerGetIntentVerificationStatus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetIntentVerificationStatus)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetIntentVerificationStatus, _err)
 	}
@@ -9929,7 +10011,7 @@ func (p *PackageManagerProxy) UpdateIntentVerificationStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerUpdateIntentVerificationStatus, TransactionIPackageManagerUpdateIntentVerificationStatus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerUpdateIntentVerificationStatus)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerUpdateIntentVerificationStatus, _err)
 	}
@@ -9989,7 +10071,7 @@ func (p *PackageManagerProxy) GetIntentFilterVerifications(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetIntentFilterVerifications, TransactionIPackageManagerGetIntentFilterVerifications)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetIntentFilterVerifications)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetIntentFilterVerifications, _err)
 	}
@@ -10054,7 +10136,7 @@ func (p *PackageManagerProxy) GetAllIntentFilters(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetAllIntentFilters, TransactionIPackageManagerGetAllIntentFilters)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetAllIntentFilters)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetAllIntentFilters, _err)
 	}
@@ -10103,7 +10185,7 @@ func (p *PackageManagerProxy) GetVerifierDeviceIdentity(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetVerifierDeviceIdentity, TransactionIPackageManagerGetVerifierDeviceIdentity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetVerifierDeviceIdentity)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetVerifierDeviceIdentity, _err)
 	}
@@ -10152,7 +10234,7 @@ func (p *PackageManagerProxy) IsFirstBoot(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerIsFirstBoot, TransactionIPackageManagerIsFirstBoot)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerIsFirstBoot)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerIsFirstBoot, _err)
 	}
@@ -10196,7 +10278,7 @@ func (p *PackageManagerProxy) IsDeviceUpgrading(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerIsDeviceUpgrading, TransactionIPackageManagerIsDeviceUpgrading)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerIsDeviceUpgrading)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerIsDeviceUpgrading, _err)
 	}
@@ -10240,7 +10322,7 @@ func (p *PackageManagerProxy) IsStorageLow(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerIsStorageLow, TransactionIPackageManagerIsStorageLow)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerIsStorageLow)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerIsStorageLow, _err)
 	}
@@ -10310,7 +10392,7 @@ func (p *PackageManagerProxy) SetApplicationHiddenSettingAsUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerSetApplicationHiddenSettingAsUser, TransactionIPackageManagerSetApplicationHiddenSettingAsUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerSetApplicationHiddenSettingAsUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerSetApplicationHiddenSettingAsUser, _err)
 	}
@@ -10375,7 +10457,7 @@ func (p *PackageManagerProxy) GetApplicationHiddenSettingAsUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetApplicationHiddenSettingAsUser, TransactionIPackageManagerGetApplicationHiddenSettingAsUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetApplicationHiddenSettingAsUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetApplicationHiddenSettingAsUser, _err)
 	}
@@ -10440,7 +10522,7 @@ func (p *PackageManagerProxy) SetSystemAppHiddenUntilInstalled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerSetSystemAppHiddenUntilInstalled, TransactionIPackageManagerSetSystemAppHiddenUntilInstalled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerSetSystemAppHiddenUntilInstalled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerSetSystemAppHiddenUntilInstalled, _err)
 	}
@@ -10505,7 +10587,7 @@ func (p *PackageManagerProxy) SetSystemAppInstallState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerSetSystemAppInstallState, TransactionIPackageManagerSetSystemAppInstallState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerSetSystemAppInstallState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerSetSystemAppInstallState, _err)
 	}
@@ -10553,7 +10635,7 @@ func (p *PackageManagerProxy) GetPackageInstaller(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetPackageInstaller, TransactionIPackageManagerGetPackageInstaller)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetPackageInstaller)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetPackageInstaller, _err)
 	}
@@ -10631,7 +10713,7 @@ func (p *PackageManagerProxy) SetBlockUninstallForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerSetBlockUninstallForUser, TransactionIPackageManagerSetBlockUninstallForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerSetBlockUninstallForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerSetBlockUninstallForUser, _err)
 	}
@@ -10696,7 +10778,7 @@ func (p *PackageManagerProxy) GetBlockUninstallForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetBlockUninstallForUser, TransactionIPackageManagerGetBlockUninstallForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetBlockUninstallForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetBlockUninstallForUser, _err)
 	}
@@ -10765,7 +10847,7 @@ func (p *PackageManagerProxy) GetKeySetByAlias(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetKeySetByAlias, TransactionIPackageManagerGetKeySetByAlias)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetKeySetByAlias)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetKeySetByAlias, _err)
 	}
@@ -10839,7 +10921,7 @@ func (p *PackageManagerProxy) GetSigningKeySet(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetSigningKeySet, TransactionIPackageManagerGetSigningKeySet)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetSigningKeySet)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetSigningKeySet, _err)
 	}
@@ -10924,7 +11006,7 @@ func (p *PackageManagerProxy) IsPackageSignedByKeySet(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerIsPackageSignedByKeySet, TransactionIPackageManagerIsPackageSignedByKeySet)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerIsPackageSignedByKeySet)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerIsPackageSignedByKeySet, _err)
 	}
@@ -11004,7 +11086,7 @@ func (p *PackageManagerProxy) IsPackageSignedByKeySetExactly(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerIsPackageSignedByKeySetExactly, TransactionIPackageManagerIsPackageSignedByKeySetExactly)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerIsPackageSignedByKeySetExactly)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerIsPackageSignedByKeySetExactly, _err)
 	}
@@ -11053,7 +11135,7 @@ func (p *PackageManagerProxy) GetPermissionControllerPackageName(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetPermissionControllerPackageName, TransactionIPackageManagerGetPermissionControllerPackageName)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetPermissionControllerPackageName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetPermissionControllerPackageName, _err)
 	}
@@ -11097,7 +11179,7 @@ func (p *PackageManagerProxy) GetSdkSandboxPackageName(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetSdkSandboxPackageName, TransactionIPackageManagerGetSdkSandboxPackageName)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetSdkSandboxPackageName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetSdkSandboxPackageName, _err)
 	}
@@ -11157,7 +11239,7 @@ func (p *PackageManagerProxy) GetInstantApps(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetInstantApps, TransactionIPackageManagerGetInstantApps)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetInstantApps)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetInstantApps, _err)
 	}
@@ -11227,7 +11309,7 @@ func (p *PackageManagerProxy) GetInstantAppCookie(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetInstantAppCookie, TransactionIPackageManagerGetInstantAppCookie)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetInstantAppCookie)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetInstantAppCookie, _err)
 	}
@@ -11281,11 +11363,7 @@ func (p *PackageManagerProxy) SetInstantAppCookie(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
-		if cookie == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(cookie)
-		}
+		_data.WriteByteArray(cookie)
 		_data.WriteInt32(_identity.UserID)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -11294,18 +11372,14 @@ func (p *PackageManagerProxy) SetInstantAppCookie(
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
-				if cookie == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(cookie)
-				}
+				_data.WriteByteArray(cookie)
 			case 2:
 				_data.WriteInt32(_identity.UserID)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerSetInstantAppCookie, TransactionIPackageManagerSetInstantAppCookie)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerSetInstantAppCookie)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerSetInstantAppCookie, _err)
 	}
@@ -11370,7 +11444,7 @@ func (p *PackageManagerProxy) GetInstantAppIcon(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetInstantAppIcon, TransactionIPackageManagerGetInstantAppIcon)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetInstantAppIcon)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetInstantAppIcon, _err)
 	}
@@ -11440,7 +11514,7 @@ func (p *PackageManagerProxy) IsInstantApp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerIsInstantApp, TransactionIPackageManagerIsInstantApp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerIsInstantApp)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerIsInstantApp, _err)
 	}
@@ -11505,7 +11579,7 @@ func (p *PackageManagerProxy) SetRequiredForSystemUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerSetRequiredForSystemUser, TransactionIPackageManagerSetRequiredForSystemUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerSetRequiredForSystemUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerSetRequiredForSystemUser, _err)
 	}
@@ -11570,7 +11644,7 @@ func (p *PackageManagerProxy) SetUpdateAvailable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerSetUpdateAvailable, TransactionIPackageManagerSetUpdateAvailable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerSetUpdateAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerSetUpdateAvailable, _err)
 	}
@@ -11609,7 +11683,7 @@ func (p *PackageManagerProxy) GetServicesSystemSharedLibraryPackageName(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetServicesSystemSharedLibraryPackageName, TransactionIPackageManagerGetServicesSystemSharedLibraryPackageName)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetServicesSystemSharedLibraryPackageName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetServicesSystemSharedLibraryPackageName, _err)
 	}
@@ -11653,7 +11727,7 @@ func (p *PackageManagerProxy) GetSharedSystemSharedLibraryPackageName(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetSharedSystemSharedLibraryPackageName, TransactionIPackageManagerGetSharedSystemSharedLibraryPackageName)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetSharedSystemSharedLibraryPackageName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetSharedSystemSharedLibraryPackageName, _err)
 	}
@@ -11718,7 +11792,7 @@ func (p *PackageManagerProxy) GetChangedPackages(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetChangedPackages, TransactionIPackageManagerGetChangedPackages)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetChangedPackages)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetChangedPackages, _err)
 	}
@@ -11783,7 +11857,7 @@ func (p *PackageManagerProxy) IsPackageDeviceAdminOnAnyUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerIsPackageDeviceAdminOnAnyUser, TransactionIPackageManagerIsPackageDeviceAdminOnAnyUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerIsPackageDeviceAdminOnAnyUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerIsPackageDeviceAdminOnAnyUser, _err)
 	}
@@ -11848,7 +11922,7 @@ func (p *PackageManagerProxy) GetInstallReason(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetInstallReason, TransactionIPackageManagerGetInstallReason)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetInstallReason)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetInstallReason, _err)
 	}
@@ -11918,7 +11992,7 @@ func (p *PackageManagerProxy) GetSharedLibraries(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetSharedLibraries, TransactionIPackageManagerGetSharedLibraries)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetSharedLibraries)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetSharedLibraries, _err)
 	}
@@ -11993,7 +12067,7 @@ func (p *PackageManagerProxy) GetDeclaredSharedLibraries(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetDeclaredSharedLibraries, TransactionIPackageManagerGetDeclaredSharedLibraries)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetDeclaredSharedLibraries)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetDeclaredSharedLibraries, _err)
 	}
@@ -12063,7 +12137,7 @@ func (p *PackageManagerProxy) CanRequestPackageInstalls(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerCanRequestPackageInstalls, TransactionIPackageManagerCanRequestPackageInstalls)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerCanRequestPackageInstalls)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerCanRequestPackageInstalls, _err)
 	}
@@ -12107,7 +12181,7 @@ func (p *PackageManagerProxy) DeletePreloadsFileCache(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerDeletePreloadsFileCache, TransactionIPackageManagerDeletePreloadsFileCache)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerDeletePreloadsFileCache)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerDeletePreloadsFileCache, _err)
 	}
@@ -12146,7 +12220,7 @@ func (p *PackageManagerProxy) GetInstantAppResolverComponent(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetInstantAppResolverComponent, TransactionIPackageManagerGetInstantAppResolverComponent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetInstantAppResolverComponent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetInstantAppResolverComponent, _err)
 	}
@@ -12195,7 +12269,7 @@ func (p *PackageManagerProxy) GetInstantAppResolverSettingsComponent(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetInstantAppResolverSettingsComponent, TransactionIPackageManagerGetInstantAppResolverSettingsComponent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetInstantAppResolverSettingsComponent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetInstantAppResolverSettingsComponent, _err)
 	}
@@ -12244,7 +12318,7 @@ func (p *PackageManagerProxy) GetInstantAppInstallerComponent(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetInstantAppInstallerComponent, TransactionIPackageManagerGetInstantAppInstallerComponent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetInstantAppInstallerComponent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetInstantAppInstallerComponent, _err)
 	}
@@ -12314,7 +12388,7 @@ func (p *PackageManagerProxy) GetInstantAppAndroidId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetInstantAppAndroidId, TransactionIPackageManagerGetInstantAppAndroidId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetInstantAppAndroidId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetInstantAppAndroidId, _err)
 	}
@@ -12362,7 +12436,7 @@ func (p *PackageManagerProxy) GetArtManager(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetArtManager, TransactionIPackageManagerGetArtManager)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetArtManager)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetArtManager, _err)
 	}
@@ -12444,7 +12518,7 @@ func (p *PackageManagerProxy) SetHarmfulAppWarning(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerSetHarmfulAppWarning, TransactionIPackageManagerSetHarmfulAppWarning)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerSetHarmfulAppWarning)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerSetHarmfulAppWarning, _err)
 	}
@@ -12513,7 +12587,7 @@ func (p *PackageManagerProxy) GetHarmfulAppWarning(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetHarmfulAppWarning, TransactionIPackageManagerGetHarmfulAppWarning)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetHarmfulAppWarning)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetHarmfulAppWarning, _err)
 	}
@@ -12572,11 +12646,7 @@ func (p *PackageManagerProxy) HasSigningCertificate(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
-		if signingCertificate == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(signingCertificate)
-		}
+		_data.WriteByteArray(signingCertificate)
 		_data.WriteInt32(flags)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -12585,18 +12655,14 @@ func (p *PackageManagerProxy) HasSigningCertificate(
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
-				if signingCertificate == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(signingCertificate)
-				}
+				_data.WriteByteArray(signingCertificate)
 			case 2:
 				_data.WriteInt32(flags)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerHasSigningCertificate, TransactionIPackageManagerHasSigningCertificate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerHasSigningCertificate)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerHasSigningCertificate, _err)
 	}
@@ -12650,11 +12716,7 @@ func (p *PackageManagerProxy) HasUidSigningCertificate(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(uid)
-		if signingCertificate == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(signingCertificate)
-		}
+		_data.WriteByteArray(signingCertificate)
 		_data.WriteInt32(flags)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -12663,18 +12725,14 @@ func (p *PackageManagerProxy) HasUidSigningCertificate(
 			case 0:
 				_data.WriteInt32(uid)
 			case 1:
-				if signingCertificate == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(signingCertificate)
-				}
+				_data.WriteByteArray(signingCertificate)
 			case 2:
 				_data.WriteInt32(flags)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerHasUidSigningCertificate, TransactionIPackageManagerHasUidSigningCertificate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerHasUidSigningCertificate)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerHasUidSigningCertificate, _err)
 	}
@@ -12718,7 +12776,7 @@ func (p *PackageManagerProxy) GetDefaultTextClassifierPackageName(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetDefaultTextClassifierPackageName, TransactionIPackageManagerGetDefaultTextClassifierPackageName)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetDefaultTextClassifierPackageName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetDefaultTextClassifierPackageName, _err)
 	}
@@ -12762,7 +12820,7 @@ func (p *PackageManagerProxy) GetSystemTextClassifierPackageName(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetSystemTextClassifierPackageName, TransactionIPackageManagerGetSystemTextClassifierPackageName)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetSystemTextClassifierPackageName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetSystemTextClassifierPackageName, _err)
 	}
@@ -12806,7 +12864,7 @@ func (p *PackageManagerProxy) GetAttentionServicePackageName(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetAttentionServicePackageName, TransactionIPackageManagerGetAttentionServicePackageName)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetAttentionServicePackageName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetAttentionServicePackageName, _err)
 	}
@@ -12850,7 +12908,7 @@ func (p *PackageManagerProxy) GetRotationResolverPackageName(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetRotationResolverPackageName, TransactionIPackageManagerGetRotationResolverPackageName)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetRotationResolverPackageName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetRotationResolverPackageName, _err)
 	}
@@ -12894,7 +12952,7 @@ func (p *PackageManagerProxy) GetWellbeingPackageName(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetWellbeingPackageName, TransactionIPackageManagerGetWellbeingPackageName)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetWellbeingPackageName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetWellbeingPackageName, _err)
 	}
@@ -12938,7 +12996,7 @@ func (p *PackageManagerProxy) GetAppPredictionServicePackageName(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetAppPredictionServicePackageName, TransactionIPackageManagerGetAppPredictionServicePackageName)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetAppPredictionServicePackageName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetAppPredictionServicePackageName, _err)
 	}
@@ -12982,7 +13040,7 @@ func (p *PackageManagerProxy) GetSystemCaptionsServicePackageName(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetSystemCaptionsServicePackageName, TransactionIPackageManagerGetSystemCaptionsServicePackageName)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetSystemCaptionsServicePackageName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetSystemCaptionsServicePackageName, _err)
 	}
@@ -13026,7 +13084,7 @@ func (p *PackageManagerProxy) GetSetupWizardPackageName(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetSetupWizardPackageName, TransactionIPackageManagerGetSetupWizardPackageName)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetSetupWizardPackageName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetSetupWizardPackageName, _err)
 	}
@@ -13070,7 +13128,7 @@ func (p *PackageManagerProxy) GetIncidentReportApproverPackageName(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetIncidentReportApproverPackageName, TransactionIPackageManagerGetIncidentReportApproverPackageName)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetIncidentReportApproverPackageName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetIncidentReportApproverPackageName, _err)
 	}
@@ -13135,7 +13193,7 @@ func (p *PackageManagerProxy) IsPackageStateProtected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerIsPackageStateProtected, TransactionIPackageManagerIsPackageStateProtected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerIsPackageStateProtected)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerIsPackageStateProtected, _err)
 	}
@@ -13179,7 +13237,7 @@ func (p *PackageManagerProxy) SendDeviceCustomizationReadyBroadcast(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerSendDeviceCustomizationReadyBroadcast, TransactionIPackageManagerSendDeviceCustomizationReadyBroadcast)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerSendDeviceCustomizationReadyBroadcast)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerSendDeviceCustomizationReadyBroadcast, _err)
 	}
@@ -13234,7 +13292,7 @@ func (p *PackageManagerProxy) GetInstalledModules(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetInstalledModules, TransactionIPackageManagerGetInstalledModules)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetInstalledModules)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetInstalledModules, _err)
 	}
@@ -13317,7 +13375,7 @@ func (p *PackageManagerProxy) GetModuleInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetModuleInfo, TransactionIPackageManagerGetModuleInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetModuleInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetModuleInfo, _err)
 	}
@@ -13382,7 +13440,7 @@ func (p *PackageManagerProxy) GetRuntimePermissionsVersion(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetRuntimePermissionsVersion, TransactionIPackageManagerGetRuntimePermissionsVersion)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetRuntimePermissionsVersion)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetRuntimePermissionsVersion, _err)
 	}
@@ -13447,7 +13505,7 @@ func (p *PackageManagerProxy) SetRuntimePermissionsVersion(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerSetRuntimePermissionsVersion, TransactionIPackageManagerSetRuntimePermissionsVersion)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerSetRuntimePermissionsVersion)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerSetRuntimePermissionsVersion, _err)
 	}
@@ -13491,7 +13549,9 @@ func (p *PackageManagerProxy) NotifyPackagesReplacedReceived(
 		"[Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if packages == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(packages)))
 			for _, _item := range packages {
 				_data.WriteString16(_item)
@@ -13502,7 +13562,9 @@ func (p *PackageManagerProxy) NotifyPackagesReplacedReceived(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if packages == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(packages)))
 					for _, _item := range packages {
 						_data.WriteString16(_item)
@@ -13512,7 +13574,7 @@ func (p *PackageManagerProxy) NotifyPackagesReplacedReceived(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerNotifyPackagesReplacedReceived, TransactionIPackageManagerNotifyPackagesReplacedReceived)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerNotifyPackagesReplacedReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerNotifyPackagesReplacedReceived, _err)
 	}
@@ -13576,7 +13638,9 @@ func (p *PackageManagerProxy) RequestPackageChecksums(
 		_data.WriteBool(includeSplits)
 		_data.WriteInt32(optional)
 		_data.WriteInt32(required)
-		{
+		if trustedInstallers == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(trustedInstallers)))
 		}
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(onChecksumsReadyListener), p.Remote.Transport()); _err != nil {
@@ -13596,7 +13660,9 @@ func (p *PackageManagerProxy) RequestPackageChecksums(
 			case 3:
 				_data.WriteInt32(required)
 			case 4:
-				{
+				if trustedInstallers == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(trustedInstallers)))
 				}
 			case 5:
@@ -13609,7 +13675,7 @@ func (p *PackageManagerProxy) RequestPackageChecksums(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerRequestPackageChecksums, TransactionIPackageManagerRequestPackageChecksums)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerRequestPackageChecksums)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerRequestPackageChecksums, _err)
 	}
@@ -13687,7 +13753,7 @@ func (p *PackageManagerProxy) GetLaunchIntentSenderForPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetLaunchIntentSenderForPackage, TransactionIPackageManagerGetLaunchIntentSenderForPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetLaunchIntentSenderForPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetLaunchIntentSenderForPackage, _err)
 	}
@@ -13762,7 +13828,7 @@ func (p *PackageManagerProxy) GetAppOpPermissionPackages(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetAppOpPermissionPackages, TransactionIPackageManagerGetAppOpPermissionPackages)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetAppOpPermissionPackages)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetAppOpPermissionPackages, _err)
 	}
@@ -13844,7 +13910,7 @@ func (p *PackageManagerProxy) GetPermissionGroupInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetPermissionGroupInfo, TransactionIPackageManagerGetPermissionGroupInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetPermissionGroupInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetPermissionGroupInfo, _err)
 	}
@@ -13924,7 +13990,7 @@ func (p *PackageManagerProxy) AddPermission(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerAddPermission, TransactionIPackageManagerAddPermission)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerAddPermission)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerAddPermission, _err)
 	}
@@ -13999,7 +14065,7 @@ func (p *PackageManagerProxy) AddPermissionAsync(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerAddPermissionAsync, TransactionIPackageManagerAddPermissionAsync)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerAddPermissionAsync)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerAddPermissionAsync, _err)
 	}
@@ -14064,7 +14130,7 @@ func (p *PackageManagerProxy) RemovePermission(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerRemovePermission, TransactionIPackageManagerRemovePermission)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerRemovePermission)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerRemovePermission, _err)
 	}
@@ -14129,7 +14195,7 @@ func (p *PackageManagerProxy) CheckPermission(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerCheckPermission, TransactionIPackageManagerCheckPermission)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerCheckPermission)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerCheckPermission, _err)
 	}
@@ -14199,7 +14265,7 @@ func (p *PackageManagerProxy) GrantRuntimePermission(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGrantRuntimePermission, TransactionIPackageManagerGrantRuntimePermission)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGrantRuntimePermission)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGrantRuntimePermission, _err)
 	}
@@ -14259,7 +14325,7 @@ func (p *PackageManagerProxy) CheckUidPermission(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerCheckUidPermission, TransactionIPackageManagerCheckUidPermission)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerCheckUidPermission)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerCheckUidPermission, _err)
 	}
@@ -14314,7 +14380,9 @@ func (p *PackageManagerProxy) SetMimeGroup(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteString16(group)
-		{
+		if mimeTypes == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(mimeTypes)))
 			for _, _item := range mimeTypes {
 				_data.WriteString16(_item)
@@ -14329,7 +14397,9 @@ func (p *PackageManagerProxy) SetMimeGroup(
 			case 1:
 				_data.WriteString16(group)
 			case 2:
-				{
+				if mimeTypes == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(mimeTypes)))
 					for _, _item := range mimeTypes {
 						_data.WriteString16(_item)
@@ -14339,7 +14409,7 @@ func (p *PackageManagerProxy) SetMimeGroup(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerSetMimeGroup, TransactionIPackageManagerSetMimeGroup)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerSetMimeGroup)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerSetMimeGroup, _err)
 	}
@@ -14399,7 +14469,7 @@ func (p *PackageManagerProxy) GetSplashScreenTheme(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetSplashScreenTheme, TransactionIPackageManagerGetSplashScreenTheme)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetSplashScreenTheme)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetSplashScreenTheme, _err)
 	}
@@ -14469,7 +14539,7 @@ func (p *PackageManagerProxy) SetSplashScreenTheme(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerSetSplashScreenTheme, TransactionIPackageManagerSetSplashScreenTheme)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerSetSplashScreenTheme)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerSetSplashScreenTheme, _err)
 	}
@@ -14529,7 +14599,7 @@ func (p *PackageManagerProxy) GetUserMinAspectRatio(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetUserMinAspectRatio, TransactionIPackageManagerGetUserMinAspectRatio)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetUserMinAspectRatio)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetUserMinAspectRatio, _err)
 	}
@@ -14599,7 +14669,7 @@ func (p *PackageManagerProxy) SetUserMinAspectRatio(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerSetUserMinAspectRatio, TransactionIPackageManagerSetUserMinAspectRatio)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerSetUserMinAspectRatio)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerSetUserMinAspectRatio, _err)
 	}
@@ -14659,7 +14729,7 @@ func (p *PackageManagerProxy) GetMimeGroup(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetMimeGroup, TransactionIPackageManagerGetMimeGroup)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetMimeGroup)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetMimeGroup, _err)
 	}
@@ -14732,7 +14802,7 @@ func (p *PackageManagerProxy) IsAutoRevokeWhitelisted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerIsAutoRevokeWhitelisted, TransactionIPackageManagerIsAutoRevokeWhitelisted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerIsAutoRevokeWhitelisted)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerIsAutoRevokeWhitelisted, _err)
 	}
@@ -14797,7 +14867,7 @@ func (p *PackageManagerProxy) MakeProviderVisible(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerMakeProviderVisible, TransactionIPackageManagerMakeProviderVisible)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerMakeProviderVisible)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerMakeProviderVisible, _err)
 	}
@@ -14857,7 +14927,7 @@ func (p *PackageManagerProxy) MakeUidVisible(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerMakeUidVisible, TransactionIPackageManagerMakeUidVisible)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerMakeUidVisible)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerMakeUidVisible, _err)
 	}
@@ -14900,7 +14970,7 @@ func (p *PackageManagerProxy) GetHoldLockToken(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetHoldLockToken, TransactionIPackageManagerGetHoldLockToken)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetHoldLockToken)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetHoldLockToken, _err)
 	}
@@ -14979,7 +15049,7 @@ func (p *PackageManagerProxy) HoldLock(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerHoldLock, TransactionIPackageManagerHoldLock)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerHoldLock)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerHoldLock, _err)
 	}
@@ -15054,7 +15124,7 @@ func (p *PackageManagerProxy) GetPropertyAsUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetPropertyAsUser, TransactionIPackageManagerGetPropertyAsUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetPropertyAsUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetPropertyAsUser, _err)
 	}
@@ -15124,7 +15194,7 @@ func (p *PackageManagerProxy) QueryProperty(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerQueryProperty, TransactionIPackageManagerQueryProperty)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerQueryProperty)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerQueryProperty, _err)
 	}
@@ -15178,7 +15248,9 @@ func (p *PackageManagerProxy) SetKeepUninstalledPackages(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if packageList == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(packageList)))
 			for _, _item := range packageList {
 				_data.WriteString16(_item)
@@ -15189,7 +15261,9 @@ func (p *PackageManagerProxy) SetKeepUninstalledPackages(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if packageList == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(packageList)))
 					for _, _item := range packageList {
 						_data.WriteString16(_item)
@@ -15199,7 +15273,7 @@ func (p *PackageManagerProxy) SetKeepUninstalledPackages(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerSetKeepUninstalledPackages, TransactionIPackageManagerSetKeepUninstalledPackages)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerSetKeepUninstalledPackages)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerSetKeepUninstalledPackages, _err)
 	}
@@ -15248,7 +15322,9 @@ func (p *PackageManagerProxy) CanPackageQuery(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(sourcePackageName)
-		{
+		if targetPackageNames == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(targetPackageNames)))
 			for _, _item := range targetPackageNames {
 				_data.WriteString16(_item)
@@ -15262,7 +15338,9 @@ func (p *PackageManagerProxy) CanPackageQuery(
 			case 0:
 				_data.WriteString16(sourcePackageName)
 			case 1:
-				{
+				if targetPackageNames == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(targetPackageNames)))
 					for _, _item := range targetPackageNames {
 						_data.WriteString16(_item)
@@ -15274,7 +15352,7 @@ func (p *PackageManagerProxy) CanPackageQuery(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerCanPackageQuery, TransactionIPackageManagerCanPackageQuery)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerCanPackageQuery)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerCanPackageQuery, _err)
 	}
@@ -15352,7 +15430,7 @@ func (p *PackageManagerProxy) WaitForHandler(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerWaitForHandler, TransactionIPackageManagerWaitForHandler)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerWaitForHandler)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerWaitForHandler, _err)
 	}
@@ -15425,7 +15503,7 @@ func (p *PackageManagerProxy) RegisterPackageMonitorCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerRegisterPackageMonitorCallback, TransactionIPackageManagerRegisterPackageMonitorCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerRegisterPackageMonitorCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerRegisterPackageMonitorCallback, _err)
 	}
@@ -15493,7 +15571,7 @@ func (p *PackageManagerProxy) UnregisterPackageMonitorCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerUnregisterPackageMonitorCallback, TransactionIPackageManagerUnregisterPackageMonitorCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerUnregisterPackageMonitorCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerUnregisterPackageMonitorCallback, _err)
 	}
@@ -15558,7 +15636,7 @@ func (p *PackageManagerProxy) GetArchivedPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetArchivedPackage, TransactionIPackageManagerGetArchivedPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetArchivedPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetArchivedPackage, _err)
 	}
@@ -15639,7 +15717,7 @@ func (p *PackageManagerProxy) GetArchivedAppIcon(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetArchivedAppIcon, TransactionIPackageManagerGetArchivedAppIcon)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetArchivedAppIcon)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetArchivedAppIcon, _err)
 	}
@@ -15715,7 +15793,7 @@ func (p *PackageManagerProxy) IsAppArchivable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerIsAppArchivable, TransactionIPackageManagerIsAppArchivable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerIsAppArchivable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerIsAppArchivable, _err)
 	}
@@ -15780,7 +15858,7 @@ func (p *PackageManagerProxy) GetAppMetadataSource(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetAppMetadataSource, TransactionIPackageManagerGetAppMetadataSource)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetAppMetadataSource)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetAppMetadataSource, _err)
 	}
@@ -15824,7 +15902,7 @@ func (p *PackageManagerProxy) GetDomainVerificationAgent(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManager, MethodIPackageManagerGetDomainVerificationAgent, TransactionIPackageManagerGetDomainVerificationAgent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManager, MethodIPackageManagerGetDomainVerificationAgent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManager, MethodIPackageManagerGetDomainVerificationAgent, _err)
 	}

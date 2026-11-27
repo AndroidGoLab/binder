@@ -70,7 +70,7 @@ func (p *StopUserCallbackProxy) UserStopped(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStopUserCallback, MethodIStopUserCallbackUserStopped, TransactionIStopUserCallbackUserStopped)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStopUserCallback, MethodIStopUserCallbackUserStopped)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStopUserCallback, MethodIStopUserCallbackUserStopped, _err)
 	}
@@ -125,7 +125,7 @@ func (p *StopUserCallbackProxy) UserStopAborted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStopUserCallback, MethodIStopUserCallbackUserStopAborted, TransactionIStopUserCallbackUserStopAborted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStopUserCallback, MethodIStopUserCallbackUserStopAborted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStopUserCallback, MethodIStopUserCallbackUserStopAborted, _err)
 	}

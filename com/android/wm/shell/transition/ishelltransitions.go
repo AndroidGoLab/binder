@@ -98,7 +98,7 @@ func (p *ShellTransitionsProxy) RegisterRemote(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShellTransitions, MethodIShellTransitionsRegisterRemote, TransactionIShellTransitionsRegisterRemote)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShellTransitions, MethodIShellTransitionsRegisterRemote)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShellTransitions, MethodIShellTransitionsRegisterRemote, _err)
 	}
@@ -148,7 +148,7 @@ func (p *ShellTransitionsProxy) UnregisterRemote(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShellTransitions, MethodIShellTransitionsUnregisterRemote, TransactionIShellTransitionsUnregisterRemote)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShellTransitions, MethodIShellTransitionsUnregisterRemote)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShellTransitions, MethodIShellTransitionsUnregisterRemote, _err)
 	}
@@ -180,7 +180,7 @@ func (p *ShellTransitionsProxy) GetShellApplyToken(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIShellTransitions)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShellTransitions, MethodIShellTransitionsGetShellApplyToken, TransactionIShellTransitionsGetShellApplyToken)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShellTransitions, MethodIShellTransitionsGetShellApplyToken)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIShellTransitions, MethodIShellTransitionsGetShellApplyToken, _err)
 	}
@@ -254,7 +254,7 @@ func (p *ShellTransitionsProxy) SetHomeTransitionListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShellTransitions, MethodIShellTransitionsSetHomeTransitionListener, TransactionIShellTransitionsSetHomeTransitionListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShellTransitions, MethodIShellTransitionsSetHomeTransitionListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShellTransitions, MethodIShellTransitionsSetHomeTransitionListener, _err)
 	}
@@ -282,7 +282,7 @@ func (p *ShellTransitionsProxy) GetHomeTaskOverlayContainer(
 	}()
 	_data.WriteInterfaceToken(DescriptorIShellTransitions)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShellTransitions, MethodIShellTransitionsGetHomeTaskOverlayContainer, TransactionIShellTransitionsGetHomeTaskOverlayContainer)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShellTransitions, MethodIShellTransitionsGetHomeTaskOverlayContainer)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIShellTransitions, MethodIShellTransitionsGetHomeTaskOverlayContainer, _err)
 	}

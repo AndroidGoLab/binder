@@ -54,7 +54,7 @@ func (p *ResourceManagerClientProxy) ReclaimResource(
 	}()
 	_data.WriteInterfaceToken(DescriptorIResourceManagerClient)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIResourceManagerClient, MethodIResourceManagerClientReclaimResource, TransactionIResourceManagerClientReclaimResource)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIResourceManagerClient, MethodIResourceManagerClientReclaimResource)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIResourceManagerClient, MethodIResourceManagerClientReclaimResource, _err)
 	}
@@ -98,7 +98,7 @@ func (p *ResourceManagerClientProxy) GetName(
 	}()
 	_data.WriteInterfaceToken(DescriptorIResourceManagerClient)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIResourceManagerClient, MethodIResourceManagerClientGetName, TransactionIResourceManagerClientGetName)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIResourceManagerClient, MethodIResourceManagerClientGetName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIResourceManagerClient, MethodIResourceManagerClientGetName, _err)
 	}

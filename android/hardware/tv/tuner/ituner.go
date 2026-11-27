@@ -96,7 +96,7 @@ func (p *TunerProxy) GetFrontendIds(
 	}()
 	_data.WriteInterfaceToken(DescriptorITuner)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITuner, MethodITunerGetFrontendIds, TransactionITunerGetFrontendIds)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITuner, MethodITunerGetFrontendIds, TransactionITunerGetFrontendIds)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITuner, MethodITunerGetFrontendIds, _err)
 	}
@@ -173,7 +173,7 @@ func (p *TunerProxy) OpenFrontendById(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITuner, MethodITunerOpenFrontendById, TransactionITunerOpenFrontendById)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITuner, MethodITunerOpenFrontendById, TransactionITunerOpenFrontendById)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITuner, MethodITunerOpenFrontendById, _err)
 	}
@@ -232,9 +232,26 @@ func (p *TunerProxy) OpenDemux(
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITuner)
-	_data.WriteInt32(int32(len((*demuxId))))
+	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITuner, MethodITunerOpenDemux)
+	_compiledDescs := []string{
+		"[I",
+	}
+	_sent0 := true
+	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+		_data.WriteInt32(int32(len((*demuxId))))
+	} else {
+		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent0 = false
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 0:
+				_sent0 = true
+				_data.WriteInt32(int32(len((*demuxId))))
+			}
+		}
+	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITuner, MethodITunerOpenDemux, TransactionITunerOpenDemux)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITuner, MethodITunerOpenDemux, TransactionITunerOpenDemux)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITuner, MethodITunerOpenDemux, _err)
 	}
@@ -271,19 +288,21 @@ func (p *TunerProxy) OpenDemux(
 	if _binder != nil {
 		_result = NewDemuxProxy(_binder)
 	}
-	_outCount0, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _outCount0 > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _outCount0)
-	}
-	if _outCount0 >= 0 {
-		(*demuxId) = make([]int32, _outCount0)
-		for _i := int32(0); _i < _outCount0; _i++ {
-			(*demuxId)[_i], _err = _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
+	if _sent0 {
+		_outCount0, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _result, _err
+		}
+		if _outCount0 > 1000000 {
+			return _result, fmt.Errorf("array count too large: %d", _outCount0)
+		}
+		if _outCount0 >= 0 {
+			(*demuxId) = make([]int32, _outCount0)
+			for _i := int32(0); _i < _outCount0; _i++ {
+				(*demuxId)[_i], _err = _reply.ReadInt32()
+				if _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -302,7 +321,7 @@ func (p *TunerProxy) GetDemuxCaps(
 	}()
 	_data.WriteInterfaceToken(DescriptorITuner)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITuner, MethodITunerGetDemuxCaps, TransactionITunerGetDemuxCaps)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITuner, MethodITunerGetDemuxCaps, TransactionITunerGetDemuxCaps)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITuner, MethodITunerGetDemuxCaps, _err)
 	}
@@ -355,7 +374,7 @@ func (p *TunerProxy) OpenDescrambler(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITuner)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITuner, MethodITunerOpenDescrambler, TransactionITunerOpenDescrambler)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITuner, MethodITunerOpenDescrambler, TransactionITunerOpenDescrambler)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITuner, MethodITunerOpenDescrambler, _err)
 	}
@@ -423,7 +442,7 @@ func (p *TunerProxy) GetFrontendInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITuner, MethodITunerGetFrontendInfo, TransactionITunerGetFrontendInfo)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITuner, MethodITunerGetFrontendInfo, TransactionITunerGetFrontendInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITuner, MethodITunerGetFrontendInfo, _err)
 	}
@@ -472,7 +491,7 @@ func (p *TunerProxy) GetLnbIds(
 	}()
 	_data.WriteInterfaceToken(DescriptorITuner)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITuner, MethodITunerGetLnbIds, TransactionITunerGetLnbIds)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITuner, MethodITunerGetLnbIds, TransactionITunerGetLnbIds)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITuner, MethodITunerGetLnbIds, _err)
 	}
@@ -549,7 +568,7 @@ func (p *TunerProxy) OpenLnbById(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITuner, MethodITunerOpenLnbById, TransactionITunerOpenLnbById)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITuner, MethodITunerOpenLnbById, TransactionITunerOpenLnbById)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITuner, MethodITunerOpenLnbById, _err)
 	}
@@ -612,22 +631,27 @@ func (p *TunerProxy) OpenLnbByName(
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITuner, MethodITunerOpenLnbByName)
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
+		"[I",
 	}
+	_sent1 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(lnbName)
 		_data.WriteInt32(int32(len((*lnbId))))
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent1 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteString16(lnbName)
+			case 1:
+				_sent1 = true
+				_data.WriteInt32(int32(len((*lnbId))))
 			}
 		}
-		_data.WriteInt32(int32(len((*lnbId))))
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITuner, MethodITunerOpenLnbByName, TransactionITunerOpenLnbByName)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITuner, MethodITunerOpenLnbByName, TransactionITunerOpenLnbByName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITuner, MethodITunerOpenLnbByName, _err)
 	}
@@ -664,19 +688,21 @@ func (p *TunerProxy) OpenLnbByName(
 	if _binder != nil {
 		_result = NewLnbProxy(_binder)
 	}
-	_outCount0, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _outCount0 > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _outCount0)
-	}
-	if _outCount0 >= 0 {
-		(*lnbId) = make([]int32, _outCount0)
-		for _i := int32(0); _i < _outCount0; _i++ {
-			(*lnbId)[_i], _err = _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
+	if _sent1 {
+		_outCount0, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _result, _err
+		}
+		if _outCount0 > 1000000 {
+			return _result, fmt.Errorf("array count too large: %d", _outCount0)
+		}
+		if _outCount0 >= 0 {
+			(*lnbId) = make([]int32, _outCount0)
+			for _i := int32(0); _i < _outCount0; _i++ {
+				(*lnbId)[_i], _err = _reply.ReadInt32()
+				if _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -711,7 +737,7 @@ func (p *TunerProxy) SetLna(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITuner, MethodITunerSetLna, TransactionITunerSetLna)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITuner, MethodITunerSetLna, TransactionITunerSetLna)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITuner, MethodITunerSetLna, _err)
 	}
@@ -771,7 +797,7 @@ func (p *TunerProxy) SetMaxNumberOfFrontends(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITuner, MethodITunerSetMaxNumberOfFrontends, TransactionITunerSetMaxNumberOfFrontends)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITuner, MethodITunerSetMaxNumberOfFrontends, TransactionITunerSetMaxNumberOfFrontends)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITuner, MethodITunerSetMaxNumberOfFrontends, _err)
 	}
@@ -826,7 +852,7 @@ func (p *TunerProxy) GetMaxNumberOfFrontends(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITuner, MethodITunerGetMaxNumberOfFrontends, TransactionITunerGetMaxNumberOfFrontends)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITuner, MethodITunerGetMaxNumberOfFrontends, TransactionITunerGetMaxNumberOfFrontends)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITuner, MethodITunerGetMaxNumberOfFrontends, _err)
 	}
@@ -870,7 +896,7 @@ func (p *TunerProxy) IsLnaSupported(
 	}()
 	_data.WriteInterfaceToken(DescriptorITuner)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITuner, MethodITunerIsLnaSupported, TransactionITunerIsLnaSupported)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITuner, MethodITunerIsLnaSupported, TransactionITunerIsLnaSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITuner, MethodITunerIsLnaSupported, _err)
 	}
@@ -914,7 +940,7 @@ func (p *TunerProxy) GetDemuxIds(
 	}()
 	_data.WriteInterfaceToken(DescriptorITuner)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITuner, MethodITunerGetDemuxIds, TransactionITunerGetDemuxIds)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITuner, MethodITunerGetDemuxIds, TransactionITunerGetDemuxIds)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITuner, MethodITunerGetDemuxIds, _err)
 	}
@@ -991,7 +1017,7 @@ func (p *TunerProxy) OpenDemuxById(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITuner, MethodITunerOpenDemuxById, TransactionITunerOpenDemuxById)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITuner, MethodITunerOpenDemuxById, TransactionITunerOpenDemuxById)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITuner, MethodITunerOpenDemuxById, _err)
 	}
@@ -1059,7 +1085,7 @@ func (p *TunerProxy) GetDemuxInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITuner, MethodITunerGetDemuxInfo, TransactionITunerGetDemuxInfo)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITuner, MethodITunerGetDemuxInfo, TransactionITunerGetDemuxInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITuner, MethodITunerGetDemuxInfo, _err)
 	}
@@ -1128,9 +1154,7 @@ func (s *TunerStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(_item)
@@ -1198,9 +1222,7 @@ func (s *TunerStub) OnTransaction(
 		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
 			return nil, _err
 		}
-		if _arg_demuxId == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_arg_demuxId)))
 			for _, _item := range _arg_demuxId {
 				_reply.WriteInt32(_item)
@@ -1269,9 +1291,7 @@ func (s *TunerStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(_item)
@@ -1343,9 +1363,7 @@ func (s *TunerStub) OnTransaction(
 		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
 			return nil, _err
 		}
-		if _arg_lnbId == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_arg_lnbId)))
 			for _, _item := range _arg_lnbId {
 				_reply.WriteInt32(_item)
@@ -1417,9 +1435,7 @@ func (s *TunerStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(_item)

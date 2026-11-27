@@ -77,7 +77,7 @@ func (p *VisualQueryDetectionAttentionListenerProxy) OnAttentionGained(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVisualQueryDetectionAttentionListener, MethodIVisualQueryDetectionAttentionListenerOnAttentionGained, TransactionIVisualQueryDetectionAttentionListenerOnAttentionGained)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVisualQueryDetectionAttentionListener, MethodIVisualQueryDetectionAttentionListenerOnAttentionGained)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVisualQueryDetectionAttentionListener, MethodIVisualQueryDetectionAttentionListenerOnAttentionGained, _err)
 	}
@@ -121,7 +121,7 @@ func (p *VisualQueryDetectionAttentionListenerProxy) OnAttentionLost(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVisualQueryDetectionAttentionListener, MethodIVisualQueryDetectionAttentionListenerOnAttentionLost, TransactionIVisualQueryDetectionAttentionListenerOnAttentionLost)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVisualQueryDetectionAttentionListener, MethodIVisualQueryDetectionAttentionListenerOnAttentionLost)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVisualQueryDetectionAttentionListener, MethodIVisualQueryDetectionAttentionListenerOnAttentionLost, _err)
 	}

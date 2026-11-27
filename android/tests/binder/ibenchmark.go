@@ -56,26 +56,18 @@ func (p *BenchmarkProxy) SendVec(
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if data == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(data)
-		}
+		_data.WriteByteArray(data)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if data == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(data)
-				}
+				_data.WriteByteArray(data)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBenchmark, MethodIBenchmarkSendVec, TransactionIBenchmarkSendVec)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBenchmark, MethodIBenchmarkSendVec)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBenchmark, MethodIBenchmarkSendVec, _err)
 	}

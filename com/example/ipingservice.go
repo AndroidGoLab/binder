@@ -54,7 +54,7 @@ func (p *PingServiceProxy) Ping(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPingService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPingService, MethodIPingServicePing, TransactionIPingServicePing)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPingService, MethodIPingServicePing)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPingService, MethodIPingServicePing, _err)
 	}
@@ -114,7 +114,7 @@ func (p *PingServiceProxy) Echo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPingService, MethodIPingServiceEcho, TransactionIPingServiceEcho)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPingService, MethodIPingServiceEcho)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPingService, MethodIPingServiceEcho, _err)
 	}

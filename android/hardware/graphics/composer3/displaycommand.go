@@ -30,9 +30,7 @@ func (s *DisplayCommand) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt64(s.Display)
-	if s.Layers == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Layers)))
 		for _, _item := range s.Layers {
 			p.WriteInt32(1)

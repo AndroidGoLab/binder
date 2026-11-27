@@ -84,7 +84,7 @@ func (p *GetCredentialCallbackProxy) OnPendingIntent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGetCredentialCallback, MethodIGetCredentialCallbackOnPendingIntent, TransactionIGetCredentialCallbackOnPendingIntent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGetCredentialCallback, MethodIGetCredentialCallbackOnPendingIntent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGetCredentialCallback, MethodIGetCredentialCallbackOnPendingIntent, _err)
 	}
@@ -134,7 +134,7 @@ func (p *GetCredentialCallbackProxy) OnResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGetCredentialCallback, MethodIGetCredentialCallbackOnResponse, TransactionIGetCredentialCallbackOnResponse)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGetCredentialCallback, MethodIGetCredentialCallbackOnResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGetCredentialCallback, MethodIGetCredentialCallbackOnResponse, _err)
 	}
@@ -183,7 +183,7 @@ func (p *GetCredentialCallbackProxy) OnError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGetCredentialCallback, MethodIGetCredentialCallbackOnError, TransactionIGetCredentialCallbackOnError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGetCredentialCallback, MethodIGetCredentialCallbackOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGetCredentialCallback, MethodIGetCredentialCallbackOnError, _err)
 	}

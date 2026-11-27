@@ -85,7 +85,7 @@ func (p *VibratorControllerProxy) RequestVibrationParams(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVibratorController, MethodIVibratorControllerRequestVibrationParams, TransactionIVibratorControllerRequestVibrationParams)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVibratorController, MethodIVibratorControllerRequestVibrationParams, TransactionIVibratorControllerRequestVibrationParams)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVibratorController, MethodIVibratorControllerRequestVibrationParams, _err)
 	}

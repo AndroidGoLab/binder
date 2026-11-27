@@ -79,7 +79,7 @@ func (p *LoudnessCodecUpdatesDispatcherProxy) DispatchLoudnessCodecParameterChan
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILoudnessCodecUpdatesDispatcher, MethodILoudnessCodecUpdatesDispatcherDispatchLoudnessCodecParameterChange, TransactionILoudnessCodecUpdatesDispatcherDispatchLoudnessCodecParameterChange)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILoudnessCodecUpdatesDispatcher, MethodILoudnessCodecUpdatesDispatcherDispatchLoudnessCodecParameterChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILoudnessCodecUpdatesDispatcher, MethodILoudnessCodecUpdatesDispatcherDispatchLoudnessCodecParameterChange, _err)
 	}

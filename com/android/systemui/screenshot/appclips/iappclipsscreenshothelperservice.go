@@ -67,7 +67,7 @@ func (p *AppClipsScreenshotHelperServiceProxy) TakeScreenshot(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppClipsScreenshotHelperService, MethodIAppClipsScreenshotHelperServiceTakeScreenshot, TransactionIAppClipsScreenshotHelperServiceTakeScreenshot)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppClipsScreenshotHelperService, MethodIAppClipsScreenshotHelperServiceTakeScreenshot)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppClipsScreenshotHelperService, MethodIAppClipsScreenshotHelperServiceTakeScreenshot, _err)
 	}

@@ -82,7 +82,7 @@ func (p *VehicleCallbackProxy) OnGetValues(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVehicleCallback, MethodIVehicleCallbackOnGetValues, TransactionIVehicleCallbackOnGetValues)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVehicleCallback, MethodIVehicleCallbackOnGetValues, TransactionIVehicleCallbackOnGetValues)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVehicleCallback, MethodIVehicleCallbackOnGetValues, _err)
 	}
@@ -132,7 +132,7 @@ func (p *VehicleCallbackProxy) OnSetValues(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVehicleCallback, MethodIVehicleCallbackOnSetValues, TransactionIVehicleCallbackOnSetValues)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVehicleCallback, MethodIVehicleCallbackOnSetValues, TransactionIVehicleCallbackOnSetValues)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVehicleCallback, MethodIVehicleCallbackOnSetValues, _err)
 	}
@@ -187,7 +187,7 @@ func (p *VehicleCallbackProxy) OnPropertyEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVehicleCallback, MethodIVehicleCallbackOnPropertyEvent, TransactionIVehicleCallbackOnPropertyEvent)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVehicleCallback, MethodIVehicleCallbackOnPropertyEvent, TransactionIVehicleCallbackOnPropertyEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVehicleCallback, MethodIVehicleCallbackOnPropertyEvent, _err)
 	}
@@ -237,7 +237,7 @@ func (p *VehicleCallbackProxy) OnPropertySetError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVehicleCallback, MethodIVehicleCallbackOnPropertySetError, TransactionIVehicleCallbackOnPropertySetError)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVehicleCallback, MethodIVehicleCallbackOnPropertySetError, TransactionIVehicleCallbackOnPropertySetError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVehicleCallback, MethodIVehicleCallbackOnPropertySetError, _err)
 	}

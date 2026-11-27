@@ -73,7 +73,7 @@ func (p *UdfpsRefreshRateRequestCallbackProxy) OnRequestEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUdfpsRefreshRateRequestCallback, MethodIUdfpsRefreshRateRequestCallbackOnRequestEnabled, TransactionIUdfpsRefreshRateRequestCallbackOnRequestEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUdfpsRefreshRateRequestCallback, MethodIUdfpsRefreshRateRequestCallbackOnRequestEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUdfpsRefreshRateRequestCallback, MethodIUdfpsRefreshRateRequestCallbackOnRequestEnabled, _err)
 	}
@@ -117,7 +117,7 @@ func (p *UdfpsRefreshRateRequestCallbackProxy) OnRequestDisabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUdfpsRefreshRateRequestCallback, MethodIUdfpsRefreshRateRequestCallbackOnRequestDisabled, TransactionIUdfpsRefreshRateRequestCallbackOnRequestDisabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUdfpsRefreshRateRequestCallback, MethodIUdfpsRefreshRateRequestCallbackOnRequestDisabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUdfpsRefreshRateRequestCallback, MethodIUdfpsRefreshRateRequestCallbackOnRequestDisabled, _err)
 	}
@@ -166,7 +166,7 @@ func (p *UdfpsRefreshRateRequestCallbackProxy) OnAuthenticationPossible(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUdfpsRefreshRateRequestCallback, MethodIUdfpsRefreshRateRequestCallbackOnAuthenticationPossible, TransactionIUdfpsRefreshRateRequestCallbackOnAuthenticationPossible)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUdfpsRefreshRateRequestCallback, MethodIUdfpsRefreshRateRequestCallbackOnAuthenticationPossible)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUdfpsRefreshRateRequestCallback, MethodIUdfpsRefreshRateRequestCallbackOnAuthenticationPossible, _err)
 	}

@@ -75,7 +75,7 @@ func (p *UnfoldAnimationProxy) SetListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUnfoldAnimation, MethodIUnfoldAnimationSetListener, TransactionIUnfoldAnimationSetListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUnfoldAnimation, MethodIUnfoldAnimationSetListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUnfoldAnimation, MethodIUnfoldAnimationSetListener, _err)
 	}

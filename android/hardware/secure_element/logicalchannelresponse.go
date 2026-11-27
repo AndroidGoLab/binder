@@ -20,7 +20,11 @@ func (s *LogicalChannelResponse) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WritePaddedByte(s.ChannelNumber)
-	p.WriteByteArray(s.SelectResponse)
+	if s.SelectResponse == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.SelectResponse)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

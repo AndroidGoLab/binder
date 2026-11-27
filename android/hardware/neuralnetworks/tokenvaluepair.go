@@ -20,7 +20,11 @@ func (s *TokenValuePair) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.Token)
-	p.WriteByteArray(s.Value)
+	if s.Value == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Value)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

@@ -91,7 +91,7 @@ func (p *ContentCaptureDirectManagerProxy) SendEvents(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentCaptureDirectManager, MethodIContentCaptureDirectManagerSendEvents, TransactionIContentCaptureDirectManagerSendEvents)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentCaptureDirectManager, MethodIContentCaptureDirectManagerSendEvents)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentCaptureDirectManager, MethodIContentCaptureDirectManagerSendEvents, _err)
 	}

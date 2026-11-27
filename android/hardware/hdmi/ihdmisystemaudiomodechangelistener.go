@@ -67,7 +67,7 @@ func (p *HdmiSystemAudioModeChangeListenerProxy) OnStatusChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiSystemAudioModeChangeListener, MethodIHdmiSystemAudioModeChangeListenerOnStatusChanged, TransactionIHdmiSystemAudioModeChangeListenerOnStatusChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiSystemAudioModeChangeListener, MethodIHdmiSystemAudioModeChangeListenerOnStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiSystemAudioModeChangeListener, MethodIHdmiSystemAudioModeChangeListenerOnStatusChanged, _err)
 	}

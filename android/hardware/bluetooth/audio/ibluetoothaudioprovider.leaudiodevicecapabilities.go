@@ -25,9 +25,7 @@ func (s *IBluetoothAudioProviderLeAudioDeviceCapabilities) MarshalParcel(
 	if _err := s.CodecId.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	if s.CodecSpecificCapabilities == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.CodecSpecificCapabilities)))
 		for _, _item := range s.CodecSpecificCapabilities {
 			p.WriteInt32(1)

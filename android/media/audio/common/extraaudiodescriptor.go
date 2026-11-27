@@ -21,7 +21,11 @@ func (s *ExtraAudioDescriptor) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(int32(s.Standard))
-	p.WriteByteArray(s.AudioDescriptor)
+	if s.AudioDescriptor == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.AudioDescriptor)
+	}
 	p.WriteInt32(int32(s.EncapsulationType))
 
 	parcel.WriteParcelableFooter(p, _headerPos)

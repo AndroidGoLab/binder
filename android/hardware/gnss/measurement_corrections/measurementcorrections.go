@@ -33,9 +33,7 @@ func (s *MeasurementCorrections) MarshalParcel(
 	p.WriteFloat64(s.HorizontalPositionUncertaintyMeters)
 	p.WriteFloat64(s.VerticalPositionUncertaintyMeters)
 	p.WriteInt64(s.ToaGpsNanosecondsOfWeek)
-	if s.SatCorrections == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.SatCorrections)))
 		for _, _item := range s.SatCorrections {
 			p.WriteInt32(1)

@@ -94,7 +94,7 @@ func (p *WallpaperConnectionProxy) AttachEngine(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperConnection, MethodIWallpaperConnectionAttachEngine, TransactionIWallpaperConnectionAttachEngine)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperConnection, MethodIWallpaperConnectionAttachEngine)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperConnection, MethodIWallpaperConnectionAttachEngine, _err)
 	}
@@ -162,7 +162,7 @@ func (p *WallpaperConnectionProxy) EngineShown(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperConnection, MethodIWallpaperConnectionEngineShown, TransactionIWallpaperConnectionEngineShown)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperConnection, MethodIWallpaperConnectionEngineShown)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperConnection, MethodIWallpaperConnectionEngineShown, _err)
 	}
@@ -222,7 +222,7 @@ func (p *WallpaperConnectionProxy) SetWallpaper(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperConnection, MethodIWallpaperConnectionSetWallpaper, TransactionIWallpaperConnectionSetWallpaper)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperConnection, MethodIWallpaperConnectionSetWallpaper)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperConnection, MethodIWallpaperConnectionSetWallpaper, _err)
 	}
@@ -293,7 +293,7 @@ func (p *WallpaperConnectionProxy) OnWallpaperColorsChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperConnection, MethodIWallpaperConnectionOnWallpaperColorsChanged, TransactionIWallpaperConnectionOnWallpaperColorsChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperConnection, MethodIWallpaperConnectionOnWallpaperColorsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperConnection, MethodIWallpaperConnectionOnWallpaperColorsChanged, _err)
 	}
@@ -370,7 +370,7 @@ func (p *WallpaperConnectionProxy) OnLocalWallpaperColorsChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperConnection, MethodIWallpaperConnectionOnLocalWallpaperColorsChanged, TransactionIWallpaperConnectionOnLocalWallpaperColorsChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperConnection, MethodIWallpaperConnectionOnLocalWallpaperColorsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperConnection, MethodIWallpaperConnectionOnLocalWallpaperColorsChanged, _err)
 	}

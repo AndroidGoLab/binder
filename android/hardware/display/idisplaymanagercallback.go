@@ -72,7 +72,7 @@ func (p *DisplayManagerCallbackProxy) OnDisplayEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayManagerCallback, MethodIDisplayManagerCallbackOnDisplayEvent, TransactionIDisplayManagerCallbackOnDisplayEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManagerCallback, MethodIDisplayManagerCallbackOnDisplayEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManagerCallback, MethodIDisplayManagerCallbackOnDisplayEvent, _err)
 	}

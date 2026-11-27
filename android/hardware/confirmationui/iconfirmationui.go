@@ -75,7 +75,7 @@ func (p *ConfirmationUIProxy) Abort(
 	}()
 	_data.WriteInterfaceToken(DescriptorIConfirmationUI)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConfirmationUI, MethodIConfirmationUIAbort, TransactionIConfirmationUIAbort)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIConfirmationUI, MethodIConfirmationUIAbort, TransactionIConfirmationUIAbort)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConfirmationUI, MethodIConfirmationUIAbort, _err)
 	}
@@ -136,7 +136,7 @@ func (p *ConfirmationUIProxy) DeliverSecureInputEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConfirmationUI, MethodIConfirmationUIDeliverSecureInputEvent, TransactionIConfirmationUIDeliverSecureInputEvent)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIConfirmationUI, MethodIConfirmationUIDeliverSecureInputEvent, TransactionIConfirmationUIDeliverSecureInputEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConfirmationUI, MethodIConfirmationUIDeliverSecureInputEvent, _err)
 	}
@@ -245,7 +245,7 @@ func (p *ConfirmationUIProxy) PromptUserConfirmation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConfirmationUI, MethodIConfirmationUIPromptUserConfirmation, TransactionIConfirmationUIPromptUserConfirmation)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIConfirmationUI, MethodIConfirmationUIPromptUserConfirmation, TransactionIConfirmationUIPromptUserConfirmation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConfirmationUI, MethodIConfirmationUIPromptUserConfirmation, _err)
 	}

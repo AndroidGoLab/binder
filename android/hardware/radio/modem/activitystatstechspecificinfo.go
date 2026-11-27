@@ -32,9 +32,7 @@ func (s *ActivityStatsTechSpecificInfo) MarshalParcel(
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(int32(s.Rat))
 	p.WriteInt32(s.FrequencyRange)
-	if s.TxmModetimeMs == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.TxmModetimeMs)))
 		for _, _item := range s.TxmModetimeMs {
 			p.WriteInt32(_item)

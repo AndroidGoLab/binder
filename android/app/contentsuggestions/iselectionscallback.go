@@ -59,7 +59,9 @@ func (p *SelectionsCallbackProxy) OnContentSelectionsAvailable(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(statusCode)
-		{
+		if selections == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(selections)))
 			for _, _item := range selections {
 				_data.WriteInt32(1)
@@ -75,7 +77,9 @@ func (p *SelectionsCallbackProxy) OnContentSelectionsAvailable(
 			case 0:
 				_data.WriteInt32(statusCode)
 			case 1:
-				{
+				if selections == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(selections)))
 					for _, _item := range selections {
 						_data.WriteInt32(1)
@@ -88,7 +92,7 @@ func (p *SelectionsCallbackProxy) OnContentSelectionsAvailable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISelectionsCallback, MethodISelectionsCallbackOnContentSelectionsAvailable, TransactionISelectionsCallbackOnContentSelectionsAvailable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISelectionsCallback, MethodISelectionsCallbackOnContentSelectionsAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISelectionsCallback, MethodISelectionsCallbackOnContentSelectionsAvailable, _err)
 	}

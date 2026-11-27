@@ -23,33 +23,25 @@ func (s *DisplayContentSample) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt64(s.FrameCount)
-	if s.SampleComponent0 == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.SampleComponent0)))
 		for _, _item := range s.SampleComponent0 {
 			p.WriteInt64(_item)
 		}
 	}
-	if s.SampleComponent1 == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.SampleComponent1)))
 		for _, _item := range s.SampleComponent1 {
 			p.WriteInt64(_item)
 		}
 	}
-	if s.SampleComponent2 == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.SampleComponent2)))
 		for _, _item := range s.SampleComponent2 {
 			p.WriteInt64(_item)
 		}
 	}
-	if s.SampleComponent3 == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.SampleComponent3)))
 		for _, _item := range s.SampleComponent3 {
 			p.WriteInt64(_item)

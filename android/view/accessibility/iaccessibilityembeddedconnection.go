@@ -86,7 +86,7 @@ func (p *AccessibilityEmbeddedConnectionProxy) AssociateEmbeddedHierarchy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityEmbeddedConnection, MethodIAccessibilityEmbeddedConnectionAssociateEmbeddedHierarchy, TransactionIAccessibilityEmbeddedConnectionAssociateEmbeddedHierarchy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityEmbeddedConnection, MethodIAccessibilityEmbeddedConnectionAssociateEmbeddedHierarchy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityEmbeddedConnection, MethodIAccessibilityEmbeddedConnectionAssociateEmbeddedHierarchy, _err)
 	}
@@ -136,7 +136,7 @@ func (p *AccessibilityEmbeddedConnectionProxy) DisassociateEmbeddedHierarchy(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccessibilityEmbeddedConnection)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityEmbeddedConnection, MethodIAccessibilityEmbeddedConnectionDisassociateEmbeddedHierarchy, TransactionIAccessibilityEmbeddedConnectionDisassociateEmbeddedHierarchy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityEmbeddedConnection, MethodIAccessibilityEmbeddedConnectionDisassociateEmbeddedHierarchy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityEmbeddedConnection, MethodIAccessibilityEmbeddedConnectionDisassociateEmbeddedHierarchy, _err)
 	}
@@ -180,7 +180,9 @@ func (p *AccessibilityEmbeddedConnectionProxy) SetWindowMatrix(
 		"[F",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if matrixValues == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(matrixValues)))
 			for _, _item := range matrixValues {
 				_data.WriteFloat32(_item)
@@ -191,7 +193,9 @@ func (p *AccessibilityEmbeddedConnectionProxy) SetWindowMatrix(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if matrixValues == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(matrixValues)))
 					for _, _item := range matrixValues {
 						_data.WriteFloat32(_item)
@@ -201,7 +205,7 @@ func (p *AccessibilityEmbeddedConnectionProxy) SetWindowMatrix(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessibilityEmbeddedConnection, MethodIAccessibilityEmbeddedConnectionSetWindowMatrix, TransactionIAccessibilityEmbeddedConnectionSetWindowMatrix)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityEmbeddedConnection, MethodIAccessibilityEmbeddedConnectionSetWindowMatrix)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityEmbeddedConnection, MethodIAccessibilityEmbeddedConnectionSetWindowMatrix, _err)
 	}

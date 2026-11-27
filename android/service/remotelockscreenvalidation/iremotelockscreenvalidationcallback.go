@@ -77,7 +77,7 @@ func (p *RemoteLockscreenValidationCallbackProxy) OnSuccess(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteLockscreenValidationCallback, MethodIRemoteLockscreenValidationCallbackOnSuccess, TransactionIRemoteLockscreenValidationCallbackOnSuccess)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteLockscreenValidationCallback, MethodIRemoteLockscreenValidationCallbackOnSuccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteLockscreenValidationCallback, MethodIRemoteLockscreenValidationCallbackOnSuccess, _err)
 	}
@@ -121,7 +121,7 @@ func (p *RemoteLockscreenValidationCallbackProxy) OnFailure(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteLockscreenValidationCallback, MethodIRemoteLockscreenValidationCallbackOnFailure, TransactionIRemoteLockscreenValidationCallbackOnFailure)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteLockscreenValidationCallback, MethodIRemoteLockscreenValidationCallbackOnFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteLockscreenValidationCallback, MethodIRemoteLockscreenValidationCallbackOnFailure, _err)
 	}

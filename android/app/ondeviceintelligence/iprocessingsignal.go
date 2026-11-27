@@ -74,7 +74,7 @@ func (p *ProcessingSignalProxy) SendSignal(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProcessingSignal, MethodIProcessingSignalSendSignal, TransactionIProcessingSignalSendSignal)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProcessingSignal, MethodIProcessingSignalSendSignal)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProcessingSignal, MethodIProcessingSignalSendSignal, _err)
 	}

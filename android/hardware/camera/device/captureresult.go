@@ -30,9 +30,7 @@ func (s *CaptureResult) MarshalParcel(
 	if _err := s.Result.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	if s.OutputBuffers == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.OutputBuffers)))
 		for _, _item := range s.OutputBuffers {
 			p.WriteInt32(1)
@@ -46,9 +44,7 @@ func (s *CaptureResult) MarshalParcel(
 		return _err
 	}
 	p.WriteInt32(s.PartialResult)
-	if s.PhysicalCameraMetadata == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.PhysicalCameraMetadata)))
 		for _, _item := range s.PhysicalCameraMetadata {
 			p.WriteInt32(1)

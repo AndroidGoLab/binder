@@ -21,9 +21,7 @@ func (s *UrspRule) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.Precedence)
-	if s.TrafficDescriptors == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.TrafficDescriptors)))
 		for _, _item := range s.TrafficDescriptors {
 			p.WriteInt32(1)
@@ -32,9 +30,7 @@ func (s *UrspRule) MarshalParcel(
 			}
 		}
 	}
-	if s.RouteSelectionDescriptor == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.RouteSelectionDescriptor)))
 		for _, _item := range s.RouteSelectionDescriptor {
 			p.WriteInt32(1)

@@ -71,7 +71,7 @@ func (p *GeocodeCallbackProxy) OnError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGeocodeCallback, MethodIGeocodeCallbackOnError, TransactionIGeocodeCallbackOnError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGeocodeCallback, MethodIGeocodeCallbackOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGeocodeCallback, MethodIGeocodeCallbackOnError, _err)
 	}
@@ -104,7 +104,9 @@ func (p *GeocodeCallbackProxy) OnResults(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if results == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(results)))
 			for _, _item := range results {
 				_data.WriteInt32(1)
@@ -118,7 +120,9 @@ func (p *GeocodeCallbackProxy) OnResults(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if results == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(results)))
 					for _, _item := range results {
 						_data.WriteInt32(1)
@@ -131,7 +135,7 @@ func (p *GeocodeCallbackProxy) OnResults(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGeocodeCallback, MethodIGeocodeCallbackOnResults, TransactionIGeocodeCallbackOnResults)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGeocodeCallback, MethodIGeocodeCallbackOnResults)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGeocodeCallback, MethodIGeocodeCallbackOnResults, _err)
 	}

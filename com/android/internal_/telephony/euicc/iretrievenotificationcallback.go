@@ -79,7 +79,7 @@ func (p *RetrieveNotificationCallbackProxy) OnComplete(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRetrieveNotificationCallback, MethodIRetrieveNotificationCallbackOnComplete, TransactionIRetrieveNotificationCallbackOnComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRetrieveNotificationCallback, MethodIRetrieveNotificationCallbackOnComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRetrieveNotificationCallback, MethodIRetrieveNotificationCallbackOnComplete, _err)
 	}

@@ -105,7 +105,7 @@ func (p *MediaBrowserServiceCallbacksProxy) OnConnect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaBrowserServiceCallbacks, MethodIMediaBrowserServiceCallbacksOnConnect, TransactionIMediaBrowserServiceCallbacksOnConnect)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaBrowserServiceCallbacks, MethodIMediaBrowserServiceCallbacksOnConnect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaBrowserServiceCallbacks, MethodIMediaBrowserServiceCallbacksOnConnect, _err)
 	}
@@ -133,7 +133,7 @@ func (p *MediaBrowserServiceCallbacksProxy) OnConnectFailed(
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaBrowserServiceCallbacks)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaBrowserServiceCallbacks, MethodIMediaBrowserServiceCallbacksOnConnectFailed, TransactionIMediaBrowserServiceCallbacksOnConnectFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaBrowserServiceCallbacks, MethodIMediaBrowserServiceCallbacksOnConnectFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaBrowserServiceCallbacks, MethodIMediaBrowserServiceCallbacksOnConnectFailed, _err)
 	}
@@ -203,7 +203,7 @@ func (p *MediaBrowserServiceCallbacksProxy) OnLoadChildren(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaBrowserServiceCallbacks, MethodIMediaBrowserServiceCallbacksOnLoadChildren, TransactionIMediaBrowserServiceCallbacksOnLoadChildren)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaBrowserServiceCallbacks, MethodIMediaBrowserServiceCallbacksOnLoadChildren)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaBrowserServiceCallbacks, MethodIMediaBrowserServiceCallbacksOnLoadChildren, _err)
 	}
@@ -231,7 +231,7 @@ func (p *MediaBrowserServiceCallbacksProxy) OnDisconnect(
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaBrowserServiceCallbacks)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaBrowserServiceCallbacks, MethodIMediaBrowserServiceCallbacksOnDisconnect, TransactionIMediaBrowserServiceCallbacksOnDisconnect)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaBrowserServiceCallbacks, MethodIMediaBrowserServiceCallbacksOnDisconnect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaBrowserServiceCallbacks, MethodIMediaBrowserServiceCallbacksOnDisconnect, _err)
 	}

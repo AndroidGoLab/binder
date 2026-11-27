@@ -83,7 +83,7 @@ func (p *AnnouncementListenerProxy) OnListUpdated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAnnouncementListener, MethodIAnnouncementListenerOnListUpdated, TransactionIAnnouncementListenerOnListUpdated)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIAnnouncementListener, MethodIAnnouncementListenerOnListUpdated, TransactionIAnnouncementListenerOnListUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAnnouncementListener, MethodIAnnouncementListenerOnListUpdated, _err)
 	}

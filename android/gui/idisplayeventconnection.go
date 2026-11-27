@@ -66,8 +66,24 @@ func (p *DisplayEventConnectionProxy) StealReceiveChannel(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayEventConnection)
+	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionStealReceiveChannel)
+	_compiledDescs := []string{
+		"Landroid/gui/BitTube;",
+	}
+	_sent0 := true
+	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	} else {
+		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent0 = false
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 0:
+				_sent0 = true
+			}
+		}
+	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionStealReceiveChannel, TransactionIDisplayEventConnectionStealReceiveChannel)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionStealReceiveChannel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionStealReceiveChannel, _err)
 	}
@@ -91,14 +107,16 @@ func (p *DisplayEventConnectionProxy) StealReceiveChannel(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _err
-		}
-		if _nullInd != 0 {
-			if _err = (*outChannel).UnmarshalParcel(_reply); _err != nil {
+	if _sent0 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _err
+			}
+			if _nullInd != 0 {
+				if _err = (*outChannel).UnmarshalParcel(_reply); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -133,7 +151,7 @@ func (p *DisplayEventConnectionProxy) SetVsyncRate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionSetVsyncRate, TransactionIDisplayEventConnectionSetVsyncRate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionSetVsyncRate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionSetVsyncRate, _err)
 	}
@@ -172,7 +190,7 @@ func (p *DisplayEventConnectionProxy) RequestNextVsync(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayEventConnection)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionRequestNextVsync, TransactionIDisplayEventConnectionRequestNextVsync)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionRequestNextVsync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionRequestNextVsync, _err)
 	}
@@ -200,7 +218,7 @@ func (p *DisplayEventConnectionProxy) GetLatestVsyncEventData(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayEventConnection)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionGetLatestVsyncEventData, TransactionIDisplayEventConnectionGetLatestVsyncEventData)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionGetLatestVsyncEventData)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionGetLatestVsyncEventData, _err)
 	}
@@ -249,7 +267,7 @@ func (p *DisplayEventConnectionProxy) GetSchedulingPolicy(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayEventConnection)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionGetSchedulingPolicy, TransactionIDisplayEventConnectionGetSchedulingPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionGetSchedulingPolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionGetSchedulingPolicy, _err)
 	}

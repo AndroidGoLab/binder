@@ -73,7 +73,7 @@ func (p *HdmiHotplugEventListenerProxy) OnReceived(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiHotplugEventListener, MethodIHdmiHotplugEventListenerOnReceived, TransactionIHdmiHotplugEventListenerOnReceived)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiHotplugEventListener, MethodIHdmiHotplugEventListenerOnReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiHotplugEventListener, MethodIHdmiHotplugEventListenerOnReceived, _err)
 	}

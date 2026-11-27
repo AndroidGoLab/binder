@@ -88,7 +88,7 @@ func (p *SatelliteListenerProxy) OnSatelliteProvisionStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatelliteListener, MethodISatelliteListenerOnSatelliteProvisionStateChanged, TransactionISatelliteListenerOnSatelliteProvisionStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatelliteListener, MethodISatelliteListenerOnSatelliteProvisionStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatelliteListener, MethodISatelliteListenerOnSatelliteProvisionStateChanged, _err)
 	}
@@ -143,7 +143,7 @@ func (p *SatelliteListenerProxy) OnSatelliteDatagramReceived(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatelliteListener, MethodISatelliteListenerOnSatelliteDatagramReceived, TransactionISatelliteListenerOnSatelliteDatagramReceived)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatelliteListener, MethodISatelliteListenerOnSatelliteDatagramReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatelliteListener, MethodISatelliteListenerOnSatelliteDatagramReceived, _err)
 	}
@@ -171,7 +171,7 @@ func (p *SatelliteListenerProxy) OnPendingDatagrams(
 	}()
 	_data.WriteInterfaceToken(DescriptorISatelliteListener)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatelliteListener, MethodISatelliteListenerOnPendingDatagrams, TransactionISatelliteListenerOnPendingDatagrams)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatelliteListener, MethodISatelliteListenerOnPendingDatagrams)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatelliteListener, MethodISatelliteListenerOnPendingDatagrams, _err)
 	}
@@ -221,7 +221,7 @@ func (p *SatelliteListenerProxy) OnSatellitePositionChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatelliteListener, MethodISatelliteListenerOnSatellitePositionChanged, TransactionISatelliteListenerOnSatellitePositionChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatelliteListener, MethodISatelliteListenerOnSatellitePositionChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatelliteListener, MethodISatelliteListenerOnSatellitePositionChanged, _err)
 	}
@@ -265,7 +265,7 @@ func (p *SatelliteListenerProxy) OnSatelliteModemStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatelliteListener, MethodISatelliteListenerOnSatelliteModemStateChanged, TransactionISatelliteListenerOnSatelliteModemStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatelliteListener, MethodISatelliteListenerOnSatelliteModemStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatelliteListener, MethodISatelliteListenerOnSatelliteModemStateChanged, _err)
 	}
@@ -315,7 +315,7 @@ func (p *SatelliteListenerProxy) OnNtnSignalStrengthChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatelliteListener, MethodISatelliteListenerOnNtnSignalStrengthChanged, TransactionISatelliteListenerOnNtnSignalStrengthChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatelliteListener, MethodISatelliteListenerOnNtnSignalStrengthChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatelliteListener, MethodISatelliteListenerOnNtnSignalStrengthChanged, _err)
 	}
@@ -365,7 +365,7 @@ func (p *SatelliteListenerProxy) OnSatelliteCapabilitiesChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatelliteListener, MethodISatelliteListenerOnSatelliteCapabilitiesChanged, TransactionISatelliteListenerOnSatelliteCapabilitiesChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatelliteListener, MethodISatelliteListenerOnSatelliteCapabilitiesChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatelliteListener, MethodISatelliteListenerOnSatelliteCapabilitiesChanged, _err)
 	}
@@ -409,7 +409,7 @@ func (p *SatelliteListenerProxy) OnSatelliteSupportedStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatelliteListener, MethodISatelliteListenerOnSatelliteSupportedStateChanged, TransactionISatelliteListenerOnSatelliteSupportedStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatelliteListener, MethodISatelliteListenerOnSatelliteSupportedStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatelliteListener, MethodISatelliteListenerOnSatelliteSupportedStateChanged, _err)
 	}

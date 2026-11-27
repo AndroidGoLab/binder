@@ -177,7 +177,7 @@ func (p *CameraServiceProxy) GetNumberOfCameras(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraService, MethodICameraServiceGetNumberOfCameras, TransactionICameraServiceGetNumberOfCameras)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraService, MethodICameraServiceGetNumberOfCameras)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraService, MethodICameraServiceGetNumberOfCameras, _err)
 	}
@@ -242,7 +242,7 @@ func (p *CameraServiceProxy) GetCameraInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraService, MethodICameraServiceGetCameraInfo, TransactionICameraServiceGetCameraInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraService, MethodICameraServiceGetCameraInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraService, MethodICameraServiceGetCameraInfo, _err)
 	}
@@ -350,7 +350,7 @@ func (p *CameraServiceProxy) Connect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraService, MethodICameraServiceConnect, TransactionICameraServiceConnect)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraService, MethodICameraServiceConnect)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraService, MethodICameraServiceConnect, _err)
 	}
@@ -461,7 +461,7 @@ func (p *CameraServiceProxy) ConnectDevice(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraService, MethodICameraServiceConnectDevice, TransactionICameraServiceConnectDevice)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraService, MethodICameraServiceConnectDevice)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraService, MethodICameraServiceConnectDevice, _err)
 	}
@@ -537,7 +537,7 @@ func (p *CameraServiceProxy) AddListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraService, MethodICameraServiceAddListener, TransactionICameraServiceAddListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraService, MethodICameraServiceAddListener)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraService, MethodICameraServiceAddListener, _err)
 	}
@@ -604,7 +604,7 @@ func (p *CameraServiceProxy) GetConcurrentCameraIds(
 	}()
 	_data.WriteInterfaceToken(DescriptorICameraService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraService, MethodICameraServiceGetConcurrentCameraIds, TransactionICameraServiceGetConcurrentCameraIds)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraService, MethodICameraServiceGetConcurrentCameraIds)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraService, MethodICameraServiceGetConcurrentCameraIds, _err)
 	}
@@ -673,7 +673,9 @@ func (p *CameraServiceProxy) IsConcurrentSessionConfigurationSupported(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if sessions == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(sessions)))
 			for _, _item := range sessions {
 				_data.WriteInt32(1)
@@ -688,7 +690,9 @@ func (p *CameraServiceProxy) IsConcurrentSessionConfigurationSupported(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if sessions == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(sessions)))
 					for _, _item := range sessions {
 						_data.WriteInt32(1)
@@ -703,7 +707,7 @@ func (p *CameraServiceProxy) IsConcurrentSessionConfigurationSupported(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraService, MethodICameraServiceIsConcurrentSessionConfigurationSupported, TransactionICameraServiceIsConcurrentSessionConfigurationSupported)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraService, MethodICameraServiceIsConcurrentSessionConfigurationSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraService, MethodICameraServiceIsConcurrentSessionConfigurationSupported, _err)
 	}
@@ -769,7 +773,7 @@ func (p *CameraServiceProxy) RemapCameraIds(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraService, MethodICameraServiceRemapCameraIds, TransactionICameraServiceRemapCameraIds)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraService, MethodICameraServiceRemapCameraIds)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraService, MethodICameraServiceRemapCameraIds, _err)
 	}
@@ -835,7 +839,7 @@ func (p *CameraServiceProxy) InjectSessionParams(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraService, MethodICameraServiceInjectSessionParams, TransactionICameraServiceInjectSessionParams)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraService, MethodICameraServiceInjectSessionParams)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraService, MethodICameraServiceInjectSessionParams, _err)
 	}
@@ -898,7 +902,7 @@ func (p *CameraServiceProxy) RemoveListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraService, MethodICameraServiceRemoveListener, TransactionICameraServiceRemoveListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraService, MethodICameraServiceRemoveListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraService, MethodICameraServiceRemoveListener, _err)
 	}
@@ -968,7 +972,7 @@ func (p *CameraServiceProxy) GetCameraCharacteristics(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraService, MethodICameraServiceGetCameraCharacteristics, TransactionICameraServiceGetCameraCharacteristics)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraService, MethodICameraServiceGetCameraCharacteristics)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraService, MethodICameraServiceGetCameraCharacteristics, _err)
 	}
@@ -1017,7 +1021,7 @@ func (p *CameraServiceProxy) GetCameraVendorTagDescriptor(
 	}()
 	_data.WriteInterfaceToken(DescriptorICameraService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraService, MethodICameraServiceGetCameraVendorTagDescriptor, TransactionICameraServiceGetCameraVendorTagDescriptor)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraService, MethodICameraServiceGetCameraVendorTagDescriptor)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraService, MethodICameraServiceGetCameraVendorTagDescriptor, _err)
 	}
@@ -1066,7 +1070,7 @@ func (p *CameraServiceProxy) GetCameraVendorTagCache(
 	}()
 	_data.WriteInterfaceToken(DescriptorICameraService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraService, MethodICameraServiceGetCameraVendorTagCache, TransactionICameraServiceGetCameraVendorTagCache)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraService, MethodICameraServiceGetCameraVendorTagCache)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraService, MethodICameraServiceGetCameraVendorTagCache, _err)
 	}
@@ -1131,7 +1135,7 @@ func (p *CameraServiceProxy) GetLegacyParameters(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraService, MethodICameraServiceGetLegacyParameters, TransactionICameraServiceGetLegacyParameters)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraService, MethodICameraServiceGetLegacyParameters)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraService, MethodICameraServiceGetLegacyParameters, _err)
 	}
@@ -1196,7 +1200,7 @@ func (p *CameraServiceProxy) SupportsCameraApi(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraService, MethodICameraServiceSupportsCameraApi, TransactionICameraServiceSupportsCameraApi)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraService, MethodICameraServiceSupportsCameraApi)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraService, MethodICameraServiceSupportsCameraApi, _err)
 	}
@@ -1256,7 +1260,7 @@ func (p *CameraServiceProxy) IsHiddenPhysicalCamera(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraService, MethodICameraServiceIsHiddenPhysicalCamera, TransactionICameraServiceIsHiddenPhysicalCamera)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraService, MethodICameraServiceIsHiddenPhysicalCamera)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraService, MethodICameraServiceIsHiddenPhysicalCamera, _err)
 	}
@@ -1339,7 +1343,7 @@ func (p *CameraServiceProxy) InjectCamera(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraService, MethodICameraServiceInjectCamera, TransactionICameraServiceInjectCamera)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraService, MethodICameraServiceInjectCamera)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraService, MethodICameraServiceInjectCamera, _err)
 	}
@@ -1425,7 +1429,7 @@ func (p *CameraServiceProxy) SetTorchMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraService, MethodICameraServiceSetTorchMode, TransactionICameraServiceSetTorchMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraService, MethodICameraServiceSetTorchMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraService, MethodICameraServiceSetTorchMode, _err)
 	}
@@ -1503,7 +1507,7 @@ func (p *CameraServiceProxy) TurnOnTorchWithStrengthLevel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraService, MethodICameraServiceTurnOnTorchWithStrengthLevel, TransactionICameraServiceTurnOnTorchWithStrengthLevel)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraService, MethodICameraServiceTurnOnTorchWithStrengthLevel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraService, MethodICameraServiceTurnOnTorchWithStrengthLevel, _err)
 	}
@@ -1563,7 +1567,7 @@ func (p *CameraServiceProxy) GetTorchStrengthLevel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraService, MethodICameraServiceGetTorchStrengthLevel, TransactionICameraServiceGetTorchStrengthLevel)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraService, MethodICameraServiceGetTorchStrengthLevel)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraService, MethodICameraServiceGetTorchStrengthLevel, _err)
 	}
@@ -1615,7 +1619,9 @@ func (p *CameraServiceProxy) NotifySystemEvent(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(eventId)
-		{
+		if args == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(args)))
 			for _, _item := range args {
 				_data.WriteInt32(_item)
@@ -1628,7 +1634,9 @@ func (p *CameraServiceProxy) NotifySystemEvent(
 			case 0:
 				_data.WriteInt32(eventId)
 			case 1:
-				{
+				if args == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(args)))
 					for _, _item := range args {
 						_data.WriteInt32(_item)
@@ -1638,7 +1646,7 @@ func (p *CameraServiceProxy) NotifySystemEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraService, MethodICameraServiceNotifySystemEvent, TransactionICameraServiceNotifySystemEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraService, MethodICameraServiceNotifySystemEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraService, MethodICameraServiceNotifySystemEvent, _err)
 	}
@@ -1666,7 +1674,7 @@ func (p *CameraServiceProxy) NotifyDisplayConfigurationChange(
 	}()
 	_data.WriteInterfaceToken(DescriptorICameraService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraService, MethodICameraServiceNotifyDisplayConfigurationChange, TransactionICameraServiceNotifyDisplayConfigurationChange)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraService, MethodICameraServiceNotifyDisplayConfigurationChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraService, MethodICameraServiceNotifyDisplayConfigurationChange, _err)
 	}
@@ -1710,7 +1718,7 @@ func (p *CameraServiceProxy) NotifyDeviceStateChange(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraService, MethodICameraServiceNotifyDeviceStateChange, TransactionICameraServiceNotifyDeviceStateChange)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraService, MethodICameraServiceNotifyDeviceStateChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraService, MethodICameraServiceNotifyDeviceStateChange, _err)
 	}
@@ -1760,7 +1768,7 @@ func (p *CameraServiceProxy) ReportExtensionSessionStats(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraService, MethodICameraServiceReportExtensionSessionStats, TransactionICameraServiceReportExtensionSessionStats)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraService, MethodICameraServiceReportExtensionSessionStats)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraService, MethodICameraServiceReportExtensionSessionStats, _err)
 	}
@@ -1825,7 +1833,7 @@ func (p *CameraServiceProxy) CreateDefaultRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraService, MethodICameraServiceCreateDefaultRequest, TransactionICameraServiceCreateDefaultRequest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraService, MethodICameraServiceCreateDefaultRequest)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraService, MethodICameraServiceCreateDefaultRequest, _err)
 	}
@@ -1901,7 +1909,7 @@ func (p *CameraServiceProxy) IsSessionConfigurationWithParametersSupported(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraService, MethodICameraServiceIsSessionConfigurationWithParametersSupported, TransactionICameraServiceIsSessionConfigurationWithParametersSupported)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraService, MethodICameraServiceIsSessionConfigurationWithParametersSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraService, MethodICameraServiceIsSessionConfigurationWithParametersSupported, _err)
 	}
@@ -1982,7 +1990,7 @@ func (p *CameraServiceProxy) GetSessionCharacteristics(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraService, MethodICameraServiceGetSessionCharacteristics, TransactionICameraServiceGetSessionCharacteristics)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraService, MethodICameraServiceGetSessionCharacteristics)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraService, MethodICameraServiceGetSessionCharacteristics, _err)
 	}

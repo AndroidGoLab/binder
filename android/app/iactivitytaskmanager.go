@@ -436,7 +436,7 @@ func (p *ActivityTaskManagerProxy) StartActivity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivity, TransactionIActivityTaskManagerStartActivity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivity)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivity, _err)
 	}
@@ -511,7 +511,9 @@ func (p *ActivityTaskManagerProxy) StartActivities(
 		}
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(_identity.AttributionTag)
-		{
+		if intents == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(intents)))
 			for _, _item := range intents {
 				_data.WriteInt32(1)
@@ -520,7 +522,9 @@ func (p *ActivityTaskManagerProxy) StartActivities(
 				}
 			}
 		}
-		{
+		if resolvedTypes == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(resolvedTypes)))
 			for _, _item := range resolvedTypes {
 				_data.WriteString16(_item)
@@ -547,7 +551,9 @@ func (p *ActivityTaskManagerProxy) StartActivities(
 			case 2:
 				_data.WriteString16(_identity.AttributionTag)
 			case 3:
-				{
+				if intents == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(intents)))
 					for _, _item := range intents {
 						_data.WriteInt32(1)
@@ -557,7 +563,9 @@ func (p *ActivityTaskManagerProxy) StartActivities(
 					}
 				}
 			case 4:
-				{
+				if resolvedTypes == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(resolvedTypes)))
 					for _, _item := range resolvedTypes {
 						_data.WriteString16(_item)
@@ -578,7 +586,7 @@ func (p *ActivityTaskManagerProxy) StartActivities(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivities, TransactionIActivityTaskManagerStartActivities)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivities)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivities, _err)
 	}
@@ -726,7 +734,7 @@ func (p *ActivityTaskManagerProxy) StartActivityAsUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivityAsUser, TransactionIActivityTaskManagerStartActivityAsUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivityAsUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivityAsUser, _err)
 	}
@@ -821,7 +829,7 @@ func (p *ActivityTaskManagerProxy) StartNextMatchingActivity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartNextMatchingActivity, TransactionIActivityTaskManagerStartNextMatchingActivity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartNextMatchingActivity)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartNextMatchingActivity, _err)
 	}
@@ -968,7 +976,7 @@ func (p *ActivityTaskManagerProxy) StartActivityIntentSender(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivityIntentSender, TransactionIActivityTaskManagerStartActivityIntentSender)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivityIntentSender)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivityIntentSender, _err)
 	}
@@ -1116,7 +1124,7 @@ func (p *ActivityTaskManagerProxy) StartActivityAndWait(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivityAndWait, TransactionIActivityTaskManagerStartActivityAndWait)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivityAndWait)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivityAndWait, _err)
 	}
@@ -1269,7 +1277,7 @@ func (p *ActivityTaskManagerProxy) StartActivityWithConfig(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivityWithConfig, TransactionIActivityTaskManagerStartActivityWithConfig)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivityWithConfig)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivityWithConfig, _err)
 	}
@@ -1415,7 +1423,7 @@ func (p *ActivityTaskManagerProxy) StartVoiceActivity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartVoiceActivity, TransactionIActivityTaskManagerStartVoiceActivity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartVoiceActivity)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartVoiceActivity, _err)
 	}
@@ -1488,7 +1496,7 @@ func (p *ActivityTaskManagerProxy) GetVoiceInteractorPackageName(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetVoiceInteractorPackageName, TransactionIActivityTaskManagerGetVoiceInteractorPackageName)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetVoiceInteractorPackageName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetVoiceInteractorPackageName, _err)
 	}
@@ -1600,7 +1608,7 @@ func (p *ActivityTaskManagerProxy) StartAssistantActivity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartAssistantActivity, TransactionIActivityTaskManagerStartAssistantActivity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartAssistantActivity)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartAssistantActivity, _err)
 	}
@@ -1710,7 +1718,7 @@ func (p *ActivityTaskManagerProxy) StartActivityFromGameSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivityFromGameSession, TransactionIActivityTaskManagerStartActivityFromGameSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivityFromGameSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivityFromGameSession, _err)
 	}
@@ -1799,7 +1807,7 @@ func (p *ActivityTaskManagerProxy) StartRecentsActivity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartRecentsActivity, TransactionIActivityTaskManagerStartRecentsActivity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartRecentsActivity)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartRecentsActivity, _err)
 	}
@@ -1874,7 +1882,7 @@ func (p *ActivityTaskManagerProxy) StartActivityFromRecents(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivityFromRecents, TransactionIActivityTaskManagerStartActivityFromRecents)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivityFromRecents)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivityFromRecents, _err)
 	}
@@ -2023,7 +2031,7 @@ func (p *ActivityTaskManagerProxy) StartActivityAsCaller(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivityAsCaller, TransactionIActivityTaskManagerStartActivityAsCaller)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivityAsCaller)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartActivityAsCaller, _err)
 	}
@@ -2113,7 +2121,7 @@ func (p *ActivityTaskManagerProxy) IsActivityStartAllowedOnDisplay(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerIsActivityStartAllowedOnDisplay, TransactionIActivityTaskManagerIsActivityStartAllowedOnDisplay)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerIsActivityStartAllowedOnDisplay)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerIsActivityStartAllowedOnDisplay, _err)
 	}
@@ -2162,7 +2170,7 @@ func (p *ActivityTaskManagerProxy) UnhandledBack(
 	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerUnhandledBack, TransactionIActivityTaskManagerUnhandledBack)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerUnhandledBack)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerUnhandledBack, _err)
 	}
@@ -2205,7 +2213,7 @@ func (p *ActivityTaskManagerProxy) GetActivityClientController(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetActivityClientController, TransactionIActivityTaskManagerGetActivityClientController)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetActivityClientController)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetActivityClientController, _err)
 	}
@@ -2257,7 +2265,7 @@ func (p *ActivityTaskManagerProxy) GetFrontActivityScreenCompatMode(
 	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetFrontActivityScreenCompatMode, TransactionIActivityTaskManagerGetFrontActivityScreenCompatMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetFrontActivityScreenCompatMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetFrontActivityScreenCompatMode, _err)
 	}
@@ -2317,7 +2325,7 @@ func (p *ActivityTaskManagerProxy) SetFrontActivityScreenCompatMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetFrontActivityScreenCompatMode, TransactionIActivityTaskManagerSetFrontActivityScreenCompatMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetFrontActivityScreenCompatMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetFrontActivityScreenCompatMode, _err)
 	}
@@ -2372,7 +2380,7 @@ func (p *ActivityTaskManagerProxy) SetFocusedTask(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetFocusedTask, TransactionIActivityTaskManagerSetFocusedTask)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetFocusedTask)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetFocusedTask, _err)
 	}
@@ -2427,7 +2435,7 @@ func (p *ActivityTaskManagerProxy) RemoveTask(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRemoveTask, TransactionIActivityTaskManagerRemoveTask)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRemoveTask)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerRemoveTask, _err)
 	}
@@ -2471,7 +2479,7 @@ func (p *ActivityTaskManagerProxy) RemoveAllVisibleRecentTasks(
 	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRemoveAllVisibleRecentTasks, TransactionIActivityTaskManagerRemoveAllVisibleRecentTasks)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRemoveAllVisibleRecentTasks)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerRemoveAllVisibleRecentTasks, _err)
 	}
@@ -2541,7 +2549,7 @@ func (p *ActivityTaskManagerProxy) GetTasks(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetTasks, TransactionIActivityTaskManagerGetTasks)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetTasks)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetTasks, _err)
 	}
@@ -2653,7 +2661,7 @@ func (p *ActivityTaskManagerProxy) MoveTaskToFront(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerMoveTaskToFront, TransactionIActivityTaskManagerMoveTaskToFront)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerMoveTaskToFront)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerMoveTaskToFront, _err)
 	}
@@ -2723,7 +2731,7 @@ func (p *ActivityTaskManagerProxy) GetRecentTasks(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetRecentTasks, TransactionIActivityTaskManagerGetRecentTasks)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetRecentTasks)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetRecentTasks, _err)
 	}
@@ -2772,7 +2780,7 @@ func (p *ActivityTaskManagerProxy) IsTopActivityImmersive(
 	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerIsTopActivityImmersive, TransactionIActivityTaskManagerIsTopActivityImmersive)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerIsTopActivityImmersive)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerIsTopActivityImmersive, _err)
 	}
@@ -2832,7 +2840,7 @@ func (p *ActivityTaskManagerProxy) GetTaskDescription(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetTaskDescription, TransactionIActivityTaskManagerGetTaskDescription)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetTaskDescription)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetTaskDescription, _err)
 	}
@@ -2949,7 +2957,7 @@ func (p *ActivityTaskManagerProxy) ReportAssistContextExtras(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerReportAssistContextExtras, TransactionIActivityTaskManagerReportAssistContextExtras)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerReportAssistContextExtras)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerReportAssistContextExtras, _err)
 	}
@@ -3009,7 +3017,7 @@ func (p *ActivityTaskManagerProxy) SetFocusedRootTask(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetFocusedRootTask, TransactionIActivityTaskManagerSetFocusedRootTask)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetFocusedRootTask)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetFocusedRootTask, _err)
 	}
@@ -3048,7 +3056,7 @@ func (p *ActivityTaskManagerProxy) GetFocusedRootTaskInfo(
 	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetFocusedRootTaskInfo, TransactionIActivityTaskManagerGetFocusedRootTaskInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetFocusedRootTaskInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetFocusedRootTaskInfo, _err)
 	}
@@ -3113,7 +3121,7 @@ func (p *ActivityTaskManagerProxy) GetTaskBounds(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetTaskBounds, TransactionIActivityTaskManagerGetTaskBounds)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetTaskBounds)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetTaskBounds, _err)
 	}
@@ -3178,7 +3186,7 @@ func (p *ActivityTaskManagerProxy) FocusTopTask(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerFocusTopTask, TransactionIActivityTaskManagerFocusTopTask)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerFocusTopTask)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerFocusTopTask, _err)
 	}
@@ -3233,7 +3241,7 @@ func (p *ActivityTaskManagerProxy) CancelRecentsAnimation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerCancelRecentsAnimation, TransactionIActivityTaskManagerCancelRecentsAnimation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerCancelRecentsAnimation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerCancelRecentsAnimation, _err)
 	}
@@ -3280,7 +3288,9 @@ func (p *ActivityTaskManagerProxy) UpdateLockTaskPackages(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
-		{
+		if packages == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(packages)))
 			for _, _item := range packages {
 				_data.WriteString16(_item)
@@ -3293,7 +3303,9 @@ func (p *ActivityTaskManagerProxy) UpdateLockTaskPackages(
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			case 1:
-				{
+				if packages == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(packages)))
 					for _, _item := range packages {
 						_data.WriteString16(_item)
@@ -3303,7 +3315,7 @@ func (p *ActivityTaskManagerProxy) UpdateLockTaskPackages(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerUpdateLockTaskPackages, TransactionIActivityTaskManagerUpdateLockTaskPackages)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerUpdateLockTaskPackages)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerUpdateLockTaskPackages, _err)
 	}
@@ -3342,7 +3354,7 @@ func (p *ActivityTaskManagerProxy) IsInLockTaskMode(
 	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerIsInLockTaskMode, TransactionIActivityTaskManagerIsInLockTaskMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerIsInLockTaskMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerIsInLockTaskMode, _err)
 	}
@@ -3386,7 +3398,7 @@ func (p *ActivityTaskManagerProxy) GetLockTaskModeState(
 	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetLockTaskModeState, TransactionIActivityTaskManagerGetLockTaskModeState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetLockTaskModeState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetLockTaskModeState, _err)
 	}
@@ -3450,7 +3462,7 @@ func (p *ActivityTaskManagerProxy) GetAppTasks(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetAppTasks, TransactionIActivityTaskManagerGetAppTasks)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetAppTasks)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetAppTasks, _err)
 	}
@@ -3529,7 +3541,7 @@ func (p *ActivityTaskManagerProxy) StartSystemLockTaskMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartSystemLockTaskMode, TransactionIActivityTaskManagerStartSystemLockTaskMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartSystemLockTaskMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartSystemLockTaskMode, _err)
 	}
@@ -3568,7 +3580,7 @@ func (p *ActivityTaskManagerProxy) StopSystemLockTaskMode(
 	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStopSystemLockTaskMode, TransactionIActivityTaskManagerStopSystemLockTaskMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStopSystemLockTaskMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerStopSystemLockTaskMode, _err)
 	}
@@ -3631,7 +3643,7 @@ func (p *ActivityTaskManagerProxy) FinishVoiceTask(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerFinishVoiceTask, TransactionIActivityTaskManagerFinishVoiceTask)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerFinishVoiceTask)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerFinishVoiceTask, _err)
 	}
@@ -3732,7 +3744,7 @@ func (p *ActivityTaskManagerProxy) AddAppTask(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerAddAppTask, TransactionIActivityTaskManagerAddAppTask)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerAddAppTask)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerAddAppTask, _err)
 	}
@@ -3781,7 +3793,7 @@ func (p *ActivityTaskManagerProxy) GetAppTaskThumbnailSize(
 	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetAppTaskThumbnailSize, TransactionIActivityTaskManagerGetAppTaskThumbnailSize)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetAppTaskThumbnailSize)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetAppTaskThumbnailSize, _err)
 	}
@@ -3854,7 +3866,7 @@ func (p *ActivityTaskManagerProxy) ReleaseSomeActivities(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerReleaseSomeActivities, TransactionIActivityTaskManagerReleaseSomeActivities)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerReleaseSomeActivities)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerReleaseSomeActivities, _err)
 	}
@@ -3903,7 +3915,7 @@ func (p *ActivityTaskManagerProxy) GetTaskDescriptionIcon(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetTaskDescriptionIcon, TransactionIActivityTaskManagerGetTaskDescriptionIcon)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetTaskDescriptionIcon)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetTaskDescriptionIcon, _err)
 	}
@@ -3976,7 +3988,7 @@ func (p *ActivityTaskManagerProxy) RegisterTaskStackListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRegisterTaskStackListener, TransactionIActivityTaskManagerRegisterTaskStackListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRegisterTaskStackListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerRegisterTaskStackListener, _err)
 	}
@@ -4044,7 +4056,7 @@ func (p *ActivityTaskManagerProxy) UnregisterTaskStackListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerUnregisterTaskStackListener, TransactionIActivityTaskManagerUnregisterTaskStackListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerUnregisterTaskStackListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerUnregisterTaskStackListener, _err)
 	}
@@ -4109,7 +4121,7 @@ func (p *ActivityTaskManagerProxy) SetTaskResizeable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetTaskResizeable, TransactionIActivityTaskManagerSetTaskResizeable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetTaskResizeable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetTaskResizeable, _err)
 	}
@@ -4180,7 +4192,7 @@ func (p *ActivityTaskManagerProxy) ResizeTask(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerResizeTask, TransactionIActivityTaskManagerResizeTask)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerResizeTask)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerResizeTask, _err)
 	}
@@ -4240,7 +4252,7 @@ func (p *ActivityTaskManagerProxy) MoveRootTaskToDisplay(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerMoveRootTaskToDisplay, TransactionIActivityTaskManagerMoveRootTaskToDisplay)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerMoveRootTaskToDisplay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerMoveRootTaskToDisplay, _err)
 	}
@@ -4305,7 +4317,7 @@ func (p *ActivityTaskManagerProxy) MoveTaskToRootTask(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerMoveTaskToRootTask, TransactionIActivityTaskManagerMoveTaskToRootTask)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerMoveTaskToRootTask)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerMoveTaskToRootTask, _err)
 	}
@@ -4349,7 +4361,9 @@ func (p *ActivityTaskManagerProxy) RemoveRootTasksInWindowingModes(
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if windowingModes == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(windowingModes)))
 			for _, _item := range windowingModes {
 				_data.WriteInt32(_item)
@@ -4360,7 +4374,9 @@ func (p *ActivityTaskManagerProxy) RemoveRootTasksInWindowingModes(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if windowingModes == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(windowingModes)))
 					for _, _item := range windowingModes {
 						_data.WriteInt32(_item)
@@ -4370,7 +4386,7 @@ func (p *ActivityTaskManagerProxy) RemoveRootTasksInWindowingModes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRemoveRootTasksInWindowingModes, TransactionIActivityTaskManagerRemoveRootTasksInWindowingModes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRemoveRootTasksInWindowingModes)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerRemoveRootTasksInWindowingModes, _err)
 	}
@@ -4414,7 +4430,9 @@ func (p *ActivityTaskManagerProxy) RemoveRootTasksWithActivityTypes(
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if activityTypes == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(activityTypes)))
 			for _, _item := range activityTypes {
 				_data.WriteInt32(_item)
@@ -4425,7 +4443,9 @@ func (p *ActivityTaskManagerProxy) RemoveRootTasksWithActivityTypes(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if activityTypes == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(activityTypes)))
 					for _, _item := range activityTypes {
 						_data.WriteInt32(_item)
@@ -4435,7 +4455,7 @@ func (p *ActivityTaskManagerProxy) RemoveRootTasksWithActivityTypes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRemoveRootTasksWithActivityTypes, TransactionIActivityTaskManagerRemoveRootTasksWithActivityTypes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRemoveRootTasksWithActivityTypes)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerRemoveRootTasksWithActivityTypes, _err)
 	}
@@ -4474,7 +4494,7 @@ func (p *ActivityTaskManagerProxy) GetAllRootTaskInfos(
 	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetAllRootTaskInfos, TransactionIActivityTaskManagerGetAllRootTaskInfos)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetAllRootTaskInfos)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetAllRootTaskInfos, _err)
 	}
@@ -4557,7 +4577,7 @@ func (p *ActivityTaskManagerProxy) GetRootTaskInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetRootTaskInfo, TransactionIActivityTaskManagerGetRootTaskInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetRootTaskInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetRootTaskInfo, _err)
 	}
@@ -4622,7 +4642,7 @@ func (p *ActivityTaskManagerProxy) GetAllRootTaskInfosOnDisplay(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetAllRootTaskInfosOnDisplay, TransactionIActivityTaskManagerGetAllRootTaskInfosOnDisplay)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetAllRootTaskInfosOnDisplay)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetAllRootTaskInfosOnDisplay, _err)
 	}
@@ -4710,7 +4730,7 @@ func (p *ActivityTaskManagerProxy) GetRootTaskInfoOnDisplay(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetRootTaskInfoOnDisplay, TransactionIActivityTaskManagerGetRootTaskInfoOnDisplay)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetRootTaskInfoOnDisplay)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetRootTaskInfoOnDisplay, _err)
 	}
@@ -4780,7 +4800,7 @@ func (p *ActivityTaskManagerProxy) SetLockScreenShown(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetLockScreenShown, TransactionIActivityTaskManagerSetLockScreenShown)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetLockScreenShown)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetLockScreenShown, _err)
 	}
@@ -4839,7 +4859,7 @@ func (p *ActivityTaskManagerProxy) GetAssistContextExtras(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetAssistContextExtras, TransactionIActivityTaskManagerGetAssistContextExtras)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetAssistContextExtras)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetAssistContextExtras, _err)
 	}
@@ -4952,7 +4972,7 @@ func (p *ActivityTaskManagerProxy) RequestAssistContextExtras(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRequestAssistContextExtras, TransactionIActivityTaskManagerRequestAssistContextExtras)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRequestAssistContextExtras)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerRequestAssistContextExtras, _err)
 	}
@@ -5050,7 +5070,7 @@ func (p *ActivityTaskManagerProxy) RequestAutofillData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRequestAutofillData, TransactionIActivityTaskManagerRequestAutofillData)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRequestAutofillData)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerRequestAutofillData, _err)
 	}
@@ -5099,7 +5119,7 @@ func (p *ActivityTaskManagerProxy) IsAssistDataAllowed(
 	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerIsAssistDataAllowed, TransactionIActivityTaskManagerIsAssistDataAllowed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerIsAssistDataAllowed)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerIsAssistDataAllowed, _err)
 	}
@@ -5182,7 +5202,7 @@ func (p *ActivityTaskManagerProxy) RequestAssistDataForTask(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRequestAssistDataForTask, TransactionIActivityTaskManagerRequestAssistDataForTask)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRequestAssistDataForTask)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerRequestAssistDataForTask, _err)
 	}
@@ -5247,7 +5267,7 @@ func (p *ActivityTaskManagerProxy) KeyguardGoingAway(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerKeyguardGoingAway, TransactionIActivityTaskManagerKeyguardGoingAway)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerKeyguardGoingAway)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerKeyguardGoingAway, _err)
 	}
@@ -5302,7 +5322,7 @@ func (p *ActivityTaskManagerProxy) SuppressResizeConfigChanges(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSuppressResizeConfigChanges, TransactionIActivityTaskManagerSuppressResizeConfigChanges)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSuppressResizeConfigChanges)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerSuppressResizeConfigChanges, _err)
 	}
@@ -5345,7 +5365,7 @@ func (p *ActivityTaskManagerProxy) GetWindowOrganizerController(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetWindowOrganizerController, TransactionIActivityTaskManagerGetWindowOrganizerController)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetWindowOrganizerController)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetWindowOrganizerController, _err)
 	}
@@ -5397,7 +5417,7 @@ func (p *ActivityTaskManagerProxy) SupportsLocalVoiceInteraction(
 	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSupportsLocalVoiceInteraction, TransactionIActivityTaskManagerSupportsLocalVoiceInteraction)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSupportsLocalVoiceInteraction)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerSupportsLocalVoiceInteraction, _err)
 	}
@@ -5441,7 +5461,7 @@ func (p *ActivityTaskManagerProxy) GetDeviceConfigurationInfo(
 	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetDeviceConfigurationInfo, TransactionIActivityTaskManagerGetDeviceConfigurationInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetDeviceConfigurationInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetDeviceConfigurationInfo, _err)
 	}
@@ -5506,7 +5526,7 @@ func (p *ActivityTaskManagerProxy) CancelTaskWindowTransition(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerCancelTaskWindowTransition, TransactionIActivityTaskManagerCancelTaskWindowTransition)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerCancelTaskWindowTransition)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerCancelTaskWindowTransition, _err)
 	}
@@ -5566,7 +5586,7 @@ func (p *ActivityTaskManagerProxy) GetTaskSnapshot(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetTaskSnapshot, TransactionIActivityTaskManagerGetTaskSnapshot)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetTaskSnapshot)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetTaskSnapshot, _err)
 	}
@@ -5636,7 +5656,7 @@ func (p *ActivityTaskManagerProxy) TakeTaskSnapshot(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerTakeTaskSnapshot, TransactionIActivityTaskManagerTakeTaskSnapshot)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerTakeTaskSnapshot)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerTakeTaskSnapshot, _err)
 	}
@@ -5685,7 +5705,7 @@ func (p *ActivityTaskManagerProxy) GetLastResumedActivityUserId(
 	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetLastResumedActivityUserId, TransactionIActivityTaskManagerGetLastResumedActivityUserId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetLastResumedActivityUserId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetLastResumedActivityUserId, _err)
 	}
@@ -5751,7 +5771,7 @@ func (p *ActivityTaskManagerProxy) UpdateConfiguration(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerUpdateConfiguration, TransactionIActivityTaskManagerUpdateConfiguration)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerUpdateConfiguration)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerUpdateConfiguration, _err)
 	}
@@ -5816,7 +5836,7 @@ func (p *ActivityTaskManagerProxy) UpdateLockTaskFeatures(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerUpdateLockTaskFeatures, TransactionIActivityTaskManagerUpdateLockTaskFeatures)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerUpdateLockTaskFeatures)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerUpdateLockTaskFeatures, _err)
 	}
@@ -5895,7 +5915,7 @@ func (p *ActivityTaskManagerProxy) RegisterRemoteAnimationForNextActivityStart(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRegisterRemoteAnimationForNextActivityStart, TransactionIActivityTaskManagerRegisterRemoteAnimationForNextActivityStart)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRegisterRemoteAnimationForNextActivityStart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerRegisterRemoteAnimationForNextActivityStart, _err)
 	}
@@ -5966,7 +5986,7 @@ func (p *ActivityTaskManagerProxy) RegisterRemoteAnimationsForDisplay(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRegisterRemoteAnimationsForDisplay, TransactionIActivityTaskManagerRegisterRemoteAnimationsForDisplay)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRegisterRemoteAnimationsForDisplay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerRegisterRemoteAnimationsForDisplay, _err)
 	}
@@ -6027,7 +6047,7 @@ func (p *ActivityTaskManagerProxy) AlwaysShowUnsupportedCompileSdkWarning(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerAlwaysShowUnsupportedCompileSdkWarning, TransactionIActivityTaskManagerAlwaysShowUnsupportedCompileSdkWarning)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerAlwaysShowUnsupportedCompileSdkWarning)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerAlwaysShowUnsupportedCompileSdkWarning, _err)
 	}
@@ -6082,7 +6102,7 @@ func (p *ActivityTaskManagerProxy) SetVrThread(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetVrThread, TransactionIActivityTaskManagerSetVrThread)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetVrThread)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetVrThread, _err)
 	}
@@ -6137,7 +6157,7 @@ func (p *ActivityTaskManagerProxy) SetPersistentVrThread(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetPersistentVrThread, TransactionIActivityTaskManagerSetPersistentVrThread)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetPersistentVrThread)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetPersistentVrThread, _err)
 	}
@@ -6176,7 +6196,7 @@ func (p *ActivityTaskManagerProxy) StopAppSwitches(
 	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStopAppSwitches, TransactionIActivityTaskManagerStopAppSwitches)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStopAppSwitches)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerStopAppSwitches, _err)
 	}
@@ -6215,7 +6235,7 @@ func (p *ActivityTaskManagerProxy) ResumeAppSwitches(
 	}()
 	_data.WriteInterfaceToken(DescriptorIActivityTaskManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerResumeAppSwitches, TransactionIActivityTaskManagerResumeAppSwitches)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerResumeAppSwitches)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerResumeAppSwitches, _err)
 	}
@@ -6283,7 +6303,7 @@ func (p *ActivityTaskManagerProxy) SetActivityController(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetActivityController, TransactionIActivityTaskManagerSetActivityController)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetActivityController)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetActivityController, _err)
 	}
@@ -6356,7 +6376,7 @@ func (p *ActivityTaskManagerProxy) SetVoiceKeepAwake(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetVoiceKeepAwake, TransactionIActivityTaskManagerSetVoiceKeepAwake)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetVoiceKeepAwake)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetVoiceKeepAwake, _err)
 	}
@@ -6416,7 +6436,7 @@ func (p *ActivityTaskManagerProxy) GetPackageScreenCompatMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetPackageScreenCompatMode, TransactionIActivityTaskManagerGetPackageScreenCompatMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetPackageScreenCompatMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetPackageScreenCompatMode, _err)
 	}
@@ -6481,7 +6501,7 @@ func (p *ActivityTaskManagerProxy) SetPackageScreenCompatMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetPackageScreenCompatMode, TransactionIActivityTaskManagerSetPackageScreenCompatMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetPackageScreenCompatMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetPackageScreenCompatMode, _err)
 	}
@@ -6536,7 +6556,7 @@ func (p *ActivityTaskManagerProxy) GetPackageAskScreenCompat(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetPackageAskScreenCompat, TransactionIActivityTaskManagerGetPackageAskScreenCompat)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetPackageAskScreenCompat)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerGetPackageAskScreenCompat, _err)
 	}
@@ -6601,7 +6621,7 @@ func (p *ActivityTaskManagerProxy) SetPackageAskScreenCompat(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetPackageAskScreenCompat, TransactionIActivityTaskManagerSetPackageAskScreenCompat)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetPackageAskScreenCompat)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetPackageAskScreenCompat, _err)
 	}
@@ -6645,7 +6665,9 @@ func (p *ActivityTaskManagerProxy) ClearLaunchParamsForPackages(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if packageNames == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -6656,7 +6678,9 @@ func (p *ActivityTaskManagerProxy) ClearLaunchParamsForPackages(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if packageNames == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -6666,7 +6690,7 @@ func (p *ActivityTaskManagerProxy) ClearLaunchParamsForPackages(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerClearLaunchParamsForPackages, TransactionIActivityTaskManagerClearLaunchParamsForPackages)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerClearLaunchParamsForPackages)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerClearLaunchParamsForPackages, _err)
 	}
@@ -6740,7 +6764,7 @@ func (p *ActivityTaskManagerProxy) OnSplashScreenViewCopyFinished(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerOnSplashScreenViewCopyFinished, TransactionIActivityTaskManagerOnSplashScreenViewCopyFinished)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerOnSplashScreenViewCopyFinished)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerOnSplashScreenViewCopyFinished, _err)
 	}
@@ -6801,7 +6825,7 @@ func (p *ActivityTaskManagerProxy) OnPictureInPictureUiStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerOnPictureInPictureUiStateChanged, TransactionIActivityTaskManagerOnPictureInPictureUiStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerOnPictureInPictureUiStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerOnPictureInPictureUiStateChanged, _err)
 	}
@@ -6864,7 +6888,7 @@ func (p *ActivityTaskManagerProxy) DetachNavigationBarFromApp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerDetachNavigationBarFromApp, TransactionIActivityTaskManagerDetachNavigationBarFromApp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerDetachNavigationBarFromApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerDetachNavigationBarFromApp, _err)
 	}
@@ -6932,7 +6956,7 @@ func (p *ActivityTaskManagerProxy) SetRunningRemoteTransitionDelegate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetRunningRemoteTransitionDelegate, TransactionIActivityTaskManagerSetRunningRemoteTransitionDelegate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetRunningRemoteTransitionDelegate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerSetRunningRemoteTransitionDelegate, _err)
 	}
@@ -7013,7 +7037,7 @@ func (p *ActivityTaskManagerProxy) StartBackNavigation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartBackNavigation, TransactionIActivityTaskManagerStartBackNavigation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartBackNavigation)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerStartBackNavigation, _err)
 	}
@@ -7100,7 +7124,7 @@ func (p *ActivityTaskManagerProxy) RegisterScreenCaptureObserver(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRegisterScreenCaptureObserver, TransactionIActivityTaskManagerRegisterScreenCaptureObserver)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerRegisterScreenCaptureObserver)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerRegisterScreenCaptureObserver, _err)
 	}
@@ -7177,7 +7201,7 @@ func (p *ActivityTaskManagerProxy) UnregisterScreenCaptureObserver(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityTaskManager, MethodIActivityTaskManagerUnregisterScreenCaptureObserver, TransactionIActivityTaskManagerUnregisterScreenCaptureObserver)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityTaskManager, MethodIActivityTaskManagerUnregisterScreenCaptureObserver)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityTaskManager, MethodIActivityTaskManagerUnregisterScreenCaptureObserver, _err)
 	}

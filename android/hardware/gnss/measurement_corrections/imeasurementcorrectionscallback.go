@@ -73,7 +73,7 @@ func (p *MeasurementCorrectionsCallbackProxy) SetCapabilitiesCb(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMeasurementCorrectionsCallback, MethodIMeasurementCorrectionsCallbackSetCapabilitiesCb, TransactionIMeasurementCorrectionsCallbackSetCapabilitiesCb)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIMeasurementCorrectionsCallback, MethodIMeasurementCorrectionsCallbackSetCapabilitiesCb, TransactionIMeasurementCorrectionsCallbackSetCapabilitiesCb)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMeasurementCorrectionsCallback, MethodIMeasurementCorrectionsCallbackSetCapabilitiesCb, _err)
 	}

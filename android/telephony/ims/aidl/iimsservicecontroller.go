@@ -122,7 +122,7 @@ func (p *ImsServiceControllerProxy) SetListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsServiceController, MethodIImsServiceControllerSetListener, TransactionIImsServiceControllerSetListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsServiceController, MethodIImsServiceControllerSetListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsServiceController, MethodIImsServiceControllerSetListener, _err)
 	}
@@ -191,7 +191,7 @@ func (p *ImsServiceControllerProxy) CreateMmTelFeature(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsServiceController, MethodIImsServiceControllerCreateMmTelFeature, TransactionIImsServiceControllerCreateMmTelFeature)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsServiceController, MethodIImsServiceControllerCreateMmTelFeature)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsServiceController, MethodIImsServiceControllerCreateMmTelFeature, _err)
 	}
@@ -263,7 +263,7 @@ func (p *ImsServiceControllerProxy) CreateEmergencyOnlyMmTelFeature(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsServiceController, MethodIImsServiceControllerCreateEmergencyOnlyMmTelFeature, TransactionIImsServiceControllerCreateEmergencyOnlyMmTelFeature)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsServiceController, MethodIImsServiceControllerCreateEmergencyOnlyMmTelFeature)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsServiceController, MethodIImsServiceControllerCreateEmergencyOnlyMmTelFeature, _err)
 	}
@@ -340,7 +340,7 @@ func (p *ImsServiceControllerProxy) CreateRcsFeature(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsServiceController, MethodIImsServiceControllerCreateRcsFeature, TransactionIImsServiceControllerCreateRcsFeature)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsServiceController, MethodIImsServiceControllerCreateRcsFeature)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsServiceController, MethodIImsServiceControllerCreateRcsFeature, _err)
 	}
@@ -392,7 +392,7 @@ func (p *ImsServiceControllerProxy) QuerySupportedImsFeatures(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsServiceController)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsServiceController, MethodIImsServiceControllerQuerySupportedImsFeatures, TransactionIImsServiceControllerQuerySupportedImsFeatures)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsServiceController, MethodIImsServiceControllerQuerySupportedImsFeatures)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsServiceController, MethodIImsServiceControllerQuerySupportedImsFeatures, _err)
 	}
@@ -441,7 +441,7 @@ func (p *ImsServiceControllerProxy) GetImsServiceCapabilities(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsServiceController)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsServiceController, MethodIImsServiceControllerGetImsServiceCapabilities, TransactionIImsServiceControllerGetImsServiceCapabilities)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsServiceController, MethodIImsServiceControllerGetImsServiceCapabilities)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsServiceController, MethodIImsServiceControllerGetImsServiceCapabilities, _err)
 	}
@@ -519,7 +519,7 @@ func (p *ImsServiceControllerProxy) AddFeatureStatusCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsServiceController, MethodIImsServiceControllerAddFeatureStatusCallback, TransactionIImsServiceControllerAddFeatureStatusCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsServiceController, MethodIImsServiceControllerAddFeatureStatusCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsServiceController, MethodIImsServiceControllerAddFeatureStatusCallback, _err)
 	}
@@ -597,7 +597,7 @@ func (p *ImsServiceControllerProxy) RemoveFeatureStatusCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsServiceController, MethodIImsServiceControllerRemoveFeatureStatusCallback, TransactionIImsServiceControllerRemoveFeatureStatusCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsServiceController, MethodIImsServiceControllerRemoveFeatureStatusCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsServiceController, MethodIImsServiceControllerRemoveFeatureStatusCallback, _err)
 	}
@@ -641,7 +641,7 @@ func (p *ImsServiceControllerProxy) NotifyImsServiceReadyForFeatureCreation(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsServiceController)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsServiceController, MethodIImsServiceControllerNotifyImsServiceReadyForFeatureCreation, TransactionIImsServiceControllerNotifyImsServiceReadyForFeatureCreation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsServiceController, MethodIImsServiceControllerNotifyImsServiceReadyForFeatureCreation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsServiceController, MethodIImsServiceControllerNotifyImsServiceReadyForFeatureCreation, _err)
 	}
@@ -706,7 +706,7 @@ func (p *ImsServiceControllerProxy) RemoveImsFeature(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsServiceController, MethodIImsServiceControllerRemoveImsFeature, TransactionIImsServiceControllerRemoveImsFeature)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsServiceController, MethodIImsServiceControllerRemoveImsFeature)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsServiceController, MethodIImsServiceControllerRemoveImsFeature, _err)
 	}
@@ -770,7 +770,7 @@ func (p *ImsServiceControllerProxy) GetConfig(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsServiceController, MethodIImsServiceControllerGetConfig, TransactionIImsServiceControllerGetConfig)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsServiceController, MethodIImsServiceControllerGetConfig)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsServiceController, MethodIImsServiceControllerGetConfig, _err)
 	}
@@ -847,7 +847,7 @@ func (p *ImsServiceControllerProxy) GetRegistration(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsServiceController, MethodIImsServiceControllerGetRegistration, TransactionIImsServiceControllerGetRegistration)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsServiceController, MethodIImsServiceControllerGetRegistration)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsServiceController, MethodIImsServiceControllerGetRegistration, _err)
 	}
@@ -919,7 +919,7 @@ func (p *ImsServiceControllerProxy) GetSipTransport(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsServiceController, MethodIImsServiceControllerGetSipTransport, TransactionIImsServiceControllerGetSipTransport)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsServiceController, MethodIImsServiceControllerGetSipTransport)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsServiceController, MethodIImsServiceControllerGetSipTransport, _err)
 	}
@@ -992,7 +992,7 @@ func (p *ImsServiceControllerProxy) EnableIms(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsServiceController, MethodIImsServiceControllerEnableIms, TransactionIImsServiceControllerEnableIms)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsServiceController, MethodIImsServiceControllerEnableIms)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsServiceController, MethodIImsServiceControllerEnableIms, _err)
 	}
@@ -1041,7 +1041,7 @@ func (p *ImsServiceControllerProxy) DisableIms(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsServiceController, MethodIImsServiceControllerDisableIms, TransactionIImsServiceControllerDisableIms)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsServiceController, MethodIImsServiceControllerDisableIms)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsServiceController, MethodIImsServiceControllerDisableIms, _err)
 	}
@@ -1090,7 +1090,7 @@ func (p *ImsServiceControllerProxy) ResetIms(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsServiceController, MethodIImsServiceControllerResetIms, TransactionIImsServiceControllerResetIms)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsServiceController, MethodIImsServiceControllerResetIms)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsServiceController, MethodIImsServiceControllerResetIms, _err)
 	}

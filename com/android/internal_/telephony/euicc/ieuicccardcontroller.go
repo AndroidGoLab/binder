@@ -151,7 +151,7 @@ func (p *EuiccCardControllerProxy) GetAllProfiles(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetAllProfiles, TransactionIEuiccCardControllerGetAllProfiles)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetAllProfiles)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccCardController, MethodIEuiccCardControllerGetAllProfiles, _err)
 	}
@@ -218,7 +218,7 @@ func (p *EuiccCardControllerProxy) GetProfile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetProfile, TransactionIEuiccCardControllerGetProfile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetProfile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccCardController, MethodIEuiccCardControllerGetProfile, _err)
 	}
@@ -285,7 +285,7 @@ func (p *EuiccCardControllerProxy) GetEnabledProfile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetEnabledProfile, TransactionIEuiccCardControllerGetEnabledProfile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetEnabledProfile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccCardController, MethodIEuiccCardControllerGetEnabledProfile, _err)
 	}
@@ -357,7 +357,7 @@ func (p *EuiccCardControllerProxy) DisableProfile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccCardController, MethodIEuiccCardControllerDisableProfile, TransactionIEuiccCardControllerDisableProfile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerDisableProfile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccCardController, MethodIEuiccCardControllerDisableProfile, _err)
 	}
@@ -434,7 +434,7 @@ func (p *EuiccCardControllerProxy) SwitchToProfile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccCardController, MethodIEuiccCardControllerSwitchToProfile, TransactionIEuiccCardControllerSwitchToProfile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerSwitchToProfile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccCardController, MethodIEuiccCardControllerSwitchToProfile, _err)
 	}
@@ -506,7 +506,7 @@ func (p *EuiccCardControllerProxy) SetNickname(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccCardController, MethodIEuiccCardControllerSetNickname, TransactionIEuiccCardControllerSetNickname)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerSetNickname)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccCardController, MethodIEuiccCardControllerSetNickname, _err)
 	}
@@ -573,7 +573,7 @@ func (p *EuiccCardControllerProxy) DeleteProfile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccCardController, MethodIEuiccCardControllerDeleteProfile, TransactionIEuiccCardControllerDeleteProfile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerDeleteProfile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccCardController, MethodIEuiccCardControllerDeleteProfile, _err)
 	}
@@ -640,7 +640,7 @@ func (p *EuiccCardControllerProxy) ResetMemory(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccCardController, MethodIEuiccCardControllerResetMemory, TransactionIEuiccCardControllerResetMemory)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerResetMemory)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccCardController, MethodIEuiccCardControllerResetMemory, _err)
 	}
@@ -702,7 +702,7 @@ func (p *EuiccCardControllerProxy) GetDefaultSmdpAddress(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetDefaultSmdpAddress, TransactionIEuiccCardControllerGetDefaultSmdpAddress)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetDefaultSmdpAddress)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccCardController, MethodIEuiccCardControllerGetDefaultSmdpAddress, _err)
 	}
@@ -764,7 +764,7 @@ func (p *EuiccCardControllerProxy) GetSmdsAddress(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetSmdsAddress, TransactionIEuiccCardControllerGetSmdsAddress)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetSmdsAddress)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccCardController, MethodIEuiccCardControllerGetSmdsAddress, _err)
 	}
@@ -831,7 +831,7 @@ func (p *EuiccCardControllerProxy) SetDefaultSmdpAddress(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccCardController, MethodIEuiccCardControllerSetDefaultSmdpAddress, TransactionIEuiccCardControllerSetDefaultSmdpAddress)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerSetDefaultSmdpAddress)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccCardController, MethodIEuiccCardControllerSetDefaultSmdpAddress, _err)
 	}
@@ -893,7 +893,7 @@ func (p *EuiccCardControllerProxy) GetRulesAuthTable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetRulesAuthTable, TransactionIEuiccCardControllerGetRulesAuthTable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetRulesAuthTable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccCardController, MethodIEuiccCardControllerGetRulesAuthTable, _err)
 	}
@@ -955,7 +955,7 @@ func (p *EuiccCardControllerProxy) GetEuiccChallenge(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetEuiccChallenge, TransactionIEuiccCardControllerGetEuiccChallenge)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetEuiccChallenge)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccCardController, MethodIEuiccCardControllerGetEuiccChallenge, _err)
 	}
@@ -1017,7 +1017,7 @@ func (p *EuiccCardControllerProxy) GetEuiccInfo1(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetEuiccInfo1, TransactionIEuiccCardControllerGetEuiccInfo1)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetEuiccInfo1)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccCardController, MethodIEuiccCardControllerGetEuiccInfo1, _err)
 	}
@@ -1079,7 +1079,7 @@ func (p *EuiccCardControllerProxy) GetEuiccInfo2(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetEuiccInfo2, TransactionIEuiccCardControllerGetEuiccInfo2)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetEuiccInfo2)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccCardController, MethodIEuiccCardControllerGetEuiccInfo2, _err)
 	}
@@ -1133,26 +1133,10 @@ func (p *EuiccCardControllerProxy) AuthenticateServer(
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(cardId)
 		_data.WriteString16(matchingId)
-		if serverSigned1 == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(serverSigned1)
-		}
-		if serverSignature1 == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(serverSignature1)
-		}
-		if euiccCiPkIdToBeUsed == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(euiccCiPkIdToBeUsed)
-		}
-		if serverCertificatein == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(serverCertificatein)
-		}
+		_data.WriteByteArray(serverSigned1)
+		_data.WriteByteArray(serverSignature1)
+		_data.WriteByteArray(euiccCiPkIdToBeUsed)
+		_data.WriteByteArray(serverCertificatein)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -1167,29 +1151,13 @@ func (p *EuiccCardControllerProxy) AuthenticateServer(
 			case 2:
 				_data.WriteString16(matchingId)
 			case 3:
-				if serverSigned1 == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(serverSigned1)
-				}
+				_data.WriteByteArray(serverSigned1)
 			case 4:
-				if serverSignature1 == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(serverSignature1)
-				}
+				_data.WriteByteArray(serverSignature1)
 			case 5:
-				if euiccCiPkIdToBeUsed == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(euiccCiPkIdToBeUsed)
-				}
+				_data.WriteByteArray(euiccCiPkIdToBeUsed)
 			case 6:
-				if serverCertificatein == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(serverCertificatein)
-				}
+				_data.WriteByteArray(serverCertificatein)
 			case 7:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -1198,7 +1166,7 @@ func (p *EuiccCardControllerProxy) AuthenticateServer(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccCardController, MethodIEuiccCardControllerAuthenticateServer, TransactionIEuiccCardControllerAuthenticateServer)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerAuthenticateServer)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccCardController, MethodIEuiccCardControllerAuthenticateServer, _err)
 	}
@@ -1249,26 +1217,10 @@ func (p *EuiccCardControllerProxy) PrepareDownload(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(cardId)
-		if hashCc == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(hashCc)
-		}
-		if smdpSigned2 == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(smdpSigned2)
-		}
-		if smdpSignature2 == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(smdpSignature2)
-		}
-		if smdpCertificate == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(smdpCertificate)
-		}
+		_data.WriteByteArray(hashCc)
+		_data.WriteByteArray(smdpSigned2)
+		_data.WriteByteArray(smdpSignature2)
+		_data.WriteByteArray(smdpCertificate)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -1281,29 +1233,13 @@ func (p *EuiccCardControllerProxy) PrepareDownload(
 			case 1:
 				_data.WriteString16(cardId)
 			case 2:
-				if hashCc == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(hashCc)
-				}
+				_data.WriteByteArray(hashCc)
 			case 3:
-				if smdpSigned2 == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(smdpSigned2)
-				}
+				_data.WriteByteArray(smdpSigned2)
 			case 4:
-				if smdpSignature2 == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(smdpSignature2)
-				}
+				_data.WriteByteArray(smdpSignature2)
 			case 5:
-				if smdpCertificate == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(smdpCertificate)
-				}
+				_data.WriteByteArray(smdpCertificate)
 			case 6:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -1312,7 +1248,7 @@ func (p *EuiccCardControllerProxy) PrepareDownload(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccCardController, MethodIEuiccCardControllerPrepareDownload, TransactionIEuiccCardControllerPrepareDownload)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerPrepareDownload)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccCardController, MethodIEuiccCardControllerPrepareDownload, _err)
 	}
@@ -1357,11 +1293,7 @@ func (p *EuiccCardControllerProxy) LoadBoundProfilePackage(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(cardId)
-		if boundProfilePackage == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(boundProfilePackage)
-		}
+		_data.WriteByteArray(boundProfilePackage)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -1374,11 +1306,7 @@ func (p *EuiccCardControllerProxy) LoadBoundProfilePackage(
 			case 1:
 				_data.WriteString16(cardId)
 			case 2:
-				if boundProfilePackage == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(boundProfilePackage)
-				}
+				_data.WriteByteArray(boundProfilePackage)
 			case 3:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -1387,7 +1315,7 @@ func (p *EuiccCardControllerProxy) LoadBoundProfilePackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccCardController, MethodIEuiccCardControllerLoadBoundProfilePackage, TransactionIEuiccCardControllerLoadBoundProfilePackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerLoadBoundProfilePackage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccCardController, MethodIEuiccCardControllerLoadBoundProfilePackage, _err)
 	}
@@ -1434,11 +1362,7 @@ func (p *EuiccCardControllerProxy) CancelSession(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(cardId)
-		if transactionId == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(transactionId)
-		}
+		_data.WriteByteArray(transactionId)
 		_data.WriteInt32(reason)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
@@ -1452,11 +1376,7 @@ func (p *EuiccCardControllerProxy) CancelSession(
 			case 1:
 				_data.WriteString16(cardId)
 			case 2:
-				if transactionId == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(transactionId)
-				}
+				_data.WriteByteArray(transactionId)
 			case 3:
 				_data.WriteInt32(reason)
 			case 4:
@@ -1467,7 +1387,7 @@ func (p *EuiccCardControllerProxy) CancelSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccCardController, MethodIEuiccCardControllerCancelSession, TransactionIEuiccCardControllerCancelSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerCancelSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccCardController, MethodIEuiccCardControllerCancelSession, _err)
 	}
@@ -1534,7 +1454,7 @@ func (p *EuiccCardControllerProxy) ListNotifications(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccCardController, MethodIEuiccCardControllerListNotifications, TransactionIEuiccCardControllerListNotifications)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerListNotifications)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccCardController, MethodIEuiccCardControllerListNotifications, _err)
 	}
@@ -1601,7 +1521,7 @@ func (p *EuiccCardControllerProxy) RetrieveNotificationList(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccCardController, MethodIEuiccCardControllerRetrieveNotificationList, TransactionIEuiccCardControllerRetrieveNotificationList)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerRetrieveNotificationList)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccCardController, MethodIEuiccCardControllerRetrieveNotificationList, _err)
 	}
@@ -1668,7 +1588,7 @@ func (p *EuiccCardControllerProxy) RetrieveNotification(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccCardController, MethodIEuiccCardControllerRetrieveNotification, TransactionIEuiccCardControllerRetrieveNotification)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerRetrieveNotification)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccCardController, MethodIEuiccCardControllerRetrieveNotification, _err)
 	}
@@ -1735,7 +1655,7 @@ func (p *EuiccCardControllerProxy) RemoveNotificationFromList(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccCardController, MethodIEuiccCardControllerRemoveNotificationFromList, TransactionIEuiccCardControllerRemoveNotificationFromList)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerRemoveNotificationFromList)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccCardController, MethodIEuiccCardControllerRemoveNotificationFromList, _err)
 	}

@@ -171,7 +171,7 @@ func (p *AutoFillManagerProxy) AddClient(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAutoFillManager, MethodIAutoFillManagerAddClient, TransactionIAutoFillManagerAddClient)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAutoFillManager, MethodIAutoFillManagerAddClient)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAutoFillManager, MethodIAutoFillManagerAddClient, _err)
 	}
@@ -228,7 +228,7 @@ func (p *AutoFillManagerProxy) RemoveClient(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAutoFillManager, MethodIAutoFillManagerRemoveClient, TransactionIAutoFillManagerRemoveClient)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAutoFillManager, MethodIAutoFillManagerRemoveClient)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAutoFillManager, MethodIAutoFillManagerRemoveClient, _err)
 	}
@@ -362,7 +362,7 @@ func (p *AutoFillManagerProxy) StartSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAutoFillManager, MethodIAutoFillManagerStartSession, TransactionIAutoFillManagerStartSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAutoFillManager, MethodIAutoFillManagerStartSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAutoFillManager, MethodIAutoFillManagerStartSession, _err)
 	}
@@ -414,7 +414,7 @@ func (p *AutoFillManagerProxy) GetFillEventHistory(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAutoFillManager, MethodIAutoFillManagerGetFillEventHistory, TransactionIAutoFillManagerGetFillEventHistory)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAutoFillManager, MethodIAutoFillManagerGetFillEventHistory)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAutoFillManager, MethodIAutoFillManagerGetFillEventHistory, _err)
 	}
@@ -489,7 +489,7 @@ func (p *AutoFillManagerProxy) RestoreSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAutoFillManager, MethodIAutoFillManagerRestoreSession, TransactionIAutoFillManagerRestoreSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAutoFillManager, MethodIAutoFillManagerRestoreSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAutoFillManager, MethodIAutoFillManagerRestoreSession, _err)
 	}
@@ -581,7 +581,7 @@ func (p *AutoFillManagerProxy) UpdateSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAutoFillManager, MethodIAutoFillManagerUpdateSession, TransactionIAutoFillManagerUpdateSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAutoFillManager, MethodIAutoFillManagerUpdateSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAutoFillManager, MethodIAutoFillManagerUpdateSession, _err)
 	}
@@ -619,7 +619,9 @@ func (p *AutoFillManagerProxy) SetAutofillFailure(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionId)
-		{
+		if ids == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(ids)))
 			for _, _item := range ids {
 				_data.WriteInt32(1)
@@ -636,7 +638,9 @@ func (p *AutoFillManagerProxy) SetAutofillFailure(
 			case 0:
 				_data.WriteInt32(sessionId)
 			case 1:
-				{
+				if ids == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(ids)))
 					for _, _item := range ids {
 						_data.WriteInt32(1)
@@ -651,7 +655,7 @@ func (p *AutoFillManagerProxy) SetAutofillFailure(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAutoFillManager, MethodIAutoFillManagerSetAutofillFailure, TransactionIAutoFillManagerSetAutofillFailure)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAutoFillManager, MethodIAutoFillManagerSetAutofillFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAutoFillManager, MethodIAutoFillManagerSetAutofillFailure, _err)
 	}
@@ -705,7 +709,7 @@ func (p *AutoFillManagerProxy) FinishSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAutoFillManager, MethodIAutoFillManagerFinishSession, TransactionIAutoFillManagerFinishSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAutoFillManager, MethodIAutoFillManagerFinishSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAutoFillManager, MethodIAutoFillManagerFinishSession, _err)
 	}
@@ -754,7 +758,7 @@ func (p *AutoFillManagerProxy) CancelSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAutoFillManager, MethodIAutoFillManagerCancelSession, TransactionIAutoFillManagerCancelSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAutoFillManager, MethodIAutoFillManagerCancelSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAutoFillManager, MethodIAutoFillManagerCancelSession, _err)
 	}
@@ -823,7 +827,7 @@ func (p *AutoFillManagerProxy) SetAuthenticationResult(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAutoFillManager, MethodIAutoFillManagerSetAuthenticationResult, TransactionIAutoFillManagerSetAuthenticationResult)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAutoFillManager, MethodIAutoFillManagerSetAuthenticationResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAutoFillManager, MethodIAutoFillManagerSetAuthenticationResult, _err)
 	}
@@ -877,7 +881,7 @@ func (p *AutoFillManagerProxy) SetHasCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAutoFillManager, MethodIAutoFillManagerSetHasCallback, TransactionIAutoFillManagerSetHasCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAutoFillManager, MethodIAutoFillManagerSetHasCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAutoFillManager, MethodIAutoFillManagerSetHasCallback, _err)
 	}
@@ -921,7 +925,7 @@ func (p *AutoFillManagerProxy) DisableOwnedAutofillServices(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAutoFillManager, MethodIAutoFillManagerDisableOwnedAutofillServices, TransactionIAutoFillManagerDisableOwnedAutofillServices)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAutoFillManager, MethodIAutoFillManagerDisableOwnedAutofillServices)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAutoFillManager, MethodIAutoFillManagerDisableOwnedAutofillServices, _err)
 	}
@@ -978,7 +982,7 @@ func (p *AutoFillManagerProxy) IsServiceSupported(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAutoFillManager, MethodIAutoFillManagerIsServiceSupported, TransactionIAutoFillManagerIsServiceSupported)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAutoFillManager, MethodIAutoFillManagerIsServiceSupported)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAutoFillManager, MethodIAutoFillManagerIsServiceSupported, _err)
 	}
@@ -1040,7 +1044,7 @@ func (p *AutoFillManagerProxy) IsServiceEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAutoFillManager, MethodIAutoFillManagerIsServiceEnabled, TransactionIAutoFillManagerIsServiceEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAutoFillManager, MethodIAutoFillManagerIsServiceEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAutoFillManager, MethodIAutoFillManagerIsServiceEnabled, _err)
 	}
@@ -1097,7 +1101,7 @@ func (p *AutoFillManagerProxy) OnPendingSaveUi(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAutoFillManager, MethodIAutoFillManagerOnPendingSaveUi, TransactionIAutoFillManagerOnPendingSaveUi)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAutoFillManager, MethodIAutoFillManagerOnPendingSaveUi)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAutoFillManager, MethodIAutoFillManagerOnPendingSaveUi, _err)
 	}
@@ -1149,7 +1153,7 @@ func (p *AutoFillManagerProxy) GetUserData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAutoFillManager, MethodIAutoFillManagerGetUserData, TransactionIAutoFillManagerGetUserData)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAutoFillManager, MethodIAutoFillManagerGetUserData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAutoFillManager, MethodIAutoFillManagerGetUserData, _err)
 	}
@@ -1201,7 +1205,7 @@ func (p *AutoFillManagerProxy) GetUserDataId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAutoFillManager, MethodIAutoFillManagerGetUserDataId, TransactionIAutoFillManagerGetUserDataId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAutoFillManager, MethodIAutoFillManagerGetUserDataId)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAutoFillManager, MethodIAutoFillManagerGetUserDataId, _err)
 	}
@@ -1251,7 +1255,7 @@ func (p *AutoFillManagerProxy) SetUserData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAutoFillManager, MethodIAutoFillManagerSetUserData, TransactionIAutoFillManagerSetUserData)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAutoFillManager, MethodIAutoFillManagerSetUserData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAutoFillManager, MethodIAutoFillManagerSetUserData, _err)
 	}
@@ -1303,7 +1307,7 @@ func (p *AutoFillManagerProxy) IsFieldClassificationEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAutoFillManager, MethodIAutoFillManagerIsFieldClassificationEnabled, TransactionIAutoFillManagerIsFieldClassificationEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAutoFillManager, MethodIAutoFillManagerIsFieldClassificationEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAutoFillManager, MethodIAutoFillManagerIsFieldClassificationEnabled, _err)
 	}
@@ -1355,7 +1359,7 @@ func (p *AutoFillManagerProxy) GetAutofillServiceComponentName(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAutoFillManager, MethodIAutoFillManagerGetAutofillServiceComponentName, TransactionIAutoFillManagerGetAutofillServiceComponentName)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAutoFillManager, MethodIAutoFillManagerGetAutofillServiceComponentName)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAutoFillManager, MethodIAutoFillManagerGetAutofillServiceComponentName, _err)
 	}
@@ -1407,7 +1411,7 @@ func (p *AutoFillManagerProxy) GetAvailableFieldClassificationAlgorithms(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAutoFillManager, MethodIAutoFillManagerGetAvailableFieldClassificationAlgorithms, TransactionIAutoFillManagerGetAvailableFieldClassificationAlgorithms)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAutoFillManager, MethodIAutoFillManagerGetAvailableFieldClassificationAlgorithms)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAutoFillManager, MethodIAutoFillManagerGetAvailableFieldClassificationAlgorithms, _err)
 	}
@@ -1459,7 +1463,7 @@ func (p *AutoFillManagerProxy) GetDefaultFieldClassificationAlgorithm(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAutoFillManager, MethodIAutoFillManagerGetDefaultFieldClassificationAlgorithm, TransactionIAutoFillManagerGetDefaultFieldClassificationAlgorithm)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAutoFillManager, MethodIAutoFillManagerGetDefaultFieldClassificationAlgorithm)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAutoFillManager, MethodIAutoFillManagerGetDefaultFieldClassificationAlgorithm, _err)
 	}
@@ -1500,13 +1504,17 @@ func (p *AutoFillManagerProxy) SetAugmentedAutofillWhitelist(
 		"Lcom/android/internal/os/IResultReceiver;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if packages == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(packages)))
 			for _, _item := range packages {
 				_data.WriteString16(_item)
 			}
 		}
-		{
+		if activities == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(activities)))
 			for _, _item := range activities {
 				_data.WriteInt32(1)
@@ -1523,14 +1531,18 @@ func (p *AutoFillManagerProxy) SetAugmentedAutofillWhitelist(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if packages == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(packages)))
 					for _, _item := range packages {
 						_data.WriteString16(_item)
 					}
 				}
 			case 1:
-				{
+				if activities == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(activities)))
 					for _, _item := range activities {
 						_data.WriteInt32(1)
@@ -1547,7 +1559,7 @@ func (p *AutoFillManagerProxy) SetAugmentedAutofillWhitelist(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAutoFillManager, MethodIAutoFillManagerSetAugmentedAutofillWhitelist, TransactionIAutoFillManagerSetAugmentedAutofillWhitelist)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAutoFillManager, MethodIAutoFillManagerSetAugmentedAutofillWhitelist)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAutoFillManager, MethodIAutoFillManagerSetAugmentedAutofillWhitelist, _err)
 	}

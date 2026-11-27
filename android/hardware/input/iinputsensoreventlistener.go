@@ -71,7 +71,9 @@ func (p *InputSensorEventListenerProxy) OnInputSensorChanged(
 		_data.WriteInt32(sensorId)
 		_data.WriteInt32(accuracy)
 		_data.WriteInt64(timestamp)
-		{
+		if values == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(values)))
 			for _, _item := range values {
 				_data.WriteFloat32(_item)
@@ -90,7 +92,9 @@ func (p *InputSensorEventListenerProxy) OnInputSensorChanged(
 			case 3:
 				_data.WriteInt64(timestamp)
 			case 4:
-				{
+				if values == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(values)))
 					for _, _item := range values {
 						_data.WriteFloat32(_item)
@@ -100,7 +104,7 @@ func (p *InputSensorEventListenerProxy) OnInputSensorChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputSensorEventListener, MethodIInputSensorEventListenerOnInputSensorChanged, TransactionIInputSensorEventListenerOnInputSensorChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputSensorEventListener, MethodIInputSensorEventListenerOnInputSensorChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputSensorEventListener, MethodIInputSensorEventListenerOnInputSensorChanged, _err)
 	}
@@ -154,7 +158,7 @@ func (p *InputSensorEventListenerProxy) OnInputSensorAccuracyChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputSensorEventListener, MethodIInputSensorEventListenerOnInputSensorAccuracyChanged, TransactionIInputSensorEventListenerOnInputSensorAccuracyChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputSensorEventListener, MethodIInputSensorEventListenerOnInputSensorAccuracyChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputSensorEventListener, MethodIInputSensorEventListenerOnInputSensorAccuracyChanged, _err)
 	}

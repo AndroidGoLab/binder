@@ -25,7 +25,11 @@ func (s *CachedScanResult) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt64(s.TimeStampInUs)
-	p.WriteByteArray(s.Ssid)
+	if s.Ssid == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Ssid)
+	}
 	p.WriteFixedByteArray(s.Bssid, 6)
 	p.WriteInt32(s.RssiDbm)
 	p.WriteInt32(s.FrequencyMhz)

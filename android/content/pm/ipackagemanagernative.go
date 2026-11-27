@@ -101,7 +101,9 @@ func (p *PackageManagerNativeProxy) GetNamesForUids(
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if uids == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(uids)))
 			for _, _item := range uids {
 				_data.WriteInt32(_item)
@@ -112,7 +114,9 @@ func (p *PackageManagerNativeProxy) GetNamesForUids(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if uids == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(uids)))
 					for _, _item := range uids {
 						_data.WriteInt32(_item)
@@ -122,7 +126,7 @@ func (p *PackageManagerNativeProxy) GetNamesForUids(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetNamesForUids, TransactionIPackageManagerNativeGetNamesForUids)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetNamesForUids)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetNamesForUids, _err)
 	}
@@ -195,7 +199,7 @@ func (p *PackageManagerNativeProxy) GetInstallerForPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetInstallerForPackage, TransactionIPackageManagerNativeGetInstallerForPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetInstallerForPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetInstallerForPackage, _err)
 	}
@@ -255,7 +259,7 @@ func (p *PackageManagerNativeProxy) GetVersionCodeForPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetVersionCodeForPackage, TransactionIPackageManagerNativeGetVersionCodeForPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetVersionCodeForPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetVersionCodeForPackage, _err)
 	}
@@ -304,7 +308,9 @@ func (p *PackageManagerNativeProxy) IsAudioPlaybackCaptureAllowed(
 		"[Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if packageNames == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -315,7 +321,9 @@ func (p *PackageManagerNativeProxy) IsAudioPlaybackCaptureAllowed(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if packageNames == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -325,7 +333,7 @@ func (p *PackageManagerNativeProxy) IsAudioPlaybackCaptureAllowed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManagerNative, MethodIPackageManagerNativeIsAudioPlaybackCaptureAllowed, TransactionIPackageManagerNativeIsAudioPlaybackCaptureAllowed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManagerNative, MethodIPackageManagerNativeIsAudioPlaybackCaptureAllowed)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManagerNative, MethodIPackageManagerNativeIsAudioPlaybackCaptureAllowed, _err)
 	}
@@ -398,7 +406,7 @@ func (p *PackageManagerNativeProxy) GetLocationFlags(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetLocationFlags, TransactionIPackageManagerNativeGetLocationFlags)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetLocationFlags)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetLocationFlags, _err)
 	}
@@ -458,7 +466,7 @@ func (p *PackageManagerNativeProxy) GetTargetSdkVersionForPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetTargetSdkVersionForPackage, TransactionIPackageManagerNativeGetTargetSdkVersionForPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetTargetSdkVersionForPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetTargetSdkVersionForPackage, _err)
 	}
@@ -502,7 +510,7 @@ func (p *PackageManagerNativeProxy) GetModuleMetadataPackageName(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageManagerNative)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetModuleMetadataPackageName, TransactionIPackageManagerNativeGetModuleMetadataPackageName)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetModuleMetadataPackageName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetModuleMetadataPackageName, _err)
 	}
@@ -554,11 +562,7 @@ func (p *PackageManagerNativeProxy) HasSha256SigningCertificate(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
-		if certificate == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(certificate)
-		}
+		_data.WriteByteArray(certificate)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -566,16 +570,12 @@ func (p *PackageManagerNativeProxy) HasSha256SigningCertificate(
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
-				if certificate == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(certificate)
-				}
+				_data.WriteByteArray(certificate)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManagerNative, MethodIPackageManagerNativeHasSha256SigningCertificate, TransactionIPackageManagerNativeHasSha256SigningCertificate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManagerNative, MethodIPackageManagerNativeHasSha256SigningCertificate)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManagerNative, MethodIPackageManagerNativeHasSha256SigningCertificate, _err)
 	}
@@ -635,7 +635,7 @@ func (p *PackageManagerNativeProxy) IsPackageDebuggable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManagerNative, MethodIPackageManagerNativeIsPackageDebuggable, TransactionIPackageManagerNativeIsPackageDebuggable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManagerNative, MethodIPackageManagerNativeIsPackageDebuggable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManagerNative, MethodIPackageManagerNativeIsPackageDebuggable, _err)
 	}
@@ -700,7 +700,7 @@ func (p *PackageManagerNativeProxy) HasSystemFeature(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManagerNative, MethodIPackageManagerNativeHasSystemFeature, TransactionIPackageManagerNativeHasSystemFeature)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManagerNative, MethodIPackageManagerNativeHasSystemFeature)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManagerNative, MethodIPackageManagerNativeHasSystemFeature, _err)
 	}
@@ -768,7 +768,7 @@ func (p *PackageManagerNativeProxy) RegisterStagedApexObserver(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManagerNative, MethodIPackageManagerNativeRegisterStagedApexObserver, TransactionIPackageManagerNativeRegisterStagedApexObserver)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManagerNative, MethodIPackageManagerNativeRegisterStagedApexObserver)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManagerNative, MethodIPackageManagerNativeRegisterStagedApexObserver, _err)
 	}
@@ -836,7 +836,7 @@ func (p *PackageManagerNativeProxy) UnregisterStagedApexObserver(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManagerNative, MethodIPackageManagerNativeUnregisterStagedApexObserver, TransactionIPackageManagerNativeUnregisterStagedApexObserver)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManagerNative, MethodIPackageManagerNativeUnregisterStagedApexObserver)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManagerNative, MethodIPackageManagerNativeUnregisterStagedApexObserver, _err)
 	}
@@ -880,7 +880,7 @@ func (p *PackageManagerNativeProxy) GetStagedApexModuleNames(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageManagerNative)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetStagedApexModuleNames, TransactionIPackageManagerNativeGetStagedApexModuleNames)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetStagedApexModuleNames)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetStagedApexModuleNames, _err)
 	}
@@ -953,7 +953,7 @@ func (p *PackageManagerNativeProxy) GetStagedApexInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetStagedApexInfo, TransactionIPackageManagerNativeGetStagedApexInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetStagedApexInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageManagerNative, MethodIPackageManagerNativeGetStagedApexInfo, _err)
 	}

@@ -102,7 +102,9 @@ func (p *SliceManagerProxy) PinSlice(
 		if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		{
+		if specs == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(specs)))
 			for _, _item := range specs {
 				_data.WriteInt32(1)
@@ -126,7 +128,9 @@ func (p *SliceManagerProxy) PinSlice(
 					return _err
 				}
 			case 2:
-				{
+				if specs == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(specs)))
 					for _, _item := range specs {
 						_data.WriteInt32(1)
@@ -143,7 +147,7 @@ func (p *SliceManagerProxy) PinSlice(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISliceManager, MethodISliceManagerPinSlice, TransactionISliceManagerPinSlice)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISliceManager, MethodISliceManagerPinSlice)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISliceManager, MethodISliceManagerPinSlice, _err)
 	}
@@ -227,7 +231,7 @@ func (p *SliceManagerProxy) UnpinSlice(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISliceManager, MethodISliceManagerUnpinSlice, TransactionISliceManagerUnpinSlice)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISliceManager, MethodISliceManagerUnpinSlice)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISliceManager, MethodISliceManagerUnpinSlice, _err)
 	}
@@ -287,7 +291,7 @@ func (p *SliceManagerProxy) HasSliceAccess(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISliceManager, MethodISliceManagerHasSliceAccess, TransactionISliceManagerHasSliceAccess)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISliceManager, MethodISliceManagerHasSliceAccess)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISliceManager, MethodISliceManagerHasSliceAccess, _err)
 	}
@@ -358,7 +362,7 @@ func (p *SliceManagerProxy) GetPinnedSpecs(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISliceManager, MethodISliceManagerGetPinnedSpecs, TransactionISliceManagerGetPinnedSpecs)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISliceManager, MethodISliceManagerGetPinnedSpecs)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISliceManager, MethodISliceManagerGetPinnedSpecs, _err)
 	}
@@ -436,7 +440,7 @@ func (p *SliceManagerProxy) GetPinnedSlices(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISliceManager, MethodISliceManagerGetPinnedSlices, TransactionISliceManagerGetPinnedSlices)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISliceManager, MethodISliceManagerGetPinnedSlices)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISliceManager, MethodISliceManagerGetPinnedSlices, _err)
 	}
@@ -514,7 +518,7 @@ func (p *SliceManagerProxy) GetBackupPayload(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISliceManager, MethodISliceManagerGetBackupPayload, TransactionISliceManagerGetBackupPayload)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISliceManager, MethodISliceManagerGetBackupPayload)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISliceManager, MethodISliceManagerGetBackupPayload, _err)
 	}
@@ -565,29 +569,21 @@ func (p *SliceManagerProxy) ApplyRestore(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if payload == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(payload)
-		}
+		_data.WriteByteArray(payload)
 		_data.WriteInt32(user)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if payload == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(payload)
-				}
+				_data.WriteByteArray(payload)
 			case 1:
 				_data.WriteInt32(user)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISliceManager, MethodISliceManagerApplyRestore, TransactionISliceManagerApplyRestore)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISliceManager, MethodISliceManagerApplyRestore)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISliceManager, MethodISliceManagerApplyRestore, _err)
 	}
@@ -658,7 +654,7 @@ func (p *SliceManagerProxy) GrantSlicePermission(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISliceManager, MethodISliceManagerGrantSlicePermission, TransactionISliceManagerGrantSlicePermission)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISliceManager, MethodISliceManagerGrantSlicePermission)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISliceManager, MethodISliceManagerGrantSlicePermission, _err)
 	}
@@ -729,7 +725,7 @@ func (p *SliceManagerProxy) RevokeSlicePermission(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISliceManager, MethodISliceManagerRevokeSlicePermission, TransactionISliceManagerRevokeSlicePermission)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISliceManager, MethodISliceManagerRevokeSlicePermission)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISliceManager, MethodISliceManagerRevokeSlicePermission, _err)
 	}
@@ -788,7 +784,9 @@ func (p *SliceManagerProxy) CheckSlicePermission(
 		_data.WriteString16(callingPkg)
 		_data.WriteInt32(pid)
 		_data.WriteInt32(uid)
-		{
+		if autoGrantPermissions == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(autoGrantPermissions)))
 			for _, _item := range autoGrantPermissions {
 				_data.WriteString16(_item)
@@ -810,7 +808,9 @@ func (p *SliceManagerProxy) CheckSlicePermission(
 			case 3:
 				_data.WriteInt32(uid)
 			case 4:
-				{
+				if autoGrantPermissions == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(autoGrantPermissions)))
 					for _, _item := range autoGrantPermissions {
 						_data.WriteString16(_item)
@@ -820,7 +820,7 @@ func (p *SliceManagerProxy) CheckSlicePermission(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISliceManager, MethodISliceManagerCheckSlicePermission, TransactionISliceManagerCheckSlicePermission)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISliceManager, MethodISliceManagerCheckSlicePermission)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISliceManager, MethodISliceManagerCheckSlicePermission, _err)
 	}
@@ -901,7 +901,7 @@ func (p *SliceManagerProxy) GrantPermissionFromUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISliceManager, MethodISliceManagerGrantPermissionFromUser, TransactionISliceManagerGrantPermissionFromUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISliceManager, MethodISliceManagerGrantPermissionFromUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISliceManager, MethodISliceManagerGrantPermissionFromUser, _err)
 	}

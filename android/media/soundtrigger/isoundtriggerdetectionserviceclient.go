@@ -67,7 +67,7 @@ func (p *SoundTriggerDetectionServiceClientProxy) OnOpFinished(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerDetectionServiceClient, MethodISoundTriggerDetectionServiceClientOnOpFinished, TransactionISoundTriggerDetectionServiceClientOnOpFinished)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerDetectionServiceClient, MethodISoundTriggerDetectionServiceClientOnOpFinished)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerDetectionServiceClient, MethodISoundTriggerDetectionServiceClientOnOpFinished, _err)
 	}

@@ -57,7 +57,7 @@ func (p *StreamCallbackProxy) OnTransferReady(
 	}()
 	_data.WriteInterfaceToken(DescriptorIStreamCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamCallback, MethodIStreamCallbackOnTransferReady, TransactionIStreamCallbackOnTransferReady)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamCallback, MethodIStreamCallbackOnTransferReady, TransactionIStreamCallbackOnTransferReady)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamCallback, MethodIStreamCallbackOnTransferReady, _err)
 	}
@@ -85,7 +85,7 @@ func (p *StreamCallbackProxy) OnError(
 	}()
 	_data.WriteInterfaceToken(DescriptorIStreamCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamCallback, MethodIStreamCallbackOnError, TransactionIStreamCallbackOnError)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamCallback, MethodIStreamCallbackOnError, TransactionIStreamCallbackOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamCallback, MethodIStreamCallbackOnError, _err)
 	}
@@ -113,7 +113,7 @@ func (p *StreamCallbackProxy) OnDrainReady(
 	}()
 	_data.WriteInterfaceToken(DescriptorIStreamCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamCallback, MethodIStreamCallbackOnDrainReady, TransactionIStreamCallbackOnDrainReady)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamCallback, MethodIStreamCallbackOnDrainReady, TransactionIStreamCallbackOnDrainReady)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamCallback, MethodIStreamCallbackOnDrainReady, _err)
 	}

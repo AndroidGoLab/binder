@@ -27,10 +27,12 @@ func (s *ContextHubMessage) MarshalParcel(
 	p.WriteInt64(s.NanoappId)
 	p.WriteInt32(int32(s.HostEndPoint))
 	p.WriteInt32(s.MessageType)
-	p.WriteByteArray(s.MessageBody)
-	if s.Permissions == nil {
-		p.WriteInt32(-1)
+	if s.MessageBody == nil {
+		p.WriteInt32(0)
 	} else {
+		p.WriteByteArray(s.MessageBody)
+	}
+	{
 		p.WriteInt32(int32(len(s.Permissions)))
 		for _, _item := range s.Permissions {
 			p.WriteString16(_item)

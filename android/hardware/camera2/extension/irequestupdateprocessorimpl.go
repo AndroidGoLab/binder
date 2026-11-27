@@ -89,7 +89,7 @@ func (p *RequestUpdateProcessorImplProxy) OnOutputSurface(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRequestUpdateProcessorImpl, MethodIRequestUpdateProcessorImplOnOutputSurface, TransactionIRequestUpdateProcessorImplOnOutputSurface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRequestUpdateProcessorImpl, MethodIRequestUpdateProcessorImplOnOutputSurface)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRequestUpdateProcessorImpl, MethodIRequestUpdateProcessorImplOnOutputSurface, _err)
 	}
@@ -150,7 +150,7 @@ func (p *RequestUpdateProcessorImplProxy) OnResolutionUpdate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRequestUpdateProcessorImpl, MethodIRequestUpdateProcessorImplOnResolutionUpdate, TransactionIRequestUpdateProcessorImplOnResolutionUpdate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRequestUpdateProcessorImpl, MethodIRequestUpdateProcessorImplOnResolutionUpdate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRequestUpdateProcessorImpl, MethodIRequestUpdateProcessorImplOnResolutionUpdate, _err)
 	}
@@ -205,7 +205,7 @@ func (p *RequestUpdateProcessorImplProxy) OnImageFormatUpdate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRequestUpdateProcessorImpl, MethodIRequestUpdateProcessorImplOnImageFormatUpdate, TransactionIRequestUpdateProcessorImplOnImageFormatUpdate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRequestUpdateProcessorImpl, MethodIRequestUpdateProcessorImplOnImageFormatUpdate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRequestUpdateProcessorImpl, MethodIRequestUpdateProcessorImplOnImageFormatUpdate, _err)
 	}
@@ -271,7 +271,7 @@ func (p *RequestUpdateProcessorImplProxy) Process(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRequestUpdateProcessorImpl, MethodIRequestUpdateProcessorImplProcess, TransactionIRequestUpdateProcessorImplProcess)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRequestUpdateProcessorImpl, MethodIRequestUpdateProcessorImplProcess)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRequestUpdateProcessorImpl, MethodIRequestUpdateProcessorImplProcess, _err)
 	}

@@ -96,7 +96,7 @@ func (p *ProcessObserverProxy) OnProcessStarted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProcessObserver, MethodIProcessObserverOnProcessStarted, TransactionIProcessObserverOnProcessStarted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProcessObserver, MethodIProcessObserverOnProcessStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProcessObserver, MethodIProcessObserverOnProcessStarted, _err)
 	}
@@ -150,7 +150,7 @@ func (p *ProcessObserverProxy) OnForegroundActivitiesChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProcessObserver, MethodIProcessObserverOnForegroundActivitiesChanged, TransactionIProcessObserverOnForegroundActivitiesChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProcessObserver, MethodIProcessObserverOnForegroundActivitiesChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProcessObserver, MethodIProcessObserverOnForegroundActivitiesChanged, _err)
 	}
@@ -204,7 +204,7 @@ func (p *ProcessObserverProxy) OnForegroundServicesChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProcessObserver, MethodIProcessObserverOnForegroundServicesChanged, TransactionIProcessObserverOnForegroundServicesChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProcessObserver, MethodIProcessObserverOnForegroundServicesChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProcessObserver, MethodIProcessObserverOnForegroundServicesChanged, _err)
 	}
@@ -253,7 +253,7 @@ func (p *ProcessObserverProxy) OnProcessDied(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProcessObserver, MethodIProcessObserverOnProcessDied, TransactionIProcessObserverOnProcessDied)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProcessObserver, MethodIProcessObserverOnProcessDied)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProcessObserver, MethodIProcessObserverOnProcessDied, _err)
 	}

@@ -77,7 +77,7 @@ func (p *DownloadCallbackProxy) OnDownloadStarted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDownloadCallback, MethodIDownloadCallbackOnDownloadStarted, TransactionIDownloadCallbackOnDownloadStarted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDownloadCallback, MethodIDownloadCallbackOnDownloadStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDownloadCallback, MethodIDownloadCallbackOnDownloadStarted, _err)
 	}
@@ -121,7 +121,7 @@ func (p *DownloadCallbackProxy) OnDownloadProgress(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDownloadCallback, MethodIDownloadCallbackOnDownloadProgress, TransactionIDownloadCallbackOnDownloadProgress)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDownloadCallback, MethodIDownloadCallbackOnDownloadProgress)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDownloadCallback, MethodIDownloadCallbackOnDownloadProgress, _err)
 	}
@@ -181,7 +181,7 @@ func (p *DownloadCallbackProxy) OnDownloadFailed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDownloadCallback, MethodIDownloadCallbackOnDownloadFailed, TransactionIDownloadCallbackOnDownloadFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDownloadCallback, MethodIDownloadCallbackOnDownloadFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDownloadCallback, MethodIDownloadCallbackOnDownloadFailed, _err)
 	}
@@ -231,7 +231,7 @@ func (p *DownloadCallbackProxy) OnDownloadCompleted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDownloadCallback, MethodIDownloadCallbackOnDownloadCompleted, TransactionIDownloadCallbackOnDownloadCompleted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDownloadCallback, MethodIDownloadCallbackOnDownloadCompleted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDownloadCallback, MethodIDownloadCallbackOnDownloadCompleted, _err)
 	}

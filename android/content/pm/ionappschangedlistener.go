@@ -103,7 +103,7 @@ func (p *OnAppsChangedListenerProxy) OnPackageRemoved(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackageRemoved, TransactionIOnAppsChangedListenerOnPackageRemoved)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackageRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackageRemoved, _err)
 	}
@@ -158,7 +158,7 @@ func (p *OnAppsChangedListenerProxy) OnPackageAdded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackageAdded, TransactionIOnAppsChangedListenerOnPackageAdded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackageAdded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackageAdded, _err)
 	}
@@ -213,7 +213,7 @@ func (p *OnAppsChangedListenerProxy) OnPackageChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackageChanged, TransactionIOnAppsChangedListenerOnPackageChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackageChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackageChanged, _err)
 	}
@@ -254,7 +254,9 @@ func (p *OnAppsChangedListenerProxy) OnPackagesAvailable(
 		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		{
+		if packageNames == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -271,7 +273,9 @@ func (p *OnAppsChangedListenerProxy) OnPackagesAvailable(
 					return _err
 				}
 			case 1:
-				{
+				if packageNames == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -283,7 +287,7 @@ func (p *OnAppsChangedListenerProxy) OnPackagesAvailable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackagesAvailable, TransactionIOnAppsChangedListenerOnPackagesAvailable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackagesAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackagesAvailable, _err)
 	}
@@ -324,7 +328,9 @@ func (p *OnAppsChangedListenerProxy) OnPackagesUnavailable(
 		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		{
+		if packageNames == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -341,7 +347,9 @@ func (p *OnAppsChangedListenerProxy) OnPackagesUnavailable(
 					return _err
 				}
 			case 1:
-				{
+				if packageNames == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -353,7 +361,7 @@ func (p *OnAppsChangedListenerProxy) OnPackagesUnavailable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackagesUnavailable, TransactionIOnAppsChangedListenerOnPackagesUnavailable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackagesUnavailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackagesUnavailable, _err)
 	}
@@ -398,7 +406,9 @@ func (p *OnAppsChangedListenerProxy) OnPackagesSuspended(
 		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		{
+		if packageNames == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -418,7 +428,9 @@ func (p *OnAppsChangedListenerProxy) OnPackagesSuspended(
 					return _err
 				}
 			case 1:
-				{
+				if packageNames == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -433,7 +445,7 @@ func (p *OnAppsChangedListenerProxy) OnPackagesSuspended(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackagesSuspended, TransactionIOnAppsChangedListenerOnPackagesSuspended)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackagesSuspended)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackagesSuspended, _err)
 	}
@@ -472,7 +484,9 @@ func (p *OnAppsChangedListenerProxy) OnPackagesUnsuspended(
 		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		{
+		if packageNames == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -488,7 +502,9 @@ func (p *OnAppsChangedListenerProxy) OnPackagesUnsuspended(
 					return _err
 				}
 			case 1:
-				{
+				if packageNames == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -498,7 +514,7 @@ func (p *OnAppsChangedListenerProxy) OnPackagesUnsuspended(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackagesUnsuspended, TransactionIOnAppsChangedListenerOnPackagesUnsuspended)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackagesUnsuspended)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackagesUnsuspended, _err)
 	}
@@ -564,7 +580,7 @@ func (p *OnAppsChangedListenerProxy) OnShortcutChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnShortcutChanged, TransactionIOnAppsChangedListenerOnShortcutChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnShortcutChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnShortcutChanged, _err)
 	}
@@ -624,7 +640,7 @@ func (p *OnAppsChangedListenerProxy) OnPackageLoadingProgressChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackageLoadingProgressChanged, TransactionIOnAppsChangedListenerOnPackageLoadingProgressChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackageLoadingProgressChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackageLoadingProgressChanged, _err)
 	}

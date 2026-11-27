@@ -84,7 +84,7 @@ func (p *AttentionServiceProxy) CheckAttention(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAttentionService, MethodIAttentionServiceCheckAttention, TransactionIAttentionServiceCheckAttention)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAttentionService, MethodIAttentionServiceCheckAttention)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAttentionService, MethodIAttentionServiceCheckAttention, _err)
 	}
@@ -136,7 +136,7 @@ func (p *AttentionServiceProxy) CancelAttentionCheck(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAttentionService, MethodIAttentionServiceCancelAttentionCheck, TransactionIAttentionServiceCancelAttentionCheck)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAttentionService, MethodIAttentionServiceCancelAttentionCheck)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAttentionService, MethodIAttentionServiceCancelAttentionCheck, _err)
 	}
@@ -188,7 +188,7 @@ func (p *AttentionServiceProxy) OnStartProximityUpdates(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAttentionService, MethodIAttentionServiceOnStartProximityUpdates, TransactionIAttentionServiceOnStartProximityUpdates)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAttentionService, MethodIAttentionServiceOnStartProximityUpdates)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAttentionService, MethodIAttentionServiceOnStartProximityUpdates, _err)
 	}
@@ -216,7 +216,7 @@ func (p *AttentionServiceProxy) OnStopProximityUpdates(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAttentionService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAttentionService, MethodIAttentionServiceOnStopProximityUpdates, TransactionIAttentionServiceOnStopProximityUpdates)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAttentionService, MethodIAttentionServiceOnStopProximityUpdates)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAttentionService, MethodIAttentionServiceOnStopProximityUpdates, _err)
 	}

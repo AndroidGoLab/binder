@@ -23,9 +23,7 @@ func (s *ChannelParams) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(int32(s.BandMask))
-	if s.AcsChannelFreqRangesMhz == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.AcsChannelFreqRangesMhz)))
 		for _, _item := range s.AcsChannelFreqRangesMhz {
 			p.WriteInt32(1)

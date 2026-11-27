@@ -131,7 +131,7 @@ func (p *JobSchedulerProxy) Schedule(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIJobScheduler, MethodIJobSchedulerSchedule, TransactionIJobSchedulerSchedule)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobScheduler, MethodIJobSchedulerSchedule)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIJobScheduler, MethodIJobSchedulerSchedule, _err)
 	}
@@ -222,7 +222,7 @@ func (p *JobSchedulerProxy) Enqueue(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIJobScheduler, MethodIJobSchedulerEnqueue, TransactionIJobSchedulerEnqueue)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobScheduler, MethodIJobSchedulerEnqueue)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIJobScheduler, MethodIJobSchedulerEnqueue, _err)
 	}
@@ -317,7 +317,7 @@ func (p *JobSchedulerProxy) ScheduleAsPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIJobScheduler, MethodIJobSchedulerScheduleAsPackage, TransactionIJobSchedulerScheduleAsPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobScheduler, MethodIJobSchedulerScheduleAsPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIJobScheduler, MethodIJobSchedulerScheduleAsPackage, _err)
 	}
@@ -387,7 +387,7 @@ func (p *JobSchedulerProxy) Cancel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIJobScheduler, MethodIJobSchedulerCancel, TransactionIJobSchedulerCancel)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobScheduler, MethodIJobSchedulerCancel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIJobScheduler, MethodIJobSchedulerCancel, _err)
 	}
@@ -426,7 +426,7 @@ func (p *JobSchedulerProxy) CancelAll(
 	}()
 	_data.WriteInterfaceToken(DescriptorIJobScheduler)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIJobScheduler, MethodIJobSchedulerCancelAll, TransactionIJobSchedulerCancelAll)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobScheduler, MethodIJobSchedulerCancelAll)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIJobScheduler, MethodIJobSchedulerCancelAll, _err)
 	}
@@ -481,7 +481,7 @@ func (p *JobSchedulerProxy) CancelAllInNamespace(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIJobScheduler, MethodIJobSchedulerCancelAllInNamespace, TransactionIJobSchedulerCancelAllInNamespace)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobScheduler, MethodIJobSchedulerCancelAllInNamespace)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIJobScheduler, MethodIJobSchedulerCancelAllInNamespace, _err)
 	}
@@ -524,7 +524,7 @@ func (p *JobSchedulerProxy) GetAllPendingJobs(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIJobScheduler)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIJobScheduler, MethodIJobSchedulerGetAllPendingJobs, TransactionIJobSchedulerGetAllPendingJobs)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobScheduler, MethodIJobSchedulerGetAllPendingJobs)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIJobScheduler, MethodIJobSchedulerGetAllPendingJobs, _err)
 	}
@@ -612,7 +612,7 @@ func (p *JobSchedulerProxy) GetAllPendingJobsInNamespace(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIJobScheduler, MethodIJobSchedulerGetAllPendingJobsInNamespace, TransactionIJobSchedulerGetAllPendingJobsInNamespace)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobScheduler, MethodIJobSchedulerGetAllPendingJobsInNamespace)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIJobScheduler, MethodIJobSchedulerGetAllPendingJobsInNamespace, _err)
 	}
@@ -691,7 +691,7 @@ func (p *JobSchedulerProxy) GetPendingJob(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIJobScheduler, MethodIJobSchedulerGetPendingJob, TransactionIJobSchedulerGetPendingJob)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobScheduler, MethodIJobSchedulerGetPendingJob)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIJobScheduler, MethodIJobSchedulerGetPendingJob, _err)
 	}
@@ -766,7 +766,7 @@ func (p *JobSchedulerProxy) GetPendingJobReason(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIJobScheduler, MethodIJobSchedulerGetPendingJobReason, TransactionIJobSchedulerGetPendingJobReason)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobScheduler, MethodIJobSchedulerGetPendingJobReason)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIJobScheduler, MethodIJobSchedulerGetPendingJobReason, _err)
 	}
@@ -826,7 +826,7 @@ func (p *JobSchedulerProxy) CanRunUserInitiatedJobs(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIJobScheduler, MethodIJobSchedulerCanRunUserInitiatedJobs, TransactionIJobSchedulerCanRunUserInitiatedJobs)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobScheduler, MethodIJobSchedulerCanRunUserInitiatedJobs)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIJobScheduler, MethodIJobSchedulerCanRunUserInitiatedJobs, _err)
 	}
@@ -891,7 +891,7 @@ func (p *JobSchedulerProxy) HasRunUserInitiatedJobsPermission(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIJobScheduler, MethodIJobSchedulerHasRunUserInitiatedJobsPermission, TransactionIJobSchedulerHasRunUserInitiatedJobsPermission)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobScheduler, MethodIJobSchedulerHasRunUserInitiatedJobsPermission)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIJobScheduler, MethodIJobSchedulerHasRunUserInitiatedJobsPermission, _err)
 	}
@@ -939,7 +939,7 @@ func (p *JobSchedulerProxy) GetStartedJobs(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIJobScheduler)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIJobScheduler, MethodIJobSchedulerGetStartedJobs, TransactionIJobSchedulerGetStartedJobs)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobScheduler, MethodIJobSchedulerGetStartedJobs)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIJobScheduler, MethodIJobSchedulerGetStartedJobs, _err)
 	}
@@ -1006,7 +1006,7 @@ func (p *JobSchedulerProxy) GetAllJobSnapshots(
 	}()
 	_data.WriteInterfaceToken(DescriptorIJobScheduler)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIJobScheduler, MethodIJobSchedulerGetAllJobSnapshots, TransactionIJobSchedulerGetAllJobSnapshots)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobScheduler, MethodIJobSchedulerGetAllJobSnapshots)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIJobScheduler, MethodIJobSchedulerGetAllJobSnapshots, _err)
 	}
@@ -1079,7 +1079,7 @@ func (p *JobSchedulerProxy) RegisterUserVisibleJobObserver(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIJobScheduler, MethodIJobSchedulerRegisterUserVisibleJobObserver, TransactionIJobSchedulerRegisterUserVisibleJobObserver)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobScheduler, MethodIJobSchedulerRegisterUserVisibleJobObserver)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIJobScheduler, MethodIJobSchedulerRegisterUserVisibleJobObserver, _err)
 	}
@@ -1147,7 +1147,7 @@ func (p *JobSchedulerProxy) UnregisterUserVisibleJobObserver(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIJobScheduler, MethodIJobSchedulerUnregisterUserVisibleJobObserver, TransactionIJobSchedulerUnregisterUserVisibleJobObserver)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobScheduler, MethodIJobSchedulerUnregisterUserVisibleJobObserver)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIJobScheduler, MethodIJobSchedulerUnregisterUserVisibleJobObserver, _err)
 	}
@@ -1217,7 +1217,7 @@ func (p *JobSchedulerProxy) NotePendingUserRequestedAppStop(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIJobScheduler, MethodIJobSchedulerNotePendingUserRequestedAppStop, TransactionIJobSchedulerNotePendingUserRequestedAppStop)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobScheduler, MethodIJobSchedulerNotePendingUserRequestedAppStop)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIJobScheduler, MethodIJobSchedulerNotePendingUserRequestedAppStop, _err)
 	}

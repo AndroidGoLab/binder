@@ -92,7 +92,7 @@ func (p *RadioConfigIndicationProxy) SimSlotsStatusChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioConfigIndication, MethodIRadioConfigIndicationSimSlotsStatusChanged, TransactionIRadioConfigIndicationSimSlotsStatusChanged)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioConfigIndication, MethodIRadioConfigIndicationSimSlotsStatusChanged, TransactionIRadioConfigIndicationSimSlotsStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioConfigIndication, MethodIRadioConfigIndicationSimSlotsStatusChanged, _err)
 	}
@@ -146,7 +146,7 @@ func (p *RadioConfigIndicationProxy) OnSimultaneousCallingSupportChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioConfigIndication, MethodIRadioConfigIndicationOnSimultaneousCallingSupportChanged, TransactionIRadioConfigIndicationOnSimultaneousCallingSupportChanged)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioConfigIndication, MethodIRadioConfigIndicationOnSimultaneousCallingSupportChanged, TransactionIRadioConfigIndicationOnSimultaneousCallingSupportChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioConfigIndication, MethodIRadioConfigIndicationOnSimultaneousCallingSupportChanged, _err)
 	}

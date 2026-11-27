@@ -82,7 +82,7 @@ func (p *ProcessResultImplProxy) OnCaptureCompleted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProcessResultImpl, MethodIProcessResultImplOnCaptureCompleted, TransactionIProcessResultImplOnCaptureCompleted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProcessResultImpl, MethodIProcessResultImplOnCaptureCompleted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProcessResultImpl, MethodIProcessResultImplOnCaptureCompleted, _err)
 	}
@@ -137,7 +137,7 @@ func (p *ProcessResultImplProxy) OnCaptureProcessProgressed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProcessResultImpl, MethodIProcessResultImplOnCaptureProcessProgressed, TransactionIProcessResultImplOnCaptureProcessProgressed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProcessResultImpl, MethodIProcessResultImplOnCaptureProcessProgressed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProcessResultImpl, MethodIProcessResultImplOnCaptureProcessProgressed, _err)
 	}

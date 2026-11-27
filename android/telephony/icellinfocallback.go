@@ -59,7 +59,9 @@ func (p *CellInfoCallbackProxy) OnCellInfo(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if state == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(state)))
 			for _, _item := range state {
 				_data.WriteInt32(1)
@@ -73,7 +75,9 @@ func (p *CellInfoCallbackProxy) OnCellInfo(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if state == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(state)))
 					for _, _item := range state {
 						_data.WriteInt32(1)
@@ -86,7 +90,7 @@ func (p *CellInfoCallbackProxy) OnCellInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICellInfoCallback, MethodICellInfoCallbackOnCellInfo, TransactionICellInfoCallbackOnCellInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICellInfoCallback, MethodICellInfoCallbackOnCellInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICellInfoCallback, MethodICellInfoCallbackOnCellInfo, _err)
 	}
@@ -140,7 +144,7 @@ func (p *CellInfoCallbackProxy) OnError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICellInfoCallback, MethodICellInfoCallbackOnError, TransactionICellInfoCallbackOnError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICellInfoCallback, MethodICellInfoCallbackOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICellInfoCallback, MethodICellInfoCallbackOnError, _err)
 	}

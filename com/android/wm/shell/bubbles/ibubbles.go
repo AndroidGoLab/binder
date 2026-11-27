@@ -97,7 +97,7 @@ func (p *BubblesProxy) RegisterBubbleListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBubbles, MethodIBubblesRegisterBubbleListener, TransactionIBubblesRegisterBubbleListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBubbles, MethodIBubblesRegisterBubbleListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBubbles, MethodIBubblesRegisterBubbleListener, _err)
 	}
@@ -149,7 +149,7 @@ func (p *BubblesProxy) UnregisterBubbleListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBubbles, MethodIBubblesUnregisterBubbleListener, TransactionIBubblesUnregisterBubbleListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBubbles, MethodIBubblesUnregisterBubbleListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBubbles, MethodIBubblesUnregisterBubbleListener, _err)
 	}
@@ -204,7 +204,7 @@ func (p *BubblesProxy) ShowBubble(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBubbles, MethodIBubblesShowBubble, TransactionIBubblesShowBubble)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBubbles, MethodIBubblesShowBubble)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBubbles, MethodIBubblesShowBubble, _err)
 	}
@@ -248,7 +248,7 @@ func (p *BubblesProxy) RemoveBubble(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBubbles, MethodIBubblesRemoveBubble, TransactionIBubblesRemoveBubble)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBubbles, MethodIBubblesRemoveBubble)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBubbles, MethodIBubblesRemoveBubble, _err)
 	}
@@ -276,7 +276,7 @@ func (p *BubblesProxy) RemoveAllBubbles(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBubbles)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBubbles, MethodIBubblesRemoveAllBubbles, TransactionIBubblesRemoveAllBubbles)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBubbles, MethodIBubblesRemoveAllBubbles)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBubbles, MethodIBubblesRemoveAllBubbles, _err)
 	}
@@ -304,7 +304,7 @@ func (p *BubblesProxy) CollapseBubbles(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBubbles)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBubbles, MethodIBubblesCollapseBubbles, TransactionIBubblesCollapseBubbles)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBubbles, MethodIBubblesCollapseBubbles)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBubbles, MethodIBubblesCollapseBubbles, _err)
 	}
@@ -353,7 +353,7 @@ func (p *BubblesProxy) OnBubbleDrag(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBubbles, MethodIBubblesOnBubbleDrag, TransactionIBubblesOnBubbleDrag)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBubbles, MethodIBubblesOnBubbleDrag)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBubbles, MethodIBubblesOnBubbleDrag, _err)
 	}
@@ -402,7 +402,7 @@ func (p *BubblesProxy) ShowUserEducation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBubbles, MethodIBubblesShowUserEducation, TransactionIBubblesShowUserEducation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBubbles, MethodIBubblesShowUserEducation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBubbles, MethodIBubblesShowUserEducation, _err)
 	}

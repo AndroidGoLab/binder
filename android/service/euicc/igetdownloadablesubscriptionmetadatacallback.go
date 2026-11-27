@@ -73,7 +73,7 @@ func (p *GetDownloadableSubscriptionMetadataCallbackProxy) OnComplete(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGetDownloadableSubscriptionMetadataCallback, MethodIGetDownloadableSubscriptionMetadataCallbackOnComplete, TransactionIGetDownloadableSubscriptionMetadataCallbackOnComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGetDownloadableSubscriptionMetadataCallback, MethodIGetDownloadableSubscriptionMetadataCallbackOnComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGetDownloadableSubscriptionMetadataCallback, MethodIGetDownloadableSubscriptionMetadataCallbackOnComplete, _err)
 	}

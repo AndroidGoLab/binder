@@ -79,7 +79,7 @@ func (p *DetectorSessionStorageServiceProxy) OpenFile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDetectorSessionStorageService, MethodIDetectorSessionStorageServiceOpenFile, TransactionIDetectorSessionStorageServiceOpenFile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDetectorSessionStorageService, MethodIDetectorSessionStorageServiceOpenFile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDetectorSessionStorageService, MethodIDetectorSessionStorageServiceOpenFile, _err)
 	}

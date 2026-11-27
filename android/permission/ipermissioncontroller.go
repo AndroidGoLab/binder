@@ -156,7 +156,7 @@ func (p *PermissionControllerProxy) RevokeRuntimePermissions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionController, MethodIPermissionControllerRevokeRuntimePermissions, TransactionIPermissionControllerRevokeRuntimePermissions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionController, MethodIPermissionControllerRevokeRuntimePermissions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionController, MethodIPermissionControllerRevokeRuntimePermissions, _err)
 	}
@@ -211,7 +211,7 @@ func (p *PermissionControllerProxy) GetRuntimePermissionBackup(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionController, MethodIPermissionControllerGetRuntimePermissionBackup, TransactionIPermissionControllerGetRuntimePermissionBackup)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionController, MethodIPermissionControllerGetRuntimePermissionBackup)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionController, MethodIPermissionControllerGetRuntimePermissionBackup, _err)
 	}
@@ -266,7 +266,7 @@ func (p *PermissionControllerProxy) StageAndApplyRuntimePermissionsBackup(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionController, MethodIPermissionControllerStageAndApplyRuntimePermissionsBackup, TransactionIPermissionControllerStageAndApplyRuntimePermissionsBackup)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionController, MethodIPermissionControllerStageAndApplyRuntimePermissionsBackup)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionController, MethodIPermissionControllerStageAndApplyRuntimePermissionsBackup, _err)
 	}
@@ -332,7 +332,7 @@ func (p *PermissionControllerProxy) ApplyStagedRuntimePermissionBackup(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionController, MethodIPermissionControllerApplyStagedRuntimePermissionBackup, TransactionIPermissionControllerApplyStagedRuntimePermissionBackup)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionController, MethodIPermissionControllerApplyStagedRuntimePermissionBackup)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionController, MethodIPermissionControllerApplyStagedRuntimePermissionBackup, _err)
 	}
@@ -387,7 +387,7 @@ func (p *PermissionControllerProxy) GetAppPermissions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionController, MethodIPermissionControllerGetAppPermissions, TransactionIPermissionControllerGetAppPermissions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionController, MethodIPermissionControllerGetAppPermissions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionController, MethodIPermissionControllerGetAppPermissions, _err)
 	}
@@ -436,7 +436,7 @@ func (p *PermissionControllerProxy) RevokeRuntimePermission(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionController, MethodIPermissionControllerRevokeRuntimePermission, TransactionIPermissionControllerRevokeRuntimePermission)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionController, MethodIPermissionControllerRevokeRuntimePermission)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionController, MethodIPermissionControllerRevokeRuntimePermission, _err)
 	}
@@ -473,7 +473,9 @@ func (p *PermissionControllerProxy) CountPermissionApps(
 		"Lcom/android/internal/infra/AndroidFuture;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if permissionNames == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(permissionNames)))
 			for _, _item := range permissionNames {
 				_data.WriteString16(_item)
@@ -489,7 +491,9 @@ func (p *PermissionControllerProxy) CountPermissionApps(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if permissionNames == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(permissionNames)))
 					for _, _item := range permissionNames {
 						_data.WriteString16(_item)
@@ -506,7 +510,7 @@ func (p *PermissionControllerProxy) CountPermissionApps(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionController, MethodIPermissionControllerCountPermissionApps, TransactionIPermissionControllerCountPermissionApps)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionController, MethodIPermissionControllerCountPermissionApps)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionController, MethodIPermissionControllerCountPermissionApps, _err)
 	}
@@ -566,7 +570,7 @@ func (p *PermissionControllerProxy) GetPermissionUsages(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionController, MethodIPermissionControllerGetPermissionUsages, TransactionIPermissionControllerGetPermissionUsages)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionController, MethodIPermissionControllerGetPermissionUsages)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionController, MethodIPermissionControllerGetPermissionUsages, _err)
 	}
@@ -632,7 +636,7 @@ func (p *PermissionControllerProxy) SetRuntimePermissionGrantStateByDeviceAdminF
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionController, MethodIPermissionControllerSetRuntimePermissionGrantStateByDeviceAdminFromParams, TransactionIPermissionControllerSetRuntimePermissionGrantStateByDeviceAdminFromParams)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionController, MethodIPermissionControllerSetRuntimePermissionGrantStateByDeviceAdminFromParams)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionController, MethodIPermissionControllerSetRuntimePermissionGrantStateByDeviceAdminFromParams, _err)
 	}
@@ -682,7 +686,7 @@ func (p *PermissionControllerProxy) GrantOrUpgradeDefaultRuntimePermissions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionController, MethodIPermissionControllerGrantOrUpgradeDefaultRuntimePermissions, TransactionIPermissionControllerGrantOrUpgradeDefaultRuntimePermissions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionController, MethodIPermissionControllerGrantOrUpgradeDefaultRuntimePermissions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionController, MethodIPermissionControllerGrantOrUpgradeDefaultRuntimePermissions, _err)
 	}
@@ -731,7 +735,7 @@ func (p *PermissionControllerProxy) NotifyOneTimePermissionSessionTimeout(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionController, MethodIPermissionControllerNotifyOneTimePermissionSessionTimeout, TransactionIPermissionControllerNotifyOneTimePermissionSessionTimeout)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionController, MethodIPermissionControllerNotifyOneTimePermissionSessionTimeout)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionController, MethodIPermissionControllerNotifyOneTimePermissionSessionTimeout, _err)
 	}
@@ -786,7 +790,7 @@ func (p *PermissionControllerProxy) UpdateUserSensitiveForApp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionController, MethodIPermissionControllerUpdateUserSensitiveForApp, TransactionIPermissionControllerUpdateUserSensitiveForApp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionController, MethodIPermissionControllerUpdateUserSensitiveForApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionController, MethodIPermissionControllerUpdateUserSensitiveForApp, _err)
 	}
@@ -841,7 +845,7 @@ func (p *PermissionControllerProxy) GetPrivilegesDescriptionStringForProfile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionController, MethodIPermissionControllerGetPrivilegesDescriptionStringForProfile, TransactionIPermissionControllerGetPrivilegesDescriptionStringForProfile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionController, MethodIPermissionControllerGetPrivilegesDescriptionStringForProfile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionController, MethodIPermissionControllerGetPrivilegesDescriptionStringForProfile, _err)
 	}
@@ -896,7 +900,7 @@ func (p *PermissionControllerProxy) GetPlatformPermissionsForGroup(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionController, MethodIPermissionControllerGetPlatformPermissionsForGroup, TransactionIPermissionControllerGetPlatformPermissionsForGroup)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionController, MethodIPermissionControllerGetPlatformPermissionsForGroup)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionController, MethodIPermissionControllerGetPlatformPermissionsForGroup, _err)
 	}
@@ -951,7 +955,7 @@ func (p *PermissionControllerProxy) GetGroupOfPlatformPermission(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionController, MethodIPermissionControllerGetGroupOfPlatformPermission, TransactionIPermissionControllerGetGroupOfPlatformPermission)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionController, MethodIPermissionControllerGetGroupOfPlatformPermission)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionController, MethodIPermissionControllerGetGroupOfPlatformPermission, _err)
 	}
@@ -1001,7 +1005,7 @@ func (p *PermissionControllerProxy) GetUnusedAppCount(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionController, MethodIPermissionControllerGetUnusedAppCount, TransactionIPermissionControllerGetUnusedAppCount)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionController, MethodIPermissionControllerGetUnusedAppCount)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionController, MethodIPermissionControllerGetUnusedAppCount, _err)
 	}
@@ -1056,7 +1060,7 @@ func (p *PermissionControllerProxy) GetHibernationEligibility(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionController, MethodIPermissionControllerGetHibernationEligibility, TransactionIPermissionControllerGetHibernationEligibility)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionController, MethodIPermissionControllerGetHibernationEligibility)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionController, MethodIPermissionControllerGetHibernationEligibility, _err)
 	}
@@ -1096,7 +1100,9 @@ func (p *PermissionControllerProxy) RevokeSelfPermissionsOnKill(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
-		{
+		if permissions == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(permissions)))
 			for _, _item := range permissions {
 				_data.WriteString16(_item)
@@ -1114,7 +1120,9 @@ func (p *PermissionControllerProxy) RevokeSelfPermissionsOnKill(
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
-				{
+				if permissions == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(permissions)))
 					for _, _item := range permissions {
 						_data.WriteString16(_item)
@@ -1131,7 +1139,7 @@ func (p *PermissionControllerProxy) RevokeSelfPermissionsOnKill(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionController, MethodIPermissionControllerRevokeSelfPermissionsOnKill, TransactionIPermissionControllerRevokeSelfPermissionsOnKill)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionController, MethodIPermissionControllerRevokeSelfPermissionsOnKill)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionController, MethodIPermissionControllerRevokeSelfPermissionsOnKill, _err)
 	}

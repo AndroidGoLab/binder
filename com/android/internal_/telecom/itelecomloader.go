@@ -75,7 +75,7 @@ func (p *TelecomLoaderProxy) CreateTelecomService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITelecomLoader, MethodITelecomLoaderCreateTelecomService, TransactionITelecomLoaderCreateTelecomService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITelecomLoader, MethodITelecomLoaderCreateTelecomService)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelecomLoader, MethodITelecomLoaderCreateTelecomService, _err)
 	}

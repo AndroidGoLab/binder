@@ -19,8 +19,16 @@ func (s *SharedSecretParameters) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	p.WriteByteArray(s.Seed)
-	p.WriteByteArray(s.Nonce)
+	if s.Seed == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Seed)
+	}
+	if s.Nonce == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Nonce)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

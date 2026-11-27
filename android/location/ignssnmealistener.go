@@ -72,7 +72,7 @@ func (p *GnssNmeaListenerProxy) OnNmeaReceived(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssNmeaListener, MethodIGnssNmeaListenerOnNmeaReceived, TransactionIGnssNmeaListenerOnNmeaReceived)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnssNmeaListener, MethodIGnssNmeaListenerOnNmeaReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssNmeaListener, MethodIGnssNmeaListenerOnNmeaReceived, _err)
 	}

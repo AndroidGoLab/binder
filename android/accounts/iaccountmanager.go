@@ -210,7 +210,7 @@ func (p *AccountManagerProxy) GetPassword(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerGetPassword, TransactionIAccountManagerGetPassword)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerGetPassword)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerGetPassword, _err)
 	}
@@ -281,7 +281,7 @@ func (p *AccountManagerProxy) GetUserData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerGetUserData, TransactionIAccountManagerGetUserData)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerGetUserData)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerGetUserData, _err)
 	}
@@ -341,7 +341,7 @@ func (p *AccountManagerProxy) GetAuthenticatorTypes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerGetAuthenticatorTypes, TransactionIAccountManagerGetAuthenticatorTypes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerGetAuthenticatorTypes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerGetAuthenticatorTypes, _err)
 	}
@@ -429,7 +429,7 @@ func (p *AccountManagerProxy) GetAccountsForPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerGetAccountsForPackage, TransactionIAccountManagerGetAccountsForPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerGetAccountsForPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerGetAccountsForPackage, _err)
 	}
@@ -517,7 +517,7 @@ func (p *AccountManagerProxy) GetAccountsByTypeForPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerGetAccountsByTypeForPackage, TransactionIAccountManagerGetAccountsByTypeForPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerGetAccountsByTypeForPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerGetAccountsByTypeForPackage, _err)
 	}
@@ -604,7 +604,7 @@ func (p *AccountManagerProxy) GetAccountsAsUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerGetAccountsAsUser, TransactionIAccountManagerGetAccountsAsUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerGetAccountsAsUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerGetAccountsAsUser, _err)
 	}
@@ -689,7 +689,9 @@ func (p *AccountManagerProxy) HasFeatures(
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		{
+		if features == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(features)))
 			for _, _item := range features {
 				_data.WriteString16(_item)
@@ -711,7 +713,9 @@ func (p *AccountManagerProxy) HasFeatures(
 					return _err
 				}
 			case 2:
-				{
+				if features == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(features)))
 					for _, _item := range features {
 						_data.WriteString16(_item)
@@ -725,7 +729,7 @@ func (p *AccountManagerProxy) HasFeatures(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerHasFeatures, TransactionIAccountManagerHasFeatures)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerHasFeatures)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerHasFeatures, _err)
 	}
@@ -788,7 +792,9 @@ func (p *AccountManagerProxy) GetAccountByTypeAndFeatures(
 			return _err
 		}
 		_data.WriteString16(accountType)
-		{
+		if features == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(features)))
 			for _, _item := range features {
 				_data.WriteString16(_item)
@@ -806,7 +812,9 @@ func (p *AccountManagerProxy) GetAccountByTypeAndFeatures(
 			case 1:
 				_data.WriteString16(accountType)
 			case 2:
-				{
+				if features == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(features)))
 					for _, _item := range features {
 						_data.WriteString16(_item)
@@ -818,7 +826,7 @@ func (p *AccountManagerProxy) GetAccountByTypeAndFeatures(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerGetAccountByTypeAndFeatures, TransactionIAccountManagerGetAccountByTypeAndFeatures)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerGetAccountByTypeAndFeatures)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerGetAccountByTypeAndFeatures, _err)
 	}
@@ -881,7 +889,9 @@ func (p *AccountManagerProxy) GetAccountsByFeatures(
 			return _err
 		}
 		_data.WriteString16(accountType)
-		{
+		if features == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(features)))
 			for _, _item := range features {
 				_data.WriteString16(_item)
@@ -899,7 +909,9 @@ func (p *AccountManagerProxy) GetAccountsByFeatures(
 			case 1:
 				_data.WriteString16(accountType)
 			case 2:
-				{
+				if features == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(features)))
 					for _, _item := range features {
 						_data.WriteString16(_item)
@@ -911,7 +923,7 @@ func (p *AccountManagerProxy) GetAccountsByFeatures(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerGetAccountsByFeatures, TransactionIAccountManagerGetAccountsByFeatures)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerGetAccountsByFeatures)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerGetAccountsByFeatures, _err)
 	}
@@ -1002,7 +1014,7 @@ func (p *AccountManagerProxy) AddAccountExplicitly(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerAddAccountExplicitly, TransactionIAccountManagerAddAccountExplicitly)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerAddAccountExplicitly)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerAddAccountExplicitly, _err)
 	}
@@ -1096,7 +1108,7 @@ func (p *AccountManagerProxy) RemoveAccountAsUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerRemoveAccountAsUser, TransactionIAccountManagerRemoveAccountAsUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerRemoveAccountAsUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerRemoveAccountAsUser, _err)
 	}
@@ -1162,7 +1174,7 @@ func (p *AccountManagerProxy) RemoveAccountExplicitly(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerRemoveAccountExplicitly, TransactionIAccountManagerRemoveAccountExplicitly)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerRemoveAccountExplicitly)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerRemoveAccountExplicitly, _err)
 	}
@@ -1251,7 +1263,7 @@ func (p *AccountManagerProxy) CopyAccountToUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerCopyAccountToUser, TransactionIAccountManagerCopyAccountToUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerCopyAccountToUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerCopyAccountToUser, _err)
 	}
@@ -1316,7 +1328,7 @@ func (p *AccountManagerProxy) InvalidateAuthToken(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerInvalidateAuthToken, TransactionIAccountManagerInvalidateAuthToken)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerInvalidateAuthToken)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerInvalidateAuthToken, _err)
 	}
@@ -1382,7 +1394,7 @@ func (p *AccountManagerProxy) PeekAuthToken(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerPeekAuthToken, TransactionIAccountManagerPeekAuthToken)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerPeekAuthToken)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerPeekAuthToken, _err)
 	}
@@ -1458,7 +1470,7 @@ func (p *AccountManagerProxy) SetAuthToken(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerSetAuthToken, TransactionIAccountManagerSetAuthToken)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerSetAuthToken)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerSetAuthToken, _err)
 	}
@@ -1524,7 +1536,7 @@ func (p *AccountManagerProxy) SetPassword(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerSetPassword, TransactionIAccountManagerSetPassword)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerSetPassword)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerSetPassword, _err)
 	}
@@ -1585,7 +1597,7 @@ func (p *AccountManagerProxy) ClearPassword(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerClearPassword, TransactionIAccountManagerClearPassword)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerClearPassword)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerClearPassword, _err)
 	}
@@ -1656,7 +1668,7 @@ func (p *AccountManagerProxy) SetUserData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerSetUserData, TransactionIAccountManagerSetUserData)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerSetUserData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerSetUserData, _err)
 	}
@@ -1732,7 +1744,7 @@ func (p *AccountManagerProxy) UpdateAppPermission(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerUpdateAppPermission, TransactionIAccountManagerUpdateAppPermission)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerUpdateAppPermission)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerUpdateAppPermission, _err)
 	}
@@ -1832,7 +1844,7 @@ func (p *AccountManagerProxy) GetAuthToken(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerGetAuthToken, TransactionIAccountManagerGetAuthToken)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerGetAuthToken)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerGetAuthToken, _err)
 	}
@@ -1900,7 +1912,9 @@ func (p *AccountManagerProxy) AddAccount(
 		}
 		_data.WriteString16(accountType)
 		_data.WriteString16(authTokenType)
-		{
+		if requiredFeatures == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(requiredFeatures)))
 			for _, _item := range requiredFeatures {
 				_data.WriteString16(_item)
@@ -1924,7 +1938,9 @@ func (p *AccountManagerProxy) AddAccount(
 			case 2:
 				_data.WriteString16(authTokenType)
 			case 3:
-				{
+				if requiredFeatures == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(requiredFeatures)))
 					for _, _item := range requiredFeatures {
 						_data.WriteString16(_item)
@@ -1941,7 +1957,7 @@ func (p *AccountManagerProxy) AddAccount(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerAddAccount, TransactionIAccountManagerAddAccount)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerAddAccount)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerAddAccount, _err)
 	}
@@ -2011,7 +2027,9 @@ func (p *AccountManagerProxy) AddAccountAsUser(
 		}
 		_data.WriteString16(accountType)
 		_data.WriteString16(authTokenType)
-		{
+		if requiredFeatures == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(requiredFeatures)))
 			for _, _item := range requiredFeatures {
 				_data.WriteString16(_item)
@@ -2036,7 +2054,9 @@ func (p *AccountManagerProxy) AddAccountAsUser(
 			case 2:
 				_data.WriteString16(authTokenType)
 			case 3:
-				{
+				if requiredFeatures == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(requiredFeatures)))
 					for _, _item := range requiredFeatures {
 						_data.WriteString16(_item)
@@ -2055,7 +2075,7 @@ func (p *AccountManagerProxy) AddAccountAsUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerAddAccountAsUser, TransactionIAccountManagerAddAccountAsUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerAddAccountAsUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerAddAccountAsUser, _err)
 	}
@@ -2155,7 +2175,7 @@ func (p *AccountManagerProxy) UpdateCredentials(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerUpdateCredentials, TransactionIAccountManagerUpdateCredentials)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerUpdateCredentials)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerUpdateCredentials, _err)
 	}
@@ -2233,7 +2253,7 @@ func (p *AccountManagerProxy) EditProperties(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerEditProperties, TransactionIAccountManagerEditProperties)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerEditProperties)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerEditProperties, _err)
 	}
@@ -2333,7 +2353,7 @@ func (p *AccountManagerProxy) ConfirmCredentialsAsUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerConfirmCredentialsAsUser, TransactionIAccountManagerConfirmCredentialsAsUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerConfirmCredentialsAsUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerConfirmCredentialsAsUser, _err)
 	}
@@ -2399,7 +2419,7 @@ func (p *AccountManagerProxy) AccountAuthenticated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerAccountAuthenticated, TransactionIAccountManagerAccountAuthenticated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerAccountAuthenticated)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerAccountAuthenticated, _err)
 	}
@@ -2477,7 +2497,7 @@ func (p *AccountManagerProxy) GetAuthTokenLabel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerGetAuthTokenLabel, TransactionIAccountManagerGetAuthTokenLabel)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerGetAuthTokenLabel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerGetAuthTokenLabel, _err)
 	}
@@ -2546,7 +2566,7 @@ func (p *AccountManagerProxy) AddSharedAccountsFromParentUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerAddSharedAccountsFromParentUser, TransactionIAccountManagerAddSharedAccountsFromParentUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerAddSharedAccountsFromParentUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerAddSharedAccountsFromParentUser, _err)
 	}
@@ -2625,7 +2645,7 @@ func (p *AccountManagerProxy) RenameAccount(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerRenameAccount, TransactionIAccountManagerRenameAccount)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerRenameAccount)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerRenameAccount, _err)
 	}
@@ -2691,7 +2711,7 @@ func (p *AccountManagerProxy) GetPreviousName(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerGetPreviousName, TransactionIAccountManagerGetPreviousName)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerGetPreviousName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerGetPreviousName, _err)
 	}
@@ -2759,7 +2779,9 @@ func (p *AccountManagerProxy) StartAddAccountSession(
 		}
 		_data.WriteString16(accountType)
 		_data.WriteString16(authTokenType)
-		{
+		if requiredFeatures == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(requiredFeatures)))
 			for _, _item := range requiredFeatures {
 				_data.WriteString16(_item)
@@ -2783,7 +2805,9 @@ func (p *AccountManagerProxy) StartAddAccountSession(
 			case 2:
 				_data.WriteString16(authTokenType)
 			case 3:
-				{
+				if requiredFeatures == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(requiredFeatures)))
 					for _, _item := range requiredFeatures {
 						_data.WriteString16(_item)
@@ -2800,7 +2824,7 @@ func (p *AccountManagerProxy) StartAddAccountSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerStartAddAccountSession, TransactionIAccountManagerStartAddAccountSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerStartAddAccountSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerStartAddAccountSession, _err)
 	}
@@ -2900,7 +2924,7 @@ func (p *AccountManagerProxy) StartUpdateCredentialsSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerStartUpdateCredentialsSession, TransactionIAccountManagerStartUpdateCredentialsSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerStartUpdateCredentialsSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerStartUpdateCredentialsSession, _err)
 	}
@@ -3000,7 +3024,7 @@ func (p *AccountManagerProxy) FinishSessionAsUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerFinishSessionAsUser, TransactionIAccountManagerFinishSessionAsUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerFinishSessionAsUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerFinishSessionAsUser, _err)
 	}
@@ -3066,7 +3090,7 @@ func (p *AccountManagerProxy) SomeUserHasAccount(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerSomeUserHasAccount, TransactionIAccountManagerSomeUserHasAccount)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerSomeUserHasAccount)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerSomeUserHasAccount, _err)
 	}
@@ -3150,7 +3174,7 @@ func (p *AccountManagerProxy) IsCredentialsUpdateSuggested(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerIsCredentialsUpdateSuggested, TransactionIAccountManagerIsCredentialsUpdateSuggested)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerIsCredentialsUpdateSuggested)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerIsCredentialsUpdateSuggested, _err)
 	}
@@ -3216,7 +3240,7 @@ func (p *AccountManagerProxy) GetPackagesAndVisibilityForAccount(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerGetPackagesAndVisibilityForAccount, TransactionIAccountManagerGetPackagesAndVisibilityForAccount)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerGetPackagesAndVisibilityForAccount)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerGetPackagesAndVisibilityForAccount, _err)
 	}
@@ -3344,7 +3368,7 @@ func (p *AccountManagerProxy) AddAccountExplicitlyWithVisibility(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerAddAccountExplicitlyWithVisibility, TransactionIAccountManagerAddAccountExplicitlyWithVisibility)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerAddAccountExplicitlyWithVisibility)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerAddAccountExplicitlyWithVisibility, _err)
 	}
@@ -3425,7 +3449,7 @@ func (p *AccountManagerProxy) SetAccountVisibility(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerSetAccountVisibility, TransactionIAccountManagerSetAccountVisibility)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerSetAccountVisibility)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerSetAccountVisibility, _err)
 	}
@@ -3496,7 +3520,7 @@ func (p *AccountManagerProxy) GetAccountVisibility(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerGetAccountVisibility, TransactionIAccountManagerGetAccountVisibility)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerGetAccountVisibility)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerGetAccountVisibility, _err)
 	}
@@ -3561,7 +3585,7 @@ func (p *AccountManagerProxy) GetAccountsAndVisibilityForPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerGetAccountsAndVisibilityForPackage, TransactionIAccountManagerGetAccountsAndVisibilityForPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerGetAccountsAndVisibilityForPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerGetAccountsAndVisibilityForPackage, _err)
 	}
@@ -3628,7 +3652,9 @@ func (p *AccountManagerProxy) RegisterAccountListener(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if accountTypes == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(accountTypes)))
 			for _, _item := range accountTypes {
 				_data.WriteString16(_item)
@@ -3640,7 +3666,9 @@ func (p *AccountManagerProxy) RegisterAccountListener(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if accountTypes == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(accountTypes)))
 					for _, _item := range accountTypes {
 						_data.WriteString16(_item)
@@ -3652,7 +3680,7 @@ func (p *AccountManagerProxy) RegisterAccountListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerRegisterAccountListener, TransactionIAccountManagerRegisterAccountListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerRegisterAccountListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerRegisterAccountListener, _err)
 	}
@@ -3698,7 +3726,9 @@ func (p *AccountManagerProxy) UnregisterAccountListener(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if accountTypes == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(accountTypes)))
 			for _, _item := range accountTypes {
 				_data.WriteString16(_item)
@@ -3710,7 +3740,9 @@ func (p *AccountManagerProxy) UnregisterAccountListener(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if accountTypes == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(accountTypes)))
 					for _, _item := range accountTypes {
 						_data.WriteString16(_item)
@@ -3722,7 +3754,7 @@ func (p *AccountManagerProxy) UnregisterAccountListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerUnregisterAccountListener, TransactionIAccountManagerUnregisterAccountListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerUnregisterAccountListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerUnregisterAccountListener, _err)
 	}
@@ -3799,7 +3831,7 @@ func (p *AccountManagerProxy) HasAccountAccess(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerHasAccountAccess, TransactionIAccountManagerHasAccountAccess)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerHasAccountAccess)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerHasAccountAccess, _err)
 	}
@@ -3885,7 +3917,7 @@ func (p *AccountManagerProxy) CreateRequestAccountAccessIntentSenderAsUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerCreateRequestAccountAccessIntentSenderAsUser, TransactionIAccountManagerCreateRequestAccountAccessIntentSenderAsUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerCreateRequestAccountAccessIntentSenderAsUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerCreateRequestAccountAccessIntentSenderAsUser, _err)
 	}
@@ -3955,7 +3987,7 @@ func (p *AccountManagerProxy) OnAccountAccessed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManager, MethodIAccountManagerOnAccountAccessed, TransactionIAccountManagerOnAccountAccessed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerOnAccountAccessed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerOnAccountAccessed, _err)
 	}

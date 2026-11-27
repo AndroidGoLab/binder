@@ -105,7 +105,7 @@ func (p *NetworkStatsServiceProxy) OpenSession(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorINetworkStatsService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkStatsService, MethodINetworkStatsServiceOpenSession, TransactionINetworkStatsServiceOpenSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsService, MethodINetworkStatsServiceOpenSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsService, MethodINetworkStatsServiceOpenSession, _err)
 	}
@@ -182,7 +182,7 @@ func (p *NetworkStatsServiceProxy) OpenSessionForUsageStats(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkStatsService, MethodINetworkStatsServiceOpenSessionForUsageStats, TransactionINetworkStatsServiceOpenSessionForUsageStats)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsService, MethodINetworkStatsServiceOpenSessionForUsageStats)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsService, MethodINetworkStatsServiceOpenSessionForUsageStats, _err)
 	}
@@ -250,7 +250,7 @@ func (p *NetworkStatsServiceProxy) GetDataLayerSnapshotForUid(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkStatsService, MethodINetworkStatsServiceGetDataLayerSnapshotForUid, TransactionINetworkStatsServiceGetDataLayerSnapshotForUid)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsService, MethodINetworkStatsServiceGetDataLayerSnapshotForUid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsService, MethodINetworkStatsServiceGetDataLayerSnapshotForUid, _err)
 	}
@@ -315,7 +315,7 @@ func (p *NetworkStatsServiceProxy) GetUidStatsForTransport(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkStatsService, MethodINetworkStatsServiceGetUidStatsForTransport, TransactionINetworkStatsServiceGetUidStatsForTransport)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsService, MethodINetworkStatsServiceGetUidStatsForTransport)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsService, MethodINetworkStatsServiceGetUidStatsForTransport, _err)
 	}
@@ -364,7 +364,7 @@ func (p *NetworkStatsServiceProxy) GetMobileIfaces(
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkStatsService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkStatsService, MethodINetworkStatsServiceGetMobileIfaces, TransactionINetworkStatsServiceGetMobileIfaces)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsService, MethodINetworkStatsServiceGetMobileIfaces)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsService, MethodINetworkStatsServiceGetMobileIfaces, _err)
 	}
@@ -447,7 +447,7 @@ func (p *NetworkStatsServiceProxy) IncrementOperationCount(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkStatsService, MethodINetworkStatsServiceIncrementOperationCount, TransactionINetworkStatsServiceIncrementOperationCount)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsService, MethodINetworkStatsServiceIncrementOperationCount)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsService, MethodINetworkStatsServiceIncrementOperationCount, _err)
 	}
@@ -503,7 +503,9 @@ func (p *NetworkStatsServiceProxy) NotifyNetworkStatus(
 		"[Landroid/net/UnderlyingNetworkInfo;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if defaultNetworks == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(defaultNetworks)))
 			for _, _item := range defaultNetworks {
 				_data.WriteInt32(1)
@@ -528,7 +530,9 @@ func (p *NetworkStatsServiceProxy) NotifyNetworkStatus(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if defaultNetworks == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(defaultNetworks)))
 					for _, _item := range defaultNetworks {
 						_data.WriteInt32(1)
@@ -555,7 +559,7 @@ func (p *NetworkStatsServiceProxy) NotifyNetworkStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkStatsService, MethodINetworkStatsServiceNotifyNetworkStatus, TransactionINetworkStatsServiceNotifyNetworkStatus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsService, MethodINetworkStatsServiceNotifyNetworkStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsService, MethodINetworkStatsServiceNotifyNetworkStatus, _err)
 	}
@@ -594,7 +598,7 @@ func (p *NetworkStatsServiceProxy) ForceUpdate(
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkStatsService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkStatsService, MethodINetworkStatsServiceForceUpdate, TransactionINetworkStatsServiceForceUpdate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsService, MethodINetworkStatsServiceForceUpdate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsService, MethodINetworkStatsServiceForceUpdate, _err)
 	}
@@ -670,7 +674,7 @@ func (p *NetworkStatsServiceProxy) RegisterUsageCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkStatsService, MethodINetworkStatsServiceRegisterUsageCallback, TransactionINetworkStatsServiceRegisterUsageCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsService, MethodINetworkStatsServiceRegisterUsageCallback)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsService, MethodINetworkStatsServiceRegisterUsageCallback, _err)
 	}
@@ -743,7 +747,7 @@ func (p *NetworkStatsServiceProxy) UnregisterUsageRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkStatsService, MethodINetworkStatsServiceUnregisterUsageRequest, TransactionINetworkStatsServiceUnregisterUsageRequest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsService, MethodINetworkStatsServiceUnregisterUsageRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsService, MethodINetworkStatsServiceUnregisterUsageRequest, _err)
 	}
@@ -803,7 +807,7 @@ func (p *NetworkStatsServiceProxy) GetUidStats(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkStatsService, MethodINetworkStatsServiceGetUidStats, TransactionINetworkStatsServiceGetUidStats)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsService, MethodINetworkStatsServiceGetUidStats)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsService, MethodINetworkStatsServiceGetUidStats, _err)
 	}
@@ -868,7 +872,7 @@ func (p *NetworkStatsServiceProxy) GetIfaceStats(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkStatsService, MethodINetworkStatsServiceGetIfaceStats, TransactionINetworkStatsServiceGetIfaceStats)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsService, MethodINetworkStatsServiceGetIfaceStats)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsService, MethodINetworkStatsServiceGetIfaceStats, _err)
 	}
@@ -928,7 +932,7 @@ func (p *NetworkStatsServiceProxy) GetTotalStats(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkStatsService, MethodINetworkStatsServiceGetTotalStats, TransactionINetworkStatsServiceGetTotalStats)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsService, MethodINetworkStatsServiceGetTotalStats)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsService, MethodINetworkStatsServiceGetTotalStats, _err)
 	}
@@ -1001,7 +1005,7 @@ func (p *NetworkStatsServiceProxy) RegisterNetworkStatsProvider(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkStatsService, MethodINetworkStatsServiceRegisterNetworkStatsProvider, TransactionINetworkStatsServiceRegisterNetworkStatsProvider)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsService, MethodINetworkStatsServiceRegisterNetworkStatsProvider)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsService, MethodINetworkStatsServiceRegisterNetworkStatsProvider, _err)
 	}
@@ -1074,7 +1078,7 @@ func (p *NetworkStatsServiceProxy) NoteUidForeground(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkStatsService, MethodINetworkStatsServiceNoteUidForeground, TransactionINetworkStatsServiceNoteUidForeground)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsService, MethodINetworkStatsServiceNoteUidForeground)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsService, MethodINetworkStatsServiceNoteUidForeground, _err)
 	}
@@ -1129,7 +1133,7 @@ func (p *NetworkStatsServiceProxy) AdvisePersistThreshold(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkStatsService, MethodINetworkStatsServiceAdvisePersistThreshold, TransactionINetworkStatsServiceAdvisePersistThreshold)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsService, MethodINetworkStatsServiceAdvisePersistThreshold)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsService, MethodINetworkStatsServiceAdvisePersistThreshold, _err)
 	}
@@ -1194,7 +1198,7 @@ func (p *NetworkStatsServiceProxy) SetStatsProviderWarningAndLimitAsync(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkStatsService, MethodINetworkStatsServiceSetStatsProviderWarningAndLimitAsync, TransactionINetworkStatsServiceSetStatsProviderWarningAndLimitAsync)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsService, MethodINetworkStatsServiceSetStatsProviderWarningAndLimitAsync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsService, MethodINetworkStatsServiceSetStatsProviderWarningAndLimitAsync, _err)
 	}

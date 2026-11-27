@@ -81,7 +81,7 @@ func (p *VoldTaskListenerProxy) OnStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoldTaskListener, MethodIVoldTaskListenerOnStatus, TransactionIVoldTaskListenerOnStatus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoldTaskListener, MethodIVoldTaskListenerOnStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoldTaskListener, MethodIVoldTaskListenerOnStatus, _err)
 	}
@@ -136,7 +136,7 @@ func (p *VoldTaskListenerProxy) OnFinished(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoldTaskListener, MethodIVoldTaskListenerOnFinished, TransactionIVoldTaskListenerOnFinished)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoldTaskListener, MethodIVoldTaskListenerOnFinished)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoldTaskListener, MethodIVoldTaskListenerOnFinished, _err)
 	}

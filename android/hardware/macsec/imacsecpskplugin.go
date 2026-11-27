@@ -113,7 +113,7 @@ func (p *MacsecPskPluginProxy) AddTestKey(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMacsecPskPlugin, MethodIMacsecPskPluginAddTestKey, TransactionIMacsecPskPluginAddTestKey)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIMacsecPskPlugin, MethodIMacsecPskPluginAddTestKey, TransactionIMacsecPskPluginAddTestKey)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMacsecPskPlugin, MethodIMacsecPskPluginAddTestKey, _err)
 	}
@@ -189,7 +189,7 @@ func (p *MacsecPskPluginProxy) CalcIcv(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMacsecPskPlugin, MethodIMacsecPskPluginCalcIcv, TransactionIMacsecPskPluginCalcIcv)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIMacsecPskPlugin, MethodIMacsecPskPluginCalcIcv, TransactionIMacsecPskPluginCalcIcv)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMacsecPskPlugin, MethodIMacsecPskPluginCalcIcv, _err)
 	}
@@ -275,7 +275,7 @@ func (p *MacsecPskPluginProxy) GenerateSak(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMacsecPskPlugin, MethodIMacsecPskPluginGenerateSak, TransactionIMacsecPskPluginGenerateSak)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIMacsecPskPlugin, MethodIMacsecPskPluginGenerateSak, TransactionIMacsecPskPluginGenerateSak)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMacsecPskPlugin, MethodIMacsecPskPluginGenerateSak, _err)
 	}
@@ -356,7 +356,7 @@ func (p *MacsecPskPluginProxy) WrapSak(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMacsecPskPlugin, MethodIMacsecPskPluginWrapSak, TransactionIMacsecPskPluginWrapSak)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIMacsecPskPlugin, MethodIMacsecPskPluginWrapSak, TransactionIMacsecPskPluginWrapSak)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMacsecPskPlugin, MethodIMacsecPskPluginWrapSak, _err)
 	}
@@ -437,7 +437,7 @@ func (p *MacsecPskPluginProxy) UnwrapSak(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMacsecPskPlugin, MethodIMacsecPskPluginUnwrapSak, TransactionIMacsecPskPluginUnwrapSak)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIMacsecPskPlugin, MethodIMacsecPskPluginUnwrapSak, TransactionIMacsecPskPluginUnwrapSak)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMacsecPskPlugin, MethodIMacsecPskPluginUnwrapSak, _err)
 	}
@@ -550,7 +550,11 @@ func (s *MacsecPskPluginStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionIMacsecPskPluginGenerateSak:
 		var _arg_keyId []byte
@@ -580,7 +584,11 @@ func (s *MacsecPskPluginStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionIMacsecPskPluginWrapSak:
 		var _arg_keyId []byte
@@ -606,7 +614,11 @@ func (s *MacsecPskPluginStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionIMacsecPskPluginUnwrapSak:
 		var _arg_keyId []byte
@@ -632,7 +644,11 @@ func (s *MacsecPskPluginStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

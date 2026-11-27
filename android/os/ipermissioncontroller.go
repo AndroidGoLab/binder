@@ -89,7 +89,7 @@ func (p *PermissionControllerProxy) CheckPermission(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionController, MethodIPermissionControllerCheckPermission, TransactionIPermissionControllerCheckPermission)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionController, MethodIPermissionControllerCheckPermission)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionController, MethodIPermissionControllerCheckPermission, _err)
 	}
@@ -159,7 +159,7 @@ func (p *PermissionControllerProxy) NoteOp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionController, MethodIPermissionControllerNoteOp, TransactionIPermissionControllerNoteOp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionController, MethodIPermissionControllerNoteOp)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionController, MethodIPermissionControllerNoteOp, _err)
 	}
@@ -219,7 +219,7 @@ func (p *PermissionControllerProxy) GetPackagesForUid(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionController, MethodIPermissionControllerGetPackagesForUid, TransactionIPermissionControllerGetPackagesForUid)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionController, MethodIPermissionControllerGetPackagesForUid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionController, MethodIPermissionControllerGetPackagesForUid, _err)
 	}
@@ -292,7 +292,7 @@ func (p *PermissionControllerProxy) IsRuntimePermission(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionController, MethodIPermissionControllerIsRuntimePermission, TransactionIPermissionControllerIsRuntimePermission)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionController, MethodIPermissionControllerIsRuntimePermission)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionController, MethodIPermissionControllerIsRuntimePermission, _err)
 	}
@@ -357,7 +357,7 @@ func (p *PermissionControllerProxy) GetPackageUid(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPermissionController, MethodIPermissionControllerGetPackageUid, TransactionIPermissionControllerGetPackageUid)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionController, MethodIPermissionControllerGetPackageUid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionController, MethodIPermissionControllerGetPackageUid, _err)
 	}

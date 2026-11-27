@@ -73,7 +73,7 @@ func (p *PrintJobStateChangeListenerProxy) OnPrintJobStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintJobStateChangeListener, MethodIPrintJobStateChangeListenerOnPrintJobStateChanged, TransactionIPrintJobStateChangeListenerOnPrintJobStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintJobStateChangeListener, MethodIPrintJobStateChangeListenerOnPrintJobStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintJobStateChangeListener, MethodIPrintJobStateChangeListenerOnPrintJobStateChanged, _err)
 	}

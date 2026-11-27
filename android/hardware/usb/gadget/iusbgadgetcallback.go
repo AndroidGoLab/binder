@@ -86,7 +86,7 @@ func (p *UsbGadgetCallbackProxy) SetCurrentUsbFunctionsCb(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbGadgetCallback, MethodIUsbGadgetCallbackSetCurrentUsbFunctionsCb, TransactionIUsbGadgetCallbackSetCurrentUsbFunctionsCb)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUsbGadgetCallback, MethodIUsbGadgetCallbackSetCurrentUsbFunctionsCb, TransactionIUsbGadgetCallbackSetCurrentUsbFunctionsCb)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbGadgetCallback, MethodIUsbGadgetCallbackSetCurrentUsbFunctionsCb, _err)
 	}
@@ -140,7 +140,7 @@ func (p *UsbGadgetCallbackProxy) GetCurrentUsbFunctionsCb(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbGadgetCallback, MethodIUsbGadgetCallbackGetCurrentUsbFunctionsCb, TransactionIUsbGadgetCallbackGetCurrentUsbFunctionsCb)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUsbGadgetCallback, MethodIUsbGadgetCallbackGetCurrentUsbFunctionsCb, TransactionIUsbGadgetCallbackGetCurrentUsbFunctionsCb)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbGadgetCallback, MethodIUsbGadgetCallbackGetCurrentUsbFunctionsCb, _err)
 	}
@@ -189,7 +189,7 @@ func (p *UsbGadgetCallbackProxy) GetUsbSpeedCb(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbGadgetCallback, MethodIUsbGadgetCallbackGetUsbSpeedCb, TransactionIUsbGadgetCallbackGetUsbSpeedCb)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUsbGadgetCallback, MethodIUsbGadgetCallbackGetUsbSpeedCb, TransactionIUsbGadgetCallbackGetUsbSpeedCb)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbGadgetCallback, MethodIUsbGadgetCallbackGetUsbSpeedCb, _err)
 	}
@@ -238,7 +238,7 @@ func (p *UsbGadgetCallbackProxy) ResetCb(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbGadgetCallback, MethodIUsbGadgetCallbackResetCb, TransactionIUsbGadgetCallbackResetCb)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUsbGadgetCallback, MethodIUsbGadgetCallbackResetCb, TransactionIUsbGadgetCallbackResetCb)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbGadgetCallback, MethodIUsbGadgetCallbackResetCb, _err)
 	}

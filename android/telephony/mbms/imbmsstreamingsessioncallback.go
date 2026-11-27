@@ -78,7 +78,7 @@ func (p *MbmsStreamingSessionCallbackProxy) OnError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsStreamingSessionCallback, MethodIMbmsStreamingSessionCallbackOnError, TransactionIMbmsStreamingSessionCallbackOnError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsStreamingSessionCallback, MethodIMbmsStreamingSessionCallbackOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsStreamingSessionCallback, MethodIMbmsStreamingSessionCallbackOnError, _err)
 	}
@@ -111,7 +111,9 @@ func (p *MbmsStreamingSessionCallbackProxy) OnStreamingServicesUpdated(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if services == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(services)))
 			for _, _item := range services {
 				_data.WriteInt32(1)
@@ -125,7 +127,9 @@ func (p *MbmsStreamingSessionCallbackProxy) OnStreamingServicesUpdated(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if services == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(services)))
 					for _, _item := range services {
 						_data.WriteInt32(1)
@@ -138,7 +142,7 @@ func (p *MbmsStreamingSessionCallbackProxy) OnStreamingServicesUpdated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsStreamingSessionCallback, MethodIMbmsStreamingSessionCallbackOnStreamingServicesUpdated, TransactionIMbmsStreamingSessionCallbackOnStreamingServicesUpdated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsStreamingSessionCallback, MethodIMbmsStreamingSessionCallbackOnStreamingServicesUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsStreamingSessionCallback, MethodIMbmsStreamingSessionCallbackOnStreamingServicesUpdated, _err)
 	}
@@ -166,7 +170,7 @@ func (p *MbmsStreamingSessionCallbackProxy) OnMiddlewareReady(
 	}()
 	_data.WriteInterfaceToken(DescriptorIMbmsStreamingSessionCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMbmsStreamingSessionCallback, MethodIMbmsStreamingSessionCallbackOnMiddlewareReady, TransactionIMbmsStreamingSessionCallbackOnMiddlewareReady)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsStreamingSessionCallback, MethodIMbmsStreamingSessionCallbackOnMiddlewareReady)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsStreamingSessionCallback, MethodIMbmsStreamingSessionCallbackOnMiddlewareReady, _err)
 	}

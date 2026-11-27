@@ -26,7 +26,11 @@ func (s *AudioUuid) MarshalParcel(
 	p.WriteInt32(s.TimeMid)
 	p.WriteInt32(s.TimeHiAndVersion)
 	p.WriteInt32(s.ClockSeq)
-	p.WriteByteArray(s.Node)
+	if s.Node == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Node)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

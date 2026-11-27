@@ -25,9 +25,7 @@ func (s *SettingResult) MarshalParcel(
 	if _err := s.Field.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	if s.Conflicts == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Conflicts)))
 		for _, _item := range s.Conflicts {
 			p.WriteInt32(1)

@@ -72,7 +72,7 @@ func (p *SecureElementCallbackProxy) OnStateChange(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecureElementCallback, MethodISecureElementCallbackOnStateChange, TransactionISecureElementCallbackOnStateChange)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecureElementCallback, MethodISecureElementCallbackOnStateChange, TransactionISecureElementCallbackOnStateChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementCallback, MethodISecureElementCallbackOnStateChange, _err)
 	}

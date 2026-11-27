@@ -142,7 +142,7 @@ func (p *BluetoothSocketManagerProxy) ConnectSocket(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothSocketManager, MethodIBluetoothSocketManagerConnectSocket, TransactionIBluetoothSocketManagerConnectSocket)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothSocketManager, MethodIBluetoothSocketManagerConnectSocket)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothSocketManager, MethodIBluetoothSocketManagerConnectSocket, _err)
 	}
@@ -287,7 +287,7 @@ func (p *BluetoothSocketManagerProxy) ConnectSocketWithOffload(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothSocketManager, MethodIBluetoothSocketManagerConnectSocketWithOffload, TransactionIBluetoothSocketManagerConnectSocketWithOffload)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothSocketManager, MethodIBluetoothSocketManagerConnectSocketWithOffload)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothSocketManager, MethodIBluetoothSocketManagerConnectSocketWithOffload, _err)
 	}
@@ -401,7 +401,7 @@ func (p *BluetoothSocketManagerProxy) CreateSocketChannel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothSocketManager, MethodIBluetoothSocketManagerCreateSocketChannel, TransactionIBluetoothSocketManagerCreateSocketChannel)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothSocketManager, MethodIBluetoothSocketManagerCreateSocketChannel)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothSocketManager, MethodIBluetoothSocketManagerCreateSocketChannel, _err)
 	}
@@ -540,7 +540,7 @@ func (p *BluetoothSocketManagerProxy) CreateSocketChannelWithOffload(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothSocketManager, MethodIBluetoothSocketManagerCreateSocketChannelWithOffload, TransactionIBluetoothSocketManagerCreateSocketChannelWithOffload)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothSocketManager, MethodIBluetoothSocketManagerCreateSocketChannelWithOffload)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothSocketManager, MethodIBluetoothSocketManagerCreateSocketChannelWithOffload, _err)
 	}
@@ -626,7 +626,7 @@ func (p *BluetoothSocketManagerProxy) RequestMaximumTxDataLength(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothSocketManager, MethodIBluetoothSocketManagerRequestMaximumTxDataLength, TransactionIBluetoothSocketManagerRequestMaximumTxDataLength)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothSocketManager, MethodIBluetoothSocketManagerRequestMaximumTxDataLength)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothSocketManager, MethodIBluetoothSocketManagerRequestMaximumTxDataLength, _err)
 	}
@@ -707,7 +707,7 @@ func (p *BluetoothSocketManagerProxy) GetL2capLocalChannelId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothSocketManager, MethodIBluetoothSocketManagerGetL2capLocalChannelId, TransactionIBluetoothSocketManagerGetL2capLocalChannelId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothSocketManager, MethodIBluetoothSocketManagerGetL2capLocalChannelId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothSocketManager, MethodIBluetoothSocketManagerGetL2capLocalChannelId, _err)
 	}
@@ -793,7 +793,7 @@ func (p *BluetoothSocketManagerProxy) GetL2capRemoteChannelId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothSocketManager, MethodIBluetoothSocketManagerGetL2capRemoteChannelId, TransactionIBluetoothSocketManagerGetL2capRemoteChannelId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothSocketManager, MethodIBluetoothSocketManagerGetL2capRemoteChannelId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothSocketManager, MethodIBluetoothSocketManagerGetL2capRemoteChannelId, _err)
 	}

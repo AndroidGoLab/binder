@@ -74,9 +74,7 @@ func (u *DemuxFilterMediaEventExtraMetaData) MarshalParcel(
 			return _err
 		}
 	case DemuxFilterMediaEventExtraMetaDataTagAudioPresentations:
-		if u.AudioPresentations == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.AudioPresentations)))
 			for _, _item := range u.AudioPresentations {
 				p.WriteInt32(1)

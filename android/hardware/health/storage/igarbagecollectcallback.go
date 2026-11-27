@@ -67,7 +67,7 @@ func (p *GarbageCollectCallbackProxy) OnFinish(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGarbageCollectCallback, MethodIGarbageCollectCallbackOnFinish, TransactionIGarbageCollectCallbackOnFinish)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGarbageCollectCallback, MethodIGarbageCollectCallbackOnFinish, TransactionIGarbageCollectCallbackOnFinish)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGarbageCollectCallback, MethodIGarbageCollectCallbackOnFinish, _err)
 	}

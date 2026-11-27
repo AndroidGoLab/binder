@@ -67,7 +67,7 @@ func (p *RegionSamplingListenerProxy) OnSampleCollected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRegionSamplingListener, MethodIRegionSamplingListenerOnSampleCollected, TransactionIRegionSamplingListenerOnSampleCollected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRegionSamplingListener, MethodIRegionSamplingListenerOnSampleCollected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRegionSamplingListener, MethodIRegionSamplingListenerOnSampleCollected, _err)
 	}

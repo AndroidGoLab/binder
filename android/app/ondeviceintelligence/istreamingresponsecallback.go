@@ -80,7 +80,7 @@ func (p *StreamingResponseCallbackProxy) OnNewContent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamingResponseCallback, MethodIStreamingResponseCallbackOnNewContent, TransactionIStreamingResponseCallbackOnNewContent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStreamingResponseCallback, MethodIStreamingResponseCallbackOnNewContent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamingResponseCallback, MethodIStreamingResponseCallbackOnNewContent, _err)
 	}
@@ -141,7 +141,7 @@ func (p *StreamingResponseCallbackProxy) OnSuccess(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamingResponseCallback, MethodIStreamingResponseCallbackOnSuccess, TransactionIStreamingResponseCallbackOnSuccess)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStreamingResponseCallback, MethodIStreamingResponseCallbackOnSuccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamingResponseCallback, MethodIStreamingResponseCallbackOnSuccess, _err)
 	}
@@ -212,7 +212,7 @@ func (p *StreamingResponseCallbackProxy) OnFailure(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStreamingResponseCallback, MethodIStreamingResponseCallbackOnFailure, TransactionIStreamingResponseCallbackOnFailure)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStreamingResponseCallback, MethodIStreamingResponseCallbackOnFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamingResponseCallback, MethodIStreamingResponseCallbackOnFailure, _err)
 	}

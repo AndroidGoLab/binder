@@ -87,7 +87,7 @@ func (p *BluetoothCallbackProxy) OnBluetoothStateChange(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothCallback, MethodIBluetoothCallbackOnBluetoothStateChange, TransactionIBluetoothCallbackOnBluetoothStateChange)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothCallback, MethodIBluetoothCallbackOnBluetoothStateChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothCallback, MethodIBluetoothCallbackOnBluetoothStateChange, _err)
 	}
@@ -131,7 +131,7 @@ func (p *BluetoothCallbackProxy) OnAdapterNameChange(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothCallback, MethodIBluetoothCallbackOnAdapterNameChange, TransactionIBluetoothCallbackOnAdapterNameChange)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothCallback, MethodIBluetoothCallbackOnAdapterNameChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothCallback, MethodIBluetoothCallbackOnAdapterNameChange, _err)
 	}
@@ -175,7 +175,7 @@ func (p *BluetoothCallbackProxy) OnAdapterAddressChange(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothCallback, MethodIBluetoothCallbackOnAdapterAddressChange, TransactionIBluetoothCallbackOnAdapterAddressChange)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothCallback, MethodIBluetoothCallbackOnAdapterAddressChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothCallback, MethodIBluetoothCallbackOnAdapterAddressChange, _err)
 	}
@@ -227,7 +227,7 @@ func (p *BluetoothCallbackProxy) SetAdapterServiceBinder(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothCallback, MethodIBluetoothCallbackSetAdapterServiceBinder, TransactionIBluetoothCallbackSetAdapterServiceBinder)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothCallback, MethodIBluetoothCallbackSetAdapterServiceBinder)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothCallback, MethodIBluetoothCallbackSetAdapterServiceBinder, _err)
 	}
@@ -271,7 +271,7 @@ func (p *BluetoothCallbackProxy) OnMediaProfileConnectionChange(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothCallback, MethodIBluetoothCallbackOnMediaProfileConnectionChange, TransactionIBluetoothCallbackOnMediaProfileConnectionChange)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothCallback, MethodIBluetoothCallbackOnMediaProfileConnectionChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothCallback, MethodIBluetoothCallbackOnMediaProfileConnectionChange, _err)
 	}
@@ -315,7 +315,7 @@ func (p *BluetoothCallbackProxy) OnWatchConnectionChange(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothCallback, MethodIBluetoothCallbackOnWatchConnectionChange, TransactionIBluetoothCallbackOnWatchConnectionChange)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothCallback, MethodIBluetoothCallbackOnWatchConnectionChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothCallback, MethodIBluetoothCallbackOnWatchConnectionChange, _err)
 	}

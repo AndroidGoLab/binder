@@ -67,7 +67,7 @@ func (p *KeyguardLockedStateListenerProxy) OnKeyguardLockedStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardLockedStateListener, MethodIKeyguardLockedStateListenerOnKeyguardLockedStateChanged, TransactionIKeyguardLockedStateListenerOnKeyguardLockedStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardLockedStateListener, MethodIKeyguardLockedStateListenerOnKeyguardLockedStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardLockedStateListener, MethodIKeyguardLockedStateListenerOnKeyguardLockedStateChanged, _err)
 	}

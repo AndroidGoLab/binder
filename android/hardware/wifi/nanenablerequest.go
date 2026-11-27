@@ -21,9 +21,7 @@ func (s *NanEnableRequest) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.OperateInBand == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.OperateInBand)))
 		for _, _item := range s.OperateInBand {
 			p.WriteBool(_item)

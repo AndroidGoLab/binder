@@ -117,7 +117,7 @@ func (p *UceServiceProxy) StartService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUceService, MethodIUceServiceStartService, TransactionIUceServiceStartService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUceService, MethodIUceServiceStartService)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUceService, MethodIUceServiceStartService, _err)
 	}
@@ -166,7 +166,7 @@ func (p *UceServiceProxy) StopService(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUceService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUceService, MethodIUceServiceStopService, TransactionIUceServiceStopService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUceService, MethodIUceServiceStopService)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUceService, MethodIUceServiceStopService, _err)
 	}
@@ -210,7 +210,7 @@ func (p *UceServiceProxy) IsServiceStarted(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUceService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUceService, MethodIUceServiceIsServiceStarted, TransactionIUceServiceIsServiceStarted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUceService, MethodIUceServiceIsServiceStarted)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUceService, MethodIUceServiceIsServiceStarted, _err)
 	}
@@ -267,6 +267,7 @@ func (p *UceServiceProxy) CreateOptionsService(
 		"Lcom/android/ims/internal/uce/options/IOptionsListener;",
 		"Lcom/android/ims/internal/uce/common/UceLong;",
 	}
+	_sent1 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(optionsListener), p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -277,6 +278,7 @@ func (p *UceServiceProxy) CreateOptionsService(
 		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent1 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
@@ -284,6 +286,7 @@ func (p *UceServiceProxy) CreateOptionsService(
 					return _result, _err
 				}
 			case 1:
+				_sent1 = true
 				_data.WriteInt32(1)
 				if _err := (*optionsServiceListenerHdl).MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
@@ -292,7 +295,7 @@ func (p *UceServiceProxy) CreateOptionsService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUceService, MethodIUceServiceCreateOptionsService, TransactionIUceServiceCreateOptionsService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUceService, MethodIUceServiceCreateOptionsService)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUceService, MethodIUceServiceCreateOptionsService, _err)
 	}
@@ -326,14 +329,16 @@ func (p *UceServiceProxy) CreateOptionsService(
 	if _err != nil {
 		return _result, _err
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*optionsServiceListenerHdl).UnmarshalParcel(_reply); _err != nil {
+	if _sent1 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*optionsServiceListenerHdl).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -367,6 +372,7 @@ func (p *UceServiceProxy) CreateOptionsServiceForSubscription(
 		"Lcom/android/ims/internal/uce/common/UceLong;",
 		"Ljava/lang/String;",
 	}
+	_sent1 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(optionsListener), p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -378,6 +384,7 @@ func (p *UceServiceProxy) CreateOptionsServiceForSubscription(
 		_data.WriteString16(iccId)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent1 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
@@ -385,6 +392,7 @@ func (p *UceServiceProxy) CreateOptionsServiceForSubscription(
 					return _result, _err
 				}
 			case 1:
+				_sent1 = true
 				_data.WriteInt32(1)
 				if _err := (*optionsServiceListenerHdl).MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
@@ -395,7 +403,7 @@ func (p *UceServiceProxy) CreateOptionsServiceForSubscription(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUceService, MethodIUceServiceCreateOptionsServiceForSubscription, TransactionIUceServiceCreateOptionsServiceForSubscription)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUceService, MethodIUceServiceCreateOptionsServiceForSubscription)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUceService, MethodIUceServiceCreateOptionsServiceForSubscription, _err)
 	}
@@ -429,14 +437,16 @@ func (p *UceServiceProxy) CreateOptionsServiceForSubscription(
 	if _err != nil {
 		return _result, _err
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*optionsServiceListenerHdl).UnmarshalParcel(_reply); _err != nil {
+	if _sent1 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*optionsServiceListenerHdl).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -471,7 +481,7 @@ func (p *UceServiceProxy) DestroyOptionsService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUceService, MethodIUceServiceDestroyOptionsService, TransactionIUceServiceDestroyOptionsService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUceService, MethodIUceServiceDestroyOptionsService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUceService, MethodIUceServiceDestroyOptionsService, _err)
 	}
@@ -523,6 +533,7 @@ func (p *UceServiceProxy) CreatePresenceService(
 		"Lcom/android/ims/internal/uce/presence/IPresenceListener;",
 		"Lcom/android/ims/internal/uce/common/UceLong;",
 	}
+	_sent1 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(presenceServiceListener), p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -533,6 +544,7 @@ func (p *UceServiceProxy) CreatePresenceService(
 		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent1 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
@@ -540,6 +552,7 @@ func (p *UceServiceProxy) CreatePresenceService(
 					return _result, _err
 				}
 			case 1:
+				_sent1 = true
 				_data.WriteInt32(1)
 				if _err := (*presenceServiceListenerHdl).MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
@@ -548,7 +561,7 @@ func (p *UceServiceProxy) CreatePresenceService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUceService, MethodIUceServiceCreatePresenceService, TransactionIUceServiceCreatePresenceService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUceService, MethodIUceServiceCreatePresenceService)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUceService, MethodIUceServiceCreatePresenceService, _err)
 	}
@@ -582,14 +595,16 @@ func (p *UceServiceProxy) CreatePresenceService(
 	if _err != nil {
 		return _result, _err
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*presenceServiceListenerHdl).UnmarshalParcel(_reply); _err != nil {
+	if _sent1 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*presenceServiceListenerHdl).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -623,6 +638,7 @@ func (p *UceServiceProxy) CreatePresenceServiceForSubscription(
 		"Lcom/android/ims/internal/uce/common/UceLong;",
 		"Ljava/lang/String;",
 	}
+	_sent1 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(presenceServiceListener), p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -634,6 +650,7 @@ func (p *UceServiceProxy) CreatePresenceServiceForSubscription(
 		_data.WriteString16(iccId)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent1 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
@@ -641,6 +658,7 @@ func (p *UceServiceProxy) CreatePresenceServiceForSubscription(
 					return _result, _err
 				}
 			case 1:
+				_sent1 = true
 				_data.WriteInt32(1)
 				if _err := (*presenceServiceListenerHdl).MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
@@ -651,7 +669,7 @@ func (p *UceServiceProxy) CreatePresenceServiceForSubscription(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUceService, MethodIUceServiceCreatePresenceServiceForSubscription, TransactionIUceServiceCreatePresenceServiceForSubscription)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUceService, MethodIUceServiceCreatePresenceServiceForSubscription)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUceService, MethodIUceServiceCreatePresenceServiceForSubscription, _err)
 	}
@@ -685,14 +703,16 @@ func (p *UceServiceProxy) CreatePresenceServiceForSubscription(
 	if _err != nil {
 		return _result, _err
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*presenceServiceListenerHdl).UnmarshalParcel(_reply); _err != nil {
+	if _sent1 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*presenceServiceListenerHdl).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -727,7 +747,7 @@ func (p *UceServiceProxy) DestroyPresenceService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUceService, MethodIUceServiceDestroyPresenceService, TransactionIUceServiceDestroyPresenceService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUceService, MethodIUceServiceDestroyPresenceService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUceService, MethodIUceServiceDestroyPresenceService, _err)
 	}
@@ -766,7 +786,7 @@ func (p *UceServiceProxy) GetServiceStatus(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUceService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUceService, MethodIUceServiceGetServiceStatus, TransactionIUceServiceGetServiceStatus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUceService, MethodIUceServiceGetServiceStatus)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUceService, MethodIUceServiceGetServiceStatus, _err)
 	}
@@ -814,7 +834,7 @@ func (p *UceServiceProxy) GetPresenceService(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUceService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUceService, MethodIUceServiceGetPresenceService, TransactionIUceServiceGetPresenceService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUceService, MethodIUceServiceGetPresenceService)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUceService, MethodIUceServiceGetPresenceService, _err)
 	}
@@ -886,7 +906,7 @@ func (p *UceServiceProxy) GetPresenceServiceForSubscription(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUceService, MethodIUceServiceGetPresenceServiceForSubscription, TransactionIUceServiceGetPresenceServiceForSubscription)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUceService, MethodIUceServiceGetPresenceServiceForSubscription)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUceService, MethodIUceServiceGetPresenceServiceForSubscription, _err)
 	}
@@ -942,7 +962,7 @@ func (p *UceServiceProxy) GetOptionsService(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUceService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUceService, MethodIUceServiceGetOptionsService, TransactionIUceServiceGetOptionsService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUceService, MethodIUceServiceGetOptionsService)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUceService, MethodIUceServiceGetOptionsService, _err)
 	}
@@ -1014,7 +1034,7 @@ func (p *UceServiceProxy) GetOptionsServiceForSubscription(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUceService, MethodIUceServiceGetOptionsServiceForSubscription, TransactionIUceServiceGetOptionsServiceForSubscription)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUceService, MethodIUceServiceGetOptionsServiceForSubscription)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUceService, MethodIUceServiceGetOptionsServiceForSubscription, _err)
 	}

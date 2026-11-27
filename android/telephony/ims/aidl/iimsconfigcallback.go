@@ -75,7 +75,7 @@ func (p *ImsConfigCallbackProxy) OnIntConfigChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsConfigCallback, MethodIImsConfigCallbackOnIntConfigChanged, TransactionIImsConfigCallbackOnIntConfigChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsConfigCallback, MethodIImsConfigCallbackOnIntConfigChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsConfigCallback, MethodIImsConfigCallbackOnIntConfigChanged, _err)
 	}
@@ -124,7 +124,7 @@ func (p *ImsConfigCallbackProxy) OnStringConfigChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsConfigCallback, MethodIImsConfigCallbackOnStringConfigChanged, TransactionIImsConfigCallbackOnStringConfigChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsConfigCallback, MethodIImsConfigCallbackOnStringConfigChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsConfigCallback, MethodIImsConfigCallbackOnStringConfigChanged, _err)
 	}

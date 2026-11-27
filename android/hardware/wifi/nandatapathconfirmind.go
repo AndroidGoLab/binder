@@ -26,14 +26,16 @@ func (s *NanDataPathConfirmInd) MarshalParcel(
 	p.WriteInt32(s.NdpInstanceId)
 	p.WriteBool(s.DataPathSetupSuccess)
 	p.WriteFixedByteArray(s.PeerNdiMacAddr, 6)
-	p.WriteByteArray(s.AppInfo)
+	if s.AppInfo == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.AppInfo)
+	}
 	p.WriteInt32(1) // non-null indicator
 	if _err := s.Status.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	if s.ChannelInfo == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.ChannelInfo)))
 		for _, _item := range s.ChannelInfo {
 			p.WriteInt32(1)

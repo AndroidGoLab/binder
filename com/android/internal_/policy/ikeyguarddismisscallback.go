@@ -57,7 +57,7 @@ func (p *KeyguardDismissCallbackProxy) OnDismissError(
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardDismissCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardDismissCallback, MethodIKeyguardDismissCallbackOnDismissError, TransactionIKeyguardDismissCallbackOnDismissError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardDismissCallback, MethodIKeyguardDismissCallbackOnDismissError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardDismissCallback, MethodIKeyguardDismissCallbackOnDismissError, _err)
 	}
@@ -85,7 +85,7 @@ func (p *KeyguardDismissCallbackProxy) OnDismissSucceeded(
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardDismissCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardDismissCallback, MethodIKeyguardDismissCallbackOnDismissSucceeded, TransactionIKeyguardDismissCallbackOnDismissSucceeded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardDismissCallback, MethodIKeyguardDismissCallbackOnDismissSucceeded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardDismissCallback, MethodIKeyguardDismissCallbackOnDismissSucceeded, _err)
 	}
@@ -113,7 +113,7 @@ func (p *KeyguardDismissCallbackProxy) OnDismissCancelled(
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardDismissCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardDismissCallback, MethodIKeyguardDismissCallbackOnDismissCancelled, TransactionIKeyguardDismissCallbackOnDismissCancelled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardDismissCallback, MethodIKeyguardDismissCallbackOnDismissCancelled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardDismissCallback, MethodIKeyguardDismissCallbackOnDismissCancelled, _err)
 	}

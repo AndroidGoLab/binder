@@ -78,7 +78,7 @@ func (p *PackageStatsObserverProxy) OnGetStatsCompleted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageStatsObserver, MethodIPackageStatsObserverOnGetStatsCompleted, TransactionIPackageStatsObserverOnGetStatsCompleted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageStatsObserver, MethodIPackageStatsObserverOnGetStatsCompleted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageStatsObserver, MethodIPackageStatsObserverOnGetStatsCompleted, _err)
 	}

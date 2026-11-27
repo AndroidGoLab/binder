@@ -182,9 +182,7 @@ func (u *DynamicsProcessing) MarshalParcel(
 			return _err
 		}
 	case DynamicsProcessingTagPreEq:
-		if u.PreEq == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.PreEq)))
 			for _, _item := range u.PreEq {
 				p.WriteInt32(1)
@@ -194,9 +192,7 @@ func (u *DynamicsProcessing) MarshalParcel(
 			}
 		}
 	case DynamicsProcessingTagPostEq:
-		if u.PostEq == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.PostEq)))
 			for _, _item := range u.PostEq {
 				p.WriteInt32(1)
@@ -206,9 +202,7 @@ func (u *DynamicsProcessing) MarshalParcel(
 			}
 		}
 	case DynamicsProcessingTagPreEqBand:
-		if u.PreEqBand == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.PreEqBand)))
 			for _, _item := range u.PreEqBand {
 				p.WriteInt32(1)
@@ -218,9 +212,7 @@ func (u *DynamicsProcessing) MarshalParcel(
 			}
 		}
 	case DynamicsProcessingTagPostEqBand:
-		if u.PostEqBand == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.PostEqBand)))
 			for _, _item := range u.PostEqBand {
 				p.WriteInt32(1)
@@ -230,9 +222,7 @@ func (u *DynamicsProcessing) MarshalParcel(
 			}
 		}
 	case DynamicsProcessingTagMbc:
-		if u.Mbc == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.Mbc)))
 			for _, _item := range u.Mbc {
 				p.WriteInt32(1)
@@ -242,9 +232,7 @@ func (u *DynamicsProcessing) MarshalParcel(
 			}
 		}
 	case DynamicsProcessingTagMbcBand:
-		if u.MbcBand == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.MbcBand)))
 			for _, _item := range u.MbcBand {
 				p.WriteInt32(1)
@@ -254,9 +242,7 @@ func (u *DynamicsProcessing) MarshalParcel(
 			}
 		}
 	case DynamicsProcessingTagLimiter:
-		if u.Limiter == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.Limiter)))
 			for _, _item := range u.Limiter {
 				p.WriteInt32(1)
@@ -266,9 +252,7 @@ func (u *DynamicsProcessing) MarshalParcel(
 			}
 		}
 	case DynamicsProcessingTagInputGain:
-		if u.InputGain == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.InputGain)))
 			for _, _item := range u.InputGain {
 				p.WriteInt32(1)

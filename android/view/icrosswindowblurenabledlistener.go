@@ -67,7 +67,7 @@ func (p *CrossWindowBlurEnabledListenerProxy) OnCrossWindowBlurEnabledChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICrossWindowBlurEnabledListener, MethodICrossWindowBlurEnabledListenerOnCrossWindowBlurEnabledChanged, TransactionICrossWindowBlurEnabledListenerOnCrossWindowBlurEnabledChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICrossWindowBlurEnabledListener, MethodICrossWindowBlurEnabledListenerOnCrossWindowBlurEnabledChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICrossWindowBlurEnabledListener, MethodICrossWindowBlurEnabledListenerOnCrossWindowBlurEnabledChanged, _err)
 	}

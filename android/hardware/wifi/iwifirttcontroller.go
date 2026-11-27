@@ -94,7 +94,7 @@ func (p *WifiRttControllerProxy) DisableResponder(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiRttController, MethodIWifiRttControllerDisableResponder, TransactionIWifiRttControllerDisableResponder)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiRttController, MethodIWifiRttControllerDisableResponder, TransactionIWifiRttControllerDisableResponder)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiRttController, MethodIWifiRttControllerDisableResponder, _err)
 	}
@@ -176,7 +176,7 @@ func (p *WifiRttControllerProxy) EnableResponder(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiRttController, MethodIWifiRttControllerEnableResponder, TransactionIWifiRttControllerEnableResponder)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiRttController, MethodIWifiRttControllerEnableResponder, TransactionIWifiRttControllerEnableResponder)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiRttController, MethodIWifiRttControllerEnableResponder, _err)
 	}
@@ -219,7 +219,7 @@ func (p *WifiRttControllerProxy) GetBoundIface(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIWifiRttController)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiRttController, MethodIWifiRttControllerGetBoundIface, TransactionIWifiRttControllerGetBoundIface)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiRttController, MethodIWifiRttControllerGetBoundIface, TransactionIWifiRttControllerGetBoundIface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiRttController, MethodIWifiRttControllerGetBoundIface, _err)
 	}
@@ -271,7 +271,7 @@ func (p *WifiRttControllerProxy) GetCapabilities(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiRttController)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiRttController, MethodIWifiRttControllerGetCapabilities, TransactionIWifiRttControllerGetCapabilities)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiRttController, MethodIWifiRttControllerGetCapabilities, TransactionIWifiRttControllerGetCapabilities)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiRttController, MethodIWifiRttControllerGetCapabilities, _err)
 	}
@@ -320,7 +320,7 @@ func (p *WifiRttControllerProxy) GetResponderInfo(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiRttController)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiRttController, MethodIWifiRttControllerGetResponderInfo, TransactionIWifiRttControllerGetResponderInfo)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiRttController, MethodIWifiRttControllerGetResponderInfo, TransactionIWifiRttControllerGetResponderInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiRttController, MethodIWifiRttControllerGetResponderInfo, _err)
 	}
@@ -406,7 +406,7 @@ func (p *WifiRttControllerProxy) RangeCancel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiRttController, MethodIWifiRttControllerRangeCancel, TransactionIWifiRttControllerRangeCancel)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiRttController, MethodIWifiRttControllerRangeCancel, TransactionIWifiRttControllerRangeCancel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiRttController, MethodIWifiRttControllerRangeCancel, _err)
 	}
@@ -482,7 +482,7 @@ func (p *WifiRttControllerProxy) RangeRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiRttController, MethodIWifiRttControllerRangeRequest, TransactionIWifiRttControllerRangeRequest)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiRttController, MethodIWifiRttControllerRangeRequest, TransactionIWifiRttControllerRangeRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiRttController, MethodIWifiRttControllerRangeRequest, _err)
 	}
@@ -545,7 +545,7 @@ func (p *WifiRttControllerProxy) RegisterEventCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiRttController, MethodIWifiRttControllerRegisterEventCallback, TransactionIWifiRttControllerRegisterEventCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiRttController, MethodIWifiRttControllerRegisterEventCallback, TransactionIWifiRttControllerRegisterEventCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiRttController, MethodIWifiRttControllerRegisterEventCallback, _err)
 	}
@@ -616,7 +616,7 @@ func (p *WifiRttControllerProxy) SetLci(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiRttController, MethodIWifiRttControllerSetLci, TransactionIWifiRttControllerSetLci)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiRttController, MethodIWifiRttControllerSetLci, TransactionIWifiRttControllerSetLci)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiRttController, MethodIWifiRttControllerSetLci, _err)
 	}
@@ -682,7 +682,7 @@ func (p *WifiRttControllerProxy) SetLcr(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiRttController, MethodIWifiRttControllerSetLcr, TransactionIWifiRttControllerSetLcr)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiRttController, MethodIWifiRttControllerSetLcr, TransactionIWifiRttControllerSetLcr)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiRttController, MethodIWifiRttControllerSetLcr, _err)
 	}

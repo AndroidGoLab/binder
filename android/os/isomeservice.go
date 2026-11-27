@@ -67,7 +67,7 @@ func (p *SomeServiceProxy) ReadDisk(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISomeService, MethodISomeServiceReadDisk, TransactionISomeServiceReadDisk)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISomeService, MethodISomeServiceReadDisk)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISomeService, MethodISomeServiceReadDisk, _err)
 	}

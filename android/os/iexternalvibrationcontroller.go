@@ -54,7 +54,7 @@ func (p *ExternalVibrationControllerProxy) Mute(
 	}()
 	_data.WriteInterfaceToken(DescriptorIExternalVibrationController)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIExternalVibrationController, MethodIExternalVibrationControllerMute, TransactionIExternalVibrationControllerMute)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIExternalVibrationController, MethodIExternalVibrationControllerMute)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIExternalVibrationController, MethodIExternalVibrationControllerMute, _err)
 	}
@@ -98,7 +98,7 @@ func (p *ExternalVibrationControllerProxy) Unmute(
 	}()
 	_data.WriteInterfaceToken(DescriptorIExternalVibrationController)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIExternalVibrationController, MethodIExternalVibrationControllerUnmute, TransactionIExternalVibrationControllerUnmute)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIExternalVibrationController, MethodIExternalVibrationControllerUnmute)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIExternalVibrationController, MethodIExternalVibrationControllerUnmute, _err)
 	}

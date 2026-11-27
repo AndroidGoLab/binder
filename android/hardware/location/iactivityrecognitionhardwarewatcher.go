@@ -75,7 +75,7 @@ func (p *ActivityRecognitionHardwareWatcherProxy) OnInstanceChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityRecognitionHardwareWatcher, MethodIActivityRecognitionHardwareWatcherOnInstanceChanged, TransactionIActivityRecognitionHardwareWatcherOnInstanceChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityRecognitionHardwareWatcher, MethodIActivityRecognitionHardwareWatcherOnInstanceChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityRecognitionHardwareWatcher, MethodIActivityRecognitionHardwareWatcherOnInstanceChanged, _err)
 	}

@@ -115,7 +115,7 @@ func (p *SapCallbackProxy) ApduResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISapCallback, MethodISapCallbackApduResponse, TransactionISapCallbackApduResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISapCallback, MethodISapCallbackApduResponse, TransactionISapCallbackApduResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISapCallback, MethodISapCallbackApduResponse, _err)
 	}
@@ -169,7 +169,7 @@ func (p *SapCallbackProxy) ConnectResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISapCallback, MethodISapCallbackConnectResponse, TransactionISapCallbackConnectResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISapCallback, MethodISapCallbackConnectResponse, TransactionISapCallbackConnectResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISapCallback, MethodISapCallbackConnectResponse, _err)
 	}
@@ -218,7 +218,7 @@ func (p *SapCallbackProxy) DisconnectIndication(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISapCallback, MethodISapCallbackDisconnectIndication, TransactionISapCallbackDisconnectIndication)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISapCallback, MethodISapCallbackDisconnectIndication, TransactionISapCallbackDisconnectIndication)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISapCallback, MethodISapCallbackDisconnectIndication, _err)
 	}
@@ -262,7 +262,7 @@ func (p *SapCallbackProxy) DisconnectResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISapCallback, MethodISapCallbackDisconnectResponse, TransactionISapCallbackDisconnectResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISapCallback, MethodISapCallbackDisconnectResponse, TransactionISapCallbackDisconnectResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISapCallback, MethodISapCallbackDisconnectResponse, _err)
 	}
@@ -306,7 +306,7 @@ func (p *SapCallbackProxy) ErrorResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISapCallback, MethodISapCallbackErrorResponse, TransactionISapCallbackErrorResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISapCallback, MethodISapCallbackErrorResponse, TransactionISapCallbackErrorResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISapCallback, MethodISapCallbackErrorResponse, _err)
 	}
@@ -355,7 +355,7 @@ func (p *SapCallbackProxy) PowerResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISapCallback, MethodISapCallbackPowerResponse, TransactionISapCallbackPowerResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISapCallback, MethodISapCallbackPowerResponse, TransactionISapCallbackPowerResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISapCallback, MethodISapCallbackPowerResponse, _err)
 	}
@@ -404,7 +404,7 @@ func (p *SapCallbackProxy) ResetSimResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISapCallback, MethodISapCallbackResetSimResponse, TransactionISapCallbackResetSimResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISapCallback, MethodISapCallbackResetSimResponse, TransactionISapCallbackResetSimResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISapCallback, MethodISapCallbackResetSimResponse, _err)
 	}
@@ -453,7 +453,7 @@ func (p *SapCallbackProxy) StatusIndication(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISapCallback, MethodISapCallbackStatusIndication, TransactionISapCallbackStatusIndication)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISapCallback, MethodISapCallbackStatusIndication, TransactionISapCallbackStatusIndication)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISapCallback, MethodISapCallbackStatusIndication, _err)
 	}
@@ -515,7 +515,7 @@ func (p *SapCallbackProxy) TransferAtrResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISapCallback, MethodISapCallbackTransferAtrResponse, TransactionISapCallbackTransferAtrResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISapCallback, MethodISapCallbackTransferAtrResponse, TransactionISapCallbackTransferAtrResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISapCallback, MethodISapCallbackTransferAtrResponse, _err)
 	}
@@ -569,7 +569,7 @@ func (p *SapCallbackProxy) TransferCardReaderStatusResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISapCallback, MethodISapCallbackTransferCardReaderStatusResponse, TransactionISapCallbackTransferCardReaderStatusResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISapCallback, MethodISapCallbackTransferCardReaderStatusResponse, TransactionISapCallbackTransferCardReaderStatusResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISapCallback, MethodISapCallbackTransferCardReaderStatusResponse, _err)
 	}
@@ -618,7 +618,7 @@ func (p *SapCallbackProxy) TransferProtocolResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISapCallback, MethodISapCallbackTransferProtocolResponse, TransactionISapCallbackTransferProtocolResponse)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISapCallback, MethodISapCallbackTransferProtocolResponse, TransactionISapCallbackTransferProtocolResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISapCallback, MethodISapCallbackTransferProtocolResponse, _err)
 	}

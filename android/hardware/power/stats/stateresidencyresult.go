@@ -20,9 +20,7 @@ func (s *StateResidencyResult) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.Id)
-	if s.StateResidencyData == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.StateResidencyData)))
 		for _, _item := range s.StateResidencyData {
 			p.WriteInt32(1)

@@ -125,7 +125,7 @@ func (p *TextClassifierServiceProxy) OnSuggestSelection(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextClassifierService, MethodITextClassifierServiceOnSuggestSelection, TransactionITextClassifierServiceOnSuggestSelection)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextClassifierService, MethodITextClassifierServiceOnSuggestSelection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextClassifierService, MethodITextClassifierServiceOnSuggestSelection, _err)
 	}
@@ -199,7 +199,7 @@ func (p *TextClassifierServiceProxy) OnClassifyText(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextClassifierService, MethodITextClassifierServiceOnClassifyText, TransactionITextClassifierServiceOnClassifyText)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextClassifierService, MethodITextClassifierServiceOnClassifyText)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextClassifierService, MethodITextClassifierServiceOnClassifyText, _err)
 	}
@@ -273,7 +273,7 @@ func (p *TextClassifierServiceProxy) OnGenerateLinks(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextClassifierService, MethodITextClassifierServiceOnGenerateLinks, TransactionITextClassifierServiceOnGenerateLinks)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextClassifierService, MethodITextClassifierServiceOnGenerateLinks)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextClassifierService, MethodITextClassifierServiceOnGenerateLinks, _err)
 	}
@@ -338,7 +338,7 @@ func (p *TextClassifierServiceProxy) OnSelectionEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextClassifierService, MethodITextClassifierServiceOnSelectionEvent, TransactionITextClassifierServiceOnSelectionEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextClassifierService, MethodITextClassifierServiceOnSelectionEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextClassifierService, MethodITextClassifierServiceOnSelectionEvent, _err)
 	}
@@ -403,7 +403,7 @@ func (p *TextClassifierServiceProxy) OnTextClassifierEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextClassifierService, MethodITextClassifierServiceOnTextClassifierEvent, TransactionITextClassifierServiceOnTextClassifierEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextClassifierService, MethodITextClassifierServiceOnTextClassifierEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextClassifierService, MethodITextClassifierServiceOnTextClassifierEvent, _err)
 	}
@@ -468,7 +468,7 @@ func (p *TextClassifierServiceProxy) OnCreateTextClassificationSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextClassifierService, MethodITextClassifierServiceOnCreateTextClassificationSession, TransactionITextClassifierServiceOnCreateTextClassificationSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextClassifierService, MethodITextClassifierServiceOnCreateTextClassificationSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextClassifierService, MethodITextClassifierServiceOnCreateTextClassificationSession, _err)
 	}
@@ -522,7 +522,7 @@ func (p *TextClassifierServiceProxy) OnDestroyTextClassificationSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextClassifierService, MethodITextClassifierServiceOnDestroyTextClassificationSession, TransactionITextClassifierServiceOnDestroyTextClassificationSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextClassifierService, MethodITextClassifierServiceOnDestroyTextClassificationSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextClassifierService, MethodITextClassifierServiceOnDestroyTextClassificationSession, _err)
 	}
@@ -596,7 +596,7 @@ func (p *TextClassifierServiceProxy) OnDetectLanguage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextClassifierService, MethodITextClassifierServiceOnDetectLanguage, TransactionITextClassifierServiceOnDetectLanguage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextClassifierService, MethodITextClassifierServiceOnDetectLanguage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextClassifierService, MethodITextClassifierServiceOnDetectLanguage, _err)
 	}
@@ -670,7 +670,7 @@ func (p *TextClassifierServiceProxy) OnSuggestConversationActions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextClassifierService, MethodITextClassifierServiceOnSuggestConversationActions, TransactionITextClassifierServiceOnSuggestConversationActions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextClassifierService, MethodITextClassifierServiceOnSuggestConversationActions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextClassifierService, MethodITextClassifierServiceOnSuggestConversationActions, _err)
 	}
@@ -714,7 +714,7 @@ func (p *TextClassifierServiceProxy) OnConnectedStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextClassifierService, MethodITextClassifierServiceOnConnectedStateChanged, TransactionITextClassifierServiceOnConnectedStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextClassifierService, MethodITextClassifierServiceOnConnectedStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextClassifierService, MethodITextClassifierServiceOnConnectedStateChanged, _err)
 	}

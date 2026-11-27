@@ -54,7 +54,7 @@ func (p *WakelockCallbackProxy) NotifyAcquired(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWakelockCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWakelockCallback, MethodIWakelockCallbackNotifyAcquired, TransactionIWakelockCallbackNotifyAcquired)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWakelockCallback, MethodIWakelockCallbackNotifyAcquired)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWakelockCallback, MethodIWakelockCallbackNotifyAcquired, _err)
 	}
@@ -82,7 +82,7 @@ func (p *WakelockCallbackProxy) NotifyReleased(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWakelockCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWakelockCallback, MethodIWakelockCallbackNotifyReleased, TransactionIWakelockCallbackNotifyReleased)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWakelockCallback, MethodIWakelockCallbackNotifyReleased)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWakelockCallback, MethodIWakelockCallbackNotifyReleased, _err)
 	}

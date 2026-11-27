@@ -30,8 +30,16 @@ func (s *NanTransmitFollowupRequest) MarshalParcel(
 	p.WriteFixedByteArray(s.Addr, 6)
 	p.WriteBool(s.IsHighPriority)
 	p.WriteBool(s.ShouldUseDiscoveryWindow)
-	p.WriteByteArray(s.ServiceSpecificInfo)
-	p.WriteByteArray(s.ExtendedServiceSpecificInfo)
+	if s.ServiceSpecificInfo == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.ServiceSpecificInfo)
+	}
+	if s.ExtendedServiceSpecificInfo == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.ExtendedServiceSpecificInfo)
+	}
 	p.WriteBool(s.DisableFollowupResultIndication)
 
 	parcel.WriteParcelableFooter(p, _headerPos)

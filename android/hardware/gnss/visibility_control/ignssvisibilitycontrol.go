@@ -80,7 +80,7 @@ func (p *GnssVisibilityControlProxy) EnableNfwLocationAccess(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssVisibilityControl, MethodIGnssVisibilityControlEnableNfwLocationAccess, TransactionIGnssVisibilityControlEnableNfwLocationAccess)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssVisibilityControl, MethodIGnssVisibilityControlEnableNfwLocationAccess, TransactionIGnssVisibilityControlEnableNfwLocationAccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssVisibilityControl, MethodIGnssVisibilityControlEnableNfwLocationAccess, _err)
 	}
@@ -143,7 +143,7 @@ func (p *GnssVisibilityControlProxy) SetCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssVisibilityControl, MethodIGnssVisibilityControlSetCallback, TransactionIGnssVisibilityControlSetCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssVisibilityControl, MethodIGnssVisibilityControlSetCallback, TransactionIGnssVisibilityControlSetCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssVisibilityControl, MethodIGnssVisibilityControlSetCallback, _err)
 	}

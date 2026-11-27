@@ -25,9 +25,7 @@ func (s *UsersInfo) MarshalParcel(
 		return _err
 	}
 	p.WriteInt32(s.NumberUsers)
-	if s.ExistingUsers == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.ExistingUsers)))
 		for _, _item := range s.ExistingUsers {
 			p.WriteInt32(1)

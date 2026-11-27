@@ -103,7 +103,7 @@ func (p *InputMethodClientProxy) OnBindMethod(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodClient, MethodIInputMethodClientOnBindMethod, TransactionIInputMethodClientOnBindMethod)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodClient, MethodIInputMethodClientOnBindMethod)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodClient, MethodIInputMethodClientOnBindMethod, _err)
 	}
@@ -158,7 +158,7 @@ func (p *InputMethodClientProxy) OnStartInputResult(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodClient, MethodIInputMethodClientOnStartInputResult, TransactionIInputMethodClientOnStartInputResult)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodClient, MethodIInputMethodClientOnStartInputResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodClient, MethodIInputMethodClientOnStartInputResult, _err)
 	}
@@ -213,7 +213,7 @@ func (p *InputMethodClientProxy) OnBindAccessibilityService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodClient, MethodIInputMethodClientOnBindAccessibilityService, TransactionIInputMethodClientOnBindAccessibilityService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodClient, MethodIInputMethodClientOnBindAccessibilityService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodClient, MethodIInputMethodClientOnBindAccessibilityService, _err)
 	}
@@ -262,7 +262,7 @@ func (p *InputMethodClientProxy) OnUnbindMethod(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodClient, MethodIInputMethodClientOnUnbindMethod, TransactionIInputMethodClientOnUnbindMethod)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodClient, MethodIInputMethodClientOnUnbindMethod)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodClient, MethodIInputMethodClientOnUnbindMethod, _err)
 	}
@@ -311,7 +311,7 @@ func (p *InputMethodClientProxy) OnUnbindAccessibilityService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodClient, MethodIInputMethodClientOnUnbindAccessibilityService, TransactionIInputMethodClientOnUnbindAccessibilityService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodClient, MethodIInputMethodClientOnUnbindAccessibilityService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodClient, MethodIInputMethodClientOnUnbindAccessibilityService, _err)
 	}
@@ -360,7 +360,7 @@ func (p *InputMethodClientProxy) SetActive(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodClient, MethodIInputMethodClientSetActive, TransactionIInputMethodClientSetActive)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodClient, MethodIInputMethodClientSetActive)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodClient, MethodIInputMethodClientSetActive, _err)
 	}
@@ -409,7 +409,7 @@ func (p *InputMethodClientProxy) SetInteractive(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodClient, MethodIInputMethodClientSetInteractive, TransactionIInputMethodClientSetInteractive)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodClient, MethodIInputMethodClientSetInteractive)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodClient, MethodIInputMethodClientSetInteractive, _err)
 	}
@@ -453,7 +453,7 @@ func (p *InputMethodClientProxy) ScheduleStartInputIfNecessary(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodClient, MethodIInputMethodClientScheduleStartInputIfNecessary, TransactionIInputMethodClientScheduleStartInputIfNecessary)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodClient, MethodIInputMethodClientScheduleStartInputIfNecessary)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodClient, MethodIInputMethodClientScheduleStartInputIfNecessary, _err)
 	}
@@ -497,7 +497,7 @@ func (p *InputMethodClientProxy) ReportFullscreenMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodClient, MethodIInputMethodClientReportFullscreenMode, TransactionIInputMethodClientReportFullscreenMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodClient, MethodIInputMethodClientReportFullscreenMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodClient, MethodIInputMethodClientReportFullscreenMode, _err)
 	}
@@ -541,7 +541,7 @@ func (p *InputMethodClientProxy) SetImeTraceEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodClient, MethodIInputMethodClientSetImeTraceEnabled, TransactionIInputMethodClientSetImeTraceEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodClient, MethodIInputMethodClientSetImeTraceEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodClient, MethodIInputMethodClientSetImeTraceEnabled, _err)
 	}
@@ -585,7 +585,7 @@ func (p *InputMethodClientProxy) ThrowExceptionFromSystem(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodClient, MethodIInputMethodClientThrowExceptionFromSystem, TransactionIInputMethodClientThrowExceptionFromSystem)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodClient, MethodIInputMethodClientThrowExceptionFromSystem)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodClient, MethodIInputMethodClientThrowExceptionFromSystem, _err)
 	}

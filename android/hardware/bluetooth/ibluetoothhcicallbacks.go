@@ -87,7 +87,7 @@ func (p *BluetoothHciCallbacksProxy) AclDataReceived(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHciCallbacks, MethodIBluetoothHciCallbacksAclDataReceived, TransactionIBluetoothHciCallbacksAclDataReceived)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothHciCallbacks, MethodIBluetoothHciCallbacksAclDataReceived, TransactionIBluetoothHciCallbacksAclDataReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHciCallbacks, MethodIBluetoothHciCallbacksAclDataReceived, _err)
 	}
@@ -150,7 +150,7 @@ func (p *BluetoothHciCallbacksProxy) HciEventReceived(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHciCallbacks, MethodIBluetoothHciCallbacksHciEventReceived, TransactionIBluetoothHciCallbacksHciEventReceived)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothHciCallbacks, MethodIBluetoothHciCallbacksHciEventReceived, TransactionIBluetoothHciCallbacksHciEventReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHciCallbacks, MethodIBluetoothHciCallbacksHciEventReceived, _err)
 	}
@@ -205,7 +205,7 @@ func (p *BluetoothHciCallbacksProxy) InitializationComplete(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHciCallbacks, MethodIBluetoothHciCallbacksInitializationComplete, TransactionIBluetoothHciCallbacksInitializationComplete)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothHciCallbacks, MethodIBluetoothHciCallbacksInitializationComplete, TransactionIBluetoothHciCallbacksInitializationComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHciCallbacks, MethodIBluetoothHciCallbacksInitializationComplete, _err)
 	}
@@ -268,7 +268,7 @@ func (p *BluetoothHciCallbacksProxy) IsoDataReceived(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHciCallbacks, MethodIBluetoothHciCallbacksIsoDataReceived, TransactionIBluetoothHciCallbacksIsoDataReceived)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothHciCallbacks, MethodIBluetoothHciCallbacksIsoDataReceived, TransactionIBluetoothHciCallbacksIsoDataReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHciCallbacks, MethodIBluetoothHciCallbacksIsoDataReceived, _err)
 	}
@@ -331,7 +331,7 @@ func (p *BluetoothHciCallbacksProxy) ScoDataReceived(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHciCallbacks, MethodIBluetoothHciCallbacksScoDataReceived, TransactionIBluetoothHciCallbacksScoDataReceived)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothHciCallbacks, MethodIBluetoothHciCallbacksScoDataReceived, TransactionIBluetoothHciCallbacksScoDataReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHciCallbacks, MethodIBluetoothHciCallbacksScoDataReceived, _err)
 	}

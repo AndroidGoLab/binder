@@ -77,7 +77,7 @@ func (p *PrinterDiscoveryObserverProxy) OnPrintersAdded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrinterDiscoveryObserver, MethodIPrinterDiscoveryObserverOnPrintersAdded, TransactionIPrinterDiscoveryObserverOnPrintersAdded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrinterDiscoveryObserver, MethodIPrinterDiscoveryObserverOnPrintersAdded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrinterDiscoveryObserver, MethodIPrinterDiscoveryObserverOnPrintersAdded, _err)
 	}
@@ -127,7 +127,7 @@ func (p *PrinterDiscoveryObserverProxy) OnPrintersRemoved(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrinterDiscoveryObserver, MethodIPrinterDiscoveryObserverOnPrintersRemoved, TransactionIPrinterDiscoveryObserverOnPrintersRemoved)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrinterDiscoveryObserver, MethodIPrinterDiscoveryObserverOnPrintersRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrinterDiscoveryObserver, MethodIPrinterDiscoveryObserverOnPrintersRemoved, _err)
 	}

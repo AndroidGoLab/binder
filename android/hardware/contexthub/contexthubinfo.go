@@ -39,9 +39,7 @@ func (s *ContextHubInfo) MarshalParcel(
 	p.WritePaddedByte(s.ChreApiMajorVersion)
 	p.WritePaddedByte(s.ChreApiMinorVersion)
 	p.WriteInt32(int32(s.ChrePatchVersion))
-	if s.SupportedPermissions == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.SupportedPermissions)))
 		for _, _item := range s.SupportedPermissions {
 			p.WriteString16(_item)

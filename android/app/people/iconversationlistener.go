@@ -73,7 +73,7 @@ func (p *ConversationListenerProxy) OnConversationUpdate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConversationListener, MethodIConversationListenerOnConversationUpdate, TransactionIConversationListenerOnConversationUpdate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConversationListener, MethodIConversationListenerOnConversationUpdate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConversationListener, MethodIConversationListenerOnConversationUpdate, _err)
 	}

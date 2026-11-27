@@ -90,7 +90,7 @@ func (p *DisplayAreaOrganizerControllerProxy) RegisterOrganizer(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayAreaOrganizerController, MethodIDisplayAreaOrganizerControllerRegisterOrganizer, TransactionIDisplayAreaOrganizerControllerRegisterOrganizer)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayAreaOrganizerController, MethodIDisplayAreaOrganizerControllerRegisterOrganizer)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayAreaOrganizerController, MethodIDisplayAreaOrganizerControllerRegisterOrganizer, _err)
 	}
@@ -168,7 +168,7 @@ func (p *DisplayAreaOrganizerControllerProxy) UnregisterOrganizer(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayAreaOrganizerController, MethodIDisplayAreaOrganizerControllerUnregisterOrganizer, TransactionIDisplayAreaOrganizerControllerUnregisterOrganizer)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayAreaOrganizerController, MethodIDisplayAreaOrganizerControllerUnregisterOrganizer)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayAreaOrganizerController, MethodIDisplayAreaOrganizerControllerUnregisterOrganizer, _err)
 	}
@@ -251,7 +251,7 @@ func (p *DisplayAreaOrganizerControllerProxy) CreateTaskDisplayArea(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayAreaOrganizerController, MethodIDisplayAreaOrganizerControllerCreateTaskDisplayArea, TransactionIDisplayAreaOrganizerControllerCreateTaskDisplayArea)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayAreaOrganizerController, MethodIDisplayAreaOrganizerControllerCreateTaskDisplayArea)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayAreaOrganizerController, MethodIDisplayAreaOrganizerControllerCreateTaskDisplayArea, _err)
 	}
@@ -331,7 +331,7 @@ func (p *DisplayAreaOrganizerControllerProxy) DeleteTaskDisplayArea(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayAreaOrganizerController, MethodIDisplayAreaOrganizerControllerDeleteTaskDisplayArea, TransactionIDisplayAreaOrganizerControllerDeleteTaskDisplayArea)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayAreaOrganizerController, MethodIDisplayAreaOrganizerControllerDeleteTaskDisplayArea)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayAreaOrganizerController, MethodIDisplayAreaOrganizerControllerDeleteTaskDisplayArea, _err)
 	}

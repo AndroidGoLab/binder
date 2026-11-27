@@ -75,7 +75,7 @@ func (p *CmdCallbackProxy) OnLaunched(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICmdCallback, MethodICmdCallbackOnLaunched, TransactionICmdCallbackOnLaunched)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICmdCallback, MethodICmdCallbackOnLaunched)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICmdCallback, MethodICmdCallbackOnLaunched, _err)
 	}

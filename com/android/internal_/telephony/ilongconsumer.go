@@ -67,7 +67,7 @@ func (p *LongConsumerProxy) Accept(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILongConsumer, MethodILongConsumerAccept, TransactionILongConsumerAccept)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILongConsumer, MethodILongConsumerAccept)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILongConsumer, MethodILongConsumerAccept, _err)
 	}

@@ -96,7 +96,7 @@ func (p *SecureElementProxy) CloseChannel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecureElement, MethodISecureElementCloseChannel, TransactionISecureElementCloseChannel)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecureElement, MethodISecureElementCloseChannel, TransactionISecureElementCloseChannel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElement, MethodISecureElementCloseChannel, _err)
 	}
@@ -135,7 +135,7 @@ func (p *SecureElementProxy) GetAtr(
 	}()
 	_data.WriteInterfaceToken(DescriptorISecureElement)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecureElement, MethodISecureElementGetAtr, TransactionISecureElementGetAtr)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecureElement, MethodISecureElementGetAtr, TransactionISecureElementGetAtr)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElement, MethodISecureElementGetAtr, _err)
 	}
@@ -203,7 +203,7 @@ func (p *SecureElementProxy) Init(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecureElement, MethodISecureElementInit, TransactionISecureElementInit)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecureElement, MethodISecureElementInit, TransactionISecureElementInit)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElement, MethodISecureElementInit, _err)
 	}
@@ -247,7 +247,7 @@ func (p *SecureElementProxy) IsCardPresent(
 	}()
 	_data.WriteInterfaceToken(DescriptorISecureElement)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecureElement, MethodISecureElementIsCardPresent, TransactionISecureElementIsCardPresent)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecureElement, MethodISecureElementIsCardPresent, TransactionISecureElementIsCardPresent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElement, MethodISecureElementIsCardPresent, _err)
 	}
@@ -320,7 +320,7 @@ func (p *SecureElementProxy) OpenBasicChannel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecureElement, MethodISecureElementOpenBasicChannel, TransactionISecureElementOpenBasicChannel)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecureElement, MethodISecureElementOpenBasicChannel, TransactionISecureElementOpenBasicChannel)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElement, MethodISecureElementOpenBasicChannel, _err)
 	}
@@ -393,7 +393,7 @@ func (p *SecureElementProxy) OpenLogicalChannel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecureElement, MethodISecureElementOpenLogicalChannel, TransactionISecureElementOpenLogicalChannel)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecureElement, MethodISecureElementOpenLogicalChannel, TransactionISecureElementOpenLogicalChannel)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElement, MethodISecureElementOpenLogicalChannel, _err)
 	}
@@ -442,7 +442,7 @@ func (p *SecureElementProxy) Reset(
 	}()
 	_data.WriteInterfaceToken(DescriptorISecureElement)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecureElement, MethodISecureElementReset, TransactionISecureElementReset)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecureElement, MethodISecureElementReset, TransactionISecureElementReset)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElement, MethodISecureElementReset, _err)
 	}
@@ -505,7 +505,7 @@ func (p *SecureElementProxy) Transmit(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecureElement, MethodISecureElementTransmit, TransactionISecureElementTransmit)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecureElement, MethodISecureElementTransmit, TransactionISecureElementTransmit)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElement, MethodISecureElementTransmit, _err)
 	}
@@ -582,7 +582,11 @@ func (s *SecureElementStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionISecureElementInit:
 		var _arg_clientCallback ISecureElementCallback
@@ -644,7 +648,11 @@ func (s *SecureElementStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionISecureElementOpenLogicalChannel:
 		var _arg_aid []byte
@@ -696,7 +704,11 @@ func (s *SecureElementStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

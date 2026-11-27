@@ -51,7 +51,7 @@ func (p *CameraInjectionSessionProxy) StopInjection(
 	}()
 	_data.WriteInterfaceToken(DescriptorICameraInjectionSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraInjectionSession, MethodICameraInjectionSessionStopInjection, TransactionICameraInjectionSessionStopInjection)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraInjectionSession, MethodICameraInjectionSessionStopInjection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraInjectionSession, MethodICameraInjectionSessionStopInjection, _err)
 	}

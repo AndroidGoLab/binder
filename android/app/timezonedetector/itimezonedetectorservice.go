@@ -76,7 +76,7 @@ func (p *TimeZoneDetectorServiceProxy) GetCapabilitiesAndConfig(
 	}()
 	_data.WriteInterfaceToken(DescriptorITimeZoneDetectorService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceGetCapabilitiesAndConfig, TransactionITimeZoneDetectorServiceGetCapabilitiesAndConfig)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceGetCapabilitiesAndConfig)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceGetCapabilitiesAndConfig, _err)
 	}
@@ -149,7 +149,7 @@ func (p *TimeZoneDetectorServiceProxy) AddListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceAddListener, TransactionITimeZoneDetectorServiceAddListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceAddListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceAddListener, _err)
 	}
@@ -217,7 +217,7 @@ func (p *TimeZoneDetectorServiceProxy) RemoveListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceRemoveListener, TransactionITimeZoneDetectorServiceRemoveListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceRemoveListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceRemoveListener, _err)
 	}
@@ -283,7 +283,7 @@ func (p *TimeZoneDetectorServiceProxy) UpdateConfiguration(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceUpdateConfiguration, TransactionITimeZoneDetectorServiceUpdateConfiguration)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceUpdateConfiguration)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceUpdateConfiguration, _err)
 	}
@@ -327,7 +327,7 @@ func (p *TimeZoneDetectorServiceProxy) GetTimeZoneState(
 	}()
 	_data.WriteInterfaceToken(DescriptorITimeZoneDetectorService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceGetTimeZoneState, TransactionITimeZoneDetectorServiceGetTimeZoneState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceGetTimeZoneState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceGetTimeZoneState, _err)
 	}
@@ -392,7 +392,7 @@ func (p *TimeZoneDetectorServiceProxy) ConfirmTimeZone(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceConfirmTimeZone, TransactionITimeZoneDetectorServiceConfirmTimeZone)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceConfirmTimeZone)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceConfirmTimeZone, _err)
 	}
@@ -458,7 +458,7 @@ func (p *TimeZoneDetectorServiceProxy) SetManualTimeZone(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceSetManualTimeZone, TransactionITimeZoneDetectorServiceSetManualTimeZone)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceSetManualTimeZone)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceSetManualTimeZone, _err)
 	}
@@ -524,7 +524,7 @@ func (p *TimeZoneDetectorServiceProxy) SuggestManualTimeZone(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceSuggestManualTimeZone, TransactionITimeZoneDetectorServiceSuggestManualTimeZone)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceSuggestManualTimeZone)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceSuggestManualTimeZone, _err)
 	}
@@ -590,7 +590,7 @@ func (p *TimeZoneDetectorServiceProxy) SuggestTelephonyTimeZone(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceSuggestTelephonyTimeZone, TransactionITimeZoneDetectorServiceSuggestTelephonyTimeZone)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceSuggestTelephonyTimeZone)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceSuggestTelephonyTimeZone, _err)
 	}

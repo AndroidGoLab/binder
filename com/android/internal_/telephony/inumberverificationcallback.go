@@ -70,7 +70,7 @@ func (p *NumberVerificationCallbackProxy) OnCallReceived(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINumberVerificationCallback, MethodINumberVerificationCallbackOnCallReceived, TransactionINumberVerificationCallbackOnCallReceived)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINumberVerificationCallback, MethodINumberVerificationCallbackOnCallReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINumberVerificationCallback, MethodINumberVerificationCallbackOnCallReceived, _err)
 	}
@@ -114,7 +114,7 @@ func (p *NumberVerificationCallbackProxy) OnVerificationFailed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINumberVerificationCallback, MethodINumberVerificationCallbackOnVerificationFailed, TransactionINumberVerificationCallbackOnVerificationFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINumberVerificationCallback, MethodINumberVerificationCallbackOnVerificationFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINumberVerificationCallback, MethodINumberVerificationCallbackOnVerificationFailed, _err)
 	}

@@ -26,9 +26,7 @@ func (s *AudioAttributes) MarshalParcel(
 	p.WriteInt32(int32(s.Usage))
 	p.WriteInt32(int32(s.Source))
 	p.WriteInt32(s.Flags)
-	if s.Tags == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Tags)))
 		for _, _item := range s.Tags {
 			p.WriteString16(_item)

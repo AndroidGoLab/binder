@@ -254,7 +254,7 @@ func (p *AppOpsServiceProxy) CheckOperation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceCheckOperation, TransactionIAppOpsServiceCheckOperation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceCheckOperation)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceCheckOperation, _err)
 	}
@@ -344,7 +344,7 @@ func (p *AppOpsServiceProxy) NoteOperation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceNoteOperation, TransactionIAppOpsServiceNoteOperation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceNoteOperation)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceNoteOperation, _err)
 	}
@@ -467,7 +467,7 @@ func (p *AppOpsServiceProxy) StartOperation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceStartOperation, TransactionIAppOpsServiceStartOperation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceStartOperation)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceStartOperation, _err)
 	}
@@ -565,7 +565,7 @@ func (p *AppOpsServiceProxy) FinishOperation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceFinishOperation, TransactionIAppOpsServiceFinishOperation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceFinishOperation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceFinishOperation, _err)
 	}
@@ -643,7 +643,7 @@ func (p *AppOpsServiceProxy) StartWatchingMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceStartWatchingMode, TransactionIAppOpsServiceStartWatchingMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceStartWatchingMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceStartWatchingMode, _err)
 	}
@@ -711,7 +711,7 @@ func (p *AppOpsServiceProxy) StopWatchingMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceStopWatchingMode, TransactionIAppOpsServiceStopWatchingMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceStopWatchingMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceStopWatchingMode, _err)
 	}
@@ -771,7 +771,7 @@ func (p *AppOpsServiceProxy) PermissionToOpCode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServicePermissionToOpCode, TransactionIAppOpsServicePermissionToOpCode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServicePermissionToOpCode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServicePermissionToOpCode, _err)
 	}
@@ -846,7 +846,7 @@ func (p *AppOpsServiceProxy) CheckAudioOperation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceCheckAudioOperation, TransactionIAppOpsServiceCheckAudioOperation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceCheckAudioOperation)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceCheckAudioOperation, _err)
 	}
@@ -906,7 +906,7 @@ func (p *AppOpsServiceProxy) ShouldCollectNotes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceShouldCollectNotes, TransactionIAppOpsServiceShouldCollectNotes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceShouldCollectNotes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceShouldCollectNotes, _err)
 	}
@@ -966,7 +966,7 @@ func (p *AppOpsServiceProxy) SetCameraAudioRestriction(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceSetCameraAudioRestriction, TransactionIAppOpsServiceSetCameraAudioRestriction)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceSetCameraAudioRestriction)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceSetCameraAudioRestriction, _err)
 	}
@@ -1044,7 +1044,7 @@ func (p *AppOpsServiceProxy) StartWatchingModeWithFlags(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceStartWatchingModeWithFlags, TransactionIAppOpsServiceStartWatchingModeWithFlags)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceStartWatchingModeWithFlags)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceStartWatchingModeWithFlags, _err)
 	}
@@ -1139,7 +1139,7 @@ func (p *AppOpsServiceProxy) NoteProxyOperation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceNoteProxyOperation, TransactionIAppOpsServiceNoteProxyOperation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceNoteProxyOperation)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceNoteProxyOperation, _err)
 	}
@@ -1273,7 +1273,7 @@ func (p *AppOpsServiceProxy) StartProxyOperation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceStartProxyOperation, TransactionIAppOpsServiceStartProxyOperation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceStartProxyOperation)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceStartProxyOperation, _err)
 	}
@@ -1372,7 +1372,7 @@ func (p *AppOpsServiceProxy) FinishProxyOperation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceFinishProxyOperation, TransactionIAppOpsServiceFinishProxyOperation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceFinishProxyOperation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceFinishProxyOperation, _err)
 	}
@@ -1437,7 +1437,7 @@ func (p *AppOpsServiceProxy) CheckPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceCheckPackage, TransactionIAppOpsServiceCheckPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceCheckPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceCheckPackage, _err)
 	}
@@ -1481,7 +1481,7 @@ func (p *AppOpsServiceProxy) CollectRuntimeAppOpAccessMessage(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAppOpsService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceCollectRuntimeAppOpAccessMessage, TransactionIAppOpsServiceCollectRuntimeAppOpAccessMessage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceCollectRuntimeAppOpAccessMessage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceCollectRuntimeAppOpAccessMessage, _err)
 	}
@@ -1562,7 +1562,7 @@ func (p *AppOpsServiceProxy) ReportRuntimeAppOpAccessMessageAndGetConfig(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceReportRuntimeAppOpAccessMessageAndGetConfig, TransactionIAppOpsServiceReportRuntimeAppOpAccessMessageAndGetConfig)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceReportRuntimeAppOpAccessMessageAndGetConfig)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceReportRuntimeAppOpAccessMessageAndGetConfig, _err)
 	}
@@ -1616,7 +1616,9 @@ func (p *AppOpsServiceProxy) GetPackagesForOps(
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if ops == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(ops)))
 			for _, _item := range ops {
 				_data.WriteInt32(_item)
@@ -1627,7 +1629,9 @@ func (p *AppOpsServiceProxy) GetPackagesForOps(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if ops == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(ops)))
 					for _, _item := range ops {
 						_data.WriteInt32(_item)
@@ -1637,7 +1641,7 @@ func (p *AppOpsServiceProxy) GetPackagesForOps(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceGetPackagesForOps, TransactionIAppOpsServiceGetPackagesForOps)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceGetPackagesForOps)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceGetPackagesForOps, _err)
 	}
@@ -1710,7 +1714,9 @@ func (p *AppOpsServiceProxy) GetOpsForPackage(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(uid)
 		_data.WriteString16(packageName)
-		{
+		if ops == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(ops)))
 			for _, _item := range ops {
 				_data.WriteInt32(_item)
@@ -1725,7 +1731,9 @@ func (p *AppOpsServiceProxy) GetOpsForPackage(
 			case 1:
 				_data.WriteString16(packageName)
 			case 2:
-				{
+				if ops == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(ops)))
 					for _, _item := range ops {
 						_data.WriteInt32(_item)
@@ -1735,7 +1743,7 @@ func (p *AppOpsServiceProxy) GetOpsForPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceGetOpsForPackage, TransactionIAppOpsServiceGetOpsForPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceGetOpsForPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceGetOpsForPackage, _err)
 	}
@@ -1827,7 +1835,9 @@ func (p *AppOpsServiceProxy) GetHistoricalOps(
 		_data.WriteInt32(uid)
 		_data.WriteString16(packageName)
 		_data.WriteString16(_identity.AttributionTag)
-		{
+		if ops == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(ops)))
 			for _, _item := range ops {
 				_data.WriteString16(_item)
@@ -1853,7 +1863,9 @@ func (p *AppOpsServiceProxy) GetHistoricalOps(
 			case 2:
 				_data.WriteString16(_identity.AttributionTag)
 			case 3:
-				{
+				if ops == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(ops)))
 					for _, _item := range ops {
 						_data.WriteString16(_item)
@@ -1878,7 +1890,7 @@ func (p *AppOpsServiceProxy) GetHistoricalOps(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceGetHistoricalOps, TransactionIAppOpsServiceGetHistoricalOps)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceGetHistoricalOps)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceGetHistoricalOps, _err)
 	}
@@ -1952,7 +1964,9 @@ func (p *AppOpsServiceProxy) GetHistoricalOpsFromDiskRaw(
 		_data.WriteInt32(uid)
 		_data.WriteString16(packageName)
 		_data.WriteString16(_identity.AttributionTag)
-		{
+		if ops == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(ops)))
 			for _, _item := range ops {
 				_data.WriteString16(_item)
@@ -1978,7 +1992,9 @@ func (p *AppOpsServiceProxy) GetHistoricalOpsFromDiskRaw(
 			case 2:
 				_data.WriteString16(_identity.AttributionTag)
 			case 3:
-				{
+				if ops == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(ops)))
 					for _, _item := range ops {
 						_data.WriteString16(_item)
@@ -2003,7 +2019,7 @@ func (p *AppOpsServiceProxy) GetHistoricalOpsFromDiskRaw(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceGetHistoricalOpsFromDiskRaw, TransactionIAppOpsServiceGetHistoricalOpsFromDiskRaw)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceGetHistoricalOpsFromDiskRaw)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceGetHistoricalOpsFromDiskRaw, _err)
 	}
@@ -2063,7 +2079,7 @@ func (p *AppOpsServiceProxy) OffsetHistory(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceOffsetHistory, TransactionIAppOpsServiceOffsetHistory)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceOffsetHistory)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceOffsetHistory, _err)
 	}
@@ -2128,7 +2144,7 @@ func (p *AppOpsServiceProxy) SetHistoryParameters(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceSetHistoryParameters, TransactionIAppOpsServiceSetHistoryParameters)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceSetHistoryParameters)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceSetHistoryParameters, _err)
 	}
@@ -2189,7 +2205,7 @@ func (p *AppOpsServiceProxy) AddHistoricalOps(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceAddHistoricalOps, TransactionIAppOpsServiceAddHistoricalOps)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceAddHistoricalOps)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceAddHistoricalOps, _err)
 	}
@@ -2228,7 +2244,7 @@ func (p *AppOpsServiceProxy) ResetHistoryParameters(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAppOpsService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceResetHistoryParameters, TransactionIAppOpsServiceResetHistoryParameters)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceResetHistoryParameters)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceResetHistoryParameters, _err)
 	}
@@ -2283,7 +2299,7 @@ func (p *AppOpsServiceProxy) ResetPackageOpsNoHistory(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceResetPackageOpsNoHistory, TransactionIAppOpsServiceResetPackageOpsNoHistory)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceResetPackageOpsNoHistory)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceResetPackageOpsNoHistory, _err)
 	}
@@ -2322,7 +2338,7 @@ func (p *AppOpsServiceProxy) ClearHistory(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAppOpsService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceClearHistory, TransactionIAppOpsServiceClearHistory)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceClearHistory)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceClearHistory, _err)
 	}
@@ -2377,7 +2393,7 @@ func (p *AppOpsServiceProxy) RebootHistory(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceRebootHistory, TransactionIAppOpsServiceRebootHistory)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceRebootHistory)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceRebootHistory, _err)
 	}
@@ -2424,7 +2440,9 @@ func (p *AppOpsServiceProxy) GetUidOps(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(uid)
-		{
+		if ops == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(ops)))
 			for _, _item := range ops {
 				_data.WriteInt32(_item)
@@ -2437,7 +2455,9 @@ func (p *AppOpsServiceProxy) GetUidOps(
 			case 0:
 				_data.WriteInt32(uid)
 			case 1:
-				{
+				if ops == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(ops)))
 					for _, _item := range ops {
 						_data.WriteInt32(_item)
@@ -2447,7 +2467,7 @@ func (p *AppOpsServiceProxy) GetUidOps(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceGetUidOps, TransactionIAppOpsServiceGetUidOps)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceGetUidOps)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceGetUidOps, _err)
 	}
@@ -2535,7 +2555,7 @@ func (p *AppOpsServiceProxy) SetUidMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceSetUidMode, TransactionIAppOpsServiceSetUidMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceSetUidMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceSetUidMode, _err)
 	}
@@ -2605,7 +2625,7 @@ func (p *AppOpsServiceProxy) SetMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceSetMode, TransactionIAppOpsServiceSetMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceSetMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceSetMode, _err)
 	}
@@ -2665,7 +2685,7 @@ func (p *AppOpsServiceProxy) ResetAllModes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceResetAllModes, TransactionIAppOpsServiceResetAllModes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceResetAllModes)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceResetAllModes, _err)
 	}
@@ -2721,7 +2741,9 @@ func (p *AppOpsServiceProxy) SetAudioRestriction(
 		_data.WriteInt32(usage)
 		_data.WriteInt32(uid)
 		_data.WriteInt32(mode)
-		{
+		if exceptionPackages == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(exceptionPackages)))
 			for _, _item := range exceptionPackages {
 				_data.WriteString16(_item)
@@ -2740,7 +2762,9 @@ func (p *AppOpsServiceProxy) SetAudioRestriction(
 			case 3:
 				_data.WriteInt32(mode)
 			case 4:
-				{
+				if exceptionPackages == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(exceptionPackages)))
 					for _, _item := range exceptionPackages {
 						_data.WriteString16(_item)
@@ -2750,7 +2774,7 @@ func (p *AppOpsServiceProxy) SetAudioRestriction(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceSetAudioRestriction, TransactionIAppOpsServiceSetAudioRestriction)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceSetAudioRestriction)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceSetAudioRestriction, _err)
 	}
@@ -2829,7 +2853,7 @@ func (p *AppOpsServiceProxy) SetUserRestrictions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceSetUserRestrictions, TransactionIAppOpsServiceSetUserRestrictions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceSetUserRestrictions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceSetUserRestrictions, _err)
 	}
@@ -2923,7 +2947,7 @@ func (p *AppOpsServiceProxy) SetUserRestriction(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceSetUserRestriction, TransactionIAppOpsServiceSetUserRestriction)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceSetUserRestriction)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceSetUserRestriction, _err)
 	}
@@ -2983,7 +3007,7 @@ func (p *AppOpsServiceProxy) RemoveUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceRemoveUser, TransactionIAppOpsServiceRemoveUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceRemoveUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceRemoveUser, _err)
 	}
@@ -3033,7 +3057,9 @@ func (p *AppOpsServiceProxy) StartWatchingActive(
 		"Lcom/android/internal/app/IAppOpsActiveCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if ops == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(ops)))
 			for _, _item := range ops {
 				_data.WriteInt32(_item)
@@ -3047,7 +3073,9 @@ func (p *AppOpsServiceProxy) StartWatchingActive(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if ops == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(ops)))
 					for _, _item := range ops {
 						_data.WriteInt32(_item)
@@ -3061,7 +3089,7 @@ func (p *AppOpsServiceProxy) StartWatchingActive(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceStartWatchingActive, TransactionIAppOpsServiceStartWatchingActive)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceStartWatchingActive)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceStartWatchingActive, _err)
 	}
@@ -3129,7 +3157,7 @@ func (p *AppOpsServiceProxy) StopWatchingActive(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceStopWatchingActive, TransactionIAppOpsServiceStopWatchingActive)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceStopWatchingActive)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceStopWatchingActive, _err)
 	}
@@ -3199,7 +3227,7 @@ func (p *AppOpsServiceProxy) IsOperationActive(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceIsOperationActive, TransactionIAppOpsServiceIsOperationActive)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceIsOperationActive)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceIsOperationActive, _err)
 	}
@@ -3279,7 +3307,7 @@ func (p *AppOpsServiceProxy) IsProxying(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceIsProxying, TransactionIAppOpsServiceIsProxying)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceIsProxying)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceIsProxying, _err)
 	}
@@ -3334,7 +3362,9 @@ func (p *AppOpsServiceProxy) StartWatchingStarted(
 		"Lcom/android/internal/app/IAppOpsStartedCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if ops == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(ops)))
 			for _, _item := range ops {
 				_data.WriteInt32(_item)
@@ -3348,7 +3378,9 @@ func (p *AppOpsServiceProxy) StartWatchingStarted(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if ops == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(ops)))
 					for _, _item := range ops {
 						_data.WriteInt32(_item)
@@ -3362,7 +3394,7 @@ func (p *AppOpsServiceProxy) StartWatchingStarted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceStartWatchingStarted, TransactionIAppOpsServiceStartWatchingStarted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceStartWatchingStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceStartWatchingStarted, _err)
 	}
@@ -3430,7 +3462,7 @@ func (p *AppOpsServiceProxy) StopWatchingStarted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceStopWatchingStarted, TransactionIAppOpsServiceStopWatchingStarted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceStopWatchingStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceStopWatchingStarted, _err)
 	}
@@ -3485,7 +3517,9 @@ func (p *AppOpsServiceProxy) StartWatchingNoted(
 		"Lcom/android/internal/app/IAppOpsNotedCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if ops == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(ops)))
 			for _, _item := range ops {
 				_data.WriteInt32(_item)
@@ -3499,7 +3533,9 @@ func (p *AppOpsServiceProxy) StartWatchingNoted(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if ops == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(ops)))
 					for _, _item := range ops {
 						_data.WriteInt32(_item)
@@ -3513,7 +3549,7 @@ func (p *AppOpsServiceProxy) StartWatchingNoted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceStartWatchingNoted, TransactionIAppOpsServiceStartWatchingNoted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceStartWatchingNoted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceStartWatchingNoted, _err)
 	}
@@ -3581,7 +3617,7 @@ func (p *AppOpsServiceProxy) StopWatchingNoted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceStopWatchingNoted, TransactionIAppOpsServiceStopWatchingNoted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceStopWatchingNoted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceStopWatchingNoted, _err)
 	}
@@ -3654,7 +3690,7 @@ func (p *AppOpsServiceProxy) StartWatchingAsyncNoted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceStartWatchingAsyncNoted, TransactionIAppOpsServiceStartWatchingAsyncNoted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceStartWatchingAsyncNoted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceStartWatchingAsyncNoted, _err)
 	}
@@ -3727,7 +3763,7 @@ func (p *AppOpsServiceProxy) StopWatchingAsyncNoted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceStopWatchingAsyncNoted, TransactionIAppOpsServiceStopWatchingAsyncNoted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceStopWatchingAsyncNoted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceStopWatchingAsyncNoted, _err)
 	}
@@ -3787,7 +3823,7 @@ func (p *AppOpsServiceProxy) ExtractAsyncOps(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceExtractAsyncOps, TransactionIAppOpsServiceExtractAsyncOps)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceExtractAsyncOps)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceExtractAsyncOps, _err)
 	}
@@ -3880,7 +3916,7 @@ func (p *AppOpsServiceProxy) CheckOperationRaw(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceCheckOperationRaw, TransactionIAppOpsServiceCheckOperationRaw)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceCheckOperationRaw)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceCheckOperationRaw, _err)
 	}
@@ -3924,7 +3960,7 @@ func (p *AppOpsServiceProxy) ReloadNonHistoricalState(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAppOpsService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceReloadNonHistoricalState, TransactionIAppOpsServiceReloadNonHistoricalState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceReloadNonHistoricalState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceReloadNonHistoricalState, _err)
 	}
@@ -3994,7 +4030,7 @@ func (p *AppOpsServiceProxy) CollectNoteOpCallsForValidation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceCollectNoteOpCallsForValidation, TransactionIAppOpsServiceCollectNoteOpCallsForValidation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceCollectNoteOpCallsForValidation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceCollectNoteOpCallsForValidation, _err)
 	}
@@ -4084,7 +4120,7 @@ func (p *AppOpsServiceProxy) NoteProxyOperationWithState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceNoteProxyOperationWithState, TransactionIAppOpsServiceNoteProxyOperationWithState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceNoteProxyOperationWithState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceNoteProxyOperationWithState, _err)
 	}
@@ -4218,7 +4254,7 @@ func (p *AppOpsServiceProxy) StartProxyOperationWithState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceStartProxyOperationWithState, TransactionIAppOpsServiceStartProxyOperationWithState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceStartProxyOperationWithState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceStartProxyOperationWithState, _err)
 	}
@@ -4317,7 +4353,7 @@ func (p *AppOpsServiceProxy) FinishProxyOperationWithState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceFinishProxyOperationWithState, TransactionIAppOpsServiceFinishProxyOperationWithState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceFinishProxyOperationWithState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceFinishProxyOperationWithState, _err)
 	}
@@ -4397,7 +4433,7 @@ func (p *AppOpsServiceProxy) CheckOperationRawForDevice(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceCheckOperationRawForDevice, TransactionIAppOpsServiceCheckOperationRawForDevice)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceCheckOperationRawForDevice)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceCheckOperationRawForDevice, _err)
 	}
@@ -4472,7 +4508,7 @@ func (p *AppOpsServiceProxy) CheckOperationForDevice(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceCheckOperationForDevice, TransactionIAppOpsServiceCheckOperationForDevice)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceCheckOperationForDevice)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceCheckOperationForDevice, _err)
 	}
@@ -4567,7 +4603,7 @@ func (p *AppOpsServiceProxy) NoteOperationForDevice(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceNoteOperationForDevice, TransactionIAppOpsServiceNoteOperationForDevice)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceNoteOperationForDevice)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceNoteOperationForDevice, _err)
 	}
@@ -4695,7 +4731,7 @@ func (p *AppOpsServiceProxy) StartOperationForDevice(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceStartOperationForDevice, TransactionIAppOpsServiceStartOperationForDevice)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceStartOperationForDevice)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceStartOperationForDevice, _err)
 	}
@@ -4798,7 +4834,7 @@ func (p *AppOpsServiceProxy) FinishOperationForDevice(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceFinishOperationForDevice, TransactionIAppOpsServiceFinishOperationForDevice)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceFinishOperationForDevice)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceFinishOperationForDevice, _err)
 	}
@@ -4849,7 +4885,9 @@ func (p *AppOpsServiceProxy) GetPackagesForOpsForDevice(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if ops == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(ops)))
 			for _, _item := range ops {
 				_data.WriteInt32(_item)
@@ -4861,7 +4899,9 @@ func (p *AppOpsServiceProxy) GetPackagesForOpsForDevice(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if ops == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(ops)))
 					for _, _item := range ops {
 						_data.WriteInt32(_item)
@@ -4873,7 +4913,7 @@ func (p *AppOpsServiceProxy) GetPackagesForOpsForDevice(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsService, MethodIAppOpsServiceGetPackagesForOpsForDevice, TransactionIAppOpsServiceGetPackagesForOpsForDevice)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsService, MethodIAppOpsServiceGetPackagesForOpsForDevice)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsService, MethodIAppOpsServiceGetPackagesForOpsForDevice, _err)
 	}

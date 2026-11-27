@@ -80,7 +80,7 @@ func (p *PhoneAccountSuggestionServiceProxy) OnAccountSuggestionRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneAccountSuggestionService, MethodIPhoneAccountSuggestionServiceOnAccountSuggestionRequest, TransactionIPhoneAccountSuggestionServiceOnAccountSuggestionRequest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneAccountSuggestionService, MethodIPhoneAccountSuggestionServiceOnAccountSuggestionRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneAccountSuggestionService, MethodIPhoneAccountSuggestionServiceOnAccountSuggestionRequest, _err)
 	}

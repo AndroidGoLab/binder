@@ -22,9 +22,7 @@ func (s *BeginResult) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt64(s.Challenge)
-	if s.Params == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Params)))
 		for _, _item := range s.Params {
 			p.WriteInt32(1)

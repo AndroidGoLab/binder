@@ -84,7 +84,7 @@ func (p *VrListenerProxy) FocusedActivityChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVrListener, MethodIVrListenerFocusedActivityChanged, TransactionIVrListenerFocusedActivityChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVrListener, MethodIVrListenerFocusedActivityChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVrListener, MethodIVrListenerFocusedActivityChanged, _err)
 	}

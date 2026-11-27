@@ -88,7 +88,7 @@ func (p *SipDelegateProxy) SendMessage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISipDelegate, MethodISipDelegateSendMessage, TransactionISipDelegateSendMessage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISipDelegate, MethodISipDelegateSendMessage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISipDelegate, MethodISipDelegateSendMessage, _err)
 	}
@@ -132,7 +132,7 @@ func (p *SipDelegateProxy) NotifyMessageReceived(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISipDelegate, MethodISipDelegateNotifyMessageReceived, TransactionISipDelegateNotifyMessageReceived)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISipDelegate, MethodISipDelegateNotifyMessageReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISipDelegate, MethodISipDelegateNotifyMessageReceived, _err)
 	}
@@ -181,7 +181,7 @@ func (p *SipDelegateProxy) NotifyMessageReceiveError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISipDelegate, MethodISipDelegateNotifyMessageReceiveError, TransactionISipDelegateNotifyMessageReceiveError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISipDelegate, MethodISipDelegateNotifyMessageReceiveError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISipDelegate, MethodISipDelegateNotifyMessageReceiveError, _err)
 	}
@@ -225,7 +225,7 @@ func (p *SipDelegateProxy) CleanupSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISipDelegate, MethodISipDelegateCleanupSession, TransactionISipDelegateCleanupSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISipDelegate, MethodISipDelegateCleanupSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISipDelegate, MethodISipDelegateCleanupSession, _err)
 	}

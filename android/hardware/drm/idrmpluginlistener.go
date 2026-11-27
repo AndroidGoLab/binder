@@ -102,7 +102,7 @@ func (p *DrmPluginListenerProxy) OnEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmPluginListener, MethodIDrmPluginListenerOnEvent, TransactionIDrmPluginListenerOnEvent)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPluginListener, MethodIDrmPluginListenerOnEvent, TransactionIDrmPluginListenerOnEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPluginListener, MethodIDrmPluginListenerOnEvent, _err)
 	}
@@ -159,7 +159,7 @@ func (p *DrmPluginListenerProxy) OnExpirationUpdate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmPluginListener, MethodIDrmPluginListenerOnExpirationUpdate, TransactionIDrmPluginListenerOnExpirationUpdate)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPluginListener, MethodIDrmPluginListenerOnExpirationUpdate, TransactionIDrmPluginListenerOnExpirationUpdate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPluginListener, MethodIDrmPluginListenerOnExpirationUpdate, _err)
 	}
@@ -237,7 +237,7 @@ func (p *DrmPluginListenerProxy) OnKeysChange(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmPluginListener, MethodIDrmPluginListenerOnKeysChange, TransactionIDrmPluginListenerOnKeysChange)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPluginListener, MethodIDrmPluginListenerOnKeysChange, TransactionIDrmPluginListenerOnKeysChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPluginListener, MethodIDrmPluginListenerOnKeysChange, _err)
 	}
@@ -289,7 +289,7 @@ func (p *DrmPluginListenerProxy) OnSessionLostState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmPluginListener, MethodIDrmPluginListenerOnSessionLostState, TransactionIDrmPluginListenerOnSessionLostState)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPluginListener, MethodIDrmPluginListenerOnSessionLostState, TransactionIDrmPluginListenerOnSessionLostState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPluginListener, MethodIDrmPluginListenerOnSessionLostState, _err)
 	}

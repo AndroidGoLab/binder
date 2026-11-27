@@ -18,7 +18,11 @@ func (s *MacedPublicKey) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	p.WriteByteArray(s.MacedKey)
+	if s.MacedKey == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.MacedKey)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

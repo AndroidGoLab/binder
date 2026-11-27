@@ -71,7 +71,7 @@ func (p *SpatializerHeadTrackingCallbackProxy) OnHeadTrackingModeChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISpatializerHeadTrackingCallback, MethodISpatializerHeadTrackingCallbackOnHeadTrackingModeChanged, TransactionISpatializerHeadTrackingCallbackOnHeadTrackingModeChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializerHeadTrackingCallback, MethodISpatializerHeadTrackingCallbackOnHeadTrackingModeChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializerHeadTrackingCallback, MethodISpatializerHeadTrackingCallbackOnHeadTrackingModeChanged, _err)
 	}
@@ -104,7 +104,9 @@ func (p *SpatializerHeadTrackingCallbackProxy) OnHeadToSoundStagePoseUpdated(
 		"[F",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if headToStage == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(headToStage)))
 			for _, _item := range headToStage {
 				_data.WriteFloat32(_item)
@@ -115,7 +117,9 @@ func (p *SpatializerHeadTrackingCallbackProxy) OnHeadToSoundStagePoseUpdated(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if headToStage == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(headToStage)))
 					for _, _item := range headToStage {
 						_data.WriteFloat32(_item)
@@ -125,7 +129,7 @@ func (p *SpatializerHeadTrackingCallbackProxy) OnHeadToSoundStagePoseUpdated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISpatializerHeadTrackingCallback, MethodISpatializerHeadTrackingCallbackOnHeadToSoundStagePoseUpdated, TransactionISpatializerHeadTrackingCallbackOnHeadToSoundStagePoseUpdated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializerHeadTrackingCallback, MethodISpatializerHeadTrackingCallbackOnHeadToSoundStagePoseUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializerHeadTrackingCallback, MethodISpatializerHeadTrackingCallbackOnHeadToSoundStagePoseUpdated, _err)
 	}

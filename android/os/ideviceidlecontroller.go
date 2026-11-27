@@ -130,7 +130,7 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveWhitelistApp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveWhitelistApp, TransactionIDeviceIdleControllerAddPowerSaveWhitelistApp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveWhitelistApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveWhitelistApp, _err)
 	}
@@ -174,7 +174,9 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveWhitelistApps(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if packageNames == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -185,7 +187,9 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveWhitelistApps(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if packageNames == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -195,7 +199,7 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveWhitelistApps(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveWhitelistApps, TransactionIDeviceIdleControllerAddPowerSaveWhitelistApps)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveWhitelistApps)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveWhitelistApps, _err)
 	}
@@ -255,7 +259,7 @@ func (p *DeviceIdleControllerProxy) RemovePowerSaveWhitelistApp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerRemovePowerSaveWhitelistApp, TransactionIDeviceIdleControllerRemovePowerSaveWhitelistApp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerRemovePowerSaveWhitelistApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerRemovePowerSaveWhitelistApp, _err)
 	}
@@ -310,7 +314,7 @@ func (p *DeviceIdleControllerProxy) RemoveSystemPowerWhitelistApp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerRemoveSystemPowerWhitelistApp, TransactionIDeviceIdleControllerRemoveSystemPowerWhitelistApp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerRemoveSystemPowerWhitelistApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerRemoveSystemPowerWhitelistApp, _err)
 	}
@@ -365,7 +369,7 @@ func (p *DeviceIdleControllerProxy) RestoreSystemPowerWhitelistApp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerRestoreSystemPowerWhitelistApp, TransactionIDeviceIdleControllerRestoreSystemPowerWhitelistApp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerRestoreSystemPowerWhitelistApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerRestoreSystemPowerWhitelistApp, _err)
 	}
@@ -404,7 +408,7 @@ func (p *DeviceIdleControllerProxy) GetRemovedSystemPowerWhitelistApps(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetRemovedSystemPowerWhitelistApps, TransactionIDeviceIdleControllerGetRemovedSystemPowerWhitelistApps)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetRemovedSystemPowerWhitelistApps)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetRemovedSystemPowerWhitelistApps, _err)
 	}
@@ -461,7 +465,7 @@ func (p *DeviceIdleControllerProxy) GetSystemPowerWhitelistExceptIdle(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetSystemPowerWhitelistExceptIdle, TransactionIDeviceIdleControllerGetSystemPowerWhitelistExceptIdle)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetSystemPowerWhitelistExceptIdle)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetSystemPowerWhitelistExceptIdle, _err)
 	}
@@ -518,7 +522,7 @@ func (p *DeviceIdleControllerProxy) GetSystemPowerWhitelist(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetSystemPowerWhitelist, TransactionIDeviceIdleControllerGetSystemPowerWhitelist)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetSystemPowerWhitelist)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetSystemPowerWhitelist, _err)
 	}
@@ -575,7 +579,7 @@ func (p *DeviceIdleControllerProxy) GetUserPowerWhitelist(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetUserPowerWhitelist, TransactionIDeviceIdleControllerGetUserPowerWhitelist)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetUserPowerWhitelist)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetUserPowerWhitelist, _err)
 	}
@@ -632,7 +636,7 @@ func (p *DeviceIdleControllerProxy) GetFullPowerWhitelistExceptIdle(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetFullPowerWhitelistExceptIdle, TransactionIDeviceIdleControllerGetFullPowerWhitelistExceptIdle)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetFullPowerWhitelistExceptIdle)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetFullPowerWhitelistExceptIdle, _err)
 	}
@@ -689,7 +693,7 @@ func (p *DeviceIdleControllerProxy) GetFullPowerWhitelist(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetFullPowerWhitelist, TransactionIDeviceIdleControllerGetFullPowerWhitelist)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetFullPowerWhitelist)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetFullPowerWhitelist, _err)
 	}
@@ -746,7 +750,7 @@ func (p *DeviceIdleControllerProxy) GetAppIdWhitelistExceptIdle(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetAppIdWhitelistExceptIdle, TransactionIDeviceIdleControllerGetAppIdWhitelistExceptIdle)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetAppIdWhitelistExceptIdle)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetAppIdWhitelistExceptIdle, _err)
 	}
@@ -803,7 +807,7 @@ func (p *DeviceIdleControllerProxy) GetAppIdWhitelist(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetAppIdWhitelist, TransactionIDeviceIdleControllerGetAppIdWhitelist)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetAppIdWhitelist)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetAppIdWhitelist, _err)
 	}
@@ -860,7 +864,7 @@ func (p *DeviceIdleControllerProxy) GetAppIdUserWhitelist(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetAppIdUserWhitelist, TransactionIDeviceIdleControllerGetAppIdUserWhitelist)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetAppIdUserWhitelist)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetAppIdUserWhitelist, _err)
 	}
@@ -917,7 +921,7 @@ func (p *DeviceIdleControllerProxy) GetAppIdTempWhitelist(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetAppIdTempWhitelist, TransactionIDeviceIdleControllerGetAppIdTempWhitelist)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetAppIdTempWhitelist)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetAppIdTempWhitelist, _err)
 	}
@@ -990,7 +994,7 @@ func (p *DeviceIdleControllerProxy) IsPowerSaveWhitelistExceptIdleApp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerIsPowerSaveWhitelistExceptIdleApp, TransactionIDeviceIdleControllerIsPowerSaveWhitelistExceptIdleApp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerIsPowerSaveWhitelistExceptIdleApp)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerIsPowerSaveWhitelistExceptIdleApp, _err)
 	}
@@ -1050,7 +1054,7 @@ func (p *DeviceIdleControllerProxy) IsPowerSaveWhitelistApp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerIsPowerSaveWhitelistApp, TransactionIDeviceIdleControllerIsPowerSaveWhitelistApp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerIsPowerSaveWhitelistApp)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerIsPowerSaveWhitelistApp, _err)
 	}
@@ -1130,7 +1134,7 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveTempWhitelistApp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveTempWhitelistApp, TransactionIDeviceIdleControllerAddPowerSaveTempWhitelistApp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveTempWhitelistApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveTempWhitelistApp, _err)
 	}
@@ -1200,7 +1204,7 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveTempWhitelistAppForMms(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveTempWhitelistAppForMms, TransactionIDeviceIdleControllerAddPowerSaveTempWhitelistAppForMms)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveTempWhitelistAppForMms)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveTempWhitelistAppForMms, _err)
 	}
@@ -1275,7 +1279,7 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveTempWhitelistAppForSms(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveTempWhitelistAppForSms, TransactionIDeviceIdleControllerAddPowerSaveTempWhitelistAppForSms)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveTempWhitelistAppForSms)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveTempWhitelistAppForSms, _err)
 	}
@@ -1350,7 +1354,7 @@ func (p *DeviceIdleControllerProxy) WhitelistAppTemporarily(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerWhitelistAppTemporarily, TransactionIDeviceIdleControllerWhitelistAppTemporarily)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerWhitelistAppTemporarily)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerWhitelistAppTemporarily, _err)
 	}
@@ -1410,7 +1414,7 @@ func (p *DeviceIdleControllerProxy) ExitIdle(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerExitIdle, TransactionIDeviceIdleControllerExitIdle)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerExitIdle)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerExitIdle, _err)
 	}

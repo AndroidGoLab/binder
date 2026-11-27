@@ -82,7 +82,7 @@ func (p *GameSessionControllerProxy) TakeScreenshot(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGameSessionController, MethodIGameSessionControllerTakeScreenshot, TransactionIGameSessionControllerTakeScreenshot)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameSessionController, MethodIGameSessionControllerTakeScreenshot)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGameSessionController, MethodIGameSessionControllerTakeScreenshot, _err)
 	}
@@ -126,7 +126,7 @@ func (p *GameSessionControllerProxy) RestartGame(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGameSessionController, MethodIGameSessionControllerRestartGame, TransactionIGameSessionControllerRestartGame)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameSessionController, MethodIGameSessionControllerRestartGame)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGameSessionController, MethodIGameSessionControllerRestartGame, _err)
 	}

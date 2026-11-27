@@ -258,7 +258,7 @@ func (p *SurfaceComposerProxy) BootFinished(
 	}()
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerBootFinished, TransactionISurfaceComposerBootFinished)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerBootFinished)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerBootFinished, _err)
 	}
@@ -331,7 +331,7 @@ func (p *SurfaceComposerProxy) CreateDisplayEventConnection(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerCreateDisplayEventConnection, TransactionISurfaceComposerCreateDisplayEventConnection)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerCreateDisplayEventConnection)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerCreateDisplayEventConnection, _err)
 	}
@@ -387,7 +387,7 @@ func (p *SurfaceComposerProxy) CreateConnection(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerCreateConnection, TransactionISurfaceComposerCreateConnection)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerCreateConnection)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerCreateConnection, _err)
 	}
@@ -469,7 +469,7 @@ func (p *SurfaceComposerProxy) CreateDisplay(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerCreateDisplay, TransactionISurfaceComposerCreateDisplay)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerCreateDisplay)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerCreateDisplay, _err)
 	}
@@ -543,7 +543,7 @@ func (p *SurfaceComposerProxy) DestroyDisplay(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerDestroyDisplay, TransactionISurfaceComposerDestroyDisplay)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerDestroyDisplay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerDestroyDisplay, _err)
 	}
@@ -587,7 +587,7 @@ func (p *SurfaceComposerProxy) GetPhysicalDisplayIds(
 	}()
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerGetPhysicalDisplayIds, TransactionISurfaceComposerGetPhysicalDisplayIds)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerGetPhysicalDisplayIds)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerGetPhysicalDisplayIds, _err)
 	}
@@ -664,7 +664,7 @@ func (p *SurfaceComposerProxy) GetPhysicalDisplayToken(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerGetPhysicalDisplayToken, TransactionISurfaceComposerGetPhysicalDisplayToken)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerGetPhysicalDisplayToken)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerGetPhysicalDisplayToken, _err)
 	}
@@ -714,7 +714,7 @@ func (p *SurfaceComposerProxy) GetSupportedFrameTimestamps(
 	}()
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerGetSupportedFrameTimestamps, TransactionISurfaceComposerGetSupportedFrameTimestamps)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerGetSupportedFrameTimestamps)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerGetSupportedFrameTimestamps, _err)
 	}
@@ -801,7 +801,7 @@ func (p *SurfaceComposerProxy) SetPowerMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerSetPowerMode, TransactionISurfaceComposerSetPowerMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerSetPowerMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerSetPowerMode, _err)
 	}
@@ -869,7 +869,7 @@ func (p *SurfaceComposerProxy) GetDisplayStats(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerGetDisplayStats, TransactionISurfaceComposerGetDisplayStats)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerGetDisplayStats)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerGetDisplayStats, _err)
 	}
@@ -947,7 +947,7 @@ func (p *SurfaceComposerProxy) GetDisplayState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerGetDisplayState, TransactionISurfaceComposerGetDisplayState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerGetDisplayState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerGetDisplayState, _err)
 	}
@@ -1017,7 +1017,7 @@ func (p *SurfaceComposerProxy) GetStaticDisplayInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerGetStaticDisplayInfo, TransactionISurfaceComposerGetStaticDisplayInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerGetStaticDisplayInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerGetStaticDisplayInfo, _err)
 	}
@@ -1082,7 +1082,7 @@ func (p *SurfaceComposerProxy) GetDynamicDisplayInfoFromId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerGetDynamicDisplayInfoFromId, TransactionISurfaceComposerGetDynamicDisplayInfoFromId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerGetDynamicDisplayInfoFromId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerGetDynamicDisplayInfoFromId, _err)
 	}
@@ -1155,7 +1155,7 @@ func (p *SurfaceComposerProxy) GetDynamicDisplayInfoFromToken(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerGetDynamicDisplayInfoFromToken, TransactionISurfaceComposerGetDynamicDisplayInfoFromToken)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerGetDynamicDisplayInfoFromToken)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerGetDynamicDisplayInfoFromToken, _err)
 	}
@@ -1233,7 +1233,7 @@ func (p *SurfaceComposerProxy) GetDisplayNativePrimaries(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerGetDisplayNativePrimaries, TransactionISurfaceComposerGetDisplayNativePrimaries)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerGetDisplayNativePrimaries)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerGetDisplayNativePrimaries, _err)
 	}
@@ -1316,7 +1316,7 @@ func (p *SurfaceComposerProxy) SetActiveColorMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerSetActiveColorMode, TransactionISurfaceComposerSetActiveColorMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerSetActiveColorMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerSetActiveColorMode, _err)
 	}
@@ -1389,7 +1389,7 @@ func (p *SurfaceComposerProxy) SetBootDisplayMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerSetBootDisplayMode, TransactionISurfaceComposerSetBootDisplayMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerSetBootDisplayMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerSetBootDisplayMode, _err)
 	}
@@ -1457,7 +1457,7 @@ func (p *SurfaceComposerProxy) ClearBootDisplayMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerClearBootDisplayMode, TransactionISurfaceComposerClearBootDisplayMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerClearBootDisplayMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerClearBootDisplayMode, _err)
 	}
@@ -1501,7 +1501,7 @@ func (p *SurfaceComposerProxy) GetBootDisplayModeSupport(
 	}()
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerGetBootDisplayModeSupport, TransactionISurfaceComposerGetBootDisplayModeSupport)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerGetBootDisplayModeSupport)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerGetBootDisplayModeSupport, _err)
 	}
@@ -1545,7 +1545,7 @@ func (p *SurfaceComposerProxy) GetHdrConversionCapabilities(
 	}()
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerGetHdrConversionCapabilities, TransactionISurfaceComposerGetHdrConversionCapabilities)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerGetHdrConversionCapabilities)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerGetHdrConversionCapabilities, _err)
 	}
@@ -1629,7 +1629,7 @@ func (p *SurfaceComposerProxy) SetHdrConversionStrategy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerSetHdrConversionStrategy, TransactionISurfaceComposerSetHdrConversionStrategy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerSetHdrConversionStrategy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerSetHdrConversionStrategy, _err)
 	}
@@ -1673,7 +1673,7 @@ func (p *SurfaceComposerProxy) GetHdrOutputConversionSupport(
 	}()
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerGetHdrOutputConversionSupport, TransactionISurfaceComposerGetHdrOutputConversionSupport)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerGetHdrOutputConversionSupport)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerGetHdrOutputConversionSupport, _err)
 	}
@@ -1746,7 +1746,7 @@ func (p *SurfaceComposerProxy) SetAutoLowLatencyMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerSetAutoLowLatencyMode, TransactionISurfaceComposerSetAutoLowLatencyMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerSetAutoLowLatencyMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerSetAutoLowLatencyMode, _err)
 	}
@@ -1819,7 +1819,7 @@ func (p *SurfaceComposerProxy) SetGameContentType(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerSetGameContentType, TransactionISurfaceComposerSetGameContentType)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerSetGameContentType)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerSetGameContentType, _err)
 	}
@@ -1898,7 +1898,7 @@ func (p *SurfaceComposerProxy) CaptureDisplay(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerCaptureDisplay, TransactionISurfaceComposerCaptureDisplay)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerCaptureDisplay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerCaptureDisplay, _err)
 	}
@@ -1966,7 +1966,7 @@ func (p *SurfaceComposerProxy) CaptureDisplayById(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerCaptureDisplayById, TransactionISurfaceComposerCaptureDisplayById)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerCaptureDisplayById)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerCaptureDisplayById, _err)
 	}
@@ -2020,7 +2020,7 @@ func (p *SurfaceComposerProxy) CaptureLayersSync(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerCaptureLayersSync, TransactionISurfaceComposerCaptureLayersSync)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerCaptureLayersSync)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerCaptureLayersSync, _err)
 	}
@@ -2109,7 +2109,7 @@ func (p *SurfaceComposerProxy) CaptureLayers(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerCaptureLayers, TransactionISurfaceComposerCaptureLayers)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerCaptureLayers)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerCaptureLayers, _err)
 	}
@@ -2137,7 +2137,7 @@ func (p *SurfaceComposerProxy) ClearAnimationFrameStats(
 	}()
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerClearAnimationFrameStats, TransactionISurfaceComposerClearAnimationFrameStats)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerClearAnimationFrameStats)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerClearAnimationFrameStats, _err)
 	}
@@ -2176,7 +2176,7 @@ func (p *SurfaceComposerProxy) GetAnimationFrameStats(
 	}()
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerGetAnimationFrameStats, TransactionISurfaceComposerGetAnimationFrameStats)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerGetAnimationFrameStats)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerGetAnimationFrameStats, _err)
 	}
@@ -2239,7 +2239,9 @@ func (p *SurfaceComposerProxy) OverrideHdrTypes(
 		if _err := binder.WriteBinderToParcel(ctx, _data, display, p.Remote.Transport()); _err != nil {
 			return _err
 		}
-		{
+		if hdrTypes == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(hdrTypes)))
 			for _, _item := range hdrTypes {
 				_data.WriteInt32(_item)
@@ -2254,7 +2256,9 @@ func (p *SurfaceComposerProxy) OverrideHdrTypes(
 					return _err
 				}
 			case 1:
-				{
+				if hdrTypes == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(hdrTypes)))
 					for _, _item := range hdrTypes {
 						_data.WriteInt32(_item)
@@ -2264,7 +2268,7 @@ func (p *SurfaceComposerProxy) OverrideHdrTypes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerOverrideHdrTypes, TransactionISurfaceComposerOverrideHdrTypes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerOverrideHdrTypes)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerOverrideHdrTypes, _err)
 	}
@@ -2324,7 +2328,7 @@ func (p *SurfaceComposerProxy) OnPullAtom(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerOnPullAtom, TransactionISurfaceComposerOnPullAtom)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerOnPullAtom)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerOnPullAtom, _err)
 	}
@@ -2373,7 +2377,7 @@ func (p *SurfaceComposerProxy) GetLayerDebugInfo(
 	}()
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerGetLayerDebugInfo, TransactionISurfaceComposerGetLayerDebugInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerGetLayerDebugInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerGetLayerDebugInfo, _err)
 	}
@@ -2435,7 +2439,7 @@ func (p *SurfaceComposerProxy) GetCompositionPreference(
 	}()
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerGetCompositionPreference, TransactionISurfaceComposerGetCompositionPreference)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerGetCompositionPreference)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerGetCompositionPreference, _err)
 	}
@@ -2508,7 +2512,7 @@ func (p *SurfaceComposerProxy) GetDisplayedContentSamplingAttributes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerGetDisplayedContentSamplingAttributes, TransactionISurfaceComposerGetDisplayedContentSamplingAttributes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerGetDisplayedContentSamplingAttributes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerGetDisplayedContentSamplingAttributes, _err)
 	}
@@ -2601,7 +2605,7 @@ func (p *SurfaceComposerProxy) SetDisplayContentSamplingEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerSetDisplayContentSamplingEnabled, TransactionISurfaceComposerSetDisplayContentSamplingEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerSetDisplayContentSamplingEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerSetDisplayContentSamplingEnabled, _err)
 	}
@@ -2679,7 +2683,7 @@ func (p *SurfaceComposerProxy) GetDisplayedContentSample(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerGetDisplayedContentSample, TransactionISurfaceComposerGetDisplayedContentSample)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerGetDisplayedContentSample)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerGetDisplayedContentSample, _err)
 	}
@@ -2733,7 +2737,7 @@ func (p *SurfaceComposerProxy) GetProtectedContentSupport(
 	}()
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerGetProtectedContentSupport, TransactionISurfaceComposerGetProtectedContentSupport)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerGetProtectedContentSupport)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerGetProtectedContentSupport, _err)
 	}
@@ -2801,7 +2805,7 @@ func (p *SurfaceComposerProxy) IsWideColorDisplay(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerIsWideColorDisplay, TransactionISurfaceComposerIsWideColorDisplay)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerIsWideColorDisplay)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerIsWideColorDisplay, _err)
 	}
@@ -2894,7 +2898,7 @@ func (p *SurfaceComposerProxy) AddRegionSamplingListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerAddRegionSamplingListener, TransactionISurfaceComposerAddRegionSamplingListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerAddRegionSamplingListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerAddRegionSamplingListener, _err)
 	}
@@ -2962,7 +2966,7 @@ func (p *SurfaceComposerProxy) RemoveRegionSamplingListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerRemoveRegionSamplingListener, TransactionISurfaceComposerRemoveRegionSamplingListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerRemoveRegionSamplingListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerRemoveRegionSamplingListener, _err)
 	}
@@ -3035,7 +3039,7 @@ func (p *SurfaceComposerProxy) AddFpsListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerAddFpsListener, TransactionISurfaceComposerAddFpsListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerAddFpsListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerAddFpsListener, _err)
 	}
@@ -3103,7 +3107,7 @@ func (p *SurfaceComposerProxy) RemoveFpsListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerRemoveFpsListener, TransactionISurfaceComposerRemoveFpsListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerRemoveFpsListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerRemoveFpsListener, _err)
 	}
@@ -3171,7 +3175,7 @@ func (p *SurfaceComposerProxy) AddTunnelModeEnabledListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerAddTunnelModeEnabledListener, TransactionISurfaceComposerAddTunnelModeEnabledListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerAddTunnelModeEnabledListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerAddTunnelModeEnabledListener, _err)
 	}
@@ -3239,7 +3243,7 @@ func (p *SurfaceComposerProxy) RemoveTunnelModeEnabledListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerRemoveTunnelModeEnabledListener, TransactionISurfaceComposerRemoveTunnelModeEnabledListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerRemoveTunnelModeEnabledListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerRemoveTunnelModeEnabledListener, _err)
 	}
@@ -3318,7 +3322,7 @@ func (p *SurfaceComposerProxy) SetDesiredDisplayModeSpecs(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerSetDesiredDisplayModeSpecs, TransactionISurfaceComposerSetDesiredDisplayModeSpecs)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerSetDesiredDisplayModeSpecs)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerSetDesiredDisplayModeSpecs, _err)
 	}
@@ -3386,7 +3390,7 @@ func (p *SurfaceComposerProxy) GetDesiredDisplayModeSpecs(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerGetDesiredDisplayModeSpecs, TransactionISurfaceComposerGetDesiredDisplayModeSpecs)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerGetDesiredDisplayModeSpecs)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerGetDesiredDisplayModeSpecs, _err)
 	}
@@ -3464,7 +3468,7 @@ func (p *SurfaceComposerProxy) GetDisplayBrightnessSupport(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerGetDisplayBrightnessSupport, TransactionISurfaceComposerGetDisplayBrightnessSupport)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerGetDisplayBrightnessSupport)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerGetDisplayBrightnessSupport, _err)
 	}
@@ -3548,7 +3552,7 @@ func (p *SurfaceComposerProxy) SetDisplayBrightness(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerSetDisplayBrightness, TransactionISurfaceComposerSetDisplayBrightness)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerSetDisplayBrightness)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerSetDisplayBrightness, _err)
 	}
@@ -3625,7 +3629,7 @@ func (p *SurfaceComposerProxy) AddHdrLayerInfoListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerAddHdrLayerInfoListener, TransactionISurfaceComposerAddHdrLayerInfoListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerAddHdrLayerInfoListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerAddHdrLayerInfoListener, _err)
 	}
@@ -3702,7 +3706,7 @@ func (p *SurfaceComposerProxy) RemoveHdrLayerInfoListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerRemoveHdrLayerInfoListener, TransactionISurfaceComposerRemoveHdrLayerInfoListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerRemoveHdrLayerInfoListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerRemoveHdrLayerInfoListener, _err)
 	}
@@ -3762,7 +3766,7 @@ func (p *SurfaceComposerProxy) NotifyPowerBoost(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerNotifyPowerBoost, TransactionISurfaceComposerNotifyPowerBoost)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerNotifyPowerBoost)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerNotifyPowerBoost, _err)
 	}
@@ -3838,7 +3842,7 @@ func (p *SurfaceComposerProxy) SetGlobalShadowSettings(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerSetGlobalShadowSettings, TransactionISurfaceComposerSetGlobalShadowSettings)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerSetGlobalShadowSettings)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerSetGlobalShadowSettings, _err)
 	}
@@ -3890,7 +3894,7 @@ func (p *SurfaceComposerProxy) GetDisplayDecorationSupport(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerGetDisplayDecorationSupport, TransactionISurfaceComposerGetDisplayDecorationSupport)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerGetDisplayDecorationSupport)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerGetDisplayDecorationSupport, _err)
 	}
@@ -3965,7 +3969,7 @@ func (p *SurfaceComposerProxy) SetGameModeFrameRateOverride(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerSetGameModeFrameRateOverride, TransactionISurfaceComposerSetGameModeFrameRateOverride)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerSetGameModeFrameRateOverride)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerSetGameModeFrameRateOverride, _err)
 	}
@@ -4025,7 +4029,7 @@ func (p *SurfaceComposerProxy) SetGameDefaultFrameRateOverride(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerSetGameDefaultFrameRateOverride, TransactionISurfaceComposerSetGameDefaultFrameRateOverride)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerSetGameDefaultFrameRateOverride)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerSetGameDefaultFrameRateOverride, _err)
 	}
@@ -4071,13 +4075,17 @@ func (p *SurfaceComposerProxy) UpdateSmallAreaDetection(
 		"[F",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if appIds == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(appIds)))
 			for _, _item := range appIds {
 				_data.WriteInt32(_item)
 			}
 		}
-		{
+		if thresholds == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(thresholds)))
 			for _, _item := range thresholds {
 				_data.WriteFloat32(_item)
@@ -4088,14 +4096,18 @@ func (p *SurfaceComposerProxy) UpdateSmallAreaDetection(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if appIds == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(appIds)))
 					for _, _item := range appIds {
 						_data.WriteInt32(_item)
 					}
 				}
 			case 1:
-				{
+				if thresholds == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(thresholds)))
 					for _, _item := range thresholds {
 						_data.WriteFloat32(_item)
@@ -4105,7 +4117,7 @@ func (p *SurfaceComposerProxy) UpdateSmallAreaDetection(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerUpdateSmallAreaDetection, TransactionISurfaceComposerUpdateSmallAreaDetection)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerUpdateSmallAreaDetection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerUpdateSmallAreaDetection, _err)
 	}
@@ -4154,7 +4166,7 @@ func (p *SurfaceComposerProxy) SetSmallAreaDetectionThreshold(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerSetSmallAreaDetectionThreshold, TransactionISurfaceComposerSetSmallAreaDetectionThreshold)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerSetSmallAreaDetectionThreshold)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerSetSmallAreaDetectionThreshold, _err)
 	}
@@ -4198,7 +4210,7 @@ func (p *SurfaceComposerProxy) EnableRefreshRateOverlay(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerEnableRefreshRateOverlay, TransactionISurfaceComposerEnableRefreshRateOverlay)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerEnableRefreshRateOverlay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerEnableRefreshRateOverlay, _err)
 	}
@@ -4253,7 +4265,7 @@ func (p *SurfaceComposerProxy) SetDebugFlash(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerSetDebugFlash, TransactionISurfaceComposerSetDebugFlash)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerSetDebugFlash)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerSetDebugFlash, _err)
 	}
@@ -4292,7 +4304,7 @@ func (p *SurfaceComposerProxy) ScheduleComposite(
 	}()
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerScheduleComposite, TransactionISurfaceComposerScheduleComposite)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerScheduleComposite)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerScheduleComposite, _err)
 	}
@@ -4331,7 +4343,7 @@ func (p *SurfaceComposerProxy) ScheduleCommit(
 	}()
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerScheduleCommit, TransactionISurfaceComposerScheduleCommit)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerScheduleCommit)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerScheduleCommit, _err)
 	}
@@ -4386,7 +4398,7 @@ func (p *SurfaceComposerProxy) ForceClientComposition(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerForceClientComposition, TransactionISurfaceComposerForceClientComposition)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerForceClientComposition)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerForceClientComposition, _err)
 	}
@@ -4425,7 +4437,7 @@ func (p *SurfaceComposerProxy) GetGpuContextPriority(
 	}()
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerGetGpuContextPriority, TransactionISurfaceComposerGetGpuContextPriority)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerGetGpuContextPriority)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerGetGpuContextPriority, _err)
 	}
@@ -4469,7 +4481,7 @@ func (p *SurfaceComposerProxy) GetMaxAcquiredBufferCount(
 	}()
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerGetMaxAcquiredBufferCount, TransactionISurfaceComposerGetMaxAcquiredBufferCount)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerGetMaxAcquiredBufferCount)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerGetMaxAcquiredBufferCount, _err)
 	}
@@ -4537,7 +4549,7 @@ func (p *SurfaceComposerProxy) AddWindowInfosListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerAddWindowInfosListener, TransactionISurfaceComposerAddWindowInfosListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerAddWindowInfosListener)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerAddWindowInfosListener, _err)
 	}
@@ -4615,7 +4627,7 @@ func (p *SurfaceComposerProxy) RemoveWindowInfosListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerRemoveWindowInfosListener, TransactionISurfaceComposerRemoveWindowInfosListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerRemoveWindowInfosListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerRemoveWindowInfosListener, _err)
 	}
@@ -4659,7 +4671,7 @@ func (p *SurfaceComposerProxy) GetOverlaySupport(
 	}()
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerGetOverlaySupport, TransactionISurfaceComposerGetOverlaySupport)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerGetOverlaySupport)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerGetOverlaySupport, _err)
 	}
@@ -4724,7 +4736,7 @@ func (p *SurfaceComposerProxy) GetStalledTransactionInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerGetStalledTransactionInfo, TransactionISurfaceComposerGetStalledTransactionInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerGetStalledTransactionInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerGetStalledTransactionInfo, _err)
 	}
@@ -4773,7 +4785,7 @@ func (p *SurfaceComposerProxy) GetSchedulingPolicy(
 	}()
 	_data.WriteInterfaceToken(DescriptorISurfaceComposer)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceComposer, MethodISurfaceComposerGetSchedulingPolicy, TransactionISurfaceComposerGetSchedulingPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposer, MethodISurfaceComposerGetSchedulingPolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposer, MethodISurfaceComposerGetSchedulingPolicy, _err)
 	}

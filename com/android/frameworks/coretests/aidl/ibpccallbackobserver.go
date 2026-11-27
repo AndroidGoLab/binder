@@ -67,7 +67,7 @@ func (p *BpcCallbackObserverProxy) OnCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBpcCallbackObserver, MethodIBpcCallbackObserverOnCallback, TransactionIBpcCallbackObserverOnCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBpcCallbackObserver, MethodIBpcCallbackObserverOnCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBpcCallbackObserver, MethodIBpcCallbackObserverOnCallback, _err)
 	}

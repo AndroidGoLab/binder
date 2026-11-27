@@ -56,7 +56,9 @@ func (p *OnAssociationsChangedListenerProxy) OnAssociationsChanged(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if associations == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(associations)))
 			for _, _item := range associations {
 				_data.WriteInt32(1)
@@ -70,7 +72,9 @@ func (p *OnAssociationsChangedListenerProxy) OnAssociationsChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if associations == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(associations)))
 					for _, _item := range associations {
 						_data.WriteInt32(1)
@@ -83,7 +87,7 @@ func (p *OnAssociationsChangedListenerProxy) OnAssociationsChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnAssociationsChangedListener, MethodIOnAssociationsChangedListenerOnAssociationsChanged, TransactionIOnAssociationsChangedListenerOnAssociationsChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnAssociationsChangedListener, MethodIOnAssociationsChangedListenerOnAssociationsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnAssociationsChangedListener, MethodIOnAssociationsChangedListenerOnAssociationsChanged, _err)
 	}

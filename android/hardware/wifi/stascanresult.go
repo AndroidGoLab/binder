@@ -26,15 +26,17 @@ func (s *StaScanResult) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt64(s.TimeStampInUs)
-	p.WriteByteArray(s.Ssid)
+	if s.Ssid == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Ssid)
+	}
 	p.WriteFixedByteArray(s.Bssid, 6)
 	p.WriteInt32(s.Rssi)
 	p.WriteInt32(s.Frequency)
 	p.WriteInt32(int32(s.BeaconPeriodInMs))
 	p.WriteInt32(int32(s.Capability))
-	if s.InformationElements == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.InformationElements)))
 		for _, _item := range s.InformationElements {
 			p.WriteInt32(1)

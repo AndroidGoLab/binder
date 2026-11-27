@@ -73,7 +73,7 @@ func (p *HdmiCecCallbackProxy) OnCecMessage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiCecCallback, MethodIHdmiCecCallbackOnCecMessage, TransactionIHdmiCecCallbackOnCecMessage)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHdmiCecCallback, MethodIHdmiCecCallbackOnCecMessage, TransactionIHdmiCecCallbackOnCecMessage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiCecCallback, MethodIHdmiCecCallbackOnCecMessage, _err)
 	}

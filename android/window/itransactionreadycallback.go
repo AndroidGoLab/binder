@@ -82,7 +82,7 @@ func (p *TransactionReadyCallbackProxy) OnTransactionReady(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITransactionReadyCallback, MethodITransactionReadyCallbackOnTransactionReady, TransactionITransactionReadyCallbackOnTransactionReady)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITransactionReadyCallback, MethodITransactionReadyCallbackOnTransactionReady)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITransactionReadyCallback, MethodITransactionReadyCallbackOnTransactionReady, _err)
 	}

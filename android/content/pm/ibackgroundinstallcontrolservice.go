@@ -79,7 +79,7 @@ func (p *BackgroundInstallControlServiceProxy) GetBackgroundInstalledPackages(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackgroundInstallControlService, MethodIBackgroundInstallControlServiceGetBackgroundInstalledPackages, TransactionIBackgroundInstallControlServiceGetBackgroundInstalledPackages)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackgroundInstallControlService, MethodIBackgroundInstallControlServiceGetBackgroundInstalledPackages)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackgroundInstallControlService, MethodIBackgroundInstallControlServiceGetBackgroundInstalledPackages, _err)
 	}
@@ -152,7 +152,7 @@ func (p *BackgroundInstallControlServiceProxy) RegisterBackgroundInstallCallback
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackgroundInstallControlService, MethodIBackgroundInstallControlServiceRegisterBackgroundInstallCallback, TransactionIBackgroundInstallControlServiceRegisterBackgroundInstallCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackgroundInstallControlService, MethodIBackgroundInstallControlServiceRegisterBackgroundInstallCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackgroundInstallControlService, MethodIBackgroundInstallControlServiceRegisterBackgroundInstallCallback, _err)
 	}
@@ -220,7 +220,7 @@ func (p *BackgroundInstallControlServiceProxy) UnregisterBackgroundInstallCallba
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackgroundInstallControlService, MethodIBackgroundInstallControlServiceUnregisterBackgroundInstallCallback, TransactionIBackgroundInstallControlServiceUnregisterBackgroundInstallCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackgroundInstallControlService, MethodIBackgroundInstallControlServiceUnregisterBackgroundInstallCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackgroundInstallControlService, MethodIBackgroundInstallControlServiceUnregisterBackgroundInstallCallback, _err)
 	}

@@ -80,7 +80,7 @@ func (p *PdfEditorProxy) OpenDocument(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPdfEditor, MethodIPdfEditorOpenDocument, TransactionIPdfEditorOpenDocument)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPdfEditor, MethodIPdfEditorOpenDocument)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPdfEditor, MethodIPdfEditorOpenDocument, _err)
 	}
@@ -129,7 +129,9 @@ func (p *PdfEditorProxy) RemovePages(
 		"[Landroid/print/PageRange;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if pages == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(pages)))
 			for _, _item := range pages {
 				_data.WriteInt32(1)
@@ -143,7 +145,9 @@ func (p *PdfEditorProxy) RemovePages(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if pages == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(pages)))
 					for _, _item := range pages {
 						_data.WriteInt32(1)
@@ -156,7 +160,7 @@ func (p *PdfEditorProxy) RemovePages(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPdfEditor, MethodIPdfEditorRemovePages, TransactionIPdfEditorRemovePages)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPdfEditor, MethodIPdfEditorRemovePages)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPdfEditor, MethodIPdfEditorRemovePages, _err)
 	}
@@ -217,7 +221,7 @@ func (p *PdfEditorProxy) ApplyPrintAttributes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPdfEditor, MethodIPdfEditorApplyPrintAttributes, TransactionIPdfEditorApplyPrintAttributes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPdfEditor, MethodIPdfEditorApplyPrintAttributes)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPdfEditor, MethodIPdfEditorApplyPrintAttributes, _err)
 	}
@@ -272,7 +276,7 @@ func (p *PdfEditorProxy) Write(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPdfEditor, MethodIPdfEditorWrite, TransactionIPdfEditorWrite)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPdfEditor, MethodIPdfEditorWrite)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPdfEditor, MethodIPdfEditorWrite, _err)
 	}
@@ -311,7 +315,7 @@ func (p *PdfEditorProxy) CloseDocument(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPdfEditor)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPdfEditor, MethodIPdfEditorCloseDocument, TransactionIPdfEditorCloseDocument)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPdfEditor, MethodIPdfEditorCloseDocument)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPdfEditor, MethodIPdfEditorCloseDocument, _err)
 	}

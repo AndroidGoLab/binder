@@ -75,7 +75,7 @@ func (p *LogAccessDialogCallbackProxy) ApproveAccessForClient(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILogAccessDialogCallback, MethodILogAccessDialogCallbackApproveAccessForClient, TransactionILogAccessDialogCallbackApproveAccessForClient)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILogAccessDialogCallback, MethodILogAccessDialogCallbackApproveAccessForClient)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILogAccessDialogCallback, MethodILogAccessDialogCallbackApproveAccessForClient, _err)
 	}
@@ -124,7 +124,7 @@ func (p *LogAccessDialogCallbackProxy) DeclineAccessForClient(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILogAccessDialogCallback, MethodILogAccessDialogCallbackDeclineAccessForClient, TransactionILogAccessDialogCallbackDeclineAccessForClient)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILogAccessDialogCallback, MethodILogAccessDialogCallbackDeclineAccessForClient)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILogAccessDialogCallback, MethodILogAccessDialogCallbackDeclineAccessForClient, _err)
 	}

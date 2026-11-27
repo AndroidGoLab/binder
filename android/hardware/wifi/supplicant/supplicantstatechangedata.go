@@ -26,7 +26,11 @@ func (s *SupplicantStateChangeData) MarshalParcel(
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(int32(s.NewState))
 	p.WriteInt32(s.Id)
-	p.WriteByteArray(s.Ssid)
+	if s.Ssid == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Ssid)
+	}
 	p.WriteFixedByteArray(s.Bssid, 6)
 	p.WriteInt32(int32(s.KeyMgmtMask))
 	p.WriteInt32(s.FrequencyMhz)

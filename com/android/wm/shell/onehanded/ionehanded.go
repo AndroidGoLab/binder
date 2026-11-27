@@ -54,7 +54,7 @@ func (p *OneHandedProxy) StartOneHanded(
 	}()
 	_data.WriteInterfaceToken(DescriptorIOneHanded)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOneHanded, MethodIOneHandedStartOneHanded, TransactionIOneHandedStartOneHanded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOneHanded, MethodIOneHandedStartOneHanded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOneHanded, MethodIOneHandedStartOneHanded, _err)
 	}
@@ -82,7 +82,7 @@ func (p *OneHandedProxy) StopOneHanded(
 	}()
 	_data.WriteInterfaceToken(DescriptorIOneHanded)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOneHanded, MethodIOneHandedStopOneHanded, TransactionIOneHandedStopOneHanded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOneHanded, MethodIOneHandedStopOneHanded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOneHanded, MethodIOneHandedStopOneHanded, _err)
 	}

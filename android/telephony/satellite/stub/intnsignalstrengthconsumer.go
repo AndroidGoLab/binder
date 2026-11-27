@@ -73,7 +73,7 @@ func (p *NtnSignalStrengthConsumerProxy) Accept(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINtnSignalStrengthConsumer, MethodINtnSignalStrengthConsumerAccept, TransactionINtnSignalStrengthConsumerAccept)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINtnSignalStrengthConsumer, MethodINtnSignalStrengthConsumerAccept)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINtnSignalStrengthConsumer, MethodINtnSignalStrengthConsumerAccept, _err)
 	}

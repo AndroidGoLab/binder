@@ -199,7 +199,7 @@ func (p *ContentServiceProxy) UnregisterContentObserver(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceUnregisterContentObserver, TransactionIContentServiceUnregisterContentObserver)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceUnregisterContentObserver)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceUnregisterContentObserver, _err)
 	}
@@ -293,7 +293,7 @@ func (p *ContentServiceProxy) RegisterContentObserver(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceRegisterContentObserver, TransactionIContentServiceRegisterContentObserver)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceRegisterContentObserver)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceRegisterContentObserver, _err)
 	}
@@ -357,7 +357,9 @@ func (p *ContentServiceProxy) NotifyChange(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if uris == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(uris)))
 			for _, _item := range uris {
 				_data.WriteInt32(1)
@@ -379,7 +381,9 @@ func (p *ContentServiceProxy) NotifyChange(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if uris == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(uris)))
 					for _, _item := range uris {
 						_data.WriteInt32(1)
@@ -406,7 +410,7 @@ func (p *ContentServiceProxy) NotifyChange(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceNotifyChange, TransactionIContentServiceNotifyChange)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceNotifyChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceNotifyChange, _err)
 	}
@@ -497,7 +501,7 @@ func (p *ContentServiceProxy) RequestSync(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceRequestSync, TransactionIContentServiceRequestSync)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceRequestSync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceRequestSync, _err)
 	}
@@ -568,7 +572,7 @@ func (p *ContentServiceProxy) Sync(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceSync, TransactionIContentServiceSync)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceSync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceSync, _err)
 	}
@@ -638,7 +642,7 @@ func (p *ContentServiceProxy) SyncAsUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceSyncAsUser, TransactionIContentServiceSyncAsUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceSyncAsUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceSyncAsUser, _err)
 	}
@@ -715,7 +719,7 @@ func (p *ContentServiceProxy) CancelSync(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceCancelSync, TransactionIContentServiceCancelSync)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceCancelSync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceCancelSync, _err)
 	}
@@ -797,7 +801,7 @@ func (p *ContentServiceProxy) CancelSyncAsUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceCancelSyncAsUser, TransactionIContentServiceCancelSyncAsUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceCancelSyncAsUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceCancelSyncAsUser, _err)
 	}
@@ -858,7 +862,7 @@ func (p *ContentServiceProxy) CancelRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceCancelRequest, TransactionIContentServiceCancelRequest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceCancelRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceCancelRequest, _err)
 	}
@@ -924,7 +928,7 @@ func (p *ContentServiceProxy) GetSyncAutomatically(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceGetSyncAutomatically, TransactionIContentServiceGetSyncAutomatically)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceGetSyncAutomatically)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceGetSyncAutomatically, _err)
 	}
@@ -1000,7 +1004,7 @@ func (p *ContentServiceProxy) GetSyncAutomaticallyAsUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceGetSyncAutomaticallyAsUser, TransactionIContentServiceGetSyncAutomaticallyAsUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceGetSyncAutomaticallyAsUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceGetSyncAutomaticallyAsUser, _err)
 	}
@@ -1076,7 +1080,7 @@ func (p *ContentServiceProxy) SetSyncAutomatically(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceSetSyncAutomatically, TransactionIContentServiceSetSyncAutomatically)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceSetSyncAutomatically)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceSetSyncAutomatically, _err)
 	}
@@ -1152,7 +1156,7 @@ func (p *ContentServiceProxy) SetSyncAutomaticallyAsUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceSetSyncAutomaticallyAsUser, TransactionIContentServiceSetSyncAutomaticallyAsUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceSetSyncAutomaticallyAsUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceSetSyncAutomaticallyAsUser, _err)
 	}
@@ -1229,7 +1233,7 @@ func (p *ContentServiceProxy) GetPeriodicSyncs(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceGetPeriodicSyncs, TransactionIContentServiceGetPeriodicSyncs)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceGetPeriodicSyncs)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceGetPeriodicSyncs, _err)
 	}
@@ -1338,7 +1342,7 @@ func (p *ContentServiceProxy) AddPeriodicSync(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceAddPeriodicSync, TransactionIContentServiceAddPeriodicSync)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceAddPeriodicSync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceAddPeriodicSync, _err)
 	}
@@ -1424,7 +1428,7 @@ func (p *ContentServiceProxy) RemovePeriodicSync(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceRemovePeriodicSync, TransactionIContentServiceRemovePeriodicSync)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceRemovePeriodicSync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceRemovePeriodicSync, _err)
 	}
@@ -1495,7 +1499,7 @@ func (p *ContentServiceProxy) GetIsSyncable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceGetIsSyncable, TransactionIContentServiceGetIsSyncable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceGetIsSyncable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceGetIsSyncable, _err)
 	}
@@ -1571,7 +1575,7 @@ func (p *ContentServiceProxy) GetIsSyncableAsUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceGetIsSyncableAsUser, TransactionIContentServiceGetIsSyncableAsUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceGetIsSyncableAsUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceGetIsSyncableAsUser, _err)
 	}
@@ -1647,7 +1651,7 @@ func (p *ContentServiceProxy) SetIsSyncable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceSetIsSyncable, TransactionIContentServiceSetIsSyncable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceSetIsSyncable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceSetIsSyncable, _err)
 	}
@@ -1723,7 +1727,7 @@ func (p *ContentServiceProxy) SetIsSyncableAsUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceSetIsSyncableAsUser, TransactionIContentServiceSetIsSyncableAsUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceSetIsSyncableAsUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceSetIsSyncableAsUser, _err)
 	}
@@ -1778,7 +1782,7 @@ func (p *ContentServiceProxy) SetMasterSyncAutomatically(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceSetMasterSyncAutomatically, TransactionIContentServiceSetMasterSyncAutomatically)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceSetMasterSyncAutomatically)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceSetMasterSyncAutomatically, _err)
 	}
@@ -1838,7 +1842,7 @@ func (p *ContentServiceProxy) SetMasterSyncAutomaticallyAsUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceSetMasterSyncAutomaticallyAsUser, TransactionIContentServiceSetMasterSyncAutomaticallyAsUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceSetMasterSyncAutomaticallyAsUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceSetMasterSyncAutomaticallyAsUser, _err)
 	}
@@ -1877,7 +1881,7 @@ func (p *ContentServiceProxy) GetMasterSyncAutomatically(
 	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceGetMasterSyncAutomatically, TransactionIContentServiceGetMasterSyncAutomatically)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceGetMasterSyncAutomatically)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceGetMasterSyncAutomatically, _err)
 	}
@@ -1937,7 +1941,7 @@ func (p *ContentServiceProxy) GetMasterSyncAutomaticallyAsUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceGetMasterSyncAutomaticallyAsUser, TransactionIContentServiceGetMasterSyncAutomaticallyAsUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceGetMasterSyncAutomaticallyAsUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceGetMasterSyncAutomaticallyAsUser, _err)
 	}
@@ -1981,7 +1985,7 @@ func (p *ContentServiceProxy) GetCurrentSyncs(
 	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceGetCurrentSyncs, TransactionIContentServiceGetCurrentSyncs)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceGetCurrentSyncs)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceGetCurrentSyncs, _err)
 	}
@@ -2059,7 +2063,7 @@ func (p *ContentServiceProxy) GetCurrentSyncsAsUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceGetCurrentSyncsAsUser, TransactionIContentServiceGetCurrentSyncsAsUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceGetCurrentSyncsAsUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceGetCurrentSyncsAsUser, _err)
 	}
@@ -2121,7 +2125,7 @@ func (p *ContentServiceProxy) GetSyncAdapterTypes(
 	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceGetSyncAdapterTypes, TransactionIContentServiceGetSyncAdapterTypes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceGetSyncAdapterTypes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceGetSyncAdapterTypes, _err)
 	}
@@ -2199,7 +2203,7 @@ func (p *ContentServiceProxy) GetSyncAdapterTypesAsUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceGetSyncAdapterTypesAsUser, TransactionIContentServiceGetSyncAdapterTypesAsUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceGetSyncAdapterTypesAsUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceGetSyncAdapterTypesAsUser, _err)
 	}
@@ -2282,7 +2286,7 @@ func (p *ContentServiceProxy) GetSyncAdapterPackagesForAuthorityAsUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceGetSyncAdapterPackagesForAuthorityAsUser, TransactionIContentServiceGetSyncAdapterPackagesForAuthorityAsUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceGetSyncAdapterPackagesForAuthorityAsUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceGetSyncAdapterPackagesForAuthorityAsUser, _err)
 	}
@@ -2365,7 +2369,7 @@ func (p *ContentServiceProxy) GetSyncAdapterPackageAsUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceGetSyncAdapterPackageAsUser, TransactionIContentServiceGetSyncAdapterPackageAsUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceGetSyncAdapterPackageAsUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceGetSyncAdapterPackageAsUser, _err)
 	}
@@ -2447,7 +2451,7 @@ func (p *ContentServiceProxy) IsSyncActive(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceIsSyncActive, TransactionIContentServiceIsSyncActive)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceIsSyncActive)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceIsSyncActive, _err)
 	}
@@ -2529,7 +2533,7 @@ func (p *ContentServiceProxy) GetSyncStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceGetSyncStatus, TransactionIContentServiceGetSyncStatus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceGetSyncStatus)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceGetSyncStatus, _err)
 	}
@@ -2621,7 +2625,7 @@ func (p *ContentServiceProxy) GetSyncStatusAsUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceGetSyncStatusAsUser, TransactionIContentServiceGetSyncStatusAsUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceGetSyncStatusAsUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceGetSyncStatusAsUser, _err)
 	}
@@ -2708,7 +2712,7 @@ func (p *ContentServiceProxy) IsSyncPending(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceIsSyncPending, TransactionIContentServiceIsSyncPending)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceIsSyncPending)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceIsSyncPending, _err)
 	}
@@ -2795,7 +2799,7 @@ func (p *ContentServiceProxy) IsSyncPendingAsUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceIsSyncPendingAsUser, TransactionIContentServiceIsSyncPendingAsUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceIsSyncPendingAsUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceIsSyncPendingAsUser, _err)
 	}
@@ -2868,7 +2872,7 @@ func (p *ContentServiceProxy) AddStatusChangeListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceAddStatusChangeListener, TransactionIContentServiceAddStatusChangeListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceAddStatusChangeListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceAddStatusChangeListener, _err)
 	}
@@ -2936,7 +2940,7 @@ func (p *ContentServiceProxy) RemoveStatusChangeListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceRemoveStatusChangeListener, TransactionIContentServiceRemoveStatusChangeListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceRemoveStatusChangeListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceRemoveStatusChangeListener, _err)
 	}
@@ -3027,7 +3031,7 @@ func (p *ContentServiceProxy) PutCache(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServicePutCache, TransactionIContentServicePutCache)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServicePutCache)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServicePutCache, _err)
 	}
@@ -3107,7 +3111,7 @@ func (p *ContentServiceProxy) GetCache(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceGetCache, TransactionIContentServiceGetCache)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceGetCache)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceGetCache, _err)
 	}
@@ -3161,7 +3165,7 @@ func (p *ContentServiceProxy) ResetTodayStats(
 	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceResetTodayStats, TransactionIContentServiceResetTodayStats)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceResetTodayStats)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceResetTodayStats, _err)
 	}
@@ -3226,7 +3230,7 @@ func (p *ContentServiceProxy) OnDbCorruption(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentService, MethodIContentServiceOnDbCorruption, TransactionIContentServiceOnDbCorruption)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceOnDbCorruption)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceOnDbCorruption, _err)
 	}

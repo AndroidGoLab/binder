@@ -54,7 +54,7 @@ func (p *InitializeSessionCallbackProxy) OnSuccess(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInitializeSessionCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInitializeSessionCallback, MethodIInitializeSessionCallbackOnSuccess, TransactionIInitializeSessionCallbackOnSuccess)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInitializeSessionCallback, MethodIInitializeSessionCallbackOnSuccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInitializeSessionCallback, MethodIInitializeSessionCallbackOnSuccess, _err)
 	}
@@ -93,7 +93,7 @@ func (p *InitializeSessionCallbackProxy) OnFailure(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInitializeSessionCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInitializeSessionCallback, MethodIInitializeSessionCallbackOnFailure, TransactionIInitializeSessionCallbackOnFailure)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInitializeSessionCallback, MethodIInitializeSessionCallbackOnFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInitializeSessionCallback, MethodIInitializeSessionCallbackOnFailure, _err)
 	}

@@ -79,7 +79,7 @@ func (p *DockedStackListenerProxy) OnDividerVisibilityChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDockedStackListener, MethodIDockedStackListenerOnDividerVisibilityChanged, TransactionIDockedStackListenerOnDividerVisibilityChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDockedStackListener, MethodIDockedStackListenerOnDividerVisibilityChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDockedStackListener, MethodIDockedStackListenerOnDividerVisibilityChanged, _err)
 	}
@@ -123,7 +123,7 @@ func (p *DockedStackListenerProxy) OnDockedStackExistsChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDockedStackListener, MethodIDockedStackListenerOnDockedStackExistsChanged, TransactionIDockedStackListenerOnDockedStackExistsChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDockedStackListener, MethodIDockedStackListenerOnDockedStackExistsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDockedStackListener, MethodIDockedStackListenerOnDockedStackExistsChanged, _err)
 	}
@@ -177,7 +177,7 @@ func (p *DockedStackListenerProxy) OnDockedStackMinimizedChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDockedStackListener, MethodIDockedStackListenerOnDockedStackMinimizedChanged, TransactionIDockedStackListenerOnDockedStackMinimizedChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDockedStackListener, MethodIDockedStackListenerOnDockedStackMinimizedChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDockedStackListener, MethodIDockedStackListenerOnDockedStackMinimizedChanged, _err)
 	}
@@ -226,7 +226,7 @@ func (p *DockedStackListenerProxy) OnAdjustedForImeChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDockedStackListener, MethodIDockedStackListenerOnAdjustedForImeChanged, TransactionIDockedStackListenerOnAdjustedForImeChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDockedStackListener, MethodIDockedStackListenerOnAdjustedForImeChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDockedStackListener, MethodIDockedStackListenerOnAdjustedForImeChanged, _err)
 	}
@@ -270,7 +270,7 @@ func (p *DockedStackListenerProxy) OnDockSideChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDockedStackListener, MethodIDockedStackListenerOnDockSideChanged, TransactionIDockedStackListenerOnDockSideChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDockedStackListener, MethodIDockedStackListenerOnDockSideChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDockedStackListener, MethodIDockedStackListenerOnDockSideChanged, _err)
 	}

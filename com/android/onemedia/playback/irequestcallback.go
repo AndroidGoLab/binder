@@ -78,7 +78,7 @@ func (p *RequestCallbackProxy) OnResult(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRequestCallback, MethodIRequestCallbackOnResult, TransactionIRequestCallbackOnResult)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRequestCallback, MethodIRequestCallbackOnResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRequestCallback, MethodIRequestCallbackOnResult, _err)
 	}

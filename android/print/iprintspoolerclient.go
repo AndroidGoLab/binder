@@ -83,7 +83,7 @@ func (p *PrintSpoolerClientProxy) OnPrintJobQueued(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintSpoolerClient, MethodIPrintSpoolerClientOnPrintJobQueued, TransactionIPrintSpoolerClientOnPrintJobQueued)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintSpoolerClient, MethodIPrintSpoolerClientOnPrintJobQueued)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintSpoolerClient, MethodIPrintSpoolerClientOnPrintJobQueued, _err)
 	}
@@ -133,7 +133,7 @@ func (p *PrintSpoolerClientProxy) OnAllPrintJobsForServiceHandled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintSpoolerClient, MethodIPrintSpoolerClientOnAllPrintJobsForServiceHandled, TransactionIPrintSpoolerClientOnAllPrintJobsForServiceHandled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintSpoolerClient, MethodIPrintSpoolerClientOnAllPrintJobsForServiceHandled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintSpoolerClient, MethodIPrintSpoolerClientOnAllPrintJobsForServiceHandled, _err)
 	}
@@ -161,7 +161,7 @@ func (p *PrintSpoolerClientProxy) OnAllPrintJobsHandled(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPrintSpoolerClient)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintSpoolerClient, MethodIPrintSpoolerClientOnAllPrintJobsHandled, TransactionIPrintSpoolerClientOnAllPrintJobsHandled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintSpoolerClient, MethodIPrintSpoolerClientOnAllPrintJobsHandled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintSpoolerClient, MethodIPrintSpoolerClientOnAllPrintJobsHandled, _err)
 	}
@@ -211,7 +211,7 @@ func (p *PrintSpoolerClientProxy) OnPrintJobStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintSpoolerClient, MethodIPrintSpoolerClientOnPrintJobStateChanged, TransactionIPrintSpoolerClientOnPrintJobStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintSpoolerClient, MethodIPrintSpoolerClientOnPrintJobStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintSpoolerClient, MethodIPrintSpoolerClientOnPrintJobStateChanged, _err)
 	}

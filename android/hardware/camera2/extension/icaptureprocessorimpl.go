@@ -91,7 +91,7 @@ func (p *CaptureProcessorImplProxy) OnOutputSurface(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICaptureProcessorImpl, MethodICaptureProcessorImplOnOutputSurface, TransactionICaptureProcessorImplOnOutputSurface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICaptureProcessorImpl, MethodICaptureProcessorImplOnOutputSurface)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICaptureProcessorImpl, MethodICaptureProcessorImplOnOutputSurface, _err)
 	}
@@ -152,7 +152,7 @@ func (p *CaptureProcessorImplProxy) OnPostviewOutputSurface(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICaptureProcessorImpl, MethodICaptureProcessorImplOnPostviewOutputSurface, TransactionICaptureProcessorImplOnPostviewOutputSurface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICaptureProcessorImpl, MethodICaptureProcessorImplOnPostviewOutputSurface)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICaptureProcessorImpl, MethodICaptureProcessorImplOnPostviewOutputSurface, _err)
 	}
@@ -224,7 +224,7 @@ func (p *CaptureProcessorImplProxy) OnResolutionUpdate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICaptureProcessorImpl, MethodICaptureProcessorImplOnResolutionUpdate, TransactionICaptureProcessorImplOnResolutionUpdate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICaptureProcessorImpl, MethodICaptureProcessorImplOnResolutionUpdate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICaptureProcessorImpl, MethodICaptureProcessorImplOnResolutionUpdate, _err)
 	}
@@ -279,7 +279,7 @@ func (p *CaptureProcessorImplProxy) OnImageFormatUpdate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICaptureProcessorImpl, MethodICaptureProcessorImplOnImageFormatUpdate, TransactionICaptureProcessorImplOnImageFormatUpdate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICaptureProcessorImpl, MethodICaptureProcessorImplOnImageFormatUpdate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICaptureProcessorImpl, MethodICaptureProcessorImplOnImageFormatUpdate, _err)
 	}
@@ -331,7 +331,9 @@ func (p *CaptureProcessorImplProxy) Process(
 		"Z",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if capturelist == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(capturelist)))
 			for _, _item := range capturelist {
 				_data.WriteInt32(1)
@@ -349,7 +351,9 @@ func (p *CaptureProcessorImplProxy) Process(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if capturelist == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(capturelist)))
 					for _, _item := range capturelist {
 						_data.WriteInt32(1)
@@ -368,7 +372,7 @@ func (p *CaptureProcessorImplProxy) Process(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICaptureProcessorImpl, MethodICaptureProcessorImplProcess, TransactionICaptureProcessorImplProcess)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICaptureProcessorImpl, MethodICaptureProcessorImplProcess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICaptureProcessorImpl, MethodICaptureProcessorImplProcess, _err)
 	}

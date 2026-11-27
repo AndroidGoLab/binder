@@ -99,22 +99,26 @@ func (u *AudioDeviceAddress) MarshalParcel(
 	case AudioDeviceAddressTagId:
 		p.WriteString16(u.Id)
 	case AudioDeviceAddressTagMac:
-		p.WriteByteArray(u.Mac)
-	case AudioDeviceAddressTagIpv4:
-		p.WriteByteArray(u.Ipv4)
-	case AudioDeviceAddressTagIpv6:
-		if u.Ipv6 == nil {
-			p.WriteInt32(-1)
+		if u.Mac == nil {
+			p.WriteInt32(0)
 		} else {
+			p.WriteByteArray(u.Mac)
+		}
+	case AudioDeviceAddressTagIpv4:
+		if u.Ipv4 == nil {
+			p.WriteInt32(0)
+		} else {
+			p.WriteByteArray(u.Ipv4)
+		}
+	case AudioDeviceAddressTagIpv6:
+		{
 			p.WriteInt32(int32(len(u.Ipv6)))
 			for _, _item := range u.Ipv6 {
 				p.WriteInt32(_item)
 			}
 		}
 	case AudioDeviceAddressTagAlsa:
-		if u.Alsa == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.Alsa)))
 			for _, _item := range u.Alsa {
 				p.WriteInt32(_item)

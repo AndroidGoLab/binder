@@ -89,7 +89,9 @@ func (p *NetdEventCallbackProxy) OnDnsEvent(
 		_data.WriteInt32(eventType)
 		_data.WriteInt32(returnCode)
 		_data.WriteString16(hostname)
-		{
+		if ipAddresses == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(ipAddresses)))
 			for _, _item := range ipAddresses {
 				_data.WriteString16(_item)
@@ -111,7 +113,9 @@ func (p *NetdEventCallbackProxy) OnDnsEvent(
 			case 3:
 				_data.WriteString16(hostname)
 			case 4:
-				{
+				if ipAddresses == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(ipAddresses)))
 					for _, _item := range ipAddresses {
 						_data.WriteString16(_item)
@@ -127,7 +131,7 @@ func (p *NetdEventCallbackProxy) OnDnsEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetdEventCallback, MethodINetdEventCallbackOnDnsEvent, TransactionINetdEventCallbackOnDnsEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetdEventCallback, MethodINetdEventCallbackOnDnsEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetdEventCallback, MethodINetdEventCallbackOnDnsEvent, _err)
 	}
@@ -186,7 +190,7 @@ func (p *NetdEventCallbackProxy) OnNat64PrefixEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetdEventCallback, MethodINetdEventCallbackOnNat64PrefixEvent, TransactionINetdEventCallbackOnNat64PrefixEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetdEventCallback, MethodINetdEventCallbackOnNat64PrefixEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetdEventCallback, MethodINetdEventCallbackOnNat64PrefixEvent, _err)
 	}
@@ -245,7 +249,7 @@ func (p *NetdEventCallbackProxy) OnPrivateDnsValidationEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetdEventCallback, MethodINetdEventCallbackOnPrivateDnsValidationEvent, TransactionINetdEventCallbackOnPrivateDnsValidationEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetdEventCallback, MethodINetdEventCallbackOnPrivateDnsValidationEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetdEventCallback, MethodINetdEventCallbackOnPrivateDnsValidationEvent, _err)
 	}
@@ -304,7 +308,7 @@ func (p *NetdEventCallbackProxy) OnConnectEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetdEventCallback, MethodINetdEventCallbackOnConnectEvent, TransactionINetdEventCallbackOnConnectEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetdEventCallback, MethodINetdEventCallbackOnConnectEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetdEventCallback, MethodINetdEventCallbackOnConnectEvent, _err)
 	}

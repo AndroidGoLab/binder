@@ -93,7 +93,7 @@ func (p *DomainSelectionServiceControllerProxy) SelectDomain(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDomainSelectionServiceController, MethodIDomainSelectionServiceControllerSelectDomain, TransactionIDomainSelectionServiceControllerSelectDomain)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDomainSelectionServiceController, MethodIDomainSelectionServiceControllerSelectDomain)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDomainSelectionServiceController, MethodIDomainSelectionServiceControllerSelectDomain, _err)
 	}
@@ -153,7 +153,7 @@ func (p *DomainSelectionServiceControllerProxy) UpdateServiceState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDomainSelectionServiceController, MethodIDomainSelectionServiceControllerUpdateServiceState, TransactionIDomainSelectionServiceControllerUpdateServiceState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDomainSelectionServiceController, MethodIDomainSelectionServiceControllerUpdateServiceState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDomainSelectionServiceController, MethodIDomainSelectionServiceControllerUpdateServiceState, _err)
 	}
@@ -213,7 +213,7 @@ func (p *DomainSelectionServiceControllerProxy) UpdateBarringInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDomainSelectionServiceController, MethodIDomainSelectionServiceControllerUpdateBarringInfo, TransactionIDomainSelectionServiceControllerUpdateBarringInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDomainSelectionServiceController, MethodIDomainSelectionServiceControllerUpdateBarringInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDomainSelectionServiceController, MethodIDomainSelectionServiceControllerUpdateBarringInfo, _err)
 	}

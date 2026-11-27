@@ -113,7 +113,7 @@ func (p *AmbientContextManagerProxy) RegisterObserver(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAmbientContextManager, MethodIAmbientContextManagerRegisterObserver, TransactionIAmbientContextManagerRegisterObserver)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAmbientContextManager, MethodIAmbientContextManagerRegisterObserver)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAmbientContextManager, MethodIAmbientContextManagerRegisterObserver, _err)
 	}
@@ -197,7 +197,7 @@ func (p *AmbientContextManagerProxy) RegisterObserverWithCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAmbientContextManager, MethodIAmbientContextManagerRegisterObserverWithCallback, TransactionIAmbientContextManagerRegisterObserverWithCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAmbientContextManager, MethodIAmbientContextManagerRegisterObserverWithCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAmbientContextManager, MethodIAmbientContextManagerRegisterObserverWithCallback, _err)
 	}
@@ -257,7 +257,7 @@ func (p *AmbientContextManagerProxy) UnregisterObserver(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAmbientContextManager, MethodIAmbientContextManagerUnregisterObserver, TransactionIAmbientContextManagerUnregisterObserver)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAmbientContextManager, MethodIAmbientContextManagerUnregisterObserver)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAmbientContextManager, MethodIAmbientContextManagerUnregisterObserver, _err)
 	}
@@ -309,7 +309,9 @@ func (p *AmbientContextManagerProxy) QueryServiceStatus(
 		"Landroid/os/RemoteCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if eventTypes == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(eventTypes)))
 			for _, _item := range eventTypes {
 				_data.WriteInt32(_item)
@@ -325,7 +327,9 @@ func (p *AmbientContextManagerProxy) QueryServiceStatus(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if eventTypes == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(eventTypes)))
 					for _, _item := range eventTypes {
 						_data.WriteInt32(_item)
@@ -342,7 +346,7 @@ func (p *AmbientContextManagerProxy) QueryServiceStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAmbientContextManager, MethodIAmbientContextManagerQueryServiceStatus, TransactionIAmbientContextManagerQueryServiceStatus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAmbientContextManager, MethodIAmbientContextManagerQueryServiceStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAmbientContextManager, MethodIAmbientContextManagerQueryServiceStatus, _err)
 	}
@@ -393,7 +397,9 @@ func (p *AmbientContextManagerProxy) StartConsentActivity(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if eventTypes == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(eventTypes)))
 			for _, _item := range eventTypes {
 				_data.WriteInt32(_item)
@@ -405,7 +411,9 @@ func (p *AmbientContextManagerProxy) StartConsentActivity(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if eventTypes == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(eventTypes)))
 					for _, _item := range eventTypes {
 						_data.WriteInt32(_item)
@@ -417,7 +425,7 @@ func (p *AmbientContextManagerProxy) StartConsentActivity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAmbientContextManager, MethodIAmbientContextManagerStartConsentActivity, TransactionIAmbientContextManagerStartConsentActivity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAmbientContextManager, MethodIAmbientContextManagerStartConsentActivity)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAmbientContextManager, MethodIAmbientContextManagerStartConsentActivity, _err)
 	}

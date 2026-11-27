@@ -75,7 +75,7 @@ func (p *InputFlingerRustIInputFlingerRustBootstrapCallbackProxy) OnProvideInput
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputFlingerRustIInputFlingerRustBootstrapCallback, MethodIInputFlingerRustIInputFlingerRustBootstrapCallbackOnProvideInputFlingerRust, TransactionIInputFlingerRustIInputFlingerRustBootstrapCallbackOnProvideInputFlingerRust)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputFlingerRustIInputFlingerRustBootstrapCallback, MethodIInputFlingerRustIInputFlingerRustBootstrapCallbackOnProvideInputFlingerRust)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputFlingerRustIInputFlingerRustBootstrapCallback, MethodIInputFlingerRustIInputFlingerRustBootstrapCallbackOnProvideInputFlingerRust, _err)
 	}

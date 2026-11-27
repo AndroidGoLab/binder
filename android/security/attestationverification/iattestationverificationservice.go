@@ -70,11 +70,7 @@ func (p *AttestationVerificationServiceProxy) OnVerifyAttestation(
 		if _err := requirements.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		if attestation == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(attestation)
-		}
+		_data.WriteByteArray(attestation)
 		_data.WriteInt32(1)
 		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -89,11 +85,7 @@ func (p *AttestationVerificationServiceProxy) OnVerifyAttestation(
 					return _err
 				}
 			case 1:
-				if attestation == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(attestation)
-				}
+				_data.WriteByteArray(attestation)
 			case 2:
 				_data.WriteInt32(1)
 				if _err := callback.MarshalParcel(ctx, _data); _err != nil {
@@ -103,7 +95,7 @@ func (p *AttestationVerificationServiceProxy) OnVerifyAttestation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAttestationVerificationService, MethodIAttestationVerificationServiceOnVerifyAttestation, TransactionIAttestationVerificationServiceOnVerifyAttestation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAttestationVerificationService, MethodIAttestationVerificationServiceOnVerifyAttestation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAttestationVerificationService, MethodIAttestationVerificationServiceOnVerifyAttestation, _err)
 	}

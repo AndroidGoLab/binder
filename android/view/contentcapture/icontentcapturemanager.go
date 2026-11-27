@@ -153,7 +153,7 @@ func (p *ContentCaptureManagerProxy) StartSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentCaptureManager, MethodIContentCaptureManagerStartSession, TransactionIContentCaptureManagerStartSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentCaptureManager, MethodIContentCaptureManagerStartSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentCaptureManager, MethodIContentCaptureManagerStartSession, _err)
 	}
@@ -197,7 +197,7 @@ func (p *ContentCaptureManagerProxy) FinishSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentCaptureManager, MethodIContentCaptureManagerFinishSession, TransactionIContentCaptureManagerFinishSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentCaptureManager, MethodIContentCaptureManagerFinishSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentCaptureManager, MethodIContentCaptureManagerFinishSession, _err)
 	}
@@ -249,7 +249,7 @@ func (p *ContentCaptureManagerProxy) GetServiceComponentName(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentCaptureManager, MethodIContentCaptureManagerGetServiceComponentName, TransactionIContentCaptureManagerGetServiceComponentName)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentCaptureManager, MethodIContentCaptureManagerGetServiceComponentName)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentCaptureManager, MethodIContentCaptureManagerGetServiceComponentName, _err)
 	}
@@ -299,7 +299,7 @@ func (p *ContentCaptureManagerProxy) RemoveData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentCaptureManager, MethodIContentCaptureManagerRemoveData, TransactionIContentCaptureManagerRemoveData)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentCaptureManager, MethodIContentCaptureManagerRemoveData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentCaptureManager, MethodIContentCaptureManagerRemoveData, _err)
 	}
@@ -362,7 +362,7 @@ func (p *ContentCaptureManagerProxy) ShareData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentCaptureManager, MethodIContentCaptureManagerShareData, TransactionIContentCaptureManagerShareData)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentCaptureManager, MethodIContentCaptureManagerShareData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentCaptureManager, MethodIContentCaptureManagerShareData, _err)
 	}
@@ -414,7 +414,7 @@ func (p *ContentCaptureManagerProxy) IsContentCaptureFeatureEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentCaptureManager, MethodIContentCaptureManagerIsContentCaptureFeatureEnabled, TransactionIContentCaptureManagerIsContentCaptureFeatureEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentCaptureManager, MethodIContentCaptureManagerIsContentCaptureFeatureEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentCaptureManager, MethodIContentCaptureManagerIsContentCaptureFeatureEnabled, _err)
 	}
@@ -466,7 +466,7 @@ func (p *ContentCaptureManagerProxy) GetServiceSettingsActivity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentCaptureManager, MethodIContentCaptureManagerGetServiceSettingsActivity, TransactionIContentCaptureManagerGetServiceSettingsActivity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentCaptureManager, MethodIContentCaptureManagerGetServiceSettingsActivity)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentCaptureManager, MethodIContentCaptureManagerGetServiceSettingsActivity, _err)
 	}
@@ -523,7 +523,7 @@ func (p *ContentCaptureManagerProxy) GetContentCaptureConditions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentCaptureManager, MethodIContentCaptureManagerGetContentCaptureConditions, TransactionIContentCaptureManagerGetContentCaptureConditions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentCaptureManager, MethodIContentCaptureManagerGetContentCaptureConditions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentCaptureManager, MethodIContentCaptureManagerGetContentCaptureConditions, _err)
 	}
@@ -567,7 +567,7 @@ func (p *ContentCaptureManagerProxy) ResetTemporaryService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentCaptureManager, MethodIContentCaptureManagerResetTemporaryService, TransactionIContentCaptureManagerResetTemporaryService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentCaptureManager, MethodIContentCaptureManagerResetTemporaryService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentCaptureManager, MethodIContentCaptureManagerResetTemporaryService, _err)
 	}
@@ -621,7 +621,7 @@ func (p *ContentCaptureManagerProxy) SetTemporaryService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentCaptureManager, MethodIContentCaptureManagerSetTemporaryService, TransactionIContentCaptureManagerSetTemporaryService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentCaptureManager, MethodIContentCaptureManagerSetTemporaryService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentCaptureManager, MethodIContentCaptureManagerSetTemporaryService, _err)
 	}
@@ -670,7 +670,7 @@ func (p *ContentCaptureManagerProxy) SetDefaultServiceEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentCaptureManager, MethodIContentCaptureManagerSetDefaultServiceEnabled, TransactionIContentCaptureManagerSetDefaultServiceEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentCaptureManager, MethodIContentCaptureManagerSetDefaultServiceEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentCaptureManager, MethodIContentCaptureManagerSetDefaultServiceEnabled, _err)
 	}
@@ -727,7 +727,7 @@ func (p *ContentCaptureManagerProxy) RegisterContentCaptureOptionsCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentCaptureManager, MethodIContentCaptureManagerRegisterContentCaptureOptionsCallback, TransactionIContentCaptureManagerRegisterContentCaptureOptionsCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentCaptureManager, MethodIContentCaptureManagerRegisterContentCaptureOptionsCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentCaptureManager, MethodIContentCaptureManagerRegisterContentCaptureOptionsCallback, _err)
 	}
@@ -777,7 +777,7 @@ func (p *ContentCaptureManagerProxy) OnLoginDetected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentCaptureManager, MethodIContentCaptureManagerOnLoginDetected, TransactionIContentCaptureManagerOnLoginDetected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentCaptureManager, MethodIContentCaptureManagerOnLoginDetected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentCaptureManager, MethodIContentCaptureManagerOnLoginDetected, _err)
 	}

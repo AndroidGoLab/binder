@@ -28,9 +28,7 @@ func (s *AudioGainConfig) MarshalParcel(
 	if _err := s.ChannelMask.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	if s.Values == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Values)))
 		for _, _item := range s.Values {
 			p.WriteInt32(_item)

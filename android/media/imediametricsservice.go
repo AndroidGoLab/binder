@@ -56,26 +56,18 @@ func (p *MediaMetricsServiceProxy) SubmitBuffer(
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if buffer == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(buffer)
-		}
+		_data.WriteByteArray(buffer)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if buffer == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(buffer)
-				}
+				_data.WriteByteArray(buffer)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaMetricsService, MethodIMediaMetricsServiceSubmitBuffer, TransactionIMediaMetricsServiceSubmitBuffer)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaMetricsService, MethodIMediaMetricsServiceSubmitBuffer)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaMetricsService, MethodIMediaMetricsServiceSubmitBuffer, _err)
 	}

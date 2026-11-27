@@ -64,7 +64,7 @@ func (p *BinaryTransparencyServiceProxy) GetSignedImageInfo(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBinaryTransparencyService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceGetSignedImageInfo, TransactionIBinaryTransparencyServiceGetSignedImageInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceGetSignedImageInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceGetSignedImageInfo, _err)
 	}
@@ -108,7 +108,7 @@ func (p *BinaryTransparencyServiceProxy) RecordMeasurementsForAllPackages(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBinaryTransparencyService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceRecordMeasurementsForAllPackages, TransactionIBinaryTransparencyServiceRecordMeasurementsForAllPackages)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceRecordMeasurementsForAllPackages)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceRecordMeasurementsForAllPackages, _err)
 	}
@@ -163,7 +163,7 @@ func (p *BinaryTransparencyServiceProxy) CollectAllApexInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceCollectAllApexInfo, TransactionIBinaryTransparencyServiceCollectAllApexInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceCollectAllApexInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceCollectAllApexInfo, _err)
 	}
@@ -251,7 +251,7 @@ func (p *BinaryTransparencyServiceProxy) CollectAllUpdatedPreloadInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceCollectAllUpdatedPreloadInfo, TransactionIBinaryTransparencyServiceCollectAllUpdatedPreloadInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceCollectAllUpdatedPreloadInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceCollectAllUpdatedPreloadInfo, _err)
 	}
@@ -344,7 +344,7 @@ func (p *BinaryTransparencyServiceProxy) CollectAllSilentInstalledMbaInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceCollectAllSilentInstalledMbaInfo, TransactionIBinaryTransparencyServiceCollectAllSilentInstalledMbaInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceCollectAllSilentInstalledMbaInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceCollectAllSilentInstalledMbaInfo, _err)
 	}

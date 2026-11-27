@@ -248,7 +248,7 @@ func (p *LockSettingsProxy) SetBoolean(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsSetBoolean, TransactionILockSettingsSetBoolean)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsSetBoolean)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsSetBoolean, _err)
 	}
@@ -313,7 +313,7 @@ func (p *LockSettingsProxy) SetLong(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsSetLong, TransactionILockSettingsSetLong)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsSetLong)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsSetLong, _err)
 	}
@@ -378,7 +378,7 @@ func (p *LockSettingsProxy) SetString(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsSetString, TransactionILockSettingsSetString)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsSetString)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsSetString, _err)
 	}
@@ -443,7 +443,7 @@ func (p *LockSettingsProxy) GetBoolean(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsGetBoolean, TransactionILockSettingsGetBoolean)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsGetBoolean)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsGetBoolean, _err)
 	}
@@ -513,7 +513,7 @@ func (p *LockSettingsProxy) GetLong(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsGetLong, TransactionILockSettingsGetLong)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsGetLong)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsGetLong, _err)
 	}
@@ -583,7 +583,7 @@ func (p *LockSettingsProxy) GetString(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsGetString, TransactionILockSettingsGetString)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsGetString)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsGetString, _err)
 	}
@@ -665,7 +665,7 @@ func (p *LockSettingsProxy) SetLockCredential(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsSetLockCredential, TransactionILockSettingsSetLockCredential)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsSetLockCredential)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsSetLockCredential, _err)
 	}
@@ -725,7 +725,7 @@ func (p *LockSettingsProxy) ResetKeyStore(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsResetKeyStore, TransactionILockSettingsResetKeyStore)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsResetKeyStore)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsResetKeyStore, _err)
 	}
@@ -804,7 +804,7 @@ func (p *LockSettingsProxy) CheckCredential(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsCheckCredential, TransactionILockSettingsCheckCredential)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsCheckCredential)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsCheckCredential, _err)
 	}
@@ -890,7 +890,7 @@ func (p *LockSettingsProxy) VerifyCredential(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsVerifyCredential, TransactionILockSettingsVerifyCredential)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsVerifyCredential)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsVerifyCredential, _err)
 	}
@@ -971,7 +971,7 @@ func (p *LockSettingsProxy) VerifyTiedProfileChallenge(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsVerifyTiedProfileChallenge, TransactionILockSettingsVerifyTiedProfileChallenge)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsVerifyTiedProfileChallenge)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsVerifyTiedProfileChallenge, _err)
 	}
@@ -1046,7 +1046,7 @@ func (p *LockSettingsProxy) VerifyGatekeeperPasswordHandle(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsVerifyGatekeeperPasswordHandle, TransactionILockSettingsVerifyGatekeeperPasswordHandle)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsVerifyGatekeeperPasswordHandle)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsVerifyGatekeeperPasswordHandle, _err)
 	}
@@ -1111,7 +1111,7 @@ func (p *LockSettingsProxy) RemoveGatekeeperPasswordHandle(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsRemoveGatekeeperPasswordHandle, TransactionILockSettingsRemoveGatekeeperPasswordHandle)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsRemoveGatekeeperPasswordHandle)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsRemoveGatekeeperPasswordHandle, _err)
 	}
@@ -1166,7 +1166,7 @@ func (p *LockSettingsProxy) GetCredentialType(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsGetCredentialType, TransactionILockSettingsGetCredentialType)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsGetCredentialType)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsGetCredentialType, _err)
 	}
@@ -1226,7 +1226,7 @@ func (p *LockSettingsProxy) GetPinLength(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsGetPinLength, TransactionILockSettingsGetPinLength)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsGetPinLength)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsGetPinLength, _err)
 	}
@@ -1286,7 +1286,7 @@ func (p *LockSettingsProxy) RefreshStoredPinLength(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsRefreshStoredPinLength, TransactionILockSettingsRefreshStoredPinLength)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsRefreshStoredPinLength)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsRefreshStoredPinLength, _err)
 	}
@@ -1357,7 +1357,7 @@ func (p *LockSettingsProxy) GetHashFactor(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsGetHashFactor, TransactionILockSettingsGetHashFactor)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsGetHashFactor)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsGetHashFactor, _err)
 	}
@@ -1433,7 +1433,7 @@ func (p *LockSettingsProxy) SetSeparateProfileChallengeEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsSetSeparateProfileChallengeEnabled, TransactionILockSettingsSetSeparateProfileChallengeEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsSetSeparateProfileChallengeEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsSetSeparateProfileChallengeEnabled, _err)
 	}
@@ -1488,7 +1488,7 @@ func (p *LockSettingsProxy) GetSeparateProfileChallengeEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsGetSeparateProfileChallengeEnabled, TransactionILockSettingsGetSeparateProfileChallengeEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsGetSeparateProfileChallengeEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsGetSeparateProfileChallengeEnabled, _err)
 	}
@@ -1556,7 +1556,7 @@ func (p *LockSettingsProxy) RegisterStrongAuthTracker(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsRegisterStrongAuthTracker, TransactionILockSettingsRegisterStrongAuthTracker)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsRegisterStrongAuthTracker)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsRegisterStrongAuthTracker, _err)
 	}
@@ -1624,7 +1624,7 @@ func (p *LockSettingsProxy) UnregisterStrongAuthTracker(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsUnregisterStrongAuthTracker, TransactionILockSettingsUnregisterStrongAuthTracker)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsUnregisterStrongAuthTracker)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsUnregisterStrongAuthTracker, _err)
 	}
@@ -1689,7 +1689,7 @@ func (p *LockSettingsProxy) RequireStrongAuth(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsRequireStrongAuth, TransactionILockSettingsRequireStrongAuth)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsRequireStrongAuth)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsRequireStrongAuth, _err)
 	}
@@ -1749,7 +1749,7 @@ func (p *LockSettingsProxy) ReportSuccessfulBiometricUnlock(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsReportSuccessfulBiometricUnlock, TransactionILockSettingsReportSuccessfulBiometricUnlock)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsReportSuccessfulBiometricUnlock)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsReportSuccessfulBiometricUnlock, _err)
 	}
@@ -1804,7 +1804,7 @@ func (p *LockSettingsProxy) ScheduleNonStrongBiometricIdleTimeout(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsScheduleNonStrongBiometricIdleTimeout, TransactionILockSettingsScheduleNonStrongBiometricIdleTimeout)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsScheduleNonStrongBiometricIdleTimeout)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsScheduleNonStrongBiometricIdleTimeout, _err)
 	}
@@ -1843,7 +1843,7 @@ func (p *LockSettingsProxy) SystemReady(
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsSystemReady, TransactionILockSettingsSystemReady)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsSystemReady)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsSystemReady, _err)
 	}
@@ -1898,7 +1898,7 @@ func (p *LockSettingsProxy) UserPresent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsUserPresent, TransactionILockSettingsUserPresent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsUserPresent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsUserPresent, _err)
 	}
@@ -1953,7 +1953,7 @@ func (p *LockSettingsProxy) GetStrongAuthForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsGetStrongAuthForUser, TransactionILockSettingsGetStrongAuthForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsGetStrongAuthForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsGetStrongAuthForUser, _err)
 	}
@@ -2013,7 +2013,7 @@ func (p *LockSettingsProxy) HasPendingEscrowToken(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsHasPendingEscrowToken, TransactionILockSettingsHasPendingEscrowToken)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsHasPendingEscrowToken)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsHasPendingEscrowToken, _err)
 	}
@@ -2067,16 +2067,8 @@ func (p *LockSettingsProxy) InitRecoveryServiceWithSigFile(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(rootCertificateAlias)
-		if recoveryServiceCertFile == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(recoveryServiceCertFile)
-		}
-		if recoveryServiceSigFile == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(recoveryServiceSigFile)
-		}
+		_data.WriteByteArray(recoveryServiceCertFile)
+		_data.WriteByteArray(recoveryServiceSigFile)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -2084,22 +2076,14 @@ func (p *LockSettingsProxy) InitRecoveryServiceWithSigFile(
 			case 0:
 				_data.WriteString16(rootCertificateAlias)
 			case 1:
-				if recoveryServiceCertFile == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(recoveryServiceCertFile)
-				}
+				_data.WriteByteArray(recoveryServiceCertFile)
 			case 2:
-				if recoveryServiceSigFile == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(recoveryServiceSigFile)
-				}
+				_data.WriteByteArray(recoveryServiceSigFile)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsInitRecoveryServiceWithSigFile, TransactionILockSettingsInitRecoveryServiceWithSigFile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsInitRecoveryServiceWithSigFile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsInitRecoveryServiceWithSigFile, _err)
 	}
@@ -2138,7 +2122,7 @@ func (p *LockSettingsProxy) GetKeyChainSnapshot(
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsGetKeyChainSnapshot, TransactionILockSettingsGetKeyChainSnapshot)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsGetKeyChainSnapshot)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsGetKeyChainSnapshot, _err)
 	}
@@ -2203,7 +2187,7 @@ func (p *LockSettingsProxy) GenerateKey(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsGenerateKey, TransactionILockSettingsGenerateKey)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsGenerateKey)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsGenerateKey, _err)
 	}
@@ -2255,11 +2239,7 @@ func (p *LockSettingsProxy) GenerateKeyWithMetadata(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(alias)
-		if metadata == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(metadata)
-		}
+		_data.WriteByteArray(metadata)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -2267,16 +2247,12 @@ func (p *LockSettingsProxy) GenerateKeyWithMetadata(
 			case 0:
 				_data.WriteString16(alias)
 			case 1:
-				if metadata == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(metadata)
-				}
+				_data.WriteByteArray(metadata)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsGenerateKeyWithMetadata, TransactionILockSettingsGenerateKeyWithMetadata)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsGenerateKeyWithMetadata)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsGenerateKeyWithMetadata, _err)
 	}
@@ -2328,11 +2304,7 @@ func (p *LockSettingsProxy) ImportKey(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(alias)
-		if keyBytes == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(keyBytes)
-		}
+		_data.WriteByteArray(keyBytes)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -2340,16 +2312,12 @@ func (p *LockSettingsProxy) ImportKey(
 			case 0:
 				_data.WriteString16(alias)
 			case 1:
-				if keyBytes == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(keyBytes)
-				}
+				_data.WriteByteArray(keyBytes)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsImportKey, TransactionILockSettingsImportKey)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsImportKey)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsImportKey, _err)
 	}
@@ -2403,16 +2371,8 @@ func (p *LockSettingsProxy) ImportKeyWithMetadata(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(alias)
-		if keyBytes == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(keyBytes)
-		}
-		if metadata == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(metadata)
-		}
+		_data.WriteByteArray(keyBytes)
+		_data.WriteByteArray(metadata)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -2420,22 +2380,14 @@ func (p *LockSettingsProxy) ImportKeyWithMetadata(
 			case 0:
 				_data.WriteString16(alias)
 			case 1:
-				if keyBytes == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(keyBytes)
-				}
+				_data.WriteByteArray(keyBytes)
 			case 2:
-				if metadata == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(metadata)
-				}
+				_data.WriteByteArray(metadata)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsImportKeyWithMetadata, TransactionILockSettingsImportKeyWithMetadata)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsImportKeyWithMetadata)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsImportKeyWithMetadata, _err)
 	}
@@ -2495,7 +2447,7 @@ func (p *LockSettingsProxy) GetKey(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsGetKey, TransactionILockSettingsGetKey)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsGetKey)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsGetKey, _err)
 	}
@@ -2555,7 +2507,7 @@ func (p *LockSettingsProxy) RemoveKey(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsRemoveKey, TransactionILockSettingsRemoveKey)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsRemoveKey)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsRemoveKey, _err)
 	}
@@ -2620,7 +2572,7 @@ func (p *LockSettingsProxy) SetSnapshotCreatedPendingIntent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsSetSnapshotCreatedPendingIntent, TransactionILockSettingsSetSnapshotCreatedPendingIntent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsSetSnapshotCreatedPendingIntent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsSetSnapshotCreatedPendingIntent, _err)
 	}
@@ -2669,26 +2621,18 @@ func (p *LockSettingsProxy) SetServerParams(
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if serverParams == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(serverParams)
-		}
+		_data.WriteByteArray(serverParams)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if serverParams == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(serverParams)
-				}
+				_data.WriteByteArray(serverParams)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsSetServerParams, TransactionILockSettingsSetServerParams)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsSetServerParams)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsSetServerParams, _err)
 	}
@@ -2748,7 +2692,7 @@ func (p *LockSettingsProxy) SetRecoveryStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsSetRecoveryStatus, TransactionILockSettingsSetRecoveryStatus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsSetRecoveryStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsSetRecoveryStatus, _err)
 	}
@@ -2787,7 +2731,7 @@ func (p *LockSettingsProxy) GetRecoveryStatus(
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsGetRecoveryStatus, TransactionILockSettingsGetRecoveryStatus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsGetRecoveryStatus)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsGetRecoveryStatus, _err)
 	}
@@ -2852,7 +2796,9 @@ func (p *LockSettingsProxy) SetRecoverySecretTypes(
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if secretTypes == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(secretTypes)))
 			for _, _item := range secretTypes {
 				_data.WriteInt32(_item)
@@ -2863,7 +2809,9 @@ func (p *LockSettingsProxy) SetRecoverySecretTypes(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if secretTypes == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(secretTypes)))
 					for _, _item := range secretTypes {
 						_data.WriteInt32(_item)
@@ -2873,7 +2821,7 @@ func (p *LockSettingsProxy) SetRecoverySecretTypes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsSetRecoverySecretTypes, TransactionILockSettingsSetRecoverySecretTypes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsSetRecoverySecretTypes)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsSetRecoverySecretTypes, _err)
 	}
@@ -2912,7 +2860,7 @@ func (p *LockSettingsProxy) GetRecoverySecretTypes(
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsGetRecoverySecretTypes, TransactionILockSettingsGetRecoverySecretTypes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsGetRecoverySecretTypes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsGetRecoverySecretTypes, _err)
 	}
@@ -2990,17 +2938,11 @@ func (p *LockSettingsProxy) StartRecoverySessionWithCertPath(
 		if _err := verifierCertPath.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
-		if vaultParams == nil {
-			_data.WriteInt32(0)
+		_data.WriteByteArray(vaultParams)
+		_data.WriteByteArray(vaultChallenge)
+		if secrets == nil {
+			_data.WriteInt32(-1)
 		} else {
-			_data.WriteByteArray(vaultParams)
-		}
-		if vaultChallenge == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(vaultChallenge)
-		}
-		{
 			_data.WriteInt32(int32(len(secrets)))
 			for _, _item := range secrets {
 				_data.WriteInt32(1)
@@ -3023,19 +2965,13 @@ func (p *LockSettingsProxy) StartRecoverySessionWithCertPath(
 					return _result, _err
 				}
 			case 3:
-				if vaultParams == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(vaultParams)
-				}
+				_data.WriteByteArray(vaultParams)
 			case 4:
-				if vaultChallenge == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(vaultChallenge)
-				}
+				_data.WriteByteArray(vaultChallenge)
 			case 5:
-				{
+				if secrets == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(secrets)))
 					for _, _item := range secrets {
 						_data.WriteInt32(1)
@@ -3048,7 +2984,7 @@ func (p *LockSettingsProxy) StartRecoverySessionWithCertPath(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsStartRecoverySessionWithCertPath, TransactionILockSettingsStartRecoverySessionWithCertPath)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsStartRecoverySessionWithCertPath)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsStartRecoverySessionWithCertPath, _err)
 	}
@@ -3102,12 +3038,10 @@ func (p *LockSettingsProxy) RecoverKeyChainSnapshot(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(sessionId)
-		if recoveryKeyBlob == nil {
-			_data.WriteInt32(0)
+		_data.WriteByteArray(recoveryKeyBlob)
+		if applicationKeys == nil {
+			_data.WriteInt32(-1)
 		} else {
-			_data.WriteByteArray(recoveryKeyBlob)
-		}
-		{
 			_data.WriteInt32(int32(len(applicationKeys)))
 			for _, _item := range applicationKeys {
 				_data.WriteInt32(1)
@@ -3123,13 +3057,11 @@ func (p *LockSettingsProxy) RecoverKeyChainSnapshot(
 			case 0:
 				_data.WriteString16(sessionId)
 			case 1:
-				if recoveryKeyBlob == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(recoveryKeyBlob)
-				}
+				_data.WriteByteArray(recoveryKeyBlob)
 			case 2:
-				{
+				if applicationKeys == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(applicationKeys)))
 					for _, _item := range applicationKeys {
 						_data.WriteInt32(1)
@@ -3142,7 +3074,7 @@ func (p *LockSettingsProxy) RecoverKeyChainSnapshot(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsRecoverKeyChainSnapshot, TransactionILockSettingsRecoverKeyChainSnapshot)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsRecoverKeyChainSnapshot)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsRecoverKeyChainSnapshot, _err)
 	}
@@ -3218,7 +3150,7 @@ func (p *LockSettingsProxy) CloseSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsCloseSession, TransactionILockSettingsCloseSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsCloseSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsCloseSession, _err)
 	}
@@ -3257,7 +3189,7 @@ func (p *LockSettingsProxy) StartRemoteLockscreenValidation(
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsStartRemoteLockscreenValidation, TransactionILockSettingsStartRemoteLockscreenValidation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsStartRemoteLockscreenValidation)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsStartRemoteLockscreenValidation, _err)
 	}
@@ -3311,26 +3243,18 @@ func (p *LockSettingsProxy) ValidateRemoteLockscreen(
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if encryptedCredential == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(encryptedCredential)
-		}
+		_data.WriteByteArray(encryptedCredential)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if encryptedCredential == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(encryptedCredential)
-				}
+				_data.WriteByteArray(encryptedCredential)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsValidateRemoteLockscreen, TransactionILockSettingsValidateRemoteLockscreen)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsValidateRemoteLockscreen)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsValidateRemoteLockscreen, _err)
 	}
@@ -3379,7 +3303,7 @@ func (p *LockSettingsProxy) HasSecureLockScreen(
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsHasSecureLockScreen, TransactionILockSettingsHasSecureLockScreen)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsHasSecureLockScreen)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsHasSecureLockScreen, _err)
 	}
@@ -3439,7 +3363,7 @@ func (p *LockSettingsProxy) TryUnlockWithCachedUnifiedChallenge(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsTryUnlockWithCachedUnifiedChallenge, TransactionILockSettingsTryUnlockWithCachedUnifiedChallenge)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsTryUnlockWithCachedUnifiedChallenge)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsTryUnlockWithCachedUnifiedChallenge, _err)
 	}
@@ -3499,7 +3423,7 @@ func (p *LockSettingsProxy) RemoveCachedUnifiedChallenge(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsRemoveCachedUnifiedChallenge, TransactionILockSettingsRemoveCachedUnifiedChallenge)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsRemoveCachedUnifiedChallenge)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsRemoveCachedUnifiedChallenge, _err)
 	}
@@ -3562,7 +3486,7 @@ func (p *LockSettingsProxy) RegisterWeakEscrowTokenRemovedListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsRegisterWeakEscrowTokenRemovedListener, TransactionILockSettingsRegisterWeakEscrowTokenRemovedListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsRegisterWeakEscrowTokenRemovedListener)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsRegisterWeakEscrowTokenRemovedListener, _err)
 	}
@@ -3635,7 +3559,7 @@ func (p *LockSettingsProxy) UnregisterWeakEscrowTokenRemovedListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsUnregisterWeakEscrowTokenRemovedListener, TransactionILockSettingsUnregisterWeakEscrowTokenRemovedListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsUnregisterWeakEscrowTokenRemovedListener)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsUnregisterWeakEscrowTokenRemovedListener, _err)
 	}
@@ -3697,11 +3621,7 @@ func (p *LockSettingsProxy) AddWeakEscrowToken(
 		"Lcom/android/internal/widget/IWeakEscrowTokenActivatedListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if token == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(token)
-		}
+		_data.WriteByteArray(token)
 		_data.WriteInt32(_identity.UserID)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -3711,11 +3631,7 @@ func (p *LockSettingsProxy) AddWeakEscrowToken(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if token == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(token)
-				}
+				_data.WriteByteArray(token)
 			case 1:
 				_data.WriteInt32(_identity.UserID)
 			case 2:
@@ -3726,7 +3642,7 @@ func (p *LockSettingsProxy) AddWeakEscrowToken(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsAddWeakEscrowToken, TransactionILockSettingsAddWeakEscrowToken)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsAddWeakEscrowToken)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsAddWeakEscrowToken, _err)
 	}
@@ -3796,7 +3712,7 @@ func (p *LockSettingsProxy) RemoveWeakEscrowToken(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsRemoveWeakEscrowToken, TransactionILockSettingsRemoveWeakEscrowToken)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsRemoveWeakEscrowToken)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsRemoveWeakEscrowToken, _err)
 	}
@@ -3861,7 +3777,7 @@ func (p *LockSettingsProxy) IsWeakEscrowTokenActive(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsIsWeakEscrowTokenActive, TransactionILockSettingsIsWeakEscrowTokenActive)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsIsWeakEscrowTokenActive)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsIsWeakEscrowTokenActive, _err)
 	}
@@ -3915,11 +3831,7 @@ func (p *LockSettingsProxy) IsWeakEscrowTokenValid(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(handle)
-		if token == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(token)
-		}
+		_data.WriteByteArray(token)
 		_data.WriteInt32(_identity.UserID)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -3928,18 +3840,14 @@ func (p *LockSettingsProxy) IsWeakEscrowTokenValid(
 			case 0:
 				_data.WriteInt64(handle)
 			case 1:
-				if token == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(token)
-				}
+				_data.WriteByteArray(token)
 			case 2:
 				_data.WriteInt32(_identity.UserID)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsIsWeakEscrowTokenValid, TransactionILockSettingsIsWeakEscrowTokenValid)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsIsWeakEscrowTokenValid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsIsWeakEscrowTokenValid, _err)
 	}
@@ -3999,7 +3907,7 @@ func (p *LockSettingsProxy) UnlockUserKeyIfUnsecured(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILockSettings, MethodILockSettingsUnlockUserKeyIfUnsecured, TransactionILockSettingsUnlockUserKeyIfUnsecured)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsUnlockUserKeyIfUnsecured)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsUnlockUserKeyIfUnsecured, _err)
 	}

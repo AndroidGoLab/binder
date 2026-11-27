@@ -137,7 +137,7 @@ func (p *ImageServiceProxy) CreateBackingImage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageService, MethodIImageServiceCreateBackingImage, TransactionIImageServiceCreateBackingImage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageService, MethodIImageServiceCreateBackingImage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImageService, MethodIImageServiceCreateBackingImage, _err)
 	}
@@ -197,7 +197,7 @@ func (p *ImageServiceProxy) DeleteBackingImage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageService, MethodIImageServiceDeleteBackingImage, TransactionIImageServiceDeleteBackingImage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageService, MethodIImageServiceDeleteBackingImage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImageService, MethodIImageServiceDeleteBackingImage, _err)
 	}
@@ -245,23 +245,28 @@ func (p *ImageServiceProxy) MapImageDevice(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 		"I",
+		"Landroid/gsi/MappedImage;",
 	}
+	_sent2 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(name)
 		_data.WriteInt32(timeout_ms)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent2 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteString16(name)
 			case 1:
 				_data.WriteInt32(timeout_ms)
+			case 2:
+				_sent2 = true
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageService, MethodIImageServiceMapImageDevice, TransactionIImageServiceMapImageDevice)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageService, MethodIImageServiceMapImageDevice)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImageService, MethodIImageServiceMapImageDevice, _err)
 	}
@@ -285,14 +290,16 @@ func (p *ImageServiceProxy) MapImageDevice(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _err
-		}
-		if _nullInd != 0 {
-			if _err = (*mapping).UnmarshalParcel(_reply); _err != nil {
+	if _sent2 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _err
+			}
+			if _nullInd != 0 {
+				if _err = (*mapping).UnmarshalParcel(_reply); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -327,7 +334,7 @@ func (p *ImageServiceProxy) UnmapImageDevice(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageService, MethodIImageServiceUnmapImageDevice, TransactionIImageServiceUnmapImageDevice)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageService, MethodIImageServiceUnmapImageDevice)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImageService, MethodIImageServiceUnmapImageDevice, _err)
 	}
@@ -382,7 +389,7 @@ func (p *ImageServiceProxy) BackingImageExists(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageService, MethodIImageServiceBackingImageExists, TransactionIImageServiceBackingImageExists)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageService, MethodIImageServiceBackingImageExists)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageService, MethodIImageServiceBackingImageExists, _err)
 	}
@@ -442,7 +449,7 @@ func (p *ImageServiceProxy) IsImageMapped(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageService, MethodIImageServiceIsImageMapped, TransactionIImageServiceIsImageMapped)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageService, MethodIImageServiceIsImageMapped)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageService, MethodIImageServiceIsImageMapped, _err)
 	}
@@ -493,20 +500,25 @@ func (p *ImageServiceProxy) GetAvbPublicKey(
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImageService, MethodIImageServiceGetAvbPublicKey)
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
+		"Landroid/gsi/AvbPublicKey;",
 	}
+	_sent1 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(name)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent1 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteString16(name)
+			case 1:
+				_sent1 = true
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageService, MethodIImageServiceGetAvbPublicKey, TransactionIImageServiceGetAvbPublicKey)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageService, MethodIImageServiceGetAvbPublicKey)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageService, MethodIImageServiceGetAvbPublicKey, _err)
 	}
@@ -535,14 +547,16 @@ func (p *ImageServiceProxy) GetAvbPublicKey(
 	if _err != nil {
 		return _result, _err
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*dst).UnmarshalParcel(_reply); _err != nil {
+	if _sent1 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*dst).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -561,7 +575,7 @@ func (p *ImageServiceProxy) GetAllBackingImages(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImageService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageService, MethodIImageServiceGetAllBackingImages, TransactionIImageServiceGetAllBackingImages)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageService, MethodIImageServiceGetAllBackingImages)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageService, MethodIImageServiceGetAllBackingImages, _err)
 	}
@@ -639,7 +653,7 @@ func (p *ImageServiceProxy) ZeroFillNewImage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageService, MethodIImageServiceZeroFillNewImage, TransactionIImageServiceZeroFillNewImage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageService, MethodIImageServiceZeroFillNewImage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImageService, MethodIImageServiceZeroFillNewImage, _err)
 	}
@@ -678,7 +692,7 @@ func (p *ImageServiceProxy) RemoveAllImages(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImageService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageService, MethodIImageServiceRemoveAllImages, TransactionIImageServiceRemoveAllImages)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageService, MethodIImageServiceRemoveAllImages)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImageService, MethodIImageServiceRemoveAllImages, _err)
 	}
@@ -733,7 +747,7 @@ func (p *ImageServiceProxy) DisableImage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageService, MethodIImageServiceDisableImage, TransactionIImageServiceDisableImage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageService, MethodIImageServiceDisableImage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImageService, MethodIImageServiceDisableImage, _err)
 	}
@@ -772,7 +786,7 @@ func (p *ImageServiceProxy) RemoveDisabledImages(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImageService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageService, MethodIImageServiceRemoveDisabledImages, TransactionIImageServiceRemoveDisabledImages)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageService, MethodIImageServiceRemoveDisabledImages)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImageService, MethodIImageServiceRemoveDisabledImages, _err)
 	}
@@ -827,7 +841,7 @@ func (p *ImageServiceProxy) IsImageDisabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageService, MethodIImageServiceIsImageDisabled, TransactionIImageServiceIsImageDisabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageService, MethodIImageServiceIsImageDisabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageService, MethodIImageServiceIsImageDisabled, _err)
 	}
@@ -887,7 +901,7 @@ func (p *ImageServiceProxy) GetMappedImageDevice(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageService, MethodIImageServiceGetMappedImageDevice, TransactionIImageServiceGetMappedImageDevice)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageService, MethodIImageServiceGetMappedImageDevice)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageService, MethodIImageServiceGetMappedImageDevice, _err)
 	}

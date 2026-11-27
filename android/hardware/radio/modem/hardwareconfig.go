@@ -33,9 +33,7 @@ func (s *HardwareConfig) MarshalParcel(
 	p.WriteInt32(s.Type)
 	p.WriteString16(s.Uuid)
 	p.WriteInt32(s.State)
-	if s.Modem == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Modem)))
 		for _, _item := range s.Modem {
 			p.WriteInt32(1)
@@ -44,9 +42,7 @@ func (s *HardwareConfig) MarshalParcel(
 			}
 		}
 	}
-	if s.Sim == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Sim)))
 		for _, _item := range s.Sim {
 			p.WriteInt32(1)

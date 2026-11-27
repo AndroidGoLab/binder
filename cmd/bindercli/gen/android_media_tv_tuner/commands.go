@@ -4741,6 +4741,9 @@ func newCmdAndroidMediaTvTunerITunerService_GetFrontendIds() *cobra.Command {
 			svcProxy := tuner.NewTunerServiceProxy(svc)
 
 			var flagIds []int32
+			if _n, _ := cmd.Flags().GetInt32("ids-length"); _n > 0 {
+				flagIds = make([]int32, _n)
+			}
 			err = svcProxy.GetFrontendIds(ctx, &flagIds)
 			if err != nil {
 				return fmt.Errorf("android.media.tv.tuner.ITunerService.GetFrontendIds: %w", err)
@@ -4757,6 +4760,7 @@ func newCmdAndroidMediaTvTunerITunerService_GetFrontendIds() *cobra.Command {
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("ids-length", 0, "number of ids elements to request (out array)")
 
 	return cmd
 }

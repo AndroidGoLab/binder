@@ -21,10 +21,26 @@ func (s *Hs20AnqpData) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	p.WriteByteArray(s.OperatorFriendlyName)
-	p.WriteByteArray(s.WanMetrics)
-	p.WriteByteArray(s.ConnectionCapability)
-	p.WriteByteArray(s.OsuProvidersList)
+	if s.OperatorFriendlyName == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.OperatorFriendlyName)
+	}
+	if s.WanMetrics == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.WanMetrics)
+	}
+	if s.ConnectionCapability == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.ConnectionCapability)
+	}
+	if s.OsuProvidersList == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.OsuProvidersList)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

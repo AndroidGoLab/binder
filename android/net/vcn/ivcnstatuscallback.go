@@ -70,7 +70,7 @@ func (p *VcnStatusCallbackProxy) OnVcnStatusChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVcnStatusCallback, MethodIVcnStatusCallbackOnVcnStatusChanged, TransactionIVcnStatusCallbackOnVcnStatusChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVcnStatusCallback, MethodIVcnStatusCallbackOnVcnStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVcnStatusCallback, MethodIVcnStatusCallbackOnVcnStatusChanged, _err)
 	}
@@ -129,7 +129,7 @@ func (p *VcnStatusCallbackProxy) OnGatewayConnectionError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVcnStatusCallback, MethodIVcnStatusCallbackOnGatewayConnectionError, TransactionIVcnStatusCallbackOnGatewayConnectionError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVcnStatusCallback, MethodIVcnStatusCallbackOnGatewayConnectionError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVcnStatusCallback, MethodIVcnStatusCallbackOnGatewayConnectionError, _err)
 	}

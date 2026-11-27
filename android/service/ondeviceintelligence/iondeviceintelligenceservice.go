@@ -101,7 +101,7 @@ func (p *OnDeviceIntelligenceServiceProxy) GetVersion(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceGetVersion, TransactionIOnDeviceIntelligenceServiceGetVersion)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceGetVersion)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceGetVersion, _err)
 	}
@@ -158,7 +158,7 @@ func (p *OnDeviceIntelligenceServiceProxy) GetFeature(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceGetFeature, TransactionIOnDeviceIntelligenceServiceGetFeature)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceGetFeature)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceGetFeature, _err)
 	}
@@ -210,7 +210,7 @@ func (p *OnDeviceIntelligenceServiceProxy) ListFeatures(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceListFeatures, TransactionIOnDeviceIntelligenceServiceListFeatures)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceListFeatures)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceListFeatures, _err)
 	}
@@ -273,7 +273,7 @@ func (p *OnDeviceIntelligenceServiceProxy) GetFeatureDetails(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceGetFeatureDetails, TransactionIOnDeviceIntelligenceServiceGetFeatureDetails)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceGetFeatureDetails)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceGetFeatureDetails, _err)
 	}
@@ -328,7 +328,7 @@ func (p *OnDeviceIntelligenceServiceProxy) GetReadOnlyFileDescriptor(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceGetReadOnlyFileDescriptor, TransactionIOnDeviceIntelligenceServiceGetReadOnlyFileDescriptor)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceGetReadOnlyFileDescriptor)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceGetReadOnlyFileDescriptor, _err)
 	}
@@ -393,7 +393,7 @@ func (p *OnDeviceIntelligenceServiceProxy) GetReadOnlyFeatureFileDescriptorMap(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceGetReadOnlyFeatureFileDescriptorMap, TransactionIOnDeviceIntelligenceServiceGetReadOnlyFeatureFileDescriptorMap)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceGetReadOnlyFeatureFileDescriptorMap)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceGetReadOnlyFeatureFileDescriptorMap, _err)
 	}
@@ -465,7 +465,7 @@ func (p *OnDeviceIntelligenceServiceProxy) RequestFeatureDownload(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceRequestFeatureDownload, TransactionIOnDeviceIntelligenceServiceRequestFeatureDownload)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceRequestFeatureDownload)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceRequestFeatureDownload, _err)
 	}
@@ -517,7 +517,7 @@ func (p *OnDeviceIntelligenceServiceProxy) RegisterRemoteServices(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceRegisterRemoteServices, TransactionIOnDeviceIntelligenceServiceRegisterRemoteServices)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceRegisterRemoteServices)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceRegisterRemoteServices, _err)
 	}

@@ -31,9 +31,7 @@ func (s *FieldDescriptor) MarshalParcel(
 	p.WriteInt32(s.StructIndex)
 	p.WriteInt32(s.Extent)
 	p.WriteString16(s.Name)
-	if s.NamedValues == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.NamedValues)))
 		for _, _item := range s.NamedValues {
 			p.WriteInt32(1)

@@ -75,7 +75,7 @@ func (p *InputMethodSessionCallbackProxy) SessionCreated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethodSessionCallback, MethodIInputMethodSessionCallbackSessionCreated, TransactionIInputMethodSessionCallbackSessionCreated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethodSessionCallback, MethodIInputMethodSessionCallbackSessionCreated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethodSessionCallback, MethodIInputMethodSessionCallbackSessionCreated, _err)
 	}

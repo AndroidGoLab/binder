@@ -21,9 +21,7 @@ func (s *IBluetoothAudioProviderFactoryProviderInfo) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteString16(s.Name)
-	if s.CodecInfos == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.CodecInfos)))
 		for _, _item := range s.CodecInfos {
 			p.WriteInt32(1)

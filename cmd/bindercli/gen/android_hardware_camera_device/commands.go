@@ -859,6 +859,9 @@ func newCmdAndroidHardwareCameraDeviceICameraDeviceCallback_RequestStreamBuffers
 			}
 
 			var flagBuffers []device.StreamBufferRet
+			if _n, _ := cmd.Flags().GetInt32("buffers-length"); _n > 0 {
+				flagBuffers = make([]device.StreamBufferRet, _n)
+			}
 			result, err := svcProxy.RequestStreamBuffers(ctx, flagBufReqs, &flagBuffers)
 			if err != nil {
 				return fmt.Errorf("android.hardware.camera.device.ICameraDeviceCallback.RequestStreamBuffers: %w", err)
@@ -877,6 +880,7 @@ func newCmdAndroidHardwareCameraDeviceICameraDeviceCallback_RequestStreamBuffers
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("bufReqs", "", "bufReqs (JSON []BufferRequest)")
 	_ = cmd.MarkFlagRequired("bufReqs")
+	cmd.Flags().Int32("buffers-length", 0, "number of buffers elements to request (out array)")
 
 	return cmd
 }

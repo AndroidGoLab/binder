@@ -203,7 +203,7 @@ func (p *LauncherAppsProxy) AddOnAppsChangedListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherApps, MethodILauncherAppsAddOnAppsChangedListener, TransactionILauncherAppsAddOnAppsChangedListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsAddOnAppsChangedListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsAddOnAppsChangedListener, _err)
 	}
@@ -271,7 +271,7 @@ func (p *LauncherAppsProxy) RemoveOnAppsChangedListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherApps, MethodILauncherAppsRemoveOnAppsChangedListener, TransactionILauncherAppsRemoveOnAppsChangedListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsRemoveOnAppsChangedListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsRemoveOnAppsChangedListener, _err)
 	}
@@ -347,7 +347,7 @@ func (p *LauncherAppsProxy) GetLauncherActivities(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherApps, MethodILauncherAppsGetLauncherActivities, TransactionILauncherAppsGetLauncherActivities)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsGetLauncherActivities)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsGetLauncherActivities, _err)
 	}
@@ -434,7 +434,7 @@ func (p *LauncherAppsProxy) ResolveLauncherActivityInternal(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherApps, MethodILauncherAppsResolveLauncherActivityInternal, TransactionILauncherAppsResolveLauncherActivityInternal)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsResolveLauncherActivityInternal)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsResolveLauncherActivityInternal, _err)
 	}
@@ -560,7 +560,7 @@ func (p *LauncherAppsProxy) StartSessionDetailsActivityAsUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherApps, MethodILauncherAppsStartSessionDetailsActivityAsUser, TransactionILauncherAppsStartSessionDetailsActivityAsUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsStartSessionDetailsActivityAsUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsStartSessionDetailsActivityAsUser, _err)
 	}
@@ -681,7 +681,7 @@ func (p *LauncherAppsProxy) StartActivityAsUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherApps, MethodILauncherAppsStartActivityAsUser, TransactionILauncherAppsStartActivityAsUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsStartActivityAsUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsStartActivityAsUser, _err)
 	}
@@ -767,7 +767,7 @@ func (p *LauncherAppsProxy) GetActivityLaunchIntent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherApps, MethodILauncherAppsGetActivityLaunchIntent, TransactionILauncherAppsGetActivityLaunchIntent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsGetActivityLaunchIntent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsGetActivityLaunchIntent, _err)
 	}
@@ -843,7 +843,7 @@ func (p *LauncherAppsProxy) GetLauncherUserInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherApps, MethodILauncherAppsGetLauncherUserInfo, TransactionILauncherAppsGetLauncherUserInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsGetLauncherUserInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsGetLauncherUserInfo, _err)
 	}
@@ -914,7 +914,7 @@ func (p *LauncherAppsProxy) GetPreInstalledSystemPackages(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherApps, MethodILauncherAppsGetPreInstalledSystemPackages, TransactionILauncherAppsGetPreInstalledSystemPackages)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsGetPreInstalledSystemPackages)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsGetPreInstalledSystemPackages, _err)
 	}
@@ -1007,7 +1007,7 @@ func (p *LauncherAppsProxy) GetAppMarketActivityIntent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherApps, MethodILauncherAppsGetAppMarketActivityIntent, TransactionILauncherAppsGetAppMarketActivityIntent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsGetAppMarketActivityIntent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsGetAppMarketActivityIntent, _err)
 	}
@@ -1065,7 +1065,7 @@ func (p *LauncherAppsProxy) GetPrivateSpaceSettingsIntent(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherApps, MethodILauncherAppsGetPrivateSpaceSettingsIntent, TransactionILauncherAppsGetPrivateSpaceSettingsIntent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsGetPrivateSpaceSettingsIntent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsGetPrivateSpaceSettingsIntent, _err)
 	}
@@ -1196,7 +1196,7 @@ func (p *LauncherAppsProxy) ShowAppDetailsAsUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherApps, MethodILauncherAppsShowAppDetailsAsUser, TransactionILauncherAppsShowAppDetailsAsUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsShowAppDetailsAsUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsShowAppDetailsAsUser, _err)
 	}
@@ -1272,7 +1272,7 @@ func (p *LauncherAppsProxy) IsPackageEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherApps, MethodILauncherAppsIsPackageEnabled, TransactionILauncherAppsIsPackageEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsIsPackageEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsIsPackageEnabled, _err)
 	}
@@ -1347,7 +1347,7 @@ func (p *LauncherAppsProxy) GetSuspendedPackageLauncherExtras(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherApps, MethodILauncherAppsGetSuspendedPackageLauncherExtras, TransactionILauncherAppsGetSuspendedPackageLauncherExtras)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsGetSuspendedPackageLauncherExtras)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsGetSuspendedPackageLauncherExtras, _err)
 	}
@@ -1439,7 +1439,7 @@ func (p *LauncherAppsProxy) IsActivityEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherApps, MethodILauncherAppsIsActivityEnabled, TransactionILauncherAppsIsActivityEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsIsActivityEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsIsActivityEnabled, _err)
 	}
@@ -1520,7 +1520,7 @@ func (p *LauncherAppsProxy) GetApplicationInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherApps, MethodILauncherAppsGetApplicationInfo, TransactionILauncherAppsGetApplicationInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsGetApplicationInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsGetApplicationInfo, _err)
 	}
@@ -1601,7 +1601,7 @@ func (p *LauncherAppsProxy) GetAppUsageLimit(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherApps, MethodILauncherAppsGetAppUsageLimit, TransactionILauncherAppsGetAppUsageLimit)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsGetAppUsageLimit)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsGetAppUsageLimit, _err)
 	}
@@ -1688,7 +1688,7 @@ func (p *LauncherAppsProxy) GetShortcuts(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherApps, MethodILauncherAppsGetShortcuts, TransactionILauncherAppsGetShortcuts)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsGetShortcuts)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsGetShortcuts, _err)
 	}
@@ -1786,7 +1786,7 @@ func (p *LauncherAppsProxy) GetShortcutsAsync(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherApps, MethodILauncherAppsGetShortcutsAsync, TransactionILauncherAppsGetShortcutsAsync)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsGetShortcutsAsync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsGetShortcutsAsync, _err)
 	}
@@ -1838,7 +1838,9 @@ func (p *LauncherAppsProxy) PinShortcuts(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(packageName)
-		{
+		if shortcutIds == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(shortcutIds)))
 			for _, _item := range shortcutIds {
 				_data.WriteString16(_item)
@@ -1857,7 +1859,9 @@ func (p *LauncherAppsProxy) PinShortcuts(
 			case 1:
 				_data.WriteString16(packageName)
 			case 2:
-				{
+				if shortcutIds == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(shortcutIds)))
 					for _, _item := range shortcutIds {
 						_data.WriteString16(_item)
@@ -1872,7 +1876,7 @@ func (p *LauncherAppsProxy) PinShortcuts(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherApps, MethodILauncherAppsPinShortcuts, TransactionILauncherAppsPinShortcuts)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsPinShortcuts)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsPinShortcuts, _err)
 	}
@@ -1972,7 +1976,7 @@ func (p *LauncherAppsProxy) StartShortcut(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherApps, MethodILauncherAppsStartShortcut, TransactionILauncherAppsStartShortcut)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsStartShortcut)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsStartShortcut, _err)
 	}
@@ -2051,7 +2055,7 @@ func (p *LauncherAppsProxy) GetShortcutIconResId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherApps, MethodILauncherAppsGetShortcutIconResId, TransactionILauncherAppsGetShortcutIconResId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsGetShortcutIconResId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsGetShortcutIconResId, _err)
 	}
@@ -2125,7 +2129,7 @@ func (p *LauncherAppsProxy) GetShortcutIconFd(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherApps, MethodILauncherAppsGetShortcutIconFd, TransactionILauncherAppsGetShortcutIconFd)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsGetShortcutIconFd)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsGetShortcutIconFd, _err)
 	}
@@ -2185,7 +2189,7 @@ func (p *LauncherAppsProxy) HasShortcutHostPermission(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherApps, MethodILauncherAppsHasShortcutHostPermission, TransactionILauncherAppsHasShortcutHostPermission)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsHasShortcutHostPermission)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsHasShortcutHostPermission, _err)
 	}
@@ -2256,7 +2260,7 @@ func (p *LauncherAppsProxy) ShouldHideFromSuggestions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherApps, MethodILauncherAppsShouldHideFromSuggestions, TransactionILauncherAppsShouldHideFromSuggestions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsShouldHideFromSuggestions)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsShouldHideFromSuggestions, _err)
 	}
@@ -2332,7 +2336,7 @@ func (p *LauncherAppsProxy) GetShortcutConfigActivities(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherApps, MethodILauncherAppsGetShortcutConfigActivities, TransactionILauncherAppsGetShortcutConfigActivities)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsGetShortcutConfigActivities)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsGetShortcutConfigActivities, _err)
 	}
@@ -2423,7 +2427,7 @@ func (p *LauncherAppsProxy) GetShortcutConfigActivityIntent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherApps, MethodILauncherAppsGetShortcutConfigActivityIntent, TransactionILauncherAppsGetShortcutConfigActivityIntent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsGetShortcutConfigActivityIntent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsGetShortcutConfigActivityIntent, _err)
 	}
@@ -2529,7 +2533,7 @@ func (p *LauncherAppsProxy) GetShortcutIntent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherApps, MethodILauncherAppsGetShortcutIntent, TransactionILauncherAppsGetShortcutIntent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsGetShortcutIntent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsGetShortcutIntent, _err)
 	}
@@ -2612,7 +2616,7 @@ func (p *LauncherAppsProxy) RegisterPackageInstallerCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherApps, MethodILauncherAppsRegisterPackageInstallerCallback, TransactionILauncherAppsRegisterPackageInstallerCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsRegisterPackageInstallerCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsRegisterPackageInstallerCallback, _err)
 	}
@@ -2672,7 +2676,7 @@ func (p *LauncherAppsProxy) GetAllSessions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherApps, MethodILauncherAppsGetAllSessions, TransactionILauncherAppsGetAllSessions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsGetAllSessions)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsGetAllSessions, _err)
 	}
@@ -2761,7 +2765,7 @@ func (p *LauncherAppsProxy) RegisterShortcutChangeCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherApps, MethodILauncherAppsRegisterShortcutChangeCallback, TransactionILauncherAppsRegisterShortcutChangeCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsRegisterShortcutChangeCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsRegisterShortcutChangeCallback, _err)
 	}
@@ -2834,7 +2838,7 @@ func (p *LauncherAppsProxy) UnregisterShortcutChangeCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherApps, MethodILauncherAppsUnregisterShortcutChangeCallback, TransactionILauncherAppsUnregisterShortcutChangeCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsUnregisterShortcutChangeCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsUnregisterShortcutChangeCallback, _err)
 	}
@@ -2893,7 +2897,9 @@ func (p *LauncherAppsProxy) CacheShortcuts(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(packageName)
-		{
+		if shortcutIds == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(shortcutIds)))
 			for _, _item := range shortcutIds {
 				_data.WriteString16(_item)
@@ -2913,7 +2919,9 @@ func (p *LauncherAppsProxy) CacheShortcuts(
 			case 1:
 				_data.WriteString16(packageName)
 			case 2:
-				{
+				if shortcutIds == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(shortcutIds)))
 					for _, _item := range shortcutIds {
 						_data.WriteString16(_item)
@@ -2930,7 +2938,7 @@ func (p *LauncherAppsProxy) CacheShortcuts(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherApps, MethodILauncherAppsCacheShortcuts, TransactionILauncherAppsCacheShortcuts)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsCacheShortcuts)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsCacheShortcuts, _err)
 	}
@@ -2984,7 +2992,9 @@ func (p *LauncherAppsProxy) UncacheShortcuts(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(packageName)
-		{
+		if shortcutIds == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(shortcutIds)))
 			for _, _item := range shortcutIds {
 				_data.WriteString16(_item)
@@ -3004,7 +3014,9 @@ func (p *LauncherAppsProxy) UncacheShortcuts(
 			case 1:
 				_data.WriteString16(packageName)
 			case 2:
-				{
+				if shortcutIds == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(shortcutIds)))
 					for _, _item := range shortcutIds {
 						_data.WriteString16(_item)
@@ -3021,7 +3033,7 @@ func (p *LauncherAppsProxy) UncacheShortcuts(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherApps, MethodILauncherAppsUncacheShortcuts, TransactionILauncherAppsUncacheShortcuts)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsUncacheShortcuts)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsUncacheShortcuts, _err)
 	}
@@ -3090,7 +3102,7 @@ func (p *LauncherAppsProxy) GetShortcutIconUri(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherApps, MethodILauncherAppsGetShortcutIconUri, TransactionILauncherAppsGetShortcutIconUri)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsGetShortcutIconUri)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsGetShortcutIconUri, _err)
 	}
@@ -3154,7 +3166,7 @@ func (p *LauncherAppsProxy) GetActivityOverrides(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherApps, MethodILauncherAppsGetActivityOverrides, TransactionILauncherAppsGetActivityOverrides)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsGetActivityOverrides)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsGetActivityOverrides, _err)
 	}
@@ -3241,7 +3253,7 @@ func (p *LauncherAppsProxy) RegisterDumpCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherApps, MethodILauncherAppsRegisterDumpCallback, TransactionILauncherAppsRegisterDumpCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsRegisterDumpCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsRegisterDumpCallback, _err)
 	}
@@ -3309,7 +3321,7 @@ func (p *LauncherAppsProxy) UnRegisterDumpCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherApps, MethodILauncherAppsUnRegisterDumpCallback, TransactionILauncherAppsUnRegisterDumpCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsUnRegisterDumpCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsUnRegisterDumpCallback, _err)
 	}
@@ -3374,7 +3386,7 @@ func (p *LauncherAppsProxy) SetArchiveCompatibilityOptions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherApps, MethodILauncherAppsSetArchiveCompatibilityOptions, TransactionILauncherAppsSetArchiveCompatibilityOptions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsSetArchiveCompatibilityOptions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsSetArchiveCompatibilityOptions, _err)
 	}
@@ -3413,7 +3425,7 @@ func (p *LauncherAppsProxy) GetUserProfiles(
 	}()
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherApps, MethodILauncherAppsGetUserProfiles, TransactionILauncherAppsGetUserProfiles)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsGetUserProfiles)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsGetUserProfiles, _err)
 	}

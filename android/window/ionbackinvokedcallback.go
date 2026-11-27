@@ -82,7 +82,7 @@ func (p *OnBackInvokedCallbackProxy) OnBackStarted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnBackInvokedCallback, MethodIOnBackInvokedCallbackOnBackStarted, TransactionIOnBackInvokedCallbackOnBackStarted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnBackInvokedCallback, MethodIOnBackInvokedCallbackOnBackStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnBackInvokedCallback, MethodIOnBackInvokedCallbackOnBackStarted, _err)
 	}
@@ -132,7 +132,7 @@ func (p *OnBackInvokedCallbackProxy) OnBackProgressed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnBackInvokedCallback, MethodIOnBackInvokedCallbackOnBackProgressed, TransactionIOnBackInvokedCallbackOnBackProgressed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnBackInvokedCallback, MethodIOnBackInvokedCallbackOnBackProgressed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnBackInvokedCallback, MethodIOnBackInvokedCallbackOnBackProgressed, _err)
 	}
@@ -160,7 +160,7 @@ func (p *OnBackInvokedCallbackProxy) OnBackCancelled(
 	}()
 	_data.WriteInterfaceToken(DescriptorIOnBackInvokedCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnBackInvokedCallback, MethodIOnBackInvokedCallbackOnBackCancelled, TransactionIOnBackInvokedCallbackOnBackCancelled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnBackInvokedCallback, MethodIOnBackInvokedCallbackOnBackCancelled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnBackInvokedCallback, MethodIOnBackInvokedCallbackOnBackCancelled, _err)
 	}
@@ -188,7 +188,7 @@ func (p *OnBackInvokedCallbackProxy) OnBackInvoked(
 	}()
 	_data.WriteInterfaceToken(DescriptorIOnBackInvokedCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnBackInvokedCallback, MethodIOnBackInvokedCallbackOnBackInvoked, TransactionIOnBackInvokedCallbackOnBackInvoked)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnBackInvokedCallback, MethodIOnBackInvokedCallbackOnBackInvoked)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnBackInvokedCallback, MethodIOnBackInvokedCallbackOnBackInvoked, _err)
 	}

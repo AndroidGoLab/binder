@@ -67,7 +67,7 @@ func (p *IntegerConsumerProxy) Accept(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIntegerConsumer, MethodIIntegerConsumerAccept, TransactionIIntegerConsumerAccept)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIntegerConsumer, MethodIIntegerConsumerAccept)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIntegerConsumer, MethodIIntegerConsumerAccept, _err)
 	}

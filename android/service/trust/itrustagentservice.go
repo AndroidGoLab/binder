@@ -101,7 +101,7 @@ func (p *TrustAgentServiceProxy) OnUnlockAttempt(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustAgentService, MethodITrustAgentServiceOnUnlockAttempt, TransactionITrustAgentServiceOnUnlockAttempt)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustAgentService, MethodITrustAgentServiceOnUnlockAttempt)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustAgentService, MethodITrustAgentServiceOnUnlockAttempt, _err)
 	}
@@ -145,7 +145,7 @@ func (p *TrustAgentServiceProxy) OnUserRequestedUnlock(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustAgentService, MethodITrustAgentServiceOnUserRequestedUnlock, TransactionITrustAgentServiceOnUserRequestedUnlock)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustAgentService, MethodITrustAgentServiceOnUserRequestedUnlock)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustAgentService, MethodITrustAgentServiceOnUserRequestedUnlock, _err)
 	}
@@ -173,7 +173,7 @@ func (p *TrustAgentServiceProxy) OnUserMayRequestUnlock(
 	}()
 	_data.WriteInterfaceToken(DescriptorITrustAgentService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustAgentService, MethodITrustAgentServiceOnUserMayRequestUnlock, TransactionITrustAgentServiceOnUserMayRequestUnlock)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustAgentService, MethodITrustAgentServiceOnUserMayRequestUnlock)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustAgentService, MethodITrustAgentServiceOnUserMayRequestUnlock, _err)
 	}
@@ -217,7 +217,7 @@ func (p *TrustAgentServiceProxy) OnUnlockLockout(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustAgentService, MethodITrustAgentServiceOnUnlockLockout, TransactionITrustAgentServiceOnUnlockLockout)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustAgentService, MethodITrustAgentServiceOnUnlockLockout)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustAgentService, MethodITrustAgentServiceOnUnlockLockout, _err)
 	}
@@ -245,7 +245,7 @@ func (p *TrustAgentServiceProxy) OnTrustTimeout(
 	}()
 	_data.WriteInterfaceToken(DescriptorITrustAgentService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustAgentService, MethodITrustAgentServiceOnTrustTimeout, TransactionITrustAgentServiceOnTrustTimeout)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustAgentService, MethodITrustAgentServiceOnTrustTimeout)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustAgentService, MethodITrustAgentServiceOnTrustTimeout, _err)
 	}
@@ -273,7 +273,7 @@ func (p *TrustAgentServiceProxy) OnDeviceLocked(
 	}()
 	_data.WriteInterfaceToken(DescriptorITrustAgentService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustAgentService, MethodITrustAgentServiceOnDeviceLocked, TransactionITrustAgentServiceOnDeviceLocked)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustAgentService, MethodITrustAgentServiceOnDeviceLocked)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustAgentService, MethodITrustAgentServiceOnDeviceLocked, _err)
 	}
@@ -301,7 +301,7 @@ func (p *TrustAgentServiceProxy) OnDeviceUnlocked(
 	}()
 	_data.WriteInterfaceToken(DescriptorITrustAgentService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustAgentService, MethodITrustAgentServiceOnDeviceUnlocked, TransactionITrustAgentServiceOnDeviceUnlocked)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustAgentService, MethodITrustAgentServiceOnDeviceUnlocked)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustAgentService, MethodITrustAgentServiceOnDeviceUnlocked, _err)
 	}
@@ -340,7 +340,9 @@ func (p *TrustAgentServiceProxy) OnConfigure(
 		"Landroid/os/IBinder;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if options == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(options)))
 			for _, _item := range options {
 				_data.WriteInt32(1)
@@ -357,7 +359,9 @@ func (p *TrustAgentServiceProxy) OnConfigure(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if options == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(options)))
 					for _, _item := range options {
 						_data.WriteInt32(1)
@@ -374,7 +378,7 @@ func (p *TrustAgentServiceProxy) OnConfigure(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustAgentService, MethodITrustAgentServiceOnConfigure, TransactionITrustAgentServiceOnConfigure)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustAgentService, MethodITrustAgentServiceOnConfigure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustAgentService, MethodITrustAgentServiceOnConfigure, _err)
 	}
@@ -426,7 +430,7 @@ func (p *TrustAgentServiceProxy) SetCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustAgentService, MethodITrustAgentServiceSetCallback, TransactionITrustAgentServiceSetCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustAgentService, MethodITrustAgentServiceSetCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustAgentService, MethodITrustAgentServiceSetCallback, _err)
 	}
@@ -463,11 +467,7 @@ func (p *TrustAgentServiceProxy) OnEscrowTokenAdded(
 		"Landroid/os/UserHandle;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if token == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(token)
-		}
+		_data.WriteByteArray(token)
 		_data.WriteInt64(handle)
 		_data.WriteInt32(1)
 		if _err := user.MarshalParcel(ctx, _data); _err != nil {
@@ -478,11 +478,7 @@ func (p *TrustAgentServiceProxy) OnEscrowTokenAdded(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if token == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(token)
-				}
+				_data.WriteByteArray(token)
 			case 1:
 				_data.WriteInt64(handle)
 			case 2:
@@ -494,7 +490,7 @@ func (p *TrustAgentServiceProxy) OnEscrowTokenAdded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustAgentService, MethodITrustAgentServiceOnEscrowTokenAdded, TransactionITrustAgentServiceOnEscrowTokenAdded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustAgentService, MethodITrustAgentServiceOnEscrowTokenAdded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustAgentService, MethodITrustAgentServiceOnEscrowTokenAdded, _err)
 	}
@@ -543,7 +539,7 @@ func (p *TrustAgentServiceProxy) OnTokenStateReceived(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustAgentService, MethodITrustAgentServiceOnTokenStateReceived, TransactionITrustAgentServiceOnTokenStateReceived)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustAgentService, MethodITrustAgentServiceOnTokenStateReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustAgentService, MethodITrustAgentServiceOnTokenStateReceived, _err)
 	}
@@ -592,7 +588,7 @@ func (p *TrustAgentServiceProxy) OnEscrowTokenRemoved(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITrustAgentService, MethodITrustAgentServiceOnEscrowTokenRemoved, TransactionITrustAgentServiceOnEscrowTokenRemoved)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustAgentService, MethodITrustAgentServiceOnEscrowTokenRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustAgentService, MethodITrustAgentServiceOnEscrowTokenRemoved, _err)
 	}

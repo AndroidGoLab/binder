@@ -74,7 +74,7 @@ func (p *RcsUcePublishStateCallbackProxy) OnPublishUpdated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRcsUcePublishStateCallback, MethodIRcsUcePublishStateCallbackOnPublishUpdated, TransactionIRcsUcePublishStateCallbackOnPublishUpdated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRcsUcePublishStateCallback, MethodIRcsUcePublishStateCallbackOnPublishUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRcsUcePublishStateCallback, MethodIRcsUcePublishStateCallbackOnPublishUpdated, _err)
 	}

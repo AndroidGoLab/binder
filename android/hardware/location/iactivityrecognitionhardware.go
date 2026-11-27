@@ -69,7 +69,7 @@ func (p *ActivityRecognitionHardwareProxy) GetSupportedActivities(
 	}()
 	_data.WriteInterfaceToken(DescriptorIActivityRecognitionHardware)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityRecognitionHardware, MethodIActivityRecognitionHardwareGetSupportedActivities, TransactionIActivityRecognitionHardwareGetSupportedActivities)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityRecognitionHardware, MethodIActivityRecognitionHardwareGetSupportedActivities)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityRecognitionHardware, MethodIActivityRecognitionHardwareGetSupportedActivities, _err)
 	}
@@ -142,7 +142,7 @@ func (p *ActivityRecognitionHardwareProxy) IsActivitySupported(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityRecognitionHardware, MethodIActivityRecognitionHardwareIsActivitySupported, TransactionIActivityRecognitionHardwareIsActivitySupported)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityRecognitionHardware, MethodIActivityRecognitionHardwareIsActivitySupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityRecognitionHardware, MethodIActivityRecognitionHardwareIsActivitySupported, _err)
 	}
@@ -210,7 +210,7 @@ func (p *ActivityRecognitionHardwareProxy) RegisterSink(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityRecognitionHardware, MethodIActivityRecognitionHardwareRegisterSink, TransactionIActivityRecognitionHardwareRegisterSink)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityRecognitionHardware, MethodIActivityRecognitionHardwareRegisterSink)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityRecognitionHardware, MethodIActivityRecognitionHardwareRegisterSink, _err)
 	}
@@ -283,7 +283,7 @@ func (p *ActivityRecognitionHardwareProxy) UnregisterSink(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityRecognitionHardware, MethodIActivityRecognitionHardwareUnregisterSink, TransactionIActivityRecognitionHardwareUnregisterSink)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityRecognitionHardware, MethodIActivityRecognitionHardwareUnregisterSink)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityRecognitionHardware, MethodIActivityRecognitionHardwareUnregisterSink, _err)
 	}
@@ -358,7 +358,7 @@ func (p *ActivityRecognitionHardwareProxy) EnableActivityEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityRecognitionHardware, MethodIActivityRecognitionHardwareEnableActivityEvent, TransactionIActivityRecognitionHardwareEnableActivityEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityRecognitionHardware, MethodIActivityRecognitionHardwareEnableActivityEvent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityRecognitionHardware, MethodIActivityRecognitionHardwareEnableActivityEvent, _err)
 	}
@@ -423,7 +423,7 @@ func (p *ActivityRecognitionHardwareProxy) DisableActivityEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityRecognitionHardware, MethodIActivityRecognitionHardwareDisableActivityEvent, TransactionIActivityRecognitionHardwareDisableActivityEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityRecognitionHardware, MethodIActivityRecognitionHardwareDisableActivityEvent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityRecognitionHardware, MethodIActivityRecognitionHardwareDisableActivityEvent, _err)
 	}
@@ -467,7 +467,7 @@ func (p *ActivityRecognitionHardwareProxy) Flush(
 	}()
 	_data.WriteInterfaceToken(DescriptorIActivityRecognitionHardware)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityRecognitionHardware, MethodIActivityRecognitionHardwareFlush, TransactionIActivityRecognitionHardwareFlush)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityRecognitionHardware, MethodIActivityRecognitionHardwareFlush)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityRecognitionHardware, MethodIActivityRecognitionHardwareFlush, _err)
 	}

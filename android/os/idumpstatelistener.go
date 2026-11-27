@@ -88,7 +88,7 @@ func (p *DumpstateListenerProxy) OnProgress(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDumpstateListener, MethodIDumpstateListenerOnProgress, TransactionIDumpstateListenerOnProgress)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDumpstateListener, MethodIDumpstateListenerOnProgress)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDumpstateListener, MethodIDumpstateListenerOnProgress, _err)
 	}
@@ -132,7 +132,7 @@ func (p *DumpstateListenerProxy) OnError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDumpstateListener, MethodIDumpstateListenerOnError, TransactionIDumpstateListenerOnError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDumpstateListener, MethodIDumpstateListenerOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDumpstateListener, MethodIDumpstateListenerOnError, _err)
 	}
@@ -176,7 +176,7 @@ func (p *DumpstateListenerProxy) OnFinished(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDumpstateListener, MethodIDumpstateListenerOnFinished, TransactionIDumpstateListenerOnFinished)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDumpstateListener, MethodIDumpstateListenerOnFinished)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDumpstateListener, MethodIDumpstateListenerOnFinished, _err)
 	}
@@ -220,7 +220,7 @@ func (p *DumpstateListenerProxy) OnScreenshotTaken(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDumpstateListener, MethodIDumpstateListenerOnScreenshotTaken, TransactionIDumpstateListenerOnScreenshotTaken)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDumpstateListener, MethodIDumpstateListenerOnScreenshotTaken)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDumpstateListener, MethodIDumpstateListenerOnScreenshotTaken, _err)
 	}
@@ -248,7 +248,7 @@ func (p *DumpstateListenerProxy) OnUiIntensiveBugreportDumpsFinished(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDumpstateListener)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDumpstateListener, MethodIDumpstateListenerOnUiIntensiveBugreportDumpsFinished, TransactionIDumpstateListenerOnUiIntensiveBugreportDumpsFinished)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDumpstateListener, MethodIDumpstateListenerOnUiIntensiveBugreportDumpsFinished)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDumpstateListener, MethodIDumpstateListenerOnUiIntensiveBugreportDumpsFinished, _err)
 	}

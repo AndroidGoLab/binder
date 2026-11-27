@@ -72,9 +72,7 @@ func (u *HapticGenerator) MarshalParcel(
 			return _err
 		}
 	case HapticGeneratorTagHapticScales:
-		if u.HapticScales == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.HapticScales)))
 			for _, _item := range u.HapticScales {
 				p.WriteInt32(1)

@@ -111,7 +111,7 @@ func (p *VoiceInteractorCallbackProxy) DeliverConfirmationResult(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDeliverConfirmationResult, TransactionIVoiceInteractorCallbackDeliverConfirmationResult)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDeliverConfirmationResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDeliverConfirmationResult, _err)
 	}
@@ -158,7 +158,9 @@ func (p *VoiceInteractorCallbackProxy) DeliverPickOptionResult(
 			return _err
 		}
 		_data.WriteBool(finished)
-		{
+		if selections == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(selections)))
 			for _, _item := range selections {
 				_data.WriteInt32(1)
@@ -182,7 +184,9 @@ func (p *VoiceInteractorCallbackProxy) DeliverPickOptionResult(
 			case 1:
 				_data.WriteBool(finished)
 			case 2:
-				{
+				if selections == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(selections)))
 					for _, _item := range selections {
 						_data.WriteInt32(1)
@@ -200,7 +204,7 @@ func (p *VoiceInteractorCallbackProxy) DeliverPickOptionResult(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDeliverPickOptionResult, TransactionIVoiceInteractorCallbackDeliverPickOptionResult)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDeliverPickOptionResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDeliverPickOptionResult, _err)
 	}
@@ -263,7 +267,7 @@ func (p *VoiceInteractorCallbackProxy) DeliverCompleteVoiceResult(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDeliverCompleteVoiceResult, TransactionIVoiceInteractorCallbackDeliverCompleteVoiceResult)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDeliverCompleteVoiceResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDeliverCompleteVoiceResult, _err)
 	}
@@ -326,7 +330,7 @@ func (p *VoiceInteractorCallbackProxy) DeliverAbortVoiceResult(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDeliverAbortVoiceResult, TransactionIVoiceInteractorCallbackDeliverAbortVoiceResult)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDeliverAbortVoiceResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDeliverAbortVoiceResult, _err)
 	}
@@ -394,7 +398,7 @@ func (p *VoiceInteractorCallbackProxy) DeliverCommandResult(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDeliverCommandResult, TransactionIVoiceInteractorCallbackDeliverCommandResult)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDeliverCommandResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDeliverCommandResult, _err)
 	}
@@ -446,7 +450,7 @@ func (p *VoiceInteractorCallbackProxy) DeliverCancel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDeliverCancel, TransactionIVoiceInteractorCallbackDeliverCancel)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDeliverCancel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDeliverCancel, _err)
 	}
@@ -474,7 +478,7 @@ func (p *VoiceInteractorCallbackProxy) Destroy(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractorCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDestroy, TransactionIVoiceInteractorCallbackDestroy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDestroy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDestroy, _err)
 	}

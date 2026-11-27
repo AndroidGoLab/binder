@@ -70,7 +70,7 @@ func (p *GetAvailableMemoryInBytesCallbackProxy) OnSuccess(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGetAvailableMemoryInBytesCallback, MethodIGetAvailableMemoryInBytesCallbackOnSuccess, TransactionIGetAvailableMemoryInBytesCallbackOnSuccess)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGetAvailableMemoryInBytesCallback, MethodIGetAvailableMemoryInBytesCallbackOnSuccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGetAvailableMemoryInBytesCallback, MethodIGetAvailableMemoryInBytesCallbackOnSuccess, _err)
 	}
@@ -114,7 +114,7 @@ func (p *GetAvailableMemoryInBytesCallbackProxy) OnUnsupportedOperationException
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGetAvailableMemoryInBytesCallback, MethodIGetAvailableMemoryInBytesCallbackOnUnsupportedOperationException, TransactionIGetAvailableMemoryInBytesCallbackOnUnsupportedOperationException)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGetAvailableMemoryInBytesCallback, MethodIGetAvailableMemoryInBytesCallbackOnUnsupportedOperationException)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGetAvailableMemoryInBytesCallback, MethodIGetAvailableMemoryInBytesCallbackOnUnsupportedOperationException, _err)
 	}

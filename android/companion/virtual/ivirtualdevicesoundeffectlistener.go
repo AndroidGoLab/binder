@@ -67,7 +67,7 @@ func (p *VirtualDeviceSoundEffectListenerProxy) OnPlaySoundEffect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDeviceSoundEffectListener, MethodIVirtualDeviceSoundEffectListenerOnPlaySoundEffect, TransactionIVirtualDeviceSoundEffectListenerOnPlaySoundEffect)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDeviceSoundEffectListener, MethodIVirtualDeviceSoundEffectListenerOnPlaySoundEffect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDeviceSoundEffectListener, MethodIVirtualDeviceSoundEffectListenerOnPlaySoundEffect, _err)
 	}

@@ -70,7 +70,7 @@ func (p *ImsStateCallbackProxy) OnUnavailable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsStateCallback, MethodIImsStateCallbackOnUnavailable, TransactionIImsStateCallbackOnUnavailable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsStateCallback, MethodIImsStateCallbackOnUnavailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsStateCallback, MethodIImsStateCallbackOnUnavailable, _err)
 	}
@@ -98,7 +98,7 @@ func (p *ImsStateCallbackProxy) OnAvailable(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsStateCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsStateCallback, MethodIImsStateCallbackOnAvailable, TransactionIImsStateCallbackOnAvailable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsStateCallback, MethodIImsStateCallbackOnAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsStateCallback, MethodIImsStateCallbackOnAvailable, _err)
 	}

@@ -153,7 +153,7 @@ func (p *UiModeManagerProxy) AddCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerAddCallback, TransactionIUiModeManagerAddCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerAddCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerAddCallback, _err)
 	}
@@ -223,7 +223,7 @@ func (p *UiModeManagerProxy) EnableCarMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerEnableCarMode, TransactionIUiModeManagerEnableCarMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerEnableCarMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerEnableCarMode, _err)
 	}
@@ -278,7 +278,7 @@ func (p *UiModeManagerProxy) DisableCarMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerDisableCarMode, TransactionIUiModeManagerDisableCarMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerDisableCarMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerDisableCarMode, _err)
 	}
@@ -338,7 +338,7 @@ func (p *UiModeManagerProxy) DisableCarModeByCallingPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerDisableCarModeByCallingPackage, TransactionIUiModeManagerDisableCarModeByCallingPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerDisableCarModeByCallingPackage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerDisableCarModeByCallingPackage, _err)
 	}
@@ -377,7 +377,7 @@ func (p *UiModeManagerProxy) GetCurrentModeType(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerGetCurrentModeType, TransactionIUiModeManagerGetCurrentModeType)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerGetCurrentModeType)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerGetCurrentModeType, _err)
 	}
@@ -437,7 +437,7 @@ func (p *UiModeManagerProxy) SetNightMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerSetNightMode, TransactionIUiModeManagerSetNightMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerSetNightMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerSetNightMode, _err)
 	}
@@ -476,7 +476,7 @@ func (p *UiModeManagerProxy) GetNightMode(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerGetNightMode, TransactionIUiModeManagerGetNightMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerGetNightMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerGetNightMode, _err)
 	}
@@ -536,7 +536,7 @@ func (p *UiModeManagerProxy) SetNightModeCustomType(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerSetNightModeCustomType, TransactionIUiModeManagerSetNightModeCustomType)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerSetNightModeCustomType)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerSetNightModeCustomType, _err)
 	}
@@ -575,7 +575,7 @@ func (p *UiModeManagerProxy) GetNightModeCustomType(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerGetNightModeCustomType, TransactionIUiModeManagerGetNightModeCustomType)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerGetNightModeCustomType)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerGetNightModeCustomType, _err)
 	}
@@ -635,7 +635,7 @@ func (p *UiModeManagerProxy) SetAttentionModeThemeOverlay(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerSetAttentionModeThemeOverlay, TransactionIUiModeManagerSetAttentionModeThemeOverlay)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerSetAttentionModeThemeOverlay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerSetAttentionModeThemeOverlay, _err)
 	}
@@ -674,7 +674,7 @@ func (p *UiModeManagerProxy) GetAttentionModeThemeOverlay(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerGetAttentionModeThemeOverlay, TransactionIUiModeManagerGetAttentionModeThemeOverlay)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerGetAttentionModeThemeOverlay)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerGetAttentionModeThemeOverlay, _err)
 	}
@@ -734,7 +734,7 @@ func (p *UiModeManagerProxy) SetApplicationNightMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerSetApplicationNightMode, TransactionIUiModeManagerSetApplicationNightMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerSetApplicationNightMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerSetApplicationNightMode, _err)
 	}
@@ -773,7 +773,7 @@ func (p *UiModeManagerProxy) IsUiModeLocked(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerIsUiModeLocked, TransactionIUiModeManagerIsUiModeLocked)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerIsUiModeLocked)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerIsUiModeLocked, _err)
 	}
@@ -817,7 +817,7 @@ func (p *UiModeManagerProxy) IsNightModeLocked(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerIsNightModeLocked, TransactionIUiModeManagerIsNightModeLocked)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerIsNightModeLocked)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerIsNightModeLocked, _err)
 	}
@@ -882,7 +882,7 @@ func (p *UiModeManagerProxy) SetNightModeActivatedForCustomMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerSetNightModeActivatedForCustomMode, TransactionIUiModeManagerSetNightModeActivatedForCustomMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerSetNightModeActivatedForCustomMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerSetNightModeActivatedForCustomMode, _err)
 	}
@@ -942,7 +942,7 @@ func (p *UiModeManagerProxy) SetNightModeActivated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerSetNightModeActivated, TransactionIUiModeManagerSetNightModeActivated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerSetNightModeActivated)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerSetNightModeActivated, _err)
 	}
@@ -986,7 +986,7 @@ func (p *UiModeManagerProxy) GetCustomNightModeStart(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerGetCustomNightModeStart, TransactionIUiModeManagerGetCustomNightModeStart)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerGetCustomNightModeStart)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerGetCustomNightModeStart, _err)
 	}
@@ -1046,7 +1046,7 @@ func (p *UiModeManagerProxy) SetCustomNightModeStart(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerSetCustomNightModeStart, TransactionIUiModeManagerSetCustomNightModeStart)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerSetCustomNightModeStart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerSetCustomNightModeStart, _err)
 	}
@@ -1085,7 +1085,7 @@ func (p *UiModeManagerProxy) GetCustomNightModeEnd(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerGetCustomNightModeEnd, TransactionIUiModeManagerGetCustomNightModeEnd)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerGetCustomNightModeEnd)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerGetCustomNightModeEnd, _err)
 	}
@@ -1145,7 +1145,7 @@ func (p *UiModeManagerProxy) SetCustomNightModeEnd(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerSetCustomNightModeEnd, TransactionIUiModeManagerSetCustomNightModeEnd)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerSetCustomNightModeEnd)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerSetCustomNightModeEnd, _err)
 	}
@@ -1218,7 +1218,7 @@ func (p *UiModeManagerProxy) RequestProjection(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerRequestProjection, TransactionIUiModeManagerRequestProjection)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerRequestProjection)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerRequestProjection, _err)
 	}
@@ -1288,7 +1288,7 @@ func (p *UiModeManagerProxy) ReleaseProjection(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerReleaseProjection, TransactionIUiModeManagerReleaseProjection)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerReleaseProjection)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerReleaseProjection, _err)
 	}
@@ -1361,7 +1361,7 @@ func (p *UiModeManagerProxy) AddOnProjectionStateChangedListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerAddOnProjectionStateChangedListener, TransactionIUiModeManagerAddOnProjectionStateChangedListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerAddOnProjectionStateChangedListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerAddOnProjectionStateChangedListener, _err)
 	}
@@ -1429,7 +1429,7 @@ func (p *UiModeManagerProxy) RemoveOnProjectionStateChangedListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerRemoveOnProjectionStateChangedListener, TransactionIUiModeManagerRemoveOnProjectionStateChangedListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerRemoveOnProjectionStateChangedListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerRemoveOnProjectionStateChangedListener, _err)
 	}
@@ -1489,7 +1489,7 @@ func (p *UiModeManagerProxy) GetProjectingPackages(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerGetProjectingPackages, TransactionIUiModeManagerGetProjectingPackages)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerGetProjectingPackages)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerGetProjectingPackages, _err)
 	}
@@ -1546,7 +1546,7 @@ func (p *UiModeManagerProxy) GetActiveProjectionTypes(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerGetActiveProjectionTypes, TransactionIUiModeManagerGetActiveProjectionTypes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerGetActiveProjectionTypes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerGetActiveProjectionTypes, _err)
 	}
@@ -1590,7 +1590,7 @@ func (p *UiModeManagerProxy) GetContrast(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiModeManager, MethodIUiModeManagerGetContrast, TransactionIUiModeManagerGetContrast)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerGetContrast)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerGetContrast, _err)
 	}

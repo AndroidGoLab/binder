@@ -86,7 +86,7 @@ func (p *TvAdServiceProxy) RegisterCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdService, MethodITvAdServiceRegisterCallback, TransactionITvAdServiceRegisterCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdService, MethodITvAdServiceRegisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdService, MethodITvAdServiceRegisterCallback, _err)
 	}
@@ -138,7 +138,7 @@ func (p *TvAdServiceProxy) UnregisterCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdService, MethodITvAdServiceUnregisterCallback, TransactionITvAdServiceUnregisterCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdService, MethodITvAdServiceUnregisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdService, MethodITvAdServiceUnregisterCallback, _err)
 	}
@@ -211,7 +211,7 @@ func (p *TvAdServiceProxy) CreateSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdService, MethodITvAdServiceCreateSession, TransactionITvAdServiceCreateSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdService, MethodITvAdServiceCreateSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdService, MethodITvAdServiceCreateSession, _err)
 	}
@@ -265,7 +265,7 @@ func (p *TvAdServiceProxy) SendAppLinkCommand(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdService, MethodITvAdServiceSendAppLinkCommand, TransactionITvAdServiceSendAppLinkCommand)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdService, MethodITvAdServiceSendAppLinkCommand)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdService, MethodITvAdServiceSendAppLinkCommand, _err)
 	}

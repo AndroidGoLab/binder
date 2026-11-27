@@ -82,7 +82,7 @@ func (p *SoundDoseIHalSoundDoseCallbackProxy) OnMomentaryExposureWarning(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundDoseIHalSoundDoseCallback, MethodISoundDoseIHalSoundDoseCallbackOnMomentaryExposureWarning, TransactionISoundDoseIHalSoundDoseCallbackOnMomentaryExposureWarning)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISoundDoseIHalSoundDoseCallback, MethodISoundDoseIHalSoundDoseCallbackOnMomentaryExposureWarning, TransactionISoundDoseIHalSoundDoseCallbackOnMomentaryExposureWarning)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundDoseIHalSoundDoseCallback, MethodISoundDoseIHalSoundDoseCallbackOnMomentaryExposureWarning, _err)
 	}
@@ -143,7 +143,7 @@ func (p *SoundDoseIHalSoundDoseCallbackProxy) OnNewMelValues(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundDoseIHalSoundDoseCallback, MethodISoundDoseIHalSoundDoseCallbackOnNewMelValues, TransactionISoundDoseIHalSoundDoseCallbackOnNewMelValues)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISoundDoseIHalSoundDoseCallback, MethodISoundDoseIHalSoundDoseCallbackOnNewMelValues, TransactionISoundDoseIHalSoundDoseCallbackOnNewMelValues)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundDoseIHalSoundDoseCallback, MethodISoundDoseIHalSoundDoseCallbackOnNewMelValues, _err)
 	}

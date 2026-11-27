@@ -105,7 +105,7 @@ func (p *UdfpsOverlayControllerProxy) ShowUdfpsOverlay(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerShowUdfpsOverlay, TransactionIUdfpsOverlayControllerShowUdfpsOverlay)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerShowUdfpsOverlay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerShowUdfpsOverlay, _err)
 	}
@@ -149,7 +149,7 @@ func (p *UdfpsOverlayControllerProxy) HideUdfpsOverlay(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerHideUdfpsOverlay, TransactionIUdfpsOverlayControllerHideUdfpsOverlay)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerHideUdfpsOverlay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerHideUdfpsOverlay, _err)
 	}
@@ -198,7 +198,7 @@ func (p *UdfpsOverlayControllerProxy) OnAcquired(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerOnAcquired, TransactionIUdfpsOverlayControllerOnAcquired)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerOnAcquired)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerOnAcquired, _err)
 	}
@@ -247,7 +247,7 @@ func (p *UdfpsOverlayControllerProxy) OnEnrollmentProgress(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerOnEnrollmentProgress, TransactionIUdfpsOverlayControllerOnEnrollmentProgress)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerOnEnrollmentProgress)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerOnEnrollmentProgress, _err)
 	}
@@ -291,7 +291,7 @@ func (p *UdfpsOverlayControllerProxy) OnEnrollmentHelp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerOnEnrollmentHelp, TransactionIUdfpsOverlayControllerOnEnrollmentHelp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerOnEnrollmentHelp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerOnEnrollmentHelp, _err)
 	}
@@ -340,7 +340,7 @@ func (p *UdfpsOverlayControllerProxy) SetDebugMessage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerSetDebugMessage, TransactionIUdfpsOverlayControllerSetDebugMessage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerSetDebugMessage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerSetDebugMessage, _err)
 	}

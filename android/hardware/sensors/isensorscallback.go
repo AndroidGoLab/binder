@@ -86,7 +86,7 @@ func (p *SensorsCallbackProxy) OnDynamicSensorsConnected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensorsCallback, MethodISensorsCallbackOnDynamicSensorsConnected, TransactionISensorsCallbackOnDynamicSensorsConnected)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISensorsCallback, MethodISensorsCallbackOnDynamicSensorsConnected, TransactionISensorsCallbackOnDynamicSensorsConnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISensorsCallback, MethodISensorsCallbackOnDynamicSensorsConnected, _err)
 	}
@@ -151,7 +151,7 @@ func (p *SensorsCallbackProxy) OnDynamicSensorsDisconnected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensorsCallback, MethodISensorsCallbackOnDynamicSensorsDisconnected, TransactionISensorsCallbackOnDynamicSensorsDisconnected)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISensorsCallback, MethodISensorsCallbackOnDynamicSensorsDisconnected, TransactionISensorsCallbackOnDynamicSensorsDisconnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISensorsCallback, MethodISensorsCallbackOnDynamicSensorsDisconnected, _err)
 	}

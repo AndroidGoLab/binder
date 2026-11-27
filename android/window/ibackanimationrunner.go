@@ -55,7 +55,7 @@ func (p *BackAnimationRunnerProxy) OnAnimationCancelled(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBackAnimationRunner)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackAnimationRunner, MethodIBackAnimationRunnerOnAnimationCancelled, TransactionIBackAnimationRunnerOnAnimationCancelled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackAnimationRunner, MethodIBackAnimationRunnerOnAnimationCancelled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackAnimationRunner, MethodIBackAnimationRunnerOnAnimationCancelled, _err)
 	}
@@ -98,7 +98,9 @@ func (p *BackAnimationRunnerProxy) OnAnimationStart(
 		"Landroid/window/IBackAnimationFinishedCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if apps == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(apps)))
 			for _, _item := range apps {
 				_data.WriteInt32(1)
@@ -107,7 +109,9 @@ func (p *BackAnimationRunnerProxy) OnAnimationStart(
 				}
 			}
 		}
-		{
+		if wallpapers == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(wallpapers)))
 			for _, _item := range wallpapers {
 				_data.WriteInt32(1)
@@ -116,7 +120,9 @@ func (p *BackAnimationRunnerProxy) OnAnimationStart(
 				}
 			}
 		}
-		{
+		if nonApps == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(nonApps)))
 			for _, _item := range nonApps {
 				_data.WriteInt32(1)
@@ -133,7 +139,9 @@ func (p *BackAnimationRunnerProxy) OnAnimationStart(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if apps == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(apps)))
 					for _, _item := range apps {
 						_data.WriteInt32(1)
@@ -143,7 +151,9 @@ func (p *BackAnimationRunnerProxy) OnAnimationStart(
 					}
 				}
 			case 1:
-				{
+				if wallpapers == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(wallpapers)))
 					for _, _item := range wallpapers {
 						_data.WriteInt32(1)
@@ -153,7 +163,9 @@ func (p *BackAnimationRunnerProxy) OnAnimationStart(
 					}
 				}
 			case 2:
-				{
+				if nonApps == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(nonApps)))
 					for _, _item := range nonApps {
 						_data.WriteInt32(1)
@@ -170,7 +182,7 @@ func (p *BackAnimationRunnerProxy) OnAnimationStart(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackAnimationRunner, MethodIBackAnimationRunnerOnAnimationStart, TransactionIBackAnimationRunnerOnAnimationStart)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackAnimationRunner, MethodIBackAnimationRunnerOnAnimationStart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackAnimationRunner, MethodIBackAnimationRunnerOnAnimationStart, _err)
 	}

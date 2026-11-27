@@ -78,7 +78,7 @@ func (p *GnssAntennaInfoProxy) SetCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssAntennaInfo, MethodIGnssAntennaInfoSetCallback, TransactionIGnssAntennaInfoSetCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssAntennaInfo, MethodIGnssAntennaInfoSetCallback, TransactionIGnssAntennaInfoSetCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssAntennaInfo, MethodIGnssAntennaInfoSetCallback, _err)
 	}
@@ -122,7 +122,7 @@ func (p *GnssAntennaInfoProxy) Close(
 	}()
 	_data.WriteInterfaceToken(DescriptorIGnssAntennaInfo)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssAntennaInfo, MethodIGnssAntennaInfoClose, TransactionIGnssAntennaInfoClose)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssAntennaInfo, MethodIGnssAntennaInfoClose, TransactionIGnssAntennaInfoClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssAntennaInfo, MethodIGnssAntennaInfoClose, _err)
 	}

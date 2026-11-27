@@ -74,7 +74,7 @@ func (p *TranslationCallbackProxy) OnTranslationResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITranslationCallback, MethodITranslationCallbackOnTranslationResponse, TransactionITranslationCallbackOnTranslationResponse)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranslationCallback, MethodITranslationCallbackOnTranslationResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranslationCallback, MethodITranslationCallbackOnTranslationResponse, _err)
 	}

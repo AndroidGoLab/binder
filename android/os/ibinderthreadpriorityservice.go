@@ -60,7 +60,7 @@ func (p *BinderThreadPriorityServiceProxy) GetThreadPriority(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBinderThreadPriorityService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBinderThreadPriorityService, MethodIBinderThreadPriorityServiceGetThreadPriority, TransactionIBinderThreadPriorityServiceGetThreadPriority)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBinderThreadPriorityService, MethodIBinderThreadPriorityServiceGetThreadPriority)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBinderThreadPriorityService, MethodIBinderThreadPriorityServiceGetThreadPriority, _err)
 	}
@@ -104,7 +104,7 @@ func (p *BinderThreadPriorityServiceProxy) GetThreadSchedulerGroup(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBinderThreadPriorityService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBinderThreadPriorityService, MethodIBinderThreadPriorityServiceGetThreadSchedulerGroup, TransactionIBinderThreadPriorityServiceGetThreadSchedulerGroup)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBinderThreadPriorityService, MethodIBinderThreadPriorityServiceGetThreadSchedulerGroup)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBinderThreadPriorityService, MethodIBinderThreadPriorityServiceGetThreadSchedulerGroup, _err)
 	}
@@ -172,7 +172,7 @@ func (p *BinderThreadPriorityServiceProxy) CallBack(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBinderThreadPriorityService, MethodIBinderThreadPriorityServiceCallBack, TransactionIBinderThreadPriorityServiceCallBack)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBinderThreadPriorityService, MethodIBinderThreadPriorityServiceCallBack)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBinderThreadPriorityService, MethodIBinderThreadPriorityServiceCallBack, _err)
 	}
@@ -245,7 +245,7 @@ func (p *BinderThreadPriorityServiceProxy) SetPriorityAndCallBack(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBinderThreadPriorityService, MethodIBinderThreadPriorityServiceSetPriorityAndCallBack, TransactionIBinderThreadPriorityServiceSetPriorityAndCallBack)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBinderThreadPriorityService, MethodIBinderThreadPriorityServiceSetPriorityAndCallBack)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBinderThreadPriorityService, MethodIBinderThreadPriorityServiceSetPriorityAndCallBack, _err)
 	}

@@ -91,7 +91,7 @@ func (p *CarrierConfigLoaderProxy) GetConfigForSubId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderGetConfigForSubId, TransactionICarrierConfigLoaderGetConfigForSubId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderGetConfigForSubId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderGetConfigForSubId, _err)
 	}
@@ -165,7 +165,7 @@ func (p *CarrierConfigLoaderProxy) GetConfigForSubIdWithFeature(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderGetConfigForSubIdWithFeature, TransactionICarrierConfigLoaderGetConfigForSubIdWithFeature)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderGetConfigForSubIdWithFeature)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderGetConfigForSubIdWithFeature, _err)
 	}
@@ -246,7 +246,7 @@ func (p *CarrierConfigLoaderProxy) OverrideConfig(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderOverrideConfig, TransactionICarrierConfigLoaderOverrideConfig)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderOverrideConfig)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderOverrideConfig, _err)
 	}
@@ -301,7 +301,7 @@ func (p *CarrierConfigLoaderProxy) NotifyConfigChangedForSubId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderNotifyConfigChangedForSubId, TransactionICarrierConfigLoaderNotifyConfigChangedForSubId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderNotifyConfigChangedForSubId)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderNotifyConfigChangedForSubId, _err)
 	}
@@ -361,7 +361,7 @@ func (p *CarrierConfigLoaderProxy) UpdateConfigForPhoneId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderUpdateConfigForPhoneId, TransactionICarrierConfigLoaderUpdateConfigForPhoneId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderUpdateConfigForPhoneId)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderUpdateConfigForPhoneId, _err)
 	}
@@ -400,7 +400,7 @@ func (p *CarrierConfigLoaderProxy) GetDefaultCarrierServicePackageName(
 	}()
 	_data.WriteInterfaceToken(DescriptorICarrierConfigLoader)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderGetDefaultCarrierServicePackageName, TransactionICarrierConfigLoaderGetDefaultCarrierServicePackageName)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderGetDefaultCarrierServicePackageName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderGetDefaultCarrierServicePackageName, _err)
 	}
@@ -457,7 +457,9 @@ func (p *CarrierConfigLoaderProxy) GetConfigSubsetForSubIdWithFeature(
 		_data.WriteInt32(subId)
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(_identity.AttributionTag)
-		{
+		if carrierConfigs == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(carrierConfigs)))
 			for _, _item := range carrierConfigs {
 				_data.WriteString16(_item)
@@ -474,7 +476,9 @@ func (p *CarrierConfigLoaderProxy) GetConfigSubsetForSubIdWithFeature(
 			case 2:
 				_data.WriteString16(_identity.AttributionTag)
 			case 3:
-				{
+				if carrierConfigs == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(carrierConfigs)))
 					for _, _item := range carrierConfigs {
 						_data.WriteString16(_item)
@@ -484,7 +488,7 @@ func (p *CarrierConfigLoaderProxy) GetConfigSubsetForSubIdWithFeature(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderGetConfigSubsetForSubIdWithFeature, TransactionICarrierConfigLoaderGetConfigSubsetForSubIdWithFeature)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderGetConfigSubsetForSubIdWithFeature)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderGetConfigSubsetForSubIdWithFeature, _err)
 	}

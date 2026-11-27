@@ -34,7 +34,11 @@ func (s *IGnssNavigationMessageCallbackGnssNavigationMessage) MarshalParcel(
 	p.WriteInt32(s.Status)
 	p.WriteInt32(s.MessageId)
 	p.WriteInt32(s.SubmessageId)
-	p.WriteByteArray(s.Data)
+	if s.Data == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Data)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

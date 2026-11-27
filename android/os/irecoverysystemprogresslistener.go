@@ -67,7 +67,7 @@ func (p *RecoverySystemProgressListenerProxy) OnProgress(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecoverySystemProgressListener, MethodIRecoverySystemProgressListenerOnProgress, TransactionIRecoverySystemProgressListenerOnProgress)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecoverySystemProgressListener, MethodIRecoverySystemProgressListenerOnProgress)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecoverySystemProgressListener, MethodIRecoverySystemProgressListenerOnProgress, _err)
 	}

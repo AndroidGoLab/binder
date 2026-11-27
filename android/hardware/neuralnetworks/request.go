@@ -20,9 +20,7 @@ func (s *Request) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.Inputs == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Inputs)))
 		for _, _item := range s.Inputs {
 			p.WriteInt32(1)
@@ -31,9 +29,7 @@ func (s *Request) MarshalParcel(
 			}
 		}
 	}
-	if s.Outputs == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Outputs)))
 		for _, _item := range s.Outputs {
 			p.WriteInt32(1)
@@ -42,9 +38,7 @@ func (s *Request) MarshalParcel(
 			}
 		}
 	}
-	if s.Pools == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Pools)))
 		for _, _item := range s.Pools {
 			p.WriteInt32(1)

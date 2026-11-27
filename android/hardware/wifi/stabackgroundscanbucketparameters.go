@@ -27,9 +27,7 @@ func (s *StaBackgroundScanBucketParameters) MarshalParcel(
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.BucketIdx)
 	p.WriteInt32(int32(s.Band))
-	if s.Frequencies == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Frequencies)))
 		for _, _item := range s.Frequencies {
 			p.WriteInt32(_item)

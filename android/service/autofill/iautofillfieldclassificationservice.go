@@ -80,7 +80,9 @@ func (p *AutofillFieldClassificationServiceProxy) CalculateScores(
 		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		{
+		if actualValues == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(actualValues)))
 			for _, _item := range actualValues {
 				_data.WriteInt32(1)
@@ -89,13 +91,17 @@ func (p *AutofillFieldClassificationServiceProxy) CalculateScores(
 				}
 			}
 		}
-		{
+		if userDataValues == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(userDataValues)))
 			for _, _item := range userDataValues {
 				_data.WriteString16(_item)
 			}
 		}
-		{
+		if categoryIds == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(categoryIds)))
 			for _, _item := range categoryIds {
 				_data.WriteString16(_item)
@@ -134,7 +140,9 @@ func (p *AutofillFieldClassificationServiceProxy) CalculateScores(
 					return _err
 				}
 			case 1:
-				{
+				if actualValues == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(actualValues)))
 					for _, _item := range actualValues {
 						_data.WriteInt32(1)
@@ -144,14 +152,18 @@ func (p *AutofillFieldClassificationServiceProxy) CalculateScores(
 					}
 				}
 			case 2:
-				{
+				if userDataValues == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(userDataValues)))
 					for _, _item := range userDataValues {
 						_data.WriteString16(_item)
 					}
 				}
 			case 3:
-				{
+				if categoryIds == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(categoryIds)))
 					for _, _item := range categoryIds {
 						_data.WriteString16(_item)
@@ -188,7 +200,7 @@ func (p *AutofillFieldClassificationServiceProxy) CalculateScores(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAutofillFieldClassificationService, MethodIAutofillFieldClassificationServiceCalculateScores, TransactionIAutofillFieldClassificationServiceCalculateScores)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAutofillFieldClassificationService, MethodIAutofillFieldClassificationServiceCalculateScores)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAutofillFieldClassificationService, MethodIAutofillFieldClassificationServiceCalculateScores, _err)
 	}

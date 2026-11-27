@@ -113,7 +113,7 @@ func (p *BiometricAuthenticatorProxy) CreateTestSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorCreateTestSession, TransactionIBiometricAuthenticatorCreateTestSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorCreateTestSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorCreateTestSession, _err)
 	}
@@ -181,7 +181,7 @@ func (p *BiometricAuthenticatorProxy) GetSensorProperties(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorGetSensorProperties, TransactionIBiometricAuthenticatorGetSensorProperties)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorGetSensorProperties)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorGetSensorProperties, _err)
 	}
@@ -246,7 +246,7 @@ func (p *BiometricAuthenticatorProxy) DumpSensorServiceStateProto(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorDumpSensorServiceStateProto, TransactionIBiometricAuthenticatorDumpSensorServiceStateProto)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorDumpSensorServiceStateProto)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorDumpSensorServiceStateProto, _err)
 	}
@@ -362,7 +362,7 @@ func (p *BiometricAuthenticatorProxy) PrepareForAuthentication(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorPrepareForAuthentication, TransactionIBiometricAuthenticatorPrepareForAuthentication)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorPrepareForAuthentication)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorPrepareForAuthentication, _err)
 	}
@@ -422,7 +422,7 @@ func (p *BiometricAuthenticatorProxy) StartPreparedClient(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorStartPreparedClient, TransactionIBiometricAuthenticatorStartPreparedClient)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorStartPreparedClient)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorStartPreparedClient, _err)
 	}
@@ -495,7 +495,7 @@ func (p *BiometricAuthenticatorProxy) CancelAuthenticationFromService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorCancelAuthenticationFromService, TransactionIBiometricAuthenticatorCancelAuthenticationFromService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorCancelAuthenticationFromService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorCancelAuthenticationFromService, _err)
 	}
@@ -555,7 +555,7 @@ func (p *BiometricAuthenticatorProxy) IsHardwareDetected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorIsHardwareDetected, TransactionIBiometricAuthenticatorIsHardwareDetected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorIsHardwareDetected)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorIsHardwareDetected, _err)
 	}
@@ -619,7 +619,7 @@ func (p *BiometricAuthenticatorProxy) HasEnrolledTemplates(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorHasEnrolledTemplates, TransactionIBiometricAuthenticatorHasEnrolledTemplates)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorHasEnrolledTemplates)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorHasEnrolledTemplates, _err)
 	}
@@ -679,7 +679,7 @@ func (p *BiometricAuthenticatorProxy) GetLockoutModeForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorGetLockoutModeForUser, TransactionIBiometricAuthenticatorGetLockoutModeForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorGetLockoutModeForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorGetLockoutModeForUser, _err)
 	}
@@ -752,7 +752,7 @@ func (p *BiometricAuthenticatorProxy) InvalidateAuthenticatorId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorInvalidateAuthenticatorId, TransactionIBiometricAuthenticatorInvalidateAuthenticatorId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorInvalidateAuthenticatorId)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorInvalidateAuthenticatorId, _err)
 	}
@@ -812,7 +812,7 @@ func (p *BiometricAuthenticatorProxy) GetAuthenticatorId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorGetAuthenticatorId, TransactionIBiometricAuthenticatorGetAuthenticatorId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorGetAuthenticatorId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorGetAuthenticatorId, _err)
 	}
@@ -875,11 +875,7 @@ func (p *BiometricAuthenticatorProxy) ResetLockout(
 		}
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(_identity.UserID)
-		if hardwareAuthToken == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(hardwareAuthToken)
-		}
+		_data.WriteByteArray(hardwareAuthToken)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -893,16 +889,12 @@ func (p *BiometricAuthenticatorProxy) ResetLockout(
 			case 2:
 				_data.WriteInt32(_identity.UserID)
 			case 3:
-				if hardwareAuthToken == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(hardwareAuthToken)
-				}
+				_data.WriteByteArray(hardwareAuthToken)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorResetLockout, TransactionIBiometricAuthenticatorResetLockout)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorResetLockout)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorResetLockout, _err)
 	}

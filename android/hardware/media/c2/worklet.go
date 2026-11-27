@@ -22,10 +22,12 @@ func (s *Worklet) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.ComponentId)
-	p.WriteByteArray(s.Tunings)
-	if s.Failures == nil {
-		p.WriteInt32(-1)
+	if s.Tunings == nil {
+		p.WriteInt32(0)
 	} else {
+		p.WriteByteArray(s.Tunings)
+	}
+	{
 		p.WriteInt32(int32(len(s.Failures)))
 		for _, _item := range s.Failures {
 			p.WriteInt32(1)

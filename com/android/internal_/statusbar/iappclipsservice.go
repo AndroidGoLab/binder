@@ -70,7 +70,7 @@ func (p *AppClipsServiceProxy) CanLaunchCaptureContentActivityForNote(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppClipsService, MethodIAppClipsServiceCanLaunchCaptureContentActivityForNote, TransactionIAppClipsServiceCanLaunchCaptureContentActivityForNote)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppClipsService, MethodIAppClipsServiceCanLaunchCaptureContentActivityForNote)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppClipsService, MethodIAppClipsServiceCanLaunchCaptureContentActivityForNote, _err)
 	}
@@ -130,7 +130,7 @@ func (p *AppClipsServiceProxy) CanLaunchCaptureContentActivityForNoteInternal(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppClipsService, MethodIAppClipsServiceCanLaunchCaptureContentActivityForNoteInternal, TransactionIAppClipsServiceCanLaunchCaptureContentActivityForNoteInternal)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppClipsService, MethodIAppClipsServiceCanLaunchCaptureContentActivityForNoteInternal)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppClipsService, MethodIAppClipsServiceCanLaunchCaptureContentActivityForNoteInternal, _err)
 	}

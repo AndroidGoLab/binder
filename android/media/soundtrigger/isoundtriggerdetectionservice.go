@@ -111,7 +111,7 @@ func (p *SoundTriggerDetectionServiceProxy) SetClient(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerDetectionService, MethodISoundTriggerDetectionServiceSetClient, TransactionISoundTriggerDetectionServiceSetClient)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerDetectionService, MethodISoundTriggerDetectionServiceSetClient)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerDetectionService, MethodISoundTriggerDetectionServiceSetClient, _err)
 	}
@@ -161,7 +161,7 @@ func (p *SoundTriggerDetectionServiceProxy) RemoveClient(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerDetectionService, MethodISoundTriggerDetectionServiceRemoveClient, TransactionISoundTriggerDetectionServiceRemoveClient)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerDetectionService, MethodISoundTriggerDetectionServiceRemoveClient)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerDetectionService, MethodISoundTriggerDetectionServiceRemoveClient, _err)
 	}
@@ -227,7 +227,7 @@ func (p *SoundTriggerDetectionServiceProxy) OnGenericRecognitionEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerDetectionService, MethodISoundTriggerDetectionServiceOnGenericRecognitionEvent, TransactionISoundTriggerDetectionServiceOnGenericRecognitionEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerDetectionService, MethodISoundTriggerDetectionServiceOnGenericRecognitionEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerDetectionService, MethodISoundTriggerDetectionServiceOnGenericRecognitionEvent, _err)
 	}
@@ -287,7 +287,7 @@ func (p *SoundTriggerDetectionServiceProxy) OnError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerDetectionService, MethodISoundTriggerDetectionServiceOnError, TransactionISoundTriggerDetectionServiceOnError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerDetectionService, MethodISoundTriggerDetectionServiceOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerDetectionService, MethodISoundTriggerDetectionServiceOnError, _err)
 	}
@@ -342,7 +342,7 @@ func (p *SoundTriggerDetectionServiceProxy) OnStopOperation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerDetectionService, MethodISoundTriggerDetectionServiceOnStopOperation, TransactionISoundTriggerDetectionServiceOnStopOperation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerDetectionService, MethodISoundTriggerDetectionServiceOnStopOperation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerDetectionService, MethodISoundTriggerDetectionServiceOnStopOperation, _err)
 	}

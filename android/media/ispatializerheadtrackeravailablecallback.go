@@ -67,7 +67,7 @@ func (p *SpatializerHeadTrackerAvailableCallbackProxy) DispatchSpatializerHeadTr
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISpatializerHeadTrackerAvailableCallback, MethodISpatializerHeadTrackerAvailableCallbackDispatchSpatializerHeadTrackerAvailable, TransactionISpatializerHeadTrackerAvailableCallbackDispatchSpatializerHeadTrackerAvailable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializerHeadTrackerAvailableCallback, MethodISpatializerHeadTrackerAvailableCallbackDispatchSpatializerHeadTrackerAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializerHeadTrackerAvailableCallback, MethodISpatializerHeadTrackerAvailableCallbackDispatchSpatializerHeadTrackerAvailable, _err)
 	}

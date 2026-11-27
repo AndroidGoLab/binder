@@ -74,7 +74,7 @@ func (p *ContentCaptureOptionsCallbackProxy) SetContentCaptureOptions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentCaptureOptionsCallback, MethodIContentCaptureOptionsCallbackSetContentCaptureOptions, TransactionIContentCaptureOptionsCallbackSetContentCaptureOptions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentCaptureOptionsCallback, MethodIContentCaptureOptionsCallbackSetContentCaptureOptions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentCaptureOptionsCallback, MethodIContentCaptureOptionsCallbackSetContentCaptureOptions, _err)
 	}

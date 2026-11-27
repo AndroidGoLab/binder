@@ -75,7 +75,7 @@ func (p *ProxyCallbackProxy) GetProxyPort(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProxyCallback, MethodIProxyCallbackGetProxyPort, TransactionIProxyCallbackGetProxyPort)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProxyCallback, MethodIProxyCallbackGetProxyPort)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProxyCallback, MethodIProxyCallbackGetProxyPort, _err)
 	}

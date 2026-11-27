@@ -93,7 +93,7 @@ func (p *BluetoothLeAudioCallbackProxy) OnCodecConfigChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLeAudioCallback, MethodIBluetoothLeAudioCallbackOnCodecConfigChanged, TransactionIBluetoothLeAudioCallbackOnCodecConfigChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeAudioCallback, MethodIBluetoothLeAudioCallbackOnCodecConfigChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeAudioCallback, MethodIBluetoothLeAudioCallbackOnCodecConfigChanged, _err)
 	}
@@ -148,7 +148,7 @@ func (p *BluetoothLeAudioCallbackProxy) OnGroupNodeAdded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLeAudioCallback, MethodIBluetoothLeAudioCallbackOnGroupNodeAdded, TransactionIBluetoothLeAudioCallbackOnGroupNodeAdded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeAudioCallback, MethodIBluetoothLeAudioCallbackOnGroupNodeAdded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeAudioCallback, MethodIBluetoothLeAudioCallbackOnGroupNodeAdded, _err)
 	}
@@ -203,7 +203,7 @@ func (p *BluetoothLeAudioCallbackProxy) OnGroupNodeRemoved(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLeAudioCallback, MethodIBluetoothLeAudioCallbackOnGroupNodeRemoved, TransactionIBluetoothLeAudioCallbackOnGroupNodeRemoved)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeAudioCallback, MethodIBluetoothLeAudioCallbackOnGroupNodeRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeAudioCallback, MethodIBluetoothLeAudioCallbackOnGroupNodeRemoved, _err)
 	}
@@ -252,7 +252,7 @@ func (p *BluetoothLeAudioCallbackProxy) OnGroupStatusChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLeAudioCallback, MethodIBluetoothLeAudioCallbackOnGroupStatusChanged, TransactionIBluetoothLeAudioCallbackOnGroupStatusChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeAudioCallback, MethodIBluetoothLeAudioCallbackOnGroupStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeAudioCallback, MethodIBluetoothLeAudioCallbackOnGroupStatusChanged, _err)
 	}
@@ -301,7 +301,7 @@ func (p *BluetoothLeAudioCallbackProxy) OnGroupStreamStatusChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLeAudioCallback, MethodIBluetoothLeAudioCallbackOnGroupStreamStatusChanged, TransactionIBluetoothLeAudioCallbackOnGroupStreamStatusChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeAudioCallback, MethodIBluetoothLeAudioCallbackOnGroupStreamStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeAudioCallback, MethodIBluetoothLeAudioCallbackOnGroupStreamStatusChanged, _err)
 	}
@@ -345,7 +345,7 @@ func (p *BluetoothLeAudioCallbackProxy) OnBroadcastToUnicastFallbackGroupChanged
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothLeAudioCallback, MethodIBluetoothLeAudioCallbackOnBroadcastToUnicastFallbackGroupChanged, TransactionIBluetoothLeAudioCallbackOnBroadcastToUnicastFallbackGroupChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeAudioCallback, MethodIBluetoothLeAudioCallbackOnBroadcastToUnicastFallbackGroupChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeAudioCallback, MethodIBluetoothLeAudioCallbackOnBroadcastToUnicastFallbackGroupChanged, _err)
 	}

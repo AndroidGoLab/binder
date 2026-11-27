@@ -60,7 +60,7 @@ func (p *BluetoothChannelSoundingProxy) GetVendorSpecificData(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothChannelSounding)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothChannelSounding, MethodIBluetoothChannelSoundingGetVendorSpecificData, TransactionIBluetoothChannelSoundingGetVendorSpecificData)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothChannelSounding, MethodIBluetoothChannelSoundingGetVendorSpecificData, TransactionIBluetoothChannelSoundingGetVendorSpecificData)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothChannelSounding, MethodIBluetoothChannelSoundingGetVendorSpecificData, _err)
 	}
@@ -122,7 +122,7 @@ func (p *BluetoothChannelSoundingProxy) GetSupportedSessionTypes(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothChannelSounding)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothChannelSounding, MethodIBluetoothChannelSoundingGetSupportedSessionTypes, TransactionIBluetoothChannelSoundingGetSupportedSessionTypes)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothChannelSounding, MethodIBluetoothChannelSoundingGetSupportedSessionTypes, TransactionIBluetoothChannelSoundingGetSupportedSessionTypes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothChannelSounding, MethodIBluetoothChannelSoundingGetSupportedSessionTypes, _err)
 	}
@@ -180,7 +180,7 @@ func (p *BluetoothChannelSoundingProxy) GetMaxSupportedCsSecurityLevel(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothChannelSounding)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothChannelSounding, MethodIBluetoothChannelSoundingGetMaxSupportedCsSecurityLevel, TransactionIBluetoothChannelSoundingGetMaxSupportedCsSecurityLevel)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothChannelSounding, MethodIBluetoothChannelSoundingGetMaxSupportedCsSecurityLevel, TransactionIBluetoothChannelSoundingGetMaxSupportedCsSecurityLevel)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothChannelSounding, MethodIBluetoothChannelSoundingGetMaxSupportedCsSecurityLevel, _err)
 	}
@@ -260,7 +260,7 @@ func (p *BluetoothChannelSoundingProxy) OpenSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothChannelSounding, MethodIBluetoothChannelSoundingOpenSession, TransactionIBluetoothChannelSoundingOpenSession)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothChannelSounding, MethodIBluetoothChannelSoundingOpenSession, TransactionIBluetoothChannelSoundingOpenSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothChannelSounding, MethodIBluetoothChannelSoundingOpenSession, _err)
 	}
@@ -332,9 +332,7 @@ func (s *BluetoothChannelSoundingStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -352,9 +350,7 @@ func (s *BluetoothChannelSoundingStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(int32(_item))

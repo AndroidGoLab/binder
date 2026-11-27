@@ -39,9 +39,7 @@ func (s *PlaybackTrackMetadata) MarshalParcel(
 			return _err
 		}
 	}
-	if s.Tags == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Tags)))
 		for _, _item := range s.Tags {
 			p.WriteString16(_item)

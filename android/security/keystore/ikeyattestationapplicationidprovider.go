@@ -71,7 +71,7 @@ func (p *KeyAttestationApplicationIdProviderProxy) GetKeyAttestationApplicationI
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyAttestationApplicationIdProvider, MethodIKeyAttestationApplicationIdProviderGetKeyAttestationApplicationId, TransactionIKeyAttestationApplicationIdProviderGetKeyAttestationApplicationId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyAttestationApplicationIdProvider, MethodIKeyAttestationApplicationIdProviderGetKeyAttestationApplicationId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyAttestationApplicationIdProvider, MethodIKeyAttestationApplicationIdProviderGetKeyAttestationApplicationId, _err)
 	}

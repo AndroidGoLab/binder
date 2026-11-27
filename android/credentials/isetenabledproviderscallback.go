@@ -54,7 +54,7 @@ func (p *SetEnabledProvidersCallbackProxy) OnResponse(
 	}()
 	_data.WriteInterfaceToken(DescriptorISetEnabledProvidersCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISetEnabledProvidersCallback, MethodISetEnabledProvidersCallbackOnResponse, TransactionISetEnabledProvidersCallbackOnResponse)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISetEnabledProvidersCallback, MethodISetEnabledProvidersCallbackOnResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISetEnabledProvidersCallback, MethodISetEnabledProvidersCallbackOnResponse, _err)
 	}
@@ -103,7 +103,7 @@ func (p *SetEnabledProvidersCallbackProxy) OnError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISetEnabledProvidersCallback, MethodISetEnabledProvidersCallbackOnError, TransactionISetEnabledProvidersCallbackOnError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISetEnabledProvidersCallback, MethodISetEnabledProvidersCallbackOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISetEnabledProvidersCallback, MethodISetEnabledProvidersCallbackOnError, _err)
 	}

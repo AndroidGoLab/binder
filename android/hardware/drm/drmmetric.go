@@ -21,9 +21,7 @@ func (s *DrmMetric) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteString16(s.Name)
-	if s.Attributes == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Attributes)))
 		for _, _item := range s.Attributes {
 			p.WriteInt32(1)
@@ -32,9 +30,7 @@ func (s *DrmMetric) MarshalParcel(
 			}
 		}
 	}
-	if s.Values == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Values)))
 		for _, _item := range s.Values {
 			p.WriteInt32(1)

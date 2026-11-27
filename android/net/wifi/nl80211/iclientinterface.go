@@ -66,7 +66,7 @@ func (p *ClientInterfaceProxy) GetPacketCounters(
 	}()
 	_data.WriteInterfaceToken(DescriptorIClientInterface)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIClientInterface, MethodIClientInterfaceGetPacketCounters, TransactionIClientInterfaceGetPacketCounters)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClientInterface, MethodIClientInterfaceGetPacketCounters)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIClientInterface, MethodIClientInterfaceGetPacketCounters, _err)
 	}
@@ -123,7 +123,7 @@ func (p *ClientInterfaceProxy) SignalPoll(
 	}()
 	_data.WriteInterfaceToken(DescriptorIClientInterface)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIClientInterface, MethodIClientInterfaceSignalPoll, TransactionIClientInterfaceSignalPoll)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClientInterface, MethodIClientInterfaceSignalPoll)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIClientInterface, MethodIClientInterfaceSignalPoll, _err)
 	}
@@ -180,7 +180,7 @@ func (p *ClientInterfaceProxy) GetMacAddress(
 	}()
 	_data.WriteInterfaceToken(DescriptorIClientInterface)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIClientInterface, MethodIClientInterfaceGetMacAddress, TransactionIClientInterfaceGetMacAddress)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClientInterface, MethodIClientInterfaceGetMacAddress)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIClientInterface, MethodIClientInterfaceGetMacAddress, _err)
 	}
@@ -224,7 +224,7 @@ func (p *ClientInterfaceProxy) GetInterfaceName(
 	}()
 	_data.WriteInterfaceToken(DescriptorIClientInterface)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIClientInterface, MethodIClientInterfaceGetInterfaceName, TransactionIClientInterfaceGetInterfaceName)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClientInterface, MethodIClientInterfaceGetInterfaceName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIClientInterface, MethodIClientInterfaceGetInterfaceName, _err)
 	}
@@ -272,7 +272,7 @@ func (p *ClientInterfaceProxy) GetWifiScannerImpl(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIClientInterface)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIClientInterface, MethodIClientInterfaceGetWifiScannerImpl, TransactionIClientInterfaceGetWifiScannerImpl)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClientInterface, MethodIClientInterfaceGetWifiScannerImpl)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIClientInterface, MethodIClientInterfaceGetWifiScannerImpl, _err)
 	}
@@ -337,11 +337,7 @@ func (p *ClientInterfaceProxy) SendMgmtFrame(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if frame == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(frame)
-		}
+		_data.WriteByteArray(frame)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -351,11 +347,7 @@ func (p *ClientInterfaceProxy) SendMgmtFrame(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if frame == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(frame)
-				}
+				_data.WriteByteArray(frame)
 			case 1:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 					return _err
@@ -366,7 +358,7 @@ func (p *ClientInterfaceProxy) SendMgmtFrame(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIClientInterface, MethodIClientInterfaceSendMgmtFrame, TransactionIClientInterfaceSendMgmtFrame)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClientInterface, MethodIClientInterfaceSendMgmtFrame)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIClientInterface, MethodIClientInterfaceSendMgmtFrame, _err)
 	}

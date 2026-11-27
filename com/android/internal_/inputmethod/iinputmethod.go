@@ -137,7 +137,7 @@ func (p *InputMethodProxy) InitializeInternal(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethod, MethodIInputMethodInitializeInternal, TransactionIInputMethodInitializeInternal)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethod, MethodIInputMethodInitializeInternal)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethod, MethodIInputMethodInitializeInternal, _err)
 	}
@@ -200,7 +200,7 @@ func (p *InputMethodProxy) OnCreateInlineSuggestionsRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethod, MethodIInputMethodOnCreateInlineSuggestionsRequest, TransactionIInputMethodOnCreateInlineSuggestionsRequest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethod, MethodIInputMethodOnCreateInlineSuggestionsRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethod, MethodIInputMethodOnCreateInlineSuggestionsRequest, _err)
 	}
@@ -254,7 +254,7 @@ func (p *InputMethodProxy) BindInput(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethod, MethodIInputMethodBindInput, TransactionIInputMethodBindInput)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethod, MethodIInputMethodBindInput)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethod, MethodIInputMethodBindInput, _err)
 	}
@@ -282,7 +282,7 @@ func (p *InputMethodProxy) UnbindInput(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputMethod)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethod, MethodIInputMethodUnbindInput, TransactionIInputMethodUnbindInput)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethod, MethodIInputMethodUnbindInput)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethod, MethodIInputMethodUnbindInput, _err)
 	}
@@ -336,7 +336,7 @@ func (p *InputMethodProxy) StartInput(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethod, MethodIInputMethodStartInput, TransactionIInputMethodStartInput)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethod, MethodIInputMethodStartInput)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethod, MethodIInputMethodStartInput, _err)
 	}
@@ -380,7 +380,7 @@ func (p *InputMethodProxy) OnNavButtonFlagsChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethod, MethodIInputMethodOnNavButtonFlagsChanged, TransactionIInputMethodOnNavButtonFlagsChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethod, MethodIInputMethodOnNavButtonFlagsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethod, MethodIInputMethodOnNavButtonFlagsChanged, _err)
 	}
@@ -443,7 +443,7 @@ func (p *InputMethodProxy) CreateSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethod, MethodIInputMethodCreateSession, TransactionIInputMethodCreateSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethod, MethodIInputMethodCreateSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethod, MethodIInputMethodCreateSession, _err)
 	}
@@ -500,7 +500,7 @@ func (p *InputMethodProxy) SetSessionEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethod, MethodIInputMethodSetSessionEnabled, TransactionIInputMethodSetSessionEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethod, MethodIInputMethodSetSessionEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethod, MethodIInputMethodSetSessionEnabled, _err)
 	}
@@ -579,7 +579,7 @@ func (p *InputMethodProxy) ShowSoftInput(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethod, MethodIInputMethodShowSoftInput, TransactionIInputMethodShowSoftInput)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethod, MethodIInputMethodShowSoftInput)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethod, MethodIInputMethodShowSoftInput, _err)
 	}
@@ -658,7 +658,7 @@ func (p *InputMethodProxy) HideSoftInput(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethod, MethodIInputMethodHideSoftInput, TransactionIInputMethodHideSoftInput)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethod, MethodIInputMethodHideSoftInput)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethod, MethodIInputMethodHideSoftInput, _err)
 	}
@@ -702,7 +702,7 @@ func (p *InputMethodProxy) UpdateEditorToolType(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethod, MethodIInputMethodUpdateEditorToolType, TransactionIInputMethodUpdateEditorToolType)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethod, MethodIInputMethodUpdateEditorToolType)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethod, MethodIInputMethodUpdateEditorToolType, _err)
 	}
@@ -756,7 +756,7 @@ func (p *InputMethodProxy) ChangeInputMethodSubtype(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethod, MethodIInputMethodChangeInputMethodSubtype, TransactionIInputMethodChangeInputMethodSubtype)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethod, MethodIInputMethodChangeInputMethodSubtype)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethod, MethodIInputMethodChangeInputMethodSubtype, _err)
 	}
@@ -829,7 +829,7 @@ func (p *InputMethodProxy) CanStartStylusHandwriting(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethod, MethodIInputMethodCanStartStylusHandwriting, TransactionIInputMethodCanStartStylusHandwriting)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethod, MethodIInputMethodCanStartStylusHandwriting)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethod, MethodIInputMethodCanStartStylusHandwriting, _err)
 	}
@@ -871,7 +871,9 @@ func (p *InputMethodProxy) StartStylusHandwriting(
 		if _err := channel.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		{
+		if events == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(events)))
 			for _, _item := range events {
 				_data.WriteInt32(1)
@@ -892,7 +894,9 @@ func (p *InputMethodProxy) StartStylusHandwriting(
 					return _err
 				}
 			case 2:
-				{
+				if events == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(events)))
 					for _, _item := range events {
 						_data.WriteInt32(1)
@@ -905,7 +909,7 @@ func (p *InputMethodProxy) StartStylusHandwriting(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethod, MethodIInputMethodStartStylusHandwriting, TransactionIInputMethodStartStylusHandwriting)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethod, MethodIInputMethodStartStylusHandwriting)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethod, MethodIInputMethodStartStylusHandwriting, _err)
 	}
@@ -933,7 +937,7 @@ func (p *InputMethodProxy) CommitHandwritingDelegationTextIfAvailable(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputMethod)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethod, MethodIInputMethodCommitHandwritingDelegationTextIfAvailable, TransactionIInputMethodCommitHandwritingDelegationTextIfAvailable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethod, MethodIInputMethodCommitHandwritingDelegationTextIfAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethod, MethodIInputMethodCommitHandwritingDelegationTextIfAvailable, _err)
 	}
@@ -961,7 +965,7 @@ func (p *InputMethodProxy) DiscardHandwritingDelegationText(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputMethod)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethod, MethodIInputMethodDiscardHandwritingDelegationText, TransactionIInputMethodDiscardHandwritingDelegationText)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethod, MethodIInputMethodDiscardHandwritingDelegationText)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethod, MethodIInputMethodDiscardHandwritingDelegationText, _err)
 	}
@@ -989,7 +993,7 @@ func (p *InputMethodProxy) InitInkWindow(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputMethod)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethod, MethodIInputMethodInitInkWindow, TransactionIInputMethodInitInkWindow)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethod, MethodIInputMethodInitInkWindow)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethod, MethodIInputMethodInitInkWindow, _err)
 	}
@@ -1017,7 +1021,7 @@ func (p *InputMethodProxy) FinishStylusHandwriting(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputMethod)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethod, MethodIInputMethodFinishStylusHandwriting, TransactionIInputMethodFinishStylusHandwriting)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethod, MethodIInputMethodFinishStylusHandwriting)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethod, MethodIInputMethodFinishStylusHandwriting, _err)
 	}
@@ -1045,7 +1049,7 @@ func (p *InputMethodProxy) RemoveStylusHandwritingWindow(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputMethod)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethod, MethodIInputMethodRemoveStylusHandwritingWindow, TransactionIInputMethodRemoveStylusHandwritingWindow)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethod, MethodIInputMethodRemoveStylusHandwritingWindow)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethod, MethodIInputMethodRemoveStylusHandwritingWindow, _err)
 	}
@@ -1089,7 +1093,7 @@ func (p *InputMethodProxy) SetStylusWindowIdleTimeoutForTest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputMethod, MethodIInputMethodSetStylusWindowIdleTimeoutForTest, TransactionIInputMethodSetStylusWindowIdleTimeoutForTest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMethod, MethodIInputMethodSetStylusWindowIdleTimeoutForTest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMethod, MethodIInputMethodSetStylusWindowIdleTimeoutForTest, _err)
 	}

@@ -30,9 +30,7 @@ func (s *Histogram) MarshalParcel(
 	}
 	p.WriteInt32(s.Size)
 	p.WriteInt32(s.Capacity)
-	if s.Bins == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Bins)))
 		for _, _item := range s.Bins {
 			p.WriteInt64(_item)

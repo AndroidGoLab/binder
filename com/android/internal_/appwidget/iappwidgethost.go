@@ -92,7 +92,7 @@ func (p *AppWidgetHostProxy) UpdateAppWidget(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetHost, MethodIAppWidgetHostUpdateAppWidget, TransactionIAppWidgetHostUpdateAppWidget)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetHost, MethodIAppWidgetHostUpdateAppWidget)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetHost, MethodIAppWidgetHostUpdateAppWidget, _err)
 	}
@@ -147,7 +147,7 @@ func (p *AppWidgetHostProxy) ProviderChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetHost, MethodIAppWidgetHostProviderChanged, TransactionIAppWidgetHostProviderChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetHost, MethodIAppWidgetHostProviderChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetHost, MethodIAppWidgetHostProviderChanged, _err)
 	}
@@ -175,7 +175,7 @@ func (p *AppWidgetHostProxy) ProvidersChanged(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAppWidgetHost)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetHost, MethodIAppWidgetHostProvidersChanged, TransactionIAppWidgetHostProvidersChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetHost, MethodIAppWidgetHostProvidersChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetHost, MethodIAppWidgetHostProvidersChanged, _err)
 	}
@@ -224,7 +224,7 @@ func (p *AppWidgetHostProxy) ViewDataChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetHost, MethodIAppWidgetHostViewDataChanged, TransactionIAppWidgetHostViewDataChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetHost, MethodIAppWidgetHostViewDataChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetHost, MethodIAppWidgetHostViewDataChanged, _err)
 	}
@@ -268,7 +268,7 @@ func (p *AppWidgetHostProxy) AppWidgetRemoved(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppWidgetHost, MethodIAppWidgetHostAppWidgetRemoved, TransactionIAppWidgetHostAppWidgetRemoved)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetHost, MethodIAppWidgetHostAppWidgetRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetHost, MethodIAppWidgetHostAppWidgetRemoved, _err)
 	}

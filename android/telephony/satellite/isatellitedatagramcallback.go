@@ -97,7 +97,7 @@ func (p *SatelliteDatagramCallbackProxy) OnSatelliteDatagramReceived(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatelliteDatagramCallback, MethodISatelliteDatagramCallbackOnSatelliteDatagramReceived, TransactionISatelliteDatagramCallbackOnSatelliteDatagramReceived)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatelliteDatagramCallback, MethodISatelliteDatagramCallbackOnSatelliteDatagramReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatelliteDatagramCallback, MethodISatelliteDatagramCallbackOnSatelliteDatagramReceived, _err)
 	}

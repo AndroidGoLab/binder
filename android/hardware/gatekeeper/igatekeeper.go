@@ -68,7 +68,7 @@ func (p *GatekeeperProxy) DeleteAllUsers(
 	}()
 	_data.WriteInterfaceToken(DescriptorIGatekeeper)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGatekeeper, MethodIGatekeeperDeleteAllUsers, TransactionIGatekeeperDeleteAllUsers)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGatekeeper, MethodIGatekeeperDeleteAllUsers, TransactionIGatekeeperDeleteAllUsers)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGatekeeper, MethodIGatekeeperDeleteAllUsers, _err)
 	}
@@ -123,7 +123,7 @@ func (p *GatekeeperProxy) DeleteUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGatekeeper, MethodIGatekeeperDeleteUser, TransactionIGatekeeperDeleteUser)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGatekeeper, MethodIGatekeeperDeleteUser, TransactionIGatekeeperDeleteUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGatekeeper, MethodIGatekeeperDeleteUser, _err)
 	}
@@ -217,7 +217,7 @@ func (p *GatekeeperProxy) Enroll(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGatekeeper, MethodIGatekeeperEnroll, TransactionIGatekeeperEnroll)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGatekeeper, MethodIGatekeeperEnroll, TransactionIGatekeeperEnroll)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGatekeeper, MethodIGatekeeperEnroll, _err)
 	}
@@ -313,7 +313,7 @@ func (p *GatekeeperProxy) Verify(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGatekeeper, MethodIGatekeeperVerify, TransactionIGatekeeperVerify)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGatekeeper, MethodIGatekeeperVerify, TransactionIGatekeeperVerify)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGatekeeper, MethodIGatekeeperVerify, _err)
 	}

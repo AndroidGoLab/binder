@@ -72,7 +72,7 @@ func (p *ObserverProxy) OnMessage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIObserver, MethodIObserverOnMessage, TransactionIObserverOnMessage)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIObserver, MethodIObserverOnMessage, TransactionIObserverOnMessage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIObserver, MethodIObserverOnMessage, _err)
 	}

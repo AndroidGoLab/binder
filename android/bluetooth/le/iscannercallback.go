@@ -84,7 +84,7 @@ func (p *ScannerCallbackProxy) OnScannerRegistered(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIScannerCallback, MethodIScannerCallbackOnScannerRegistered, TransactionIScannerCallbackOnScannerRegistered)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIScannerCallback, MethodIScannerCallbackOnScannerRegistered)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIScannerCallback, MethodIScannerCallbackOnScannerRegistered, _err)
 	}
@@ -134,7 +134,7 @@ func (p *ScannerCallbackProxy) OnScanResult(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIScannerCallback, MethodIScannerCallbackOnScanResult, TransactionIScannerCallbackOnScanResult)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIScannerCallback, MethodIScannerCallbackOnScanResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIScannerCallback, MethodIScannerCallbackOnScanResult, _err)
 	}
@@ -167,7 +167,9 @@ func (p *ScannerCallbackProxy) OnBatchScanResults(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if batchResults == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(batchResults)))
 			for _, _item := range batchResults {
 				_data.WriteInt32(1)
@@ -181,7 +183,9 @@ func (p *ScannerCallbackProxy) OnBatchScanResults(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if batchResults == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(batchResults)))
 					for _, _item := range batchResults {
 						_data.WriteInt32(1)
@@ -194,7 +198,7 @@ func (p *ScannerCallbackProxy) OnBatchScanResults(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIScannerCallback, MethodIScannerCallbackOnBatchScanResults, TransactionIScannerCallbackOnBatchScanResults)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIScannerCallback, MethodIScannerCallbackOnBatchScanResults)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIScannerCallback, MethodIScannerCallbackOnBatchScanResults, _err)
 	}
@@ -249,7 +253,7 @@ func (p *ScannerCallbackProxy) OnFoundOrLost(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIScannerCallback, MethodIScannerCallbackOnFoundOrLost, TransactionIScannerCallbackOnFoundOrLost)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIScannerCallback, MethodIScannerCallbackOnFoundOrLost)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIScannerCallback, MethodIScannerCallbackOnFoundOrLost, _err)
 	}
@@ -293,7 +297,7 @@ func (p *ScannerCallbackProxy) OnScanManagerErrorCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIScannerCallback, MethodIScannerCallbackOnScanManagerErrorCallback, TransactionIScannerCallbackOnScanManagerErrorCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIScannerCallback, MethodIScannerCallbackOnScanManagerErrorCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIScannerCallback, MethodIScannerCallbackOnScanManagerErrorCallback, _err)
 	}

@@ -25,7 +25,11 @@ func (s *TimeStampToken) MarshalParcel(
 	if _err := s.Timestamp.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	p.WriteByteArray(s.Mac)
+	if s.Mac == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Mac)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

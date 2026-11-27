@@ -83,7 +83,7 @@ func (p *ContextHubCallbackProxy) OnMessageReceipt(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContextHubCallback, MethodIContextHubCallbackOnMessageReceipt, TransactionIContextHubCallbackOnMessageReceipt)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContextHubCallback, MethodIContextHubCallbackOnMessageReceipt)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHubCallback, MethodIContextHubCallbackOnMessageReceipt, _err)
 	}

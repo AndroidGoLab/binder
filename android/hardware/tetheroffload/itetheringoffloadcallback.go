@@ -70,7 +70,7 @@ func (p *TetheringOffloadCallbackProxy) OnEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITetheringOffloadCallback, MethodITetheringOffloadCallbackOnEvent, TransactionITetheringOffloadCallbackOnEvent)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITetheringOffloadCallback, MethodITetheringOffloadCallbackOnEvent, TransactionITetheringOffloadCallbackOnEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITetheringOffloadCallback, MethodITetheringOffloadCallbackOnEvent, _err)
 	}
@@ -120,7 +120,7 @@ func (p *TetheringOffloadCallbackProxy) UpdateTimeout(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITetheringOffloadCallback, MethodITetheringOffloadCallbackUpdateTimeout, TransactionITetheringOffloadCallbackUpdateTimeout)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITetheringOffloadCallback, MethodITetheringOffloadCallbackUpdateTimeout, TransactionITetheringOffloadCallbackUpdateTimeout)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITetheringOffloadCallback, MethodITetheringOffloadCallbackUpdateTimeout, _err)
 	}

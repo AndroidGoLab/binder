@@ -31,9 +31,7 @@ func (s *StaLinkLayerRadioStats) MarshalParcel(
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.OnTimeInMs)
 	p.WriteInt32(s.TxTimeInMs)
-	if s.TxTimeInMsPerLevel == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.TxTimeInMsPerLevel)))
 		for _, _item := range s.TxTimeInMsPerLevel {
 			p.WriteInt32(_item)
@@ -46,9 +44,7 @@ func (s *StaLinkLayerRadioStats) MarshalParcel(
 	p.WriteInt32(s.OnTimeInMsForRoamScan)
 	p.WriteInt32(s.OnTimeInMsForPnoScan)
 	p.WriteInt32(s.OnTimeInMsForHs20Scan)
-	if s.ChannelStats == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.ChannelStats)))
 		for _, _item := range s.ChannelStats {
 			p.WriteInt32(1)

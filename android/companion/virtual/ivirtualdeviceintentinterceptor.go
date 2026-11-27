@@ -78,7 +78,7 @@ func (p *VirtualDeviceIntentInterceptorProxy) OnIntentIntercepted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDeviceIntentInterceptor, MethodIVirtualDeviceIntentInterceptorOnIntentIntercepted, TransactionIVirtualDeviceIntentInterceptorOnIntentIntercepted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDeviceIntentInterceptor, MethodIVirtualDeviceIntentInterceptorOnIntentIntercepted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDeviceIntentInterceptor, MethodIVirtualDeviceIntentInterceptorOnIntentIntercepted, _err)
 	}

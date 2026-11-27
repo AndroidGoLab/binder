@@ -762,9 +762,7 @@ func (u *FrontendStatus) MarshalParcel(
 	case FrontendStatusTagIsLnaOn:
 		p.WriteBool(u.IsLnaOn)
 	case FrontendStatusTagIsLayerError:
-		if u.IsLayerError == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.IsLayerError)))
 			for _, _item := range u.IsLayerError {
 				p.WriteBool(_item)
@@ -779,9 +777,7 @@ func (u *FrontendStatus) MarshalParcel(
 	case FrontendStatusTagIsRfLocked:
 		p.WriteBool(u.IsRfLocked)
 	case FrontendStatusTagPlpInfo:
-		if u.PlpInfo == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.PlpInfo)))
 			for _, _item := range u.PlpInfo {
 				p.WriteInt32(1)
@@ -791,9 +787,7 @@ func (u *FrontendStatus) MarshalParcel(
 			}
 		}
 	case FrontendStatusTagModulations:
-		if u.Modulations == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.Modulations)))
 			for _, _item := range u.Modulations {
 				p.WriteInt32(1)
@@ -803,18 +797,14 @@ func (u *FrontendStatus) MarshalParcel(
 			}
 		}
 	case FrontendStatusTagBers:
-		if u.Bers == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.Bers)))
 			for _, _item := range u.Bers {
 				p.WriteInt32(_item)
 			}
 		}
 	case FrontendStatusTagCodeRates:
-		if u.CodeRates == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.CodeRates)))
 			for _, _item := range u.CodeRates {
 				p.WriteInt64(int64(_item))
@@ -840,9 +830,7 @@ func (u *FrontendStatus) MarshalParcel(
 	case FrontendStatusTagSystemId:
 		p.WriteInt32(u.SystemId)
 	case FrontendStatusTagInterleaving:
-		if u.Interleaving == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.Interleaving)))
 			for _, _item := range u.Interleaving {
 				p.WriteInt32(1)
@@ -852,18 +840,14 @@ func (u *FrontendStatus) MarshalParcel(
 			}
 		}
 	case FrontendStatusTagIsdbtSegment:
-		if u.IsdbtSegment == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.IsdbtSegment)))
 			for _, _item := range u.IsdbtSegment {
 				p.WriteInt32(_item)
 			}
 		}
 	case FrontendStatusTagTsDataRate:
-		if u.TsDataRate == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.TsDataRate)))
 			for _, _item := range u.TsDataRate {
 				p.WriteInt32(_item)
@@ -885,27 +869,21 @@ func (u *FrontendStatus) MarshalParcel(
 	case FrontendStatusTagPartialReceptionFlag:
 		p.WriteInt32(int32(u.PartialReceptionFlag))
 	case FrontendStatusTagStreamIdList:
-		if u.StreamIdList == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.StreamIdList)))
 			for _, _item := range u.StreamIdList {
 				p.WriteInt32(_item)
 			}
 		}
 	case FrontendStatusTagDvbtCellIds:
-		if u.DvbtCellIds == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.DvbtCellIds)))
 			for _, _item := range u.DvbtCellIds {
 				p.WriteInt32(_item)
 			}
 		}
 	case FrontendStatusTagAllPlpInfo:
-		if u.AllPlpInfo == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.AllPlpInfo)))
 			for _, _item := range u.AllPlpInfo {
 				p.WriteInt32(1)

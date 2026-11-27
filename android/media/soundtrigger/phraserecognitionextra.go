@@ -24,9 +24,7 @@ func (s *PhraseRecognitionExtra) MarshalParcel(
 	p.WriteInt32(s.Id)
 	p.WriteInt32(s.RecognitionModes)
 	p.WriteInt32(s.ConfidenceLevel)
-	if s.Levels == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Levels)))
 		for _, _item := range s.Levels {
 			p.WriteInt32(1)

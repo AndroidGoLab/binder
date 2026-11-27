@@ -62,7 +62,7 @@ func (p *ComposerProxy) CreateClient(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIComposer)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposer, MethodIComposerCreateClient, TransactionIComposerCreateClient)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposer, MethodIComposerCreateClient, TransactionIComposerCreateClient)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComposer, MethodIComposerCreateClient, _err)
 	}
@@ -114,7 +114,7 @@ func (p *ComposerProxy) GetCapabilities(
 	}()
 	_data.WriteInterfaceToken(DescriptorIComposer)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComposer, MethodIComposerGetCapabilities, TransactionIComposerGetCapabilities)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposer, MethodIComposerGetCapabilities, TransactionIComposerGetCapabilities)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComposer, MethodIComposerGetCapabilities, _err)
 	}
@@ -215,9 +215,7 @@ func (s *ComposerStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(int32(_item))

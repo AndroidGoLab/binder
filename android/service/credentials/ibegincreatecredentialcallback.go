@@ -80,7 +80,7 @@ func (p *BeginCreateCredentialCallbackProxy) OnSuccess(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBeginCreateCredentialCallback, MethodIBeginCreateCredentialCallbackOnSuccess, TransactionIBeginCreateCredentialCallbackOnSuccess)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBeginCreateCredentialCallback, MethodIBeginCreateCredentialCallbackOnSuccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBeginCreateCredentialCallback, MethodIBeginCreateCredentialCallbackOnSuccess, _err)
 	}
@@ -133,7 +133,7 @@ func (p *BeginCreateCredentialCallbackProxy) OnFailure(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBeginCreateCredentialCallback, MethodIBeginCreateCredentialCallbackOnFailure, TransactionIBeginCreateCredentialCallbackOnFailure)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBeginCreateCredentialCallback, MethodIBeginCreateCredentialCallbackOnFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBeginCreateCredentialCallback, MethodIBeginCreateCredentialCallbackOnFailure, _err)
 	}
@@ -185,7 +185,7 @@ func (p *BeginCreateCredentialCallbackProxy) OnCancellable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBeginCreateCredentialCallback, MethodIBeginCreateCredentialCallbackOnCancellable, TransactionIBeginCreateCredentialCallbackOnCancellable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBeginCreateCredentialCallback, MethodIBeginCreateCredentialCallbackOnCancellable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBeginCreateCredentialCallback, MethodIBeginCreateCredentialCallbackOnCancellable, _err)
 	}

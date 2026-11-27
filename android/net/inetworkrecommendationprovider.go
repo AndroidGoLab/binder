@@ -56,7 +56,9 @@ func (p *NetworkRecommendationProviderProxy) RequestScores(
 		"[Landroid/net/NetworkKey;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if networks == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(networks)))
 			for _, _item := range networks {
 				_data.WriteInt32(1)
@@ -70,7 +72,9 @@ func (p *NetworkRecommendationProviderProxy) RequestScores(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if networks == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(networks)))
 					for _, _item := range networks {
 						_data.WriteInt32(1)
@@ -83,7 +87,7 @@ func (p *NetworkRecommendationProviderProxy) RequestScores(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkRecommendationProvider, MethodINetworkRecommendationProviderRequestScores, TransactionINetworkRecommendationProviderRequestScores)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkRecommendationProvider, MethodINetworkRecommendationProviderRequestScores)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkRecommendationProvider, MethodINetworkRecommendationProviderRequestScores, _err)
 	}

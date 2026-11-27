@@ -25,17 +25,13 @@ func (s *PhonebookRecordInfo) MarshalParcel(
 	p.WriteInt32(s.RecordId)
 	p.WriteString16(s.Name)
 	p.WriteString16(s.Number)
-	if s.Emails == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Emails)))
 		for _, _item := range s.Emails {
 			p.WriteString16(_item)
 		}
 	}
-	if s.AdditionalNumbers == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.AdditionalNumbers)))
 		for _, _item := range s.AdditionalNumbers {
 			p.WriteString16(_item)

@@ -56,7 +56,9 @@ func (p *SpatializerHeadToSoundStagePoseCallbackProxy) DispatchPoseChanged(
 		"[F",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if pose == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(pose)))
 			for _, _item := range pose {
 				_data.WriteFloat32(_item)
@@ -67,7 +69,9 @@ func (p *SpatializerHeadToSoundStagePoseCallbackProxy) DispatchPoseChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if pose == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(pose)))
 					for _, _item := range pose {
 						_data.WriteFloat32(_item)
@@ -77,7 +81,7 @@ func (p *SpatializerHeadToSoundStagePoseCallbackProxy) DispatchPoseChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISpatializerHeadToSoundStagePoseCallback, MethodISpatializerHeadToSoundStagePoseCallbackDispatchPoseChanged, TransactionISpatializerHeadToSoundStagePoseCallbackDispatchPoseChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializerHeadToSoundStagePoseCallback, MethodISpatializerHeadToSoundStagePoseCallbackDispatchPoseChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializerHeadToSoundStagePoseCallback, MethodISpatializerHeadToSoundStagePoseCallbackDispatchPoseChanged, _err)
 	}

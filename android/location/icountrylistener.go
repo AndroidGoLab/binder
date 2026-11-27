@@ -73,7 +73,7 @@ func (p *CountryListenerProxy) OnCountryDetected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICountryListener, MethodICountryListenerOnCountryDetected, TransactionICountryListenerOnCountryDetected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICountryListener, MethodICountryListenerOnCountryDetected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICountryListener, MethodICountryListenerOnCountryDetected, _err)
 	}

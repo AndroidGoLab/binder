@@ -67,7 +67,7 @@ func (p *FpsListenerProxy) OnFpsReported(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFpsListener, MethodIFpsListenerOnFpsReported, TransactionIFpsListenerOnFpsReported)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFpsListener, MethodIFpsListenerOnFpsReported)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFpsListener, MethodIFpsListenerOnFpsReported, _err)
 	}

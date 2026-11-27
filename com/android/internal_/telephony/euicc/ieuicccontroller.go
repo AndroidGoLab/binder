@@ -163,7 +163,7 @@ func (p *EuiccControllerProxy) ContinueOperation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccController, MethodIEuiccControllerContinueOperation, TransactionIEuiccControllerContinueOperation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccController, MethodIEuiccControllerContinueOperation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccController, MethodIEuiccControllerContinueOperation, _err)
 	}
@@ -238,7 +238,7 @@ func (p *EuiccControllerProxy) GetDownloadableSubscriptionMetadata(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccController, MethodIEuiccControllerGetDownloadableSubscriptionMetadata, TransactionIEuiccControllerGetDownloadableSubscriptionMetadata)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccController, MethodIEuiccControllerGetDownloadableSubscriptionMetadata)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccController, MethodIEuiccControllerGetDownloadableSubscriptionMetadata, _err)
 	}
@@ -302,7 +302,7 @@ func (p *EuiccControllerProxy) GetDefaultDownloadableSubscriptionList(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccController, MethodIEuiccControllerGetDefaultDownloadableSubscriptionList, TransactionIEuiccControllerGetDefaultDownloadableSubscriptionList)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccController, MethodIEuiccControllerGetDefaultDownloadableSubscriptionList)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccController, MethodIEuiccControllerGetDefaultDownloadableSubscriptionList, _err)
 	}
@@ -351,7 +351,7 @@ func (p *EuiccControllerProxy) GetEid(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccController, MethodIEuiccControllerGetEid, TransactionIEuiccControllerGetEid)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccController, MethodIEuiccControllerGetEid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccController, MethodIEuiccControllerGetEid, _err)
 	}
@@ -411,7 +411,7 @@ func (p *EuiccControllerProxy) GetOtaStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccController, MethodIEuiccControllerGetOtaStatus, TransactionIEuiccControllerGetOtaStatus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccController, MethodIEuiccControllerGetOtaStatus)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccController, MethodIEuiccControllerGetOtaStatus, _err)
 	}
@@ -518,7 +518,7 @@ func (p *EuiccControllerProxy) DownloadSubscription(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccController, MethodIEuiccControllerDownloadSubscription, TransactionIEuiccControllerDownloadSubscription)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccController, MethodIEuiccControllerDownloadSubscription)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccController, MethodIEuiccControllerDownloadSubscription, _err)
 	}
@@ -562,7 +562,7 @@ func (p *EuiccControllerProxy) GetEuiccInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccController, MethodIEuiccControllerGetEuiccInfo, TransactionIEuiccControllerGetEuiccInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccController, MethodIEuiccControllerGetEuiccInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccController, MethodIEuiccControllerGetEuiccInfo, _err)
 	}
@@ -652,7 +652,7 @@ func (p *EuiccControllerProxy) DeleteSubscription(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccController, MethodIEuiccControllerDeleteSubscription, TransactionIEuiccControllerDeleteSubscription)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccController, MethodIEuiccControllerDeleteSubscription)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccController, MethodIEuiccControllerDeleteSubscription, _err)
 	}
@@ -721,7 +721,7 @@ func (p *EuiccControllerProxy) SwitchToSubscription(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccController, MethodIEuiccControllerSwitchToSubscription, TransactionIEuiccControllerSwitchToSubscription)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccController, MethodIEuiccControllerSwitchToSubscription)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccController, MethodIEuiccControllerSwitchToSubscription, _err)
 	}
@@ -795,7 +795,7 @@ func (p *EuiccControllerProxy) SwitchToSubscriptionWithPort(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccController, MethodIEuiccControllerSwitchToSubscriptionWithPort, TransactionIEuiccControllerSwitchToSubscriptionWithPort)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccController, MethodIEuiccControllerSwitchToSubscriptionWithPort)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccController, MethodIEuiccControllerSwitchToSubscriptionWithPort, _err)
 	}
@@ -869,7 +869,7 @@ func (p *EuiccControllerProxy) UpdateSubscriptionNickname(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccController, MethodIEuiccControllerUpdateSubscriptionNickname, TransactionIEuiccControllerUpdateSubscriptionNickname)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccController, MethodIEuiccControllerUpdateSubscriptionNickname)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccController, MethodIEuiccControllerUpdateSubscriptionNickname, _err)
 	}
@@ -928,7 +928,7 @@ func (p *EuiccControllerProxy) EraseSubscriptions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccController, MethodIEuiccControllerEraseSubscriptions, TransactionIEuiccControllerEraseSubscriptions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccController, MethodIEuiccControllerEraseSubscriptions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccController, MethodIEuiccControllerEraseSubscriptions, _err)
 	}
@@ -992,7 +992,7 @@ func (p *EuiccControllerProxy) EraseSubscriptionsWithOptions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccController, MethodIEuiccControllerEraseSubscriptionsWithOptions, TransactionIEuiccControllerEraseSubscriptionsWithOptions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccController, MethodIEuiccControllerEraseSubscriptionsWithOptions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccController, MethodIEuiccControllerEraseSubscriptionsWithOptions, _err)
 	}
@@ -1051,7 +1051,7 @@ func (p *EuiccControllerProxy) RetainSubscriptionsForFactoryReset(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccController, MethodIEuiccControllerRetainSubscriptionsForFactoryReset, TransactionIEuiccControllerRetainSubscriptionsForFactoryReset)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccController, MethodIEuiccControllerRetainSubscriptionsForFactoryReset)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccController, MethodIEuiccControllerRetainSubscriptionsForFactoryReset, _err)
 	}
@@ -1087,7 +1087,9 @@ func (p *EuiccControllerProxy) SetSupportedCountries(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(isSupported)
-		{
+		if countriesList == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(countriesList)))
 			for _, _item := range countriesList {
 				_data.WriteString16(_item)
@@ -1100,7 +1102,9 @@ func (p *EuiccControllerProxy) SetSupportedCountries(
 			case 0:
 				_data.WriteBool(isSupported)
 			case 1:
-				{
+				if countriesList == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(countriesList)))
 					for _, _item := range countriesList {
 						_data.WriteString16(_item)
@@ -1110,7 +1114,7 @@ func (p *EuiccControllerProxy) SetSupportedCountries(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccController, MethodIEuiccControllerSetSupportedCountries, TransactionIEuiccControllerSetSupportedCountries)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccController, MethodIEuiccControllerSetSupportedCountries)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccController, MethodIEuiccControllerSetSupportedCountries, _err)
 	}
@@ -1165,7 +1169,7 @@ func (p *EuiccControllerProxy) GetSupportedCountries(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccController, MethodIEuiccControllerGetSupportedCountries, TransactionIEuiccControllerGetSupportedCountries)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccController, MethodIEuiccControllerGetSupportedCountries)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccController, MethodIEuiccControllerGetSupportedCountries, _err)
 	}
@@ -1238,7 +1242,7 @@ func (p *EuiccControllerProxy) IsSupportedCountry(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccController, MethodIEuiccControllerIsSupportedCountry, TransactionIEuiccControllerIsSupportedCountry)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccController, MethodIEuiccControllerIsSupportedCountry)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccController, MethodIEuiccControllerIsSupportedCountry, _err)
 	}
@@ -1308,7 +1312,7 @@ func (p *EuiccControllerProxy) IsSimPortAvailable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccController, MethodIEuiccControllerIsSimPortAvailable, TransactionIEuiccControllerIsSimPortAvailable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccController, MethodIEuiccControllerIsSimPortAvailable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccController, MethodIEuiccControllerIsSimPortAvailable, _err)
 	}
@@ -1368,7 +1372,7 @@ func (p *EuiccControllerProxy) HasCarrierPrivilegesForPackageOnAnyPhone(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccController, MethodIEuiccControllerHasCarrierPrivilegesForPackageOnAnyPhone, TransactionIEuiccControllerHasCarrierPrivilegesForPackageOnAnyPhone)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccController, MethodIEuiccControllerHasCarrierPrivilegesForPackageOnAnyPhone)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccController, MethodIEuiccControllerHasCarrierPrivilegesForPackageOnAnyPhone, _err)
 	}
@@ -1433,7 +1437,7 @@ func (p *EuiccControllerProxy) IsCompatChangeEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccController, MethodIEuiccControllerIsCompatChangeEnabled, TransactionIEuiccControllerIsCompatChangeEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccController, MethodIEuiccControllerIsCompatChangeEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccController, MethodIEuiccControllerIsCompatChangeEnabled, _err)
 	}
@@ -1482,7 +1486,9 @@ func (p *EuiccControllerProxy) SetPsimConversionSupportedCarriers(
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if carrierIds == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(carrierIds)))
 			for _, _item := range carrierIds {
 				_data.WriteInt32(_item)
@@ -1493,7 +1499,9 @@ func (p *EuiccControllerProxy) SetPsimConversionSupportedCarriers(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if carrierIds == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(carrierIds)))
 					for _, _item := range carrierIds {
 						_data.WriteInt32(_item)
@@ -1503,7 +1511,7 @@ func (p *EuiccControllerProxy) SetPsimConversionSupportedCarriers(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccController, MethodIEuiccControllerSetPsimConversionSupportedCarriers, TransactionIEuiccControllerSetPsimConversionSupportedCarriers)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccController, MethodIEuiccControllerSetPsimConversionSupportedCarriers)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccController, MethodIEuiccControllerSetPsimConversionSupportedCarriers, _err)
 	}
@@ -1558,7 +1566,7 @@ func (p *EuiccControllerProxy) IsPsimConversionSupported(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccController, MethodIEuiccControllerIsPsimConversionSupported, TransactionIEuiccControllerIsPsimConversionSupported)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccController, MethodIEuiccControllerIsPsimConversionSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccController, MethodIEuiccControllerIsPsimConversionSupported, _err)
 	}
@@ -1623,7 +1631,7 @@ func (p *EuiccControllerProxy) GetAvailableMemoryInBytes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEuiccController, MethodIEuiccControllerGetAvailableMemoryInBytes, TransactionIEuiccControllerGetAvailableMemoryInBytes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEuiccController, MethodIEuiccControllerGetAvailableMemoryInBytes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEuiccController, MethodIEuiccControllerGetAvailableMemoryInBytes, _err)
 	}

@@ -51,7 +51,7 @@ func (p *VoidConsumerProxy) Accept(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVoidConsumer)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoidConsumer, MethodIVoidConsumerAccept, TransactionIVoidConsumerAccept)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoidConsumer, MethodIVoidConsumerAccept)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoidConsumer, MethodIVoidConsumerAccept, _err)
 	}

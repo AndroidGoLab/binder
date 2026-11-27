@@ -67,7 +67,7 @@ func (p *KeyguardExitCallbackProxy) OnKeyguardExitResult(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardExitCallback, MethodIKeyguardExitCallbackOnKeyguardExitResult, TransactionIKeyguardExitCallbackOnKeyguardExitResult)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardExitCallback, MethodIKeyguardExitCallbackOnKeyguardExitResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardExitCallback, MethodIKeyguardExitCallbackOnKeyguardExitResult, _err)
 	}

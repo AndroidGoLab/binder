@@ -20,9 +20,7 @@ func (s *ProviderIdAndVendorTagSections) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt64(s.ProviderId)
-	if s.VendorTagSections == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.VendorTagSections)))
 		for _, _item := range s.VendorTagSections {
 			p.WriteInt32(1)

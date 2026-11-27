@@ -170,7 +170,7 @@ func (p *VirtualDeviceProxy) GetAssociationId(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualDevice)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDevice, MethodIVirtualDeviceGetAssociationId, TransactionIVirtualDeviceGetAssociationId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceGetAssociationId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceGetAssociationId, _err)
 	}
@@ -214,7 +214,7 @@ func (p *VirtualDeviceProxy) GetDeviceId(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualDevice)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDevice, MethodIVirtualDeviceGetDeviceId, TransactionIVirtualDeviceGetDeviceId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceGetDeviceId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceGetDeviceId, _err)
 	}
@@ -258,7 +258,7 @@ func (p *VirtualDeviceProxy) GetPersistentDeviceId(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualDevice)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDevice, MethodIVirtualDeviceGetPersistentDeviceId, TransactionIVirtualDeviceGetPersistentDeviceId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceGetPersistentDeviceId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceGetPersistentDeviceId, _err)
 	}
@@ -302,7 +302,7 @@ func (p *VirtualDeviceProxy) GetDisplayIds(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualDevice)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDevice, MethodIVirtualDeviceGetDisplayIds, TransactionIVirtualDeviceGetDisplayIds)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceGetDisplayIds)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceGetDisplayIds, _err)
 	}
@@ -375,7 +375,7 @@ func (p *VirtualDeviceProxy) GetDevicePolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDevice, MethodIVirtualDeviceGetDevicePolicy, TransactionIVirtualDeviceGetDevicePolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceGetDevicePolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceGetDevicePolicy, _err)
 	}
@@ -419,7 +419,7 @@ func (p *VirtualDeviceProxy) Close(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualDevice)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDevice, MethodIVirtualDeviceClose, TransactionIVirtualDeviceClose)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceClose, _err)
 	}
@@ -479,7 +479,7 @@ func (p *VirtualDeviceProxy) SetDevicePolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDevice, MethodIVirtualDeviceSetDevicePolicy, TransactionIVirtualDeviceSetDevicePolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceSetDevicePolicy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceSetDevicePolicy, _err)
 	}
@@ -540,7 +540,7 @@ func (p *VirtualDeviceProxy) AddActivityPolicyExemption(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDevice, MethodIVirtualDeviceAddActivityPolicyExemption, TransactionIVirtualDeviceAddActivityPolicyExemption)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceAddActivityPolicyExemption)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceAddActivityPolicyExemption, _err)
 	}
@@ -601,7 +601,7 @@ func (p *VirtualDeviceProxy) RemoveActivityPolicyExemption(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDevice, MethodIVirtualDeviceRemoveActivityPolicyExemption, TransactionIVirtualDeviceRemoveActivityPolicyExemption)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceRemoveActivityPolicyExemption)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceRemoveActivityPolicyExemption, _err)
 	}
@@ -678,7 +678,7 @@ func (p *VirtualDeviceProxy) OnAudioSessionStarting(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDevice, MethodIVirtualDeviceOnAudioSessionStarting, TransactionIVirtualDeviceOnAudioSessionStarting)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceOnAudioSessionStarting)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceOnAudioSessionStarting, _err)
 	}
@@ -722,7 +722,7 @@ func (p *VirtualDeviceProxy) OnAudioSessionEnded(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualDevice)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDevice, MethodIVirtualDeviceOnAudioSessionEnded, TransactionIVirtualDeviceOnAudioSessionEnded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceOnAudioSessionEnded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceOnAudioSessionEnded, _err)
 	}
@@ -796,7 +796,7 @@ func (p *VirtualDeviceProxy) CreateVirtualDpad(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDevice, MethodIVirtualDeviceCreateVirtualDpad, TransactionIVirtualDeviceCreateVirtualDpad)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceCreateVirtualDpad)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceCreateVirtualDpad, _err)
 	}
@@ -875,7 +875,7 @@ func (p *VirtualDeviceProxy) CreateVirtualKeyboard(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDevice, MethodIVirtualDeviceCreateVirtualKeyboard, TransactionIVirtualDeviceCreateVirtualKeyboard)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceCreateVirtualKeyboard)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceCreateVirtualKeyboard, _err)
 	}
@@ -954,7 +954,7 @@ func (p *VirtualDeviceProxy) CreateVirtualMouse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDevice, MethodIVirtualDeviceCreateVirtualMouse, TransactionIVirtualDeviceCreateVirtualMouse)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceCreateVirtualMouse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceCreateVirtualMouse, _err)
 	}
@@ -1033,7 +1033,7 @@ func (p *VirtualDeviceProxy) CreateVirtualTouchscreen(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDevice, MethodIVirtualDeviceCreateVirtualTouchscreen, TransactionIVirtualDeviceCreateVirtualTouchscreen)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceCreateVirtualTouchscreen)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceCreateVirtualTouchscreen, _err)
 	}
@@ -1112,7 +1112,7 @@ func (p *VirtualDeviceProxy) CreateVirtualNavigationTouchpad(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDevice, MethodIVirtualDeviceCreateVirtualNavigationTouchpad, TransactionIVirtualDeviceCreateVirtualNavigationTouchpad)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceCreateVirtualNavigationTouchpad)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceCreateVirtualNavigationTouchpad, _err)
 	}
@@ -1191,7 +1191,7 @@ func (p *VirtualDeviceProxy) CreateVirtualStylus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDevice, MethodIVirtualDeviceCreateVirtualStylus, TransactionIVirtualDeviceCreateVirtualStylus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceCreateVirtualStylus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceCreateVirtualStylus, _err)
 	}
@@ -1259,7 +1259,7 @@ func (p *VirtualDeviceProxy) UnregisterInputDevice(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDevice, MethodIVirtualDeviceUnregisterInputDevice, TransactionIVirtualDeviceUnregisterInputDevice)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceUnregisterInputDevice)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceUnregisterInputDevice, _err)
 	}
@@ -1327,7 +1327,7 @@ func (p *VirtualDeviceProxy) GetInputDeviceId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDevice, MethodIVirtualDeviceGetInputDeviceId, TransactionIVirtualDeviceGetInputDeviceId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceGetInputDeviceId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceGetInputDeviceId, _err)
 	}
@@ -1411,7 +1411,7 @@ func (p *VirtualDeviceProxy) SendDpadKeyEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDevice, MethodIVirtualDeviceSendDpadKeyEvent, TransactionIVirtualDeviceSendDpadKeyEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceSendDpadKeyEvent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceSendDpadKeyEvent, _err)
 	}
@@ -1495,7 +1495,7 @@ func (p *VirtualDeviceProxy) SendKeyEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDevice, MethodIVirtualDeviceSendKeyEvent, TransactionIVirtualDeviceSendKeyEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceSendKeyEvent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceSendKeyEvent, _err)
 	}
@@ -1579,7 +1579,7 @@ func (p *VirtualDeviceProxy) SendButtonEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDevice, MethodIVirtualDeviceSendButtonEvent, TransactionIVirtualDeviceSendButtonEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceSendButtonEvent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceSendButtonEvent, _err)
 	}
@@ -1663,7 +1663,7 @@ func (p *VirtualDeviceProxy) SendRelativeEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDevice, MethodIVirtualDeviceSendRelativeEvent, TransactionIVirtualDeviceSendRelativeEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceSendRelativeEvent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceSendRelativeEvent, _err)
 	}
@@ -1747,7 +1747,7 @@ func (p *VirtualDeviceProxy) SendScrollEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDevice, MethodIVirtualDeviceSendScrollEvent, TransactionIVirtualDeviceSendScrollEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceSendScrollEvent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceSendScrollEvent, _err)
 	}
@@ -1831,7 +1831,7 @@ func (p *VirtualDeviceProxy) SendTouchEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDevice, MethodIVirtualDeviceSendTouchEvent, TransactionIVirtualDeviceSendTouchEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceSendTouchEvent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceSendTouchEvent, _err)
 	}
@@ -1915,7 +1915,7 @@ func (p *VirtualDeviceProxy) SendStylusMotionEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDevice, MethodIVirtualDeviceSendStylusMotionEvent, TransactionIVirtualDeviceSendStylusMotionEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceSendStylusMotionEvent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceSendStylusMotionEvent, _err)
 	}
@@ -1999,7 +1999,7 @@ func (p *VirtualDeviceProxy) SendStylusButtonEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDevice, MethodIVirtualDeviceSendStylusButtonEvent, TransactionIVirtualDeviceSendStylusButtonEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceSendStylusButtonEvent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceSendStylusButtonEvent, _err)
 	}
@@ -2052,7 +2052,7 @@ func (p *VirtualDeviceProxy) GetVirtualSensorList(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVirtualDevice)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDevice, MethodIVirtualDeviceGetVirtualSensorList, TransactionIVirtualDeviceGetVirtualSensorList)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceGetVirtualSensorList)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceGetVirtualSensorList, _err)
 	}
@@ -2154,7 +2154,7 @@ func (p *VirtualDeviceProxy) SendSensorEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDevice, MethodIVirtualDeviceSendSensorEvent, TransactionIVirtualDeviceSendSensorEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceSendSensorEvent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceSendSensorEvent, _err)
 	}
@@ -2245,7 +2245,7 @@ func (p *VirtualDeviceProxy) LaunchPendingIntent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDevice, MethodIVirtualDeviceLaunchPendingIntent, TransactionIVirtualDeviceLaunchPendingIntent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceLaunchPendingIntent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceLaunchPendingIntent, _err)
 	}
@@ -2313,7 +2313,7 @@ func (p *VirtualDeviceProxy) GetCursorPosition(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDevice, MethodIVirtualDeviceGetCursorPosition, TransactionIVirtualDeviceGetCursorPosition)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceGetCursorPosition)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceGetCursorPosition, _err)
 	}
@@ -2383,7 +2383,7 @@ func (p *VirtualDeviceProxy) SetShowPointerIcon(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDevice, MethodIVirtualDeviceSetShowPointerIcon, TransactionIVirtualDeviceSetShowPointerIcon)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceSetShowPointerIcon)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceSetShowPointerIcon, _err)
 	}
@@ -2443,7 +2443,7 @@ func (p *VirtualDeviceProxy) SetDisplayImePolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDevice, MethodIVirtualDeviceSetDisplayImePolicy, TransactionIVirtualDeviceSetDisplayImePolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceSetDisplayImePolicy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceSetDisplayImePolicy, _err)
 	}
@@ -2517,7 +2517,7 @@ func (p *VirtualDeviceProxy) RegisterIntentInterceptor(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDevice, MethodIVirtualDeviceRegisterIntentInterceptor, TransactionIVirtualDeviceRegisterIntentInterceptor)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceRegisterIntentInterceptor)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceRegisterIntentInterceptor, _err)
 	}
@@ -2585,7 +2585,7 @@ func (p *VirtualDeviceProxy) UnregisterIntentInterceptor(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDevice, MethodIVirtualDeviceUnregisterIntentInterceptor, TransactionIVirtualDeviceUnregisterIntentInterceptor)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceUnregisterIntentInterceptor)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceUnregisterIntentInterceptor, _err)
 	}
@@ -2651,7 +2651,7 @@ func (p *VirtualDeviceProxy) RegisterVirtualCamera(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDevice, MethodIVirtualDeviceRegisterVirtualCamera, TransactionIVirtualDeviceRegisterVirtualCamera)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceRegisterVirtualCamera)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceRegisterVirtualCamera, _err)
 	}
@@ -2712,7 +2712,7 @@ func (p *VirtualDeviceProxy) UnregisterVirtualCamera(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDevice, MethodIVirtualDeviceUnregisterVirtualCamera, TransactionIVirtualDeviceUnregisterVirtualCamera)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceUnregisterVirtualCamera)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceUnregisterVirtualCamera, _err)
 	}
@@ -2773,7 +2773,7 @@ func (p *VirtualDeviceProxy) GetVirtualCameraId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVirtualDevice, MethodIVirtualDeviceGetVirtualCameraId, TransactionIVirtualDeviceGetVirtualCameraId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceGetVirtualCameraId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceGetVirtualCameraId, _err)
 	}

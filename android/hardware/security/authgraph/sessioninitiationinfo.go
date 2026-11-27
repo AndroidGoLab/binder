@@ -29,7 +29,11 @@ func (s *SessionInitiationInfo) MarshalParcel(
 	if _err := s.Identity.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	p.WriteByteArray(s.Nonce)
+	if s.Nonce == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Nonce)
+	}
 	p.WriteInt32(s.Version)
 
 	parcel.WriteParcelableFooter(p, _headerPos)

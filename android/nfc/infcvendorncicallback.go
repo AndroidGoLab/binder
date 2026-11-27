@@ -65,11 +65,7 @@ func (p *NfcVendorNciCallbackProxy) OnVendorResponseReceived(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(gid)
 		_data.WriteInt32(oid)
-		if payload == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(payload)
-		}
+		_data.WriteByteArray(payload)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -79,16 +75,12 @@ func (p *NfcVendorNciCallbackProxy) OnVendorResponseReceived(
 			case 1:
 				_data.WriteInt32(oid)
 			case 2:
-				if payload == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(payload)
-				}
+				_data.WriteByteArray(payload)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcVendorNciCallback, MethodINfcVendorNciCallbackOnVendorResponseReceived, TransactionINfcVendorNciCallbackOnVendorResponseReceived)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcVendorNciCallback, MethodINfcVendorNciCallbackOnVendorResponseReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfcVendorNciCallback, MethodINfcVendorNciCallbackOnVendorResponseReceived, _err)
 	}
@@ -127,11 +119,7 @@ func (p *NfcVendorNciCallbackProxy) OnVendorNotificationReceived(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(gid)
 		_data.WriteInt32(oid)
-		if payload == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(payload)
-		}
+		_data.WriteByteArray(payload)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -141,16 +129,12 @@ func (p *NfcVendorNciCallbackProxy) OnVendorNotificationReceived(
 			case 1:
 				_data.WriteInt32(oid)
 			case 2:
-				if payload == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(payload)
-				}
+				_data.WriteByteArray(payload)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcVendorNciCallback, MethodINfcVendorNciCallbackOnVendorNotificationReceived, TransactionINfcVendorNciCallbackOnVendorNotificationReceived)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcVendorNciCallback, MethodINfcVendorNciCallbackOnVendorNotificationReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfcVendorNciCallback, MethodINfcVendorNciCallbackOnVendorNotificationReceived, _err)
 	}

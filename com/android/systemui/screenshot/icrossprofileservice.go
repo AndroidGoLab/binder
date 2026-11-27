@@ -90,7 +90,7 @@ func (p *CrossProfileServiceProxy) LaunchIntent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICrossProfileService, MethodICrossProfileServiceLaunchIntent, TransactionICrossProfileServiceLaunchIntent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICrossProfileService, MethodICrossProfileServiceLaunchIntent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICrossProfileService, MethodICrossProfileServiceLaunchIntent, _err)
 	}

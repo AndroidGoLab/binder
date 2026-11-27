@@ -51,7 +51,7 @@ func (p *CameraProxy) Disconnect(
 	}()
 	_data.WriteInterfaceToken(DescriptorICamera)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICamera, MethodICameraDisconnect, TransactionICameraDisconnect)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICamera, MethodICameraDisconnect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICamera, MethodICameraDisconnect, _err)
 	}

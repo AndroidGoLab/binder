@@ -91,7 +91,7 @@ func (p *SearchManagerProxy) GetSearchableInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISearchManager, MethodISearchManagerGetSearchableInfo, TransactionISearchManagerGetSearchableInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISearchManager, MethodISearchManagerGetSearchableInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISearchManager, MethodISearchManagerGetSearchableInfo, _err)
 	}
@@ -140,7 +140,7 @@ func (p *SearchManagerProxy) GetSearchablesInGlobalSearch(
 	}()
 	_data.WriteInterfaceToken(DescriptorISearchManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISearchManager, MethodISearchManagerGetSearchablesInGlobalSearch, TransactionISearchManagerGetSearchablesInGlobalSearch)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISearchManager, MethodISearchManagerGetSearchablesInGlobalSearch)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISearchManager, MethodISearchManagerGetSearchablesInGlobalSearch, _err)
 	}
@@ -206,7 +206,7 @@ func (p *SearchManagerProxy) GetGlobalSearchActivities(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISearchManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISearchManager, MethodISearchManagerGetGlobalSearchActivities, TransactionISearchManagerGetGlobalSearchActivities)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISearchManager, MethodISearchManagerGetGlobalSearchActivities)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISearchManager, MethodISearchManagerGetGlobalSearchActivities, _err)
 	}
@@ -273,7 +273,7 @@ func (p *SearchManagerProxy) GetGlobalSearchActivity(
 	}()
 	_data.WriteInterfaceToken(DescriptorISearchManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISearchManager, MethodISearchManagerGetGlobalSearchActivity, TransactionISearchManagerGetGlobalSearchActivity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISearchManager, MethodISearchManagerGetGlobalSearchActivity)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISearchManager, MethodISearchManagerGetGlobalSearchActivity, _err)
 	}
@@ -322,7 +322,7 @@ func (p *SearchManagerProxy) GetWebSearchActivity(
 	}()
 	_data.WriteInterfaceToken(DescriptorISearchManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISearchManager, MethodISearchManagerGetWebSearchActivity, TransactionISearchManagerGetWebSearchActivity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISearchManager, MethodISearchManagerGetWebSearchActivity)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISearchManager, MethodISearchManagerGetWebSearchActivity, _err)
 	}
@@ -402,7 +402,7 @@ func (p *SearchManagerProxy) LaunchAssist(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISearchManager, MethodISearchManagerLaunchAssist, TransactionISearchManagerLaunchAssist)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISearchManager, MethodISearchManagerLaunchAssist)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISearchManager, MethodISearchManagerLaunchAssist, _err)
 	}

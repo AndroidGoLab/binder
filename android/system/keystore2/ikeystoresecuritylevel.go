@@ -123,7 +123,7 @@ func (p *KeystoreSecurityLevelProxy) CreateOperation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelCreateOperation, TransactionIKeystoreSecurityLevelCreateOperation)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelCreateOperation, TransactionIKeystoreSecurityLevelCreateOperation)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelCreateOperation, _err)
 	}
@@ -257,7 +257,7 @@ func (p *KeystoreSecurityLevelProxy) GenerateKey(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelGenerateKey, TransactionIKeystoreSecurityLevelGenerateKey)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelGenerateKey, TransactionIKeystoreSecurityLevelGenerateKey)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelGenerateKey, _err)
 	}
@@ -386,7 +386,7 @@ func (p *KeystoreSecurityLevelProxy) ImportKey(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelImportKey, TransactionIKeystoreSecurityLevelImportKey)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelImportKey, TransactionIKeystoreSecurityLevelImportKey)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelImportKey, _err)
 	}
@@ -515,7 +515,7 @@ func (p *KeystoreSecurityLevelProxy) ImportWrappedKey(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelImportWrappedKey, TransactionIKeystoreSecurityLevelImportWrappedKey)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelImportWrappedKey, TransactionIKeystoreSecurityLevelImportWrappedKey)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelImportWrappedKey, _err)
 	}
@@ -586,7 +586,7 @@ func (p *KeystoreSecurityLevelProxy) ConvertStorageKeyToEphemeral(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelConvertStorageKeyToEphemeral, TransactionIKeystoreSecurityLevelConvertStorageKeyToEphemeral)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelConvertStorageKeyToEphemeral, TransactionIKeystoreSecurityLevelConvertStorageKeyToEphemeral)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelConvertStorageKeyToEphemeral, _err)
 	}
@@ -657,7 +657,7 @@ func (p *KeystoreSecurityLevelProxy) DeleteKey(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelDeleteKey, TransactionIKeystoreSecurityLevelDeleteKey)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelDeleteKey, TransactionIKeystoreSecurityLevelDeleteKey)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelDeleteKey, _err)
 	}

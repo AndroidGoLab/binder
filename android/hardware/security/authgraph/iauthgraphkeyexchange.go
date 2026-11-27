@@ -60,7 +60,7 @@ func (p *AuthGraphKeyExchangeProxy) Create(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAuthGraphKeyExchange)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAuthGraphKeyExchange, MethodIAuthGraphKeyExchangeCreate, TransactionIAuthGraphKeyExchangeCreate)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIAuthGraphKeyExchange, MethodIAuthGraphKeyExchangeCreate, TransactionIAuthGraphKeyExchangeCreate)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAuthGraphKeyExchange, MethodIAuthGraphKeyExchangeCreate, _err)
 	}
@@ -160,7 +160,7 @@ func (p *AuthGraphKeyExchangeProxy) Init(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAuthGraphKeyExchange, MethodIAuthGraphKeyExchangeInit, TransactionIAuthGraphKeyExchangeInit)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIAuthGraphKeyExchange, MethodIAuthGraphKeyExchangeInit, TransactionIAuthGraphKeyExchangeInit)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAuthGraphKeyExchange, MethodIAuthGraphKeyExchangeInit, _err)
 	}
@@ -282,7 +282,7 @@ func (p *AuthGraphKeyExchangeProxy) Finish(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAuthGraphKeyExchange, MethodIAuthGraphKeyExchangeFinish, TransactionIAuthGraphKeyExchangeFinish)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIAuthGraphKeyExchange, MethodIAuthGraphKeyExchangeFinish, TransactionIAuthGraphKeyExchangeFinish)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAuthGraphKeyExchange, MethodIAuthGraphKeyExchangeFinish, _err)
 	}
@@ -374,7 +374,7 @@ func (p *AuthGraphKeyExchangeProxy) AuthenticationComplete(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAuthGraphKeyExchange, MethodIAuthGraphKeyExchangeAuthenticationComplete, TransactionIAuthGraphKeyExchangeAuthenticationComplete)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIAuthGraphKeyExchange, MethodIAuthGraphKeyExchangeAuthenticationComplete, TransactionIAuthGraphKeyExchangeAuthenticationComplete)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAuthGraphKeyExchange, MethodIAuthGraphKeyExchangeAuthenticationComplete, _err)
 	}
@@ -627,9 +627,7 @@ func (s *AuthGraphKeyExchangeStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)

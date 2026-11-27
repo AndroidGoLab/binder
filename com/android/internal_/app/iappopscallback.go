@@ -82,7 +82,7 @@ func (p *AppOpsCallbackProxy) OpChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppOpsCallback, MethodIAppOpsCallbackOpChanged, TransactionIAppOpsCallbackOpChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsCallback, MethodIAppOpsCallbackOpChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsCallback, MethodIAppOpsCallbackOpChanged, _err)
 	}

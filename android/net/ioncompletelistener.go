@@ -51,7 +51,7 @@ func (p *OnCompleteListenerProxy) OnComplete(
 	}()
 	_data.WriteInterfaceToken(DescriptorIOnCompleteListener)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnCompleteListener, MethodIOnCompleteListenerOnComplete, TransactionIOnCompleteListenerOnComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnCompleteListener, MethodIOnCompleteListenerOnComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnCompleteListener, MethodIOnCompleteListenerOnComplete, _err)
 	}

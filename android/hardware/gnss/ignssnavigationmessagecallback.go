@@ -73,7 +73,7 @@ func (p *GnssNavigationMessageCallbackProxy) GnssNavigationMessageCb(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssNavigationMessageCallback, MethodIGnssNavigationMessageCallbackGnssNavigationMessageCb, TransactionIGnssNavigationMessageCallbackGnssNavigationMessageCb)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssNavigationMessageCallback, MethodIGnssNavigationMessageCallbackGnssNavigationMessageCb, TransactionIGnssNavigationMessageCallbackGnssNavigationMessageCb)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssNavigationMessageCallback, MethodIGnssNavigationMessageCallbackGnssNavigationMessageCb, _err)
 	}

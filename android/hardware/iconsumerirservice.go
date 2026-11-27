@@ -57,7 +57,7 @@ func (p *ConsumerIrServiceProxy) HasIrEmitter(
 	}()
 	_data.WriteInterfaceToken(DescriptorIConsumerIrService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConsumerIrService, MethodIConsumerIrServiceHasIrEmitter, TransactionIConsumerIrServiceHasIrEmitter)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConsumerIrService, MethodIConsumerIrServiceHasIrEmitter)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConsumerIrService, MethodIConsumerIrServiceHasIrEmitter, _err)
 	}
@@ -112,7 +112,9 @@ func (p *ConsumerIrServiceProxy) Transmit(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(carrierFrequency)
-		{
+		if pattern == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(pattern)))
 			for _, _item := range pattern {
 				_data.WriteInt32(_item)
@@ -127,7 +129,9 @@ func (p *ConsumerIrServiceProxy) Transmit(
 			case 1:
 				_data.WriteInt32(carrierFrequency)
 			case 2:
-				{
+				if pattern == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(pattern)))
 					for _, _item := range pattern {
 						_data.WriteInt32(_item)
@@ -137,7 +141,7 @@ func (p *ConsumerIrServiceProxy) Transmit(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConsumerIrService, MethodIConsumerIrServiceTransmit, TransactionIConsumerIrServiceTransmit)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConsumerIrService, MethodIConsumerIrServiceTransmit)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConsumerIrService, MethodIConsumerIrServiceTransmit, _err)
 	}
@@ -176,7 +180,7 @@ func (p *ConsumerIrServiceProxy) GetCarrierFrequencies(
 	}()
 	_data.WriteInterfaceToken(DescriptorIConsumerIrService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConsumerIrService, MethodIConsumerIrServiceGetCarrierFrequencies, TransactionIConsumerIrServiceGetCarrierFrequencies)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConsumerIrService, MethodIConsumerIrServiceGetCarrierFrequencies)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConsumerIrService, MethodIConsumerIrServiceGetCarrierFrequencies, _err)
 	}

@@ -54,7 +54,7 @@ func (p *ClearCredentialStateCallbackProxy) OnSuccess(
 	}()
 	_data.WriteInterfaceToken(DescriptorIClearCredentialStateCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIClearCredentialStateCallback, MethodIClearCredentialStateCallbackOnSuccess, TransactionIClearCredentialStateCallbackOnSuccess)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClearCredentialStateCallback, MethodIClearCredentialStateCallbackOnSuccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIClearCredentialStateCallback, MethodIClearCredentialStateCallbackOnSuccess, _err)
 	}
@@ -103,7 +103,7 @@ func (p *ClearCredentialStateCallbackProxy) OnError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIClearCredentialStateCallback, MethodIClearCredentialStateCallbackOnError, TransactionIClearCredentialStateCallbackOnError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClearCredentialStateCallback, MethodIClearCredentialStateCallbackOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIClearCredentialStateCallback, MethodIClearCredentialStateCallbackOnError, _err)
 	}

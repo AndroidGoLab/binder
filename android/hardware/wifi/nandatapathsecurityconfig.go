@@ -31,7 +31,11 @@ func (s *NanDataPathSecurityConfig) MarshalParcel(
 	p.WriteInt32(int32(s.SecurityType))
 	p.WriteInt32(int32(s.CipherType))
 	p.WriteFixedByteArray(s.Pmk, 32)
-	p.WriteByteArray(s.Passphrase)
+	if s.Passphrase == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Passphrase)
+	}
 	p.WriteFixedByteArray(s.Scid, 16)
 	p.WriteBool(s.Enable16ReplyCountersForTksa)
 	p.WriteBool(s.Enable16ReplyCountersForGtksa)

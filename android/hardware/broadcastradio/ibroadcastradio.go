@@ -106,7 +106,7 @@ func (p *BroadcastRadioProxy) GetProperties(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBroadcastRadio)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBroadcastRadio, MethodIBroadcastRadioGetProperties, TransactionIBroadcastRadioGetProperties)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBroadcastRadio, MethodIBroadcastRadioGetProperties, TransactionIBroadcastRadioGetProperties)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBroadcastRadio, MethodIBroadcastRadioGetProperties, _err)
 	}
@@ -171,7 +171,7 @@ func (p *BroadcastRadioProxy) GetAmFmRegionConfig(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBroadcastRadio, MethodIBroadcastRadioGetAmFmRegionConfig, TransactionIBroadcastRadioGetAmFmRegionConfig)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBroadcastRadio, MethodIBroadcastRadioGetAmFmRegionConfig, TransactionIBroadcastRadioGetAmFmRegionConfig)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBroadcastRadio, MethodIBroadcastRadioGetAmFmRegionConfig, _err)
 	}
@@ -220,7 +220,7 @@ func (p *BroadcastRadioProxy) GetDabRegionConfig(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBroadcastRadio)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBroadcastRadio, MethodIBroadcastRadioGetDabRegionConfig, TransactionIBroadcastRadioGetDabRegionConfig)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBroadcastRadio, MethodIBroadcastRadioGetDabRegionConfig, TransactionIBroadcastRadioGetDabRegionConfig)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBroadcastRadio, MethodIBroadcastRadioGetDabRegionConfig, _err)
 	}
@@ -306,7 +306,7 @@ func (p *BroadcastRadioProxy) SetTunerCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBroadcastRadio, MethodIBroadcastRadioSetTunerCallback, TransactionIBroadcastRadioSetTunerCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBroadcastRadio, MethodIBroadcastRadioSetTunerCallback, TransactionIBroadcastRadioSetTunerCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBroadcastRadio, MethodIBroadcastRadioSetTunerCallback, _err)
 	}
@@ -350,7 +350,7 @@ func (p *BroadcastRadioProxy) UnsetTunerCallback(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBroadcastRadio)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBroadcastRadio, MethodIBroadcastRadioUnsetTunerCallback, TransactionIBroadcastRadioUnsetTunerCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBroadcastRadio, MethodIBroadcastRadioUnsetTunerCallback, TransactionIBroadcastRadioUnsetTunerCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBroadcastRadio, MethodIBroadcastRadioUnsetTunerCallback, _err)
 	}
@@ -411,7 +411,7 @@ func (p *BroadcastRadioProxy) Tune(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBroadcastRadio, MethodIBroadcastRadioTune, TransactionIBroadcastRadioTune)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBroadcastRadio, MethodIBroadcastRadioTune, TransactionIBroadcastRadioTune)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBroadcastRadio, MethodIBroadcastRadioTune, _err)
 	}
@@ -471,7 +471,7 @@ func (p *BroadcastRadioProxy) Seek(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBroadcastRadio, MethodIBroadcastRadioSeek, TransactionIBroadcastRadioSeek)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBroadcastRadio, MethodIBroadcastRadioSeek, TransactionIBroadcastRadioSeek)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBroadcastRadio, MethodIBroadcastRadioSeek, _err)
 	}
@@ -526,7 +526,7 @@ func (p *BroadcastRadioProxy) Step(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBroadcastRadio, MethodIBroadcastRadioStep, TransactionIBroadcastRadioStep)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBroadcastRadio, MethodIBroadcastRadioStep, TransactionIBroadcastRadioStep)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBroadcastRadio, MethodIBroadcastRadioStep, _err)
 	}
@@ -565,7 +565,7 @@ func (p *BroadcastRadioProxy) Cancel(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBroadcastRadio)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBroadcastRadio, MethodIBroadcastRadioCancel, TransactionIBroadcastRadioCancel)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBroadcastRadio, MethodIBroadcastRadioCancel, TransactionIBroadcastRadioCancel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBroadcastRadio, MethodIBroadcastRadioCancel, _err)
 	}
@@ -626,7 +626,7 @@ func (p *BroadcastRadioProxy) StartProgramListUpdates(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBroadcastRadio, MethodIBroadcastRadioStartProgramListUpdates, TransactionIBroadcastRadioStartProgramListUpdates)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBroadcastRadio, MethodIBroadcastRadioStartProgramListUpdates, TransactionIBroadcastRadioStartProgramListUpdates)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBroadcastRadio, MethodIBroadcastRadioStartProgramListUpdates, _err)
 	}
@@ -665,7 +665,7 @@ func (p *BroadcastRadioProxy) StopProgramListUpdates(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBroadcastRadio)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBroadcastRadio, MethodIBroadcastRadioStopProgramListUpdates, TransactionIBroadcastRadioStopProgramListUpdates)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBroadcastRadio, MethodIBroadcastRadioStopProgramListUpdates, TransactionIBroadcastRadioStopProgramListUpdates)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBroadcastRadio, MethodIBroadcastRadioStopProgramListUpdates, _err)
 	}
@@ -720,7 +720,7 @@ func (p *BroadcastRadioProxy) IsConfigFlagSet(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBroadcastRadio, MethodIBroadcastRadioIsConfigFlagSet, TransactionIBroadcastRadioIsConfigFlagSet)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBroadcastRadio, MethodIBroadcastRadioIsConfigFlagSet, TransactionIBroadcastRadioIsConfigFlagSet)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBroadcastRadio, MethodIBroadcastRadioIsConfigFlagSet, _err)
 	}
@@ -785,7 +785,7 @@ func (p *BroadcastRadioProxy) SetConfigFlag(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBroadcastRadio, MethodIBroadcastRadioSetConfigFlag, TransactionIBroadcastRadioSetConfigFlag)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBroadcastRadio, MethodIBroadcastRadioSetConfigFlag, TransactionIBroadcastRadioSetConfigFlag)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBroadcastRadio, MethodIBroadcastRadioSetConfigFlag, _err)
 	}
@@ -856,7 +856,7 @@ func (p *BroadcastRadioProxy) SetParameters(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBroadcastRadio, MethodIBroadcastRadioSetParameters, TransactionIBroadcastRadioSetParameters)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBroadcastRadio, MethodIBroadcastRadioSetParameters, TransactionIBroadcastRadioSetParameters)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBroadcastRadio, MethodIBroadcastRadioSetParameters, _err)
 	}
@@ -944,7 +944,7 @@ func (p *BroadcastRadioProxy) GetParameters(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBroadcastRadio, MethodIBroadcastRadioGetParameters, TransactionIBroadcastRadioGetParameters)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBroadcastRadio, MethodIBroadcastRadioGetParameters, TransactionIBroadcastRadioGetParameters)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBroadcastRadio, MethodIBroadcastRadioGetParameters, _err)
 	}
@@ -1022,7 +1022,7 @@ func (p *BroadcastRadioProxy) GetImage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBroadcastRadio, MethodIBroadcastRadioGetImage, TransactionIBroadcastRadioGetImage)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBroadcastRadio, MethodIBroadcastRadioGetImage, TransactionIBroadcastRadioGetImage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBroadcastRadio, MethodIBroadcastRadioGetImage, _err)
 	}
@@ -1105,7 +1105,7 @@ func (p *BroadcastRadioProxy) RegisterAnnouncementListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBroadcastRadio, MethodIBroadcastRadioRegisterAnnouncementListener, TransactionIBroadcastRadioRegisterAnnouncementListener)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBroadcastRadio, MethodIBroadcastRadioRegisterAnnouncementListener, TransactionIBroadcastRadioRegisterAnnouncementListener)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBroadcastRadio, MethodIBroadcastRadioRegisterAnnouncementListener, _err)
 	}
@@ -1207,9 +1207,7 @@ func (s *BroadcastRadioStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -1413,9 +1411,7 @@ func (s *BroadcastRadioStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -1452,9 +1448,7 @@ func (s *BroadcastRadioStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -1476,7 +1470,11 @@ func (s *BroadcastRadioStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionIBroadcastRadioRegisterAnnouncementListener:
 		var _arg_listener IAnnouncementListener

@@ -67,7 +67,7 @@ func (p *IncrementalServiceConnectorProxy) SetStorageParams(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncrementalServiceConnector, MethodIIncrementalServiceConnectorSetStorageParams, TransactionIIncrementalServiceConnectorSetStorageParams)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalServiceConnector, MethodIIncrementalServiceConnectorSetStorageParams)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalServiceConnector, MethodIIncrementalServiceConnectorSetStorageParams, _err)
 	}

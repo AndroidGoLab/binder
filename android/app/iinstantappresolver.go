@@ -96,7 +96,7 @@ func (p *InstantAppResolverProxy) GetInstantAppResolveInfoList(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstantAppResolver, MethodIInstantAppResolverGetInstantAppResolveInfoList, TransactionIInstantAppResolverGetInstantAppResolveInfoList)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstantAppResolver, MethodIInstantAppResolverGetInstantAppResolveInfoList)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInstantAppResolver, MethodIInstantAppResolverGetInstantAppResolveInfoList, _err)
 	}
@@ -159,7 +159,7 @@ func (p *InstantAppResolverProxy) GetInstantAppIntentFilterList(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInstantAppResolver, MethodIInstantAppResolverGetInstantAppIntentFilterList, TransactionIInstantAppResolverGetInstantAppIntentFilterList)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInstantAppResolver, MethodIInstantAppResolverGetInstantAppIntentFilterList)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInstantAppResolver, MethodIInstantAppResolverGetInstantAppIntentFilterList, _err)
 	}

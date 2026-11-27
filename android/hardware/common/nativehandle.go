@@ -19,17 +19,13 @@ func (s *NativeHandle) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.Fds == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Fds)))
 		for _, _item := range s.Fds {
 			p.WriteParcelFileDescriptor(_item)
 		}
 	}
-	if s.Ints == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Ints)))
 		for _, _item := range s.Ints {
 			p.WriteInt32(_item)

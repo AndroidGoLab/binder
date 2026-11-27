@@ -73,7 +73,7 @@ func (p *ActivityRecognitionHardwareSinkProxy) OnActivityChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityRecognitionHardwareSink, MethodIActivityRecognitionHardwareSinkOnActivityChanged, TransactionIActivityRecognitionHardwareSinkOnActivityChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityRecognitionHardwareSink, MethodIActivityRecognitionHardwareSinkOnActivityChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityRecognitionHardwareSink, MethodIActivityRecognitionHardwareSinkOnActivityChanged, _err)
 	}

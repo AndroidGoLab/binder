@@ -107,7 +107,7 @@ func (p *CallRedirectionServiceProxy) PlaceCall(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallRedirectionService, MethodICallRedirectionServicePlaceCall, TransactionICallRedirectionServicePlaceCall)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallRedirectionService, MethodICallRedirectionServicePlaceCall)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallRedirectionService, MethodICallRedirectionServicePlaceCall, _err)
 	}
@@ -135,7 +135,7 @@ func (p *CallRedirectionServiceProxy) NotifyTimeout(
 	}()
 	_data.WriteInterfaceToken(DescriptorICallRedirectionService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICallRedirectionService, MethodICallRedirectionServiceNotifyTimeout, TransactionICallRedirectionServiceNotifyTimeout)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallRedirectionService, MethodICallRedirectionServiceNotifyTimeout)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallRedirectionService, MethodICallRedirectionServiceNotifyTimeout, _err)
 	}

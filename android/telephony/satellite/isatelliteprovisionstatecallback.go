@@ -67,7 +67,7 @@ func (p *SatelliteProvisionStateCallbackProxy) OnSatelliteProvisionStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISatelliteProvisionStateCallback, MethodISatelliteProvisionStateCallbackOnSatelliteProvisionStateChanged, TransactionISatelliteProvisionStateCallbackOnSatelliteProvisionStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatelliteProvisionStateCallback, MethodISatelliteProvisionStateCallbackOnSatelliteProvisionStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatelliteProvisionStateCallback, MethodISatelliteProvisionStateCallbackOnSatelliteProvisionStateChanged, _err)
 	}

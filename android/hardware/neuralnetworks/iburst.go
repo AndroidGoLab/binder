@@ -109,7 +109,7 @@ func (p *BurstProxy) ExecuteSynchronously(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBurst, MethodIBurstExecuteSynchronously, TransactionIBurstExecuteSynchronously)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBurst, MethodIBurstExecuteSynchronously, TransactionIBurstExecuteSynchronously)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBurst, MethodIBurstExecuteSynchronously, _err)
 	}
@@ -174,7 +174,7 @@ func (p *BurstProxy) ReleaseMemoryResource(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBurst, MethodIBurstReleaseMemoryResource, TransactionIBurstReleaseMemoryResource)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBurst, MethodIBurstReleaseMemoryResource, TransactionIBurstReleaseMemoryResource)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBurst, MethodIBurstReleaseMemoryResource, _err)
 	}
@@ -266,7 +266,7 @@ func (p *BurstProxy) ExecuteSynchronouslyWithConfig(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBurst, MethodIBurstExecuteSynchronouslyWithConfig, TransactionIBurstExecuteSynchronouslyWithConfig)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBurst, MethodIBurstExecuteSynchronouslyWithConfig, TransactionIBurstExecuteSynchronouslyWithConfig)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBurst, MethodIBurstExecuteSynchronouslyWithConfig, _err)
 	}

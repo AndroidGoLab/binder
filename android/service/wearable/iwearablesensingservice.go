@@ -120,7 +120,7 @@ func (p *WearableSensingServiceProxy) ProvideSecureConnection(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWearableSensingService, MethodIWearableSensingServiceProvideSecureConnection, TransactionIWearableSensingServiceProvideSecureConnection)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWearableSensingService, MethodIWearableSensingServiceProvideSecureConnection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWearableSensingService, MethodIWearableSensingServiceProvideSecureConnection, _err)
 	}
@@ -179,7 +179,7 @@ func (p *WearableSensingServiceProxy) ProvideDataStream(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWearableSensingService, MethodIWearableSensingServiceProvideDataStream, TransactionIWearableSensingServiceProvideDataStream)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWearableSensingService, MethodIWearableSensingServiceProvideDataStream)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWearableSensingService, MethodIWearableSensingServiceProvideDataStream, _err)
 	}
@@ -255,7 +255,7 @@ func (p *WearableSensingServiceProxy) ProvideData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWearableSensingService, MethodIWearableSensingServiceProvideData, TransactionIWearableSensingServiceProvideData)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWearableSensingService, MethodIWearableSensingServiceProvideData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWearableSensingService, MethodIWearableSensingServiceProvideData, _err)
 	}
@@ -335,7 +335,7 @@ func (p *WearableSensingServiceProxy) RegisterDataRequestObserver(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWearableSensingService, MethodIWearableSensingServiceRegisterDataRequestObserver, TransactionIWearableSensingServiceRegisterDataRequestObserver)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWearableSensingService, MethodIWearableSensingServiceRegisterDataRequestObserver)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWearableSensingService, MethodIWearableSensingServiceRegisterDataRequestObserver, _err)
 	}
@@ -404,7 +404,7 @@ func (p *WearableSensingServiceProxy) UnregisterDataRequestObserver(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWearableSensingService, MethodIWearableSensingServiceUnregisterDataRequestObserver, TransactionIWearableSensingServiceUnregisterDataRequestObserver)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWearableSensingService, MethodIWearableSensingServiceUnregisterDataRequestObserver)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWearableSensingService, MethodIWearableSensingServiceUnregisterDataRequestObserver, _err)
 	}
@@ -469,7 +469,7 @@ func (p *WearableSensingServiceProxy) StartHotwordRecognition(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWearableSensingService, MethodIWearableSensingServiceStartHotwordRecognition, TransactionIWearableSensingServiceStartHotwordRecognition)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWearableSensingService, MethodIWearableSensingServiceStartHotwordRecognition)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWearableSensingService, MethodIWearableSensingServiceStartHotwordRecognition, _err)
 	}
@@ -523,7 +523,7 @@ func (p *WearableSensingServiceProxy) StopHotwordRecognition(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWearableSensingService, MethodIWearableSensingServiceStopHotwordRecognition, TransactionIWearableSensingServiceStopHotwordRecognition)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWearableSensingService, MethodIWearableSensingServiceStopHotwordRecognition)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWearableSensingService, MethodIWearableSensingServiceStopHotwordRecognition, _err)
 	}
@@ -551,7 +551,7 @@ func (p *WearableSensingServiceProxy) OnValidatedByHotwordDetectionService(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWearableSensingService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWearableSensingService, MethodIWearableSensingServiceOnValidatedByHotwordDetectionService, TransactionIWearableSensingServiceOnValidatedByHotwordDetectionService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWearableSensingService, MethodIWearableSensingServiceOnValidatedByHotwordDetectionService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWearableSensingService, MethodIWearableSensingServiceOnValidatedByHotwordDetectionService, _err)
 	}
@@ -579,7 +579,7 @@ func (p *WearableSensingServiceProxy) StopActiveHotwordAudio(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWearableSensingService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWearableSensingService, MethodIWearableSensingServiceStopActiveHotwordAudio, TransactionIWearableSensingServiceStopActiveHotwordAudio)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWearableSensingService, MethodIWearableSensingServiceStopActiveHotwordAudio)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWearableSensingService, MethodIWearableSensingServiceStopActiveHotwordAudio, _err)
 	}
@@ -660,7 +660,7 @@ func (p *WearableSensingServiceProxy) StartDetection(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWearableSensingService, MethodIWearableSensingServiceStartDetection, TransactionIWearableSensingServiceStartDetection)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWearableSensingService, MethodIWearableSensingServiceStartDetection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWearableSensingService, MethodIWearableSensingServiceStartDetection, _err)
 	}
@@ -704,7 +704,7 @@ func (p *WearableSensingServiceProxy) StopDetection(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWearableSensingService, MethodIWearableSensingServiceStopDetection, TransactionIWearableSensingServiceStopDetection)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWearableSensingService, MethodIWearableSensingServiceStopDetection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWearableSensingService, MethodIWearableSensingServiceStopDetection, _err)
 	}
@@ -745,7 +745,9 @@ func (p *WearableSensingServiceProxy) QueryServiceStatus(
 		"Landroid/os/RemoteCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if eventTypes == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(eventTypes)))
 			for _, _item := range eventTypes {
 				_data.WriteInt32(_item)
@@ -761,7 +763,9 @@ func (p *WearableSensingServiceProxy) QueryServiceStatus(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if eventTypes == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(eventTypes)))
 					for _, _item := range eventTypes {
 						_data.WriteInt32(_item)
@@ -778,7 +782,7 @@ func (p *WearableSensingServiceProxy) QueryServiceStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWearableSensingService, MethodIWearableSensingServiceQueryServiceStatus, TransactionIWearableSensingServiceQueryServiceStatus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWearableSensingService, MethodIWearableSensingServiceQueryServiceStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWearableSensingService, MethodIWearableSensingServiceQueryServiceStatus, _err)
 	}
@@ -806,7 +810,7 @@ func (p *WearableSensingServiceProxy) KillProcess(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWearableSensingService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWearableSensingService, MethodIWearableSensingServiceKillProcess, TransactionIWearableSensingServiceKillProcess)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWearableSensingService, MethodIWearableSensingServiceKillProcess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWearableSensingService, MethodIWearableSensingServiceKillProcess, _err)
 	}

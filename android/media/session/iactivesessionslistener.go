@@ -56,7 +56,9 @@ func (p *ActiveSessionsListenerProxy) OnActiveSessionsChanged(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if sessions == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(sessions)))
 			for _, _item := range sessions {
 				_data.WriteInt32(1)
@@ -70,7 +72,9 @@ func (p *ActiveSessionsListenerProxy) OnActiveSessionsChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if sessions == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(sessions)))
 					for _, _item := range sessions {
 						_data.WriteInt32(1)
@@ -83,7 +87,7 @@ func (p *ActiveSessionsListenerProxy) OnActiveSessionsChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActiveSessionsListener, MethodIActiveSessionsListenerOnActiveSessionsChanged, TransactionIActiveSessionsListenerOnActiveSessionsChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActiveSessionsListener, MethodIActiveSessionsListenerOnActiveSessionsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActiveSessionsListener, MethodIActiveSessionsListenerOnActiveSessionsChanged, _err)
 	}

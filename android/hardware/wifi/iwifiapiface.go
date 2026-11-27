@@ -66,7 +66,7 @@ func (p *WifiApIfaceProxy) GetName(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiApIface)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiApIface, MethodIWifiApIfaceGetName, TransactionIWifiApIfaceGetName)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiApIface, MethodIWifiApIfaceGetName, TransactionIWifiApIfaceGetName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiApIface, MethodIWifiApIfaceGetName, _err)
 	}
@@ -110,7 +110,7 @@ func (p *WifiApIfaceProxy) GetBridgedInstances(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiApIface)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiApIface, MethodIWifiApIfaceGetBridgedInstances, TransactionIWifiApIfaceGetBridgedInstances)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiApIface, MethodIWifiApIfaceGetBridgedInstances, TransactionIWifiApIfaceGetBridgedInstances)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiApIface, MethodIWifiApIfaceGetBridgedInstances, _err)
 	}
@@ -167,7 +167,7 @@ func (p *WifiApIfaceProxy) GetFactoryMacAddress(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiApIface)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiApIface, MethodIWifiApIfaceGetFactoryMacAddress, TransactionIWifiApIfaceGetFactoryMacAddress)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiApIface, MethodIWifiApIfaceGetFactoryMacAddress, TransactionIWifiApIfaceGetFactoryMacAddress)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiApIface, MethodIWifiApIfaceGetFactoryMacAddress, _err)
 	}
@@ -235,7 +235,7 @@ func (p *WifiApIfaceProxy) SetCountryCode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiApIface, MethodIWifiApIfaceSetCountryCode, TransactionIWifiApIfaceSetCountryCode)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiApIface, MethodIWifiApIfaceSetCountryCode, TransactionIWifiApIfaceSetCountryCode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiApIface, MethodIWifiApIfaceSetCountryCode, _err)
 	}
@@ -274,7 +274,7 @@ func (p *WifiApIfaceProxy) ResetToFactoryMacAddress(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiApIface)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiApIface, MethodIWifiApIfaceResetToFactoryMacAddress, TransactionIWifiApIfaceResetToFactoryMacAddress)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiApIface, MethodIWifiApIfaceResetToFactoryMacAddress, TransactionIWifiApIfaceResetToFactoryMacAddress)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiApIface, MethodIWifiApIfaceResetToFactoryMacAddress, _err)
 	}
@@ -337,7 +337,7 @@ func (p *WifiApIfaceProxy) SetMacAddress(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWifiApIface, MethodIWifiApIfaceSetMacAddress, TransactionIWifiApIfaceSetMacAddress)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiApIface, MethodIWifiApIfaceSetMacAddress, TransactionIWifiApIfaceSetMacAddress)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiApIface, MethodIWifiApIfaceSetMacAddress, _err)
 	}
@@ -406,9 +406,7 @@ func (s *WifiApIfaceStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteString16(_item)
@@ -423,7 +421,11 @@ func (s *WifiApIfaceStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionIWifiApIfaceSetCountryCode:
 		var _arg_code []byte

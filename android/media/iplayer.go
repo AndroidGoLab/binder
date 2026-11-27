@@ -69,7 +69,7 @@ func (p *PlayerProxy) Start(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPlayer)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlayer, MethodIPlayerStart, TransactionIPlayerStart)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlayer, MethodIPlayerStart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlayer, MethodIPlayerStart, _err)
 	}
@@ -97,7 +97,7 @@ func (p *PlayerProxy) Pause(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPlayer)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlayer, MethodIPlayerPause, TransactionIPlayerPause)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlayer, MethodIPlayerPause)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlayer, MethodIPlayerPause, _err)
 	}
@@ -125,7 +125,7 @@ func (p *PlayerProxy) Stop(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPlayer)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlayer, MethodIPlayerStop, TransactionIPlayerStop)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlayer, MethodIPlayerStop)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlayer, MethodIPlayerStop, _err)
 	}
@@ -169,7 +169,7 @@ func (p *PlayerProxy) SetVolume(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlayer, MethodIPlayerSetVolume, TransactionIPlayerSetVolume)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlayer, MethodIPlayerSetVolume)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlayer, MethodIPlayerSetVolume, _err)
 	}
@@ -213,7 +213,7 @@ func (p *PlayerProxy) SetPan(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlayer, MethodIPlayerSetPan, TransactionIPlayerSetPan)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlayer, MethodIPlayerSetPan)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlayer, MethodIPlayerSetPan, _err)
 	}
@@ -257,7 +257,7 @@ func (p *PlayerProxy) SetStartDelayMs(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlayer, MethodIPlayerSetStartDelayMs, TransactionIPlayerSetStartDelayMs)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlayer, MethodIPlayerSetStartDelayMs)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlayer, MethodIPlayerSetStartDelayMs, _err)
 	}
@@ -318,7 +318,7 @@ func (p *PlayerProxy) ApplyVolumeShaper(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPlayer, MethodIPlayerApplyVolumeShaper, TransactionIPlayerApplyVolumeShaper)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlayer, MethodIPlayerApplyVolumeShaper)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlayer, MethodIPlayerApplyVolumeShaper, _err)
 	}

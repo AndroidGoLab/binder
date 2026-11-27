@@ -54,7 +54,7 @@ func (p *NestedProxy) ProtectedByAccessNetworkState(
 	}()
 	_data.WriteInterfaceToken(DescriptorINested)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINested, MethodINestedProtectedByAccessNetworkState, TransactionINestedProtectedByAccessNetworkState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINested, MethodINestedProtectedByAccessNetworkState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINested, MethodINestedProtectedByAccessNetworkState, _err)
 	}
@@ -93,7 +93,7 @@ func (p *NestedProxy) ProtectedByReadSyncSettings(
 	}()
 	_data.WriteInterfaceToken(DescriptorINested)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINested, MethodINestedProtectedByReadSyncSettings, TransactionINestedProtectedByReadSyncSettings)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINested, MethodINestedProtectedByReadSyncSettings)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINested, MethodINestedProtectedByReadSyncSettings, _err)
 	}

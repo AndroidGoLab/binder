@@ -58,7 +58,7 @@ func (p *RecentTasksListenerProxy) OnRecentTasksChanged(
 	}()
 	_data.WriteInterfaceToken(DescriptorIRecentTasksListener)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecentTasksListener, MethodIRecentTasksListenerOnRecentTasksChanged, TransactionIRecentTasksListenerOnRecentTasksChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentTasksListener, MethodIRecentTasksListenerOnRecentTasksChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentTasksListener, MethodIRecentTasksListenerOnRecentTasksChanged, _err)
 	}
@@ -108,7 +108,7 @@ func (p *RecentTasksListenerProxy) OnRunningTaskAppeared(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecentTasksListener, MethodIRecentTasksListenerOnRunningTaskAppeared, TransactionIRecentTasksListenerOnRunningTaskAppeared)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentTasksListener, MethodIRecentTasksListenerOnRunningTaskAppeared)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentTasksListener, MethodIRecentTasksListenerOnRunningTaskAppeared, _err)
 	}
@@ -158,7 +158,7 @@ func (p *RecentTasksListenerProxy) OnRunningTaskVanished(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecentTasksListener, MethodIRecentTasksListenerOnRunningTaskVanished, TransactionIRecentTasksListenerOnRunningTaskVanished)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentTasksListener, MethodIRecentTasksListenerOnRunningTaskVanished)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentTasksListener, MethodIRecentTasksListenerOnRunningTaskVanished, _err)
 	}

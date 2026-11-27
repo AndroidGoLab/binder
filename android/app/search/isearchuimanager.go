@@ -112,7 +112,7 @@ func (p *SearchUiManagerProxy) CreateSearchSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISearchUiManager, MethodISearchUiManagerCreateSearchSession, TransactionISearchUiManagerCreateSearchSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISearchUiManager, MethodISearchUiManagerCreateSearchSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISearchUiManager, MethodISearchUiManagerCreateSearchSession, _err)
 	}
@@ -202,7 +202,7 @@ func (p *SearchUiManagerProxy) Query(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISearchUiManager, MethodISearchUiManagerQuery, TransactionISearchUiManagerQuery)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISearchUiManager, MethodISearchUiManagerQuery)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISearchUiManager, MethodISearchUiManagerQuery, _err)
 	}
@@ -290,7 +290,7 @@ func (p *SearchUiManagerProxy) NotifyEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISearchUiManager, MethodISearchUiManagerNotifyEvent, TransactionISearchUiManagerNotifyEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISearchUiManager, MethodISearchUiManagerNotifyEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISearchUiManager, MethodISearchUiManagerNotifyEvent, _err)
 	}
@@ -364,7 +364,7 @@ func (p *SearchUiManagerProxy) RegisterEmptyQueryResultUpdateCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISearchUiManager, MethodISearchUiManagerRegisterEmptyQueryResultUpdateCallback, TransactionISearchUiManagerRegisterEmptyQueryResultUpdateCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISearchUiManager, MethodISearchUiManagerRegisterEmptyQueryResultUpdateCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISearchUiManager, MethodISearchUiManagerRegisterEmptyQueryResultUpdateCallback, _err)
 	}
@@ -443,7 +443,7 @@ func (p *SearchUiManagerProxy) UnregisterEmptyQueryResultUpdateCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISearchUiManager, MethodISearchUiManagerUnregisterEmptyQueryResultUpdateCallback, TransactionISearchUiManagerUnregisterEmptyQueryResultUpdateCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISearchUiManager, MethodISearchUiManagerUnregisterEmptyQueryResultUpdateCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISearchUiManager, MethodISearchUiManagerUnregisterEmptyQueryResultUpdateCallback, _err)
 	}
@@ -509,7 +509,7 @@ func (p *SearchUiManagerProxy) DestroySearchSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISearchUiManager, MethodISearchUiManagerDestroySearchSession, TransactionISearchUiManagerDestroySearchSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISearchUiManager, MethodISearchUiManagerDestroySearchSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISearchUiManager, MethodISearchUiManagerDestroySearchSession, _err)
 	}

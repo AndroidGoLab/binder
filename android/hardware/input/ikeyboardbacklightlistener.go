@@ -83,7 +83,7 @@ func (p *KeyboardBacklightListenerProxy) OnBrightnessChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyboardBacklightListener, MethodIKeyboardBacklightListenerOnBrightnessChanged, TransactionIKeyboardBacklightListenerOnBrightnessChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyboardBacklightListener, MethodIKeyboardBacklightListenerOnBrightnessChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyboardBacklightListener, MethodIKeyboardBacklightListenerOnBrightnessChanged, _err)
 	}

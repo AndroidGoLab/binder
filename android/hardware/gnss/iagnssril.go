@@ -92,7 +92,7 @@ func (p *AGnssRilProxy) SetCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAGnssRil, MethodIAGnssRilSetCallback, TransactionIAGnssRilSetCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIAGnssRil, MethodIAGnssRilSetCallback, TransactionIAGnssRilSetCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAGnssRil, MethodIAGnssRilSetCallback, _err)
 	}
@@ -158,7 +158,7 @@ func (p *AGnssRilProxy) SetRefLocation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAGnssRil, MethodIAGnssRilSetRefLocation, TransactionIAGnssRilSetRefLocation)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIAGnssRil, MethodIAGnssRilSetRefLocation, TransactionIAGnssRilSetRefLocation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAGnssRil, MethodIAGnssRilSetRefLocation, _err)
 	}
@@ -218,7 +218,7 @@ func (p *AGnssRilProxy) SetSetId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAGnssRil, MethodIAGnssRilSetSetId, TransactionIAGnssRilSetSetId)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIAGnssRil, MethodIAGnssRilSetSetId, TransactionIAGnssRilSetSetId)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAGnssRil, MethodIAGnssRilSetSetId, _err)
 	}
@@ -279,7 +279,7 @@ func (p *AGnssRilProxy) UpdateNetworkState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAGnssRil, MethodIAGnssRilUpdateNetworkState, TransactionIAGnssRilUpdateNetworkState)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIAGnssRil, MethodIAGnssRilUpdateNetworkState, TransactionIAGnssRilUpdateNetworkState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAGnssRil, MethodIAGnssRilUpdateNetworkState, _err)
 	}
@@ -347,7 +347,7 @@ func (p *AGnssRilProxy) InjectNiSuplMessageData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAGnssRil, MethodIAGnssRilInjectNiSuplMessageData, TransactionIAGnssRilInjectNiSuplMessageData)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIAGnssRil, MethodIAGnssRilInjectNiSuplMessageData, TransactionIAGnssRilInjectNiSuplMessageData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAGnssRil, MethodIAGnssRilInjectNiSuplMessageData, _err)
 	}

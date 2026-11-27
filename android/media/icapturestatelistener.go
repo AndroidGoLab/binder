@@ -67,7 +67,7 @@ func (p *CaptureStateListenerProxy) SetCaptureState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICaptureStateListener, MethodICaptureStateListenerSetCaptureState, TransactionICaptureStateListenerSetCaptureState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICaptureStateListener, MethodICaptureStateListenerSetCaptureState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICaptureStateListener, MethodICaptureStateListenerSetCaptureState, _err)
 	}

@@ -82,11 +82,7 @@ func (p *AttestationVerificationManagerServiceProxy) VerifyAttestation(
 		if _err := requirements.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		if attestation == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(attestation)
-		}
+		_data.WriteByteArray(attestation)
 		_data.WriteInt32(1)
 		if _err := resultCallback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -108,11 +104,7 @@ func (p *AttestationVerificationManagerServiceProxy) VerifyAttestation(
 					return _err
 				}
 			case 3:
-				if attestation == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(attestation)
-				}
+				_data.WriteByteArray(attestation)
 			case 4:
 				_data.WriteInt32(1)
 				if _err := resultCallback.MarshalParcel(ctx, _data); _err != nil {
@@ -122,7 +114,7 @@ func (p *AttestationVerificationManagerServiceProxy) VerifyAttestation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAttestationVerificationManagerService, MethodIAttestationVerificationManagerServiceVerifyAttestation, TransactionIAttestationVerificationManagerServiceVerifyAttestation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAttestationVerificationManagerService, MethodIAttestationVerificationManagerServiceVerifyAttestation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAttestationVerificationManagerService, MethodIAttestationVerificationManagerServiceVerifyAttestation, _err)
 	}
@@ -194,7 +186,7 @@ func (p *AttestationVerificationManagerServiceProxy) VerifyToken(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAttestationVerificationManagerService, MethodIAttestationVerificationManagerServiceVerifyToken, TransactionIAttestationVerificationManagerServiceVerifyToken)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAttestationVerificationManagerService, MethodIAttestationVerificationManagerServiceVerifyToken)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAttestationVerificationManagerService, MethodIAttestationVerificationManagerServiceVerifyToken, _err)
 	}

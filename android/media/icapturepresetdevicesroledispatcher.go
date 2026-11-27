@@ -62,7 +62,9 @@ func (p *CapturePresetDevicesRoleDispatcherProxy) DispatchDevicesRoleChanged(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(capturePreset)
 		_data.WriteInt32(role)
-		{
+		if devices == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(devices)))
 			for _, _item := range devices {
 				_data.WriteInt32(1)
@@ -80,7 +82,9 @@ func (p *CapturePresetDevicesRoleDispatcherProxy) DispatchDevicesRoleChanged(
 			case 1:
 				_data.WriteInt32(role)
 			case 2:
-				{
+				if devices == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(devices)))
 					for _, _item := range devices {
 						_data.WriteInt32(1)
@@ -93,7 +97,7 @@ func (p *CapturePresetDevicesRoleDispatcherProxy) DispatchDevicesRoleChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICapturePresetDevicesRoleDispatcher, MethodICapturePresetDevicesRoleDispatcherDispatchDevicesRoleChanged, TransactionICapturePresetDevicesRoleDispatcherDispatchDevicesRoleChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICapturePresetDevicesRoleDispatcher, MethodICapturePresetDevicesRoleDispatcherDispatchDevicesRoleChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICapturePresetDevicesRoleDispatcher, MethodICapturePresetDevicesRoleDispatcherDispatchDevicesRoleChanged, _err)
 	}

@@ -84,7 +84,7 @@ func (p *GrammaticalInflectionManagerProxy) SetRequestedApplicationGrammaticalGe
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGrammaticalInflectionManager, MethodIGrammaticalInflectionManagerSetRequestedApplicationGrammaticalGender, TransactionIGrammaticalInflectionManagerSetRequestedApplicationGrammaticalGender)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGrammaticalInflectionManager, MethodIGrammaticalInflectionManagerSetRequestedApplicationGrammaticalGender)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGrammaticalInflectionManager, MethodIGrammaticalInflectionManagerSetRequestedApplicationGrammaticalGender, _err)
 	}
@@ -144,7 +144,7 @@ func (p *GrammaticalInflectionManagerProxy) SetSystemWideGrammaticalGender(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGrammaticalInflectionManager, MethodIGrammaticalInflectionManagerSetSystemWideGrammaticalGender, TransactionIGrammaticalInflectionManagerSetSystemWideGrammaticalGender)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGrammaticalInflectionManager, MethodIGrammaticalInflectionManagerSetSystemWideGrammaticalGender)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGrammaticalInflectionManager, MethodIGrammaticalInflectionManagerSetSystemWideGrammaticalGender, _err)
 	}
@@ -214,7 +214,7 @@ func (p *GrammaticalInflectionManagerProxy) GetSystemGrammaticalGender(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGrammaticalInflectionManager, MethodIGrammaticalInflectionManagerGetSystemGrammaticalGender, TransactionIGrammaticalInflectionManagerGetSystemGrammaticalGender)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGrammaticalInflectionManager, MethodIGrammaticalInflectionManagerGetSystemGrammaticalGender)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGrammaticalInflectionManager, MethodIGrammaticalInflectionManagerGetSystemGrammaticalGender, _err)
 	}

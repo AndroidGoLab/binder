@@ -275,7 +275,11 @@ func (u *KeyParameterValue) MarshalParcel(
 	case KeyParameterValueTagDateTime:
 		p.WriteInt64(u.DateTime)
 	case KeyParameterValueTagBlob:
-		p.WriteByteArray(u.Blob)
+		if u.Blob == nil {
+			p.WriteInt32(0)
+		} else {
+			p.WriteByteArray(u.Blob)
+		}
 	default:
 		return fmt.Errorf("unknown union tag %d for KeyParameterValue", u.Tag)
 	}

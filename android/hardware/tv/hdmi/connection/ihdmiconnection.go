@@ -63,7 +63,7 @@ func (p *HdmiConnectionProxy) GetPortInfo(
 	}()
 	_data.WriteInterfaceToken(DescriptorIHdmiConnection)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiConnection, MethodIHdmiConnectionGetPortInfo, TransactionIHdmiConnectionGetPortInfo)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHdmiConnection, MethodIHdmiConnectionGetPortInfo, TransactionIHdmiConnectionGetPortInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiConnection, MethodIHdmiConnectionGetPortInfo, _err)
 	}
@@ -141,7 +141,7 @@ func (p *HdmiConnectionProxy) IsConnected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiConnection, MethodIHdmiConnectionIsConnected, TransactionIHdmiConnectionIsConnected)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHdmiConnection, MethodIHdmiConnectionIsConnected, TransactionIHdmiConnectionIsConnected)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiConnection, MethodIHdmiConnectionIsConnected, _err)
 	}
@@ -209,7 +209,7 @@ func (p *HdmiConnectionProxy) SetCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiConnection, MethodIHdmiConnectionSetCallback, TransactionIHdmiConnectionSetCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHdmiConnection, MethodIHdmiConnectionSetCallback, TransactionIHdmiConnectionSetCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiConnection, MethodIHdmiConnectionSetCallback, _err)
 	}
@@ -274,7 +274,7 @@ func (p *HdmiConnectionProxy) SetHpdSignal(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiConnection, MethodIHdmiConnectionSetHpdSignal, TransactionIHdmiConnectionSetHpdSignal)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHdmiConnection, MethodIHdmiConnectionSetHpdSignal, TransactionIHdmiConnectionSetHpdSignal)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiConnection, MethodIHdmiConnectionSetHpdSignal, _err)
 	}
@@ -329,7 +329,7 @@ func (p *HdmiConnectionProxy) GetHpdSignal(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdmiConnection, MethodIHdmiConnectionGetHpdSignal, TransactionIHdmiConnectionGetHpdSignal)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHdmiConnection, MethodIHdmiConnectionGetHpdSignal, TransactionIHdmiConnectionGetHpdSignal)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiConnection, MethodIHdmiConnectionGetHpdSignal, _err)
 	}
@@ -394,9 +394,7 @@ func (s *HdmiConnectionStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)

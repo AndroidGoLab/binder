@@ -87,7 +87,7 @@ func (p *UidObserverProxy) OnUidGone(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUidObserver, MethodIUidObserverOnUidGone, TransactionIUidObserverOnUidGone)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUidObserver, MethodIUidObserverOnUidGone)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUidObserver, MethodIUidObserverOnUidGone, _err)
 	}
@@ -131,7 +131,7 @@ func (p *UidObserverProxy) OnUidActive(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUidObserver, MethodIUidObserverOnUidActive, TransactionIUidObserverOnUidActive)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUidObserver, MethodIUidObserverOnUidActive)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUidObserver, MethodIUidObserverOnUidActive, _err)
 	}
@@ -180,7 +180,7 @@ func (p *UidObserverProxy) OnUidIdle(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUidObserver, MethodIUidObserverOnUidIdle, TransactionIUidObserverOnUidIdle)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUidObserver, MethodIUidObserverOnUidIdle)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUidObserver, MethodIUidObserverOnUidIdle, _err)
 	}
@@ -239,7 +239,7 @@ func (p *UidObserverProxy) OnUidStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUidObserver, MethodIUidObserverOnUidStateChanged, TransactionIUidObserverOnUidStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUidObserver, MethodIUidObserverOnUidStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUidObserver, MethodIUidObserverOnUidStateChanged, _err)
 	}
@@ -288,7 +288,7 @@ func (p *UidObserverProxy) OnUidProcAdjChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUidObserver, MethodIUidObserverOnUidProcAdjChanged, TransactionIUidObserverOnUidProcAdjChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUidObserver, MethodIUidObserverOnUidProcAdjChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUidObserver, MethodIUidObserverOnUidProcAdjChanged, _err)
 	}
@@ -337,7 +337,7 @@ func (p *UidObserverProxy) OnUidCachedChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUidObserver, MethodIUidObserverOnUidCachedChanged, TransactionIUidObserverOnUidCachedChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUidObserver, MethodIUidObserverOnUidCachedChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUidObserver, MethodIUidObserverOnUidCachedChanged, _err)
 	}

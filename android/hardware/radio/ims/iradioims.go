@@ -110,7 +110,7 @@ func (p *RadioImsProxy) SetSrvccCallInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioIms, MethodIRadioImsSetSrvccCallInfo, TransactionIRadioImsSetSrvccCallInfo)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioIms, MethodIRadioImsSetSrvccCallInfo, TransactionIRadioImsSetSrvccCallInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioIms, MethodIRadioImsSetSrvccCallInfo, _err)
 	}
@@ -165,7 +165,7 @@ func (p *RadioImsProxy) UpdateImsRegistrationInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioIms, MethodIRadioImsUpdateImsRegistrationInfo, TransactionIRadioImsUpdateImsRegistrationInfo)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioIms, MethodIRadioImsUpdateImsRegistrationInfo, TransactionIRadioImsUpdateImsRegistrationInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioIms, MethodIRadioImsUpdateImsRegistrationInfo, _err)
 	}
@@ -229,7 +229,7 @@ func (p *RadioImsProxy) StartImsTraffic(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioIms, MethodIRadioImsStartImsTraffic, TransactionIRadioImsStartImsTraffic)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioIms, MethodIRadioImsStartImsTraffic, TransactionIRadioImsStartImsTraffic)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioIms, MethodIRadioImsStartImsTraffic, _err)
 	}
@@ -278,7 +278,7 @@ func (p *RadioImsProxy) StopImsTraffic(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioIms, MethodIRadioImsStopImsTraffic, TransactionIRadioImsStopImsTraffic)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioIms, MethodIRadioImsStopImsTraffic, TransactionIRadioImsStopImsTraffic)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioIms, MethodIRadioImsStopImsTraffic, _err)
 	}
@@ -327,7 +327,7 @@ func (p *RadioImsProxy) TriggerEpsFallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioIms, MethodIRadioImsTriggerEpsFallback, TransactionIRadioImsTriggerEpsFallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioIms, MethodIRadioImsTriggerEpsFallback, TransactionIRadioImsTriggerEpsFallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioIms, MethodIRadioImsTriggerEpsFallback, _err)
 	}
@@ -388,7 +388,7 @@ func (p *RadioImsProxy) SetResponseFunctions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioIms, MethodIRadioImsSetResponseFunctions, TransactionIRadioImsSetResponseFunctions)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioIms, MethodIRadioImsSetResponseFunctions, TransactionIRadioImsSetResponseFunctions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioIms, MethodIRadioImsSetResponseFunctions, _err)
 	}
@@ -447,7 +447,7 @@ func (p *RadioImsProxy) SendAnbrQuery(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioIms, MethodIRadioImsSendAnbrQuery, TransactionIRadioImsSendAnbrQuery)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioIms, MethodIRadioImsSendAnbrQuery, TransactionIRadioImsSendAnbrQuery)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioIms, MethodIRadioImsSendAnbrQuery, _err)
 	}
@@ -512,7 +512,7 @@ func (p *RadioImsProxy) UpdateImsCallStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioIms, MethodIRadioImsUpdateImsCallStatus, TransactionIRadioImsUpdateImsCallStatus)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioIms, MethodIRadioImsUpdateImsCallStatus, TransactionIRadioImsUpdateImsCallStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioIms, MethodIRadioImsUpdateImsCallStatus, _err)
 	}

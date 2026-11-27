@@ -119,7 +119,7 @@ func (p *SensorsProxy) Activate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensors, MethodISensorsActivate, TransactionISensorsActivate)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISensors, MethodISensorsActivate, TransactionISensorsActivate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISensors, MethodISensorsActivate, _err)
 	}
@@ -184,7 +184,7 @@ func (p *SensorsProxy) Batch(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensors, MethodISensorsBatch, TransactionISensorsBatch)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISensors, MethodISensorsBatch, TransactionISensorsBatch)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISensors, MethodISensorsBatch, _err)
 	}
@@ -249,7 +249,7 @@ func (p *SensorsProxy) ConfigDirectReport(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensors, MethodISensorsConfigDirectReport, TransactionISensorsConfigDirectReport)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISensors, MethodISensorsConfigDirectReport, TransactionISensorsConfigDirectReport)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISensors, MethodISensorsConfigDirectReport, _err)
 	}
@@ -309,7 +309,7 @@ func (p *SensorsProxy) Flush(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensors, MethodISensorsFlush, TransactionISensorsFlush)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISensors, MethodISensorsFlush, TransactionISensorsFlush)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISensors, MethodISensorsFlush, _err)
 	}
@@ -348,7 +348,7 @@ func (p *SensorsProxy) GetSensorsList(
 	}()
 	_data.WriteInterfaceToken(DescriptorISensors)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensors, MethodISensorsGetSensorsList, TransactionISensorsGetSensorsList)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISensors, MethodISensorsGetSensorsList, TransactionISensorsGetSensorsList)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISensors, MethodISensorsGetSensorsList, _err)
 	}
@@ -456,7 +456,7 @@ func (p *SensorsProxy) Initialize(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensors, MethodISensorsInitialize, TransactionISensorsInitialize)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISensors, MethodISensorsInitialize, TransactionISensorsInitialize)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISensors, MethodISensorsInitialize, _err)
 	}
@@ -522,7 +522,7 @@ func (p *SensorsProxy) InjectSensorData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensors, MethodISensorsInjectSensorData, TransactionISensorsInjectSensorData)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISensors, MethodISensorsInjectSensorData, TransactionISensorsInjectSensorData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISensors, MethodISensorsInjectSensorData, _err)
 	}
@@ -583,7 +583,7 @@ func (p *SensorsProxy) RegisterDirectChannel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensors, MethodISensorsRegisterDirectChannel, TransactionISensorsRegisterDirectChannel)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISensors, MethodISensorsRegisterDirectChannel, TransactionISensorsRegisterDirectChannel)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISensors, MethodISensorsRegisterDirectChannel, _err)
 	}
@@ -643,7 +643,7 @@ func (p *SensorsProxy) SetOperationMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensors, MethodISensorsSetOperationMode, TransactionISensorsSetOperationMode)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISensors, MethodISensorsSetOperationMode, TransactionISensorsSetOperationMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISensors, MethodISensorsSetOperationMode, _err)
 	}
@@ -698,7 +698,7 @@ func (p *SensorsProxy) UnregisterDirectChannel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensors, MethodISensorsUnregisterDirectChannel, TransactionISensorsUnregisterDirectChannel)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISensors, MethodISensorsUnregisterDirectChannel, TransactionISensorsUnregisterDirectChannel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISensors, MethodISensorsUnregisterDirectChannel, _err)
 	}
@@ -831,9 +831,7 @@ func (s *SensorsStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)

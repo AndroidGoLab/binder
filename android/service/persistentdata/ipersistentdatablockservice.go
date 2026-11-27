@@ -92,26 +92,18 @@ func (p *PersistentDataBlockServiceProxy) Write(
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if data == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(data)
-		}
+		_data.WriteByteArray(data)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if data == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(data)
-				}
+				_data.WriteByteArray(data)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceWrite, TransactionIPersistentDataBlockServiceWrite)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceWrite)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceWrite, _err)
 	}
@@ -155,7 +147,7 @@ func (p *PersistentDataBlockServiceProxy) Read(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPersistentDataBlockService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceRead, TransactionIPersistentDataBlockServiceRead)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceRead)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceRead, _err)
 	}
@@ -199,7 +191,7 @@ func (p *PersistentDataBlockServiceProxy) Wipe(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPersistentDataBlockService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceWipe, TransactionIPersistentDataBlockServiceWipe)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceWipe)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceWipe, _err)
 	}
@@ -238,7 +230,7 @@ func (p *PersistentDataBlockServiceProxy) GetDataBlockSize(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPersistentDataBlockService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceGetDataBlockSize, TransactionIPersistentDataBlockServiceGetDataBlockSize)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceGetDataBlockSize)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceGetDataBlockSize, _err)
 	}
@@ -282,7 +274,7 @@ func (p *PersistentDataBlockServiceProxy) GetMaximumDataBlockSize(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPersistentDataBlockService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceGetMaximumDataBlockSize, TransactionIPersistentDataBlockServiceGetMaximumDataBlockSize)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceGetMaximumDataBlockSize)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceGetMaximumDataBlockSize, _err)
 	}
@@ -342,7 +334,7 @@ func (p *PersistentDataBlockServiceProxy) SetOemUnlockEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceSetOemUnlockEnabled, TransactionIPersistentDataBlockServiceSetOemUnlockEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceSetOemUnlockEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceSetOemUnlockEnabled, _err)
 	}
@@ -381,7 +373,7 @@ func (p *PersistentDataBlockServiceProxy) GetOemUnlockEnabled(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPersistentDataBlockService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceGetOemUnlockEnabled, TransactionIPersistentDataBlockServiceGetOemUnlockEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceGetOemUnlockEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceGetOemUnlockEnabled, _err)
 	}
@@ -425,7 +417,7 @@ func (p *PersistentDataBlockServiceProxy) GetFlashLockState(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPersistentDataBlockService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceGetFlashLockState, TransactionIPersistentDataBlockServiceGetFlashLockState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceGetFlashLockState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceGetFlashLockState, _err)
 	}
@@ -469,7 +461,7 @@ func (p *PersistentDataBlockServiceProxy) HasFrpCredentialHandle(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPersistentDataBlockService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceHasFrpCredentialHandle, TransactionIPersistentDataBlockServiceHasFrpCredentialHandle)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceHasFrpCredentialHandle)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceHasFrpCredentialHandle, _err)
 	}
@@ -513,7 +505,7 @@ func (p *PersistentDataBlockServiceProxy) GetPersistentDataPackageName(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPersistentDataBlockService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceGetPersistentDataPackageName, TransactionIPersistentDataBlockServiceGetPersistentDataPackageName)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceGetPersistentDataPackageName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceGetPersistentDataPackageName, _err)
 	}
@@ -557,7 +549,7 @@ func (p *PersistentDataBlockServiceProxy) IsFactoryResetProtectionActive(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPersistentDataBlockService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceIsFactoryResetProtectionActive, TransactionIPersistentDataBlockServiceIsFactoryResetProtectionActive)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceIsFactoryResetProtectionActive)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceIsFactoryResetProtectionActive, _err)
 	}
@@ -606,26 +598,18 @@ func (p *PersistentDataBlockServiceProxy) DeactivateFactoryResetProtection(
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if secret == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(secret)
-		}
+		_data.WriteByteArray(secret)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if secret == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(secret)
-				}
+				_data.WriteByteArray(secret)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceDeactivateFactoryResetProtection, TransactionIPersistentDataBlockServiceDeactivateFactoryResetProtection)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceDeactivateFactoryResetProtection)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceDeactivateFactoryResetProtection, _err)
 	}
@@ -674,26 +658,18 @@ func (p *PersistentDataBlockServiceProxy) SetFactoryResetProtectionSecret(
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if secret == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(secret)
-		}
+		_data.WriteByteArray(secret)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if secret == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(secret)
-				}
+				_data.WriteByteArray(secret)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceSetFactoryResetProtectionSecret, TransactionIPersistentDataBlockServiceSetFactoryResetProtectionSecret)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceSetFactoryResetProtectionSecret)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceSetFactoryResetProtectionSecret, _err)
 	}

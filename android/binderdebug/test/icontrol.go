@@ -51,7 +51,7 @@ func (p *ControlProxy) Continue(
 	}()
 	_data.WriteInterfaceToken(DescriptorIControl)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIControl, MethodIControlContinue, TransactionIControlContinue)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIControl, MethodIControlContinue)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIControl, MethodIControlContinue, _err)
 	}

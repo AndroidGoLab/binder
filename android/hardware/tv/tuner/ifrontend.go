@@ -111,7 +111,7 @@ func (p *FrontendProxy) SetCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendSetCallback, TransactionIFrontendSetCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendSetCallback, TransactionIFrontendSetCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFrontend, MethodIFrontendSetCallback, _err)
 	}
@@ -177,7 +177,7 @@ func (p *FrontendProxy) Tune(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendTune, TransactionIFrontendTune)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendTune, TransactionIFrontendTune)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFrontend, MethodIFrontendTune, _err)
 	}
@@ -216,7 +216,7 @@ func (p *FrontendProxy) StopTune(
 	}()
 	_data.WriteInterfaceToken(DescriptorIFrontend)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendStopTune, TransactionIFrontendStopTune)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendStopTune, TransactionIFrontendStopTune)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFrontend, MethodIFrontendStopTune, _err)
 	}
@@ -255,7 +255,7 @@ func (p *FrontendProxy) Close(
 	}()
 	_data.WriteInterfaceToken(DescriptorIFrontend)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendClose, TransactionIFrontendClose)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendClose, TransactionIFrontendClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFrontend, MethodIFrontendClose, _err)
 	}
@@ -321,7 +321,7 @@ func (p *FrontendProxy) Scan(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendScan, TransactionIFrontendScan)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendScan, TransactionIFrontendScan)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFrontend, MethodIFrontendScan, _err)
 	}
@@ -360,7 +360,7 @@ func (p *FrontendProxy) StopScan(
 	}()
 	_data.WriteInterfaceToken(DescriptorIFrontend)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendStopScan, TransactionIFrontendStopScan)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendStopScan, TransactionIFrontendStopScan)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFrontend, MethodIFrontendStopScan, _err)
 	}
@@ -425,7 +425,7 @@ func (p *FrontendProxy) GetStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendGetStatus, TransactionIFrontendGetStatus)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendGetStatus, TransactionIFrontendGetStatus)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFrontend, MethodIFrontendGetStatus, _err)
 	}
@@ -503,7 +503,7 @@ func (p *FrontendProxy) SetLnb(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendSetLnb, TransactionIFrontendSetLnb)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendSetLnb, TransactionIFrontendSetLnb)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFrontend, MethodIFrontendSetLnb, _err)
 	}
@@ -558,7 +558,7 @@ func (p *FrontendProxy) LinkCiCam(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendLinkCiCam, TransactionIFrontendLinkCiCam)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendLinkCiCam, TransactionIFrontendLinkCiCam)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFrontend, MethodIFrontendLinkCiCam, _err)
 	}
@@ -618,7 +618,7 @@ func (p *FrontendProxy) UnlinkCiCam(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendUnlinkCiCam, TransactionIFrontendUnlinkCiCam)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendUnlinkCiCam, TransactionIFrontendUnlinkCiCam)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFrontend, MethodIFrontendUnlinkCiCam, _err)
 	}
@@ -657,7 +657,7 @@ func (p *FrontendProxy) GetHardwareInfo(
 	}()
 	_data.WriteInterfaceToken(DescriptorIFrontend)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendGetHardwareInfo, TransactionIFrontendGetHardwareInfo)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendGetHardwareInfo, TransactionIFrontendGetHardwareInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFrontend, MethodIFrontendGetHardwareInfo, _err)
 	}
@@ -717,7 +717,7 @@ func (p *FrontendProxy) RemoveOutputPid(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendRemoveOutputPid, TransactionIFrontendRemoveOutputPid)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendRemoveOutputPid, TransactionIFrontendRemoveOutputPid)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFrontend, MethodIFrontendRemoveOutputPid, _err)
 	}
@@ -782,7 +782,7 @@ func (p *FrontendProxy) GetFrontendStatusReadiness(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendGetFrontendStatusReadiness, TransactionIFrontendGetFrontendStatusReadiness)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendGetFrontendStatusReadiness, TransactionIFrontendGetFrontendStatusReadiness)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFrontend, MethodIFrontendGetFrontendStatusReadiness, _err)
 	}
@@ -984,9 +984,7 @@ func (s *FrontendStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
@@ -1087,9 +1085,7 @@ func (s *FrontendStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(int32(_item))

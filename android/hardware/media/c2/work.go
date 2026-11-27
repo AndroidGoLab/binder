@@ -22,14 +22,16 @@ func (s *Work) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	p.WriteByteArray(s.ChainInfo)
+	if s.ChainInfo == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.ChainInfo)
+	}
 	p.WriteInt32(1) // non-null indicator
 	if _err := s.Input.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	if s.Worklets == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Worklets)))
 		for _, _item := range s.Worklets {
 			p.WriteInt32(1)

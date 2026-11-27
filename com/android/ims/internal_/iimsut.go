@@ -109,7 +109,7 @@ func (p *ImsUtProxy) Close(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsUt)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsUt, MethodIImsUtClose, TransactionIImsUtClose)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUt, MethodIImsUtClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUt, MethodIImsUtClose, _err)
 	}
@@ -164,7 +164,7 @@ func (p *ImsUtProxy) QueryCallBarring(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsUt, MethodIImsUtQueryCallBarring, TransactionIImsUtQueryCallBarring)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUt, MethodIImsUtQueryCallBarring)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUt, MethodIImsUtQueryCallBarring, _err)
 	}
@@ -229,7 +229,7 @@ func (p *ImsUtProxy) QueryCallForward(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsUt, MethodIImsUtQueryCallForward, TransactionIImsUtQueryCallForward)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUt, MethodIImsUtQueryCallForward)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUt, MethodIImsUtQueryCallForward, _err)
 	}
@@ -273,7 +273,7 @@ func (p *ImsUtProxy) QueryCallWaiting(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsUt)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsUt, MethodIImsUtQueryCallWaiting, TransactionIImsUtQueryCallWaiting)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUt, MethodIImsUtQueryCallWaiting)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUt, MethodIImsUtQueryCallWaiting, _err)
 	}
@@ -317,7 +317,7 @@ func (p *ImsUtProxy) QueryCLIR(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsUt)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsUt, MethodIImsUtQueryCLIR, TransactionIImsUtQueryCLIR)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUt, MethodIImsUtQueryCLIR)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUt, MethodIImsUtQueryCLIR, _err)
 	}
@@ -361,7 +361,7 @@ func (p *ImsUtProxy) QueryCLIP(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsUt)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsUt, MethodIImsUtQueryCLIP, TransactionIImsUtQueryCLIP)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUt, MethodIImsUtQueryCLIP)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUt, MethodIImsUtQueryCLIP, _err)
 	}
@@ -405,7 +405,7 @@ func (p *ImsUtProxy) QueryCOLR(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsUt)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsUt, MethodIImsUtQueryCOLR, TransactionIImsUtQueryCOLR)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUt, MethodIImsUtQueryCOLR)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUt, MethodIImsUtQueryCOLR, _err)
 	}
@@ -449,7 +449,7 @@ func (p *ImsUtProxy) QueryCOLP(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsUt)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsUt, MethodIImsUtQueryCOLP, TransactionIImsUtQueryCOLP)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUt, MethodIImsUtQueryCOLP)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUt, MethodIImsUtQueryCOLP, _err)
 	}
@@ -519,7 +519,7 @@ func (p *ImsUtProxy) Transact(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsUt, MethodIImsUtTransact, TransactionIImsUtTransact)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUt, MethodIImsUtTransact)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUt, MethodIImsUtTransact, _err)
 	}
@@ -579,7 +579,9 @@ func (p *ImsUtProxy) UpdateCallBarring(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cbType)
 		_data.WriteInt32(action)
-		{
+		if barrList == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(barrList)))
 			for _, _item := range barrList {
 				_data.WriteString16(_item)
@@ -594,7 +596,9 @@ func (p *ImsUtProxy) UpdateCallBarring(
 			case 1:
 				_data.WriteInt32(action)
 			case 2:
-				{
+				if barrList == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(barrList)))
 					for _, _item := range barrList {
 						_data.WriteString16(_item)
@@ -604,7 +608,7 @@ func (p *ImsUtProxy) UpdateCallBarring(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsUt, MethodIImsUtUpdateCallBarring, TransactionIImsUtUpdateCallBarring)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUt, MethodIImsUtUpdateCallBarring)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUt, MethodIImsUtUpdateCallBarring, _err)
 	}
@@ -684,7 +688,7 @@ func (p *ImsUtProxy) UpdateCallForward(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsUt, MethodIImsUtUpdateCallForward, TransactionIImsUtUpdateCallForward)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUt, MethodIImsUtUpdateCallForward)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUt, MethodIImsUtUpdateCallForward, _err)
 	}
@@ -749,7 +753,7 @@ func (p *ImsUtProxy) UpdateCallWaiting(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsUt, MethodIImsUtUpdateCallWaiting, TransactionIImsUtUpdateCallWaiting)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUt, MethodIImsUtUpdateCallWaiting)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUt, MethodIImsUtUpdateCallWaiting, _err)
 	}
@@ -809,7 +813,7 @@ func (p *ImsUtProxy) UpdateCLIR(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsUt, MethodIImsUtUpdateCLIR, TransactionIImsUtUpdateCLIR)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUt, MethodIImsUtUpdateCLIR)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUt, MethodIImsUtUpdateCLIR, _err)
 	}
@@ -869,7 +873,7 @@ func (p *ImsUtProxy) UpdateCLIP(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsUt, MethodIImsUtUpdateCLIP, TransactionIImsUtUpdateCLIP)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUt, MethodIImsUtUpdateCLIP)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUt, MethodIImsUtUpdateCLIP, _err)
 	}
@@ -929,7 +933,7 @@ func (p *ImsUtProxy) UpdateCOLR(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsUt, MethodIImsUtUpdateCOLR, TransactionIImsUtUpdateCOLR)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUt, MethodIImsUtUpdateCOLR)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUt, MethodIImsUtUpdateCOLR, _err)
 	}
@@ -989,7 +993,7 @@ func (p *ImsUtProxy) UpdateCOLP(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsUt, MethodIImsUtUpdateCOLP, TransactionIImsUtUpdateCOLP)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUt, MethodIImsUtUpdateCOLP)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUt, MethodIImsUtUpdateCOLP, _err)
 	}
@@ -1057,7 +1061,7 @@ func (p *ImsUtProxy) SetListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsUt, MethodIImsUtSetListener, TransactionIImsUtSetListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUt, MethodIImsUtSetListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUt, MethodIImsUtSetListener, _err)
 	}
@@ -1122,7 +1126,7 @@ func (p *ImsUtProxy) QueryCallBarringForServiceClass(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsUt, MethodIImsUtQueryCallBarringForServiceClass, TransactionIImsUtQueryCallBarringForServiceClass)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUt, MethodIImsUtQueryCallBarringForServiceClass)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUt, MethodIImsUtQueryCallBarringForServiceClass, _err)
 	}
@@ -1179,7 +1183,9 @@ func (p *ImsUtProxy) UpdateCallBarringForServiceClass(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cbType)
 		_data.WriteInt32(action)
-		{
+		if barrList == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(barrList)))
 			for _, _item := range barrList {
 				_data.WriteString16(_item)
@@ -1195,7 +1201,9 @@ func (p *ImsUtProxy) UpdateCallBarringForServiceClass(
 			case 1:
 				_data.WriteInt32(action)
 			case 2:
-				{
+				if barrList == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(barrList)))
 					for _, _item := range barrList {
 						_data.WriteString16(_item)
@@ -1207,7 +1215,7 @@ func (p *ImsUtProxy) UpdateCallBarringForServiceClass(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsUt, MethodIImsUtUpdateCallBarringForServiceClass, TransactionIImsUtUpdateCallBarringForServiceClass)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUt, MethodIImsUtUpdateCallBarringForServiceClass)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUt, MethodIImsUtUpdateCallBarringForServiceClass, _err)
 	}
@@ -1266,7 +1274,9 @@ func (p *ImsUtProxy) UpdateCallBarringWithPassword(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cbType)
 		_data.WriteInt32(action)
-		{
+		if barrList == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(barrList)))
 			for _, _item := range barrList {
 				_data.WriteString16(_item)
@@ -1283,7 +1293,9 @@ func (p *ImsUtProxy) UpdateCallBarringWithPassword(
 			case 1:
 				_data.WriteInt32(action)
 			case 2:
-				{
+				if barrList == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(barrList)))
 					for _, _item := range barrList {
 						_data.WriteString16(_item)
@@ -1297,7 +1309,7 @@ func (p *ImsUtProxy) UpdateCallBarringWithPassword(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsUt, MethodIImsUtUpdateCallBarringWithPassword, TransactionIImsUtUpdateCallBarringWithPassword)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUt, MethodIImsUtUpdateCallBarringWithPassword)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUt, MethodIImsUtUpdateCallBarringWithPassword, _err)
 	}

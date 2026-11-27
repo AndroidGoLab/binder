@@ -40,7 +40,11 @@ func (s *AptxAdaptiveConfiguration) MarshalParcel(
 	}
 	p.WriteInt32(int32(s.InputMode))
 	p.WriteInt32(s.InputFadeDurationMs)
-	p.WriteByteArray(s.AptxAdaptiveConfigStream)
+	if s.AptxAdaptiveConfigStream == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.AptxAdaptiveConfigStream)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

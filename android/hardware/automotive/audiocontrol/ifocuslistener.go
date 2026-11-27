@@ -82,7 +82,7 @@ func (p *FocusListenerProxy) AbandonAudioFocus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFocusListener, MethodIFocusListenerAbandonAudioFocus, TransactionIFocusListenerAbandonAudioFocus)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFocusListener, MethodIFocusListenerAbandonAudioFocus, TransactionIFocusListenerAbandonAudioFocus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFocusListener, MethodIFocusListenerAbandonAudioFocus, _err)
 	}
@@ -136,7 +136,7 @@ func (p *FocusListenerProxy) RequestAudioFocus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFocusListener, MethodIFocusListenerRequestAudioFocus, TransactionIFocusListenerRequestAudioFocus)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFocusListener, MethodIFocusListenerRequestAudioFocus, TransactionIFocusListenerRequestAudioFocus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFocusListener, MethodIFocusListenerRequestAudioFocus, _err)
 	}
@@ -191,7 +191,7 @@ func (p *FocusListenerProxy) AbandonAudioFocusWithMetaData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFocusListener, MethodIFocusListenerAbandonAudioFocusWithMetaData, TransactionIFocusListenerAbandonAudioFocusWithMetaData)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFocusListener, MethodIFocusListenerAbandonAudioFocusWithMetaData, TransactionIFocusListenerAbandonAudioFocusWithMetaData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFocusListener, MethodIFocusListenerAbandonAudioFocusWithMetaData, _err)
 	}
@@ -251,7 +251,7 @@ func (p *FocusListenerProxy) RequestAudioFocusWithMetaData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFocusListener, MethodIFocusListenerRequestAudioFocusWithMetaData, TransactionIFocusListenerRequestAudioFocusWithMetaData)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFocusListener, MethodIFocusListenerRequestAudioFocusWithMetaData, TransactionIFocusListenerRequestAudioFocusWithMetaData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFocusListener, MethodIFocusListenerRequestAudioFocusWithMetaData, _err)
 	}

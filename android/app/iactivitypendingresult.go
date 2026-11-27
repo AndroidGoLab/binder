@@ -88,7 +88,7 @@ func (p *ActivityPendingResultProxy) SendResult(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityPendingResult, MethodIActivityPendingResultSendResult, TransactionIActivityPendingResultSendResult)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityPendingResult, MethodIActivityPendingResultSendResult)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityPendingResult, MethodIActivityPendingResultSendResult, _err)
 	}

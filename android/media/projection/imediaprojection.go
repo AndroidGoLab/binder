@@ -109,7 +109,7 @@ func (p *MediaProjectionProxy) Start(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjection, MethodIMediaProjectionStart, TransactionIMediaProjectionStart)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjection, MethodIMediaProjectionStart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjection, MethodIMediaProjectionStart, _err)
 	}
@@ -153,7 +153,7 @@ func (p *MediaProjectionProxy) Stop(
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaProjection)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjection, MethodIMediaProjectionStop, TransactionIMediaProjectionStop)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjection, MethodIMediaProjectionStop)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjection, MethodIMediaProjectionStop, _err)
 	}
@@ -192,7 +192,7 @@ func (p *MediaProjectionProxy) CanProjectAudio(
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaProjection)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjection, MethodIMediaProjectionCanProjectAudio, TransactionIMediaProjectionCanProjectAudio)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjection, MethodIMediaProjectionCanProjectAudio)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjection, MethodIMediaProjectionCanProjectAudio, _err)
 	}
@@ -236,7 +236,7 @@ func (p *MediaProjectionProxy) CanProjectVideo(
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaProjection)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjection, MethodIMediaProjectionCanProjectVideo, TransactionIMediaProjectionCanProjectVideo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjection, MethodIMediaProjectionCanProjectVideo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjection, MethodIMediaProjectionCanProjectVideo, _err)
 	}
@@ -280,7 +280,7 @@ func (p *MediaProjectionProxy) CanProjectSecureVideo(
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaProjection)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjection, MethodIMediaProjectionCanProjectSecureVideo, TransactionIMediaProjectionCanProjectSecureVideo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjection, MethodIMediaProjectionCanProjectSecureVideo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjection, MethodIMediaProjectionCanProjectSecureVideo, _err)
 	}
@@ -340,7 +340,7 @@ func (p *MediaProjectionProxy) ApplyVirtualDisplayFlags(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjection, MethodIMediaProjectionApplyVirtualDisplayFlags, TransactionIMediaProjectionApplyVirtualDisplayFlags)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjection, MethodIMediaProjectionApplyVirtualDisplayFlags)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjection, MethodIMediaProjectionApplyVirtualDisplayFlags, _err)
 	}
@@ -408,7 +408,7 @@ func (p *MediaProjectionProxy) RegisterCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjection, MethodIMediaProjectionRegisterCallback, TransactionIMediaProjectionRegisterCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjection, MethodIMediaProjectionRegisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjection, MethodIMediaProjectionRegisterCallback, _err)
 	}
@@ -476,7 +476,7 @@ func (p *MediaProjectionProxy) UnregisterCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjection, MethodIMediaProjectionUnregisterCallback, TransactionIMediaProjectionUnregisterCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjection, MethodIMediaProjectionUnregisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjection, MethodIMediaProjectionUnregisterCallback, _err)
 	}
@@ -520,7 +520,7 @@ func (p *MediaProjectionProxy) GetLaunchCookie(
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaProjection)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjection, MethodIMediaProjectionGetLaunchCookie, TransactionIMediaProjectionGetLaunchCookie)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjection, MethodIMediaProjectionGetLaunchCookie)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjection, MethodIMediaProjectionGetLaunchCookie, _err)
 	}
@@ -591,7 +591,7 @@ func (p *MediaProjectionProxy) SetLaunchCookie(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjection, MethodIMediaProjectionSetLaunchCookie, TransactionIMediaProjectionSetLaunchCookie)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjection, MethodIMediaProjectionSetLaunchCookie)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjection, MethodIMediaProjectionSetLaunchCookie, _err)
 	}
@@ -630,7 +630,7 @@ func (p *MediaProjectionProxy) IsValid(
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaProjection)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjection, MethodIMediaProjectionIsValid, TransactionIMediaProjectionIsValid)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjection, MethodIMediaProjectionIsValid)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjection, MethodIMediaProjectionIsValid, _err)
 	}
@@ -690,7 +690,7 @@ func (p *MediaProjectionProxy) NotifyVirtualDisplayCreated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjection, MethodIMediaProjectionNotifyVirtualDisplayCreated, TransactionIMediaProjectionNotifyVirtualDisplayCreated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjection, MethodIMediaProjectionNotifyVirtualDisplayCreated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjection, MethodIMediaProjectionNotifyVirtualDisplayCreated, _err)
 	}

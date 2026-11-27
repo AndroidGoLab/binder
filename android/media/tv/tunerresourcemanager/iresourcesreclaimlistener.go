@@ -51,7 +51,7 @@ func (p *ResourcesReclaimListenerProxy) OnReclaimResources(
 	}()
 	_data.WriteInterfaceToken(DescriptorIResourcesReclaimListener)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIResourcesReclaimListener, MethodIResourcesReclaimListenerOnReclaimResources, TransactionIResourcesReclaimListenerOnReclaimResources)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIResourcesReclaimListener, MethodIResourcesReclaimListenerOnReclaimResources)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIResourcesReclaimListener, MethodIResourcesReclaimListenerOnReclaimResources, _err)
 	}

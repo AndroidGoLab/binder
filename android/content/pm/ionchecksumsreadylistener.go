@@ -56,7 +56,9 @@ func (p *OnChecksumsReadyListenerProxy) OnChecksumsReady(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if checksums == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(checksums)))
 			for _, _item := range checksums {
 				_data.WriteInt32(1)
@@ -70,7 +72,9 @@ func (p *OnChecksumsReadyListenerProxy) OnChecksumsReady(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if checksums == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(checksums)))
 					for _, _item := range checksums {
 						_data.WriteInt32(1)
@@ -83,7 +87,7 @@ func (p *OnChecksumsReadyListenerProxy) OnChecksumsReady(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnChecksumsReadyListener, MethodIOnChecksumsReadyListenerOnChecksumsReady, TransactionIOnChecksumsReadyListenerOnChecksumsReady)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnChecksumsReadyListener, MethodIOnChecksumsReadyListenerOnChecksumsReady)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnChecksumsReadyListener, MethodIOnChecksumsReadyListenerOnChecksumsReady, _err)
 	}

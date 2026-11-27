@@ -83,7 +83,7 @@ func (p *GnssBatchingCallbackProxy) GnssLocationBatchCb(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssBatchingCallback, MethodIGnssBatchingCallbackGnssLocationBatchCb, TransactionIGnssBatchingCallbackGnssLocationBatchCb)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssBatchingCallback, MethodIGnssBatchingCallbackGnssLocationBatchCb, TransactionIGnssBatchingCallbackGnssLocationBatchCb)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssBatchingCallback, MethodIGnssBatchingCallbackGnssLocationBatchCb, _err)
 	}

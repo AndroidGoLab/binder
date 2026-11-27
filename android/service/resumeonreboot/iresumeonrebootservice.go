@@ -68,11 +68,7 @@ func (p *ResumeOnRebootServiceProxy) WrapSecret(
 		"Landroid/os/RemoteCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if unwrappedBlob == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(unwrappedBlob)
-		}
+		_data.WriteByteArray(unwrappedBlob)
 		_data.WriteInt64(lifeTimeInMillis)
 		_data.WriteInt32(1)
 		if _err := resultCallback.MarshalParcel(ctx, _data); _err != nil {
@@ -83,11 +79,7 @@ func (p *ResumeOnRebootServiceProxy) WrapSecret(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if unwrappedBlob == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(unwrappedBlob)
-				}
+				_data.WriteByteArray(unwrappedBlob)
 			case 1:
 				_data.WriteInt64(lifeTimeInMillis)
 			case 2:
@@ -99,7 +91,7 @@ func (p *ResumeOnRebootServiceProxy) WrapSecret(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIResumeOnRebootService, MethodIResumeOnRebootServiceWrapSecret, TransactionIResumeOnRebootServiceWrapSecret)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIResumeOnRebootService, MethodIResumeOnRebootServiceWrapSecret)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIResumeOnRebootService, MethodIResumeOnRebootServiceWrapSecret, _err)
 	}
@@ -138,11 +130,7 @@ func (p *ResumeOnRebootServiceProxy) Unwrap(
 		"Landroid/os/RemoteCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if wrappedBlob == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(wrappedBlob)
-		}
+		_data.WriteByteArray(wrappedBlob)
 		_data.WriteInt32(1)
 		if _err := resultCallback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -152,11 +140,7 @@ func (p *ResumeOnRebootServiceProxy) Unwrap(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if wrappedBlob == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(wrappedBlob)
-				}
+				_data.WriteByteArray(wrappedBlob)
 			case 1:
 				_data.WriteInt32(1)
 				if _err := resultCallback.MarshalParcel(ctx, _data); _err != nil {
@@ -166,7 +150,7 @@ func (p *ResumeOnRebootServiceProxy) Unwrap(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIResumeOnRebootService, MethodIResumeOnRebootServiceUnwrap, TransactionIResumeOnRebootServiceUnwrap)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIResumeOnRebootService, MethodIResumeOnRebootServiceUnwrap)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIResumeOnRebootService, MethodIResumeOnRebootServiceUnwrap, _err)
 	}

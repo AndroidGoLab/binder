@@ -122,7 +122,7 @@ func (p *WificondProxy) CreateApInterface(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWificond, MethodIWificondCreateApInterface, TransactionIWificondCreateApInterface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWificond, MethodIWificondCreateApInterface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWificond, MethodIWificondCreateApInterface, _err)
 	}
@@ -194,7 +194,7 @@ func (p *WificondProxy) CreateClientInterface(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWificond, MethodIWificondCreateClientInterface, TransactionIWificondCreateClientInterface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWificond, MethodIWificondCreateClientInterface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWificond, MethodIWificondCreateClientInterface, _err)
 	}
@@ -262,7 +262,7 @@ func (p *WificondProxy) TearDownApInterface(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWificond, MethodIWificondTearDownApInterface, TransactionIWificondTearDownApInterface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWificond, MethodIWificondTearDownApInterface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWificond, MethodIWificondTearDownApInterface, _err)
 	}
@@ -322,7 +322,7 @@ func (p *WificondProxy) TearDownClientInterface(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWificond, MethodIWificondTearDownClientInterface, TransactionIWificondTearDownClientInterface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWificond, MethodIWificondTearDownClientInterface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWificond, MethodIWificondTearDownClientInterface, _err)
 	}
@@ -366,7 +366,7 @@ func (p *WificondProxy) TearDownInterfaces(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWificond)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWificond, MethodIWificondTearDownInterfaces, TransactionIWificondTearDownInterfaces)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWificond, MethodIWificondTearDownInterfaces)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWificond, MethodIWificondTearDownInterfaces, _err)
 	}
@@ -409,7 +409,7 @@ func (p *WificondProxy) GetClientInterfaces(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIWificond)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWificond, MethodIWificondGetClientInterfaces, TransactionIWificondGetClientInterfaces)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWificond, MethodIWificondGetClientInterfaces)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWificond, MethodIWificondGetClientInterfaces, _err)
 	}
@@ -476,7 +476,7 @@ func (p *WificondProxy) GetApInterfaces(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIWificond)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWificond, MethodIWificondGetApInterfaces, TransactionIWificondGetApInterfaces)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWificond, MethodIWificondGetApInterfaces)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWificond, MethodIWificondGetApInterfaces, _err)
 	}
@@ -539,7 +539,7 @@ func (p *WificondProxy) GetAvailable2gChannels(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWificond)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWificond, MethodIWificondGetAvailable2gChannels, TransactionIWificondGetAvailable2gChannels)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWificond, MethodIWificondGetAvailable2gChannels)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWificond, MethodIWificondGetAvailable2gChannels, _err)
 	}
@@ -596,7 +596,7 @@ func (p *WificondProxy) GetAvailable5gNonDFSChannels(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWificond)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWificond, MethodIWificondGetAvailable5gNonDFSChannels, TransactionIWificondGetAvailable5gNonDFSChannels)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWificond, MethodIWificondGetAvailable5gNonDFSChannels)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWificond, MethodIWificondGetAvailable5gNonDFSChannels, _err)
 	}
@@ -653,7 +653,7 @@ func (p *WificondProxy) GetAvailableDFSChannels(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWificond)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWificond, MethodIWificondGetAvailableDFSChannels, TransactionIWificondGetAvailableDFSChannels)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWificond, MethodIWificondGetAvailableDFSChannels)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWificond, MethodIWificondGetAvailableDFSChannels, _err)
 	}
@@ -710,7 +710,7 @@ func (p *WificondProxy) GetAvailable6gChannels(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWificond)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWificond, MethodIWificondGetAvailable6gChannels, TransactionIWificondGetAvailable6gChannels)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWificond, MethodIWificondGetAvailable6gChannels)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWificond, MethodIWificondGetAvailable6gChannels, _err)
 	}
@@ -767,7 +767,7 @@ func (p *WificondProxy) GetAvailable60gChannels(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWificond)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWificond, MethodIWificondGetAvailable60gChannels, TransactionIWificondGetAvailable60gChannels)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWificond, MethodIWificondGetAvailable60gChannels)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWificond, MethodIWificondGetAvailable60gChannels, _err)
 	}
@@ -848,7 +848,7 @@ func (p *WificondProxy) RegisterCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWificond, MethodIWificondRegisterCallback, TransactionIWificondRegisterCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWificond, MethodIWificondRegisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWificond, MethodIWificondRegisterCallback, _err)
 	}
@@ -900,7 +900,7 @@ func (p *WificondProxy) UnregisterCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWificond, MethodIWificondUnregisterCallback, TransactionIWificondUnregisterCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWificond, MethodIWificondUnregisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWificond, MethodIWificondUnregisterCallback, _err)
 	}
@@ -952,7 +952,7 @@ func (p *WificondProxy) RegisterWificondEventCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWificond, MethodIWificondRegisterWificondEventCallback, TransactionIWificondRegisterWificondEventCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWificond, MethodIWificondRegisterWificondEventCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWificond, MethodIWificondRegisterWificondEventCallback, _err)
 	}
@@ -1004,7 +1004,7 @@ func (p *WificondProxy) UnregisterWificondEventCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWificond, MethodIWificondUnregisterWificondEventCallback, TransactionIWificondUnregisterWificondEventCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWificond, MethodIWificondUnregisterWificondEventCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWificond, MethodIWificondUnregisterWificondEventCallback, _err)
 	}
@@ -1048,7 +1048,7 @@ func (p *WificondProxy) GetDeviceWiphyCapabilities(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWificond, MethodIWificondGetDeviceWiphyCapabilities, TransactionIWificondGetDeviceWiphyCapabilities)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWificond, MethodIWificondGetDeviceWiphyCapabilities)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWificond, MethodIWificondGetDeviceWiphyCapabilities, _err)
 	}
@@ -1097,7 +1097,7 @@ func (p *WificondProxy) NotifyCountryCodeChanged(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWificond)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWificond, MethodIWificondNotifyCountryCodeChanged, TransactionIWificondNotifyCountryCodeChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWificond, MethodIWificondNotifyCountryCodeChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWificond, MethodIWificondNotifyCountryCodeChanged, _err)
 	}

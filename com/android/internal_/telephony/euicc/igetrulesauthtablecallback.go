@@ -79,7 +79,7 @@ func (p *GetRulesAuthTableCallbackProxy) OnComplete(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGetRulesAuthTableCallback, MethodIGetRulesAuthTableCallbackOnComplete, TransactionIGetRulesAuthTableCallbackOnComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGetRulesAuthTableCallback, MethodIGetRulesAuthTableCallbackOnComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGetRulesAuthTableCallback, MethodIGetRulesAuthTableCallbackOnComplete, _err)
 	}

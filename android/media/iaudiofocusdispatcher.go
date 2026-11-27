@@ -75,7 +75,7 @@ func (p *AudioFocusDispatcherProxy) DispatchAudioFocusChange(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFocusDispatcher, MethodIAudioFocusDispatcherDispatchAudioFocusChange, TransactionIAudioFocusDispatcherDispatchAudioFocusChange)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFocusDispatcher, MethodIAudioFocusDispatcherDispatchAudioFocusChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFocusDispatcher, MethodIAudioFocusDispatcherDispatchAudioFocusChange, _err)
 	}
@@ -124,7 +124,7 @@ func (p *AudioFocusDispatcherProxy) DispatchFocusResultFromExtPolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFocusDispatcher, MethodIAudioFocusDispatcherDispatchFocusResultFromExtPolicy, TransactionIAudioFocusDispatcherDispatchFocusResultFromExtPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFocusDispatcher, MethodIAudioFocusDispatcherDispatchFocusResultFromExtPolicy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFocusDispatcher, MethodIAudioFocusDispatcherDispatchFocusResultFromExtPolicy, _err)
 	}

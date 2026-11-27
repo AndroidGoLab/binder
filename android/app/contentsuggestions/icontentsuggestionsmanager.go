@@ -114,7 +114,7 @@ func (p *ContentSuggestionsManagerProxy) ProvideContextImage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerProvideContextImage, TransactionIContentSuggestionsManagerProvideContextImage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerProvideContextImage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerProvideContextImage, _err)
 	}
@@ -184,7 +184,7 @@ func (p *ContentSuggestionsManagerProxy) ProvideContextBitmap(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerProvideContextBitmap, TransactionIContentSuggestionsManagerProvideContextBitmap)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerProvideContextBitmap)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerProvideContextBitmap, _err)
 	}
@@ -252,7 +252,7 @@ func (p *ContentSuggestionsManagerProxy) SuggestContentSelections(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerSuggestContentSelections, TransactionIContentSuggestionsManagerSuggestContentSelections)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerSuggestContentSelections)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerSuggestContentSelections, _err)
 	}
@@ -320,7 +320,7 @@ func (p *ContentSuggestionsManagerProxy) ClassifyContentSelections(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerClassifyContentSelections, TransactionIContentSuggestionsManagerClassifyContentSelections)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerClassifyContentSelections)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerClassifyContentSelections, _err)
 	}
@@ -384,7 +384,7 @@ func (p *ContentSuggestionsManagerProxy) NotifyInteraction(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerNotifyInteraction, TransactionIContentSuggestionsManagerNotifyInteraction)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerNotifyInteraction)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerNotifyInteraction, _err)
 	}
@@ -441,7 +441,7 @@ func (p *ContentSuggestionsManagerProxy) IsEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerIsEnabled, TransactionIContentSuggestionsManagerIsEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerIsEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerIsEnabled, _err)
 	}
@@ -485,7 +485,7 @@ func (p *ContentSuggestionsManagerProxy) ResetTemporaryService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerResetTemporaryService, TransactionIContentSuggestionsManagerResetTemporaryService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerResetTemporaryService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerResetTemporaryService, _err)
 	}
@@ -539,7 +539,7 @@ func (p *ContentSuggestionsManagerProxy) SetTemporaryService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerSetTemporaryService, TransactionIContentSuggestionsManagerSetTemporaryService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerSetTemporaryService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerSetTemporaryService, _err)
 	}
@@ -588,7 +588,7 @@ func (p *ContentSuggestionsManagerProxy) SetDefaultServiceEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerSetDefaultServiceEnabled, TransactionIContentSuggestionsManagerSetDefaultServiceEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerSetDefaultServiceEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerSetDefaultServiceEnabled, _err)
 	}

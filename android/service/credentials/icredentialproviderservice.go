@@ -92,7 +92,7 @@ func (p *CredentialProviderServiceProxy) OnBeginGetCredential(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICredentialProviderService, MethodICredentialProviderServiceOnBeginGetCredential, TransactionICredentialProviderServiceOnBeginGetCredential)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICredentialProviderService, MethodICredentialProviderServiceOnBeginGetCredential)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICredentialProviderService, MethodICredentialProviderServiceOnBeginGetCredential, _err)
 	}
@@ -155,7 +155,7 @@ func (p *CredentialProviderServiceProxy) OnBeginCreateCredential(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICredentialProviderService, MethodICredentialProviderServiceOnBeginCreateCredential, TransactionICredentialProviderServiceOnBeginCreateCredential)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICredentialProviderService, MethodICredentialProviderServiceOnBeginCreateCredential)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICredentialProviderService, MethodICredentialProviderServiceOnBeginCreateCredential, _err)
 	}
@@ -218,7 +218,7 @@ func (p *CredentialProviderServiceProxy) OnClearCredentialState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICredentialProviderService, MethodICredentialProviderServiceOnClearCredentialState, TransactionICredentialProviderServiceOnClearCredentialState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICredentialProviderService, MethodICredentialProviderServiceOnClearCredentialState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICredentialProviderService, MethodICredentialProviderServiceOnClearCredentialState, _err)
 	}

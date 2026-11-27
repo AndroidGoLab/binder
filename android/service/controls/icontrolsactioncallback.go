@@ -85,7 +85,7 @@ func (p *ControlsActionCallbackProxy) Accept(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIControlsActionCallback, MethodIControlsActionCallbackAccept, TransactionIControlsActionCallbackAccept)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIControlsActionCallback, MethodIControlsActionCallbackAccept)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIControlsActionCallback, MethodIControlsActionCallbackAccept, _err)
 	}

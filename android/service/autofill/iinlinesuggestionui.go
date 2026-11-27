@@ -78,7 +78,7 @@ func (p *InlineSuggestionUiProxy) GetSurfacePackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInlineSuggestionUi, MethodIInlineSuggestionUiGetSurfacePackage, TransactionIInlineSuggestionUiGetSurfacePackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInlineSuggestionUi, MethodIInlineSuggestionUiGetSurfacePackage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInlineSuggestionUi, MethodIInlineSuggestionUiGetSurfacePackage, _err)
 	}
@@ -106,7 +106,7 @@ func (p *InlineSuggestionUiProxy) ReleaseSurfaceControlViewHost(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInlineSuggestionUi)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInlineSuggestionUi, MethodIInlineSuggestionUiReleaseSurfaceControlViewHost, TransactionIInlineSuggestionUiReleaseSurfaceControlViewHost)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInlineSuggestionUi, MethodIInlineSuggestionUiReleaseSurfaceControlViewHost)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInlineSuggestionUi, MethodIInlineSuggestionUiReleaseSurfaceControlViewHost, _err)
 	}

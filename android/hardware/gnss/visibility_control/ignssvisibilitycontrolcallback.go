@@ -76,7 +76,7 @@ func (p *GnssVisibilityControlCallbackProxy) NfwNotifyCb(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssVisibilityControlCallback, MethodIGnssVisibilityControlCallbackNfwNotifyCb, TransactionIGnssVisibilityControlCallbackNfwNotifyCb)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssVisibilityControlCallback, MethodIGnssVisibilityControlCallbackNfwNotifyCb, TransactionIGnssVisibilityControlCallbackNfwNotifyCb)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssVisibilityControlCallback, MethodIGnssVisibilityControlCallbackNfwNotifyCb, _err)
 	}
@@ -115,7 +115,7 @@ func (p *GnssVisibilityControlCallbackProxy) IsInEmergencySession(
 	}()
 	_data.WriteInterfaceToken(DescriptorIGnssVisibilityControlCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssVisibilityControlCallback, MethodIGnssVisibilityControlCallbackIsInEmergencySession, TransactionIGnssVisibilityControlCallbackIsInEmergencySession)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssVisibilityControlCallback, MethodIGnssVisibilityControlCallbackIsInEmergencySession, TransactionIGnssVisibilityControlCallbackIsInEmergencySession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssVisibilityControlCallback, MethodIGnssVisibilityControlCallbackIsInEmergencySession, _err)
 	}

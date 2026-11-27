@@ -88,7 +88,7 @@ func (p *ResourcesManagerProxy) DumpResources(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIResourcesManager, MethodIResourcesManagerDumpResources, TransactionIResourcesManagerDumpResources)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIResourcesManager, MethodIResourcesManagerDumpResources)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIResourcesManager, MethodIResourcesManagerDumpResources, _err)
 	}

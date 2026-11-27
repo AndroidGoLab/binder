@@ -108,7 +108,7 @@ func (p *AudioControlProxy) OnAudioFocusChange(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioControl, MethodIAudioControlOnAudioFocusChange, TransactionIAudioControlOnAudioFocusChange)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIAudioControl, MethodIAudioControlOnAudioFocusChange, TransactionIAudioControlOnAudioFocusChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioControl, MethodIAudioControlOnAudioFocusChange, _err)
 	}
@@ -168,7 +168,7 @@ func (p *AudioControlProxy) OnDevicesToDuckChange(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioControl, MethodIAudioControlOnDevicesToDuckChange, TransactionIAudioControlOnDevicesToDuckChange)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIAudioControl, MethodIAudioControlOnDevicesToDuckChange, TransactionIAudioControlOnDevicesToDuckChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioControl, MethodIAudioControlOnDevicesToDuckChange, _err)
 	}
@@ -228,7 +228,7 @@ func (p *AudioControlProxy) OnDevicesToMuteChange(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioControl, MethodIAudioControlOnDevicesToMuteChange, TransactionIAudioControlOnDevicesToMuteChange)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIAudioControl, MethodIAudioControlOnDevicesToMuteChange, TransactionIAudioControlOnDevicesToMuteChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioControl, MethodIAudioControlOnDevicesToMuteChange, _err)
 	}
@@ -280,7 +280,7 @@ func (p *AudioControlProxy) RegisterFocusListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioControl, MethodIAudioControlRegisterFocusListener, TransactionIAudioControlRegisterFocusListener)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIAudioControl, MethodIAudioControlRegisterFocusListener, TransactionIAudioControlRegisterFocusListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioControl, MethodIAudioControlRegisterFocusListener, _err)
 	}
@@ -324,7 +324,7 @@ func (p *AudioControlProxy) SetBalanceTowardRight(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioControl, MethodIAudioControlSetBalanceTowardRight, TransactionIAudioControlSetBalanceTowardRight)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIAudioControl, MethodIAudioControlSetBalanceTowardRight, TransactionIAudioControlSetBalanceTowardRight)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioControl, MethodIAudioControlSetBalanceTowardRight, _err)
 	}
@@ -368,7 +368,7 @@ func (p *AudioControlProxy) SetFadeTowardFront(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioControl, MethodIAudioControlSetFadeTowardFront, TransactionIAudioControlSetFadeTowardFront)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIAudioControl, MethodIAudioControlSetFadeTowardFront, TransactionIAudioControlSetFadeTowardFront)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioControl, MethodIAudioControlSetFadeTowardFront, _err)
 	}
@@ -428,7 +428,7 @@ func (p *AudioControlProxy) OnAudioFocusChangeWithMetaData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioControl, MethodIAudioControlOnAudioFocusChangeWithMetaData, TransactionIAudioControlOnAudioFocusChangeWithMetaData)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIAudioControl, MethodIAudioControlOnAudioFocusChangeWithMetaData, TransactionIAudioControlOnAudioFocusChangeWithMetaData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioControl, MethodIAudioControlOnAudioFocusChangeWithMetaData, _err)
 	}
@@ -503,7 +503,7 @@ func (p *AudioControlProxy) SetAudioDeviceGainsChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioControl, MethodIAudioControlSetAudioDeviceGainsChanged, TransactionIAudioControlSetAudioDeviceGainsChanged)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIAudioControl, MethodIAudioControlSetAudioDeviceGainsChanged, TransactionIAudioControlSetAudioDeviceGainsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioControl, MethodIAudioControlSetAudioDeviceGainsChanged, _err)
 	}
@@ -555,7 +555,7 @@ func (p *AudioControlProxy) RegisterGainCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioControl, MethodIAudioControlRegisterGainCallback, TransactionIAudioControlRegisterGainCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIAudioControl, MethodIAudioControlRegisterGainCallback, TransactionIAudioControlRegisterGainCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioControl, MethodIAudioControlRegisterGainCallback, _err)
 	}
@@ -607,7 +607,7 @@ func (p *AudioControlProxy) SetModuleChangeCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioControl, MethodIAudioControlSetModuleChangeCallback, TransactionIAudioControlSetModuleChangeCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIAudioControl, MethodIAudioControlSetModuleChangeCallback, TransactionIAudioControlSetModuleChangeCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioControl, MethodIAudioControlSetModuleChangeCallback, _err)
 	}
@@ -651,7 +651,7 @@ func (p *AudioControlProxy) ClearModuleChangeCallback(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioControl)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioControl, MethodIAudioControlClearModuleChangeCallback, TransactionIAudioControlClearModuleChangeCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIAudioControl, MethodIAudioControlClearModuleChangeCallback, TransactionIAudioControlClearModuleChangeCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioControl, MethodIAudioControlClearModuleChangeCallback, _err)
 	}

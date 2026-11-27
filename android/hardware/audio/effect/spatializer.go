@@ -148,9 +148,7 @@ func (u *Spatializer) MarshalParcel(
 			return _err
 		}
 	case SpatializerTagSupportedChannelLayout:
-		if u.SupportedChannelLayout == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.SupportedChannelLayout)))
 			for _, _item := range u.SupportedChannelLayout {
 				p.WriteInt32(1)

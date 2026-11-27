@@ -146,7 +146,7 @@ func (p *KeyguardServiceProxy) SetOccluded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardService, MethodIKeyguardServiceSetOccluded, TransactionIKeyguardServiceSetOccluded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceSetOccluded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceSetOccluded, _err)
 	}
@@ -198,7 +198,7 @@ func (p *KeyguardServiceProxy) AddStateMonitorCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardService, MethodIKeyguardServiceAddStateMonitorCallback, TransactionIKeyguardServiceAddStateMonitorCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceAddStateMonitorCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceAddStateMonitorCallback, _err)
 	}
@@ -250,7 +250,7 @@ func (p *KeyguardServiceProxy) VerifyUnlock(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardService, MethodIKeyguardServiceVerifyUnlock, TransactionIKeyguardServiceVerifyUnlock)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceVerifyUnlock)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceVerifyUnlock, _err)
 	}
@@ -307,7 +307,7 @@ func (p *KeyguardServiceProxy) Dismiss(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardService, MethodIKeyguardServiceDismiss, TransactionIKeyguardServiceDismiss)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceDismiss)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceDismiss, _err)
 	}
@@ -335,7 +335,7 @@ func (p *KeyguardServiceProxy) OnDreamingStarted(
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardService, MethodIKeyguardServiceOnDreamingStarted, TransactionIKeyguardServiceOnDreamingStarted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnDreamingStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceOnDreamingStarted, _err)
 	}
@@ -363,7 +363,7 @@ func (p *KeyguardServiceProxy) OnDreamingStopped(
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardService, MethodIKeyguardServiceOnDreamingStopped, TransactionIKeyguardServiceOnDreamingStopped)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnDreamingStopped)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceOnDreamingStopped, _err)
 	}
@@ -407,7 +407,7 @@ func (p *KeyguardServiceProxy) OnStartedGoingToSleep(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardService, MethodIKeyguardServiceOnStartedGoingToSleep, TransactionIKeyguardServiceOnStartedGoingToSleep)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnStartedGoingToSleep)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceOnStartedGoingToSleep, _err)
 	}
@@ -456,7 +456,7 @@ func (p *KeyguardServiceProxy) OnFinishedGoingToSleep(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardService, MethodIKeyguardServiceOnFinishedGoingToSleep, TransactionIKeyguardServiceOnFinishedGoingToSleep)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnFinishedGoingToSleep)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceOnFinishedGoingToSleep, _err)
 	}
@@ -505,7 +505,7 @@ func (p *KeyguardServiceProxy) OnStartedWakingUp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardService, MethodIKeyguardServiceOnStartedWakingUp, TransactionIKeyguardServiceOnStartedWakingUp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnStartedWakingUp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceOnStartedWakingUp, _err)
 	}
@@ -533,7 +533,7 @@ func (p *KeyguardServiceProxy) OnFinishedWakingUp(
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardService, MethodIKeyguardServiceOnFinishedWakingUp, TransactionIKeyguardServiceOnFinishedWakingUp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnFinishedWakingUp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceOnFinishedWakingUp, _err)
 	}
@@ -585,7 +585,7 @@ func (p *KeyguardServiceProxy) OnScreenTurningOn(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardService, MethodIKeyguardServiceOnScreenTurningOn, TransactionIKeyguardServiceOnScreenTurningOn)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnScreenTurningOn)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceOnScreenTurningOn, _err)
 	}
@@ -613,7 +613,7 @@ func (p *KeyguardServiceProxy) OnScreenTurnedOn(
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardService, MethodIKeyguardServiceOnScreenTurnedOn, TransactionIKeyguardServiceOnScreenTurnedOn)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnScreenTurnedOn)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceOnScreenTurnedOn, _err)
 	}
@@ -641,7 +641,7 @@ func (p *KeyguardServiceProxy) OnScreenTurningOff(
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardService, MethodIKeyguardServiceOnScreenTurningOff, TransactionIKeyguardServiceOnScreenTurningOff)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnScreenTurningOff)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceOnScreenTurningOff, _err)
 	}
@@ -669,7 +669,7 @@ func (p *KeyguardServiceProxy) OnScreenTurnedOff(
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardService, MethodIKeyguardServiceOnScreenTurnedOff, TransactionIKeyguardServiceOnScreenTurnedOff)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnScreenTurnedOff)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceOnScreenTurnedOff, _err)
 	}
@@ -713,7 +713,7 @@ func (p *KeyguardServiceProxy) SetKeyguardEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardService, MethodIKeyguardServiceSetKeyguardEnabled, TransactionIKeyguardServiceSetKeyguardEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceSetKeyguardEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceSetKeyguardEnabled, _err)
 	}
@@ -741,7 +741,7 @@ func (p *KeyguardServiceProxy) OnSystemReady(
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardService, MethodIKeyguardServiceOnSystemReady, TransactionIKeyguardServiceOnSystemReady)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnSystemReady)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceOnSystemReady, _err)
 	}
@@ -795,7 +795,7 @@ func (p *KeyguardServiceProxy) DoKeyguardTimeout(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardService, MethodIKeyguardServiceDoKeyguardTimeout, TransactionIKeyguardServiceDoKeyguardTimeout)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceDoKeyguardTimeout)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceDoKeyguardTimeout, _err)
 	}
@@ -839,7 +839,7 @@ func (p *KeyguardServiceProxy) SetSwitchingUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardService, MethodIKeyguardServiceSetSwitchingUser, TransactionIKeyguardServiceSetSwitchingUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceSetSwitchingUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceSetSwitchingUser, _err)
 	}
@@ -883,7 +883,7 @@ func (p *KeyguardServiceProxy) SetCurrentUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardService, MethodIKeyguardServiceSetCurrentUser, TransactionIKeyguardServiceSetCurrentUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceSetCurrentUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceSetCurrentUser, _err)
 	}
@@ -911,7 +911,7 @@ func (p *KeyguardServiceProxy) OnBootCompleted(
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardService, MethodIKeyguardServiceOnBootCompleted, TransactionIKeyguardServiceOnBootCompleted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnBootCompleted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceOnBootCompleted, _err)
 	}
@@ -960,7 +960,7 @@ func (p *KeyguardServiceProxy) StartKeyguardExitAnimation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardService, MethodIKeyguardServiceStartKeyguardExitAnimation, TransactionIKeyguardServiceStartKeyguardExitAnimation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceStartKeyguardExitAnimation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceStartKeyguardExitAnimation, _err)
 	}
@@ -988,7 +988,7 @@ func (p *KeyguardServiceProxy) OnShortPowerPressedGoHome(
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardService, MethodIKeyguardServiceOnShortPowerPressedGoHome, TransactionIKeyguardServiceOnShortPowerPressedGoHome)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnShortPowerPressedGoHome)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceOnShortPowerPressedGoHome, _err)
 	}
@@ -1042,7 +1042,7 @@ func (p *KeyguardServiceProxy) DismissKeyguardToLaunch(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardService, MethodIKeyguardServiceDismissKeyguardToLaunch, TransactionIKeyguardServiceDismissKeyguardToLaunch)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceDismissKeyguardToLaunch)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceDismissKeyguardToLaunch, _err)
 	}
@@ -1086,7 +1086,7 @@ func (p *KeyguardServiceProxy) OnSystemKeyPressed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardService, MethodIKeyguardServiceOnSystemKeyPressed, TransactionIKeyguardServiceOnSystemKeyPressed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnSystemKeyPressed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceOnSystemKeyPressed, _err)
 	}
@@ -1114,7 +1114,7 @@ func (p *KeyguardServiceProxy) ShowDismissibleKeyguard(
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardService, MethodIKeyguardServiceShowDismissibleKeyguard, TransactionIKeyguardServiceShowDismissibleKeyguard)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceShowDismissibleKeyguard)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceShowDismissibleKeyguard, _err)
 	}

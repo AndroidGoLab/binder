@@ -19,7 +19,11 @@ func (s *EphemeralStorageKeyResponse) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	p.WriteByteArray(s.EphemeralKey)
+	if s.EphemeralKey == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.EphemeralKey)
+	}
 	p.WriteByteArray(s.UpgradedBlob)
 
 	parcel.WriteParcelableFooter(p, _headerPos)

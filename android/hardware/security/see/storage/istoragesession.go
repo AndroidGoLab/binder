@@ -66,7 +66,7 @@ func (p *StorageSessionProxy) CommitChanges(
 	}()
 	_data.WriteInterfaceToken(DescriptorIStorageSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageSession, MethodIStorageSessionCommitChanges, TransactionIStorageSessionCommitChanges)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageSession, MethodIStorageSessionCommitChanges)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageSession, MethodIStorageSessionCommitChanges, _err)
 	}
@@ -105,7 +105,7 @@ func (p *StorageSessionProxy) AbandonChanges(
 	}()
 	_data.WriteInterfaceToken(DescriptorIStorageSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageSession, MethodIStorageSessionAbandonChanges, TransactionIStorageSessionAbandonChanges)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageSession, MethodIStorageSessionAbandonChanges)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageSession, MethodIStorageSessionAbandonChanges, _err)
 	}
@@ -175,7 +175,7 @@ func (p *StorageSessionProxy) OpenFile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageSession, MethodIStorageSessionOpenFile, TransactionIStorageSessionOpenFile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageSession, MethodIStorageSessionOpenFile)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageSession, MethodIStorageSessionOpenFile, _err)
 	}
@@ -254,7 +254,7 @@ func (p *StorageSessionProxy) DeleteFile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageSession, MethodIStorageSessionDeleteFile, TransactionIStorageSessionDeleteFile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageSession, MethodIStorageSessionDeleteFile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageSession, MethodIStorageSessionDeleteFile, _err)
 	}
@@ -325,7 +325,7 @@ func (p *StorageSessionProxy) RenameFile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageSession, MethodIStorageSessionRenameFile, TransactionIStorageSessionRenameFile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageSession, MethodIStorageSessionRenameFile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageSession, MethodIStorageSessionRenameFile, _err)
 	}
@@ -389,7 +389,7 @@ func (p *StorageSessionProxy) OpenDir(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStorageSession, MethodIStorageSessionOpenDir, TransactionIStorageSessionOpenDir)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageSession, MethodIStorageSessionOpenDir)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageSession, MethodIStorageSessionOpenDir, _err)
 	}

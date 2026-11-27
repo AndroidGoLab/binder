@@ -196,7 +196,7 @@ func (p *PhoneStateListenerProxy) OnServiceStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnServiceStateChanged, TransactionIPhoneStateListenerOnServiceStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnServiceStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnServiceStateChanged, _err)
 	}
@@ -240,7 +240,7 @@ func (p *PhoneStateListenerProxy) OnSignalStrengthChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnSignalStrengthChanged, TransactionIPhoneStateListenerOnSignalStrengthChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnSignalStrengthChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnSignalStrengthChanged, _err)
 	}
@@ -284,7 +284,7 @@ func (p *PhoneStateListenerProxy) OnMessageWaitingIndicatorChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnMessageWaitingIndicatorChanged, TransactionIPhoneStateListenerOnMessageWaitingIndicatorChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnMessageWaitingIndicatorChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnMessageWaitingIndicatorChanged, _err)
 	}
@@ -328,7 +328,7 @@ func (p *PhoneStateListenerProxy) OnCallForwardingIndicatorChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCallForwardingIndicatorChanged, TransactionIPhoneStateListenerOnCallForwardingIndicatorChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCallForwardingIndicatorChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCallForwardingIndicatorChanged, _err)
 	}
@@ -378,7 +378,7 @@ func (p *PhoneStateListenerProxy) OnCellLocationChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCellLocationChanged, TransactionIPhoneStateListenerOnCellLocationChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCellLocationChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCellLocationChanged, _err)
 	}
@@ -427,7 +427,7 @@ func (p *PhoneStateListenerProxy) OnLegacyCallStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnLegacyCallStateChanged, TransactionIPhoneStateListenerOnLegacyCallStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnLegacyCallStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnLegacyCallStateChanged, _err)
 	}
@@ -471,7 +471,7 @@ func (p *PhoneStateListenerProxy) OnCallStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCallStateChanged, TransactionIPhoneStateListenerOnCallStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCallStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCallStateChanged, _err)
 	}
@@ -520,7 +520,7 @@ func (p *PhoneStateListenerProxy) OnDataConnectionStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnDataConnectionStateChanged, TransactionIPhoneStateListenerOnDataConnectionStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnDataConnectionStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnDataConnectionStateChanged, _err)
 	}
@@ -564,7 +564,7 @@ func (p *PhoneStateListenerProxy) OnDataActivity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnDataActivity, TransactionIPhoneStateListenerOnDataActivity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnDataActivity)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnDataActivity, _err)
 	}
@@ -614,7 +614,7 @@ func (p *PhoneStateListenerProxy) OnSignalStrengthsChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnSignalStrengthsChanged, TransactionIPhoneStateListenerOnSignalStrengthsChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnSignalStrengthsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnSignalStrengthsChanged, _err)
 	}
@@ -647,7 +647,9 @@ func (p *PhoneStateListenerProxy) OnCellInfoChanged(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if cellInfo == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(cellInfo)))
 			for _, _item := range cellInfo {
 				_data.WriteInt32(1)
@@ -661,7 +663,9 @@ func (p *PhoneStateListenerProxy) OnCellInfoChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if cellInfo == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(cellInfo)))
 					for _, _item := range cellInfo {
 						_data.WriteInt32(1)
@@ -674,7 +678,7 @@ func (p *PhoneStateListenerProxy) OnCellInfoChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCellInfoChanged, TransactionIPhoneStateListenerOnCellInfoChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCellInfoChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCellInfoChanged, _err)
 	}
@@ -724,7 +728,7 @@ func (p *PhoneStateListenerProxy) OnPreciseCallStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnPreciseCallStateChanged, TransactionIPhoneStateListenerOnPreciseCallStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnPreciseCallStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnPreciseCallStateChanged, _err)
 	}
@@ -774,7 +778,7 @@ func (p *PhoneStateListenerProxy) OnPreciseDataConnectionStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnPreciseDataConnectionStateChanged, TransactionIPhoneStateListenerOnPreciseDataConnectionStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnPreciseDataConnectionStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnPreciseDataConnectionStateChanged, _err)
 	}
@@ -824,7 +828,7 @@ func (p *PhoneStateListenerProxy) OnDataConnectionRealTimeInfoChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnDataConnectionRealTimeInfoChanged, TransactionIPhoneStateListenerOnDataConnectionRealTimeInfoChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnDataConnectionRealTimeInfoChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnDataConnectionRealTimeInfoChanged, _err)
 	}
@@ -868,7 +872,7 @@ func (p *PhoneStateListenerProxy) OnSrvccStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnSrvccStateChanged, TransactionIPhoneStateListenerOnSrvccStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnSrvccStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnSrvccStateChanged, _err)
 	}
@@ -912,7 +916,7 @@ func (p *PhoneStateListenerProxy) OnVoiceActivationStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnVoiceActivationStateChanged, TransactionIPhoneStateListenerOnVoiceActivationStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnVoiceActivationStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnVoiceActivationStateChanged, _err)
 	}
@@ -956,7 +960,7 @@ func (p *PhoneStateListenerProxy) OnDataActivationStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnDataActivationStateChanged, TransactionIPhoneStateListenerOnDataActivationStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnDataActivationStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnDataActivationStateChanged, _err)
 	}
@@ -989,26 +993,18 @@ func (p *PhoneStateListenerProxy) OnOemHookRawEvent(
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if rawData == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(rawData)
-		}
+		_data.WriteByteArray(rawData)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if rawData == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(rawData)
-				}
+				_data.WriteByteArray(rawData)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnOemHookRawEvent, TransactionIPhoneStateListenerOnOemHookRawEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnOemHookRawEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnOemHookRawEvent, _err)
 	}
@@ -1052,7 +1048,7 @@ func (p *PhoneStateListenerProxy) OnCarrierNetworkChange(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCarrierNetworkChange, TransactionIPhoneStateListenerOnCarrierNetworkChange)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCarrierNetworkChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCarrierNetworkChange, _err)
 	}
@@ -1096,7 +1092,7 @@ func (p *PhoneStateListenerProxy) OnUserMobileDataStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnUserMobileDataStateChanged, TransactionIPhoneStateListenerOnUserMobileDataStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnUserMobileDataStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnUserMobileDataStateChanged, _err)
 	}
@@ -1146,7 +1142,7 @@ func (p *PhoneStateListenerProxy) OnDisplayInfoChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnDisplayInfoChanged, TransactionIPhoneStateListenerOnDisplayInfoChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnDisplayInfoChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnDisplayInfoChanged, _err)
 	}
@@ -1196,7 +1192,7 @@ func (p *PhoneStateListenerProxy) OnPhoneCapabilityChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnPhoneCapabilityChanged, TransactionIPhoneStateListenerOnPhoneCapabilityChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnPhoneCapabilityChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnPhoneCapabilityChanged, _err)
 	}
@@ -1240,7 +1236,7 @@ func (p *PhoneStateListenerProxy) OnActiveDataSubIdChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnActiveDataSubIdChanged, TransactionIPhoneStateListenerOnActiveDataSubIdChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnActiveDataSubIdChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnActiveDataSubIdChanged, _err)
 	}
@@ -1284,7 +1280,7 @@ func (p *PhoneStateListenerProxy) OnRadioPowerStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnRadioPowerStateChanged, TransactionIPhoneStateListenerOnRadioPowerStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnRadioPowerStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnRadioPowerStateChanged, _err)
 	}
@@ -1317,7 +1313,9 @@ func (p *PhoneStateListenerProxy) OnCallStatesChanged(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if callStateList == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(callStateList)))
 			for _, _item := range callStateList {
 				_data.WriteInt32(1)
@@ -1331,7 +1329,9 @@ func (p *PhoneStateListenerProxy) OnCallStatesChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if callStateList == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(callStateList)))
 					for _, _item := range callStateList {
 						_data.WriteInt32(1)
@@ -1344,7 +1344,7 @@ func (p *PhoneStateListenerProxy) OnCallStatesChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCallStatesChanged, TransactionIPhoneStateListenerOnCallStatesChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCallStatesChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCallStatesChanged, _err)
 	}
@@ -1404,7 +1404,7 @@ func (p *PhoneStateListenerProxy) OnEmergencyNumberListChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnEmergencyNumberListChanged, TransactionIPhoneStateListenerOnEmergencyNumberListChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnEmergencyNumberListChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnEmergencyNumberListChanged, _err)
 	}
@@ -1459,7 +1459,7 @@ func (p *PhoneStateListenerProxy) OnOutgoingEmergencyCall(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnOutgoingEmergencyCall, TransactionIPhoneStateListenerOnOutgoingEmergencyCall)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnOutgoingEmergencyCall)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnOutgoingEmergencyCall, _err)
 	}
@@ -1514,7 +1514,7 @@ func (p *PhoneStateListenerProxy) OnOutgoingEmergencySms(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnOutgoingEmergencySms, TransactionIPhoneStateListenerOnOutgoingEmergencySms)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnOutgoingEmergencySms)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnOutgoingEmergencySms, _err)
 	}
@@ -1563,7 +1563,7 @@ func (p *PhoneStateListenerProxy) OnCallDisconnectCauseChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCallDisconnectCauseChanged, TransactionIPhoneStateListenerOnCallDisconnectCauseChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCallDisconnectCauseChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCallDisconnectCauseChanged, _err)
 	}
@@ -1613,7 +1613,7 @@ func (p *PhoneStateListenerProxy) OnImsCallDisconnectCauseChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnImsCallDisconnectCauseChanged, TransactionIPhoneStateListenerOnImsCallDisconnectCauseChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnImsCallDisconnectCauseChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnImsCallDisconnectCauseChanged, _err)
 	}
@@ -1683,7 +1683,7 @@ func (p *PhoneStateListenerProxy) OnRegistrationFailed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnRegistrationFailed, TransactionIPhoneStateListenerOnRegistrationFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnRegistrationFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnRegistrationFailed, _err)
 	}
@@ -1733,7 +1733,7 @@ func (p *PhoneStateListenerProxy) OnBarringInfoChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnBarringInfoChanged, TransactionIPhoneStateListenerOnBarringInfoChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnBarringInfoChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnBarringInfoChanged, _err)
 	}
@@ -1766,7 +1766,9 @@ func (p *PhoneStateListenerProxy) OnPhysicalChannelConfigChanged(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if configs == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(configs)))
 			for _, _item := range configs {
 				_data.WriteInt32(1)
@@ -1780,7 +1782,9 @@ func (p *PhoneStateListenerProxy) OnPhysicalChannelConfigChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if configs == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(configs)))
 					for _, _item := range configs {
 						_data.WriteInt32(1)
@@ -1793,7 +1797,7 @@ func (p *PhoneStateListenerProxy) OnPhysicalChannelConfigChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnPhysicalChannelConfigChanged, TransactionIPhoneStateListenerOnPhysicalChannelConfigChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnPhysicalChannelConfigChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnPhysicalChannelConfigChanged, _err)
 	}
@@ -1842,7 +1846,7 @@ func (p *PhoneStateListenerProxy) OnDataEnabledChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnDataEnabledChanged, TransactionIPhoneStateListenerOnDataEnabledChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnDataEnabledChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnDataEnabledChanged, _err)
 	}
@@ -1891,7 +1895,7 @@ func (p *PhoneStateListenerProxy) OnAllowedNetworkTypesChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnAllowedNetworkTypesChanged, TransactionIPhoneStateListenerOnAllowedNetworkTypesChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnAllowedNetworkTypesChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnAllowedNetworkTypesChanged, _err)
 	}
@@ -1924,7 +1928,9 @@ func (p *PhoneStateListenerProxy) OnLinkCapacityEstimateChanged(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if linkCapacityEstimateList == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(linkCapacityEstimateList)))
 			for _, _item := range linkCapacityEstimateList {
 				_data.WriteInt32(1)
@@ -1938,7 +1944,9 @@ func (p *PhoneStateListenerProxy) OnLinkCapacityEstimateChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if linkCapacityEstimateList == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(linkCapacityEstimateList)))
 					for _, _item := range linkCapacityEstimateList {
 						_data.WriteInt32(1)
@@ -1951,7 +1959,7 @@ func (p *PhoneStateListenerProxy) OnLinkCapacityEstimateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnLinkCapacityEstimateChanged, TransactionIPhoneStateListenerOnLinkCapacityEstimateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnLinkCapacityEstimateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnLinkCapacityEstimateChanged, _err)
 	}
@@ -2001,7 +2009,7 @@ func (p *PhoneStateListenerProxy) OnMediaQualityStatusChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnMediaQualityStatusChanged, TransactionIPhoneStateListenerOnMediaQualityStatusChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnMediaQualityStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnMediaQualityStatusChanged, _err)
 	}
@@ -2045,7 +2053,7 @@ func (p *PhoneStateListenerProxy) OnCallBackModeStarted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCallBackModeStarted, TransactionIPhoneStateListenerOnCallBackModeStarted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCallBackModeStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCallBackModeStarted, _err)
 	}
@@ -2094,7 +2102,7 @@ func (p *PhoneStateListenerProxy) OnCallBackModeStopped(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCallBackModeStopped, TransactionIPhoneStateListenerOnCallBackModeStopped)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCallBackModeStopped)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCallBackModeStopped, _err)
 	}
@@ -2127,7 +2135,9 @@ func (p *PhoneStateListenerProxy) OnSimultaneousCallingStateChanged(
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if subIds == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(subIds)))
 			for _, _item := range subIds {
 				_data.WriteInt32(_item)
@@ -2138,7 +2148,9 @@ func (p *PhoneStateListenerProxy) OnSimultaneousCallingStateChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if subIds == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(subIds)))
 					for _, _item := range subIds {
 						_data.WriteInt32(_item)
@@ -2148,7 +2160,7 @@ func (p *PhoneStateListenerProxy) OnSimultaneousCallingStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnSimultaneousCallingStateChanged, TransactionIPhoneStateListenerOnSimultaneousCallingStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnSimultaneousCallingStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnSimultaneousCallingStateChanged, _err)
 	}
@@ -2192,7 +2204,7 @@ func (p *PhoneStateListenerProxy) OnCarrierRoamingNtnModeChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCarrierRoamingNtnModeChanged, TransactionIPhoneStateListenerOnCarrierRoamingNtnModeChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCarrierRoamingNtnModeChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCarrierRoamingNtnModeChanged, _err)
 	}

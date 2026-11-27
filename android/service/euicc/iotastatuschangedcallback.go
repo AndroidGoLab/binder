@@ -67,7 +67,7 @@ func (p *OtaStatusChangedCallbackProxy) OnOtaStatusChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOtaStatusChangedCallback, MethodIOtaStatusChangedCallbackOnOtaStatusChanged, TransactionIOtaStatusChangedCallbackOnOtaStatusChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOtaStatusChangedCallback, MethodIOtaStatusChangedCallbackOnOtaStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOtaStatusChangedCallback, MethodIOtaStatusChangedCallbackOnOtaStatusChanged, _err)
 	}

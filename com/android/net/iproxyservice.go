@@ -75,7 +75,7 @@ func (p *ProxyServiceProxy) ResolvePacFile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProxyService, MethodIProxyServiceResolvePacFile, TransactionIProxyServiceResolvePacFile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProxyService, MethodIProxyServiceResolvePacFile)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIProxyService, MethodIProxyServiceResolvePacFile, _err)
 	}
@@ -135,7 +135,7 @@ func (p *ProxyServiceProxy) SetPacFile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIProxyService, MethodIProxyServiceSetPacFile, TransactionIProxyServiceSetPacFile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProxyService, MethodIProxyServiceSetPacFile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProxyService, MethodIProxyServiceSetPacFile, _err)
 	}

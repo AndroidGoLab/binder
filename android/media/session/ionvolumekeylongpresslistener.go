@@ -74,7 +74,7 @@ func (p *OnVolumeKeyLongPressListenerProxy) OnVolumeKeyLongPress(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnVolumeKeyLongPressListener, MethodIOnVolumeKeyLongPressListenerOnVolumeKeyLongPress, TransactionIOnVolumeKeyLongPressListenerOnVolumeKeyLongPress)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnVolumeKeyLongPressListener, MethodIOnVolumeKeyLongPressListenerOnVolumeKeyLongPress)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnVolumeKeyLongPressListener, MethodIOnVolumeKeyLongPressListenerOnVolumeKeyLongPress, _err)
 	}

@@ -73,7 +73,7 @@ func (p *CoolingDeviceChangedCallbackProxy) NotifyCoolingDeviceChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICoolingDeviceChangedCallback, MethodICoolingDeviceChangedCallbackNotifyCoolingDeviceChanged, TransactionICoolingDeviceChangedCallbackNotifyCoolingDeviceChanged)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICoolingDeviceChangedCallback, MethodICoolingDeviceChangedCallbackNotifyCoolingDeviceChanged, TransactionICoolingDeviceChangedCallbackNotifyCoolingDeviceChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICoolingDeviceChangedCallback, MethodICoolingDeviceChangedCallbackNotifyCoolingDeviceChanged, _err)
 	}

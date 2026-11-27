@@ -63,7 +63,7 @@ func (p *EvsDisplayProxy) GetDisplayInfo(
 	}()
 	_data.WriteInterfaceToken(DescriptorIEvsDisplay)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsDisplay, MethodIEvsDisplayGetDisplayInfo, TransactionIEvsDisplayGetDisplayInfo)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsDisplay, MethodIEvsDisplayGetDisplayInfo, TransactionIEvsDisplayGetDisplayInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsDisplay, MethodIEvsDisplayGetDisplayInfo, _err)
 	}
@@ -112,7 +112,7 @@ func (p *EvsDisplayProxy) GetDisplayState(
 	}()
 	_data.WriteInterfaceToken(DescriptorIEvsDisplay)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsDisplay, MethodIEvsDisplayGetDisplayState, TransactionIEvsDisplayGetDisplayState)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsDisplay, MethodIEvsDisplayGetDisplayState, TransactionIEvsDisplayGetDisplayState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsDisplay, MethodIEvsDisplayGetDisplayState, _err)
 	}
@@ -157,7 +157,7 @@ func (p *EvsDisplayProxy) GetTargetBuffer(
 	}()
 	_data.WriteInterfaceToken(DescriptorIEvsDisplay)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsDisplay, MethodIEvsDisplayGetTargetBuffer, TransactionIEvsDisplayGetTargetBuffer)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsDisplay, MethodIEvsDisplayGetTargetBuffer, TransactionIEvsDisplayGetTargetBuffer)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsDisplay, MethodIEvsDisplayGetTargetBuffer, _err)
 	}
@@ -228,7 +228,7 @@ func (p *EvsDisplayProxy) ReturnTargetBufferForDisplay(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsDisplay, MethodIEvsDisplayReturnTargetBufferForDisplay, TransactionIEvsDisplayReturnTargetBufferForDisplay)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsDisplay, MethodIEvsDisplayReturnTargetBufferForDisplay, TransactionIEvsDisplayReturnTargetBufferForDisplay)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsDisplay, MethodIEvsDisplayReturnTargetBufferForDisplay, _err)
 	}
@@ -283,7 +283,7 @@ func (p *EvsDisplayProxy) SetDisplayState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEvsDisplay, MethodIEvsDisplaySetDisplayState, TransactionIEvsDisplaySetDisplayState)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsDisplay, MethodIEvsDisplaySetDisplayState, TransactionIEvsDisplaySetDisplayState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsDisplay, MethodIEvsDisplaySetDisplayState, _err)
 	}

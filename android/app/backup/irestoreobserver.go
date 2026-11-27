@@ -65,7 +65,9 @@ func (p *RestoreObserverProxy) RestoreSetsAvailable(
 		"[Landroid/app/backup/RestoreSet;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if result == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(result)))
 			for _, _item := range result {
 				_data.WriteInt32(1)
@@ -79,7 +81,9 @@ func (p *RestoreObserverProxy) RestoreSetsAvailable(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if result == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(result)))
 					for _, _item := range result {
 						_data.WriteInt32(1)
@@ -92,7 +96,7 @@ func (p *RestoreObserverProxy) RestoreSetsAvailable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRestoreObserver, MethodIRestoreObserverRestoreSetsAvailable, TransactionIRestoreObserverRestoreSetsAvailable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRestoreObserver, MethodIRestoreObserverRestoreSetsAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRestoreObserver, MethodIRestoreObserverRestoreSetsAvailable, _err)
 	}
@@ -136,7 +140,7 @@ func (p *RestoreObserverProxy) RestoreStarting(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRestoreObserver, MethodIRestoreObserverRestoreStarting, TransactionIRestoreObserverRestoreStarting)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRestoreObserver, MethodIRestoreObserverRestoreStarting)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRestoreObserver, MethodIRestoreObserverRestoreStarting, _err)
 	}
@@ -185,7 +189,7 @@ func (p *RestoreObserverProxy) OnUpdate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRestoreObserver, MethodIRestoreObserverOnUpdate, TransactionIRestoreObserverOnUpdate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRestoreObserver, MethodIRestoreObserverOnUpdate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRestoreObserver, MethodIRestoreObserverOnUpdate, _err)
 	}
@@ -229,7 +233,7 @@ func (p *RestoreObserverProxy) RestoreFinished(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRestoreObserver, MethodIRestoreObserverRestoreFinished, TransactionIRestoreObserverRestoreFinished)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRestoreObserver, MethodIRestoreObserverRestoreFinished)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRestoreObserver, MethodIRestoreObserverRestoreFinished, _err)
 	}

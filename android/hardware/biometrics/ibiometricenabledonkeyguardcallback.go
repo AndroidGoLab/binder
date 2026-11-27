@@ -72,7 +72,7 @@ func (p *BiometricEnabledOnKeyguardCallbackProxy) OnChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricEnabledOnKeyguardCallback, MethodIBiometricEnabledOnKeyguardCallbackOnChanged, TransactionIBiometricEnabledOnKeyguardCallbackOnChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricEnabledOnKeyguardCallback, MethodIBiometricEnabledOnKeyguardCallbackOnChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricEnabledOnKeyguardCallback, MethodIBiometricEnabledOnKeyguardCallbackOnChanged, _err)
 	}

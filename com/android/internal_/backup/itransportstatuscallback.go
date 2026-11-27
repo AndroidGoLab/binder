@@ -70,7 +70,7 @@ func (p *TransportStatusCallbackProxy) OnOperationCompleteWithStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITransportStatusCallback, MethodITransportStatusCallbackOnOperationCompleteWithStatus, TransactionITransportStatusCallbackOnOperationCompleteWithStatus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITransportStatusCallback, MethodITransportStatusCallbackOnOperationCompleteWithStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITransportStatusCallback, MethodITransportStatusCallbackOnOperationCompleteWithStatus, _err)
 	}
@@ -98,7 +98,7 @@ func (p *TransportStatusCallbackProxy) OnOperationComplete(
 	}()
 	_data.WriteInterfaceToken(DescriptorITransportStatusCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITransportStatusCallback, MethodITransportStatusCallbackOnOperationComplete, TransactionITransportStatusCallbackOnOperationComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITransportStatusCallback, MethodITransportStatusCallbackOnOperationComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITransportStatusCallback, MethodITransportStatusCallbackOnOperationComplete, _err)
 	}

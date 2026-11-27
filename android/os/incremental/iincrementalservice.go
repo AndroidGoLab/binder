@@ -162,7 +162,7 @@ func (p *IncrementalServiceProxy) OpenStorage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncrementalService, MethodIIncrementalServiceOpenStorage, TransactionIIncrementalServiceOpenStorage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceOpenStorage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceOpenStorage, _err)
 	}
@@ -238,7 +238,7 @@ func (p *IncrementalServiceProxy) CreateStorage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncrementalService, MethodIIncrementalServiceCreateStorage, TransactionIIncrementalServiceCreateStorage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceCreateStorage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceCreateStorage, _err)
 	}
@@ -308,7 +308,7 @@ func (p *IncrementalServiceProxy) CreateLinkedStorage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncrementalService, MethodIIncrementalServiceCreateLinkedStorage, TransactionIIncrementalServiceCreateLinkedStorage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceCreateLinkedStorage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceCreateLinkedStorage, _err)
 	}
@@ -386,7 +386,9 @@ func (p *IncrementalServiceProxy) StartLoading(
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(healthListener), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
-		{
+		if perUidReadTimeouts == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(perUidReadTimeouts)))
 			for _, _item := range perUidReadTimeouts {
 				_data.WriteInt32(1)
@@ -420,7 +422,9 @@ func (p *IncrementalServiceProxy) StartLoading(
 					return _result, _err
 				}
 			case 5:
-				{
+				if perUidReadTimeouts == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(perUidReadTimeouts)))
 					for _, _item := range perUidReadTimeouts {
 						_data.WriteInt32(1)
@@ -433,7 +437,7 @@ func (p *IncrementalServiceProxy) StartLoading(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncrementalService, MethodIIncrementalServiceStartLoading, TransactionIIncrementalServiceStartLoading)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceStartLoading)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceStartLoading, _err)
 	}
@@ -498,7 +502,7 @@ func (p *IncrementalServiceProxy) OnInstallationComplete(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncrementalService, MethodIIncrementalServiceOnInstallationComplete, TransactionIIncrementalServiceOnInstallationComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceOnInstallationComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceOnInstallationComplete, _err)
 	}
@@ -568,7 +572,7 @@ func (p *IncrementalServiceProxy) MakeBindMount(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncrementalService, MethodIIncrementalServiceMakeBindMount, TransactionIIncrementalServiceMakeBindMount)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceMakeBindMount)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceMakeBindMount, _err)
 	}
@@ -633,7 +637,7 @@ func (p *IncrementalServiceProxy) DeleteBindMount(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncrementalService, MethodIIncrementalServiceDeleteBindMount, TransactionIIncrementalServiceDeleteBindMount)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceDeleteBindMount)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceDeleteBindMount, _err)
 	}
@@ -698,7 +702,7 @@ func (p *IncrementalServiceProxy) MakeDirectory(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncrementalService, MethodIIncrementalServiceMakeDirectory, TransactionIIncrementalServiceMakeDirectory)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceMakeDirectory)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceMakeDirectory, _err)
 	}
@@ -763,7 +767,7 @@ func (p *IncrementalServiceProxy) MakeDirectories(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncrementalService, MethodIIncrementalServiceMakeDirectories, TransactionIIncrementalServiceMakeDirectories)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceMakeDirectories)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceMakeDirectories, _err)
 	}
@@ -849,7 +853,7 @@ func (p *IncrementalServiceProxy) MakeFile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncrementalService, MethodIIncrementalServiceMakeFile, TransactionIIncrementalServiceMakeFile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceMakeFile)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceMakeFile, _err)
 	}
@@ -929,7 +933,7 @@ func (p *IncrementalServiceProxy) MakeFileFromRange(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncrementalService, MethodIIncrementalServiceMakeFileFromRange, TransactionIIncrementalServiceMakeFileFromRange)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceMakeFileFromRange)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceMakeFileFromRange, _err)
 	}
@@ -1004,7 +1008,7 @@ func (p *IncrementalServiceProxy) MakeLink(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncrementalService, MethodIIncrementalServiceMakeLink, TransactionIIncrementalServiceMakeLink)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceMakeLink)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceMakeLink, _err)
 	}
@@ -1069,7 +1073,7 @@ func (p *IncrementalServiceProxy) Unlink(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncrementalService, MethodIIncrementalServiceUnlink, TransactionIIncrementalServiceUnlink)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceUnlink)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceUnlink, _err)
 	}
@@ -1134,7 +1138,7 @@ func (p *IncrementalServiceProxy) IsFileFullyLoaded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncrementalService, MethodIIncrementalServiceIsFileFullyLoaded, TransactionIIncrementalServiceIsFileFullyLoaded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceIsFileFullyLoaded)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceIsFileFullyLoaded, _err)
 	}
@@ -1194,7 +1198,7 @@ func (p *IncrementalServiceProxy) IsFullyLoaded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncrementalService, MethodIIncrementalServiceIsFullyLoaded, TransactionIIncrementalServiceIsFullyLoaded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceIsFullyLoaded)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceIsFullyLoaded, _err)
 	}
@@ -1254,7 +1258,7 @@ func (p *IncrementalServiceProxy) GetLoadingProgress(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncrementalService, MethodIIncrementalServiceGetLoadingProgress, TransactionIIncrementalServiceGetLoadingProgress)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceGetLoadingProgress)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceGetLoadingProgress, _err)
 	}
@@ -1319,7 +1323,7 @@ func (p *IncrementalServiceProxy) GetMetadataByPath(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncrementalService, MethodIIncrementalServiceGetMetadataByPath, TransactionIIncrementalServiceGetMetadataByPath)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceGetMetadataByPath)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceGetMetadataByPath, _err)
 	}
@@ -1371,11 +1375,7 @@ func (p *IncrementalServiceProxy) GetMetadataById(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(storageId)
-		if fileId == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(fileId)
-		}
+		_data.WriteByteArray(fileId)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -1383,16 +1383,12 @@ func (p *IncrementalServiceProxy) GetMetadataById(
 			case 0:
 				_data.WriteInt32(storageId)
 			case 1:
-				if fileId == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(fileId)
-				}
+				_data.WriteByteArray(fileId)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncrementalService, MethodIIncrementalServiceGetMetadataById, TransactionIIncrementalServiceGetMetadataById)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceGetMetadataById)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceGetMetadataById, _err)
 	}
@@ -1452,7 +1448,7 @@ func (p *IncrementalServiceProxy) DeleteStorage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncrementalService, MethodIIncrementalServiceDeleteStorage, TransactionIIncrementalServiceDeleteStorage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceDeleteStorage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceDeleteStorage, _err)
 	}
@@ -1507,7 +1503,7 @@ func (p *IncrementalServiceProxy) DisallowReadLogs(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncrementalService, MethodIIncrementalServiceDisallowReadLogs, TransactionIIncrementalServiceDisallowReadLogs)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceDisallowReadLogs)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceDisallowReadLogs, _err)
 	}
@@ -1582,7 +1578,7 @@ func (p *IncrementalServiceProxy) ConfigureNativeBinaries(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncrementalService, MethodIIncrementalServiceConfigureNativeBinaries, TransactionIIncrementalServiceConfigureNativeBinaries)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceConfigureNativeBinaries)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceConfigureNativeBinaries, _err)
 	}
@@ -1642,7 +1638,7 @@ func (p *IncrementalServiceProxy) WaitForNativeBinariesExtraction(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncrementalService, MethodIIncrementalServiceWaitForNativeBinariesExtraction, TransactionIIncrementalServiceWaitForNativeBinariesExtraction)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceWaitForNativeBinariesExtraction)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceWaitForNativeBinariesExtraction, _err)
 	}
@@ -1715,7 +1711,7 @@ func (p *IncrementalServiceProxy) RegisterLoadingProgressListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncrementalService, MethodIIncrementalServiceRegisterLoadingProgressListener, TransactionIIncrementalServiceRegisterLoadingProgressListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceRegisterLoadingProgressListener)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceRegisterLoadingProgressListener, _err)
 	}
@@ -1780,7 +1776,7 @@ func (p *IncrementalServiceProxy) UnregisterLoadingProgressListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncrementalService, MethodIIncrementalServiceUnregisterLoadingProgressListener, TransactionIIncrementalServiceUnregisterLoadingProgressListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceUnregisterLoadingProgressListener)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceUnregisterLoadingProgressListener, _err)
 	}
@@ -1840,7 +1836,7 @@ func (p *IncrementalServiceProxy) GetMetrics(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncrementalService, MethodIIncrementalServiceGetMetrics, TransactionIIncrementalServiceGetMetrics)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceGetMetrics)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceGetMetrics, _err)
 	}

@@ -25,9 +25,7 @@ func (s *LeAudioBisConfiguration) MarshalParcel(
 	if _err := s.CodecId.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	if s.CodecConfiguration == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.CodecConfiguration)))
 		for _, _item := range s.CodecConfiguration {
 			p.WriteInt32(1)
@@ -36,7 +34,11 @@ func (s *LeAudioBisConfiguration) MarshalParcel(
 			}
 		}
 	}
-	p.WriteByteArray(s.VendorCodecConfiguration)
+	if s.VendorCodecConfiguration == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.VendorCodecConfiguration)
+	}
 	if s.Metadata == nil {
 		p.WriteInt32(-1)
 	} else {

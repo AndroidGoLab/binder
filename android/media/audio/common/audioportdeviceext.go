@@ -31,9 +31,7 @@ func (s *AudioPortDeviceExt) MarshalParcel(
 		return _err
 	}
 	p.WriteInt32(s.Flags)
-	if s.EncodedFormats == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.EncodedFormats)))
 		for _, _item := range s.EncodedFormats {
 			p.WriteInt32(1)

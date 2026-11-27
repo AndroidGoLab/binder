@@ -74,7 +74,9 @@ func (p *SpellCheckerSessionProxy) OnGetSuggestionsMultiple(
 		"Z",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if textInfos == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(textInfos)))
 			for _, _item := range textInfos {
 				_data.WriteInt32(1)
@@ -90,7 +92,9 @@ func (p *SpellCheckerSessionProxy) OnGetSuggestionsMultiple(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if textInfos == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(textInfos)))
 					for _, _item := range textInfos {
 						_data.WriteInt32(1)
@@ -107,7 +111,7 @@ func (p *SpellCheckerSessionProxy) OnGetSuggestionsMultiple(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISpellCheckerSession, MethodISpellCheckerSessionOnGetSuggestionsMultiple, TransactionISpellCheckerSessionOnGetSuggestionsMultiple)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpellCheckerSession, MethodISpellCheckerSessionOnGetSuggestionsMultiple)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpellCheckerSession, MethodISpellCheckerSessionOnGetSuggestionsMultiple, _err)
 	}
@@ -146,7 +150,9 @@ func (p *SpellCheckerSessionProxy) OnGetSentenceSuggestionsMultiple(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if textInfos == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(textInfos)))
 			for _, _item := range textInfos {
 				_data.WriteInt32(1)
@@ -161,7 +167,9 @@ func (p *SpellCheckerSessionProxy) OnGetSentenceSuggestionsMultiple(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if textInfos == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(textInfos)))
 					for _, _item := range textInfos {
 						_data.WriteInt32(1)
@@ -176,7 +184,7 @@ func (p *SpellCheckerSessionProxy) OnGetSentenceSuggestionsMultiple(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISpellCheckerSession, MethodISpellCheckerSessionOnGetSentenceSuggestionsMultiple, TransactionISpellCheckerSessionOnGetSentenceSuggestionsMultiple)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpellCheckerSession, MethodISpellCheckerSessionOnGetSentenceSuggestionsMultiple)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpellCheckerSession, MethodISpellCheckerSessionOnGetSentenceSuggestionsMultiple, _err)
 	}
@@ -204,7 +212,7 @@ func (p *SpellCheckerSessionProxy) OnCancel(
 	}()
 	_data.WriteInterfaceToken(DescriptorISpellCheckerSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISpellCheckerSession, MethodISpellCheckerSessionOnCancel, TransactionISpellCheckerSessionOnCancel)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpellCheckerSession, MethodISpellCheckerSessionOnCancel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpellCheckerSession, MethodISpellCheckerSessionOnCancel, _err)
 	}
@@ -232,7 +240,7 @@ func (p *SpellCheckerSessionProxy) OnClose(
 	}()
 	_data.WriteInterfaceToken(DescriptorISpellCheckerSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISpellCheckerSession, MethodISpellCheckerSessionOnClose, TransactionISpellCheckerSessionOnClose)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpellCheckerSession, MethodISpellCheckerSessionOnClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpellCheckerSession, MethodISpellCheckerSessionOnClose, _err)
 	}

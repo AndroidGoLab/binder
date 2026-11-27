@@ -87,7 +87,7 @@ func (p *AudioDeviceVolumeDispatcherProxy) DispatchDeviceVolumeChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioDeviceVolumeDispatcher, MethodIAudioDeviceVolumeDispatcherDispatchDeviceVolumeChanged, TransactionIAudioDeviceVolumeDispatcherDispatchDeviceVolumeChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioDeviceVolumeDispatcher, MethodIAudioDeviceVolumeDispatcherDispatchDeviceVolumeChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioDeviceVolumeDispatcher, MethodIAudioDeviceVolumeDispatcherDispatchDeviceVolumeChanged, _err)
 	}
@@ -158,7 +158,7 @@ func (p *AudioDeviceVolumeDispatcherProxy) DispatchDeviceVolumeAdjusted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioDeviceVolumeDispatcher, MethodIAudioDeviceVolumeDispatcherDispatchDeviceVolumeAdjusted, TransactionIAudioDeviceVolumeDispatcherDispatchDeviceVolumeAdjusted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioDeviceVolumeDispatcher, MethodIAudioDeviceVolumeDispatcherDispatchDeviceVolumeAdjusted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioDeviceVolumeDispatcher, MethodIAudioDeviceVolumeDispatcherDispatchDeviceVolumeAdjusted, _err)
 	}

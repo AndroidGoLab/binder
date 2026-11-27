@@ -113,7 +113,7 @@ func (p *RemoteTransitionProxy) StartAnimation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteTransition, MethodIRemoteTransitionStartAnimation, TransactionIRemoteTransitionStartAnimation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteTransition, MethodIRemoteTransitionStartAnimation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteTransition, MethodIRemoteTransitionStartAnimation, _err)
 	}
@@ -205,7 +205,7 @@ func (p *RemoteTransitionProxy) MergeAnimation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteTransition, MethodIRemoteTransitionMergeAnimation, TransactionIRemoteTransitionMergeAnimation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteTransition, MethodIRemoteTransitionMergeAnimation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteTransition, MethodIRemoteTransitionMergeAnimation, _err)
 	}
@@ -262,7 +262,7 @@ func (p *RemoteTransitionProxy) OnTransitionConsumed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteTransition, MethodIRemoteTransitionOnTransitionConsumed, TransactionIRemoteTransitionOnTransitionConsumed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteTransition, MethodIRemoteTransitionOnTransitionConsumed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteTransition, MethodIRemoteTransitionOnTransitionConsumed, _err)
 	}

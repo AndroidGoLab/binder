@@ -19,17 +19,13 @@ func (s *CarPowerPolicyFilter) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.Components == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Components)))
 		for _, _item := range s.Components {
 			p.WriteInt32(int32(_item))
 		}
 	}
-	if s.CustomComponents == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.CustomComponents)))
 		for _, _item := range s.CustomComponents {
 			p.WriteInt32(_item)

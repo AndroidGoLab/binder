@@ -78,7 +78,7 @@ func (p *LnbCallbackProxy) OnDiseqcMessage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILnbCallback, MethodILnbCallbackOnDiseqcMessage, TransactionILnbCallbackOnDiseqcMessage)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorILnbCallback, MethodILnbCallbackOnDiseqcMessage, TransactionILnbCallbackOnDiseqcMessage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILnbCallback, MethodILnbCallbackOnDiseqcMessage, _err)
 	}
@@ -122,7 +122,7 @@ func (p *LnbCallbackProxy) OnEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILnbCallback, MethodILnbCallbackOnEvent, TransactionILnbCallbackOnEvent)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorILnbCallback, MethodILnbCallbackOnEvent, TransactionILnbCallbackOnEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILnbCallback, MethodILnbCallbackOnEvent, _err)
 	}

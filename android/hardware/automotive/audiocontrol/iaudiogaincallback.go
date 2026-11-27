@@ -98,7 +98,7 @@ func (p *AudioGainCallbackProxy) OnAudioDeviceGainsChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioGainCallback, MethodIAudioGainCallbackOnAudioDeviceGainsChanged, TransactionIAudioGainCallbackOnAudioDeviceGainsChanged)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIAudioGainCallback, MethodIAudioGainCallbackOnAudioDeviceGainsChanged, TransactionIAudioGainCallbackOnAudioDeviceGainsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioGainCallback, MethodIAudioGainCallbackOnAudioDeviceGainsChanged, _err)
 	}

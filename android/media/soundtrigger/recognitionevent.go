@@ -41,7 +41,11 @@ func (s *RecognitionEvent) MarshalParcel(
 			return _err
 		}
 	}
-	p.WriteByteArray(s.Data)
+	if s.Data == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Data)
+	}
 	p.WriteBool(s.RecognitionStillActive)
 
 	parcel.WriteParcelableFooter(p, _headerPos)

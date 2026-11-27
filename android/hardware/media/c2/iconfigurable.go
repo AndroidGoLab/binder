@@ -93,7 +93,7 @@ func (p *ConfigurableProxy) Config(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConfigurable, MethodIConfigurableConfig, TransactionIConfigurableConfig)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIConfigurable, MethodIConfigurableConfig, TransactionIConfigurableConfig)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConfigurable, MethodIConfigurableConfig, _err)
 	}
@@ -142,7 +142,7 @@ func (p *ConfigurableProxy) GetId(
 	}()
 	_data.WriteInterfaceToken(DescriptorIConfigurable)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConfigurable, MethodIConfigurableGetId, TransactionIConfigurableGetId)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIConfigurable, MethodIConfigurableGetId, TransactionIConfigurableGetId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConfigurable, MethodIConfigurableGetId, _err)
 	}
@@ -186,7 +186,7 @@ func (p *ConfigurableProxy) GetName(
 	}()
 	_data.WriteInterfaceToken(DescriptorIConfigurable)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConfigurable, MethodIConfigurableGetName, TransactionIConfigurableGetName)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIConfigurable, MethodIConfigurableGetName, TransactionIConfigurableGetName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConfigurable, MethodIConfigurableGetName, _err)
 	}
@@ -261,7 +261,7 @@ func (p *ConfigurableProxy) Query(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConfigurable, MethodIConfigurableQuery, TransactionIConfigurableQuery)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIConfigurable, MethodIConfigurableQuery, TransactionIConfigurableQuery)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConfigurable, MethodIConfigurableQuery, _err)
 	}
@@ -331,7 +331,7 @@ func (p *ConfigurableProxy) QuerySupportedParams(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConfigurable, MethodIConfigurableQuerySupportedParams, TransactionIConfigurableQuerySupportedParams)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIConfigurable, MethodIConfigurableQuerySupportedParams, TransactionIConfigurableQuerySupportedParams)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConfigurable, MethodIConfigurableQuerySupportedParams, _err)
 	}
@@ -430,7 +430,7 @@ func (p *ConfigurableProxy) QuerySupportedValues(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConfigurable, MethodIConfigurableQuerySupportedValues, TransactionIConfigurableQuerySupportedValues)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIConfigurable, MethodIConfigurableQuerySupportedValues, TransactionIConfigurableQuerySupportedValues)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConfigurable, MethodIConfigurableQuerySupportedValues, _err)
 	}
@@ -592,9 +592,7 @@ func (s *ConfigurableStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)

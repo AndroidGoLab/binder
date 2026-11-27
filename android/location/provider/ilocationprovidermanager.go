@@ -99,7 +99,7 @@ func (p *LocationProviderManagerProxy) OnInitialize(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationProviderManager, MethodILocationProviderManagerOnInitialize, TransactionILocationProviderManagerOnInitialize)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationProviderManager, MethodILocationProviderManagerOnInitialize)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationProviderManager, MethodILocationProviderManagerOnInitialize, _err)
 	}
@@ -154,7 +154,7 @@ func (p *LocationProviderManagerProxy) OnSetAllowed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationProviderManager, MethodILocationProviderManagerOnSetAllowed, TransactionILocationProviderManagerOnSetAllowed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationProviderManager, MethodILocationProviderManagerOnSetAllowed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationProviderManager, MethodILocationProviderManagerOnSetAllowed, _err)
 	}
@@ -215,7 +215,7 @@ func (p *LocationProviderManagerProxy) OnSetProperties(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationProviderManager, MethodILocationProviderManagerOnSetProperties, TransactionILocationProviderManagerOnSetProperties)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationProviderManager, MethodILocationProviderManagerOnSetProperties)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationProviderManager, MethodILocationProviderManagerOnSetProperties, _err)
 	}
@@ -276,7 +276,7 @@ func (p *LocationProviderManagerProxy) OnReportLocation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationProviderManager, MethodILocationProviderManagerOnReportLocation, TransactionILocationProviderManagerOnReportLocation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationProviderManager, MethodILocationProviderManagerOnReportLocation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationProviderManager, MethodILocationProviderManagerOnReportLocation, _err)
 	}
@@ -320,7 +320,9 @@ func (p *LocationProviderManagerProxy) OnReportLocations(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if locations == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(locations)))
 			for _, _item := range locations {
 				_data.WriteInt32(1)
@@ -334,7 +336,9 @@ func (p *LocationProviderManagerProxy) OnReportLocations(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if locations == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(locations)))
 					for _, _item := range locations {
 						_data.WriteInt32(1)
@@ -347,7 +351,7 @@ func (p *LocationProviderManagerProxy) OnReportLocations(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationProviderManager, MethodILocationProviderManagerOnReportLocations, TransactionILocationProviderManagerOnReportLocations)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationProviderManager, MethodILocationProviderManagerOnReportLocations)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationProviderManager, MethodILocationProviderManagerOnReportLocations, _err)
 	}
@@ -386,7 +390,7 @@ func (p *LocationProviderManagerProxy) OnFlushComplete(
 	}()
 	_data.WriteInterfaceToken(DescriptorILocationProviderManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationProviderManager, MethodILocationProviderManagerOnFlushComplete, TransactionILocationProviderManagerOnFlushComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationProviderManager, MethodILocationProviderManagerOnFlushComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationProviderManager, MethodILocationProviderManagerOnFlushComplete, _err)
 	}

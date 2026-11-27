@@ -67,7 +67,7 @@ func (p *PersistentVrStateCallbacksProxy) OnPersistentVrStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPersistentVrStateCallbacks, MethodIPersistentVrStateCallbacksOnPersistentVrStateChanged, TransactionIPersistentVrStateCallbacksOnPersistentVrStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPersistentVrStateCallbacks, MethodIPersistentVrStateCallbacksOnPersistentVrStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPersistentVrStateCallbacks, MethodIPersistentVrStateCallbacksOnPersistentVrStateChanged, _err)
 	}

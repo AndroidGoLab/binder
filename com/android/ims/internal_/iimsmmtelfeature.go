@@ -137,7 +137,7 @@ func (p *ImsMMTelFeatureProxy) StartSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureStartSession, TransactionIImsMMTelFeatureStartSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureStartSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureStartSession, _err)
 	}
@@ -202,7 +202,7 @@ func (p *ImsMMTelFeatureProxy) EndSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureEndSession, TransactionIImsMMTelFeatureEndSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureEndSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureEndSession, _err)
 	}
@@ -262,7 +262,7 @@ func (p *ImsMMTelFeatureProxy) IsConnected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureIsConnected, TransactionIImsMMTelFeatureIsConnected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureIsConnected)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureIsConnected, _err)
 	}
@@ -306,7 +306,7 @@ func (p *ImsMMTelFeatureProxy) IsOpened(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsMMTelFeature)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureIsOpened, TransactionIImsMMTelFeatureIsOpened)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureIsOpened)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureIsOpened, _err)
 	}
@@ -350,7 +350,7 @@ func (p *ImsMMTelFeatureProxy) GetFeatureStatus(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsMMTelFeature)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureGetFeatureStatus, TransactionIImsMMTelFeatureGetFeatureStatus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureGetFeatureStatus)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureGetFeatureStatus, _err)
 	}
@@ -418,7 +418,7 @@ func (p *ImsMMTelFeatureProxy) AddRegistrationListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureAddRegistrationListener, TransactionIImsMMTelFeatureAddRegistrationListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureAddRegistrationListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureAddRegistrationListener, _err)
 	}
@@ -486,7 +486,7 @@ func (p *ImsMMTelFeatureProxy) RemoveRegistrationListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureRemoveRegistrationListener, TransactionIImsMMTelFeatureRemoveRegistrationListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureRemoveRegistrationListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureRemoveRegistrationListener, _err)
 	}
@@ -556,7 +556,7 @@ func (p *ImsMMTelFeatureProxy) CreateCallProfile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureCreateCallProfile, TransactionIImsMMTelFeatureCreateCallProfile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureCreateCallProfile)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureCreateCallProfile, _err)
 	}
@@ -636,7 +636,7 @@ func (p *ImsMMTelFeatureProxy) CreateCallSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureCreateCallSession, TransactionIImsMMTelFeatureCreateCallSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureCreateCallSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureCreateCallSession, _err)
 	}
@@ -713,7 +713,7 @@ func (p *ImsMMTelFeatureProxy) GetPendingCallSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureGetPendingCallSession, TransactionIImsMMTelFeatureGetPendingCallSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureGetPendingCallSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureGetPendingCallSession, _err)
 	}
@@ -769,7 +769,7 @@ func (p *ImsMMTelFeatureProxy) GetUtInterface(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIImsMMTelFeature)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureGetUtInterface, TransactionIImsMMTelFeatureGetUtInterface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureGetUtInterface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureGetUtInterface, _err)
 	}
@@ -825,7 +825,7 @@ func (p *ImsMMTelFeatureProxy) GetConfigInterface(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIImsMMTelFeature)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureGetConfigInterface, TransactionIImsMMTelFeatureGetConfigInterface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureGetConfigInterface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureGetConfigInterface, _err)
 	}
@@ -877,7 +877,7 @@ func (p *ImsMMTelFeatureProxy) TurnOnIms(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsMMTelFeature)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureTurnOnIms, TransactionIImsMMTelFeatureTurnOnIms)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureTurnOnIms)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureTurnOnIms, _err)
 	}
@@ -916,7 +916,7 @@ func (p *ImsMMTelFeatureProxy) TurnOffIms(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsMMTelFeature)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureTurnOffIms, TransactionIImsMMTelFeatureTurnOffIms)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureTurnOffIms)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureTurnOffIms, _err)
 	}
@@ -959,7 +959,7 @@ func (p *ImsMMTelFeatureProxy) GetEcbmInterface(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIImsMMTelFeature)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureGetEcbmInterface, TransactionIImsMMTelFeatureGetEcbmInterface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureGetEcbmInterface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureGetEcbmInterface, _err)
 	}
@@ -1038,7 +1038,7 @@ func (p *ImsMMTelFeatureProxy) SetUiTTYMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureSetUiTTYMode, TransactionIImsMMTelFeatureSetUiTTYMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureSetUiTTYMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureSetUiTTYMode, _err)
 	}
@@ -1081,7 +1081,7 @@ func (p *ImsMMTelFeatureProxy) GetMultiEndpointInterface(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIImsMMTelFeature)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureGetMultiEndpointInterface, TransactionIImsMMTelFeatureGetMultiEndpointInterface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureGetMultiEndpointInterface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureGetMultiEndpointInterface, _err)
 	}

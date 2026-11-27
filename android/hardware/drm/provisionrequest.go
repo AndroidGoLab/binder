@@ -19,7 +19,11 @@ func (s *ProvisionRequest) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	p.WriteByteArray(s.Request)
+	if s.Request == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Request)
+	}
 	p.WriteString16(s.DefaultUrl)
 
 	parcel.WriteParcelableFooter(p, _headerPos)

@@ -422,9 +422,7 @@ func (u *Metadata) MarshalParcel(
 	case MetadataTagCommercial:
 		p.WriteString16(u.Commercial)
 	case MetadataTagUfids:
-		if u.Ufids == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.Ufids)))
 			for _, _item := range u.Ufids {
 				p.WriteString16(_item)

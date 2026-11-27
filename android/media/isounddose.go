@@ -97,7 +97,7 @@ func (p *SoundDoseProxy) SetOutputRs2UpperBound(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundDose, MethodISoundDoseSetOutputRs2UpperBound, TransactionISoundDoseSetOutputRs2UpperBound)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundDose, MethodISoundDoseSetOutputRs2UpperBound)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundDose, MethodISoundDoseSetOutputRs2UpperBound, _err)
 	}
@@ -133,7 +133,9 @@ func (p *SoundDoseProxy) ResetCsd(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteFloat32(currentCsd)
-		{
+		if records == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(records)))
 			for _, _item := range records {
 				_data.WriteInt32(1)
@@ -149,7 +151,9 @@ func (p *SoundDoseProxy) ResetCsd(
 			case 0:
 				_data.WriteFloat32(currentCsd)
 			case 1:
-				{
+				if records == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(records)))
 					for _, _item := range records {
 						_data.WriteInt32(1)
@@ -162,7 +166,7 @@ func (p *SoundDoseProxy) ResetCsd(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundDose, MethodISoundDoseResetCsd, TransactionISoundDoseResetCsd)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundDose, MethodISoundDoseResetCsd)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundDose, MethodISoundDoseResetCsd, _err)
 	}
@@ -211,7 +215,7 @@ func (p *SoundDoseProxy) UpdateAttenuation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundDose, MethodISoundDoseUpdateAttenuation, TransactionISoundDoseUpdateAttenuation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundDose, MethodISoundDoseUpdateAttenuation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundDose, MethodISoundDoseUpdateAttenuation, _err)
 	}
@@ -255,7 +259,7 @@ func (p *SoundDoseProxy) SetCsdEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundDose, MethodISoundDoseSetCsdEnabled, TransactionISoundDoseSetCsdEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundDose, MethodISoundDoseSetCsdEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundDose, MethodISoundDoseSetCsdEnabled, _err)
 	}
@@ -288,7 +292,9 @@ func (p *SoundDoseProxy) InitCachedAudioDeviceCategories(
 		"[Landroid/media/ISoundDose$AudioDeviceCategory;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if audioDevices == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(audioDevices)))
 			for _, _item := range audioDevices {
 				_data.WriteInt32(1)
@@ -302,7 +308,9 @@ func (p *SoundDoseProxy) InitCachedAudioDeviceCategories(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if audioDevices == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(audioDevices)))
 					for _, _item := range audioDevices {
 						_data.WriteInt32(1)
@@ -315,7 +323,7 @@ func (p *SoundDoseProxy) InitCachedAudioDeviceCategories(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundDose, MethodISoundDoseInitCachedAudioDeviceCategories, TransactionISoundDoseInitCachedAudioDeviceCategories)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundDose, MethodISoundDoseInitCachedAudioDeviceCategories)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundDose, MethodISoundDoseInitCachedAudioDeviceCategories, _err)
 	}
@@ -365,7 +373,7 @@ func (p *SoundDoseProxy) SetAudioDeviceCategory(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundDose, MethodISoundDoseSetAudioDeviceCategory, TransactionISoundDoseSetAudioDeviceCategory)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundDose, MethodISoundDoseSetAudioDeviceCategory)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundDose, MethodISoundDoseSetAudioDeviceCategory, _err)
 	}
@@ -393,7 +401,7 @@ func (p *SoundDoseProxy) GetOutputRs2UpperBound(
 	}()
 	_data.WriteInterfaceToken(DescriptorISoundDose)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundDose, MethodISoundDoseGetOutputRs2UpperBound, TransactionISoundDoseGetOutputRs2UpperBound)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundDose, MethodISoundDoseGetOutputRs2UpperBound)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISoundDose, MethodISoundDoseGetOutputRs2UpperBound, _err)
 	}
@@ -437,7 +445,7 @@ func (p *SoundDoseProxy) GetCsd(
 	}()
 	_data.WriteInterfaceToken(DescriptorISoundDose)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundDose, MethodISoundDoseGetCsd, TransactionISoundDoseGetCsd)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundDose, MethodISoundDoseGetCsd)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISoundDose, MethodISoundDoseGetCsd, _err)
 	}
@@ -481,7 +489,7 @@ func (p *SoundDoseProxy) IsSoundDoseHalSupported(
 	}()
 	_data.WriteInterfaceToken(DescriptorISoundDose)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundDose, MethodISoundDoseIsSoundDoseHalSupported, TransactionISoundDoseIsSoundDoseHalSupported)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundDose, MethodISoundDoseIsSoundDoseHalSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISoundDose, MethodISoundDoseIsSoundDoseHalSupported, _err)
 	}
@@ -541,7 +549,7 @@ func (p *SoundDoseProxy) ForceUseFrameworkMel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundDose, MethodISoundDoseForceUseFrameworkMel, TransactionISoundDoseForceUseFrameworkMel)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundDose, MethodISoundDoseForceUseFrameworkMel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundDose, MethodISoundDoseForceUseFrameworkMel, _err)
 	}
@@ -585,7 +593,7 @@ func (p *SoundDoseProxy) ForceComputeCsdOnAllDevices(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundDose, MethodISoundDoseForceComputeCsdOnAllDevices, TransactionISoundDoseForceComputeCsdOnAllDevices)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundDose, MethodISoundDoseForceComputeCsdOnAllDevices)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundDose, MethodISoundDoseForceComputeCsdOnAllDevices, _err)
 	}

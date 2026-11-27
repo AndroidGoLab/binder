@@ -74,11 +74,7 @@ func (p *BrailleDisplayControllerProxy) OnConnected(
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(connection), p.Remote.Transport()); _err != nil {
 			return _err
 		}
-		if hidDescriptor == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(hidDescriptor)
-		}
+		_data.WriteByteArray(hidDescriptor)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -88,16 +84,12 @@ func (p *BrailleDisplayControllerProxy) OnConnected(
 					return _err
 				}
 			case 1:
-				if hidDescriptor == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(hidDescriptor)
-				}
+				_data.WriteByteArray(hidDescriptor)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBrailleDisplayController, MethodIBrailleDisplayControllerOnConnected, TransactionIBrailleDisplayControllerOnConnected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBrailleDisplayController, MethodIBrailleDisplayControllerOnConnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBrailleDisplayController, MethodIBrailleDisplayControllerOnConnected, _err)
 	}
@@ -141,7 +133,7 @@ func (p *BrailleDisplayControllerProxy) OnConnectionFailed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBrailleDisplayController, MethodIBrailleDisplayControllerOnConnectionFailed, TransactionIBrailleDisplayControllerOnConnectionFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBrailleDisplayController, MethodIBrailleDisplayControllerOnConnectionFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBrailleDisplayController, MethodIBrailleDisplayControllerOnConnectionFailed, _err)
 	}
@@ -174,26 +166,18 @@ func (p *BrailleDisplayControllerProxy) OnInput(
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if input == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(input)
-		}
+		_data.WriteByteArray(input)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if input == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(input)
-				}
+				_data.WriteByteArray(input)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBrailleDisplayController, MethodIBrailleDisplayControllerOnInput, TransactionIBrailleDisplayControllerOnInput)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBrailleDisplayController, MethodIBrailleDisplayControllerOnInput)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBrailleDisplayController, MethodIBrailleDisplayControllerOnInput, _err)
 	}
@@ -221,7 +205,7 @@ func (p *BrailleDisplayControllerProxy) OnDisconnected(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBrailleDisplayController)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBrailleDisplayController, MethodIBrailleDisplayControllerOnDisconnected, TransactionIBrailleDisplayControllerOnDisconnected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBrailleDisplayController, MethodIBrailleDisplayControllerOnDisconnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBrailleDisplayController, MethodIBrailleDisplayControllerOnDisconnected, _err)
 	}

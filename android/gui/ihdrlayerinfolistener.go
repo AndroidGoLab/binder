@@ -87,7 +87,7 @@ func (p *HdrLayerInfoListenerProxy) OnHdrLayerInfoChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHdrLayerInfoListener, MethodIHdrLayerInfoListenerOnHdrLayerInfoChanged, TransactionIHdrLayerInfoListenerOnHdrLayerInfoChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdrLayerInfoListener, MethodIHdrLayerInfoListenerOnHdrLayerInfoChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdrLayerInfoListener, MethodIHdrLayerInfoListenerOnHdrLayerInfoChanged, _err)
 	}

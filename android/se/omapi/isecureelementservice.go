@@ -57,7 +57,7 @@ func (p *SecureElementServiceProxy) GetReaders(
 	}()
 	_data.WriteInterfaceToken(DescriptorISecureElementService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecureElementService, MethodISecureElementServiceGetReaders, TransactionISecureElementServiceGetReaders)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecureElementService, MethodISecureElementServiceGetReaders, TransactionISecureElementServiceGetReaders)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementService, MethodISecureElementServiceGetReaders, _err)
 	}
@@ -134,7 +134,7 @@ func (p *SecureElementServiceProxy) GetReader(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecureElementService, MethodISecureElementServiceGetReader, TransactionISecureElementServiceGetReader)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecureElementService, MethodISecureElementServiceGetReader, TransactionISecureElementServiceGetReader)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementService, MethodISecureElementServiceGetReader, _err)
 	}
@@ -235,7 +235,7 @@ func (p *SecureElementServiceProxy) IsNfcEventAllowed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecureElementService, MethodISecureElementServiceIsNfcEventAllowed, TransactionISecureElementServiceIsNfcEventAllowed)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecureElementService, MethodISecureElementServiceIsNfcEventAllowed, TransactionISecureElementServiceIsNfcEventAllowed)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementService, MethodISecureElementServiceIsNfcEventAllowed, _err)
 	}
@@ -312,9 +312,7 @@ func (s *SecureElementServiceStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteString16(_item)
@@ -390,9 +388,7 @@ func (s *SecureElementServiceStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteBool(_item)

@@ -67,7 +67,7 @@ func (p *ImsFeatureStatusCallbackProxy) NotifyImsFeatureStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsFeatureStatusCallback, MethodIImsFeatureStatusCallbackNotifyImsFeatureStatus, TransactionIImsFeatureStatusCallbackNotifyImsFeatureStatus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsFeatureStatusCallback, MethodIImsFeatureStatusCallbackNotifyImsFeatureStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsFeatureStatusCallback, MethodIImsFeatureStatusCallbackNotifyImsFeatureStatus, _err)
 	}

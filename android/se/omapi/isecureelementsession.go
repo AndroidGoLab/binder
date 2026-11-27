@@ -66,7 +66,7 @@ func (p *SecureElementSessionProxy) GetAtr(
 	}()
 	_data.WriteInterfaceToken(DescriptorISecureElementSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecureElementSession, MethodISecureElementSessionGetAtr, TransactionISecureElementSessionGetAtr)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecureElementSession, MethodISecureElementSessionGetAtr, TransactionISecureElementSessionGetAtr)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementSession, MethodISecureElementSessionGetAtr, _err)
 	}
@@ -110,7 +110,7 @@ func (p *SecureElementSessionProxy) Close(
 	}()
 	_data.WriteInterfaceToken(DescriptorISecureElementSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecureElementSession, MethodISecureElementSessionClose, TransactionISecureElementSessionClose)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecureElementSession, MethodISecureElementSessionClose, TransactionISecureElementSessionClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementSession, MethodISecureElementSessionClose, _err)
 	}
@@ -149,7 +149,7 @@ func (p *SecureElementSessionProxy) CloseChannels(
 	}()
 	_data.WriteInterfaceToken(DescriptorISecureElementSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecureElementSession, MethodISecureElementSessionCloseChannels, TransactionISecureElementSessionCloseChannels)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecureElementSession, MethodISecureElementSessionCloseChannels, TransactionISecureElementSessionCloseChannels)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementSession, MethodISecureElementSessionCloseChannels, _err)
 	}
@@ -188,7 +188,7 @@ func (p *SecureElementSessionProxy) IsClosed(
 	}()
 	_data.WriteInterfaceToken(DescriptorISecureElementSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecureElementSession, MethodISecureElementSessionIsClosed, TransactionISecureElementSessionIsClosed)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecureElementSession, MethodISecureElementSessionIsClosed, TransactionISecureElementSessionIsClosed)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementSession, MethodISecureElementSessionIsClosed, _err)
 	}
@@ -274,7 +274,7 @@ func (p *SecureElementSessionProxy) OpenBasicChannel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecureElementSession, MethodISecureElementSessionOpenBasicChannel, TransactionISecureElementSessionOpenBasicChannel)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecureElementSession, MethodISecureElementSessionOpenBasicChannel, TransactionISecureElementSessionOpenBasicChannel)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementSession, MethodISecureElementSessionOpenBasicChannel, _err)
 	}
@@ -368,7 +368,7 @@ func (p *SecureElementSessionProxy) OpenLogicalChannel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecureElementSession, MethodISecureElementSessionOpenLogicalChannel, TransactionISecureElementSessionOpenLogicalChannel)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecureElementSession, MethodISecureElementSessionOpenLogicalChannel, TransactionISecureElementSessionOpenLogicalChannel)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementSession, MethodISecureElementSessionOpenLogicalChannel, _err)
 	}
@@ -440,7 +440,11 @@ func (s *SecureElementSessionStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionISecureElementSessionClose:
 		_err := s.Impl.Close(ctx)

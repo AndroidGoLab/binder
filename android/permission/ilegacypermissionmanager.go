@@ -111,7 +111,7 @@ func (p *LegacyPermissionManagerProxy) CheckDeviceIdentifierAccess(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerCheckDeviceIdentifierAccess, TransactionILegacyPermissionManagerCheckDeviceIdentifierAccess)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerCheckDeviceIdentifierAccess)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerCheckDeviceIdentifierAccess, _err)
 	}
@@ -191,7 +191,7 @@ func (p *LegacyPermissionManagerProxy) CheckPhoneNumberAccess(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerCheckPhoneNumberAccess, TransactionILegacyPermissionManagerCheckPhoneNumberAccess)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerCheckPhoneNumberAccess)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerCheckPhoneNumberAccess, _err)
 	}
@@ -242,7 +242,9 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledCarrierAp
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if packageNames == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -254,7 +256,9 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledCarrierAp
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if packageNames == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -266,7 +270,7 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledCarrierAp
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledCarrierApps, TransactionILegacyPermissionManagerGrantDefaultPermissionsToEnabledCarrierApps)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledCarrierApps)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledCarrierApps, _err)
 	}
@@ -312,7 +316,9 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledImsServic
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if packageNames == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -324,7 +330,9 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledImsServic
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if packageNames == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -336,7 +344,7 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledImsServic
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledImsServices, TransactionILegacyPermissionManagerGrantDefaultPermissionsToEnabledImsServices)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledImsServices)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledImsServices, _err)
 	}
@@ -382,7 +390,9 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledTelephony
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if packageNames == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -394,7 +404,9 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledTelephony
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if packageNames == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -406,7 +418,7 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledTelephony
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledTelephonyDataServices, TransactionILegacyPermissionManagerGrantDefaultPermissionsToEnabledTelephonyDataServices)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledTelephonyDataServices)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledTelephonyDataServices, _err)
 	}
@@ -452,7 +464,9 @@ func (p *LegacyPermissionManagerProxy) RevokeDefaultPermissionsFromDisabledTelep
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if packageNames == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -464,7 +478,9 @@ func (p *LegacyPermissionManagerProxy) RevokeDefaultPermissionsFromDisabledTelep
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if packageNames == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -476,7 +492,7 @@ func (p *LegacyPermissionManagerProxy) RevokeDefaultPermissionsFromDisabledTelep
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerRevokeDefaultPermissionsFromDisabledTelephonyDataServices, TransactionILegacyPermissionManagerRevokeDefaultPermissionsFromDisabledTelephonyDataServices)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerRevokeDefaultPermissionsFromDisabledTelephonyDataServices)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerRevokeDefaultPermissionsFromDisabledTelephonyDataServices, _err)
 	}
@@ -536,7 +552,7 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToActiveLuiApp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToActiveLuiApp, TransactionILegacyPermissionManagerGrantDefaultPermissionsToActiveLuiApp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToActiveLuiApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToActiveLuiApp, _err)
 	}
@@ -582,7 +598,9 @@ func (p *LegacyPermissionManagerProxy) RevokeDefaultPermissionsFromLuiApps(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if packageNames == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -594,7 +612,9 @@ func (p *LegacyPermissionManagerProxy) RevokeDefaultPermissionsFromLuiApps(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if packageNames == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -606,7 +626,7 @@ func (p *LegacyPermissionManagerProxy) RevokeDefaultPermissionsFromLuiApps(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerRevokeDefaultPermissionsFromLuiApps, TransactionILegacyPermissionManagerRevokeDefaultPermissionsFromLuiApps)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerRevokeDefaultPermissionsFromLuiApps)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerRevokeDefaultPermissionsFromLuiApps, _err)
 	}
@@ -666,7 +686,7 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToCarrierServiceAp
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToCarrierServiceApp, TransactionILegacyPermissionManagerGrantDefaultPermissionsToCarrierServiceApp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToCarrierServiceApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToCarrierServiceApp, _err)
 	}

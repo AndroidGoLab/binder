@@ -82,7 +82,7 @@ func (p *SessionListenerProxy) OnSessionStarted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionListener, MethodISessionListenerOnSessionStarted, TransactionISessionListenerOnSessionStarted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionListener, MethodISessionListenerOnSessionStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionListener, MethodISessionListenerOnSessionStarted, _err)
 	}
@@ -137,7 +137,7 @@ func (p *SessionListenerProxy) OnSessionEnded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISessionListener, MethodISessionListenerOnSessionEnded, TransactionISessionListenerOnSessionEnded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionListener, MethodISessionListenerOnSessionEnded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionListener, MethodISessionListenerOnSessionEnded, _err)
 	}

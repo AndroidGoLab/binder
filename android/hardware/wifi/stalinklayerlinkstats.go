@@ -71,9 +71,7 @@ func (s *StaLinkLayerLinkStats) MarshalParcel(
 	if _err := s.WmeVoContentionTimeStats.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	if s.Peers == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Peers)))
 		for _, _item := range s.Peers {
 			p.WriteInt32(1)

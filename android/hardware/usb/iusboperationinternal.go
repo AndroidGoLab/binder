@@ -67,7 +67,7 @@ func (p *UsbOperationInternalProxy) OnOperationComplete(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbOperationInternal, MethodIUsbOperationInternalOnOperationComplete, TransactionIUsbOperationInternalOnOperationComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbOperationInternal, MethodIUsbOperationInternalOnOperationComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbOperationInternal, MethodIUsbOperationInternalOnOperationComplete, _err)
 	}

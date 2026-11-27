@@ -63,7 +63,7 @@ func (p *LightsManagerProxy) GetLights(
 	}()
 	_data.WriteInterfaceToken(DescriptorILightsManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILightsManager, MethodILightsManagerGetLights, TransactionILightsManagerGetLights)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILightsManager, MethodILightsManagerGetLights)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILightsManager, MethodILightsManagerGetLights, _err)
 	}
@@ -141,7 +141,7 @@ func (p *LightsManagerProxy) GetLightState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILightsManager, MethodILightsManagerGetLightState, TransactionILightsManagerGetLightState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILightsManager, MethodILightsManagerGetLightState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILightsManager, MethodILightsManagerGetLightState, _err)
 	}
@@ -219,7 +219,7 @@ func (p *LightsManagerProxy) OpenSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILightsManager, MethodILightsManagerOpenSession, TransactionILightsManagerOpenSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILightsManager, MethodILightsManagerOpenSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILightsManager, MethodILightsManagerOpenSession, _err)
 	}
@@ -287,7 +287,7 @@ func (p *LightsManagerProxy) CloseSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILightsManager, MethodILightsManagerCloseSession, TransactionILightsManagerCloseSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILightsManager, MethodILightsManagerCloseSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILightsManager, MethodILightsManagerCloseSession, _err)
 	}
@@ -347,13 +347,17 @@ func (p *LightsManagerProxy) SetLightStates(
 		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
 			return _err
 		}
-		{
+		if lightIds == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(lightIds)))
 			for _, _item := range lightIds {
 				_data.WriteInt32(_item)
 			}
 		}
-		{
+		if states == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(states)))
 			for _, _item := range states {
 				_data.WriteInt32(1)
@@ -371,14 +375,18 @@ func (p *LightsManagerProxy) SetLightStates(
 					return _err
 				}
 			case 1:
-				{
+				if lightIds == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(lightIds)))
 					for _, _item := range lightIds {
 						_data.WriteInt32(_item)
 					}
 				}
 			case 2:
-				{
+				if states == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(states)))
 					for _, _item := range states {
 						_data.WriteInt32(1)
@@ -391,7 +399,7 @@ func (p *LightsManagerProxy) SetLightStates(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILightsManager, MethodILightsManagerSetLightStates, TransactionILightsManagerSetLightStates)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILightsManager, MethodILightsManagerSetLightStates)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILightsManager, MethodILightsManagerSetLightStates, _err)
 	}

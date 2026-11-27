@@ -72,7 +72,7 @@ func (p *AdbCallbackProxy) OnDebuggingChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdbCallback, MethodIAdbCallbackOnDebuggingChanged, TransactionIAdbCallbackOnDebuggingChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdbCallback, MethodIAdbCallbackOnDebuggingChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdbCallback, MethodIAdbCallbackOnDebuggingChanged, _err)
 	}

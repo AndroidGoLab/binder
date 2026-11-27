@@ -108,7 +108,7 @@ func (p *CasProxy) CloseSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICas, MethodICasCloseSession, TransactionICasCloseSession)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICas, MethodICasCloseSession, TransactionICasCloseSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICas, MethodICasCloseSession, _err)
 	}
@@ -147,7 +147,7 @@ func (p *CasProxy) OpenSessionDefault(
 	}()
 	_data.WriteInterfaceToken(DescriptorICas)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICas, MethodICasOpenSessionDefault, TransactionICasOpenSessionDefault)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICas, MethodICasOpenSessionDefault, TransactionICasOpenSessionDefault)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICas, MethodICasOpenSessionDefault, _err)
 	}
@@ -212,7 +212,7 @@ func (p *CasProxy) OpenSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICas, MethodICasOpenSession, TransactionICasOpenSession)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICas, MethodICasOpenSession, TransactionICasOpenSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICas, MethodICasOpenSession, _err)
 	}
@@ -293,7 +293,7 @@ func (p *CasProxy) ProcessEcm(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICas, MethodICasProcessEcm, TransactionICasProcessEcm)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICas, MethodICasProcessEcm, TransactionICasProcessEcm)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICas, MethodICasProcessEcm, _err)
 	}
@@ -356,7 +356,7 @@ func (p *CasProxy) ProcessEmm(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICas, MethodICasProcessEmm, TransactionICasProcessEmm)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICas, MethodICasProcessEmm, TransactionICasProcessEmm)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICas, MethodICasProcessEmm, _err)
 	}
@@ -411,7 +411,7 @@ func (p *CasProxy) Provision(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICas, MethodICasProvision, TransactionICasProvision)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICas, MethodICasProvision, TransactionICasProvision)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICas, MethodICasProvision, _err)
 	}
@@ -479,7 +479,7 @@ func (p *CasProxy) RefreshEntitlements(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICas, MethodICasRefreshEntitlements, TransactionICasRefreshEntitlements)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICas, MethodICasRefreshEntitlements, TransactionICasRefreshEntitlements)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICas, MethodICasRefreshEntitlements, _err)
 	}
@@ -518,7 +518,7 @@ func (p *CasProxy) Release(
 	}()
 	_data.WriteInterfaceToken(DescriptorICas)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICas, MethodICasRelease, TransactionICasRelease)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICas, MethodICasRelease, TransactionICasRelease)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICas, MethodICasRelease, _err)
 	}
@@ -591,7 +591,7 @@ func (p *CasProxy) SendEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICas, MethodICasSendEvent, TransactionICasSendEvent)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICas, MethodICasSendEvent, TransactionICasSendEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICas, MethodICasSendEvent, _err)
 	}
@@ -677,7 +677,7 @@ func (p *CasProxy) SendSessionEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICas, MethodICasSendSessionEvent, TransactionICasSendSessionEvent)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICas, MethodICasSendSessionEvent, TransactionICasSendSessionEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICas, MethodICasSendSessionEvent, _err)
 	}
@@ -740,7 +740,7 @@ func (p *CasProxy) SetPrivateData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICas, MethodICasSetPrivateData, TransactionICasSetPrivateData)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICas, MethodICasSetPrivateData, TransactionICasSetPrivateData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICas, MethodICasSetPrivateData, _err)
 	}
@@ -816,7 +816,7 @@ func (p *CasProxy) SetSessionPrivateData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICas, MethodICasSetSessionPrivateData, TransactionICasSetSessionPrivateData)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICas, MethodICasSetSessionPrivateData, TransactionICasSetSessionPrivateData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICas, MethodICasSetSessionPrivateData, _err)
 	}
@@ -892,7 +892,11 @@ func (s *CasStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionICasOpenSession:
 		_raw_intent, _err := _data.ReadInt32()
@@ -912,7 +916,11 @@ func (s *CasStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionICasProcessEcm:
 		var _arg_sessionId []byte

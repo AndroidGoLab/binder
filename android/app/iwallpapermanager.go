@@ -177,20 +177,26 @@ func (p *WallpaperManagerProxy) SetWallpaper(
 		"[I",
 		"Ljava/util/List;",
 		"Z",
+		"Landroid/os/Bundle;",
 		"I",
 		"Landroid/app/IWallpaperManagerCallback;",
 		"I",
 	}
+	_sent5 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(name)
 		_data.WriteString16(_identity.PackageName)
-		{
+		if screenOrientations == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(screenOrientations)))
 			for _, _item := range screenOrientations {
 				_data.WriteInt32(_item)
 			}
 		}
-		{
+		if crops == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(crops)))
 			for _, _item := range crops {
 				_data.WriteInt32(1)
@@ -207,6 +213,7 @@ func (p *WallpaperManagerProxy) SetWallpaper(
 		_data.WriteInt32(_identity.UserID)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent5 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
@@ -214,14 +221,18 @@ func (p *WallpaperManagerProxy) SetWallpaper(
 			case 1:
 				_data.WriteString16(_identity.PackageName)
 			case 2:
-				{
+				if screenOrientations == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(screenOrientations)))
 					for _, _item := range screenOrientations {
 						_data.WriteInt32(_item)
 					}
 				}
 			case 3:
-				{
+				if crops == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(crops)))
 					for _, _item := range crops {
 						_data.WriteInt32(1)
@@ -233,18 +244,20 @@ func (p *WallpaperManagerProxy) SetWallpaper(
 			case 4:
 				_data.WriteBool(allowBackup)
 			case 5:
-				_data.WriteInt32(which)
+				_sent5 = true
 			case 6:
+				_data.WriteInt32(which)
+			case 7:
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(completion), p.Remote.Transport()); _err != nil {
 					return _result, _err
 				}
-			case 7:
+			case 8:
 				_data.WriteInt32(_identity.UserID)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperManager, MethodIWallpaperManagerSetWallpaper, TransactionIWallpaperManagerSetWallpaper)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerSetWallpaper)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperManager, MethodIWallpaperManagerSetWallpaper, _err)
 	}
@@ -278,14 +291,16 @@ func (p *WallpaperManagerProxy) SetWallpaper(
 	if _err != nil {
 		return _result, _err
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*extras).UnmarshalParcel(_reply); _err != nil {
+	if _sent5 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*extras).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -340,7 +355,7 @@ func (p *WallpaperManagerProxy) SetWallpaperComponentChecked(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperManager, MethodIWallpaperManagerSetWallpaperComponentChecked, TransactionIWallpaperManagerSetWallpaperComponentChecked)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerSetWallpaperComponentChecked)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperManager, MethodIWallpaperManagerSetWallpaperComponentChecked, _err)
 	}
@@ -401,7 +416,7 @@ func (p *WallpaperManagerProxy) SetWallpaperComponent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperManager, MethodIWallpaperManagerSetWallpaperComponent, TransactionIWallpaperManagerSetWallpaperComponent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerSetWallpaperComponent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperManager, MethodIWallpaperManagerSetWallpaperComponent, _err)
 	}
@@ -456,8 +471,10 @@ func (p *WallpaperManagerProxy) GetWallpaper(
 		"Ljava/lang/String;",
 		"Landroid/app/IWallpaperManagerCallback;",
 		"I",
+		"Landroid/os/Bundle;",
 		"I",
 	}
+	_sent3 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callingPkg)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
@@ -467,6 +484,7 @@ func (p *WallpaperManagerProxy) GetWallpaper(
 		_data.WriteInt32(_identity.UserID)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent3 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
@@ -478,12 +496,14 @@ func (p *WallpaperManagerProxy) GetWallpaper(
 			case 2:
 				_data.WriteInt32(which)
 			case 3:
+				_sent3 = true
+			case 4:
 				_data.WriteInt32(_identity.UserID)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperManager, MethodIWallpaperManagerGetWallpaper, TransactionIWallpaperManagerGetWallpaper)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerGetWallpaper)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperManager, MethodIWallpaperManagerGetWallpaper, _err)
 	}
@@ -517,14 +537,16 @@ func (p *WallpaperManagerProxy) GetWallpaper(
 	if _err != nil {
 		return _result, _err
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*outParams).UnmarshalParcel(_reply); _err != nil {
+	if _sent3 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*outParams).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -561,9 +583,11 @@ func (p *WallpaperManagerProxy) GetWallpaperWithFeature(
 		"Ljava/lang/String;",
 		"Landroid/app/IWallpaperManagerCallback;",
 		"I",
+		"Landroid/os/Bundle;",
 		"I",
 		"Z",
 	}
+	_sent4 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callingPkg)
 		_data.WriteString16(_identity.AttributionTag)
@@ -575,6 +599,7 @@ func (p *WallpaperManagerProxy) GetWallpaperWithFeature(
 		_data.WriteBool(getCropped)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent4 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
@@ -588,14 +613,16 @@ func (p *WallpaperManagerProxy) GetWallpaperWithFeature(
 			case 3:
 				_data.WriteInt32(which)
 			case 4:
-				_data.WriteInt32(_identity.UserID)
+				_sent4 = true
 			case 5:
+				_data.WriteInt32(_identity.UserID)
+			case 6:
 				_data.WriteBool(getCropped)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperManager, MethodIWallpaperManagerGetWallpaperWithFeature, TransactionIWallpaperManagerGetWallpaperWithFeature)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerGetWallpaperWithFeature)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperManager, MethodIWallpaperManagerGetWallpaperWithFeature, _err)
 	}
@@ -629,14 +656,16 @@ func (p *WallpaperManagerProxy) GetWallpaperWithFeature(
 	if _err != nil {
 		return _result, _err
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*outParams).UnmarshalParcel(_reply); _err != nil {
+	if _sent4 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*outParams).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -666,7 +695,9 @@ func (p *WallpaperManagerProxy) GetBitmapCrops(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if displaySizes == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(displaySizes)))
 			for _, _item := range displaySizes {
 				_data.WriteInt32(1)
@@ -683,7 +714,9 @@ func (p *WallpaperManagerProxy) GetBitmapCrops(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if displaySizes == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(displaySizes)))
 					for _, _item := range displaySizes {
 						_data.WriteInt32(1)
@@ -702,7 +735,7 @@ func (p *WallpaperManagerProxy) GetBitmapCrops(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperManager, MethodIWallpaperManagerGetBitmapCrops, TransactionIWallpaperManagerGetBitmapCrops)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerGetBitmapCrops)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperManager, MethodIWallpaperManagerGetBitmapCrops, _err)
 	}
@@ -770,7 +803,9 @@ func (p *WallpaperManagerProxy) GetFutureBitmapCrops(
 		if _err := bitmapSize.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
-		{
+		if displaySizes == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(displaySizes)))
 			for _, _item := range displaySizes {
 				_data.WriteInt32(1)
@@ -779,13 +814,17 @@ func (p *WallpaperManagerProxy) GetFutureBitmapCrops(
 				}
 			}
 		}
-		{
+		if screenOrientations == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(screenOrientations)))
 			for _, _item := range screenOrientations {
 				_data.WriteInt32(_item)
 			}
 		}
-		{
+		if crops == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(crops)))
 			for _, _item := range crops {
 				_data.WriteInt32(1)
@@ -804,7 +843,9 @@ func (p *WallpaperManagerProxy) GetFutureBitmapCrops(
 					return _result, _err
 				}
 			case 1:
-				{
+				if displaySizes == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(displaySizes)))
 					for _, _item := range displaySizes {
 						_data.WriteInt32(1)
@@ -814,14 +855,18 @@ func (p *WallpaperManagerProxy) GetFutureBitmapCrops(
 					}
 				}
 			case 2:
-				{
+				if screenOrientations == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(screenOrientations)))
 					for _, _item := range screenOrientations {
 						_data.WriteInt32(_item)
 					}
 				}
 			case 3:
-				{
+				if crops == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(crops)))
 					for _, _item := range crops {
 						_data.WriteInt32(1)
@@ -834,7 +879,7 @@ func (p *WallpaperManagerProxy) GetFutureBitmapCrops(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperManager, MethodIWallpaperManagerGetFutureBitmapCrops, TransactionIWallpaperManagerGetFutureBitmapCrops)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerGetFutureBitmapCrops)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperManager, MethodIWallpaperManagerGetFutureBitmapCrops, _err)
 	}
@@ -900,13 +945,17 @@ func (p *WallpaperManagerProxy) GetBitmapCrop(
 		if _err := bitmapSize.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
-		{
+		if screenOrientations == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(screenOrientations)))
 			for _, _item := range screenOrientations {
 				_data.WriteInt32(_item)
 			}
 		}
-		{
+		if crops == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(crops)))
 			for _, _item := range crops {
 				_data.WriteInt32(1)
@@ -925,14 +974,18 @@ func (p *WallpaperManagerProxy) GetBitmapCrop(
 					return _result, _err
 				}
 			case 1:
-				{
+				if screenOrientations == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(screenOrientations)))
 					for _, _item := range screenOrientations {
 						_data.WriteInt32(_item)
 					}
 				}
 			case 2:
-				{
+				if crops == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(crops)))
 					for _, _item := range crops {
 						_data.WriteInt32(1)
@@ -945,7 +998,7 @@ func (p *WallpaperManagerProxy) GetBitmapCrop(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperManager, MethodIWallpaperManagerGetBitmapCrop, TransactionIWallpaperManagerGetBitmapCrop)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerGetBitmapCrop)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperManager, MethodIWallpaperManagerGetBitmapCrop, _err)
 	}
@@ -1015,7 +1068,7 @@ func (p *WallpaperManagerProxy) GetWallpaperIdForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperManager, MethodIWallpaperManagerGetWallpaperIdForUser, TransactionIWallpaperManagerGetWallpaperIdForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerGetWallpaperIdForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperManager, MethodIWallpaperManagerGetWallpaperIdForUser, _err)
 	}
@@ -1079,7 +1132,7 @@ func (p *WallpaperManagerProxy) GetWallpaperInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperManager, MethodIWallpaperManagerGetWallpaperInfo, TransactionIWallpaperManagerGetWallpaperInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerGetWallpaperInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperManager, MethodIWallpaperManagerGetWallpaperInfo, _err)
 	}
@@ -1158,7 +1211,7 @@ func (p *WallpaperManagerProxy) GetWallpaperInfoWithFlags(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperManager, MethodIWallpaperManagerGetWallpaperInfoWithFlags, TransactionIWallpaperManagerGetWallpaperInfoWithFlags)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerGetWallpaperInfoWithFlags)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperManager, MethodIWallpaperManagerGetWallpaperInfoWithFlags, _err)
 	}
@@ -1228,7 +1281,7 @@ func (p *WallpaperManagerProxy) GetWallpaperInfoFile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperManager, MethodIWallpaperManagerGetWallpaperInfoFile, TransactionIWallpaperManagerGetWallpaperInfoFile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerGetWallpaperInfoFile)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperManager, MethodIWallpaperManagerGetWallpaperInfoFile, _err)
 	}
@@ -1297,7 +1350,7 @@ func (p *WallpaperManagerProxy) ClearWallpaper(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperManager, MethodIWallpaperManagerClearWallpaper, TransactionIWallpaperManagerClearWallpaper)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerClearWallpaper)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperManager, MethodIWallpaperManagerClearWallpaper, _err)
 	}
@@ -1352,7 +1405,7 @@ func (p *WallpaperManagerProxy) HasNamedWallpaper(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperManager, MethodIWallpaperManagerHasNamedWallpaper, TransactionIWallpaperManagerHasNamedWallpaper)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerHasNamedWallpaper)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperManager, MethodIWallpaperManagerHasNamedWallpaper, _err)
 	}
@@ -1427,7 +1480,7 @@ func (p *WallpaperManagerProxy) SetDimensionHints(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperManager, MethodIWallpaperManagerSetDimensionHints, TransactionIWallpaperManagerSetDimensionHints)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerSetDimensionHints)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperManager, MethodIWallpaperManagerSetDimensionHints, _err)
 	}
@@ -1482,7 +1535,7 @@ func (p *WallpaperManagerProxy) GetWidthHint(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperManager, MethodIWallpaperManagerGetWidthHint, TransactionIWallpaperManagerGetWidthHint)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerGetWidthHint)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperManager, MethodIWallpaperManagerGetWidthHint, _err)
 	}
@@ -1542,7 +1595,7 @@ func (p *WallpaperManagerProxy) GetHeightHint(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperManager, MethodIWallpaperManagerGetHeightHint, TransactionIWallpaperManagerGetHeightHint)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerGetHeightHint)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperManager, MethodIWallpaperManagerGetHeightHint, _err)
 	}
@@ -1618,7 +1671,7 @@ func (p *WallpaperManagerProxy) SetDisplayPadding(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperManager, MethodIWallpaperManagerSetDisplayPadding, TransactionIWallpaperManagerSetDisplayPadding)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerSetDisplayPadding)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperManager, MethodIWallpaperManagerSetDisplayPadding, _err)
 	}
@@ -1657,7 +1710,7 @@ func (p *WallpaperManagerProxy) GetName(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWallpaperManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperManager, MethodIWallpaperManagerGetName, TransactionIWallpaperManagerGetName)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerGetName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperManager, MethodIWallpaperManagerGetName, _err)
 	}
@@ -1701,7 +1754,7 @@ func (p *WallpaperManagerProxy) SettingsRestored(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWallpaperManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperManager, MethodIWallpaperManagerSettingsRestored, TransactionIWallpaperManagerSettingsRestored)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerSettingsRestored)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperManager, MethodIWallpaperManagerSettingsRestored, _err)
 	}
@@ -1756,7 +1809,7 @@ func (p *WallpaperManagerProxy) IsWallpaperSupported(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperManager, MethodIWallpaperManagerIsWallpaperSupported, TransactionIWallpaperManagerIsWallpaperSupported)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerIsWallpaperSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperManager, MethodIWallpaperManagerIsWallpaperSupported, _err)
 	}
@@ -1816,7 +1869,7 @@ func (p *WallpaperManagerProxy) IsSetWallpaperAllowed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperManager, MethodIWallpaperManagerIsSetWallpaperAllowed, TransactionIWallpaperManagerIsSetWallpaperAllowed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerIsSetWallpaperAllowed)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperManager, MethodIWallpaperManagerIsSetWallpaperAllowed, _err)
 	}
@@ -1881,7 +1934,7 @@ func (p *WallpaperManagerProxy) IsWallpaperBackupEligible(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperManager, MethodIWallpaperManagerIsWallpaperBackupEligible, TransactionIWallpaperManagerIsWallpaperBackupEligible)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerIsWallpaperBackupEligible)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperManager, MethodIWallpaperManagerIsWallpaperBackupEligible, _err)
 	}
@@ -1951,7 +2004,7 @@ func (p *WallpaperManagerProxy) GetWallpaperColors(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperManager, MethodIWallpaperManagerGetWallpaperColors, TransactionIWallpaperManagerGetWallpaperColors)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerGetWallpaperColors)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperManager, MethodIWallpaperManagerGetWallpaperColors, _err)
 	}
@@ -2020,7 +2073,9 @@ func (p *WallpaperManagerProxy) RemoveOnLocalColorsChangedListener(
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
-		{
+		if area == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(area)))
 			for _, _item := range area {
 				_data.WriteInt32(1)
@@ -2041,7 +2096,9 @@ func (p *WallpaperManagerProxy) RemoveOnLocalColorsChangedListener(
 					return _err
 				}
 			case 1:
-				{
+				if area == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(area)))
 					for _, _item := range area {
 						_data.WriteInt32(1)
@@ -2060,7 +2117,7 @@ func (p *WallpaperManagerProxy) RemoveOnLocalColorsChangedListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperManager, MethodIWallpaperManagerRemoveOnLocalColorsChangedListener, TransactionIWallpaperManagerRemoveOnLocalColorsChangedListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerRemoveOnLocalColorsChangedListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperManager, MethodIWallpaperManagerRemoveOnLocalColorsChangedListener, _err)
 	}
@@ -2124,7 +2181,9 @@ func (p *WallpaperManagerProxy) AddOnLocalColorsChangedListener(
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
-		{
+		if regions == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(regions)))
 			for _, _item := range regions {
 				_data.WriteInt32(1)
@@ -2145,7 +2204,9 @@ func (p *WallpaperManagerProxy) AddOnLocalColorsChangedListener(
 					return _err
 				}
 			case 1:
-				{
+				if regions == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(regions)))
 					for _, _item := range regions {
 						_data.WriteInt32(1)
@@ -2164,7 +2225,7 @@ func (p *WallpaperManagerProxy) AddOnLocalColorsChangedListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperManager, MethodIWallpaperManagerAddOnLocalColorsChangedListener, TransactionIWallpaperManagerAddOnLocalColorsChangedListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerAddOnLocalColorsChangedListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperManager, MethodIWallpaperManagerAddOnLocalColorsChangedListener, _err)
 	}
@@ -2242,7 +2303,7 @@ func (p *WallpaperManagerProxy) RegisterWallpaperColorsCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperManager, MethodIWallpaperManagerRegisterWallpaperColorsCallback, TransactionIWallpaperManagerRegisterWallpaperColorsCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerRegisterWallpaperColorsCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperManager, MethodIWallpaperManagerRegisterWallpaperColorsCallback, _err)
 	}
@@ -2320,7 +2381,7 @@ func (p *WallpaperManagerProxy) UnregisterWallpaperColorsCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperManager, MethodIWallpaperManagerUnregisterWallpaperColorsCallback, TransactionIWallpaperManagerUnregisterWallpaperColorsCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerUnregisterWallpaperColorsCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperManager, MethodIWallpaperManagerUnregisterWallpaperColorsCallback, _err)
 	}
@@ -2385,7 +2446,7 @@ func (p *WallpaperManagerProxy) SetInAmbientMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperManager, MethodIWallpaperManagerSetInAmbientMode, TransactionIWallpaperManagerSetInAmbientMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerSetInAmbientMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperManager, MethodIWallpaperManagerSetInAmbientMode, _err)
 	}
@@ -2449,7 +2510,7 @@ func (p *WallpaperManagerProxy) NotifyWakingUp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperManager, MethodIWallpaperManagerNotifyWakingUp, TransactionIWallpaperManagerNotifyWakingUp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerNotifyWakingUp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperManager, MethodIWallpaperManagerNotifyWakingUp, _err)
 	}
@@ -2513,7 +2574,7 @@ func (p *WallpaperManagerProxy) NotifyGoingToSleep(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperManager, MethodIWallpaperManagerNotifyGoingToSleep, TransactionIWallpaperManagerNotifyGoingToSleep)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerNotifyGoingToSleep)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperManager, MethodIWallpaperManagerNotifyGoingToSleep, _err)
 	}
@@ -2573,7 +2634,7 @@ func (p *WallpaperManagerProxy) SetWallpaperDimAmount(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperManager, MethodIWallpaperManagerSetWallpaperDimAmount, TransactionIWallpaperManagerSetWallpaperDimAmount)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerSetWallpaperDimAmount)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperManager, MethodIWallpaperManagerSetWallpaperDimAmount, _err)
 	}
@@ -2601,7 +2662,7 @@ func (p *WallpaperManagerProxy) GetWallpaperDimAmount(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWallpaperManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperManager, MethodIWallpaperManagerGetWallpaperDimAmount, TransactionIWallpaperManagerGetWallpaperDimAmount)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerGetWallpaperDimAmount)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperManager, MethodIWallpaperManagerGetWallpaperDimAmount, _err)
 	}
@@ -2645,7 +2706,7 @@ func (p *WallpaperManagerProxy) LockScreenWallpaperExists(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWallpaperManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperManager, MethodIWallpaperManagerLockScreenWallpaperExists, TransactionIWallpaperManagerLockScreenWallpaperExists)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerLockScreenWallpaperExists)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperManager, MethodIWallpaperManagerLockScreenWallpaperExists, _err)
 	}
@@ -2705,7 +2766,7 @@ func (p *WallpaperManagerProxy) IsStaticWallpaper(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWallpaperManager, MethodIWallpaperManagerIsStaticWallpaper, TransactionIWallpaperManagerIsStaticWallpaper)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperManager, MethodIWallpaperManagerIsStaticWallpaper)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperManager, MethodIWallpaperManagerIsStaticWallpaper, _err)
 	}

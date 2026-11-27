@@ -145,7 +145,7 @@ func (p *TextToSpeechServiceProxy) Speak(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextToSpeechService, MethodITextToSpeechServiceSpeak, TransactionITextToSpeechServiceSpeak)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechService, MethodITextToSpeechServiceSpeak)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechService, MethodITextToSpeechServiceSpeak, _err)
 	}
@@ -244,7 +244,7 @@ func (p *TextToSpeechServiceProxy) SynthesizeToFileDescriptor(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextToSpeechService, MethodITextToSpeechServiceSynthesizeToFileDescriptor, TransactionITextToSpeechServiceSynthesizeToFileDescriptor)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechService, MethodITextToSpeechServiceSynthesizeToFileDescriptor)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechService, MethodITextToSpeechServiceSynthesizeToFileDescriptor, _err)
 	}
@@ -349,7 +349,7 @@ func (p *TextToSpeechServiceProxy) PlayAudio(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextToSpeechService, MethodITextToSpeechServicePlayAudio, TransactionITextToSpeechServicePlayAudio)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechService, MethodITextToSpeechServicePlayAudio)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechService, MethodITextToSpeechServicePlayAudio, _err)
 	}
@@ -437,7 +437,7 @@ func (p *TextToSpeechServiceProxy) PlaySilence(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextToSpeechService, MethodITextToSpeechServicePlaySilence, TransactionITextToSpeechServicePlaySilence)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechService, MethodITextToSpeechServicePlaySilence)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechService, MethodITextToSpeechServicePlaySilence, _err)
 	}
@@ -486,7 +486,7 @@ func (p *TextToSpeechServiceProxy) IsSpeaking(
 	}()
 	_data.WriteInterfaceToken(DescriptorITextToSpeechService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextToSpeechService, MethodITextToSpeechServiceIsSpeaking, TransactionITextToSpeechServiceIsSpeaking)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechService, MethodITextToSpeechServiceIsSpeaking)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechService, MethodITextToSpeechServiceIsSpeaking, _err)
 	}
@@ -554,7 +554,7 @@ func (p *TextToSpeechServiceProxy) Stop(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextToSpeechService, MethodITextToSpeechServiceStop, TransactionITextToSpeechServiceStop)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechService, MethodITextToSpeechServiceStop)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechService, MethodITextToSpeechServiceStop, _err)
 	}
@@ -603,7 +603,7 @@ func (p *TextToSpeechServiceProxy) GetLanguage(
 	}()
 	_data.WriteInterfaceToken(DescriptorITextToSpeechService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextToSpeechService, MethodITextToSpeechServiceGetLanguage, TransactionITextToSpeechServiceGetLanguage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechService, MethodITextToSpeechServiceGetLanguage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechService, MethodITextToSpeechServiceGetLanguage, _err)
 	}
@@ -660,7 +660,7 @@ func (p *TextToSpeechServiceProxy) GetClientDefaultLanguage(
 	}()
 	_data.WriteInterfaceToken(DescriptorITextToSpeechService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextToSpeechService, MethodITextToSpeechServiceGetClientDefaultLanguage, TransactionITextToSpeechServiceGetClientDefaultLanguage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechService, MethodITextToSpeechServiceGetClientDefaultLanguage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechService, MethodITextToSpeechServiceGetClientDefaultLanguage, _err)
 	}
@@ -743,7 +743,7 @@ func (p *TextToSpeechServiceProxy) IsLanguageAvailable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextToSpeechService, MethodITextToSpeechServiceIsLanguageAvailable, TransactionITextToSpeechServiceIsLanguageAvailable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechService, MethodITextToSpeechServiceIsLanguageAvailable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechService, MethodITextToSpeechServiceIsLanguageAvailable, _err)
 	}
@@ -813,7 +813,7 @@ func (p *TextToSpeechServiceProxy) GetFeaturesForLanguage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextToSpeechService, MethodITextToSpeechServiceGetFeaturesForLanguage, TransactionITextToSpeechServiceGetFeaturesForLanguage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechService, MethodITextToSpeechServiceGetFeaturesForLanguage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechService, MethodITextToSpeechServiceGetFeaturesForLanguage, _err)
 	}
@@ -909,7 +909,7 @@ func (p *TextToSpeechServiceProxy) LoadLanguage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextToSpeechService, MethodITextToSpeechServiceLoadLanguage, TransactionITextToSpeechServiceLoadLanguage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechService, MethodITextToSpeechServiceLoadLanguage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechService, MethodITextToSpeechServiceLoadLanguage, _err)
 	}
@@ -991,7 +991,7 @@ func (p *TextToSpeechServiceProxy) SetCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextToSpeechService, MethodITextToSpeechServiceSetCallback, TransactionITextToSpeechServiceSetCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechService, MethodITextToSpeechServiceSetCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechService, MethodITextToSpeechServiceSetCallback, _err)
 	}
@@ -1035,7 +1035,7 @@ func (p *TextToSpeechServiceProxy) GetVoices(
 	}()
 	_data.WriteInterfaceToken(DescriptorITextToSpeechService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextToSpeechService, MethodITextToSpeechServiceGetVoices, TransactionITextToSpeechServiceGetVoices)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechService, MethodITextToSpeechServiceGetVoices)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechService, MethodITextToSpeechServiceGetVoices, _err)
 	}
@@ -1126,7 +1126,7 @@ func (p *TextToSpeechServiceProxy) LoadVoice(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextToSpeechService, MethodITextToSpeechServiceLoadVoice, TransactionITextToSpeechServiceLoadVoice)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechService, MethodITextToSpeechServiceLoadVoice)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechService, MethodITextToSpeechServiceLoadVoice, _err)
 	}
@@ -1201,7 +1201,7 @@ func (p *TextToSpeechServiceProxy) GetDefaultVoiceNameFor(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITextToSpeechService, MethodITextToSpeechServiceGetDefaultVoiceNameFor, TransactionITextToSpeechServiceGetDefaultVoiceNameFor)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechService, MethodITextToSpeechServiceGetDefaultVoiceNameFor)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechService, MethodITextToSpeechServiceGetDefaultVoiceNameFor, _err)
 	}

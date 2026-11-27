@@ -73,7 +73,7 @@ func (p *BiometricStateListenerProxy) OnStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricStateListener, MethodIBiometricStateListenerOnStateChanged, TransactionIBiometricStateListenerOnStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricStateListener, MethodIBiometricStateListenerOnStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricStateListener, MethodIBiometricStateListenerOnStateChanged, _err)
 	}
@@ -117,7 +117,7 @@ func (p *BiometricStateListenerProxy) OnBiometricAction(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricStateListener, MethodIBiometricStateListenerOnBiometricAction, TransactionIBiometricStateListenerOnBiometricAction)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricStateListener, MethodIBiometricStateListenerOnBiometricAction)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricStateListener, MethodIBiometricStateListenerOnBiometricAction, _err)
 	}
@@ -171,7 +171,7 @@ func (p *BiometricStateListenerProxy) OnEnrollmentsChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricStateListener, MethodIBiometricStateListenerOnEnrollmentsChanged, TransactionIBiometricStateListenerOnEnrollmentsChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricStateListener, MethodIBiometricStateListenerOnEnrollmentsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricStateListener, MethodIBiometricStateListenerOnEnrollmentsChanged, _err)
 	}

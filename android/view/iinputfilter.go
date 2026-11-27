@@ -81,7 +81,7 @@ func (p *InputFilterProxy) Install(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputFilter, MethodIInputFilterInstall, TransactionIInputFilterInstall)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputFilter, MethodIInputFilterInstall)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputFilter, MethodIInputFilterInstall, _err)
 	}
@@ -109,7 +109,7 @@ func (p *InputFilterProxy) Uninstall(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputFilter)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputFilter, MethodIInputFilterUninstall, TransactionIInputFilterUninstall)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputFilter, MethodIInputFilterUninstall)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputFilter, MethodIInputFilterUninstall, _err)
 	}
@@ -164,7 +164,7 @@ func (p *InputFilterProxy) FilterInputEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputFilter, MethodIInputFilterFilterInputEvent, TransactionIInputFilterFilterInputEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputFilter, MethodIInputFilterFilterInputEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputFilter, MethodIInputFilterFilterInputEvent, _err)
 	}

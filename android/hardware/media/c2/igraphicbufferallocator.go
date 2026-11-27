@@ -79,7 +79,7 @@ func (p *GraphicBufferAllocatorProxy) Allocate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGraphicBufferAllocator, MethodIGraphicBufferAllocatorAllocate, TransactionIGraphicBufferAllocatorAllocate)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGraphicBufferAllocator, MethodIGraphicBufferAllocatorAllocate, TransactionIGraphicBufferAllocatorAllocate)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGraphicBufferAllocator, MethodIGraphicBufferAllocatorAllocate, _err)
 	}
@@ -144,7 +144,7 @@ func (p *GraphicBufferAllocatorProxy) Deallocate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGraphicBufferAllocator, MethodIGraphicBufferAllocatorDeallocate, TransactionIGraphicBufferAllocatorDeallocate)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGraphicBufferAllocator, MethodIGraphicBufferAllocatorDeallocate, TransactionIGraphicBufferAllocatorDeallocate)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGraphicBufferAllocator, MethodIGraphicBufferAllocatorDeallocate, _err)
 	}
@@ -188,7 +188,7 @@ func (p *GraphicBufferAllocatorProxy) GetWaitableFd(
 	}()
 	_data.WriteInterfaceToken(DescriptorIGraphicBufferAllocator)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGraphicBufferAllocator, MethodIGraphicBufferAllocatorGetWaitableFd, TransactionIGraphicBufferAllocatorGetWaitableFd)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGraphicBufferAllocator, MethodIGraphicBufferAllocatorGetWaitableFd, TransactionIGraphicBufferAllocatorGetWaitableFd)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGraphicBufferAllocator, MethodIGraphicBufferAllocatorGetWaitableFd, _err)
 	}

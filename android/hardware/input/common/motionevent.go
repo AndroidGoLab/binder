@@ -51,9 +51,7 @@ func (s *MotionEvent) MarshalParcel(
 	p.WriteInt32(int32(s.ButtonState))
 	p.WriteFloat32(s.XPrecision)
 	p.WriteFloat32(s.YPrecision)
-	if s.PointerProperties == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.PointerProperties)))
 		for _, _item := range s.PointerProperties {
 			p.WriteInt32(1)
@@ -62,9 +60,7 @@ func (s *MotionEvent) MarshalParcel(
 			}
 		}
 	}
-	if s.PointerCoords == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.PointerCoords)))
 		for _, _item := range s.PointerCoords {
 			p.WriteInt32(1)
@@ -74,9 +70,7 @@ func (s *MotionEvent) MarshalParcel(
 		}
 	}
 	p.WriteInt32(s.DeviceTimestamp)
-	if s.Frames == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Frames)))
 		for _, _item := range s.Frames {
 			p.WriteInt32(1)

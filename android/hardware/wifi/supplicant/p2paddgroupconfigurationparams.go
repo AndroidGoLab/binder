@@ -26,7 +26,11 @@ func (s *P2pAddGroupConfigurationParams) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	p.WriteByteArray(s.Ssid)
+	if s.Ssid == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Ssid)
+	}
 	p.WriteString16(s.Passphrase)
 	p.WriteBool(s.IsPersistent)
 	p.WriteInt32(s.FrequencyMHzOrBand)

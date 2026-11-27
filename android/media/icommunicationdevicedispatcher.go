@@ -67,7 +67,7 @@ func (p *CommunicationDeviceDispatcherProxy) DispatchCommunicationDeviceChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICommunicationDeviceDispatcher, MethodICommunicationDeviceDispatcherDispatchCommunicationDeviceChanged, TransactionICommunicationDeviceDispatcherDispatchCommunicationDeviceChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICommunicationDeviceDispatcher, MethodICommunicationDeviceDispatcherDispatchCommunicationDeviceChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICommunicationDeviceDispatcher, MethodICommunicationDeviceDispatcherDispatchCommunicationDeviceChanged, _err)
 	}

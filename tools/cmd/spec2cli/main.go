@@ -2685,9 +2685,15 @@ func writeMethodCmd(
 
 	for _, p := range m.Params {
 		if p.IsOut {
-			// Out params are zero-valued — no CLI flag needed.
+			// Out params carry no input value. An out array sends its length as
+			// the requested element count, so it is sized by a --<name>-length flag.
 			resolvedType := gc.resolveGoType(p.Type, p.Ref)
 			fmt.Fprintf(buf, "\t\t\tvar %s %s\n", paramVarName(p), resolvedType)
+			if strings.HasPrefix(resolvedType, "[]") {
+				fmt.Fprintf(buf, "\t\t\tif _n, _ := cmd.Flags().GetInt32(%q); _n > 0 {\n", outArrayLengthFlag(p))
+				fmt.Fprintf(buf, "\t\t\t\t%s = make(%s, _n)\n", paramVarName(p), resolvedType)
+				buf.WriteString("\t\t\t}\n")
+			}
 			continue
 		}
 		writeParamExtraction(buf, p, gc)
@@ -2753,6 +2759,9 @@ func writeMethodCmd(
 
 	for _, p := range m.Params {
 		if p.IsOut {
+			if strings.HasPrefix(gc.resolveGoType(p.Type, p.Ref), "[]") {
+				fmt.Fprintf(buf, "\tcmd.Flags().Int32(%q, 0, %q)\n", outArrayLengthFlag(p), "number of "+p.Name+" elements to request (out array)")
+			}
 			continue
 		}
 		writeParamFlag(buf, p, gc)
@@ -3419,6 +3428,11 @@ func writeJSONExtraction(
 }
 
 // ---- Helpers ----
+
+// outArrayLengthFlag names the flag that sizes an out array parameter.
+func outArrayLengthFlag(p paramInfo) string {
+	return camelToKebab(p.Name) + "-length"
+}
 
 func paramVarName(
 	p paramInfo,

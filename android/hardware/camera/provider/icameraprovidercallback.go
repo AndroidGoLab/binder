@@ -79,7 +79,7 @@ func (p *CameraProviderCallbackProxy) CameraDeviceStatusChange(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraProviderCallback, MethodICameraProviderCallbackCameraDeviceStatusChange, TransactionICameraProviderCallbackCameraDeviceStatusChange)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraProviderCallback, MethodICameraProviderCallbackCameraDeviceStatusChange, TransactionICameraProviderCallbackCameraDeviceStatusChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraProviderCallback, MethodICameraProviderCallbackCameraDeviceStatusChange, _err)
 	}
@@ -139,7 +139,7 @@ func (p *CameraProviderCallbackProxy) TorchModeStatusChange(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraProviderCallback, MethodICameraProviderCallbackTorchModeStatusChange, TransactionICameraProviderCallbackTorchModeStatusChange)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraProviderCallback, MethodICameraProviderCallbackTorchModeStatusChange, TransactionICameraProviderCallbackTorchModeStatusChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraProviderCallback, MethodICameraProviderCallbackTorchModeStatusChange, _err)
 	}
@@ -204,7 +204,7 @@ func (p *CameraProviderCallbackProxy) PhysicalCameraDeviceStatusChange(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraProviderCallback, MethodICameraProviderCallbackPhysicalCameraDeviceStatusChange, TransactionICameraProviderCallbackPhysicalCameraDeviceStatusChange)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraProviderCallback, MethodICameraProviderCallbackPhysicalCameraDeviceStatusChange, TransactionICameraProviderCallbackPhysicalCameraDeviceStatusChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraProviderCallback, MethodICameraProviderCallbackPhysicalCameraDeviceStatusChange, _err)
 	}

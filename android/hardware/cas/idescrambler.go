@@ -129,7 +129,7 @@ func (p *DescramblerProxy) Descramble(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDescrambler, MethodIDescramblerDescramble, TransactionIDescramblerDescramble)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDescrambler, MethodIDescramblerDescramble, TransactionIDescramblerDescramble)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDescrambler, MethodIDescramblerDescramble, _err)
 	}
@@ -173,7 +173,7 @@ func (p *DescramblerProxy) Release(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDescrambler)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDescrambler, MethodIDescramblerRelease, TransactionIDescramblerRelease)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDescrambler, MethodIDescramblerRelease, TransactionIDescramblerRelease)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDescrambler, MethodIDescramblerRelease, _err)
 	}
@@ -228,7 +228,7 @@ func (p *DescramblerProxy) RequiresSecureDecoderComponent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDescrambler, MethodIDescramblerRequiresSecureDecoderComponent, TransactionIDescramblerRequiresSecureDecoderComponent)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDescrambler, MethodIDescramblerRequiresSecureDecoderComponent, TransactionIDescramblerRequiresSecureDecoderComponent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDescrambler, MethodIDescramblerRequiresSecureDecoderComponent, _err)
 	}
@@ -296,7 +296,7 @@ func (p *DescramblerProxy) SetMediaCasSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDescrambler, MethodIDescramblerSetMediaCasSession, TransactionIDescramblerSetMediaCasSession)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDescrambler, MethodIDescramblerSetMediaCasSession, TransactionIDescramblerSetMediaCasSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDescrambler, MethodIDescramblerSetMediaCasSession, _err)
 	}

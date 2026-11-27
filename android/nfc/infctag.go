@@ -126,7 +126,7 @@ func (p *NfcTagProxy) Connect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcTag, MethodINfcTagConnect, TransactionINfcTagConnect)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcTag, MethodINfcTagConnect)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcTag, MethodINfcTagConnect, _err)
 	}
@@ -186,7 +186,7 @@ func (p *NfcTagProxy) Reconnect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcTag, MethodINfcTagReconnect, TransactionINfcTagReconnect)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcTag, MethodINfcTagReconnect)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcTag, MethodINfcTagReconnect, _err)
 	}
@@ -246,7 +246,7 @@ func (p *NfcTagProxy) GetTechList(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcTag, MethodINfcTagGetTechList, TransactionINfcTagGetTechList)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcTag, MethodINfcTagGetTechList)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcTag, MethodINfcTagGetTechList, _err)
 	}
@@ -319,7 +319,7 @@ func (p *NfcTagProxy) IsNdef(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcTag, MethodINfcTagIsNdef, TransactionINfcTagIsNdef)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcTag, MethodINfcTagIsNdef)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcTag, MethodINfcTagIsNdef, _err)
 	}
@@ -379,7 +379,7 @@ func (p *NfcTagProxy) IsPresent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcTag, MethodINfcTagIsPresent, TransactionINfcTagIsPresent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcTag, MethodINfcTagIsPresent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcTag, MethodINfcTagIsPresent, _err)
 	}
@@ -433,11 +433,7 @@ func (p *NfcTagProxy) Transceive(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(nativeHandle)
-		if data == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(data)
-		}
+		_data.WriteByteArray(data)
 		_data.WriteBool(raw)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -446,18 +442,14 @@ func (p *NfcTagProxy) Transceive(
 			case 0:
 				_data.WriteInt32(nativeHandle)
 			case 1:
-				if data == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(data)
-				}
+				_data.WriteByteArray(data)
 			case 2:
 				_data.WriteBool(raw)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcTag, MethodINfcTagTransceive, TransactionINfcTagTransceive)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcTag, MethodINfcTagTransceive)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcTag, MethodINfcTagTransceive, _err)
 	}
@@ -522,7 +514,7 @@ func (p *NfcTagProxy) NdefRead(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcTag, MethodINfcTagNdefRead, TransactionINfcTagNdefRead)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcTag, MethodINfcTagNdefRead)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcTag, MethodINfcTagNdefRead, _err)
 	}
@@ -598,7 +590,7 @@ func (p *NfcTagProxy) NdefWrite(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcTag, MethodINfcTagNdefWrite, TransactionINfcTagNdefWrite)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcTag, MethodINfcTagNdefWrite)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcTag, MethodINfcTagNdefWrite, _err)
 	}
@@ -658,7 +650,7 @@ func (p *NfcTagProxy) NdefMakeReadOnly(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcTag, MethodINfcTagNdefMakeReadOnly, TransactionINfcTagNdefMakeReadOnly)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcTag, MethodINfcTagNdefMakeReadOnly)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcTag, MethodINfcTagNdefMakeReadOnly, _err)
 	}
@@ -718,7 +710,7 @@ func (p *NfcTagProxy) NdefIsWritable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcTag, MethodINfcTagNdefIsWritable, TransactionINfcTagNdefIsWritable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcTag, MethodINfcTagNdefIsWritable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcTag, MethodINfcTagNdefIsWritable, _err)
 	}
@@ -770,11 +762,7 @@ func (p *NfcTagProxy) FormatNdef(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(nativeHandle)
-		if key == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(key)
-		}
+		_data.WriteByteArray(key)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -782,16 +770,12 @@ func (p *NfcTagProxy) FormatNdef(
 			case 0:
 				_data.WriteInt32(nativeHandle)
 			case 1:
-				if key == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(key)
-				}
+				_data.WriteByteArray(key)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcTag, MethodINfcTagFormatNdef, TransactionINfcTagFormatNdef)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcTag, MethodINfcTagFormatNdef)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcTag, MethodINfcTagFormatNdef, _err)
 	}
@@ -855,7 +839,7 @@ func (p *NfcTagProxy) Rediscover(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcTag, MethodINfcTagRediscover, TransactionINfcTagRediscover)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcTag, MethodINfcTagRediscover)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcTag, MethodINfcTagRediscover, _err)
 	}
@@ -930,7 +914,7 @@ func (p *NfcTagProxy) SetTimeout(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcTag, MethodINfcTagSetTimeout, TransactionINfcTagSetTimeout)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcTag, MethodINfcTagSetTimeout)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcTag, MethodINfcTagSetTimeout, _err)
 	}
@@ -990,7 +974,7 @@ func (p *NfcTagProxy) GetTimeout(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcTag, MethodINfcTagGetTimeout, TransactionINfcTagGetTimeout)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcTag, MethodINfcTagGetTimeout)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcTag, MethodINfcTagGetTimeout, _err)
 	}
@@ -1034,7 +1018,7 @@ func (p *NfcTagProxy) ResetTimeouts(
 	}()
 	_data.WriteInterfaceToken(DescriptorINfcTag)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcTag, MethodINfcTagResetTimeouts, TransactionINfcTagResetTimeouts)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcTag, MethodINfcTagResetTimeouts)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfcTag, MethodINfcTagResetTimeouts, _err)
 	}
@@ -1089,7 +1073,7 @@ func (p *NfcTagProxy) CanMakeReadOnly(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcTag, MethodINfcTagCanMakeReadOnly, TransactionINfcTagCanMakeReadOnly)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcTag, MethodINfcTagCanMakeReadOnly)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcTag, MethodINfcTagCanMakeReadOnly, _err)
 	}
@@ -1149,7 +1133,7 @@ func (p *NfcTagProxy) GetMaxTransceiveLength(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcTag, MethodINfcTagGetMaxTransceiveLength, TransactionINfcTagGetMaxTransceiveLength)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcTag, MethodINfcTagGetMaxTransceiveLength)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcTag, MethodINfcTagGetMaxTransceiveLength, _err)
 	}
@@ -1193,7 +1177,7 @@ func (p *NfcTagProxy) GetExtendedLengthApdusSupported(
 	}()
 	_data.WriteInterfaceToken(DescriptorINfcTag)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcTag, MethodINfcTagGetExtendedLengthApdusSupported, TransactionINfcTagGetExtendedLengthApdusSupported)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcTag, MethodINfcTagGetExtendedLengthApdusSupported)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcTag, MethodINfcTagGetExtendedLengthApdusSupported, _err)
 	}
@@ -1253,7 +1237,7 @@ func (p *NfcTagProxy) IsTagUpToDate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINfcTag, MethodINfcTagIsTagUpToDate, TransactionINfcTagIsTagUpToDate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcTag, MethodINfcTagIsTagUpToDate)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcTag, MethodINfcTagIsTagUpToDate, _err)
 	}

@@ -79,7 +79,7 @@ func (p *EArcProxy) SetEArcEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEArc, MethodIEArcSetEArcEnabled, TransactionIEArcSetEArcEnabled)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEArc, MethodIEArcSetEArcEnabled, TransactionIEArcSetEArcEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEArc, MethodIEArcSetEArcEnabled, _err)
 	}
@@ -118,7 +118,7 @@ func (p *EArcProxy) IsEArcEnabled(
 	}()
 	_data.WriteInterfaceToken(DescriptorIEArc)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEArc, MethodIEArcIsEArcEnabled, TransactionIEArcIsEArcEnabled)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEArc, MethodIEArcIsEArcEnabled, TransactionIEArcIsEArcEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEArc, MethodIEArcIsEArcEnabled, _err)
 	}
@@ -186,7 +186,7 @@ func (p *EArcProxy) SetCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEArc, MethodIEArcSetCallback, TransactionIEArcSetCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEArc, MethodIEArcSetCallback, TransactionIEArcSetCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEArc, MethodIEArcSetCallback, _err)
 	}
@@ -246,7 +246,7 @@ func (p *EArcProxy) GetState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEArc, MethodIEArcGetState, TransactionIEArcGetState)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEArc, MethodIEArcGetState, TransactionIEArcGetState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEArc, MethodIEArcGetState, _err)
 	}
@@ -307,7 +307,7 @@ func (p *EArcProxy) GetLastReportedAudioCapabilities(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEArc, MethodIEArcGetLastReportedAudioCapabilities, TransactionIEArcGetLastReportedAudioCapabilities)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEArc, MethodIEArcGetLastReportedAudioCapabilities, TransactionIEArcGetLastReportedAudioCapabilities)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEArc, MethodIEArcGetLastReportedAudioCapabilities, _err)
 	}
@@ -442,7 +442,11 @@ func (s *EArcStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

@@ -27,9 +27,7 @@ func (s *Model) MarshalParcel(
 	if _err := s.Main.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	if s.Referenced == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Referenced)))
 		for _, _item := range s.Referenced {
 			p.WriteInt32(1)
@@ -38,10 +36,12 @@ func (s *Model) MarshalParcel(
 			}
 		}
 	}
-	p.WriteByteArray(s.OperandValues)
-	if s.Pools == nil {
-		p.WriteInt32(-1)
+	if s.OperandValues == nil {
+		p.WriteInt32(0)
 	} else {
+		p.WriteByteArray(s.OperandValues)
+	}
+	{
 		p.WriteInt32(int32(len(s.Pools)))
 		for _, _item := range s.Pools {
 			p.WriteInt32(1)
@@ -51,9 +51,7 @@ func (s *Model) MarshalParcel(
 		}
 	}
 	p.WriteBool(s.RelaxComputationFloat32toFloat16)
-	if s.ExtensionNameToPrefix == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.ExtensionNameToPrefix)))
 		for _, _item := range s.ExtensionNameToPrefix {
 			p.WriteInt32(1)

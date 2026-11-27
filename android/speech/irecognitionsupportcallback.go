@@ -76,7 +76,7 @@ func (p *RecognitionSupportCallbackProxy) OnSupportResult(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecognitionSupportCallback, MethodIRecognitionSupportCallbackOnSupportResult, TransactionIRecognitionSupportCallbackOnSupportResult)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionSupportCallback, MethodIRecognitionSupportCallbackOnSupportResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionSupportCallback, MethodIRecognitionSupportCallbackOnSupportResult, _err)
 	}
@@ -120,7 +120,7 @@ func (p *RecognitionSupportCallbackProxy) OnError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecognitionSupportCallback, MethodIRecognitionSupportCallbackOnError, TransactionIRecognitionSupportCallbackOnError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionSupportCallback, MethodIRecognitionSupportCallbackOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionSupportCallback, MethodIRecognitionSupportCallbackOnError, _err)
 	}

@@ -76,7 +76,9 @@ func (p *HintManagerProxy) CreateHintSession(
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
-		{
+		if tids == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(tids)))
 			for _, _item := range tids {
 				_data.WriteInt32(_item)
@@ -92,7 +94,9 @@ func (p *HintManagerProxy) CreateHintSession(
 					return _result, _err
 				}
 			case 1:
-				{
+				if tids == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(tids)))
 					for _, _item := range tids {
 						_data.WriteInt32(_item)
@@ -104,7 +108,7 @@ func (p *HintManagerProxy) CreateHintSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHintManager, MethodIHintManagerCreateHintSession, TransactionIHintManagerCreateHintSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHintManager, MethodIHintManagerCreateHintSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHintManager, MethodIHintManagerCreateHintSession, _err)
 	}
@@ -156,7 +160,7 @@ func (p *HintManagerProxy) GetHintSessionPreferredRate(
 	}()
 	_data.WriteInterfaceToken(DescriptorIHintManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHintManager, MethodIHintManagerGetHintSessionPreferredRate, TransactionIHintManagerGetHintSessionPreferredRate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHintManager, MethodIHintManagerGetHintSessionPreferredRate)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHintManager, MethodIHintManagerGetHintSessionPreferredRate, _err)
 	}
@@ -214,7 +218,9 @@ func (p *HintManagerProxy) SetHintSessionThreads(
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(hintSession), p.Remote.Transport()); _err != nil {
 			return _err
 		}
-		{
+		if tids == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(tids)))
 			for _, _item := range tids {
 				_data.WriteInt32(_item)
@@ -229,7 +235,9 @@ func (p *HintManagerProxy) SetHintSessionThreads(
 					return _err
 				}
 			case 1:
-				{
+				if tids == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(tids)))
 					for _, _item := range tids {
 						_data.WriteInt32(_item)
@@ -239,7 +247,7 @@ func (p *HintManagerProxy) SetHintSessionThreads(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHintManager, MethodIHintManagerSetHintSessionThreads, TransactionIHintManagerSetHintSessionThreads)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHintManager, MethodIHintManagerSetHintSessionThreads)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHintManager, MethodIHintManagerSetHintSessionThreads, _err)
 	}
@@ -307,7 +315,7 @@ func (p *HintManagerProxy) GetHintSessionThreadIds(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHintManager, MethodIHintManagerGetHintSessionThreadIds, TransactionIHintManagerGetHintSessionThreadIds)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHintManager, MethodIHintManagerGetHintSessionThreadIds)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHintManager, MethodIHintManagerGetHintSessionThreadIds, _err)
 	}

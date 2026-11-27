@@ -88,7 +88,7 @@ func (p *TestSessionProxy) SetTestHalEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITestSession, MethodITestSessionSetTestHalEnabled, TransactionITestSessionSetTestHalEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITestSession, MethodITestSessionSetTestHalEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITestSession, MethodITestSessionSetTestHalEnabled, _err)
 	}
@@ -143,7 +143,7 @@ func (p *TestSessionProxy) StartEnroll(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITestSession, MethodITestSessionStartEnroll, TransactionITestSessionStartEnroll)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITestSession, MethodITestSessionStartEnroll)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITestSession, MethodITestSessionStartEnroll, _err)
 	}
@@ -198,7 +198,7 @@ func (p *TestSessionProxy) FinishEnroll(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITestSession, MethodITestSessionFinishEnroll, TransactionITestSessionFinishEnroll)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITestSession, MethodITestSessionFinishEnroll)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITestSession, MethodITestSessionFinishEnroll, _err)
 	}
@@ -253,7 +253,7 @@ func (p *TestSessionProxy) AcceptAuthentication(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITestSession, MethodITestSessionAcceptAuthentication, TransactionITestSessionAcceptAuthentication)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITestSession, MethodITestSessionAcceptAuthentication)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITestSession, MethodITestSessionAcceptAuthentication, _err)
 	}
@@ -308,7 +308,7 @@ func (p *TestSessionProxy) RejectAuthentication(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITestSession, MethodITestSessionRejectAuthentication, TransactionITestSessionRejectAuthentication)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITestSession, MethodITestSessionRejectAuthentication)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITestSession, MethodITestSessionRejectAuthentication, _err)
 	}
@@ -368,7 +368,7 @@ func (p *TestSessionProxy) NotifyAcquired(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITestSession, MethodITestSessionNotifyAcquired, TransactionITestSessionNotifyAcquired)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITestSession, MethodITestSessionNotifyAcquired)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITestSession, MethodITestSessionNotifyAcquired, _err)
 	}
@@ -428,7 +428,7 @@ func (p *TestSessionProxy) NotifyError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITestSession, MethodITestSessionNotifyError, TransactionITestSessionNotifyError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITestSession, MethodITestSessionNotifyError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITestSession, MethodITestSessionNotifyError, _err)
 	}
@@ -483,7 +483,7 @@ func (p *TestSessionProxy) CleanupInternalState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITestSession, MethodITestSessionCleanupInternalState, TransactionITestSessionCleanupInternalState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITestSession, MethodITestSessionCleanupInternalState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITestSession, MethodITestSessionCleanupInternalState, _err)
 	}

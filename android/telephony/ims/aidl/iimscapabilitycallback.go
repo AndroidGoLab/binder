@@ -83,7 +83,7 @@ func (p *ImsCapabilityCallbackProxy) OnQueryCapabilityConfiguration(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCapabilityCallback, MethodIImsCapabilityCallbackOnQueryCapabilityConfiguration, TransactionIImsCapabilityCallbackOnQueryCapabilityConfiguration)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCapabilityCallback, MethodIImsCapabilityCallbackOnQueryCapabilityConfiguration)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCapabilityCallback, MethodIImsCapabilityCallbackOnQueryCapabilityConfiguration, _err)
 	}
@@ -137,7 +137,7 @@ func (p *ImsCapabilityCallbackProxy) OnChangeCapabilityConfigurationError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCapabilityCallback, MethodIImsCapabilityCallbackOnChangeCapabilityConfigurationError, TransactionIImsCapabilityCallbackOnChangeCapabilityConfigurationError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCapabilityCallback, MethodIImsCapabilityCallbackOnChangeCapabilityConfigurationError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCapabilityCallback, MethodIImsCapabilityCallbackOnChangeCapabilityConfigurationError, _err)
 	}
@@ -181,7 +181,7 @@ func (p *ImsCapabilityCallbackProxy) OnCapabilitiesStatusChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsCapabilityCallback, MethodIImsCapabilityCallbackOnCapabilitiesStatusChanged, TransactionIImsCapabilityCallbackOnCapabilitiesStatusChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCapabilityCallback, MethodIImsCapabilityCallbackOnCapabilitiesStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCapabilityCallback, MethodIImsCapabilityCallbackOnCapabilitiesStatusChanged, _err)
 	}

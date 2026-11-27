@@ -84,7 +84,7 @@ func (p *KeyguardClientProxy) OnCreateKeyguardSurface(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIKeyguardClient, MethodIKeyguardClientOnCreateKeyguardSurface, TransactionIKeyguardClientOnCreateKeyguardSurface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardClient, MethodIKeyguardClientOnCreateKeyguardSurface)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardClient, MethodIKeyguardClientOnCreateKeyguardSurface, _err)
 	}

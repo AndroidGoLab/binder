@@ -105,7 +105,7 @@ func (p *AttachEmbeddedWindowProxy) AttachEmbedded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAttachEmbeddedWindow, MethodIAttachEmbeddedWindowAttachEmbedded, TransactionIAttachEmbeddedWindowAttachEmbedded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAttachEmbeddedWindow, MethodIAttachEmbeddedWindowAttachEmbedded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAttachEmbeddedWindow, MethodIAttachEmbeddedWindowAttachEmbedded, _err)
 	}
@@ -171,7 +171,7 @@ func (p *AttachEmbeddedWindowProxy) Relayout(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAttachEmbeddedWindow, MethodIAttachEmbeddedWindowRelayout, TransactionIAttachEmbeddedWindowRelayout)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAttachEmbeddedWindow, MethodIAttachEmbeddedWindowRelayout)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAttachEmbeddedWindow, MethodIAttachEmbeddedWindowRelayout, _err)
 	}
@@ -252,7 +252,7 @@ func (p *AttachEmbeddedWindowProxy) AttachEmbeddedSurfaceControl(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAttachEmbeddedWindow, MethodIAttachEmbeddedWindowAttachEmbeddedSurfaceControl, TransactionIAttachEmbeddedWindowAttachEmbeddedSurfaceControl)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAttachEmbeddedWindow, MethodIAttachEmbeddedWindowAttachEmbeddedSurfaceControl)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAttachEmbeddedWindow, MethodIAttachEmbeddedWindowAttachEmbeddedSurfaceControl, _err)
 	}
@@ -280,7 +280,7 @@ func (p *AttachEmbeddedWindowProxy) TearDownEmbeddedSurfaceControl(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAttachEmbeddedWindow)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAttachEmbeddedWindow, MethodIAttachEmbeddedWindowTearDownEmbeddedSurfaceControl, TransactionIAttachEmbeddedWindowTearDownEmbeddedSurfaceControl)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAttachEmbeddedWindow, MethodIAttachEmbeddedWindowTearDownEmbeddedSurfaceControl)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAttachEmbeddedWindow, MethodIAttachEmbeddedWindowTearDownEmbeddedSurfaceControl, _err)
 	}

@@ -82,7 +82,7 @@ func (p *FillCallbackProxy) OnCancellable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFillCallback, MethodIFillCallbackOnCancellable, TransactionIFillCallbackOnCancellable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFillCallback, MethodIFillCallbackOnCancellable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFillCallback, MethodIFillCallbackOnCancellable, _err)
 	}
@@ -132,7 +132,7 @@ func (p *FillCallbackProxy) OnSuccess(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFillCallback, MethodIFillCallbackOnSuccess, TransactionIFillCallbackOnSuccess)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFillCallback, MethodIFillCallbackOnSuccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFillCallback, MethodIFillCallbackOnSuccess, _err)
 	}
@@ -185,7 +185,7 @@ func (p *FillCallbackProxy) OnFailure(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFillCallback, MethodIFillCallbackOnFailure, TransactionIFillCallbackOnFailure)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFillCallback, MethodIFillCallbackOnFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFillCallback, MethodIFillCallbackOnFailure, _err)
 	}

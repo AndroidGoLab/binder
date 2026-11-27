@@ -74,7 +74,7 @@ func (p *VoiceInteractionServiceProxy) Ready(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractionService, MethodIVoiceInteractionServiceReady, TransactionIVoiceInteractionServiceReady)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionService, MethodIVoiceInteractionServiceReady)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionService, MethodIVoiceInteractionServiceReady, _err)
 	}
@@ -102,7 +102,7 @@ func (p *VoiceInteractionServiceProxy) SoundModelsChanged(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractionService, MethodIVoiceInteractionServiceSoundModelsChanged, TransactionIVoiceInteractionServiceSoundModelsChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionService, MethodIVoiceInteractionServiceSoundModelsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionService, MethodIVoiceInteractionServiceSoundModelsChanged, _err)
 	}
@@ -130,7 +130,7 @@ func (p *VoiceInteractionServiceProxy) Shutdown(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractionService, MethodIVoiceInteractionServiceShutdown, TransactionIVoiceInteractionServiceShutdown)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionService, MethodIVoiceInteractionServiceShutdown)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionService, MethodIVoiceInteractionServiceShutdown, _err)
 	}
@@ -158,7 +158,7 @@ func (p *VoiceInteractionServiceProxy) LaunchVoiceAssistFromKeyguard(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractionService, MethodIVoiceInteractionServiceLaunchVoiceAssistFromKeyguard, TransactionIVoiceInteractionServiceLaunchVoiceAssistFromKeyguard)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionService, MethodIVoiceInteractionServiceLaunchVoiceAssistFromKeyguard)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionService, MethodIVoiceInteractionServiceLaunchVoiceAssistFromKeyguard, _err)
 	}
@@ -197,7 +197,9 @@ func (p *VoiceInteractionServiceProxy) GetActiveServiceSupportedActions(
 		"Lcom/android/internal/app/IVoiceActionCheckCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if voiceActions == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(voiceActions)))
 			for _, _item := range voiceActions {
 				_data.WriteString16(_item)
@@ -211,7 +213,9 @@ func (p *VoiceInteractionServiceProxy) GetActiveServiceSupportedActions(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if voiceActions == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(voiceActions)))
 					for _, _item := range voiceActions {
 						_data.WriteString16(_item)
@@ -225,7 +229,7 @@ func (p *VoiceInteractionServiceProxy) GetActiveServiceSupportedActions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractionService, MethodIVoiceInteractionServiceGetActiveServiceSupportedActions, TransactionIVoiceInteractionServiceGetActiveServiceSupportedActions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionService, MethodIVoiceInteractionServiceGetActiveServiceSupportedActions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionService, MethodIVoiceInteractionServiceGetActiveServiceSupportedActions, _err)
 	}
@@ -284,7 +288,7 @@ func (p *VoiceInteractionServiceProxy) PrepareToShowSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractionService, MethodIVoiceInteractionServicePrepareToShowSession, TransactionIVoiceInteractionServicePrepareToShowSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionService, MethodIVoiceInteractionServicePrepareToShowSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionService, MethodIVoiceInteractionServicePrepareToShowSession, _err)
 	}
@@ -338,7 +342,7 @@ func (p *VoiceInteractionServiceProxy) ShowSessionFailed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractionService, MethodIVoiceInteractionServiceShowSessionFailed, TransactionIVoiceInteractionServiceShowSessionFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionService, MethodIVoiceInteractionServiceShowSessionFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionService, MethodIVoiceInteractionServiceShowSessionFailed, _err)
 	}
@@ -395,7 +399,7 @@ func (p *VoiceInteractionServiceProxy) DetectorRemoteExceptionOccurred(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVoiceInteractionService, MethodIVoiceInteractionServiceDetectorRemoteExceptionOccurred, TransactionIVoiceInteractionServiceDetectorRemoteExceptionOccurred)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionService, MethodIVoiceInteractionServiceDetectorRemoteExceptionOccurred)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionService, MethodIVoiceInteractionServiceDetectorRemoteExceptionOccurred, _err)
 	}

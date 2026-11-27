@@ -110,7 +110,7 @@ func (p *SoundTriggerInjectionProxy) RegisterGlobalEventInjection(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionRegisterGlobalEventInjection, TransactionISoundTriggerInjectionRegisterGlobalEventInjection)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionRegisterGlobalEventInjection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionRegisterGlobalEventInjection, _err)
 	}
@@ -162,7 +162,7 @@ func (p *SoundTriggerInjectionProxy) OnRestarted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnRestarted, TransactionISoundTriggerInjectionOnRestarted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnRestarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnRestarted, _err)
 	}
@@ -214,7 +214,7 @@ func (p *SoundTriggerInjectionProxy) OnFrameworkDetached(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnFrameworkDetached, TransactionISoundTriggerInjectionOnFrameworkDetached)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnFrameworkDetached)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnFrameworkDetached, _err)
 	}
@@ -275,7 +275,7 @@ func (p *SoundTriggerInjectionProxy) OnClientAttached(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnClientAttached, TransactionISoundTriggerInjectionOnClientAttached)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnClientAttached)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnClientAttached, _err)
 	}
@@ -327,7 +327,7 @@ func (p *SoundTriggerInjectionProxy) OnClientDetached(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnClientDetached, TransactionISoundTriggerInjectionOnClientDetached)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnClientDetached)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnClientDetached, _err)
 	}
@@ -424,7 +424,7 @@ func (p *SoundTriggerInjectionProxy) OnSoundModelLoaded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnSoundModelLoaded, TransactionISoundTriggerInjectionOnSoundModelLoaded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnSoundModelLoaded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnSoundModelLoaded, _err)
 	}
@@ -486,7 +486,7 @@ func (p *SoundTriggerInjectionProxy) OnParamSet(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnParamSet, TransactionISoundTriggerInjectionOnParamSet)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnParamSet)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnParamSet, _err)
 	}
@@ -563,7 +563,7 @@ func (p *SoundTriggerInjectionProxy) OnRecognitionStarted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnRecognitionStarted, TransactionISoundTriggerInjectionOnRecognitionStarted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnRecognitionStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnRecognitionStarted, _err)
 	}
@@ -615,7 +615,7 @@ func (p *SoundTriggerInjectionProxy) OnRecognitionStopped(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnRecognitionStopped, TransactionISoundTriggerInjectionOnRecognitionStopped)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnRecognitionStopped)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnRecognitionStopped, _err)
 	}
@@ -667,7 +667,7 @@ func (p *SoundTriggerInjectionProxy) OnSoundModelUnloaded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnSoundModelUnloaded, TransactionISoundTriggerInjectionOnSoundModelUnloaded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnSoundModelUnloaded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnSoundModelUnloaded, _err)
 	}
@@ -695,7 +695,7 @@ func (p *SoundTriggerInjectionProxy) OnPreempted(
 	}()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerInjection)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnPreempted, TransactionISoundTriggerInjectionOnPreempted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnPreempted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnPreempted, _err)
 	}

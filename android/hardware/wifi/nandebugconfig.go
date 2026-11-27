@@ -46,27 +46,21 @@ func (s *NanDebugConfig) MarshalParcel(
 	p.WriteBool(s.ValidHopCountForceVal)
 	p.WritePaddedByte(s.HopCountForceVal)
 	p.WriteBool(s.ValidDiscoveryChannelVal)
-	if s.DiscoveryChannelMhzVal == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.DiscoveryChannelMhzVal)))
 		for _, _item := range s.DiscoveryChannelMhzVal {
 			p.WriteInt32(_item)
 		}
 	}
 	p.WriteBool(s.ValidUseBeaconsInBandVal)
-	if s.UseBeaconsInBandVal == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.UseBeaconsInBandVal)))
 		for _, _item := range s.UseBeaconsInBandVal {
 			p.WriteBool(_item)
 		}
 	}
 	p.WriteBool(s.ValidUseSdfInBandVal)
-	if s.UseSdfInBandVal == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.UseSdfInBandVal)))
 		for _, _item := range s.UseSdfInBandVal {
 			p.WriteBool(_item)

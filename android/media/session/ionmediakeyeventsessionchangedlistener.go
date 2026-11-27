@@ -78,7 +78,7 @@ func (p *OnMediaKeyEventSessionChangedListenerProxy) OnMediaKeyEventSessionChang
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOnMediaKeyEventSessionChangedListener, MethodIOnMediaKeyEventSessionChangedListenerOnMediaKeyEventSessionChanged, TransactionIOnMediaKeyEventSessionChangedListenerOnMediaKeyEventSessionChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnMediaKeyEventSessionChangedListener, MethodIOnMediaKeyEventSessionChangedListenerOnMediaKeyEventSessionChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnMediaKeyEventSessionChangedListener, MethodIOnMediaKeyEventSessionChangedListenerOnMediaKeyEventSessionChanged, _err)
 	}

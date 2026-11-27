@@ -23,9 +23,7 @@ func (s *PhraseRecognitionEvent) MarshalParcel(
 	if _err := s.Common.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	if s.PhraseExtras == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.PhraseExtras)))
 		for _, _item := range s.PhraseExtras {
 			p.WriteInt32(1)

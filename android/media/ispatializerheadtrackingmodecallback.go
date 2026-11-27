@@ -70,7 +70,7 @@ func (p *SpatializerHeadTrackingModeCallbackProxy) DispatchSpatializerActualHead
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISpatializerHeadTrackingModeCallback, MethodISpatializerHeadTrackingModeCallbackDispatchSpatializerActualHeadTrackingModeChanged, TransactionISpatializerHeadTrackingModeCallbackDispatchSpatializerActualHeadTrackingModeChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializerHeadTrackingModeCallback, MethodISpatializerHeadTrackingModeCallbackDispatchSpatializerActualHeadTrackingModeChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializerHeadTrackingModeCallback, MethodISpatializerHeadTrackingModeCallbackDispatchSpatializerActualHeadTrackingModeChanged, _err)
 	}
@@ -114,7 +114,7 @@ func (p *SpatializerHeadTrackingModeCallbackProxy) DispatchSpatializerDesiredHea
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISpatializerHeadTrackingModeCallback, MethodISpatializerHeadTrackingModeCallbackDispatchSpatializerDesiredHeadTrackingModeChanged, TransactionISpatializerHeadTrackingModeCallbackDispatchSpatializerDesiredHeadTrackingModeChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializerHeadTrackingModeCallback, MethodISpatializerHeadTrackingModeCallbackDispatchSpatializerDesiredHeadTrackingModeChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializerHeadTrackingModeCallback, MethodISpatializerHeadTrackingModeCallbackDispatchSpatializerDesiredHeadTrackingModeChanged, _err)
 	}

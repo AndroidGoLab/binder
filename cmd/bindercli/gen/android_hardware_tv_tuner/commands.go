@@ -4830,6 +4830,9 @@ func newCmdAndroidHardwareTvTunerITuner_OpenDemux() *cobra.Command {
 			svcProxy := tuner.NewTunerProxy(svc)
 
 			var flagDemuxId []int32
+			if _n, _ := cmd.Flags().GetInt32("demux-id-length"); _n > 0 {
+				flagDemuxId = make([]int32, _n)
+			}
 			result, err := svcProxy.OpenDemux(ctx, &flagDemuxId)
 			if err != nil {
 				return fmt.Errorf("android.hardware.tv.tuner.ITuner.OpenDemux: %w", err)
@@ -4846,6 +4849,7 @@ func newCmdAndroidHardwareTvTunerITuner_OpenDemux() *cobra.Command {
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("demux-id-length", 0, "number of demuxId elements to request (out array)")
 
 	return cmd
 }
@@ -5111,6 +5115,9 @@ func newCmdAndroidHardwareTvTunerITuner_OpenLnbByName() *cobra.Command {
 			}
 
 			var flagLnbId []int32
+			if _n, _ := cmd.Flags().GetInt32("lnb-id-length"); _n > 0 {
+				flagLnbId = make([]int32, _n)
+			}
 			result, err := svcProxy.OpenLnbByName(ctx, flagLnbName, &flagLnbId)
 			if err != nil {
 				return fmt.Errorf("android.hardware.tv.tuner.ITuner.OpenLnbByName: %w", err)
@@ -5129,6 +5136,7 @@ func newCmdAndroidHardwareTvTunerITuner_OpenLnbByName() *cobra.Command {
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("lnbName", "", "lnbName (string)")
 	_ = cmd.MarkFlagRequired("lnbName")
+	cmd.Flags().Int32("lnb-id-length", 0, "number of lnbId elements to request (out array)")
 
 	return cmd
 }

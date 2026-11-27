@@ -21,9 +21,7 @@ func (s *NanDataPathScheduleUpdateInd) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteFixedByteArray(s.PeerDiscoveryAddress, 6)
-	if s.ChannelInfo == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.ChannelInfo)))
 		for _, _item := range s.ChannelInfo {
 			p.WriteInt32(1)
@@ -32,9 +30,7 @@ func (s *NanDataPathScheduleUpdateInd) MarshalParcel(
 			}
 		}
 	}
-	if s.NdpInstanceIds == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.NdpInstanceIds)))
 		for _, _item := range s.NdpInstanceIds {
 			p.WriteInt32(_item)

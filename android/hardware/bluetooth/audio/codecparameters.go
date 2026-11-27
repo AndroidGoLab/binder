@@ -32,7 +32,11 @@ func (s *CodecParameters) MarshalParcel(
 	p.WriteInt32(s.MaxBitrate)
 	p.WriteBool(s.LowLatency)
 	p.WriteBool(s.Lossless)
-	p.WriteByteArray(s.VendorSpecificParameters)
+	if s.VendorSpecificParameters == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.VendorSpecificParameters)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

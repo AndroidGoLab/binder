@@ -20,9 +20,7 @@ func (s *OccupantDetections) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt64(s.TimeStampMillis)
-	if s.Detections == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Detections)))
 		for _, _item := range s.Detections {
 			p.WriteInt32(1)

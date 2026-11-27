@@ -80,7 +80,7 @@ func (p *SubscribeResponseCallbackProxy) OnCommandError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISubscribeResponseCallback, MethodISubscribeResponseCallbackOnCommandError, TransactionISubscribeResponseCallbackOnCommandError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISubscribeResponseCallback, MethodISubscribeResponseCallbackOnCommandError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISubscribeResponseCallback, MethodISubscribeResponseCallbackOnCommandError, _err)
 	}
@@ -130,7 +130,7 @@ func (p *SubscribeResponseCallbackProxy) OnNetworkResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISubscribeResponseCallback, MethodISubscribeResponseCallbackOnNetworkResponse, TransactionISubscribeResponseCallbackOnNetworkResponse)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISubscribeResponseCallback, MethodISubscribeResponseCallbackOnNetworkResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISubscribeResponseCallback, MethodISubscribeResponseCallbackOnNetworkResponse, _err)
 	}
@@ -163,7 +163,9 @@ func (p *SubscribeResponseCallbackProxy) OnNotifyCapabilitiesUpdate(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if pidfXmls == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(pidfXmls)))
 			for _, _item := range pidfXmls {
 				_data.WriteString16(_item)
@@ -174,7 +176,9 @@ func (p *SubscribeResponseCallbackProxy) OnNotifyCapabilitiesUpdate(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if pidfXmls == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(pidfXmls)))
 					for _, _item := range pidfXmls {
 						_data.WriteString16(_item)
@@ -184,7 +188,7 @@ func (p *SubscribeResponseCallbackProxy) OnNotifyCapabilitiesUpdate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISubscribeResponseCallback, MethodISubscribeResponseCallbackOnNotifyCapabilitiesUpdate, TransactionISubscribeResponseCallbackOnNotifyCapabilitiesUpdate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISubscribeResponseCallback, MethodISubscribeResponseCallbackOnNotifyCapabilitiesUpdate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISubscribeResponseCallback, MethodISubscribeResponseCallbackOnNotifyCapabilitiesUpdate, _err)
 	}
@@ -217,7 +221,9 @@ func (p *SubscribeResponseCallbackProxy) OnResourceTerminated(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if uriTerminatedReason == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(uriTerminatedReason)))
 			for _, _item := range uriTerminatedReason {
 				_data.WriteInt32(1)
@@ -231,7 +237,9 @@ func (p *SubscribeResponseCallbackProxy) OnResourceTerminated(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if uriTerminatedReason == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(uriTerminatedReason)))
 					for _, _item := range uriTerminatedReason {
 						_data.WriteInt32(1)
@@ -244,7 +252,7 @@ func (p *SubscribeResponseCallbackProxy) OnResourceTerminated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISubscribeResponseCallback, MethodISubscribeResponseCallbackOnResourceTerminated, TransactionISubscribeResponseCallbackOnResourceTerminated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISubscribeResponseCallback, MethodISubscribeResponseCallbackOnResourceTerminated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISubscribeResponseCallback, MethodISubscribeResponseCallbackOnResourceTerminated, _err)
 	}
@@ -293,7 +301,7 @@ func (p *SubscribeResponseCallbackProxy) OnTerminated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISubscribeResponseCallback, MethodISubscribeResponseCallbackOnTerminated, TransactionISubscribeResponseCallbackOnTerminated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISubscribeResponseCallback, MethodISubscribeResponseCallbackOnTerminated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISubscribeResponseCallback, MethodISubscribeResponseCallbackOnTerminated, _err)
 	}

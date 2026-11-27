@@ -164,7 +164,7 @@ func (p *MmsProxy) SendMessage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMms, MethodIMmsSendMessage, TransactionIMmsSendMessage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMms, MethodIMmsSendMessage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMms, MethodIMmsSendMessage, _err)
 	}
@@ -281,7 +281,7 @@ func (p *MmsProxy) DownloadMessage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMms, MethodIMmsDownloadMessage, TransactionIMmsDownloadMessage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMms, MethodIMmsDownloadMessage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMms, MethodIMmsDownloadMessage, _err)
 	}
@@ -371,7 +371,7 @@ func (p *MmsProxy) ImportTextMessage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMms, MethodIMmsImportTextMessage, TransactionIMmsImportTextMessage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMms, MethodIMmsImportTextMessage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMms, MethodIMmsImportTextMessage, _err)
 	}
@@ -467,7 +467,7 @@ func (p *MmsProxy) ImportMultimediaMessage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMms, MethodIMmsImportMultimediaMessage, TransactionIMmsImportMultimediaMessage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMms, MethodIMmsImportMultimediaMessage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMms, MethodIMmsImportMultimediaMessage, _err)
 	}
@@ -543,7 +543,7 @@ func (p *MmsProxy) DeleteStoredMessage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMms, MethodIMmsDeleteStoredMessage, TransactionIMmsDeleteStoredMessage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMms, MethodIMmsDeleteStoredMessage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMms, MethodIMmsDeleteStoredMessage, _err)
 	}
@@ -608,7 +608,7 @@ func (p *MmsProxy) DeleteStoredConversation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMms, MethodIMmsDeleteStoredConversation, TransactionIMmsDeleteStoredConversation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMms, MethodIMmsDeleteStoredConversation)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMms, MethodIMmsDeleteStoredConversation, _err)
 	}
@@ -690,7 +690,7 @@ func (p *MmsProxy) UpdateStoredMessageStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMms, MethodIMmsUpdateStoredMessageStatus, TransactionIMmsUpdateStoredMessageStatus)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMms, MethodIMmsUpdateStoredMessageStatus)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMms, MethodIMmsUpdateStoredMessageStatus, _err)
 	}
@@ -760,7 +760,7 @@ func (p *MmsProxy) ArchiveStoredConversation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMms, MethodIMmsArchiveStoredConversation, TransactionIMmsArchiveStoredConversation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMms, MethodIMmsArchiveStoredConversation)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMms, MethodIMmsArchiveStoredConversation, _err)
 	}
@@ -830,7 +830,7 @@ func (p *MmsProxy) AddTextMessageDraft(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMms, MethodIMmsAddTextMessageDraft, TransactionIMmsAddTextMessageDraft)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMms, MethodIMmsAddTextMessageDraft)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMms, MethodIMmsAddTextMessageDraft, _err)
 	}
@@ -906,7 +906,7 @@ func (p *MmsProxy) AddMultimediaMessageDraft(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMms, MethodIMmsAddMultimediaMessageDraft, TransactionIMmsAddMultimediaMessageDraft)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMms, MethodIMmsAddMultimediaMessageDraft)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMms, MethodIMmsAddMultimediaMessageDraft, _err)
 	}
@@ -1013,7 +1013,7 @@ func (p *MmsProxy) SendStoredMessage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMms, MethodIMmsSendStoredMessage, TransactionIMmsSendStoredMessage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMms, MethodIMmsSendStoredMessage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMms, MethodIMmsSendStoredMessage, _err)
 	}
@@ -1078,7 +1078,7 @@ func (p *MmsProxy) SetAutoPersisting(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMms, MethodIMmsSetAutoPersisting, TransactionIMmsSetAutoPersisting)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMms, MethodIMmsSetAutoPersisting)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMms, MethodIMmsSetAutoPersisting, _err)
 	}
@@ -1117,7 +1117,7 @@ func (p *MmsProxy) GetAutoPersisting(
 	}()
 	_data.WriteInterfaceToken(DescriptorIMms)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMms, MethodIMmsGetAutoPersisting, TransactionIMmsGetAutoPersisting)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMms, MethodIMmsGetAutoPersisting)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMms, MethodIMmsGetAutoPersisting, _err)
 	}

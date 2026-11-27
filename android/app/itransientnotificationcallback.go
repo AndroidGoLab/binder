@@ -54,7 +54,7 @@ func (p *TransientNotificationCallbackProxy) OnToastShown(
 	}()
 	_data.WriteInterfaceToken(DescriptorITransientNotificationCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITransientNotificationCallback, MethodITransientNotificationCallbackOnToastShown, TransactionITransientNotificationCallbackOnToastShown)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITransientNotificationCallback, MethodITransientNotificationCallbackOnToastShown)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITransientNotificationCallback, MethodITransientNotificationCallbackOnToastShown, _err)
 	}
@@ -82,7 +82,7 @@ func (p *TransientNotificationCallbackProxy) OnToastHidden(
 	}()
 	_data.WriteInterfaceToken(DescriptorITransientNotificationCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITransientNotificationCallback, MethodITransientNotificationCallbackOnToastHidden, TransactionITransientNotificationCallbackOnToastHidden)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITransientNotificationCallback, MethodITransientNotificationCallbackOnToastHidden)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITransientNotificationCallback, MethodITransientNotificationCallbackOnToastHidden, _err)
 	}

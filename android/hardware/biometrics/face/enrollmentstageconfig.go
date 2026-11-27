@@ -20,9 +20,7 @@ func (s *EnrollmentStageConfig) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WritePaddedByte(byte(s.Stage))
-	if s.Cells == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Cells)))
 		for _, _item := range s.Cells {
 			p.WriteInt32(1)

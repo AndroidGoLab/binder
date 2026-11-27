@@ -70,7 +70,7 @@ func (p *TetheredInterfaceCallbackProxy) OnAvailable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITetheredInterfaceCallback, MethodITetheredInterfaceCallbackOnAvailable, TransactionITetheredInterfaceCallbackOnAvailable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITetheredInterfaceCallback, MethodITetheredInterfaceCallbackOnAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITetheredInterfaceCallback, MethodITetheredInterfaceCallbackOnAvailable, _err)
 	}
@@ -98,7 +98,7 @@ func (p *TetheredInterfaceCallbackProxy) OnUnavailable(
 	}()
 	_data.WriteInterfaceToken(DescriptorITetheredInterfaceCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITetheredInterfaceCallback, MethodITetheredInterfaceCallbackOnUnavailable, TransactionITetheredInterfaceCallbackOnUnavailable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITetheredInterfaceCallback, MethodITetheredInterfaceCallbackOnUnavailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITetheredInterfaceCallback, MethodITetheredInterfaceCallbackOnUnavailable, _err)
 	}

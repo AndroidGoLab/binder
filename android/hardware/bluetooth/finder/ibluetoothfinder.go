@@ -89,7 +89,7 @@ func (p *BluetoothFinderProxy) SendEids(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothFinder, MethodIBluetoothFinderSendEids, TransactionIBluetoothFinderSendEids)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothFinder, MethodIBluetoothFinderSendEids, TransactionIBluetoothFinderSendEids)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothFinder, MethodIBluetoothFinderSendEids, _err)
 	}
@@ -144,7 +144,7 @@ func (p *BluetoothFinderProxy) SetPoweredOffFinderMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothFinder, MethodIBluetoothFinderSetPoweredOffFinderMode, TransactionIBluetoothFinderSetPoweredOffFinderMode)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothFinder, MethodIBluetoothFinderSetPoweredOffFinderMode, TransactionIBluetoothFinderSetPoweredOffFinderMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothFinder, MethodIBluetoothFinderSetPoweredOffFinderMode, _err)
 	}
@@ -183,7 +183,7 @@ func (p *BluetoothFinderProxy) GetPoweredOffFinderMode(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothFinder)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothFinder, MethodIBluetoothFinderGetPoweredOffFinderMode, TransactionIBluetoothFinderGetPoweredOffFinderMode)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothFinder, MethodIBluetoothFinderGetPoweredOffFinderMode, TransactionIBluetoothFinderGetPoweredOffFinderMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothFinder, MethodIBluetoothFinderGetPoweredOffFinderMode, _err)
 	}

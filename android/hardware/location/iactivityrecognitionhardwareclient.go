@@ -80,7 +80,7 @@ func (p *ActivityRecognitionHardwareClientProxy) OnAvailabilityChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIActivityRecognitionHardwareClient, MethodIActivityRecognitionHardwareClientOnAvailabilityChanged, TransactionIActivityRecognitionHardwareClientOnAvailabilityChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityRecognitionHardwareClient, MethodIActivityRecognitionHardwareClientOnAvailabilityChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityRecognitionHardwareClient, MethodIActivityRecognitionHardwareClientOnAvailabilityChanged, _err)
 	}

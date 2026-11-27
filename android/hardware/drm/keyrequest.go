@@ -20,7 +20,11 @@ func (s *KeyRequest) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	p.WriteByteArray(s.Request)
+	if s.Request == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Request)
+	}
 	p.WriteInt32(int32(s.RequestType))
 	p.WriteString16(s.DefaultUrl)
 

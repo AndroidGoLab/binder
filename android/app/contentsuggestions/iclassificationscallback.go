@@ -59,7 +59,9 @@ func (p *ClassificationsCallbackProxy) OnContentClassificationsAvailable(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(statusCode)
-		{
+		if classifications == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(classifications)))
 			for _, _item := range classifications {
 				_data.WriteInt32(1)
@@ -75,7 +77,9 @@ func (p *ClassificationsCallbackProxy) OnContentClassificationsAvailable(
 			case 0:
 				_data.WriteInt32(statusCode)
 			case 1:
-				{
+				if classifications == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(classifications)))
 					for _, _item := range classifications {
 						_data.WriteInt32(1)
@@ -88,7 +92,7 @@ func (p *ClassificationsCallbackProxy) OnContentClassificationsAvailable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIClassificationsCallback, MethodIClassificationsCallbackOnContentClassificationsAvailable, TransactionIClassificationsCallbackOnContentClassificationsAvailable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClassificationsCallback, MethodIClassificationsCallbackOnContentClassificationsAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIClassificationsCallback, MethodIClassificationsCallbackOnContentClassificationsAvailable, _err)
 	}

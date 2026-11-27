@@ -108,7 +108,7 @@ func (p *FingerprintServiceReceiverProxy) OnEnrollResult(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnEnrollResult, TransactionIFingerprintServiceReceiverOnEnrollResult)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnEnrollResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnEnrollResult, _err)
 	}
@@ -157,7 +157,7 @@ func (p *FingerprintServiceReceiverProxy) OnAcquired(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnAcquired, TransactionIFingerprintServiceReceiverOnAcquired)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnAcquired)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnAcquired, _err)
 	}
@@ -217,7 +217,7 @@ func (p *FingerprintServiceReceiverProxy) OnAuthenticationSucceeded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnAuthenticationSucceeded, TransactionIFingerprintServiceReceiverOnAuthenticationSucceeded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnAuthenticationSucceeded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnAuthenticationSucceeded, _err)
 	}
@@ -271,7 +271,7 @@ func (p *FingerprintServiceReceiverProxy) OnFingerprintDetected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnFingerprintDetected, TransactionIFingerprintServiceReceiverOnFingerprintDetected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnFingerprintDetected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnFingerprintDetected, _err)
 	}
@@ -299,7 +299,7 @@ func (p *FingerprintServiceReceiverProxy) OnAuthenticationFailed(
 	}()
 	_data.WriteInterfaceToken(DescriptorIFingerprintServiceReceiver)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnAuthenticationFailed, TransactionIFingerprintServiceReceiverOnAuthenticationFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnAuthenticationFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnAuthenticationFailed, _err)
 	}
@@ -348,7 +348,7 @@ func (p *FingerprintServiceReceiverProxy) OnError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnError, TransactionIFingerprintServiceReceiverOnError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnError, _err)
 	}
@@ -403,7 +403,7 @@ func (p *FingerprintServiceReceiverProxy) OnRemoved(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnRemoved, TransactionIFingerprintServiceReceiverOnRemoved)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnRemoved, _err)
 	}
@@ -457,7 +457,7 @@ func (p *FingerprintServiceReceiverProxy) OnChallengeGenerated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnChallengeGenerated, TransactionIFingerprintServiceReceiverOnChallengeGenerated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnChallengeGenerated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnChallengeGenerated, _err)
 	}
@@ -501,7 +501,7 @@ func (p *FingerprintServiceReceiverProxy) OnUdfpsPointerDown(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnUdfpsPointerDown, TransactionIFingerprintServiceReceiverOnUdfpsPointerDown)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnUdfpsPointerDown)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnUdfpsPointerDown, _err)
 	}
@@ -545,7 +545,7 @@ func (p *FingerprintServiceReceiverProxy) OnUdfpsPointerUp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnUdfpsPointerUp, TransactionIFingerprintServiceReceiverOnUdfpsPointerUp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnUdfpsPointerUp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnUdfpsPointerUp, _err)
 	}
@@ -573,7 +573,7 @@ func (p *FingerprintServiceReceiverProxy) OnUdfpsOverlayShown(
 	}()
 	_data.WriteInterfaceToken(DescriptorIFingerprintServiceReceiver)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnUdfpsOverlayShown, TransactionIFingerprintServiceReceiverOnUdfpsOverlayShown)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnUdfpsOverlayShown)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnUdfpsOverlayShown, _err)
 	}

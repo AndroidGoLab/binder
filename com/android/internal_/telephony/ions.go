@@ -85,7 +85,7 @@ func (p *OnsProxy) SetEnable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOns, MethodIOnsSetEnable, TransactionIOnsSetEnable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOns, MethodIOnsSetEnable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOns, MethodIOnsSetEnable, _err)
 	}
@@ -145,7 +145,7 @@ func (p *OnsProxy) IsEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOns, MethodIOnsIsEnabled, TransactionIOnsIsEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOns, MethodIOnsIsEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOns, MethodIOnsIsEnabled, _err)
 	}
@@ -228,7 +228,7 @@ func (p *OnsProxy) SetPreferredDataSubscriptionId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOns, MethodIOnsSetPreferredDataSubscriptionId, TransactionIOnsSetPreferredDataSubscriptionId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOns, MethodIOnsSetPreferredDataSubscriptionId)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOns, MethodIOnsSetPreferredDataSubscriptionId, _err)
 	}
@@ -292,7 +292,7 @@ func (p *OnsProxy) GetPreferredDataSubscriptionId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOns, MethodIOnsGetPreferredDataSubscriptionId, TransactionIOnsGetPreferredDataSubscriptionId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOns, MethodIOnsGetPreferredDataSubscriptionId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOns, MethodIOnsGetPreferredDataSubscriptionId, _err)
 	}
@@ -349,7 +349,9 @@ func (p *OnsProxy) UpdateAvailableNetworks(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if availableNetworks == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(availableNetworks)))
 			for _, _item := range availableNetworks {
 				_data.WriteInt32(1)
@@ -367,7 +369,9 @@ func (p *OnsProxy) UpdateAvailableNetworks(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if availableNetworks == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(availableNetworks)))
 					for _, _item := range availableNetworks {
 						_data.WriteInt32(1)
@@ -386,7 +390,7 @@ func (p *OnsProxy) UpdateAvailableNetworks(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOns, MethodIOnsUpdateAvailableNetworks, TransactionIOnsUpdateAvailableNetworks)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOns, MethodIOnsUpdateAvailableNetworks)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOns, MethodIOnsUpdateAvailableNetworks, _err)
 	}

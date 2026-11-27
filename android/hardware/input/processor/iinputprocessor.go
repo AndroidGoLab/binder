@@ -80,7 +80,7 @@ func (p *InputProcessorProxy) Classify(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputProcessor, MethodIInputProcessorClassify, TransactionIInputProcessorClassify)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIInputProcessor, MethodIInputProcessorClassify, TransactionIInputProcessorClassify)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputProcessor, MethodIInputProcessorClassify, _err)
 	}
@@ -125,7 +125,7 @@ func (p *InputProcessorProxy) Reset(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputProcessor)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputProcessor, MethodIInputProcessorReset, TransactionIInputProcessorReset)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIInputProcessor, MethodIInputProcessorReset, TransactionIInputProcessorReset)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputProcessor, MethodIInputProcessorReset, _err)
 	}
@@ -180,7 +180,7 @@ func (p *InputProcessorProxy) ResetDevice(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputProcessor, MethodIInputProcessorResetDevice, TransactionIInputProcessorResetDevice)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIInputProcessor, MethodIInputProcessorResetDevice, TransactionIInputProcessorResetDevice)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputProcessor, MethodIInputProcessorResetDevice, _err)
 	}

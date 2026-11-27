@@ -86,7 +86,7 @@ func (p *MediaCommunicationServiceProxy) NotifySession2Created(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaCommunicationService, MethodIMediaCommunicationServiceNotifySession2Created, TransactionIMediaCommunicationServiceNotifySession2Created)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaCommunicationService, MethodIMediaCommunicationServiceNotifySession2Created)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaCommunicationService, MethodIMediaCommunicationServiceNotifySession2Created, _err)
 	}
@@ -151,7 +151,7 @@ func (p *MediaCommunicationServiceProxy) IsTrusted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaCommunicationService, MethodIMediaCommunicationServiceIsTrusted, TransactionIMediaCommunicationServiceIsTrusted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaCommunicationService, MethodIMediaCommunicationServiceIsTrusted)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaCommunicationService, MethodIMediaCommunicationServiceIsTrusted, _err)
 	}
@@ -211,7 +211,7 @@ func (p *MediaCommunicationServiceProxy) GetSession2Tokens(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaCommunicationService, MethodIMediaCommunicationServiceGetSession2Tokens, TransactionIMediaCommunicationServiceGetSession2Tokens)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaCommunicationService, MethodIMediaCommunicationServiceGetSession2Tokens)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaCommunicationService, MethodIMediaCommunicationServiceGetSession2Tokens, _err)
 	}
@@ -292,7 +292,7 @@ func (p *MediaCommunicationServiceProxy) DispatchMediaKeyEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaCommunicationService, MethodIMediaCommunicationServiceDispatchMediaKeyEvent, TransactionIMediaCommunicationServiceDispatchMediaKeyEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaCommunicationService, MethodIMediaCommunicationServiceDispatchMediaKeyEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaCommunicationService, MethodIMediaCommunicationServiceDispatchMediaKeyEvent, _err)
 	}
@@ -360,7 +360,7 @@ func (p *MediaCommunicationServiceProxy) RegisterCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaCommunicationService, MethodIMediaCommunicationServiceRegisterCallback, TransactionIMediaCommunicationServiceRegisterCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaCommunicationService, MethodIMediaCommunicationServiceRegisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaCommunicationService, MethodIMediaCommunicationServiceRegisterCallback, _err)
 	}
@@ -428,7 +428,7 @@ func (p *MediaCommunicationServiceProxy) UnregisterCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaCommunicationService, MethodIMediaCommunicationServiceUnregisterCallback, TransactionIMediaCommunicationServiceUnregisterCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaCommunicationService, MethodIMediaCommunicationServiceUnregisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaCommunicationService, MethodIMediaCommunicationServiceUnregisterCallback, _err)
 	}

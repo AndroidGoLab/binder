@@ -92,7 +92,7 @@ func (p *DisplayWindowInsetsControllerProxy) TopFocusedWindowChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayWindowInsetsController, MethodIDisplayWindowInsetsControllerTopFocusedWindowChanged, TransactionIDisplayWindowInsetsControllerTopFocusedWindowChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayWindowInsetsController, MethodIDisplayWindowInsetsControllerTopFocusedWindowChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayWindowInsetsController, MethodIDisplayWindowInsetsControllerTopFocusedWindowChanged, _err)
 	}
@@ -142,7 +142,7 @@ func (p *DisplayWindowInsetsControllerProxy) InsetsChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayWindowInsetsController, MethodIDisplayWindowInsetsControllerInsetsChanged, TransactionIDisplayWindowInsetsControllerInsetsChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayWindowInsetsController, MethodIDisplayWindowInsetsControllerInsetsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayWindowInsetsController, MethodIDisplayWindowInsetsControllerInsetsChanged, _err)
 	}
@@ -181,7 +181,9 @@ func (p *DisplayWindowInsetsControllerProxy) InsetsControlChanged(
 		if _err := insetsState.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		{
+		if activeControls == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(activeControls)))
 			for _, _item := range activeControls {
 				_data.WriteInt32(1)
@@ -200,7 +202,9 @@ func (p *DisplayWindowInsetsControllerProxy) InsetsControlChanged(
 					return _err
 				}
 			case 1:
-				{
+				if activeControls == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(activeControls)))
 					for _, _item := range activeControls {
 						_data.WriteInt32(1)
@@ -213,7 +217,7 @@ func (p *DisplayWindowInsetsControllerProxy) InsetsControlChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayWindowInsetsController, MethodIDisplayWindowInsetsControllerInsetsControlChanged, TransactionIDisplayWindowInsetsControllerInsetsControlChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayWindowInsetsController, MethodIDisplayWindowInsetsControllerInsetsControlChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayWindowInsetsController, MethodIDisplayWindowInsetsControllerInsetsControlChanged, _err)
 	}
@@ -281,7 +285,7 @@ func (p *DisplayWindowInsetsControllerProxy) ShowInsets(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayWindowInsetsController, MethodIDisplayWindowInsetsControllerShowInsets, TransactionIDisplayWindowInsetsControllerShowInsets)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayWindowInsetsController, MethodIDisplayWindowInsetsControllerShowInsets)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayWindowInsetsController, MethodIDisplayWindowInsetsControllerShowInsets, _err)
 	}
@@ -349,7 +353,7 @@ func (p *DisplayWindowInsetsControllerProxy) HideInsets(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDisplayWindowInsetsController, MethodIDisplayWindowInsetsControllerHideInsets, TransactionIDisplayWindowInsetsControllerHideInsets)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayWindowInsetsController, MethodIDisplayWindowInsetsControllerHideInsets)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayWindowInsetsController, MethodIDisplayWindowInsetsControllerHideInsets, _err)
 	}

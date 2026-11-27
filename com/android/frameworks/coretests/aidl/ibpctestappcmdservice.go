@@ -85,7 +85,7 @@ func (p *BpcTestAppCmdServiceProxy) CreateSystemBinders(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceCreateSystemBinders, TransactionIBpcTestAppCmdServiceCreateSystemBinders)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceCreateSystemBinders)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceCreateSystemBinders, _err)
 	}
@@ -140,7 +140,7 @@ func (p *BpcTestAppCmdServiceProxy) ReleaseSystemBinders(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceReleaseSystemBinders, TransactionIBpcTestAppCmdServiceReleaseSystemBinders)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceReleaseSystemBinders)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceReleaseSystemBinders, _err)
 	}
@@ -195,7 +195,7 @@ func (p *BpcTestAppCmdServiceProxy) CreateTestBinders(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceCreateTestBinders, TransactionIBpcTestAppCmdServiceCreateTestBinders)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceCreateTestBinders)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceCreateTestBinders, _err)
 	}
@@ -250,7 +250,7 @@ func (p *BpcTestAppCmdServiceProxy) ReleaseTestBinders(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceReleaseTestBinders, TransactionIBpcTestAppCmdServiceReleaseTestBinders)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceReleaseTestBinders)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceReleaseTestBinders, _err)
 	}
@@ -289,7 +289,7 @@ func (p *BpcTestAppCmdServiceProxy) ReleaseAllBinders(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBpcTestAppCmdService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceReleaseAllBinders, TransactionIBpcTestAppCmdServiceReleaseAllBinders)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceReleaseAllBinders)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceReleaseAllBinders, _err)
 	}
@@ -328,7 +328,7 @@ func (p *BpcTestAppCmdServiceProxy) BindToTestService(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBpcTestAppCmdService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceBindToTestService, TransactionIBpcTestAppCmdServiceBindToTestService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceBindToTestService)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceBindToTestService, _err)
 	}
@@ -372,7 +372,7 @@ func (p *BpcTestAppCmdServiceProxy) UnbindFromTestService(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBpcTestAppCmdService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceUnbindFromTestService, TransactionIBpcTestAppCmdServiceUnbindFromTestService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceUnbindFromTestService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceUnbindFromTestService, _err)
 	}

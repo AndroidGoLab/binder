@@ -91,7 +91,7 @@ func (p *NetworkPolicyListenerProxy) OnUidRulesChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkPolicyListener, MethodINetworkPolicyListenerOnUidRulesChanged, TransactionINetworkPolicyListenerOnUidRulesChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkPolicyListener, MethodINetworkPolicyListenerOnUidRulesChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkPolicyListener, MethodINetworkPolicyListenerOnUidRulesChanged, _err)
 	}
@@ -124,7 +124,9 @@ func (p *NetworkPolicyListenerProxy) OnMeteredIfacesChanged(
 		"[Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if meteredIfaces == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(meteredIfaces)))
 			for _, _item := range meteredIfaces {
 				_data.WriteString16(_item)
@@ -135,7 +137,9 @@ func (p *NetworkPolicyListenerProxy) OnMeteredIfacesChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if meteredIfaces == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(meteredIfaces)))
 					for _, _item := range meteredIfaces {
 						_data.WriteString16(_item)
@@ -145,7 +149,7 @@ func (p *NetworkPolicyListenerProxy) OnMeteredIfacesChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkPolicyListener, MethodINetworkPolicyListenerOnMeteredIfacesChanged, TransactionINetworkPolicyListenerOnMeteredIfacesChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkPolicyListener, MethodINetworkPolicyListenerOnMeteredIfacesChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkPolicyListener, MethodINetworkPolicyListenerOnMeteredIfacesChanged, _err)
 	}
@@ -189,7 +193,7 @@ func (p *NetworkPolicyListenerProxy) OnRestrictBackgroundChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkPolicyListener, MethodINetworkPolicyListenerOnRestrictBackgroundChanged, TransactionINetworkPolicyListenerOnRestrictBackgroundChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkPolicyListener, MethodINetworkPolicyListenerOnRestrictBackgroundChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkPolicyListener, MethodINetworkPolicyListenerOnRestrictBackgroundChanged, _err)
 	}
@@ -238,7 +242,7 @@ func (p *NetworkPolicyListenerProxy) OnUidPoliciesChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkPolicyListener, MethodINetworkPolicyListenerOnUidPoliciesChanged, TransactionINetworkPolicyListenerOnUidPoliciesChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkPolicyListener, MethodINetworkPolicyListenerOnUidPoliciesChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkPolicyListener, MethodINetworkPolicyListenerOnUidPoliciesChanged, _err)
 	}
@@ -280,7 +284,9 @@ func (p *NetworkPolicyListenerProxy) OnSubscriptionOverride(
 		_data.WriteInt32(subId)
 		_data.WriteInt32(overrideMask)
 		_data.WriteInt32(overrideValue)
-		{
+		if networkTypes == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(networkTypes)))
 			for _, _item := range networkTypes {
 				_data.WriteInt32(_item)
@@ -297,7 +303,9 @@ func (p *NetworkPolicyListenerProxy) OnSubscriptionOverride(
 			case 2:
 				_data.WriteInt32(overrideValue)
 			case 3:
-				{
+				if networkTypes == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(networkTypes)))
 					for _, _item := range networkTypes {
 						_data.WriteInt32(_item)
@@ -307,7 +315,7 @@ func (p *NetworkPolicyListenerProxy) OnSubscriptionOverride(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkPolicyListener, MethodINetworkPolicyListenerOnSubscriptionOverride, TransactionINetworkPolicyListenerOnSubscriptionOverride)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkPolicyListener, MethodINetworkPolicyListenerOnSubscriptionOverride)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkPolicyListener, MethodINetworkPolicyListenerOnSubscriptionOverride, _err)
 	}
@@ -343,7 +351,9 @@ func (p *NetworkPolicyListenerProxy) OnSubscriptionPlansChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
-		{
+		if plans == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(plans)))
 			for _, _item := range plans {
 				_data.WriteInt32(1)
@@ -359,7 +369,9 @@ func (p *NetworkPolicyListenerProxy) OnSubscriptionPlansChanged(
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
-				{
+				if plans == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(plans)))
 					for _, _item := range plans {
 						_data.WriteInt32(1)
@@ -372,7 +384,7 @@ func (p *NetworkPolicyListenerProxy) OnSubscriptionPlansChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkPolicyListener, MethodINetworkPolicyListenerOnSubscriptionPlansChanged, TransactionINetworkPolicyListenerOnSubscriptionPlansChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkPolicyListener, MethodINetworkPolicyListenerOnSubscriptionPlansChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkPolicyListener, MethodINetworkPolicyListenerOnSubscriptionPlansChanged, _err)
 	}
@@ -426,7 +438,7 @@ func (p *NetworkPolicyListenerProxy) OnBlockedReasonChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkPolicyListener, MethodINetworkPolicyListenerOnBlockedReasonChanged, TransactionINetworkPolicyListenerOnBlockedReasonChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkPolicyListener, MethodINetworkPolicyListenerOnBlockedReasonChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkPolicyListener, MethodINetworkPolicyListenerOnBlockedReasonChanged, _err)
 	}

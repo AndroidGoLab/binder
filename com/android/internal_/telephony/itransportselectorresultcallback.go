@@ -75,7 +75,7 @@ func (p *TransportSelectorResultCallbackProxy) OnCompleted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITransportSelectorResultCallback, MethodITransportSelectorResultCallbackOnCompleted, TransactionITransportSelectorResultCallbackOnCompleted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITransportSelectorResultCallback, MethodITransportSelectorResultCallbackOnCompleted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITransportSelectorResultCallback, MethodITransportSelectorResultCallbackOnCompleted, _err)
 	}

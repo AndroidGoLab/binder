@@ -23,9 +23,17 @@ func (s *DppConfigurationData) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	p.WriteByteArray(s.Ssid)
+	if s.Ssid == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Ssid)
+	}
 	p.WriteString16(s.Password)
-	p.WriteByteArray(s.Psk)
+	if s.Psk == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Psk)
+	}
 	p.WriteInt32(int32(s.SecurityAkm))
 	p.WriteInt32(1) // non-null indicator
 	if _err := s.DppConnectionKeys.MarshalParcel(ctx, p); _err != nil {

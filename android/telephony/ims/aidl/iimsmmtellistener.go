@@ -118,7 +118,7 @@ func (p *ImsMmTelListenerProxy) OnIncomingCall(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMmTelListener, MethodIImsMmTelListenerOnIncomingCall, TransactionIImsMmTelListenerOnIncomingCall)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMmTelListener, MethodIImsMmTelListenerOnIncomingCall)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMmTelListener, MethodIImsMmTelListenerOnIncomingCall, _err)
 	}
@@ -203,7 +203,7 @@ func (p *ImsMmTelListenerProxy) OnRejectedCall(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMmTelListener, MethodIImsMmTelListenerOnRejectedCall, TransactionIImsMmTelListenerOnRejectedCall)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMmTelListener, MethodIImsMmTelListenerOnRejectedCall)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMmTelListener, MethodIImsMmTelListenerOnRejectedCall, _err)
 	}
@@ -258,7 +258,7 @@ func (p *ImsMmTelListenerProxy) OnVoiceMessageCountUpdate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMmTelListener, MethodIImsMmTelListenerOnVoiceMessageCountUpdate, TransactionIImsMmTelListenerOnVoiceMessageCountUpdate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMmTelListener, MethodIImsMmTelListenerOnVoiceMessageCountUpdate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMmTelListener, MethodIImsMmTelListenerOnVoiceMessageCountUpdate, _err)
 	}
@@ -302,7 +302,7 @@ func (p *ImsMmTelListenerProxy) OnAudioModeIsVoipChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMmTelListener, MethodIImsMmTelListenerOnAudioModeIsVoipChanged, TransactionIImsMmTelListenerOnAudioModeIsVoipChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMmTelListener, MethodIImsMmTelListenerOnAudioModeIsVoipChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMmTelListener, MethodIImsMmTelListenerOnAudioModeIsVoipChanged, _err)
 	}
@@ -346,7 +346,7 @@ func (p *ImsMmTelListenerProxy) OnTriggerEpsFallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMmTelListener, MethodIImsMmTelListenerOnTriggerEpsFallback, TransactionIImsMmTelListenerOnTriggerEpsFallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMmTelListener, MethodIImsMmTelListenerOnTriggerEpsFallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMmTelListener, MethodIImsMmTelListenerOnTriggerEpsFallback, _err)
 	}
@@ -418,7 +418,7 @@ func (p *ImsMmTelListenerProxy) OnStartImsTrafficSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMmTelListener, MethodIImsMmTelListenerOnStartImsTrafficSession, TransactionIImsMmTelListenerOnStartImsTrafficSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMmTelListener, MethodIImsMmTelListenerOnStartImsTrafficSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMmTelListener, MethodIImsMmTelListenerOnStartImsTrafficSession, _err)
 	}
@@ -467,7 +467,7 @@ func (p *ImsMmTelListenerProxy) OnModifyImsTrafficSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMmTelListener, MethodIImsMmTelListenerOnModifyImsTrafficSession, TransactionIImsMmTelListenerOnModifyImsTrafficSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMmTelListener, MethodIImsMmTelListenerOnModifyImsTrafficSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMmTelListener, MethodIImsMmTelListenerOnModifyImsTrafficSession, _err)
 	}
@@ -511,7 +511,7 @@ func (p *ImsMmTelListenerProxy) OnStopImsTrafficSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMmTelListener, MethodIImsMmTelListenerOnStopImsTrafficSession, TransactionIImsMmTelListenerOnStopImsTrafficSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMmTelListener, MethodIImsMmTelListenerOnStopImsTrafficSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMmTelListener, MethodIImsMmTelListenerOnStopImsTrafficSession, _err)
 	}
@@ -561,7 +561,7 @@ func (p *ImsMmTelListenerProxy) OnMediaQualityStatusChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsMmTelListener, MethodIImsMmTelListenerOnMediaQualityStatusChanged, TransactionIImsMmTelListenerOnMediaQualityStatusChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMmTelListener, MethodIImsMmTelListenerOnMediaQualityStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMmTelListener, MethodIImsMmTelListenerOnMediaQualityStatusChanged, _err)
 	}

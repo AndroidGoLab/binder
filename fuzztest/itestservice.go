@@ -67,7 +67,7 @@ func (p *TestServiceProxy) RepeatData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITestService, MethodITestServiceRepeatData, TransactionITestServiceRepeatData)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITestService, MethodITestServiceRepeatData)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITestService, MethodITestServiceRepeatData, _err)
 	}

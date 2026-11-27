@@ -69,7 +69,7 @@ func (p *OemLockServiceProxy) GetLockName(
 	}()
 	_data.WriteInterfaceToken(DescriptorIOemLockService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOemLockService, MethodIOemLockServiceGetLockName, TransactionIOemLockServiceGetLockName)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOemLockService, MethodIOemLockServiceGetLockName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOemLockService, MethodIOemLockServiceGetLockName, _err)
 	}
@@ -121,11 +121,7 @@ func (p *OemLockServiceProxy) SetOemUnlockAllowedByCarrier(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(allowed)
-		if signature == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(signature)
-		}
+		_data.WriteByteArray(signature)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -133,16 +129,12 @@ func (p *OemLockServiceProxy) SetOemUnlockAllowedByCarrier(
 			case 0:
 				_data.WriteBool(allowed)
 			case 1:
-				if signature == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(signature)
-				}
+				_data.WriteByteArray(signature)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOemLockService, MethodIOemLockServiceSetOemUnlockAllowedByCarrier, TransactionIOemLockServiceSetOemUnlockAllowedByCarrier)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOemLockService, MethodIOemLockServiceSetOemUnlockAllowedByCarrier)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOemLockService, MethodIOemLockServiceSetOemUnlockAllowedByCarrier, _err)
 	}
@@ -181,7 +173,7 @@ func (p *OemLockServiceProxy) IsOemUnlockAllowedByCarrier(
 	}()
 	_data.WriteInterfaceToken(DescriptorIOemLockService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOemLockService, MethodIOemLockServiceIsOemUnlockAllowedByCarrier, TransactionIOemLockServiceIsOemUnlockAllowedByCarrier)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOemLockService, MethodIOemLockServiceIsOemUnlockAllowedByCarrier)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOemLockService, MethodIOemLockServiceIsOemUnlockAllowedByCarrier, _err)
 	}
@@ -241,7 +233,7 @@ func (p *OemLockServiceProxy) SetOemUnlockAllowedByUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOemLockService, MethodIOemLockServiceSetOemUnlockAllowedByUser, TransactionIOemLockServiceSetOemUnlockAllowedByUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOemLockService, MethodIOemLockServiceSetOemUnlockAllowedByUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOemLockService, MethodIOemLockServiceSetOemUnlockAllowedByUser, _err)
 	}
@@ -280,7 +272,7 @@ func (p *OemLockServiceProxy) IsOemUnlockAllowedByUser(
 	}()
 	_data.WriteInterfaceToken(DescriptorIOemLockService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOemLockService, MethodIOemLockServiceIsOemUnlockAllowedByUser, TransactionIOemLockServiceIsOemUnlockAllowedByUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOemLockService, MethodIOemLockServiceIsOemUnlockAllowedByUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOemLockService, MethodIOemLockServiceIsOemUnlockAllowedByUser, _err)
 	}
@@ -324,7 +316,7 @@ func (p *OemLockServiceProxy) IsOemUnlockAllowed(
 	}()
 	_data.WriteInterfaceToken(DescriptorIOemLockService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOemLockService, MethodIOemLockServiceIsOemUnlockAllowed, TransactionIOemLockServiceIsOemUnlockAllowed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOemLockService, MethodIOemLockServiceIsOemUnlockAllowed)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOemLockService, MethodIOemLockServiceIsOemUnlockAllowed, _err)
 	}
@@ -368,7 +360,7 @@ func (p *OemLockServiceProxy) IsDeviceOemUnlocked(
 	}()
 	_data.WriteInterfaceToken(DescriptorIOemLockService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOemLockService, MethodIOemLockServiceIsDeviceOemUnlocked, TransactionIOemLockServiceIsDeviceOemUnlocked)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOemLockService, MethodIOemLockServiceIsDeviceOemUnlocked)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOemLockService, MethodIOemLockServiceIsDeviceOemUnlocked, _err)
 	}

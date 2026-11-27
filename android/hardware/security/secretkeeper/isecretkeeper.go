@@ -71,7 +71,7 @@ func (p *SecretkeeperProxy) GetAuthGraphKe(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISecretkeeper)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecretkeeper, MethodISecretkeeperGetAuthGraphKe, TransactionISecretkeeperGetAuthGraphKe)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecretkeeper, MethodISecretkeeperGetAuthGraphKe, TransactionISecretkeeperGetAuthGraphKe)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecretkeeper, MethodISecretkeeperGetAuthGraphKe, _err)
 	}
@@ -147,7 +147,7 @@ func (p *SecretkeeperProxy) ProcessSecretManagementRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecretkeeper, MethodISecretkeeperProcessSecretManagementRequest, TransactionISecretkeeperProcessSecretManagementRequest)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecretkeeper, MethodISecretkeeperProcessSecretManagementRequest, TransactionISecretkeeperProcessSecretManagementRequest)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecretkeeper, MethodISecretkeeperProcessSecretManagementRequest, _err)
 	}
@@ -223,7 +223,7 @@ func (p *SecretkeeperProxy) DeleteIds(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecretkeeper, MethodISecretkeeperDeleteIds, TransactionISecretkeeperDeleteIds)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecretkeeper, MethodISecretkeeperDeleteIds, TransactionISecretkeeperDeleteIds)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISecretkeeper, MethodISecretkeeperDeleteIds, _err)
 	}
@@ -262,7 +262,7 @@ func (p *SecretkeeperProxy) DeleteAll(
 	}()
 	_data.WriteInterfaceToken(DescriptorISecretkeeper)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISecretkeeper, MethodISecretkeeperDeleteAll, TransactionISecretkeeperDeleteAll)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecretkeeper, MethodISecretkeeperDeleteAll, TransactionISecretkeeperDeleteAll)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISecretkeeper, MethodISecretkeeperDeleteAll, _err)
 	}
@@ -352,7 +352,11 @@ func (s *SecretkeeperStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteByteArray(_result)
+		if _result == nil {
+			_reply.WriteInt32(0)
+		} else {
+			_reply.WriteByteArray(_result)
+		}
 		return _reply, nil
 	case TransactionISecretkeeperDeleteIds:
 		var _arg_ids []SecretId

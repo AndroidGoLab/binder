@@ -99,7 +99,7 @@ func (p *LauncherUnlockAnimationControllerProxy) PrepareForUnlock(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerPrepareForUnlock, TransactionILauncherUnlockAnimationControllerPrepareForUnlock)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerPrepareForUnlock)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerPrepareForUnlock, _err)
 	}
@@ -159,7 +159,7 @@ func (p *LauncherUnlockAnimationControllerProxy) SetUnlockAmount(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerSetUnlockAmount, TransactionILauncherUnlockAnimationControllerSetUnlockAmount)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerSetUnlockAmount)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerSetUnlockAmount, _err)
 	}
@@ -213,7 +213,7 @@ func (p *LauncherUnlockAnimationControllerProxy) PlayUnlockAnimation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerPlayUnlockAnimation, TransactionILauncherUnlockAnimationControllerPlayUnlockAnimation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerPlayUnlockAnimation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerPlayUnlockAnimation, _err)
 	}
@@ -257,7 +257,7 @@ func (p *LauncherUnlockAnimationControllerProxy) SetSmartspaceSelectedPage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerSetSmartspaceSelectedPage, TransactionILauncherUnlockAnimationControllerSetSmartspaceSelectedPage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerSetSmartspaceSelectedPage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerSetSmartspaceSelectedPage, _err)
 	}
@@ -301,7 +301,7 @@ func (p *LauncherUnlockAnimationControllerProxy) SetSmartspaceVisibility(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerSetSmartspaceVisibility, TransactionILauncherUnlockAnimationControllerSetSmartspaceVisibility)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerSetSmartspaceVisibility)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerSetSmartspaceVisibility, _err)
 	}
@@ -340,7 +340,7 @@ func (p *LauncherUnlockAnimationControllerProxy) DispatchSmartspaceStateToSysui(
 	}()
 	_data.WriteInterfaceToken(DescriptorILauncherUnlockAnimationController)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerDispatchSmartspaceStateToSysui, TransactionILauncherUnlockAnimationControllerDispatchSmartspaceStateToSysui)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerDispatchSmartspaceStateToSysui)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerDispatchSmartspaceStateToSysui, _err)
 	}

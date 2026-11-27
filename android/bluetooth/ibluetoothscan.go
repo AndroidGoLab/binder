@@ -134,7 +134,7 @@ func (p *BluetoothScanProxy) RegisterScanner(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothScan, MethodIBluetoothScanRegisterScanner, TransactionIBluetoothScanRegisterScanner)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothScan, MethodIBluetoothScanRegisterScanner)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothScan, MethodIBluetoothScanRegisterScanner, _err)
 	}
@@ -209,7 +209,7 @@ func (p *BluetoothScanProxy) UnregisterScanner(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothScan, MethodIBluetoothScanUnregisterScanner, TransactionIBluetoothScanUnregisterScanner)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothScan, MethodIBluetoothScanUnregisterScanner)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothScan, MethodIBluetoothScanUnregisterScanner, _err)
 	}
@@ -273,7 +273,9 @@ func (p *BluetoothScanProxy) StartScan(
 		if _err := settings.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		{
+		if filters == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(filters)))
 			for _, _item := range filters {
 				_data.WriteInt32(1)
@@ -298,7 +300,9 @@ func (p *BluetoothScanProxy) StartScan(
 					return _err
 				}
 			case 2:
-				{
+				if filters == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(filters)))
 					for _, _item := range filters {
 						_data.WriteInt32(1)
@@ -316,7 +320,7 @@ func (p *BluetoothScanProxy) StartScan(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothScan, MethodIBluetoothScanStartScan, TransactionIBluetoothScanStartScan)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothScan, MethodIBluetoothScanStartScan)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothScan, MethodIBluetoothScanStartScan, _err)
 	}
@@ -383,7 +387,9 @@ func (p *BluetoothScanProxy) RegisterPiAndStartScan(
 		if _err := settings.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		{
+		if filters == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(filters)))
 			for _, _item := range filters {
 				_data.WriteInt32(1)
@@ -411,7 +417,9 @@ func (p *BluetoothScanProxy) RegisterPiAndStartScan(
 					return _err
 				}
 			case 2:
-				{
+				if filters == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(filters)))
 					for _, _item := range filters {
 						_data.WriteInt32(1)
@@ -429,7 +437,7 @@ func (p *BluetoothScanProxy) RegisterPiAndStartScan(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothScan, MethodIBluetoothScanRegisterPiAndStartScan, TransactionIBluetoothScanRegisterPiAndStartScan)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothScan, MethodIBluetoothScanRegisterPiAndStartScan)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothScan, MethodIBluetoothScanRegisterPiAndStartScan, _err)
 	}
@@ -504,7 +512,7 @@ func (p *BluetoothScanProxy) StopScan(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothScan, MethodIBluetoothScanStopScan, TransactionIBluetoothScanStopScan)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothScan, MethodIBluetoothScanStopScan)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothScan, MethodIBluetoothScanStopScan, _err)
 	}
@@ -585,7 +593,7 @@ func (p *BluetoothScanProxy) StopScanForIntent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothScan, MethodIBluetoothScanStopScanForIntent, TransactionIBluetoothScanStopScanForIntent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothScan, MethodIBluetoothScanStopScanForIntent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothScan, MethodIBluetoothScanStopScanForIntent, _err)
 	}
@@ -660,7 +668,7 @@ func (p *BluetoothScanProxy) FlushPendingBatchResults(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothScan, MethodIBluetoothScanFlushPendingBatchResults, TransactionIBluetoothScanFlushPendingBatchResults)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothScan, MethodIBluetoothScanFlushPendingBatchResults)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothScan, MethodIBluetoothScanFlushPendingBatchResults, _err)
 	}
@@ -760,7 +768,7 @@ func (p *BluetoothScanProxy) RegisterSync(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothScan, MethodIBluetoothScanRegisterSync, TransactionIBluetoothScanRegisterSync)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothScan, MethodIBluetoothScanRegisterSync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothScan, MethodIBluetoothScanRegisterSync, _err)
 	}
@@ -839,7 +847,7 @@ func (p *BluetoothScanProxy) UnregisterSync(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothScan, MethodIBluetoothScanUnregisterSync, TransactionIBluetoothScanUnregisterSync)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothScan, MethodIBluetoothScanUnregisterSync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothScan, MethodIBluetoothScanUnregisterSync, _err)
 	}
@@ -930,7 +938,7 @@ func (p *BluetoothScanProxy) TransferSync(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothScan, MethodIBluetoothScanTransferSync, TransactionIBluetoothScanTransferSync)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothScan, MethodIBluetoothScanTransferSync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothScan, MethodIBluetoothScanTransferSync, _err)
 	}
@@ -1030,7 +1038,7 @@ func (p *BluetoothScanProxy) TransferSetInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothScan, MethodIBluetoothScanTransferSetInfo, TransactionIBluetoothScanTransferSetInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothScan, MethodIBluetoothScanTransferSetInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothScan, MethodIBluetoothScanTransferSetInfo, _err)
 	}
@@ -1100,7 +1108,7 @@ func (p *BluetoothScanProxy) NumHwTrackFiltersAvailable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothScan, MethodIBluetoothScanNumHwTrackFiltersAvailable, TransactionIBluetoothScanNumHwTrackFiltersAvailable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothScan, MethodIBluetoothScanNumHwTrackFiltersAvailable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothScan, MethodIBluetoothScanNumHwTrackFiltersAvailable, _err)
 	}

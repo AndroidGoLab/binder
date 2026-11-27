@@ -87,7 +87,7 @@ func (p *RemoteProcessingServiceProxy) UpdateProcessingState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteProcessingService, MethodIRemoteProcessingServiceUpdateProcessingState, TransactionIRemoteProcessingServiceUpdateProcessingState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteProcessingService, MethodIRemoteProcessingServiceUpdateProcessingState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteProcessingService, MethodIRemoteProcessingServiceUpdateProcessingState, _err)
 	}

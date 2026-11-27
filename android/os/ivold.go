@@ -336,7 +336,7 @@ func (p *VoldProxy) SetListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldSetListener, TransactionIVoldSetListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldSetListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldSetListener, _err)
 	}
@@ -380,7 +380,7 @@ func (p *VoldProxy) AbortFuse(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldAbortFuse, TransactionIVoldAbortFuse)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldAbortFuse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldAbortFuse, _err)
 	}
@@ -419,7 +419,7 @@ func (p *VoldProxy) Monitor(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldMonitor, TransactionIVoldMonitor)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldMonitor)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldMonitor, _err)
 	}
@@ -458,7 +458,7 @@ func (p *VoldProxy) Reset(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldReset, TransactionIVoldReset)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldReset)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldReset, _err)
 	}
@@ -497,7 +497,7 @@ func (p *VoldProxy) Shutdown(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldShutdown, TransactionIVoldShutdown)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldShutdown)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldShutdown, _err)
 	}
@@ -562,7 +562,7 @@ func (p *VoldProxy) OnUserAdded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldOnUserAdded, TransactionIVoldOnUserAdded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldOnUserAdded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldOnUserAdded, _err)
 	}
@@ -617,7 +617,7 @@ func (p *VoldProxy) OnUserRemoved(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldOnUserRemoved, TransactionIVoldOnUserRemoved)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldOnUserRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldOnUserRemoved, _err)
 	}
@@ -672,7 +672,7 @@ func (p *VoldProxy) OnUserStarted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldOnUserStarted, TransactionIVoldOnUserStarted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldOnUserStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldOnUserStarted, _err)
 	}
@@ -727,7 +727,7 @@ func (p *VoldProxy) OnUserStopped(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldOnUserStopped, TransactionIVoldOnUserStopped)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldOnUserStopped)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldOnUserStopped, _err)
 	}
@@ -773,13 +773,17 @@ func (p *VoldProxy) AddAppIds(
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if packageNames == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
 			}
 		}
-		{
+		if appIds == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(appIds)))
 			for _, _item := range appIds {
 				_data.WriteInt32(_item)
@@ -790,14 +794,18 @@ func (p *VoldProxy) AddAppIds(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if packageNames == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
 					}
 				}
 			case 1:
-				{
+				if appIds == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(appIds)))
 					for _, _item := range appIds {
 						_data.WriteInt32(_item)
@@ -807,7 +815,7 @@ func (p *VoldProxy) AddAppIds(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldAddAppIds, TransactionIVoldAddAppIds)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldAddAppIds)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldAddAppIds, _err)
 	}
@@ -853,13 +861,17 @@ func (p *VoldProxy) AddSandboxIds(
 		"[Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if appIds == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(appIds)))
 			for _, _item := range appIds {
 				_data.WriteInt32(_item)
 			}
 		}
-		{
+		if sandboxIds == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(sandboxIds)))
 			for _, _item := range sandboxIds {
 				_data.WriteString16(_item)
@@ -870,14 +882,18 @@ func (p *VoldProxy) AddSandboxIds(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if appIds == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(appIds)))
 					for _, _item := range appIds {
 						_data.WriteInt32(_item)
 					}
 				}
 			case 1:
-				{
+				if sandboxIds == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(sandboxIds)))
 					for _, _item := range sandboxIds {
 						_data.WriteString16(_item)
@@ -887,7 +903,7 @@ func (p *VoldProxy) AddSandboxIds(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldAddSandboxIds, TransactionIVoldAddSandboxIds)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldAddSandboxIds)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldAddSandboxIds, _err)
 	}
@@ -942,7 +958,7 @@ func (p *VoldProxy) OnSecureKeyguardStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldOnSecureKeyguardStateChanged, TransactionIVoldOnSecureKeyguardStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldOnSecureKeyguardStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldOnSecureKeyguardStateChanged, _err)
 	}
@@ -1007,7 +1023,7 @@ func (p *VoldProxy) Partition(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldPartition, TransactionIVoldPartition)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldPartition)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldPartition, _err)
 	}
@@ -1067,7 +1083,7 @@ func (p *VoldProxy) ForgetPartition(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldForgetPartition, TransactionIVoldForgetPartition)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldForgetPartition)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldForgetPartition, _err)
 	}
@@ -1145,7 +1161,7 @@ func (p *VoldProxy) Mount(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldMount, TransactionIVoldMount)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldMount)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldMount, _err)
 	}
@@ -1205,7 +1221,7 @@ func (p *VoldProxy) Unmount(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldUnmount, TransactionIVoldUnmount)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldUnmount)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldUnmount, _err)
 	}
@@ -1265,7 +1281,7 @@ func (p *VoldProxy) Format(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldFormat, TransactionIVoldFormat)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldFormat)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldFormat, _err)
 	}
@@ -1333,7 +1349,7 @@ func (p *VoldProxy) Benchmark(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldBenchmark, TransactionIVoldBenchmark)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldBenchmark)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldBenchmark, _err)
 	}
@@ -1411,7 +1427,7 @@ func (p *VoldProxy) MoveStorage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldMoveStorage, TransactionIVoldMoveStorage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldMoveStorage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldMoveStorage, _err)
 	}
@@ -1476,7 +1492,7 @@ func (p *VoldProxy) RemountUid(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldRemountUid, TransactionIVoldRemountUid)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldRemountUid)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldRemountUid, _err)
 	}
@@ -1526,7 +1542,9 @@ func (p *VoldProxy) RemountAppStorageDirs(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(uid)
 		_data.WriteInt32(pid)
-		{
+		if packageNames == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -1541,7 +1559,9 @@ func (p *VoldProxy) RemountAppStorageDirs(
 			case 1:
 				_data.WriteInt32(pid)
 			case 2:
-				{
+				if packageNames == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -1551,7 +1571,7 @@ func (p *VoldProxy) RemountAppStorageDirs(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldRemountAppStorageDirs, TransactionIVoldRemountAppStorageDirs)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldRemountAppStorageDirs)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldRemountAppStorageDirs, _err)
 	}
@@ -1601,7 +1621,9 @@ func (p *VoldProxy) UnmountAppStorageDirs(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(uid)
 		_data.WriteInt32(pid)
-		{
+		if packageNames == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -1616,7 +1638,9 @@ func (p *VoldProxy) UnmountAppStorageDirs(
 			case 1:
 				_data.WriteInt32(pid)
 			case 2:
-				{
+				if packageNames == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -1626,7 +1650,7 @@ func (p *VoldProxy) UnmountAppStorageDirs(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldUnmountAppStorageDirs, TransactionIVoldUnmountAppStorageDirs)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldUnmountAppStorageDirs)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldUnmountAppStorageDirs, _err)
 	}
@@ -1686,7 +1710,7 @@ func (p *VoldProxy) SetupAppDir(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldSetupAppDir, TransactionIVoldSetupAppDir)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldSetupAppDir)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldSetupAppDir, _err)
 	}
@@ -1746,7 +1770,7 @@ func (p *VoldProxy) FixupAppDir(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldFixupAppDir, TransactionIVoldFixupAppDir)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldFixupAppDir)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldFixupAppDir, _err)
 	}
@@ -1792,7 +1816,9 @@ func (p *VoldProxy) EnsureAppDirsCreated(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if paths == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(paths)))
 			for _, _item := range paths {
 				_data.WriteString16(_item)
@@ -1804,7 +1830,9 @@ func (p *VoldProxy) EnsureAppDirsCreated(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if paths == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(paths)))
 					for _, _item := range paths {
 						_data.WriteString16(_item)
@@ -1816,7 +1844,7 @@ func (p *VoldProxy) EnsureAppDirsCreated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldEnsureAppDirsCreated, TransactionIVoldEnsureAppDirsCreated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldEnsureAppDirsCreated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldEnsureAppDirsCreated, _err)
 	}
@@ -1876,7 +1904,7 @@ func (p *VoldProxy) CreateObb(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldCreateObb, TransactionIVoldCreateObb)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldCreateObb)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldCreateObb, _err)
 	}
@@ -1936,7 +1964,7 @@ func (p *VoldProxy) DestroyObb(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldDestroyObb, TransactionIVoldDestroyObb)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldDestroyObb)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldDestroyObb, _err)
 	}
@@ -2004,7 +2032,7 @@ func (p *VoldProxy) Fstrim(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldFstrim, TransactionIVoldFstrim)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldFstrim)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldFstrim, _err)
 	}
@@ -2077,7 +2105,7 @@ func (p *VoldProxy) RunIdleMaint(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldRunIdleMaint, TransactionIVoldRunIdleMaint)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldRunIdleMaint)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldRunIdleMaint, _err)
 	}
@@ -2145,7 +2173,7 @@ func (p *VoldProxy) AbortIdleMaint(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldAbortIdleMaint, TransactionIVoldAbortIdleMaint)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldAbortIdleMaint)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldAbortIdleMaint, _err)
 	}
@@ -2189,7 +2217,7 @@ func (p *VoldProxy) GetStorageLifeTime(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldGetStorageLifeTime, TransactionIVoldGetStorageLifeTime)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldGetStorageLifeTime)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldGetStorageLifeTime, _err)
 	}
@@ -2279,7 +2307,7 @@ func (p *VoldProxy) SetGCUrgentPace(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldSetGCUrgentPace, TransactionIVoldSetGCUrgentPace)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldSetGCUrgentPace)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldSetGCUrgentPace, _err)
 	}
@@ -2318,7 +2346,7 @@ func (p *VoldProxy) RefreshLatestWrite(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldRefreshLatestWrite, TransactionIVoldRefreshLatestWrite)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldRefreshLatestWrite)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldRefreshLatestWrite, _err)
 	}
@@ -2357,7 +2385,7 @@ func (p *VoldProxy) GetWriteAmount(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldGetWriteAmount, TransactionIVoldGetWriteAmount)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldGetWriteAmount)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldGetWriteAmount, _err)
 	}
@@ -2422,7 +2450,7 @@ func (p *VoldProxy) MountAppFuse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldMountAppFuse, TransactionIVoldMountAppFuse)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldMountAppFuse)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldMountAppFuse, _err)
 	}
@@ -2487,7 +2515,7 @@ func (p *VoldProxy) UnmountAppFuse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldUnmountAppFuse, TransactionIVoldUnmountAppFuse)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldUnmountAppFuse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldUnmountAppFuse, _err)
 	}
@@ -2526,7 +2554,7 @@ func (p *VoldProxy) FbeEnable(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldFbeEnable, TransactionIVoldFbeEnable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldFbeEnable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldFbeEnable, _err)
 	}
@@ -2565,7 +2593,7 @@ func (p *VoldProxy) InitUser0(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldInitUser0, TransactionIVoldInitUser0)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldInitUser0)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldInitUser0, _err)
 	}
@@ -2630,7 +2658,7 @@ func (p *VoldProxy) MountFstab(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldMountFstab, TransactionIVoldMountFstab)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldMountFstab)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldMountFstab, _err)
 	}
@@ -2705,7 +2733,7 @@ func (p *VoldProxy) EncryptFstab(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldEncryptFstab, TransactionIVoldEncryptFstab)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldEncryptFstab)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldEncryptFstab, _err)
 	}
@@ -2749,26 +2777,18 @@ func (p *VoldProxy) SetStorageBindingSeed(
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if seed == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(seed)
-		}
+		_data.WriteByteArray(seed)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if seed == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(seed)
-				}
+				_data.WriteByteArray(seed)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldSetStorageBindingSeed, TransactionIVoldSetStorageBindingSeed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldSetStorageBindingSeed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldSetStorageBindingSeed, _err)
 	}
@@ -2828,7 +2848,7 @@ func (p *VoldProxy) CreateUserStorageKeys(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldCreateUserStorageKeys, TransactionIVoldCreateUserStorageKeys)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldCreateUserStorageKeys)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldCreateUserStorageKeys, _err)
 	}
@@ -2883,7 +2903,7 @@ func (p *VoldProxy) DestroyUserStorageKeys(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldDestroyUserStorageKeys, TransactionIVoldDestroyUserStorageKeys)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldDestroyUserStorageKeys)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldDestroyUserStorageKeys, _err)
 	}
@@ -2943,7 +2963,7 @@ func (p *VoldProxy) SetCeStorageProtection(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldSetCeStorageProtection, TransactionIVoldSetCeStorageProtection)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldSetCeStorageProtection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldSetCeStorageProtection, _err)
 	}
@@ -2982,7 +3002,7 @@ func (p *VoldProxy) GetUnlockedUsers(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldGetUnlockedUsers, TransactionIVoldGetUnlockedUsers)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldGetUnlockedUsers)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldGetUnlockedUsers, _err)
 	}
@@ -3060,7 +3080,7 @@ func (p *VoldProxy) UnlockCeStorage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldUnlockCeStorage, TransactionIVoldUnlockCeStorage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldUnlockCeStorage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldUnlockCeStorage, _err)
 	}
@@ -3115,7 +3135,7 @@ func (p *VoldProxy) LockCeStorage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldLockCeStorage, TransactionIVoldLockCeStorage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldLockCeStorage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldLockCeStorage, _err)
 	}
@@ -3180,7 +3200,7 @@ func (p *VoldProxy) PrepareUserStorage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldPrepareUserStorage, TransactionIVoldPrepareUserStorage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldPrepareUserStorage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldPrepareUserStorage, _err)
 	}
@@ -3245,7 +3265,7 @@ func (p *VoldProxy) DestroyUserStorage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldDestroyUserStorage, TransactionIVoldDestroyUserStorage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldDestroyUserStorage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldDestroyUserStorage, _err)
 	}
@@ -3315,7 +3335,7 @@ func (p *VoldProxy) PrepareSandboxForApp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldPrepareSandboxForApp, TransactionIVoldPrepareSandboxForApp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldPrepareSandboxForApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldPrepareSandboxForApp, _err)
 	}
@@ -3380,7 +3400,7 @@ func (p *VoldProxy) DestroySandboxForApp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldDestroySandboxForApp, TransactionIVoldDestroySandboxForApp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldDestroySandboxForApp)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldDestroySandboxForApp, _err)
 	}
@@ -3435,7 +3455,7 @@ func (p *VoldProxy) StartCheckpoint(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldStartCheckpoint, TransactionIVoldStartCheckpoint)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldStartCheckpoint)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldStartCheckpoint, _err)
 	}
@@ -3474,7 +3494,7 @@ func (p *VoldProxy) NeedsCheckpoint(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldNeedsCheckpoint, TransactionIVoldNeedsCheckpoint)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldNeedsCheckpoint)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldNeedsCheckpoint, _err)
 	}
@@ -3518,7 +3538,7 @@ func (p *VoldProxy) NeedsRollback(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldNeedsRollback, TransactionIVoldNeedsRollback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldNeedsRollback)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldNeedsRollback, _err)
 	}
@@ -3562,7 +3582,7 @@ func (p *VoldProxy) IsCheckpointing(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldIsCheckpointing, TransactionIVoldIsCheckpointing)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldIsCheckpointing)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldIsCheckpointing, _err)
 	}
@@ -3627,7 +3647,7 @@ func (p *VoldProxy) AbortChanges(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldAbortChanges, TransactionIVoldAbortChanges)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldAbortChanges)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldAbortChanges, _err)
 	}
@@ -3666,7 +3686,7 @@ func (p *VoldProxy) CommitChanges(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldCommitChanges, TransactionIVoldCommitChanges)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldCommitChanges)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldCommitChanges, _err)
 	}
@@ -3705,7 +3725,7 @@ func (p *VoldProxy) PrepareCheckpoint(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldPrepareCheckpoint, TransactionIVoldPrepareCheckpoint)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldPrepareCheckpoint)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldPrepareCheckpoint, _err)
 	}
@@ -3760,7 +3780,7 @@ func (p *VoldProxy) RestoreCheckpoint(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldRestoreCheckpoint, TransactionIVoldRestoreCheckpoint)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldRestoreCheckpoint)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldRestoreCheckpoint, _err)
 	}
@@ -3820,7 +3840,7 @@ func (p *VoldProxy) RestoreCheckpointPart(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldRestoreCheckpointPart, TransactionIVoldRestoreCheckpointPart)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldRestoreCheckpointPart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldRestoreCheckpointPart, _err)
 	}
@@ -3859,7 +3879,7 @@ func (p *VoldProxy) MarkBootAttempt(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldMarkBootAttempt, TransactionIVoldMarkBootAttempt)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldMarkBootAttempt)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldMarkBootAttempt, _err)
 	}
@@ -3898,7 +3918,7 @@ func (p *VoldProxy) SupportsCheckpoint(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldSupportsCheckpoint, TransactionIVoldSupportsCheckpoint)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldSupportsCheckpoint)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldSupportsCheckpoint, _err)
 	}
@@ -3942,7 +3962,7 @@ func (p *VoldProxy) SupportsBlockCheckpoint(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldSupportsBlockCheckpoint, TransactionIVoldSupportsBlockCheckpoint)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldSupportsBlockCheckpoint)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldSupportsBlockCheckpoint, _err)
 	}
@@ -3986,7 +4006,7 @@ func (p *VoldProxy) SupportsFileCheckpoint(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldSupportsFileCheckpoint, TransactionIVoldSupportsFileCheckpoint)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldSupportsFileCheckpoint)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldSupportsFileCheckpoint, _err)
 	}
@@ -4030,7 +4050,7 @@ func (p *VoldProxy) ResetCheckpoint(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldResetCheckpoint, TransactionIVoldResetCheckpoint)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldResetCheckpoint)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldResetCheckpoint, _err)
 	}
@@ -4069,7 +4089,7 @@ func (p *VoldProxy) EarlyBootEnded(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldEarlyBootEnded, TransactionIVoldEarlyBootEnded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldEarlyBootEnded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldEarlyBootEnded, _err)
 	}
@@ -4149,7 +4169,7 @@ func (p *VoldProxy) CreateStubVolume(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldCreateStubVolume, TransactionIVoldCreateStubVolume)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldCreateStubVolume)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldCreateStubVolume, _err)
 	}
@@ -4209,7 +4229,7 @@ func (p *VoldProxy) DestroyStubVolume(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldDestroyStubVolume, TransactionIVoldDestroyStubVolume)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldDestroyStubVolume)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldDestroyStubVolume, _err)
 	}
@@ -4279,7 +4299,7 @@ func (p *VoldProxy) OpenAppFuseFile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldOpenAppFuseFile, TransactionIVoldOpenAppFuseFile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldOpenAppFuseFile)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldOpenAppFuseFile, _err)
 	}
@@ -4323,7 +4343,7 @@ func (p *VoldProxy) IncFsEnabled(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldIncFsEnabled, TransactionIVoldIncFsEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldIncFsEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldIncFsEnabled, _err)
 	}
@@ -4398,7 +4418,7 @@ func (p *VoldProxy) MountIncFs(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldMountIncFs, TransactionIVoldMountIncFs)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldMountIncFs)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldMountIncFs, _err)
 	}
@@ -4463,7 +4483,7 @@ func (p *VoldProxy) UnmountIncFs(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldUnmountIncFs, TransactionIVoldUnmountIncFs)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldUnmountIncFs)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldUnmountIncFs, _err)
 	}
@@ -4539,7 +4559,7 @@ func (p *VoldProxy) SetIncFsMountOptions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldSetIncFsMountOptions, TransactionIVoldSetIncFsMountOptions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldSetIncFsMountOptions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldSetIncFsMountOptions, _err)
 	}
@@ -4599,7 +4619,7 @@ func (p *VoldProxy) BindMount(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldBindMount, TransactionIVoldBindMount)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldBindMount)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldBindMount, _err)
 	}
@@ -4654,7 +4674,7 @@ func (p *VoldProxy) DestroyDsuMetadataKey(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldDestroyDsuMetadataKey, TransactionIVoldDestroyDsuMetadataKey)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldDestroyDsuMetadataKey)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldDestroyDsuMetadataKey, _err)
 	}
@@ -4693,7 +4713,7 @@ func (p *VoldProxy) GetStorageSize(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldGetStorageSize, TransactionIVoldGetStorageSize)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldGetStorageSize)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldGetStorageSize, _err)
 	}
@@ -4737,7 +4757,7 @@ func (p *VoldProxy) GetStorageRemainingLifetime(
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVold, MethodIVoldGetStorageRemainingLifetime, TransactionIVoldGetStorageRemainingLifetime)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldGetStorageRemainingLifetime)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldGetStorageRemainingLifetime, _err)
 	}

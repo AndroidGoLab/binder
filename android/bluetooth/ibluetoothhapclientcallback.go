@@ -98,7 +98,7 @@ func (p *BluetoothHapClientCallbackProxy) OnPresetSelected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHapClientCallback, MethodIBluetoothHapClientCallbackOnPresetSelected, TransactionIBluetoothHapClientCallbackOnPresetSelected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHapClientCallback, MethodIBluetoothHapClientCallbackOnPresetSelected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHapClientCallback, MethodIBluetoothHapClientCallbackOnPresetSelected, _err)
 	}
@@ -153,7 +153,7 @@ func (p *BluetoothHapClientCallbackProxy) OnPresetSelectionFailed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHapClientCallback, MethodIBluetoothHapClientCallbackOnPresetSelectionFailed, TransactionIBluetoothHapClientCallbackOnPresetSelectionFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHapClientCallback, MethodIBluetoothHapClientCallbackOnPresetSelectionFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHapClientCallback, MethodIBluetoothHapClientCallbackOnPresetSelectionFailed, _err)
 	}
@@ -202,7 +202,7 @@ func (p *BluetoothHapClientCallbackProxy) OnPresetSelectionForGroupFailed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHapClientCallback, MethodIBluetoothHapClientCallbackOnPresetSelectionForGroupFailed, TransactionIBluetoothHapClientCallbackOnPresetSelectionForGroupFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHapClientCallback, MethodIBluetoothHapClientCallbackOnPresetSelectionForGroupFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHapClientCallback, MethodIBluetoothHapClientCallbackOnPresetSelectionForGroupFailed, _err)
 	}
@@ -243,7 +243,9 @@ func (p *BluetoothHapClientCallbackProxy) OnPresetInfoChanged(
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		{
+		if presetInfoList == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(presetInfoList)))
 			for _, _item := range presetInfoList {
 				_data.WriteInt32(1)
@@ -263,7 +265,9 @@ func (p *BluetoothHapClientCallbackProxy) OnPresetInfoChanged(
 					return _err
 				}
 			case 1:
-				{
+				if presetInfoList == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(presetInfoList)))
 					for _, _item := range presetInfoList {
 						_data.WriteInt32(1)
@@ -278,7 +282,7 @@ func (p *BluetoothHapClientCallbackProxy) OnPresetInfoChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHapClientCallback, MethodIBluetoothHapClientCallbackOnPresetInfoChanged, TransactionIBluetoothHapClientCallbackOnPresetInfoChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHapClientCallback, MethodIBluetoothHapClientCallbackOnPresetInfoChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHapClientCallback, MethodIBluetoothHapClientCallbackOnPresetInfoChanged, _err)
 	}
@@ -333,7 +337,7 @@ func (p *BluetoothHapClientCallbackProxy) OnSetPresetNameFailed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHapClientCallback, MethodIBluetoothHapClientCallbackOnSetPresetNameFailed, TransactionIBluetoothHapClientCallbackOnSetPresetNameFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHapClientCallback, MethodIBluetoothHapClientCallbackOnSetPresetNameFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHapClientCallback, MethodIBluetoothHapClientCallbackOnSetPresetNameFailed, _err)
 	}
@@ -382,7 +386,7 @@ func (p *BluetoothHapClientCallbackProxy) OnSetPresetNameForGroupFailed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHapClientCallback, MethodIBluetoothHapClientCallbackOnSetPresetNameForGroupFailed, TransactionIBluetoothHapClientCallbackOnSetPresetNameForGroupFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHapClientCallback, MethodIBluetoothHapClientCallbackOnSetPresetNameForGroupFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHapClientCallback, MethodIBluetoothHapClientCallbackOnSetPresetNameForGroupFailed, _err)
 	}

@@ -96,7 +96,7 @@ func (p *MediaRouter2ManagerProxy) NotifySessionCreated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouter2Manager, MethodIMediaRouter2ManagerNotifySessionCreated, TransactionIMediaRouter2ManagerNotifySessionCreated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouter2Manager, MethodIMediaRouter2ManagerNotifySessionCreated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouter2Manager, MethodIMediaRouter2ManagerNotifySessionCreated, _err)
 	}
@@ -146,7 +146,7 @@ func (p *MediaRouter2ManagerProxy) NotifySessionUpdated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouter2Manager, MethodIMediaRouter2ManagerNotifySessionUpdated, TransactionIMediaRouter2ManagerNotifySessionUpdated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouter2Manager, MethodIMediaRouter2ManagerNotifySessionUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouter2Manager, MethodIMediaRouter2ManagerNotifySessionUpdated, _err)
 	}
@@ -196,7 +196,7 @@ func (p *MediaRouter2ManagerProxy) NotifySessionReleased(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouter2Manager, MethodIMediaRouter2ManagerNotifySessionReleased, TransactionIMediaRouter2ManagerNotifySessionReleased)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouter2Manager, MethodIMediaRouter2ManagerNotifySessionReleased)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouter2Manager, MethodIMediaRouter2ManagerNotifySessionReleased, _err)
 	}
@@ -251,7 +251,7 @@ func (p *MediaRouter2ManagerProxy) NotifyDiscoveryPreferenceChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouter2Manager, MethodIMediaRouter2ManagerNotifyDiscoveryPreferenceChanged, TransactionIMediaRouter2ManagerNotifyDiscoveryPreferenceChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouter2Manager, MethodIMediaRouter2ManagerNotifyDiscoveryPreferenceChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouter2Manager, MethodIMediaRouter2ManagerNotifyDiscoveryPreferenceChanged, _err)
 	}
@@ -314,7 +314,7 @@ func (p *MediaRouter2ManagerProxy) NotifyRouteListingPreferenceChange(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouter2Manager, MethodIMediaRouter2ManagerNotifyRouteListingPreferenceChange, TransactionIMediaRouter2ManagerNotifyRouteListingPreferenceChange)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouter2Manager, MethodIMediaRouter2ManagerNotifyRouteListingPreferenceChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouter2Manager, MethodIMediaRouter2ManagerNotifyRouteListingPreferenceChange, _err)
 	}
@@ -351,7 +351,9 @@ func (p *MediaRouter2ManagerProxy) NotifyRoutesUpdated(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if routes == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(routes)))
 			for _, _item := range routes {
 				_data.WriteInt32(1)
@@ -365,7 +367,9 @@ func (p *MediaRouter2ManagerProxy) NotifyRoutesUpdated(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if routes == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(routes)))
 					for _, _item := range routes {
 						_data.WriteInt32(1)
@@ -378,7 +382,7 @@ func (p *MediaRouter2ManagerProxy) NotifyRoutesUpdated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouter2Manager, MethodIMediaRouter2ManagerNotifyRoutesUpdated, TransactionIMediaRouter2ManagerNotifyRoutesUpdated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouter2Manager, MethodIMediaRouter2ManagerNotifyRoutesUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouter2Manager, MethodIMediaRouter2ManagerNotifyRoutesUpdated, _err)
 	}
@@ -427,7 +431,7 @@ func (p *MediaRouter2ManagerProxy) NotifyRequestFailed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaRouter2Manager, MethodIMediaRouter2ManagerNotifyRequestFailed, TransactionIMediaRouter2ManagerNotifyRequestFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouter2Manager, MethodIMediaRouter2ManagerNotifyRequestFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouter2Manager, MethodIMediaRouter2ManagerNotifyRequestFailed, _err)
 	}

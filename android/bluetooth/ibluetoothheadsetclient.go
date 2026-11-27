@@ -168,7 +168,7 @@ func (p *BluetoothHeadsetClientProxy) Connect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientConnect, TransactionIBluetoothHeadsetClientConnect)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientConnect)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientConnect, _err)
 	}
@@ -254,7 +254,7 @@ func (p *BluetoothHeadsetClientProxy) Disconnect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientDisconnect, TransactionIBluetoothHeadsetClientDisconnect)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientDisconnect)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientDisconnect, _err)
 	}
@@ -329,7 +329,7 @@ func (p *BluetoothHeadsetClientProxy) GetConnectedDevices(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientGetConnectedDevices, TransactionIBluetoothHeadsetClientGetConnectedDevices)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientGetConnectedDevices)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientGetConnectedDevices, _err)
 	}
@@ -407,7 +407,9 @@ func (p *BluetoothHeadsetClientProxy) GetDevicesMatchingConnectionStates(
 		"Landroid/content/AttributionSource;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if states == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(states)))
 			for _, _item := range states {
 				_data.WriteInt32(_item)
@@ -422,7 +424,9 @@ func (p *BluetoothHeadsetClientProxy) GetDevicesMatchingConnectionStates(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if states == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(states)))
 					for _, _item := range states {
 						_data.WriteInt32(_item)
@@ -437,7 +441,7 @@ func (p *BluetoothHeadsetClientProxy) GetDevicesMatchingConnectionStates(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientGetDevicesMatchingConnectionStates, TransactionIBluetoothHeadsetClientGetDevicesMatchingConnectionStates)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientGetDevicesMatchingConnectionStates)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientGetDevicesMatchingConnectionStates, _err)
 	}
@@ -541,7 +545,7 @@ func (p *BluetoothHeadsetClientProxy) GetConnectionState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientGetConnectionState, TransactionIBluetoothHeadsetClientGetConnectionState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientGetConnectionState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientGetConnectionState, _err)
 	}
@@ -632,7 +636,7 @@ func (p *BluetoothHeadsetClientProxy) SetConnectionPolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientSetConnectionPolicy, TransactionIBluetoothHeadsetClientSetConnectionPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientSetConnectionPolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientSetConnectionPolicy, _err)
 	}
@@ -718,7 +722,7 @@ func (p *BluetoothHeadsetClientProxy) GetConnectionPolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientGetConnectionPolicy, TransactionIBluetoothHeadsetClientGetConnectionPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientGetConnectionPolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientGetConnectionPolicy, _err)
 	}
@@ -804,7 +808,7 @@ func (p *BluetoothHeadsetClientProxy) StartVoiceRecognition(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientStartVoiceRecognition, TransactionIBluetoothHeadsetClientStartVoiceRecognition)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientStartVoiceRecognition)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientStartVoiceRecognition, _err)
 	}
@@ -890,7 +894,7 @@ func (p *BluetoothHeadsetClientProxy) StopVoiceRecognition(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientStopVoiceRecognition, TransactionIBluetoothHeadsetClientStopVoiceRecognition)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientStopVoiceRecognition)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientStopVoiceRecognition, _err)
 	}
@@ -976,7 +980,7 @@ func (p *BluetoothHeadsetClientProxy) GetCurrentCalls(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientGetCurrentCalls, TransactionIBluetoothHeadsetClientGetCurrentCalls)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientGetCurrentCalls)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientGetCurrentCalls, _err)
 	}
@@ -1080,7 +1084,7 @@ func (p *BluetoothHeadsetClientProxy) GetCurrentAgEvents(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientGetCurrentAgEvents, TransactionIBluetoothHeadsetClientGetCurrentAgEvents)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientGetCurrentAgEvents)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientGetCurrentAgEvents, _err)
 	}
@@ -1176,7 +1180,7 @@ func (p *BluetoothHeadsetClientProxy) AcceptCall(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientAcceptCall, TransactionIBluetoothHeadsetClientAcceptCall)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientAcceptCall)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientAcceptCall, _err)
 	}
@@ -1262,7 +1266,7 @@ func (p *BluetoothHeadsetClientProxy) HoldCall(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientHoldCall, TransactionIBluetoothHeadsetClientHoldCall)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientHoldCall)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientHoldCall, _err)
 	}
@@ -1348,7 +1352,7 @@ func (p *BluetoothHeadsetClientProxy) RejectCall(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientRejectCall, TransactionIBluetoothHeadsetClientRejectCall)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientRejectCall)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientRejectCall, _err)
 	}
@@ -1445,7 +1449,7 @@ func (p *BluetoothHeadsetClientProxy) TerminateCall(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientTerminateCall, TransactionIBluetoothHeadsetClientTerminateCall)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientTerminateCall)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientTerminateCall, _err)
 	}
@@ -1536,7 +1540,7 @@ func (p *BluetoothHeadsetClientProxy) EnterPrivateMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientEnterPrivateMode, TransactionIBluetoothHeadsetClientEnterPrivateMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientEnterPrivateMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientEnterPrivateMode, _err)
 	}
@@ -1622,7 +1626,7 @@ func (p *BluetoothHeadsetClientProxy) ExplicitCallTransfer(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientExplicitCallTransfer, TransactionIBluetoothHeadsetClientExplicitCallTransfer)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientExplicitCallTransfer)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientExplicitCallTransfer, _err)
 	}
@@ -1713,7 +1717,7 @@ func (p *BluetoothHeadsetClientProxy) Dial(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientDial, TransactionIBluetoothHeadsetClientDial)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientDial)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientDial, _err)
 	}
@@ -1809,7 +1813,7 @@ func (p *BluetoothHeadsetClientProxy) SendDTMF(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientSendDTMF, TransactionIBluetoothHeadsetClientSendDTMF)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientSendDTMF)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientSendDTMF, _err)
 	}
@@ -1895,7 +1899,7 @@ func (p *BluetoothHeadsetClientProxy) GetLastVoiceTagNumber(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientGetLastVoiceTagNumber, TransactionIBluetoothHeadsetClientGetLastVoiceTagNumber)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientGetLastVoiceTagNumber)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientGetLastVoiceTagNumber, _err)
 	}
@@ -1981,7 +1985,7 @@ func (p *BluetoothHeadsetClientProxy) GetAudioState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientGetAudioState, TransactionIBluetoothHeadsetClientGetAudioState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientGetAudioState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientGetAudioState, _err)
 	}
@@ -2067,7 +2071,7 @@ func (p *BluetoothHeadsetClientProxy) ConnectAudio(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientConnectAudio, TransactionIBluetoothHeadsetClientConnectAudio)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientConnectAudio)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientConnectAudio, _err)
 	}
@@ -2153,7 +2157,7 @@ func (p *BluetoothHeadsetClientProxy) DisconnectAudio(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientDisconnectAudio, TransactionIBluetoothHeadsetClientDisconnectAudio)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientDisconnectAudio)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientDisconnectAudio, _err)
 	}
@@ -2244,7 +2248,7 @@ func (p *BluetoothHeadsetClientProxy) SetAudioRouteAllowed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientSetAudioRouteAllowed, TransactionIBluetoothHeadsetClientSetAudioRouteAllowed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientSetAudioRouteAllowed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientSetAudioRouteAllowed, _err)
 	}
@@ -2325,7 +2329,7 @@ func (p *BluetoothHeadsetClientProxy) GetAudioRouteAllowed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientGetAudioRouteAllowed, TransactionIBluetoothHeadsetClientGetAudioRouteAllowed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientGetAudioRouteAllowed)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientGetAudioRouteAllowed, _err)
 	}
@@ -2421,7 +2425,7 @@ func (p *BluetoothHeadsetClientProxy) SendVendorAtCommand(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientSendVendorAtCommand, TransactionIBluetoothHeadsetClientSendVendorAtCommand)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientSendVendorAtCommand)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientSendVendorAtCommand, _err)
 	}
@@ -2507,7 +2511,7 @@ func (p *BluetoothHeadsetClientProxy) GetCurrentAgFeatures(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientGetCurrentAgFeatures, TransactionIBluetoothHeadsetClientGetCurrentAgFeatures)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientGetCurrentAgFeatures)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadsetClient, MethodIBluetoothHeadsetClientGetCurrentAgFeatures, _err)
 	}

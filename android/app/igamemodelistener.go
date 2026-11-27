@@ -82,7 +82,7 @@ func (p *GameModeListenerProxy) OnGameModeChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGameModeListener, MethodIGameModeListenerOnGameModeChanged, TransactionIGameModeListenerOnGameModeChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameModeListener, MethodIGameModeListenerOnGameModeChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGameModeListener, MethodIGameModeListenerOnGameModeChanged, _err)
 	}

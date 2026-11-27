@@ -65,9 +65,7 @@ func (s *HealthInfo) MarshalParcel(
 	p.WriteInt32(s.BatteryChargeCounterUah)
 	p.WriteString16(s.BatteryTechnology)
 	p.WriteInt32(s.BatteryCurrentAverageMicroamps)
-	if s.DiskStats == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.DiskStats)))
 		for _, _item := range s.DiskStats {
 			p.WriteInt32(1)
@@ -76,9 +74,7 @@ func (s *HealthInfo) MarshalParcel(
 			}
 		}
 	}
-	if s.StorageInfos == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.StorageInfos)))
 		for _, _item := range s.StorageInfos {
 			p.WriteInt32(1)

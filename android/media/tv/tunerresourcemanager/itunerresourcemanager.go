@@ -160,7 +160,9 @@ func (p *TunerResourceManagerProxy) RegisterClientProfile(
 	_compiledDescs := []string{
 		"Landroid/media/tv/tunerresourcemanager/ResourceClientProfile;",
 		"Landroid/media/tv/tunerresourcemanager/IResourcesReclaimListener;",
+		"[I",
 	}
+	_sent2 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := profile.MarshalParcel(ctx, _data); _err != nil {
@@ -172,6 +174,7 @@ func (p *TunerResourceManagerProxy) RegisterClientProfile(
 		_data.WriteInt32(int32(len((*clientId))))
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent2 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
@@ -183,12 +186,14 @@ func (p *TunerResourceManagerProxy) RegisterClientProfile(
 				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 					return _err
 				}
+			case 2:
+				_sent2 = true
+				_data.WriteInt32(int32(len((*clientId))))
 			}
 		}
-		_data.WriteInt32(int32(len((*clientId))))
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerResourceManager, MethodITunerResourceManagerRegisterClientProfile, TransactionITunerResourceManagerRegisterClientProfile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerRegisterClientProfile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerResourceManager, MethodITunerResourceManagerRegisterClientProfile, _err)
 	}
@@ -217,19 +222,21 @@ func (p *TunerResourceManagerProxy) RegisterClientProfile(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
 	}
-	_outCount0, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _err
-	}
-	if _outCount0 > 1000000 {
-		return fmt.Errorf("array count too large: %d", _outCount0)
-	}
-	if _outCount0 >= 0 {
-		(*clientId) = make([]int32, _outCount0)
-		for _i := int32(0); _i < _outCount0; _i++ {
-			(*clientId)[_i], _err = _reply.ReadInt32()
-			if _err != nil {
-				return _err
+	if _sent2 {
+		_outCount0, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _err
+		}
+		if _outCount0 > 1000000 {
+			return fmt.Errorf("array count too large: %d", _outCount0)
+		}
+		if _outCount0 >= 0 {
+			(*clientId) = make([]int32, _outCount0)
+			for _i := int32(0); _i < _outCount0; _i++ {
+				(*clientId)[_i], _err = _reply.ReadInt32()
+				if _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -264,7 +271,7 @@ func (p *TunerResourceManagerProxy) UnregisterClientProfile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerResourceManager, MethodITunerResourceManagerUnregisterClientProfile, TransactionITunerResourceManagerUnregisterClientProfile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerUnregisterClientProfile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerResourceManager, MethodITunerResourceManagerUnregisterClientProfile, _err)
 	}
@@ -329,7 +336,7 @@ func (p *TunerResourceManagerProxy) UpdateClientPriority(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerResourceManager, MethodITunerResourceManagerUpdateClientPriority, TransactionITunerResourceManagerUpdateClientPriority)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerUpdateClientPriority)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITunerResourceManager, MethodITunerResourceManagerUpdateClientPriority, _err)
 	}
@@ -389,7 +396,7 @@ func (p *TunerResourceManagerProxy) HasUnusedFrontend(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerResourceManager, MethodITunerResourceManagerHasUnusedFrontend, TransactionITunerResourceManagerHasUnusedFrontend)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerHasUnusedFrontend)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITunerResourceManager, MethodITunerResourceManagerHasUnusedFrontend, _err)
 	}
@@ -454,7 +461,7 @@ func (p *TunerResourceManagerProxy) IsLowestPriority(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerResourceManager, MethodITunerResourceManagerIsLowestPriority, TransactionITunerResourceManagerIsLowestPriority)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerIsLowestPriority)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITunerResourceManager, MethodITunerResourceManagerIsLowestPriority, _err)
 	}
@@ -503,7 +510,9 @@ func (p *TunerResourceManagerProxy) SetFrontendInfoList(
 		"[Landroid/media/tv/tunerresourcemanager/TunerFrontendInfo;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if infos == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(infos)))
 			for _, _item := range infos {
 				_data.WriteInt32(1)
@@ -517,7 +526,9 @@ func (p *TunerResourceManagerProxy) SetFrontendInfoList(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if infos == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(infos)))
 					for _, _item := range infos {
 						_data.WriteInt32(1)
@@ -530,7 +541,7 @@ func (p *TunerResourceManagerProxy) SetFrontendInfoList(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerResourceManager, MethodITunerResourceManagerSetFrontendInfoList, TransactionITunerResourceManagerSetFrontendInfoList)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerSetFrontendInfoList)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerResourceManager, MethodITunerResourceManagerSetFrontendInfoList, _err)
 	}
@@ -590,7 +601,7 @@ func (p *TunerResourceManagerProxy) UpdateCasInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerResourceManager, MethodITunerResourceManagerUpdateCasInfo, TransactionITunerResourceManagerUpdateCasInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerUpdateCasInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerResourceManager, MethodITunerResourceManagerUpdateCasInfo, _err)
 	}
@@ -634,7 +645,9 @@ func (p *TunerResourceManagerProxy) SetDemuxInfoList(
 		"[Landroid/media/tv/tunerresourcemanager/TunerDemuxInfo;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if infos == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(infos)))
 			for _, _item := range infos {
 				_data.WriteInt32(1)
@@ -648,7 +661,9 @@ func (p *TunerResourceManagerProxy) SetDemuxInfoList(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if infos == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(infos)))
 					for _, _item := range infos {
 						_data.WriteInt32(1)
@@ -661,7 +676,7 @@ func (p *TunerResourceManagerProxy) SetDemuxInfoList(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerResourceManager, MethodITunerResourceManagerSetDemuxInfoList, TransactionITunerResourceManagerSetDemuxInfoList)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerSetDemuxInfoList)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerResourceManager, MethodITunerResourceManagerSetDemuxInfoList, _err)
 	}
@@ -705,7 +720,9 @@ func (p *TunerResourceManagerProxy) SetLnbInfoList(
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if lnbIds == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(lnbIds)))
 			for _, _item := range lnbIds {
 				_data.WriteInt32(_item)
@@ -716,7 +733,9 @@ func (p *TunerResourceManagerProxy) SetLnbInfoList(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if lnbIds == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(lnbIds)))
 					for _, _item := range lnbIds {
 						_data.WriteInt32(_item)
@@ -726,7 +745,7 @@ func (p *TunerResourceManagerProxy) SetLnbInfoList(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerResourceManager, MethodITunerResourceManagerSetLnbInfoList, TransactionITunerResourceManagerSetLnbInfoList)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerSetLnbInfoList)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerResourceManager, MethodITunerResourceManagerSetLnbInfoList, _err)
 	}
@@ -772,7 +791,9 @@ func (p *TunerResourceManagerProxy) RequestFrontend(
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerRequestFrontend)
 	_compiledDescs := []string{
 		"Landroid/media/tv/tunerresourcemanager/TunerFrontendRequest;",
+		"[I",
 	}
+	_sent1 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
@@ -781,6 +802,7 @@ func (p *TunerResourceManagerProxy) RequestFrontend(
 		_data.WriteInt32(int32(len((*frontendHandle))))
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent1 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
@@ -788,12 +810,14 @@ func (p *TunerResourceManagerProxy) RequestFrontend(
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
+			case 1:
+				_sent1 = true
+				_data.WriteInt32(int32(len((*frontendHandle))))
 			}
 		}
-		_data.WriteInt32(int32(len((*frontendHandle))))
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerResourceManager, MethodITunerResourceManagerRequestFrontend, TransactionITunerResourceManagerRequestFrontend)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerRequestFrontend)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITunerResourceManager, MethodITunerResourceManagerRequestFrontend, _err)
 	}
@@ -822,19 +846,21 @@ func (p *TunerResourceManagerProxy) RequestFrontend(
 	if _err != nil {
 		return _result, _err
 	}
-	_outCount0, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _outCount0 > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _outCount0)
-	}
-	if _outCount0 >= 0 {
-		(*frontendHandle) = make([]int32, _outCount0)
-		for _i := int32(0); _i < _outCount0; _i++ {
-			(*frontendHandle)[_i], _err = _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
+	if _sent1 {
+		_outCount0, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _result, _err
+		}
+		if _outCount0 > 1000000 {
+			return _result, fmt.Errorf("array count too large: %d", _outCount0)
+		}
+		if _outCount0 >= 0 {
+			(*frontendHandle) = make([]int32, _outCount0)
+			for _i := int32(0); _i < _outCount0; _i++ {
+				(*frontendHandle)[_i], _err = _reply.ReadInt32()
+				if _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -874,7 +900,7 @@ func (p *TunerResourceManagerProxy) SetMaxNumberOfFrontends(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerResourceManager, MethodITunerResourceManagerSetMaxNumberOfFrontends, TransactionITunerResourceManagerSetMaxNumberOfFrontends)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerSetMaxNumberOfFrontends)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITunerResourceManager, MethodITunerResourceManagerSetMaxNumberOfFrontends, _err)
 	}
@@ -934,7 +960,7 @@ func (p *TunerResourceManagerProxy) GetMaxNumberOfFrontends(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerResourceManager, MethodITunerResourceManagerGetMaxNumberOfFrontends, TransactionITunerResourceManagerGetMaxNumberOfFrontends)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerGetMaxNumberOfFrontends)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITunerResourceManager, MethodITunerResourceManagerGetMaxNumberOfFrontends, _err)
 	}
@@ -999,7 +1025,7 @@ func (p *TunerResourceManagerProxy) ShareFrontend(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerResourceManager, MethodITunerResourceManagerShareFrontend, TransactionITunerResourceManagerShareFrontend)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerShareFrontend)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerResourceManager, MethodITunerResourceManagerShareFrontend, _err)
 	}
@@ -1064,7 +1090,7 @@ func (p *TunerResourceManagerProxy) TransferOwner(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerResourceManager, MethodITunerResourceManagerTransferOwner, TransactionITunerResourceManagerTransferOwner)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerTransferOwner)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITunerResourceManager, MethodITunerResourceManagerTransferOwner, _err)
 	}
@@ -1115,7 +1141,9 @@ func (p *TunerResourceManagerProxy) RequestDemux(
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerRequestDemux)
 	_compiledDescs := []string{
 		"Landroid/media/tv/tunerresourcemanager/TunerDemuxRequest;",
+		"[I",
 	}
+	_sent1 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
@@ -1124,6 +1152,7 @@ func (p *TunerResourceManagerProxy) RequestDemux(
 		_data.WriteInt32(int32(len((*demuxHandle))))
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent1 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
@@ -1131,12 +1160,14 @@ func (p *TunerResourceManagerProxy) RequestDemux(
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
+			case 1:
+				_sent1 = true
+				_data.WriteInt32(int32(len((*demuxHandle))))
 			}
 		}
-		_data.WriteInt32(int32(len((*demuxHandle))))
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerResourceManager, MethodITunerResourceManagerRequestDemux, TransactionITunerResourceManagerRequestDemux)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerRequestDemux)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITunerResourceManager, MethodITunerResourceManagerRequestDemux, _err)
 	}
@@ -1165,19 +1196,21 @@ func (p *TunerResourceManagerProxy) RequestDemux(
 	if _err != nil {
 		return _result, _err
 	}
-	_outCount0, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _outCount0 > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _outCount0)
-	}
-	if _outCount0 >= 0 {
-		(*demuxHandle) = make([]int32, _outCount0)
-		for _i := int32(0); _i < _outCount0; _i++ {
-			(*demuxHandle)[_i], _err = _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
+	if _sent1 {
+		_outCount0, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _result, _err
+		}
+		if _outCount0 > 1000000 {
+			return _result, fmt.Errorf("array count too large: %d", _outCount0)
+		}
+		if _outCount0 >= 0 {
+			(*demuxHandle) = make([]int32, _outCount0)
+			for _i := int32(0); _i < _outCount0; _i++ {
+				(*demuxHandle)[_i], _err = _reply.ReadInt32()
+				if _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -1203,7 +1236,9 @@ func (p *TunerResourceManagerProxy) RequestDescrambler(
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerRequestDescrambler)
 	_compiledDescs := []string{
 		"Landroid/media/tv/tunerresourcemanager/TunerDescramblerRequest;",
+		"[I",
 	}
+	_sent1 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
@@ -1212,6 +1247,7 @@ func (p *TunerResourceManagerProxy) RequestDescrambler(
 		_data.WriteInt32(int32(len((*descramblerHandle))))
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent1 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
@@ -1219,12 +1255,14 @@ func (p *TunerResourceManagerProxy) RequestDescrambler(
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
+			case 1:
+				_sent1 = true
+				_data.WriteInt32(int32(len((*descramblerHandle))))
 			}
 		}
-		_data.WriteInt32(int32(len((*descramblerHandle))))
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerResourceManager, MethodITunerResourceManagerRequestDescrambler, TransactionITunerResourceManagerRequestDescrambler)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerRequestDescrambler)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITunerResourceManager, MethodITunerResourceManagerRequestDescrambler, _err)
 	}
@@ -1253,19 +1291,21 @@ func (p *TunerResourceManagerProxy) RequestDescrambler(
 	if _err != nil {
 		return _result, _err
 	}
-	_outCount0, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _outCount0 > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _outCount0)
-	}
-	if _outCount0 >= 0 {
-		(*descramblerHandle) = make([]int32, _outCount0)
-		for _i := int32(0); _i < _outCount0; _i++ {
-			(*descramblerHandle)[_i], _err = _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
+	if _sent1 {
+		_outCount0, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _result, _err
+		}
+		if _outCount0 > 1000000 {
+			return _result, fmt.Errorf("array count too large: %d", _outCount0)
+		}
+		if _outCount0 >= 0 {
+			(*descramblerHandle) = make([]int32, _outCount0)
+			for _i := int32(0); _i < _outCount0; _i++ {
+				(*descramblerHandle)[_i], _err = _reply.ReadInt32()
+				if _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -1291,7 +1331,9 @@ func (p *TunerResourceManagerProxy) RequestCasSession(
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerRequestCasSession)
 	_compiledDescs := []string{
 		"Landroid/media/tv/tunerresourcemanager/CasSessionRequest;",
+		"[I",
 	}
+	_sent1 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
@@ -1300,6 +1342,7 @@ func (p *TunerResourceManagerProxy) RequestCasSession(
 		_data.WriteInt32(int32(len((*casSessionHandle))))
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent1 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
@@ -1307,12 +1350,14 @@ func (p *TunerResourceManagerProxy) RequestCasSession(
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
+			case 1:
+				_sent1 = true
+				_data.WriteInt32(int32(len((*casSessionHandle))))
 			}
 		}
-		_data.WriteInt32(int32(len((*casSessionHandle))))
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerResourceManager, MethodITunerResourceManagerRequestCasSession, TransactionITunerResourceManagerRequestCasSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerRequestCasSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITunerResourceManager, MethodITunerResourceManagerRequestCasSession, _err)
 	}
@@ -1341,19 +1386,21 @@ func (p *TunerResourceManagerProxy) RequestCasSession(
 	if _err != nil {
 		return _result, _err
 	}
-	_outCount0, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _outCount0 > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _outCount0)
-	}
-	if _outCount0 >= 0 {
-		(*casSessionHandle) = make([]int32, _outCount0)
-		for _i := int32(0); _i < _outCount0; _i++ {
-			(*casSessionHandle)[_i], _err = _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
+	if _sent1 {
+		_outCount0, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _result, _err
+		}
+		if _outCount0 > 1000000 {
+			return _result, fmt.Errorf("array count too large: %d", _outCount0)
+		}
+		if _outCount0 >= 0 {
+			(*casSessionHandle) = make([]int32, _outCount0)
+			for _i := int32(0); _i < _outCount0; _i++ {
+				(*casSessionHandle)[_i], _err = _reply.ReadInt32()
+				if _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -1379,7 +1426,9 @@ func (p *TunerResourceManagerProxy) RequestCiCam(
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerRequestCiCam)
 	_compiledDescs := []string{
 		"Landroid/media/tv/tunerresourcemanager/TunerCiCamRequest;",
+		"[I",
 	}
+	_sent1 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
@@ -1388,6 +1437,7 @@ func (p *TunerResourceManagerProxy) RequestCiCam(
 		_data.WriteInt32(int32(len((*ciCamHandle))))
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent1 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
@@ -1395,12 +1445,14 @@ func (p *TunerResourceManagerProxy) RequestCiCam(
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
+			case 1:
+				_sent1 = true
+				_data.WriteInt32(int32(len((*ciCamHandle))))
 			}
 		}
-		_data.WriteInt32(int32(len((*ciCamHandle))))
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerResourceManager, MethodITunerResourceManagerRequestCiCam, TransactionITunerResourceManagerRequestCiCam)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerRequestCiCam)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITunerResourceManager, MethodITunerResourceManagerRequestCiCam, _err)
 	}
@@ -1429,19 +1481,21 @@ func (p *TunerResourceManagerProxy) RequestCiCam(
 	if _err != nil {
 		return _result, _err
 	}
-	_outCount0, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _outCount0 > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _outCount0)
-	}
-	if _outCount0 >= 0 {
-		(*ciCamHandle) = make([]int32, _outCount0)
-		for _i := int32(0); _i < _outCount0; _i++ {
-			(*ciCamHandle)[_i], _err = _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
+	if _sent1 {
+		_outCount0, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _result, _err
+		}
+		if _outCount0 > 1000000 {
+			return _result, fmt.Errorf("array count too large: %d", _outCount0)
+		}
+		if _outCount0 >= 0 {
+			(*ciCamHandle) = make([]int32, _outCount0)
+			for _i := int32(0); _i < _outCount0; _i++ {
+				(*ciCamHandle)[_i], _err = _reply.ReadInt32()
+				if _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -1467,7 +1521,9 @@ func (p *TunerResourceManagerProxy) RequestLnb(
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerRequestLnb)
 	_compiledDescs := []string{
 		"Landroid/media/tv/tunerresourcemanager/TunerLnbRequest;",
+		"[I",
 	}
+	_sent1 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
@@ -1476,6 +1532,7 @@ func (p *TunerResourceManagerProxy) RequestLnb(
 		_data.WriteInt32(int32(len((*lnbHandle))))
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent1 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
@@ -1483,12 +1540,14 @@ func (p *TunerResourceManagerProxy) RequestLnb(
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
+			case 1:
+				_sent1 = true
+				_data.WriteInt32(int32(len((*lnbHandle))))
 			}
 		}
-		_data.WriteInt32(int32(len((*lnbHandle))))
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerResourceManager, MethodITunerResourceManagerRequestLnb, TransactionITunerResourceManagerRequestLnb)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerRequestLnb)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITunerResourceManager, MethodITunerResourceManagerRequestLnb, _err)
 	}
@@ -1517,19 +1576,21 @@ func (p *TunerResourceManagerProxy) RequestLnb(
 	if _err != nil {
 		return _result, _err
 	}
-	_outCount0, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _outCount0 > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _outCount0)
-	}
-	if _outCount0 >= 0 {
-		(*lnbHandle) = make([]int32, _outCount0)
-		for _i := int32(0); _i < _outCount0; _i++ {
-			(*lnbHandle)[_i], _err = _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
+	if _sent1 {
+		_outCount0, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _result, _err
+		}
+		if _outCount0 > 1000000 {
+			return _result, fmt.Errorf("array count too large: %d", _outCount0)
+		}
+		if _outCount0 >= 0 {
+			(*lnbHandle) = make([]int32, _outCount0)
+			for _i := int32(0); _i < _outCount0; _i++ {
+				(*lnbHandle)[_i], _err = _reply.ReadInt32()
+				if _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -1569,7 +1630,7 @@ func (p *TunerResourceManagerProxy) ReleaseFrontend(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerResourceManager, MethodITunerResourceManagerReleaseFrontend, TransactionITunerResourceManagerReleaseFrontend)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerReleaseFrontend)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerResourceManager, MethodITunerResourceManagerReleaseFrontend, _err)
 	}
@@ -1629,7 +1690,7 @@ func (p *TunerResourceManagerProxy) ReleaseDemux(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerResourceManager, MethodITunerResourceManagerReleaseDemux, TransactionITunerResourceManagerReleaseDemux)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerReleaseDemux)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerResourceManager, MethodITunerResourceManagerReleaseDemux, _err)
 	}
@@ -1689,7 +1750,7 @@ func (p *TunerResourceManagerProxy) ReleaseDescrambler(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerResourceManager, MethodITunerResourceManagerReleaseDescrambler, TransactionITunerResourceManagerReleaseDescrambler)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerReleaseDescrambler)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerResourceManager, MethodITunerResourceManagerReleaseDescrambler, _err)
 	}
@@ -1749,7 +1810,7 @@ func (p *TunerResourceManagerProxy) ReleaseCasSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerResourceManager, MethodITunerResourceManagerReleaseCasSession, TransactionITunerResourceManagerReleaseCasSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerReleaseCasSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerResourceManager, MethodITunerResourceManagerReleaseCasSession, _err)
 	}
@@ -1809,7 +1870,7 @@ func (p *TunerResourceManagerProxy) ReleaseCiCam(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerResourceManager, MethodITunerResourceManagerReleaseCiCam, TransactionITunerResourceManagerReleaseCiCam)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerReleaseCiCam)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerResourceManager, MethodITunerResourceManagerReleaseCiCam, _err)
 	}
@@ -1869,7 +1930,7 @@ func (p *TunerResourceManagerProxy) ReleaseLnb(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerResourceManager, MethodITunerResourceManagerReleaseLnb, TransactionITunerResourceManagerReleaseLnb)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerReleaseLnb)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerResourceManager, MethodITunerResourceManagerReleaseLnb, _err)
 	}
@@ -1941,7 +2002,7 @@ func (p *TunerResourceManagerProxy) IsHigherPriority(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerResourceManager, MethodITunerResourceManagerIsHigherPriority, TransactionITunerResourceManagerIsHigherPriority)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerIsHigherPriority)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITunerResourceManager, MethodITunerResourceManagerIsHigherPriority, _err)
 	}
@@ -2001,7 +2062,7 @@ func (p *TunerResourceManagerProxy) StoreResourceMap(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerResourceManager, MethodITunerResourceManagerStoreResourceMap, TransactionITunerResourceManagerStoreResourceMap)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerStoreResourceMap)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerResourceManager, MethodITunerResourceManagerStoreResourceMap, _err)
 	}
@@ -2056,7 +2117,7 @@ func (p *TunerResourceManagerProxy) ClearResourceMap(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerResourceManager, MethodITunerResourceManagerClearResourceMap, TransactionITunerResourceManagerClearResourceMap)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerClearResourceMap)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerResourceManager, MethodITunerResourceManagerClearResourceMap, _err)
 	}
@@ -2111,7 +2172,7 @@ func (p *TunerResourceManagerProxy) RestoreResourceMap(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerResourceManager, MethodITunerResourceManagerRestoreResourceMap, TransactionITunerResourceManagerRestoreResourceMap)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerRestoreResourceMap)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerResourceManager, MethodITunerResourceManagerRestoreResourceMap, _err)
 	}
@@ -2171,7 +2232,7 @@ func (p *TunerResourceManagerProxy) AcquireLock(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerResourceManager, MethodITunerResourceManagerAcquireLock, TransactionITunerResourceManagerAcquireLock)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerAcquireLock)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITunerResourceManager, MethodITunerResourceManagerAcquireLock, _err)
 	}
@@ -2231,7 +2292,7 @@ func (p *TunerResourceManagerProxy) ReleaseLock(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerResourceManager, MethodITunerResourceManagerReleaseLock, TransactionITunerResourceManagerReleaseLock)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerReleaseLock)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITunerResourceManager, MethodITunerResourceManagerReleaseLock, _err)
 	}
@@ -2296,7 +2357,7 @@ func (p *TunerResourceManagerProxy) GetClientPriority(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerResourceManager, MethodITunerResourceManagerGetClientPriority, TransactionITunerResourceManagerGetClientPriority)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerGetClientPriority)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITunerResourceManager, MethodITunerResourceManagerGetClientPriority, _err)
 	}
@@ -2361,7 +2422,7 @@ func (p *TunerResourceManagerProxy) GetConfigPriority(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerResourceManager, MethodITunerResourceManagerGetConfigPriority, TransactionITunerResourceManagerGetConfigPriority)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerGetConfigPriority)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITunerResourceManager, MethodITunerResourceManagerGetConfigPriority, _err)
 	}

@@ -93,7 +93,7 @@ func (p *BackAnimationProxy) SetBackToLauncherCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackAnimation, MethodIBackAnimationSetBackToLauncherCallback, TransactionIBackAnimationSetBackToLauncherCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackAnimation, MethodIBackAnimationSetBackToLauncherCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackAnimation, MethodIBackAnimationSetBackToLauncherCallback, _err)
 	}
@@ -137,7 +137,7 @@ func (p *BackAnimationProxy) ClearBackToLauncherCallback(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBackAnimation)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackAnimation, MethodIBackAnimationClearBackToLauncherCallback, TransactionIBackAnimationClearBackToLauncherCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackAnimation, MethodIBackAnimationClearBackToLauncherCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackAnimation, MethodIBackAnimationClearBackToLauncherCallback, _err)
 	}
@@ -198,7 +198,7 @@ func (p *BackAnimationProxy) CustomizeStatusBarAppearance(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackAnimation, MethodIBackAnimationCustomizeStatusBarAppearance, TransactionIBackAnimationCustomizeStatusBarAppearance)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackAnimation, MethodIBackAnimationCustomizeStatusBarAppearance)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackAnimation, MethodIBackAnimationCustomizeStatusBarAppearance, _err)
 	}

@@ -80,7 +80,7 @@ func (p *MediaProjectionWatcherCallbackProxy) OnStart(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjectionWatcherCallback, MethodIMediaProjectionWatcherCallbackOnStart, TransactionIMediaProjectionWatcherCallbackOnStart)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjectionWatcherCallback, MethodIMediaProjectionWatcherCallbackOnStart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjectionWatcherCallback, MethodIMediaProjectionWatcherCallbackOnStart, _err)
 	}
@@ -130,7 +130,7 @@ func (p *MediaProjectionWatcherCallbackProxy) OnStop(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjectionWatcherCallback, MethodIMediaProjectionWatcherCallbackOnStop, TransactionIMediaProjectionWatcherCallbackOnStop)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjectionWatcherCallback, MethodIMediaProjectionWatcherCallbackOnStop)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjectionWatcherCallback, MethodIMediaProjectionWatcherCallbackOnStop, _err)
 	}
@@ -203,7 +203,7 @@ func (p *MediaProjectionWatcherCallbackProxy) OnRecordingSessionSet(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaProjectionWatcherCallback, MethodIMediaProjectionWatcherCallbackOnRecordingSessionSet, TransactionIMediaProjectionWatcherCallbackOnRecordingSessionSet)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjectionWatcherCallback, MethodIMediaProjectionWatcherCallbackOnRecordingSessionSet)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjectionWatcherCallback, MethodIMediaProjectionWatcherCallbackOnRecordingSessionSet, _err)
 	}

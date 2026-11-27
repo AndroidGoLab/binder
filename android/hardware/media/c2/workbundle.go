@@ -19,9 +19,7 @@ func (s *WorkBundle) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.Works == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Works)))
 		for _, _item := range s.Works {
 			p.WriteInt32(1)
@@ -30,9 +28,7 @@ func (s *WorkBundle) MarshalParcel(
 			}
 		}
 	}
-	if s.BaseBlocks == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.BaseBlocks)))
 		for _, _item := range s.BaseBlocks {
 			p.WriteInt32(1)

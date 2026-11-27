@@ -98,7 +98,7 @@ func (p *ExplicitHealthCheckServiceProxy) SetCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIExplicitHealthCheckService, MethodIExplicitHealthCheckServiceSetCallback, TransactionIExplicitHealthCheckServiceSetCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIExplicitHealthCheckService, MethodIExplicitHealthCheckServiceSetCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIExplicitHealthCheckService, MethodIExplicitHealthCheckServiceSetCallback, _err)
 	}
@@ -142,7 +142,7 @@ func (p *ExplicitHealthCheckServiceProxy) Request(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIExplicitHealthCheckService, MethodIExplicitHealthCheckServiceRequest, TransactionIExplicitHealthCheckServiceRequest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIExplicitHealthCheckService, MethodIExplicitHealthCheckServiceRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIExplicitHealthCheckService, MethodIExplicitHealthCheckServiceRequest, _err)
 	}
@@ -186,7 +186,7 @@ func (p *ExplicitHealthCheckServiceProxy) Cancel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIExplicitHealthCheckService, MethodIExplicitHealthCheckServiceCancel, TransactionIExplicitHealthCheckServiceCancel)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIExplicitHealthCheckService, MethodIExplicitHealthCheckServiceCancel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIExplicitHealthCheckService, MethodIExplicitHealthCheckServiceCancel, _err)
 	}
@@ -240,7 +240,7 @@ func (p *ExplicitHealthCheckServiceProxy) GetSupportedPackages(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIExplicitHealthCheckService, MethodIExplicitHealthCheckServiceGetSupportedPackages, TransactionIExplicitHealthCheckServiceGetSupportedPackages)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIExplicitHealthCheckService, MethodIExplicitHealthCheckServiceGetSupportedPackages)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIExplicitHealthCheckService, MethodIExplicitHealthCheckServiceGetSupportedPackages, _err)
 	}
@@ -294,7 +294,7 @@ func (p *ExplicitHealthCheckServiceProxy) GetRequestedPackages(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIExplicitHealthCheckService, MethodIExplicitHealthCheckServiceGetRequestedPackages, TransactionIExplicitHealthCheckServiceGetRequestedPackages)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIExplicitHealthCheckService, MethodIExplicitHealthCheckServiceGetRequestedPackages)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIExplicitHealthCheckService, MethodIExplicitHealthCheckServiceGetRequestedPackages, _err)
 	}

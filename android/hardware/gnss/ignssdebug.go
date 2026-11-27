@@ -51,7 +51,7 @@ func (p *GnssDebugProxy) GetDebugData(
 	}()
 	_data.WriteInterfaceToken(DescriptorIGnssDebug)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssDebug, MethodIGnssDebugGetDebugData, TransactionIGnssDebugGetDebugData)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssDebug, MethodIGnssDebugGetDebugData, TransactionIGnssDebugGetDebugData)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssDebug, MethodIGnssDebugGetDebugData, _err)
 	}

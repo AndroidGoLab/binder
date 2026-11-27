@@ -81,7 +81,7 @@ func (p *AccountManagerResponseProxy) OnResult(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManagerResponse, MethodIAccountManagerResponseOnResult, TransactionIAccountManagerResponseOnResult)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManagerResponse, MethodIAccountManagerResponseOnResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManagerResponse, MethodIAccountManagerResponseOnResult, _err)
 	}
@@ -130,7 +130,7 @@ func (p *AccountManagerResponseProxy) OnError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccountManagerResponse, MethodIAccountManagerResponseOnError, TransactionIAccountManagerResponseOnError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManagerResponse, MethodIAccountManagerResponseOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManagerResponse, MethodIAccountManagerResponseOnError, _err)
 	}

@@ -101,7 +101,7 @@ func (p *RadioDataIndicationProxy) DataCallListChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioDataIndication, MethodIRadioDataIndicationDataCallListChanged, TransactionIRadioDataIndicationDataCallListChanged)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioDataIndication, MethodIRadioDataIndicationDataCallListChanged, TransactionIRadioDataIndicationDataCallListChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioDataIndication, MethodIRadioDataIndicationDataCallListChanged, _err)
 	}
@@ -156,7 +156,7 @@ func (p *RadioDataIndicationProxy) KeepaliveStatus(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioDataIndication, MethodIRadioDataIndicationKeepaliveStatus, TransactionIRadioDataIndicationKeepaliveStatus)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioDataIndication, MethodIRadioDataIndicationKeepaliveStatus, TransactionIRadioDataIndicationKeepaliveStatus)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioDataIndication, MethodIRadioDataIndicationKeepaliveStatus, _err)
 	}
@@ -211,7 +211,7 @@ func (p *RadioDataIndicationProxy) PcoData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioDataIndication, MethodIRadioDataIndicationPcoData, TransactionIRadioDataIndicationPcoData)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioDataIndication, MethodIRadioDataIndicationPcoData, TransactionIRadioDataIndicationPcoData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioDataIndication, MethodIRadioDataIndicationPcoData, _err)
 	}
@@ -266,7 +266,7 @@ func (p *RadioDataIndicationProxy) UnthrottleApn(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioDataIndication, MethodIRadioDataIndicationUnthrottleApn, TransactionIRadioDataIndicationUnthrottleApn)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioDataIndication, MethodIRadioDataIndicationUnthrottleApn, TransactionIRadioDataIndicationUnthrottleApn)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioDataIndication, MethodIRadioDataIndicationUnthrottleApn, _err)
 	}
@@ -321,7 +321,7 @@ func (p *RadioDataIndicationProxy) SlicingConfigChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRadioDataIndication, MethodIRadioDataIndicationSlicingConfigChanged, TransactionIRadioDataIndicationSlicingConfigChanged)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioDataIndication, MethodIRadioDataIndicationSlicingConfigChanged, TransactionIRadioDataIndicationSlicingConfigChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioDataIndication, MethodIRadioDataIndicationSlicingConfigChanged, _err)
 	}

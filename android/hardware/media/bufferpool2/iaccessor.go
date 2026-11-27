@@ -75,7 +75,7 @@ func (p *AccessorProxy) Connect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAccessor, MethodIAccessorConnect, TransactionIAccessorConnect)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIAccessor, MethodIAccessorConnect, TransactionIAccessorConnect)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessor, MethodIAccessorConnect, _err)
 	}

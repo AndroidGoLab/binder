@@ -72,7 +72,9 @@ func (p *WwanSelectorCallbackProxy) OnRequestEmergencyNetworkScan(
 		"Lcom/android/internal/telephony/IWwanSelectorResultCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if preferredNetworks == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(preferredNetworks)))
 			for _, _item := range preferredNetworks {
 				_data.WriteInt32(_item)
@@ -88,7 +90,9 @@ func (p *WwanSelectorCallbackProxy) OnRequestEmergencyNetworkScan(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if preferredNetworks == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(preferredNetworks)))
 					for _, _item := range preferredNetworks {
 						_data.WriteInt32(_item)
@@ -106,7 +110,7 @@ func (p *WwanSelectorCallbackProxy) OnRequestEmergencyNetworkScan(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWwanSelectorCallback, MethodIWwanSelectorCallbackOnRequestEmergencyNetworkScan, TransactionIWwanSelectorCallbackOnRequestEmergencyNetworkScan)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWwanSelectorCallback, MethodIWwanSelectorCallbackOnRequestEmergencyNetworkScan)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWwanSelectorCallback, MethodIWwanSelectorCallbackOnRequestEmergencyNetworkScan, _err)
 	}
@@ -155,7 +159,7 @@ func (p *WwanSelectorCallbackProxy) OnDomainSelected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWwanSelectorCallback, MethodIWwanSelectorCallbackOnDomainSelected, TransactionIWwanSelectorCallbackOnDomainSelected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWwanSelectorCallback, MethodIWwanSelectorCallbackOnDomainSelected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWwanSelectorCallback, MethodIWwanSelectorCallbackOnDomainSelected, _err)
 	}
@@ -183,7 +187,7 @@ func (p *WwanSelectorCallbackProxy) OnCancel(
 	}()
 	_data.WriteInterfaceToken(DescriptorIWwanSelectorCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWwanSelectorCallback, MethodIWwanSelectorCallbackOnCancel, TransactionIWwanSelectorCallbackOnCancel)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWwanSelectorCallback, MethodIWwanSelectorCallbackOnCancel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWwanSelectorCallback, MethodIWwanSelectorCallbackOnCancel, _err)
 	}

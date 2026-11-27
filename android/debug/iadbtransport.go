@@ -72,7 +72,7 @@ func (p *AdbTransportProxy) OnAdbEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAdbTransport, MethodIAdbTransportOnAdbEnabled, TransactionIAdbTransportOnAdbEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdbTransport, MethodIAdbTransportOnAdbEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdbTransport, MethodIAdbTransportOnAdbEnabled, _err)
 	}

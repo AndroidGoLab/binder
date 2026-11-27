@@ -66,7 +66,7 @@ func (p *SocketKeepaliveCallbackProxy) OnStarted(
 	}()
 	_data.WriteInterfaceToken(DescriptorISocketKeepaliveCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnStarted, TransactionISocketKeepaliveCallbackOnStarted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnStarted, _err)
 	}
@@ -94,7 +94,7 @@ func (p *SocketKeepaliveCallbackProxy) OnStopped(
 	}()
 	_data.WriteInterfaceToken(DescriptorISocketKeepaliveCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnStopped, TransactionISocketKeepaliveCallbackOnStopped)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnStopped)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnStopped, _err)
 	}
@@ -138,7 +138,7 @@ func (p *SocketKeepaliveCallbackProxy) OnError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnError, TransactionISocketKeepaliveCallbackOnError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnError, _err)
 	}
@@ -166,7 +166,7 @@ func (p *SocketKeepaliveCallbackProxy) OnDataReceived(
 	}()
 	_data.WriteInterfaceToken(DescriptorISocketKeepaliveCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnDataReceived, TransactionISocketKeepaliveCallbackOnDataReceived)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnDataReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnDataReceived, _err)
 	}
@@ -194,7 +194,7 @@ func (p *SocketKeepaliveCallbackProxy) OnPaused(
 	}()
 	_data.WriteInterfaceToken(DescriptorISocketKeepaliveCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnPaused, TransactionISocketKeepaliveCallbackOnPaused)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnPaused)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnPaused, _err)
 	}
@@ -222,7 +222,7 @@ func (p *SocketKeepaliveCallbackProxy) OnResumed(
 	}()
 	_data.WriteInterfaceToken(DescriptorISocketKeepaliveCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnResumed, TransactionISocketKeepaliveCallbackOnResumed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnResumed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnResumed, _err)
 	}

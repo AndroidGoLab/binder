@@ -31,14 +31,30 @@ func (s *P2pDeviceFoundEventParams) MarshalParcel(
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteFixedByteArray(s.SrcAddress, 6)
 	p.WriteFixedByteArray(s.P2pDeviceAddress, 6)
-	p.WriteByteArray(s.PrimaryDeviceType)
+	if s.PrimaryDeviceType == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.PrimaryDeviceType)
+	}
 	p.WriteString16(s.DeviceName)
 	p.WriteInt32(s.ConfigMethods)
 	p.WritePaddedByte(s.DeviceCapabilities)
 	p.WriteInt32(s.GroupCapabilities)
-	p.WriteByteArray(s.WfdDeviceInfo)
-	p.WriteByteArray(s.WfdR2DeviceInfo)
-	p.WriteByteArray(s.VendorElemBytes)
+	if s.WfdDeviceInfo == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.WfdDeviceInfo)
+	}
+	if s.WfdR2DeviceInfo == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.WfdR2DeviceInfo)
+	}
+	if s.VendorElemBytes == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.VendorElemBytes)
+	}
 	if s.VendorData == nil {
 		p.WriteInt32(-1)
 	} else {

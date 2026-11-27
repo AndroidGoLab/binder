@@ -93,7 +93,7 @@ func (p *MusicRecognitionServiceCallbackProxy) OnRecognitionSucceeded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMusicRecognitionServiceCallback, MethodIMusicRecognitionServiceCallbackOnRecognitionSucceeded, TransactionIMusicRecognitionServiceCallbackOnRecognitionSucceeded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMusicRecognitionServiceCallback, MethodIMusicRecognitionServiceCallbackOnRecognitionSucceeded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMusicRecognitionServiceCallback, MethodIMusicRecognitionServiceCallbackOnRecognitionSucceeded, _err)
 	}
@@ -137,7 +137,7 @@ func (p *MusicRecognitionServiceCallbackProxy) OnRecognitionFailed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMusicRecognitionServiceCallback, MethodIMusicRecognitionServiceCallbackOnRecognitionFailed, TransactionIMusicRecognitionServiceCallbackOnRecognitionFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMusicRecognitionServiceCallback, MethodIMusicRecognitionServiceCallbackOnRecognitionFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMusicRecognitionServiceCallback, MethodIMusicRecognitionServiceCallbackOnRecognitionFailed, _err)
 	}

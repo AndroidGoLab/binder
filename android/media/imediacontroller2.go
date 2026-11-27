@@ -95,7 +95,7 @@ func (p *MediaController2Proxy) NotifyConnected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaController2, MethodIMediaController2NotifyConnected, TransactionIMediaController2NotifyConnected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaController2, MethodIMediaController2NotifyConnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaController2, MethodIMediaController2NotifyConnected, _err)
 	}
@@ -139,7 +139,7 @@ func (p *MediaController2Proxy) NotifyDisconnected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaController2, MethodIMediaController2NotifyDisconnected, TransactionIMediaController2NotifyDisconnected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaController2, MethodIMediaController2NotifyDisconnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaController2, MethodIMediaController2NotifyDisconnected, _err)
 	}
@@ -188,7 +188,7 @@ func (p *MediaController2Proxy) NotifyPlaybackActiveChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaController2, MethodIMediaController2NotifyPlaybackActiveChanged, TransactionIMediaController2NotifyPlaybackActiveChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaController2, MethodIMediaController2NotifyPlaybackActiveChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaController2, MethodIMediaController2NotifyPlaybackActiveChanged, _err)
 	}
@@ -266,7 +266,7 @@ func (p *MediaController2Proxy) SendSessionCommand(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaController2, MethodIMediaController2SendSessionCommand, TransactionIMediaController2SendSessionCommand)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaController2, MethodIMediaController2SendSessionCommand)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaController2, MethodIMediaController2SendSessionCommand, _err)
 	}
@@ -310,7 +310,7 @@ func (p *MediaController2Proxy) CancelSessionCommand(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMediaController2, MethodIMediaController2CancelSessionCommand, TransactionIMediaController2CancelSessionCommand)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaController2, MethodIMediaController2CancelSessionCommand)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaController2, MethodIMediaController2CancelSessionCommand, _err)
 	}

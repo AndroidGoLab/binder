@@ -22,9 +22,7 @@ func (s *AudioHalAttributesGroup) MarshalParcel(
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(int32(s.StreamType))
 	p.WriteString16(s.VolumeGroupName)
-	if s.Attributes == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Attributes)))
 		for _, _item := range s.Attributes {
 			p.WriteInt32(1)

@@ -67,7 +67,7 @@ func (p *SpatializerOutputCallbackProxy) DispatchSpatializerOutputChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISpatializerOutputCallback, MethodISpatializerOutputCallbackDispatchSpatializerOutputChanged, TransactionISpatializerOutputCallbackDispatchSpatializerOutputChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializerOutputCallback, MethodISpatializerOutputCallbackDispatchSpatializerOutputChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializerOutputCallback, MethodISpatializerOutputCallbackDispatchSpatializerOutputChanged, _err)
 	}

@@ -75,7 +75,7 @@ func (p *DesktopTaskListenerProxy) OnTasksVisibilityChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDesktopTaskListener, MethodIDesktopTaskListenerOnTasksVisibilityChanged, TransactionIDesktopTaskListenerOnTasksVisibilityChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDesktopTaskListener, MethodIDesktopTaskListenerOnTasksVisibilityChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDesktopTaskListener, MethodIDesktopTaskListenerOnTasksVisibilityChanged, _err)
 	}
@@ -124,7 +124,7 @@ func (p *DesktopTaskListenerProxy) OnStashedChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDesktopTaskListener, MethodIDesktopTaskListenerOnStashedChanged, TransactionIDesktopTaskListenerOnStashedChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDesktopTaskListener, MethodIDesktopTaskListenerOnStashedChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDesktopTaskListener, MethodIDesktopTaskListenerOnStashedChanged, _err)
 	}

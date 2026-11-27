@@ -65,7 +65,9 @@ func (p *ShortcutChangeCallbackProxy) OnShortcutsAddedOrUpdated(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
-		{
+		if shortcuts == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(shortcuts)))
 			for _, _item := range shortcuts {
 				_data.WriteInt32(1)
@@ -85,7 +87,9 @@ func (p *ShortcutChangeCallbackProxy) OnShortcutsAddedOrUpdated(
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
-				{
+				if shortcuts == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(shortcuts)))
 					for _, _item := range shortcuts {
 						_data.WriteInt32(1)
@@ -103,7 +107,7 @@ func (p *ShortcutChangeCallbackProxy) OnShortcutsAddedOrUpdated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutChangeCallback, MethodIShortcutChangeCallbackOnShortcutsAddedOrUpdated, TransactionIShortcutChangeCallbackOnShortcutsAddedOrUpdated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutChangeCallback, MethodIShortcutChangeCallbackOnShortcutsAddedOrUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutChangeCallback, MethodIShortcutChangeCallbackOnShortcutsAddedOrUpdated, _err)
 	}
@@ -141,7 +145,9 @@ func (p *ShortcutChangeCallbackProxy) OnShortcutsRemoved(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
-		{
+		if shortcuts == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(shortcuts)))
 			for _, _item := range shortcuts {
 				_data.WriteInt32(1)
@@ -161,7 +167,9 @@ func (p *ShortcutChangeCallbackProxy) OnShortcutsRemoved(
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
-				{
+				if shortcuts == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(shortcuts)))
 					for _, _item := range shortcuts {
 						_data.WriteInt32(1)
@@ -179,7 +187,7 @@ func (p *ShortcutChangeCallbackProxy) OnShortcutsRemoved(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIShortcutChangeCallback, MethodIShortcutChangeCallbackOnShortcutsRemoved, TransactionIShortcutChangeCallbackOnShortcutsRemoved)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutChangeCallback, MethodIShortcutChangeCallbackOnShortcutsRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutChangeCallback, MethodIShortcutChangeCallbackOnShortcutsRemoved, _err)
 	}

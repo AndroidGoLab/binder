@@ -76,7 +76,7 @@ func (p *EffectClientProxy) ControlStatusChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEffectClient, MethodIEffectClientControlStatusChanged, TransactionIEffectClientControlStatusChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEffectClient, MethodIEffectClientControlStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEffectClient, MethodIEffectClientControlStatusChanged, _err)
 	}
@@ -120,7 +120,7 @@ func (p *EffectClientProxy) EnableStatusChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEffectClient, MethodIEffectClientEnableStatusChanged, TransactionIEffectClientEnableStatusChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEffectClient, MethodIEffectClientEnableStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEffectClient, MethodIEffectClientEnableStatusChanged, _err)
 	}
@@ -158,16 +158,8 @@ func (p *EffectClientProxy) CommandExecuted(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cmdCode)
-		if cmdData == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(cmdData)
-		}
-		if replyData == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(replyData)
-		}
+		_data.WriteByteArray(cmdData)
+		_data.WriteByteArray(replyData)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -175,22 +167,14 @@ func (p *EffectClientProxy) CommandExecuted(
 			case 0:
 				_data.WriteInt32(cmdCode)
 			case 1:
-				if cmdData == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(cmdData)
-				}
+				_data.WriteByteArray(cmdData)
 			case 2:
-				if replyData == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(replyData)
-				}
+				_data.WriteByteArray(replyData)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEffectClient, MethodIEffectClientCommandExecuted, TransactionIEffectClientCommandExecuted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEffectClient, MethodIEffectClientCommandExecuted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEffectClient, MethodIEffectClientCommandExecuted, _err)
 	}
@@ -234,7 +218,7 @@ func (p *EffectClientProxy) FramesProcessed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIEffectClient, MethodIEffectClientFramesProcessed, TransactionIEffectClientFramesProcessed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEffectClient, MethodIEffectClientFramesProcessed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEffectClient, MethodIEffectClientFramesProcessed, _err)
 	}

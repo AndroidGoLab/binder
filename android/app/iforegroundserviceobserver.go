@@ -90,7 +90,7 @@ func (p *ForegroundServiceObserverProxy) OnForegroundStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIForegroundServiceObserver, MethodIForegroundServiceObserverOnForegroundStateChanged, TransactionIForegroundServiceObserverOnForegroundStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIForegroundServiceObserver, MethodIForegroundServiceObserverOnForegroundStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIForegroundServiceObserver, MethodIForegroundServiceObserverOnForegroundStateChanged, _err)
 	}

@@ -73,7 +73,7 @@ func (p *BiometricContextListenerProxy) OnFoldChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricContextListener, MethodIBiometricContextListenerOnFoldChanged, TransactionIBiometricContextListenerOnFoldChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricContextListener, MethodIBiometricContextListenerOnFoldChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricContextListener, MethodIBiometricContextListenerOnFoldChanged, _err)
 	}
@@ -117,7 +117,7 @@ func (p *BiometricContextListenerProxy) OnDisplayStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricContextListener, MethodIBiometricContextListenerOnDisplayStateChanged, TransactionIBiometricContextListenerOnDisplayStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricContextListener, MethodIBiometricContextListenerOnDisplayStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricContextListener, MethodIBiometricContextListenerOnDisplayStateChanged, _err)
 	}
@@ -161,7 +161,7 @@ func (p *BiometricContextListenerProxy) OnHardwareIgnoreTouchesChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBiometricContextListener, MethodIBiometricContextListenerOnHardwareIgnoreTouchesChanged, TransactionIBiometricContextListenerOnHardwareIgnoreTouchesChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricContextListener, MethodIBiometricContextListenerOnHardwareIgnoreTouchesChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricContextListener, MethodIBiometricContextListenerOnHardwareIgnoreTouchesChanged, _err)
 	}

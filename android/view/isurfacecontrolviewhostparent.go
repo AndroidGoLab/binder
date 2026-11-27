@@ -59,7 +59,9 @@ func (p *SurfaceControlViewHostParentProxy) UpdateParams(
 		"[Landroid/view/WindowManager$LayoutParams;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if childAttrs == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(childAttrs)))
 			for _, _item := range childAttrs {
 				_data.WriteInt32(1)
@@ -73,7 +75,9 @@ func (p *SurfaceControlViewHostParentProxy) UpdateParams(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if childAttrs == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(childAttrs)))
 					for _, _item := range childAttrs {
 						_data.WriteInt32(1)
@@ -86,7 +90,7 @@ func (p *SurfaceControlViewHostParentProxy) UpdateParams(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceControlViewHostParent, MethodISurfaceControlViewHostParentUpdateParams, TransactionISurfaceControlViewHostParentUpdateParams)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceControlViewHostParent, MethodISurfaceControlViewHostParentUpdateParams)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceControlViewHostParent, MethodISurfaceControlViewHostParentUpdateParams, _err)
 	}
@@ -136,7 +140,7 @@ func (p *SurfaceControlViewHostParentProxy) ForwardBackKeyToParent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISurfaceControlViewHostParent, MethodISurfaceControlViewHostParentForwardBackKeyToParent, TransactionISurfaceControlViewHostParentForwardBackKeyToParent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceControlViewHostParent, MethodISurfaceControlViewHostParentForwardBackKeyToParent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceControlViewHostParent, MethodISurfaceControlViewHostParentForwardBackKeyToParent, _err)
 	}

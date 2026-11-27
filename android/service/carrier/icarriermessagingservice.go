@@ -117,7 +117,7 @@ func (p *CarrierMessagingServiceProxy) FilterSms(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarrierMessagingService, MethodICarrierMessagingServiceFilterSms, TransactionICarrierMessagingServiceFilterSms)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierMessagingService, MethodICarrierMessagingServiceFilterSms)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierMessagingService, MethodICarrierMessagingServiceFilterSms, _err)
 	}
@@ -189,7 +189,7 @@ func (p *CarrierMessagingServiceProxy) SendTextSms(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarrierMessagingService, MethodICarrierMessagingServiceSendTextSms, TransactionICarrierMessagingServiceSendTextSms)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierMessagingService, MethodICarrierMessagingServiceSendTextSms)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierMessagingService, MethodICarrierMessagingServiceSendTextSms, _err)
 	}
@@ -236,11 +236,7 @@ func (p *CarrierMessagingServiceProxy) SendDataSms(
 		"Landroid/service/carrier/ICarrierMessagingCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if data == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(data)
-		}
+		_data.WriteByteArray(data)
 		_data.WriteInt32(subId)
 		_data.WriteString16(destAddress)
 		_data.WriteInt32(destPort)
@@ -253,11 +249,7 @@ func (p *CarrierMessagingServiceProxy) SendDataSms(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if data == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(data)
-				}
+				_data.WriteByteArray(data)
 			case 1:
 				_data.WriteInt32(subId)
 			case 2:
@@ -274,7 +266,7 @@ func (p *CarrierMessagingServiceProxy) SendDataSms(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarrierMessagingService, MethodICarrierMessagingServiceSendDataSms, TransactionICarrierMessagingServiceSendDataSms)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierMessagingService, MethodICarrierMessagingServiceSendDataSms)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierMessagingService, MethodICarrierMessagingServiceSendDataSms, _err)
 	}
@@ -319,7 +311,9 @@ func (p *CarrierMessagingServiceProxy) SendMultipartTextSms(
 		"Landroid/service/carrier/ICarrierMessagingCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if parts == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(parts)))
 			for _, _item := range parts {
 				_data.WriteString16(_item)
@@ -336,7 +330,9 @@ func (p *CarrierMessagingServiceProxy) SendMultipartTextSms(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if parts == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(parts)))
 					for _, _item := range parts {
 						_data.WriteString16(_item)
@@ -356,7 +352,7 @@ func (p *CarrierMessagingServiceProxy) SendMultipartTextSms(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarrierMessagingService, MethodICarrierMessagingServiceSendMultipartTextSms, TransactionICarrierMessagingServiceSendMultipartTextSms)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierMessagingService, MethodICarrierMessagingServiceSendMultipartTextSms)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierMessagingService, MethodICarrierMessagingServiceSendMultipartTextSms, _err)
 	}
@@ -435,7 +431,7 @@ func (p *CarrierMessagingServiceProxy) SendMms(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarrierMessagingService, MethodICarrierMessagingServiceSendMms, TransactionICarrierMessagingServiceSendMms)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierMessagingService, MethodICarrierMessagingServiceSendMms)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierMessagingService, MethodICarrierMessagingServiceSendMms, _err)
 	}
@@ -514,7 +510,7 @@ func (p *CarrierMessagingServiceProxy) DownloadMms(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarrierMessagingService, MethodICarrierMessagingServiceDownloadMms, TransactionICarrierMessagingServiceDownloadMms)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierMessagingService, MethodICarrierMessagingServiceDownloadMms)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierMessagingService, MethodICarrierMessagingServiceDownloadMms, _err)
 	}

@@ -73,7 +73,7 @@ func (p *NetworkStatsProviderProxy) OnRequestStatsUpdate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkStatsProvider, MethodINetworkStatsProviderOnRequestStatsUpdate, TransactionINetworkStatsProviderOnRequestStatsUpdate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsProvider, MethodINetworkStatsProviderOnRequestStatsUpdate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsProvider, MethodINetworkStatsProviderOnRequestStatsUpdate, _err)
 	}
@@ -117,7 +117,7 @@ func (p *NetworkStatsProviderProxy) OnSetAlert(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkStatsProvider, MethodINetworkStatsProviderOnSetAlert, TransactionINetworkStatsProviderOnSetAlert)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsProvider, MethodINetworkStatsProviderOnSetAlert)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsProvider, MethodINetworkStatsProviderOnSetAlert, _err)
 	}
@@ -171,7 +171,7 @@ func (p *NetworkStatsProviderProxy) OnSetWarningAndLimit(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkStatsProvider, MethodINetworkStatsProviderOnSetWarningAndLimit, TransactionINetworkStatsProviderOnSetWarningAndLimit)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsProvider, MethodINetworkStatsProviderOnSetWarningAndLimit)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsProvider, MethodINetworkStatsProviderOnSetWarningAndLimit, _err)
 	}

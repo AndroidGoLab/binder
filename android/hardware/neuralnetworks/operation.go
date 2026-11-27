@@ -21,17 +21,13 @@ func (s *Operation) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(int32(s.Type))
-	if s.Inputs == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Inputs)))
 		for _, _item := range s.Inputs {
 			p.WriteInt32(_item)
 		}
 	}
-	if s.Outputs == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Outputs)))
 		for _, _item := range s.Outputs {
 			p.WriteInt32(_item)

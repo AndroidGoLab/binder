@@ -146,7 +146,7 @@ func (p *ImageCaptureExtenderImplProxy) OnInit(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnInit, TransactionIImageCaptureExtenderImplOnInit)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnInit)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnInit, _err)
 	}
@@ -214,7 +214,7 @@ func (p *ImageCaptureExtenderImplProxy) OnDeInit(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnDeInit, TransactionIImageCaptureExtenderImplOnDeInit)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnDeInit)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnDeInit, _err)
 	}
@@ -258,7 +258,7 @@ func (p *ImageCaptureExtenderImplProxy) OnPresetSession(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnPresetSession, TransactionIImageCaptureExtenderImplOnPresetSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnPresetSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnPresetSession, _err)
 	}
@@ -307,7 +307,7 @@ func (p *ImageCaptureExtenderImplProxy) OnEnableSession(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnEnableSession, TransactionIImageCaptureExtenderImplOnEnableSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnEnableSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnEnableSession, _err)
 	}
@@ -356,7 +356,7 @@ func (p *ImageCaptureExtenderImplProxy) OnDisableSession(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnDisableSession, TransactionIImageCaptureExtenderImplOnDisableSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnDisableSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnDisableSession, _err)
 	}
@@ -405,7 +405,7 @@ func (p *ImageCaptureExtenderImplProxy) GetSessionType(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetSessionType, TransactionIImageCaptureExtenderImplGetSessionType)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetSessionType)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetSessionType, _err)
 	}
@@ -476,7 +476,7 @@ func (p *ImageCaptureExtenderImplProxy) IsExtensionAvailable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplIsExtensionAvailable, TransactionIImageCaptureExtenderImplIsExtensionAvailable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplIsExtensionAvailable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplIsExtensionAvailable, _err)
 	}
@@ -547,7 +547,7 @@ func (p *ImageCaptureExtenderImplProxy) Init(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplInit, TransactionIImageCaptureExtenderImplInit)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplInit)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplInit, _err)
 	}
@@ -590,7 +590,7 @@ func (p *ImageCaptureExtenderImplProxy) GetCaptureProcessor(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetCaptureProcessor, TransactionIImageCaptureExtenderImplGetCaptureProcessor)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetCaptureProcessor)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetCaptureProcessor, _err)
 	}
@@ -642,7 +642,7 @@ func (p *ImageCaptureExtenderImplProxy) GetCaptureStages(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetCaptureStages, TransactionIImageCaptureExtenderImplGetCaptureStages)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetCaptureStages)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetCaptureStages, _err)
 	}
@@ -704,7 +704,7 @@ func (p *ImageCaptureExtenderImplProxy) GetMaxCaptureStage(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetMaxCaptureStage, TransactionIImageCaptureExtenderImplGetMaxCaptureStage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetMaxCaptureStage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetMaxCaptureStage, _err)
 	}
@@ -748,7 +748,7 @@ func (p *ImageCaptureExtenderImplProxy) GetSupportedResolutions(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetSupportedResolutions, TransactionIImageCaptureExtenderImplGetSupportedResolutions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetSupportedResolutions)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetSupportedResolutions, _err)
 	}
@@ -832,7 +832,7 @@ func (p *ImageCaptureExtenderImplProxy) GetSupportedPostviewResolutions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetSupportedPostviewResolutions, TransactionIImageCaptureExtenderImplGetSupportedPostviewResolutions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetSupportedPostviewResolutions)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetSupportedPostviewResolutions, _err)
 	}
@@ -916,7 +916,7 @@ func (p *ImageCaptureExtenderImplProxy) GetEstimatedCaptureLatencyRange(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetEstimatedCaptureLatencyRange, TransactionIImageCaptureExtenderImplGetEstimatedCaptureLatencyRange)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetEstimatedCaptureLatencyRange)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetEstimatedCaptureLatencyRange, _err)
 	}
@@ -965,7 +965,7 @@ func (p *ImageCaptureExtenderImplProxy) GetAvailableCaptureRequestKeys(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetAvailableCaptureRequestKeys, TransactionIImageCaptureExtenderImplGetAvailableCaptureRequestKeys)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetAvailableCaptureRequestKeys)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetAvailableCaptureRequestKeys, _err)
 	}
@@ -1014,7 +1014,7 @@ func (p *ImageCaptureExtenderImplProxy) GetAvailableCaptureResultKeys(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetAvailableCaptureResultKeys, TransactionIImageCaptureExtenderImplGetAvailableCaptureResultKeys)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetAvailableCaptureResultKeys)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetAvailableCaptureResultKeys, _err)
 	}
@@ -1063,7 +1063,7 @@ func (p *ImageCaptureExtenderImplProxy) IsCaptureProcessProgressAvailable(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplIsCaptureProcessProgressAvailable, TransactionIImageCaptureExtenderImplIsCaptureProcessProgressAvailable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplIsCaptureProcessProgressAvailable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplIsCaptureProcessProgressAvailable, _err)
 	}
@@ -1107,7 +1107,7 @@ func (p *ImageCaptureExtenderImplProxy) GetRealtimeCaptureLatency(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetRealtimeCaptureLatency, TransactionIImageCaptureExtenderImplGetRealtimeCaptureLatency)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetRealtimeCaptureLatency)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetRealtimeCaptureLatency, _err)
 	}
@@ -1156,7 +1156,7 @@ func (p *ImageCaptureExtenderImplProxy) IsPostviewAvailable(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplIsPostviewAvailable, TransactionIImageCaptureExtenderImplIsPostviewAvailable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplIsPostviewAvailable)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplIsPostviewAvailable, _err)
 	}

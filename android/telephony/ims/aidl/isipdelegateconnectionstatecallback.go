@@ -88,7 +88,7 @@ func (p *SipDelegateConnectionStateCallbackProxy) OnCreated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISipDelegateConnectionStateCallback, MethodISipDelegateConnectionStateCallbackOnCreated, TransactionISipDelegateConnectionStateCallbackOnCreated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISipDelegateConnectionStateCallback, MethodISipDelegateConnectionStateCallbackOnCreated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISipDelegateConnectionStateCallback, MethodISipDelegateConnectionStateCallbackOnCreated, _err)
 	}
@@ -127,7 +127,9 @@ func (p *SipDelegateConnectionStateCallbackProxy) OnFeatureTagStatusChanged(
 		if _err := registrationState.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		{
+		if deniedFeatureTags == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(deniedFeatureTags)))
 			for _, _item := range deniedFeatureTags {
 				_data.WriteInt32(1)
@@ -146,7 +148,9 @@ func (p *SipDelegateConnectionStateCallbackProxy) OnFeatureTagStatusChanged(
 					return _err
 				}
 			case 1:
-				{
+				if deniedFeatureTags == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(deniedFeatureTags)))
 					for _, _item := range deniedFeatureTags {
 						_data.WriteInt32(1)
@@ -159,7 +163,7 @@ func (p *SipDelegateConnectionStateCallbackProxy) OnFeatureTagStatusChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISipDelegateConnectionStateCallback, MethodISipDelegateConnectionStateCallbackOnFeatureTagStatusChanged, TransactionISipDelegateConnectionStateCallbackOnFeatureTagStatusChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISipDelegateConnectionStateCallback, MethodISipDelegateConnectionStateCallbackOnFeatureTagStatusChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISipDelegateConnectionStateCallback, MethodISipDelegateConnectionStateCallbackOnFeatureTagStatusChanged, _err)
 	}
@@ -209,7 +213,7 @@ func (p *SipDelegateConnectionStateCallbackProxy) OnImsConfigurationChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISipDelegateConnectionStateCallback, MethodISipDelegateConnectionStateCallbackOnImsConfigurationChanged, TransactionISipDelegateConnectionStateCallbackOnImsConfigurationChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISipDelegateConnectionStateCallback, MethodISipDelegateConnectionStateCallbackOnImsConfigurationChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISipDelegateConnectionStateCallback, MethodISipDelegateConnectionStateCallbackOnImsConfigurationChanged, _err)
 	}
@@ -259,7 +263,7 @@ func (p *SipDelegateConnectionStateCallbackProxy) OnConfigurationChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISipDelegateConnectionStateCallback, MethodISipDelegateConnectionStateCallbackOnConfigurationChanged, TransactionISipDelegateConnectionStateCallbackOnConfigurationChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISipDelegateConnectionStateCallback, MethodISipDelegateConnectionStateCallbackOnConfigurationChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISipDelegateConnectionStateCallback, MethodISipDelegateConnectionStateCallbackOnConfigurationChanged, _err)
 	}
@@ -303,7 +307,7 @@ func (p *SipDelegateConnectionStateCallbackProxy) OnDestroyed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISipDelegateConnectionStateCallback, MethodISipDelegateConnectionStateCallbackOnDestroyed, TransactionISipDelegateConnectionStateCallbackOnDestroyed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISipDelegateConnectionStateCallback, MethodISipDelegateConnectionStateCallbackOnDestroyed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISipDelegateConnectionStateCallback, MethodISipDelegateConnectionStateCallbackOnDestroyed, _err)
 	}

@@ -106,7 +106,7 @@ func (p *SensorManagerProxy) CreateAshmemDirectChannel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensorManager, MethodISensorManagerCreateAshmemDirectChannel, TransactionISensorManagerCreateAshmemDirectChannel)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISensorManager, MethodISensorManagerCreateAshmemDirectChannel, TransactionISensorManagerCreateAshmemDirectChannel)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISensorManager, MethodISensorManagerCreateAshmemDirectChannel, _err)
 	}
@@ -182,7 +182,7 @@ func (p *SensorManagerProxy) CreateEventQueue(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensorManager, MethodISensorManagerCreateEventQueue, TransactionISensorManagerCreateEventQueue)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISensorManager, MethodISensorManagerCreateEventQueue, TransactionISensorManagerCreateEventQueue)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISensorManager, MethodISensorManagerCreateEventQueue, _err)
 	}
@@ -259,7 +259,7 @@ func (p *SensorManagerProxy) CreateGrallocDirectChannel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensorManager, MethodISensorManagerCreateGrallocDirectChannel, TransactionISensorManagerCreateGrallocDirectChannel)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISensorManager, MethodISensorManagerCreateGrallocDirectChannel, TransactionISensorManagerCreateGrallocDirectChannel)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISensorManager, MethodISensorManagerCreateGrallocDirectChannel, _err)
 	}
@@ -327,7 +327,7 @@ func (p *SensorManagerProxy) GetDefaultSensor(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensorManager, MethodISensorManagerGetDefaultSensor, TransactionISensorManagerGetDefaultSensor)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISensorManager, MethodISensorManagerGetDefaultSensor, TransactionISensorManagerGetDefaultSensor)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISensorManager, MethodISensorManagerGetDefaultSensor, _err)
 	}
@@ -376,7 +376,7 @@ func (p *SensorManagerProxy) GetSensorList(
 	}()
 	_data.WriteInterfaceToken(DescriptorISensorManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISensorManager, MethodISensorManagerGetSensorList, TransactionISensorManagerGetSensorList)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISensorManager, MethodISensorManagerGetSensorList, TransactionISensorManagerGetSensorList)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISensorManager, MethodISensorManagerGetSensorList, _err)
 	}
@@ -579,9 +579,7 @@ func (s *SensorManagerStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)

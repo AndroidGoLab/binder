@@ -74,7 +74,7 @@ func (p *RollbackManagerProxy) GetAvailableRollbacks(
 	}()
 	_data.WriteInterfaceToken(DescriptorIRollbackManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRollbackManager, MethodIRollbackManagerGetAvailableRollbacks, TransactionIRollbackManagerGetAvailableRollbacks)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRollbackManager, MethodIRollbackManagerGetAvailableRollbacks)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRollbackManager, MethodIRollbackManagerGetAvailableRollbacks, _err)
 	}
@@ -123,7 +123,7 @@ func (p *RollbackManagerProxy) GetRecentlyCommittedRollbacks(
 	}()
 	_data.WriteInterfaceToken(DescriptorIRollbackManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRollbackManager, MethodIRollbackManagerGetRecentlyCommittedRollbacks, TransactionIRollbackManagerGetRecentlyCommittedRollbacks)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRollbackManager, MethodIRollbackManagerGetRecentlyCommittedRollbacks)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRollbackManager, MethodIRollbackManagerGetRecentlyCommittedRollbacks, _err)
 	}
@@ -219,7 +219,7 @@ func (p *RollbackManagerProxy) CommitRollback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRollbackManager, MethodIRollbackManagerCommitRollback, TransactionIRollbackManagerCommitRollback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRollbackManager, MethodIRollbackManagerCommitRollback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRollbackManager, MethodIRollbackManagerCommitRollback, _err)
 	}
@@ -279,7 +279,9 @@ func (p *RollbackManagerProxy) SnapshotAndRestoreUserData(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
-		{
+		if userIds == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(userIds)))
 			for _, _item := range userIds {
 				_data.WriteInt32(_item)
@@ -296,7 +298,9 @@ func (p *RollbackManagerProxy) SnapshotAndRestoreUserData(
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
-				{
+				if userIds == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(userIds)))
 					for _, _item := range userIds {
 						_data.WriteInt32(_item)
@@ -314,7 +318,7 @@ func (p *RollbackManagerProxy) SnapshotAndRestoreUserData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRollbackManager, MethodIRollbackManagerSnapshotAndRestoreUserData, TransactionIRollbackManagerSnapshotAndRestoreUserData)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRollbackManager, MethodIRollbackManagerSnapshotAndRestoreUserData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRollbackManager, MethodIRollbackManagerSnapshotAndRestoreUserData, _err)
 	}
@@ -353,7 +357,7 @@ func (p *RollbackManagerProxy) ReloadPersistedData(
 	}()
 	_data.WriteInterfaceToken(DescriptorIRollbackManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRollbackManager, MethodIRollbackManagerReloadPersistedData, TransactionIRollbackManagerReloadPersistedData)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRollbackManager, MethodIRollbackManagerReloadPersistedData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRollbackManager, MethodIRollbackManagerReloadPersistedData, _err)
 	}
@@ -408,7 +412,7 @@ func (p *RollbackManagerProxy) ExpireRollbackForPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRollbackManager, MethodIRollbackManagerExpireRollbackForPackage, TransactionIRollbackManagerExpireRollbackForPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRollbackManager, MethodIRollbackManagerExpireRollbackForPackage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRollbackManager, MethodIRollbackManagerExpireRollbackForPackage, _err)
 	}
@@ -463,7 +467,7 @@ func (p *RollbackManagerProxy) NotifyStagedSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRollbackManager, MethodIRollbackManagerNotifyStagedSession, TransactionIRollbackManagerNotifyStagedSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRollbackManager, MethodIRollbackManagerNotifyStagedSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRollbackManager, MethodIRollbackManagerNotifyStagedSession, _err)
 	}
@@ -523,7 +527,7 @@ func (p *RollbackManagerProxy) BlockRollbackManager(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRollbackManager, MethodIRollbackManagerBlockRollbackManager, TransactionIRollbackManagerBlockRollbackManager)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRollbackManager, MethodIRollbackManagerBlockRollbackManager)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRollbackManager, MethodIRollbackManagerBlockRollbackManager, _err)
 	}

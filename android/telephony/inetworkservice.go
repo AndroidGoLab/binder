@@ -79,7 +79,7 @@ func (p *NetworkServiceProxy) CreateNetworkServiceProvider(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkService, MethodINetworkServiceCreateNetworkServiceProvider, TransactionINetworkServiceCreateNetworkServiceProvider)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkService, MethodINetworkServiceCreateNetworkServiceProvider)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkService, MethodINetworkServiceCreateNetworkServiceProvider, _err)
 	}
@@ -123,7 +123,7 @@ func (p *NetworkServiceProxy) RemoveNetworkServiceProvider(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkService, MethodINetworkServiceRemoveNetworkServiceProvider, TransactionINetworkServiceRemoveNetworkServiceProvider)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkService, MethodINetworkServiceRemoveNetworkServiceProvider)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkService, MethodINetworkServiceRemoveNetworkServiceProvider, _err)
 	}
@@ -185,7 +185,7 @@ func (p *NetworkServiceProxy) RequestNetworkRegistrationInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkService, MethodINetworkServiceRequestNetworkRegistrationInfo, TransactionINetworkServiceRequestNetworkRegistrationInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkService, MethodINetworkServiceRequestNetworkRegistrationInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkService, MethodINetworkServiceRequestNetworkRegistrationInfo, _err)
 	}
@@ -242,7 +242,7 @@ func (p *NetworkServiceProxy) RegisterForNetworkRegistrationInfoChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkService, MethodINetworkServiceRegisterForNetworkRegistrationInfoChanged, TransactionINetworkServiceRegisterForNetworkRegistrationInfoChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkService, MethodINetworkServiceRegisterForNetworkRegistrationInfoChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkService, MethodINetworkServiceRegisterForNetworkRegistrationInfoChanged, _err)
 	}
@@ -299,7 +299,7 @@ func (p *NetworkServiceProxy) UnregisterForNetworkRegistrationInfoChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINetworkService, MethodINetworkServiceUnregisterForNetworkRegistrationInfoChanged, TransactionINetworkServiceUnregisterForNetworkRegistrationInfoChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkService, MethodINetworkServiceUnregisterForNetworkRegistrationInfoChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkService, MethodINetworkServiceUnregisterForNetworkRegistrationInfoChanged, _err)
 	}

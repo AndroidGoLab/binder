@@ -74,7 +74,7 @@ func (p *PdfRendererProxy) OpenDocument(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPdfRenderer, MethodIPdfRendererOpenDocument, TransactionIPdfRendererOpenDocument)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPdfRenderer, MethodIPdfRendererOpenDocument)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPdfRenderer, MethodIPdfRendererOpenDocument, _err)
 	}
@@ -160,7 +160,7 @@ func (p *PdfRendererProxy) RenderPage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPdfRenderer, MethodIPdfRendererRenderPage, TransactionIPdfRendererRenderPage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPdfRenderer, MethodIPdfRendererRenderPage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPdfRenderer, MethodIPdfRendererRenderPage, _err)
 	}
@@ -188,7 +188,7 @@ func (p *PdfRendererProxy) CloseDocument(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPdfRenderer)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPdfRenderer, MethodIPdfRendererCloseDocument, TransactionIPdfRendererCloseDocument)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPdfRenderer, MethodIPdfRendererCloseDocument)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPdfRenderer, MethodIPdfRendererCloseDocument, _err)
 	}

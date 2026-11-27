@@ -45,9 +45,7 @@ func (s *Stream) MarshalParcel(
 	p.WriteString16(s.PhysicalCameraId)
 	p.WriteInt32(s.BufferSize)
 	p.WriteInt32(s.GroupId)
-	if s.SensorPixelModesUsed == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.SensorPixelModesUsed)))
 		for _, _item := range s.SensorPixelModesUsed {
 			p.WriteInt32(int32(_item))

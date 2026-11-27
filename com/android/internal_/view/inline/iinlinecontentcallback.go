@@ -90,7 +90,7 @@ func (p *InlineContentCallbackProxy) OnContent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInlineContentCallback, MethodIInlineContentCallbackOnContent, TransactionIInlineContentCallbackOnContent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInlineContentCallback, MethodIInlineContentCallbackOnContent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInlineContentCallback, MethodIInlineContentCallbackOnContent, _err)
 	}
@@ -118,7 +118,7 @@ func (p *InlineContentCallbackProxy) OnClick(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInlineContentCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInlineContentCallback, MethodIInlineContentCallbackOnClick, TransactionIInlineContentCallbackOnClick)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInlineContentCallback, MethodIInlineContentCallbackOnClick)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInlineContentCallback, MethodIInlineContentCallbackOnClick, _err)
 	}
@@ -146,7 +146,7 @@ func (p *InlineContentCallbackProxy) OnLongClick(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInlineContentCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInlineContentCallback, MethodIInlineContentCallbackOnLongClick, TransactionIInlineContentCallbackOnLongClick)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInlineContentCallback, MethodIInlineContentCallbackOnLongClick)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInlineContentCallback, MethodIInlineContentCallbackOnLongClick, _err)
 	}

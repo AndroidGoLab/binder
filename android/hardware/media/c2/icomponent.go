@@ -104,7 +104,7 @@ func (p *ComponentProxy) ConfigureVideoTunnel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComponent, MethodIComponentConfigureVideoTunnel, TransactionIComponentConfigureVideoTunnel)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComponent, MethodIComponentConfigureVideoTunnel, TransactionIComponentConfigureVideoTunnel)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComponent, MethodIComponentConfigureVideoTunnel, _err)
 	}
@@ -179,7 +179,7 @@ func (p *ComponentProxy) CreateBlockPool(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComponent, MethodIComponentCreateBlockPool, TransactionIComponentCreateBlockPool)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComponent, MethodIComponentCreateBlockPool, TransactionIComponentCreateBlockPool)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComponent, MethodIComponentCreateBlockPool, _err)
 	}
@@ -249,7 +249,7 @@ func (p *ComponentProxy) DestroyBlockPool(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComponent, MethodIComponentDestroyBlockPool, TransactionIComponentDestroyBlockPool)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComponent, MethodIComponentDestroyBlockPool, TransactionIComponentDestroyBlockPool)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComponent, MethodIComponentDestroyBlockPool, _err)
 	}
@@ -304,7 +304,7 @@ func (p *ComponentProxy) Drain(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComponent, MethodIComponentDrain, TransactionIComponentDrain)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComponent, MethodIComponentDrain, TransactionIComponentDrain)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComponent, MethodIComponentDrain, _err)
 	}
@@ -343,7 +343,7 @@ func (p *ComponentProxy) Flush(
 	}()
 	_data.WriteInterfaceToken(DescriptorIComponent)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComponent, MethodIComponentFlush, TransactionIComponentFlush)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComponent, MethodIComponentFlush, TransactionIComponentFlush)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComponent, MethodIComponentFlush, _err)
 	}
@@ -396,7 +396,7 @@ func (p *ComponentProxy) GetInterface(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIComponent)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComponent, MethodIComponentGetInterface, TransactionIComponentGetInterface)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComponent, MethodIComponentGetInterface, TransactionIComponentGetInterface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComponent, MethodIComponentGetInterface, _err)
 	}
@@ -470,7 +470,7 @@ func (p *ComponentProxy) Queue(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComponent, MethodIComponentQueue, TransactionIComponentQueue)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComponent, MethodIComponentQueue, TransactionIComponentQueue)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComponent, MethodIComponentQueue, _err)
 	}
@@ -509,7 +509,7 @@ func (p *ComponentProxy) Release(
 	}()
 	_data.WriteInterfaceToken(DescriptorIComponent)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComponent, MethodIComponentRelease, TransactionIComponentRelease)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComponent, MethodIComponentRelease, TransactionIComponentRelease)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComponent, MethodIComponentRelease, _err)
 	}
@@ -548,7 +548,7 @@ func (p *ComponentProxy) Reset(
 	}()
 	_data.WriteInterfaceToken(DescriptorIComponent)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComponent, MethodIComponentReset, TransactionIComponentReset)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComponent, MethodIComponentReset, TransactionIComponentReset)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComponent, MethodIComponentReset, _err)
 	}
@@ -587,7 +587,7 @@ func (p *ComponentProxy) Start(
 	}()
 	_data.WriteInterfaceToken(DescriptorIComponent)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComponent, MethodIComponentStart, TransactionIComponentStart)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComponent, MethodIComponentStart, TransactionIComponentStart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComponent, MethodIComponentStart, _err)
 	}
@@ -626,7 +626,7 @@ func (p *ComponentProxy) Stop(
 	}()
 	_data.WriteInterfaceToken(DescriptorIComponent)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComponent, MethodIComponentStop, TransactionIComponentStop)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComponent, MethodIComponentStop, TransactionIComponentStop)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComponent, MethodIComponentStop, _err)
 	}
@@ -689,7 +689,7 @@ func (p *ComponentProxy) ConnectToInputSurface(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComponent, MethodIComponentConnectToInputSurface, TransactionIComponentConnectToInputSurface)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComponent, MethodIComponentConnectToInputSurface, TransactionIComponentConnectToInputSurface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComponent, MethodIComponentConnectToInputSurface, _err)
 	}
@@ -745,7 +745,7 @@ func (p *ComponentProxy) AsInputSink(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIComponent)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIComponent, MethodIComponentAsInputSink, TransactionIComponentAsInputSink)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComponent, MethodIComponentAsInputSink, TransactionIComponentAsInputSink)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComponent, MethodIComponentAsInputSink, _err)
 	}

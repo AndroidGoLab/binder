@@ -26,9 +26,7 @@ func (s *AudioPort) MarshalParcel(
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.Id)
 	p.WriteString16(s.Name)
-	if s.Profiles == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Profiles)))
 		for _, _item := range s.Profiles {
 			p.WriteInt32(1)
@@ -41,9 +39,7 @@ func (s *AudioPort) MarshalParcel(
 	if _err := s.Flags.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	if s.ExtraAudioDescriptors == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.ExtraAudioDescriptors)))
 		for _, _item := range s.ExtraAudioDescriptors {
 			p.WriteInt32(1)
@@ -52,9 +48,7 @@ func (s *AudioPort) MarshalParcel(
 			}
 		}
 	}
-	if s.Gains == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Gains)))
 		for _, _item := range s.Gains {
 			p.WriteInt32(1)

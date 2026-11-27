@@ -77,7 +77,7 @@ func (p *BluetoothCsipSetCoordinatorLockCallbackProxy) OnGroupLockSet(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothCsipSetCoordinatorLockCallback, MethodIBluetoothCsipSetCoordinatorLockCallbackOnGroupLockSet, TransactionIBluetoothCsipSetCoordinatorLockCallbackOnGroupLockSet)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothCsipSetCoordinatorLockCallback, MethodIBluetoothCsipSetCoordinatorLockCallbackOnGroupLockSet)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothCsipSetCoordinatorLockCallback, MethodIBluetoothCsipSetCoordinatorLockCallbackOnGroupLockSet, _err)
 	}

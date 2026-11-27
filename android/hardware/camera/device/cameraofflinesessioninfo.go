@@ -19,9 +19,7 @@ func (s *CameraOfflineSessionInfo) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.OfflineStreams == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.OfflineStreams)))
 		for _, _item := range s.OfflineStreams {
 			p.WriteInt32(1)
@@ -30,9 +28,7 @@ func (s *CameraOfflineSessionInfo) MarshalParcel(
 			}
 		}
 	}
-	if s.OfflineRequests == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.OfflineRequests)))
 		for _, _item := range s.OfflineRequests {
 			p.WriteInt32(1)

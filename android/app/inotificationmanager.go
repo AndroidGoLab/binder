@@ -536,7 +536,7 @@ func (p *NotificationManagerProxy) CancelAllNotifications(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerCancelAllNotifications, TransactionINotificationManagerCancelAllNotifications)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerCancelAllNotifications)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerCancelAllNotifications, _err)
 	}
@@ -601,7 +601,7 @@ func (p *NotificationManagerProxy) ClearData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerClearData, TransactionINotificationManagerClearData)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerClearData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerClearData, _err)
 	}
@@ -698,7 +698,7 @@ func (p *NotificationManagerProxy) EnqueueTextToast(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerEnqueueTextToast, TransactionINotificationManagerEnqueueTextToast)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerEnqueueTextToast)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerEnqueueTextToast, _err)
 	}
@@ -795,7 +795,7 @@ func (p *NotificationManagerProxy) EnqueueToast(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerEnqueueToast, TransactionINotificationManagerEnqueueToast)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerEnqueueToast)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerEnqueueToast, _err)
 	}
@@ -868,7 +868,7 @@ func (p *NotificationManagerProxy) CancelToast(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerCancelToast, TransactionINotificationManagerCancelToast)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerCancelToast)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerCancelToast, _err)
 	}
@@ -941,7 +941,7 @@ func (p *NotificationManagerProxy) FinishToken(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerFinishToken, TransactionINotificationManagerFinishToken)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerFinishToken)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerFinishToken, _err)
 	}
@@ -1036,7 +1036,7 @@ func (p *NotificationManagerProxy) EnqueueNotificationWithTag(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerEnqueueNotificationWithTag, TransactionINotificationManagerEnqueueNotificationWithTag)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerEnqueueNotificationWithTag)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerEnqueueNotificationWithTag, _err)
 	}
@@ -1116,7 +1116,7 @@ func (p *NotificationManagerProxy) CancelNotificationWithTag(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerCancelNotificationWithTag, TransactionINotificationManagerCancelNotificationWithTag)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerCancelNotificationWithTag)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerCancelNotificationWithTag, _err)
 	}
@@ -1176,7 +1176,7 @@ func (p *NotificationManagerProxy) IsInCall(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerIsInCall, TransactionINotificationManagerIsInCall)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerIsInCall)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerIsInCall, _err)
 	}
@@ -1246,7 +1246,7 @@ func (p *NotificationManagerProxy) SetShowBadge(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerSetShowBadge, TransactionINotificationManagerSetShowBadge)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerSetShowBadge)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerSetShowBadge, _err)
 	}
@@ -1306,7 +1306,7 @@ func (p *NotificationManagerProxy) CanShowBadge(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerCanShowBadge, TransactionINotificationManagerCanShowBadge)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerCanShowBadge)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerCanShowBadge, _err)
 	}
@@ -1371,7 +1371,7 @@ func (p *NotificationManagerProxy) HasSentValidMsg(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerHasSentValidMsg, TransactionINotificationManagerHasSentValidMsg)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerHasSentValidMsg)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerHasSentValidMsg, _err)
 	}
@@ -1436,7 +1436,7 @@ func (p *NotificationManagerProxy) IsInInvalidMsgState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerIsInInvalidMsgState, TransactionINotificationManagerIsInInvalidMsgState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerIsInInvalidMsgState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerIsInInvalidMsgState, _err)
 	}
@@ -1501,7 +1501,7 @@ func (p *NotificationManagerProxy) HasUserDemotedInvalidMsgApp(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerHasUserDemotedInvalidMsgApp, TransactionINotificationManagerHasUserDemotedInvalidMsgApp)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerHasUserDemotedInvalidMsgApp)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerHasUserDemotedInvalidMsgApp, _err)
 	}
@@ -1571,7 +1571,7 @@ func (p *NotificationManagerProxy) SetInvalidMsgAppDemoted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerSetInvalidMsgAppDemoted, TransactionINotificationManagerSetInvalidMsgAppDemoted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerSetInvalidMsgAppDemoted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerSetInvalidMsgAppDemoted, _err)
 	}
@@ -1631,7 +1631,7 @@ func (p *NotificationManagerProxy) HasSentValidBubble(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerHasSentValidBubble, TransactionINotificationManagerHasSentValidBubble)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerHasSentValidBubble)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerHasSentValidBubble, _err)
 	}
@@ -1701,7 +1701,7 @@ func (p *NotificationManagerProxy) SetNotificationsEnabledForPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerSetNotificationsEnabledForPackage, TransactionINotificationManagerSetNotificationsEnabledForPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerSetNotificationsEnabledForPackage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerSetNotificationsEnabledForPackage, _err)
 	}
@@ -1766,7 +1766,7 @@ func (p *NotificationManagerProxy) SetNotificationsEnabledWithImportanceLockForP
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerSetNotificationsEnabledWithImportanceLockForPackage, TransactionINotificationManagerSetNotificationsEnabledWithImportanceLockForPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerSetNotificationsEnabledWithImportanceLockForPackage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerSetNotificationsEnabledWithImportanceLockForPackage, _err)
 	}
@@ -1826,7 +1826,7 @@ func (p *NotificationManagerProxy) AreNotificationsEnabledForPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerAreNotificationsEnabledForPackage, TransactionINotificationManagerAreNotificationsEnabledForPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerAreNotificationsEnabledForPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerAreNotificationsEnabledForPackage, _err)
 	}
@@ -1886,7 +1886,7 @@ func (p *NotificationManagerProxy) AreNotificationsEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerAreNotificationsEnabled, TransactionINotificationManagerAreNotificationsEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerAreNotificationsEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerAreNotificationsEnabled, _err)
 	}
@@ -1946,7 +1946,7 @@ func (p *NotificationManagerProxy) GetPackageImportance(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetPackageImportance, TransactionINotificationManagerGetPackageImportance)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetPackageImportance)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetPackageImportance, _err)
 	}
@@ -2011,7 +2011,7 @@ func (p *NotificationManagerProxy) IsImportanceLocked(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerIsImportanceLocked, TransactionINotificationManagerIsImportanceLocked)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerIsImportanceLocked)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerIsImportanceLocked, _err)
 	}
@@ -2071,7 +2071,7 @@ func (p *NotificationManagerProxy) GetAllowedAssistantAdjustments(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetAllowedAssistantAdjustments, TransactionINotificationManagerGetAllowedAssistantAdjustments)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetAllowedAssistantAdjustments)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetAllowedAssistantAdjustments, _err)
 	}
@@ -2144,7 +2144,7 @@ func (p *NotificationManagerProxy) ShouldHideSilentStatusIcons(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerShouldHideSilentStatusIcons, TransactionINotificationManagerShouldHideSilentStatusIcons)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerShouldHideSilentStatusIcons)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerShouldHideSilentStatusIcons, _err)
 	}
@@ -2204,7 +2204,7 @@ func (p *NotificationManagerProxy) SetHideSilentStatusIcons(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerSetHideSilentStatusIcons, TransactionINotificationManagerSetHideSilentStatusIcons)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerSetHideSilentStatusIcons)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerSetHideSilentStatusIcons, _err)
 	}
@@ -2269,7 +2269,7 @@ func (p *NotificationManagerProxy) SetBubblesAllowed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerSetBubblesAllowed, TransactionINotificationManagerSetBubblesAllowed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerSetBubblesAllowed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerSetBubblesAllowed, _err)
 	}
@@ -2324,7 +2324,7 @@ func (p *NotificationManagerProxy) AreBubblesAllowed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerAreBubblesAllowed, TransactionINotificationManagerAreBubblesAllowed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerAreBubblesAllowed)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerAreBubblesAllowed, _err)
 	}
@@ -2390,7 +2390,7 @@ func (p *NotificationManagerProxy) AreBubblesEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerAreBubblesEnabled, TransactionINotificationManagerAreBubblesEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerAreBubblesEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerAreBubblesEnabled, _err)
 	}
@@ -2455,7 +2455,7 @@ func (p *NotificationManagerProxy) GetBubblePreferenceForPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetBubblePreferenceForPackage, TransactionINotificationManagerGetBubblePreferenceForPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetBubblePreferenceForPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetBubblePreferenceForPackage, _err)
 	}
@@ -2526,7 +2526,7 @@ func (p *NotificationManagerProxy) CreateNotificationChannelGroups(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerCreateNotificationChannelGroups, TransactionINotificationManagerCreateNotificationChannelGroups)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerCreateNotificationChannelGroups)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerCreateNotificationChannelGroups, _err)
 	}
@@ -2592,7 +2592,7 @@ func (p *NotificationManagerProxy) CreateNotificationChannels(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerCreateNotificationChannels, TransactionINotificationManagerCreateNotificationChannels)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerCreateNotificationChannels)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerCreateNotificationChannels, _err)
 	}
@@ -2663,7 +2663,7 @@ func (p *NotificationManagerProxy) CreateNotificationChannelsForPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerCreateNotificationChannelsForPackage, TransactionINotificationManagerCreateNotificationChannelsForPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerCreateNotificationChannelsForPackage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerCreateNotificationChannelsForPackage, _err)
 	}
@@ -2718,7 +2718,7 @@ func (p *NotificationManagerProxy) GetConversations(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetConversations, TransactionINotificationManagerGetConversations)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetConversations)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetConversations, _err)
 	}
@@ -2788,7 +2788,7 @@ func (p *NotificationManagerProxy) GetConversationsForPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetConversationsForPackage, TransactionINotificationManagerGetConversationsForPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetConversationsForPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetConversationsForPackage, _err)
 	}
@@ -2863,7 +2863,7 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroupsForPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetNotificationChannelGroupsForPackage, TransactionINotificationManagerGetNotificationChannelGroupsForPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetNotificationChannelGroupsForPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetNotificationChannelGroupsForPackage, _err)
 	}
@@ -2938,7 +2938,7 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroupForPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetNotificationChannelGroupForPackage, TransactionINotificationManagerGetNotificationChannelGroupForPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetNotificationChannelGroupForPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetNotificationChannelGroupForPackage, _err)
 	}
@@ -3018,7 +3018,7 @@ func (p *NotificationManagerProxy) GetPopulatedNotificationChannelGroupForPackag
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetPopulatedNotificationChannelGroupForPackage, TransactionINotificationManagerGetPopulatedNotificationChannelGroupForPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetPopulatedNotificationChannelGroupForPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetPopulatedNotificationChannelGroupForPackage, _err)
 	}
@@ -3088,7 +3088,7 @@ func (p *NotificationManagerProxy) GetRecentBlockedNotificationChannelGroupsForP
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetRecentBlockedNotificationChannelGroupsForPackage, TransactionINotificationManagerGetRecentBlockedNotificationChannelGroupsForPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetRecentBlockedNotificationChannelGroupsForPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetRecentBlockedNotificationChannelGroupsForPackage, _err)
 	}
@@ -3169,7 +3169,7 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelGroupForPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerUpdateNotificationChannelGroupForPackage, TransactionINotificationManagerUpdateNotificationChannelGroupForPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerUpdateNotificationChannelGroupForPackage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerUpdateNotificationChannelGroupForPackage, _err)
 	}
@@ -3240,7 +3240,7 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelForPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerUpdateNotificationChannelForPackage, TransactionINotificationManagerUpdateNotificationChannelForPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerUpdateNotificationChannelForPackage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerUpdateNotificationChannelForPackage, _err)
 	}
@@ -3305,7 +3305,7 @@ func (p *NotificationManagerProxy) UnlockNotificationChannel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerUnlockNotificationChannel, TransactionINotificationManagerUnlockNotificationChannel)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerUnlockNotificationChannel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerUnlockNotificationChannel, _err)
 	}
@@ -3344,7 +3344,7 @@ func (p *NotificationManagerProxy) UnlockAllNotificationChannels(
 	}()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerUnlockAllNotificationChannels, TransactionINotificationManagerUnlockAllNotificationChannels)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerUnlockAllNotificationChannels)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerUnlockAllNotificationChannels, _err)
 	}
@@ -3414,7 +3414,7 @@ func (p *NotificationManagerProxy) GetNotificationChannel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetNotificationChannel, TransactionINotificationManagerGetNotificationChannel)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetNotificationChannel)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetNotificationChannel, _err)
 	}
@@ -3504,7 +3504,7 @@ func (p *NotificationManagerProxy) GetConversationNotificationChannel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetConversationNotificationChannel, TransactionINotificationManagerGetConversationNotificationChannel)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetConversationNotificationChannel)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetConversationNotificationChannel, _err)
 	}
@@ -3590,7 +3590,7 @@ func (p *NotificationManagerProxy) CreateConversationNotificationChannelForPacka
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerCreateConversationNotificationChannelForPackage, TransactionINotificationManagerCreateConversationNotificationChannelForPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerCreateConversationNotificationChannelForPackage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerCreateConversationNotificationChannelForPackage, _err)
 	}
@@ -3665,7 +3665,7 @@ func (p *NotificationManagerProxy) GetNotificationChannelForPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetNotificationChannelForPackage, TransactionINotificationManagerGetNotificationChannelForPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetNotificationChannelForPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetNotificationChannelForPackage, _err)
 	}
@@ -3735,7 +3735,7 @@ func (p *NotificationManagerProxy) DeleteNotificationChannel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerDeleteNotificationChannel, TransactionINotificationManagerDeleteNotificationChannel)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerDeleteNotificationChannel)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerDeleteNotificationChannel, _err)
 	}
@@ -3800,7 +3800,7 @@ func (p *NotificationManagerProxy) GetNotificationChannels(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetNotificationChannels, TransactionINotificationManagerGetNotificationChannels)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetNotificationChannels)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetNotificationChannels, _err)
 	}
@@ -3875,7 +3875,7 @@ func (p *NotificationManagerProxy) GetNotificationChannelsForPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetNotificationChannelsForPackage, TransactionINotificationManagerGetNotificationChannelsForPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetNotificationChannelsForPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetNotificationChannelsForPackage, _err)
 	}
@@ -3950,7 +3950,7 @@ func (p *NotificationManagerProxy) GetNumNotificationChannelsForPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetNumNotificationChannelsForPackage, TransactionINotificationManagerGetNumNotificationChannelsForPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetNumNotificationChannelsForPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetNumNotificationChannelsForPackage, _err)
 	}
@@ -4015,7 +4015,7 @@ func (p *NotificationManagerProxy) GetDeletedChannelCount(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetDeletedChannelCount, TransactionINotificationManagerGetDeletedChannelCount)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetDeletedChannelCount)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetDeletedChannelCount, _err)
 	}
@@ -4080,7 +4080,7 @@ func (p *NotificationManagerProxy) GetBlockedChannelCount(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetBlockedChannelCount, TransactionINotificationManagerGetBlockedChannelCount)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetBlockedChannelCount)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetBlockedChannelCount, _err)
 	}
@@ -4145,7 +4145,7 @@ func (p *NotificationManagerProxy) DeleteNotificationChannelGroup(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerDeleteNotificationChannelGroup, TransactionINotificationManagerDeleteNotificationChannelGroup)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerDeleteNotificationChannelGroup)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerDeleteNotificationChannelGroup, _err)
 	}
@@ -4205,7 +4205,7 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroup(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetNotificationChannelGroup, TransactionINotificationManagerGetNotificationChannelGroup)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetNotificationChannelGroup)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetNotificationChannelGroup, _err)
 	}
@@ -4270,7 +4270,7 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroups(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetNotificationChannelGroups, TransactionINotificationManagerGetNotificationChannelGroups)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetNotificationChannelGroups)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetNotificationChannelGroups, _err)
 	}
@@ -4340,7 +4340,7 @@ func (p *NotificationManagerProxy) OnlyHasDefaultChannel(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerOnlyHasDefaultChannel, TransactionINotificationManagerOnlyHasDefaultChannel)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerOnlyHasDefaultChannel)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerOnlyHasDefaultChannel, _err)
 	}
@@ -4384,7 +4384,7 @@ func (p *NotificationManagerProxy) AreChannelsBypassingDnd(
 	}()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerAreChannelsBypassingDnd, TransactionINotificationManagerAreChannelsBypassingDnd)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerAreChannelsBypassingDnd)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerAreChannelsBypassingDnd, _err)
 	}
@@ -4449,7 +4449,7 @@ func (p *NotificationManagerProxy) GetNotificationChannelsBypassingDnd(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetNotificationChannelsBypassingDnd, TransactionINotificationManagerGetNotificationChannelsBypassingDnd)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetNotificationChannelsBypassingDnd)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetNotificationChannelsBypassingDnd, _err)
 	}
@@ -4514,7 +4514,7 @@ func (p *NotificationManagerProxy) IsPackagePaused(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerIsPackagePaused, TransactionINotificationManagerIsPackagePaused)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerIsPackagePaused)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerIsPackagePaused, _err)
 	}
@@ -4584,7 +4584,7 @@ func (p *NotificationManagerProxy) DeleteNotificationHistoryItem(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerDeleteNotificationHistoryItem, TransactionINotificationManagerDeleteNotificationHistoryItem)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerDeleteNotificationHistoryItem)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerDeleteNotificationHistoryItem, _err)
 	}
@@ -4644,7 +4644,7 @@ func (p *NotificationManagerProxy) IsPermissionFixed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerIsPermissionFixed, TransactionINotificationManagerIsPermissionFixed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerIsPermissionFixed)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerIsPermissionFixed, _err)
 	}
@@ -4688,7 +4688,7 @@ func (p *NotificationManagerProxy) SilenceNotificationSound(
 	}()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerSilenceNotificationSound, TransactionINotificationManagerSilenceNotificationSound)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerSilenceNotificationSound)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerSilenceNotificationSound, _err)
 	}
@@ -4747,7 +4747,7 @@ func (p *NotificationManagerProxy) GetActiveNotifications(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetActiveNotifications, TransactionINotificationManagerGetActiveNotifications)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetActiveNotifications)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetActiveNotifications, _err)
 	}
@@ -4839,7 +4839,7 @@ func (p *NotificationManagerProxy) GetActiveNotificationsWithAttribution(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetActiveNotificationsWithAttribution, TransactionINotificationManagerGetActiveNotificationsWithAttribution)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetActiveNotificationsWithAttribution)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetActiveNotificationsWithAttribution, _err)
 	}
@@ -4936,7 +4936,7 @@ func (p *NotificationManagerProxy) GetHistoricalNotifications(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetHistoricalNotifications, TransactionINotificationManagerGetHistoricalNotifications)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetHistoricalNotifications)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetHistoricalNotifications, _err)
 	}
@@ -5038,7 +5038,7 @@ func (p *NotificationManagerProxy) GetHistoricalNotificationsWithAttribution(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetHistoricalNotificationsWithAttribution, TransactionINotificationManagerGetHistoricalNotificationsWithAttribution)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetHistoricalNotificationsWithAttribution)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetHistoricalNotificationsWithAttribution, _err)
 	}
@@ -5126,7 +5126,7 @@ func (p *NotificationManagerProxy) GetNotificationHistory(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetNotificationHistory, TransactionINotificationManagerGetNotificationHistory)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetNotificationHistory)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetNotificationHistory, _err)
 	}
@@ -5215,7 +5215,7 @@ func (p *NotificationManagerProxy) RegisterListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerRegisterListener, TransactionINotificationManagerRegisterListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerRegisterListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerRegisterListener, _err)
 	}
@@ -5288,7 +5288,7 @@ func (p *NotificationManagerProxy) UnregisterListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerUnregisterListener, TransactionINotificationManagerUnregisterListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerUnregisterListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerUnregisterListener, _err)
 	}
@@ -5371,7 +5371,7 @@ func (p *NotificationManagerProxy) CancelNotificationFromListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerCancelNotificationFromListener, TransactionINotificationManagerCancelNotificationFromListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerCancelNotificationFromListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerCancelNotificationFromListener, _err)
 	}
@@ -5429,7 +5429,9 @@ func (p *NotificationManagerProxy) CancelNotificationsFromListener(
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 			return _err
 		}
-		{
+		if keys == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(keys)))
 			for _, _item := range keys {
 				_data.WriteString16(_item)
@@ -5444,7 +5446,9 @@ func (p *NotificationManagerProxy) CancelNotificationsFromListener(
 					return _err
 				}
 			case 1:
-				{
+				if keys == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(keys)))
 					for _, _item := range keys {
 						_data.WriteString16(_item)
@@ -5454,7 +5458,7 @@ func (p *NotificationManagerProxy) CancelNotificationsFromListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerCancelNotificationsFromListener, TransactionINotificationManagerCancelNotificationsFromListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerCancelNotificationsFromListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerCancelNotificationsFromListener, _err)
 	}
@@ -5532,7 +5536,7 @@ func (p *NotificationManagerProxy) SnoozeNotificationUntilContextFromListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerSnoozeNotificationUntilContextFromListener, TransactionINotificationManagerSnoozeNotificationUntilContextFromListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerSnoozeNotificationUntilContextFromListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerSnoozeNotificationUntilContextFromListener, _err)
 	}
@@ -5610,7 +5614,7 @@ func (p *NotificationManagerProxy) SnoozeNotificationUntilFromListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerSnoozeNotificationUntilFromListener, TransactionINotificationManagerSnoozeNotificationUntilFromListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerSnoozeNotificationUntilFromListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerSnoozeNotificationUntilFromListener, _err)
 	}
@@ -5676,7 +5680,7 @@ func (p *NotificationManagerProxy) RequestBindListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerRequestBindListener, TransactionINotificationManagerRequestBindListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerRequestBindListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerRequestBindListener, _err)
 	}
@@ -5739,7 +5743,7 @@ func (p *NotificationManagerProxy) RequestUnbindListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerRequestUnbindListener, TransactionINotificationManagerRequestUnbindListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerRequestUnbindListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerRequestUnbindListener, _err)
 	}
@@ -5805,7 +5809,7 @@ func (p *NotificationManagerProxy) RequestUnbindListenerComponent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerRequestUnbindListenerComponent, TransactionINotificationManagerRequestUnbindListenerComponent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerRequestUnbindListenerComponent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerRequestUnbindListenerComponent, _err)
 	}
@@ -5866,7 +5870,7 @@ func (p *NotificationManagerProxy) RequestBindProvider(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerRequestBindProvider, TransactionINotificationManagerRequestBindProvider)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerRequestBindProvider)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerRequestBindProvider, _err)
 	}
@@ -5929,7 +5933,7 @@ func (p *NotificationManagerProxy) RequestUnbindProvider(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerRequestUnbindProvider, TransactionINotificationManagerRequestUnbindProvider)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerRequestUnbindProvider)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerRequestUnbindProvider, _err)
 	}
@@ -5987,7 +5991,9 @@ func (p *NotificationManagerProxy) SetNotificationsShownFromListener(
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 			return _err
 		}
-		{
+		if keys == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(keys)))
 			for _, _item := range keys {
 				_data.WriteString16(_item)
@@ -6002,7 +6008,9 @@ func (p *NotificationManagerProxy) SetNotificationsShownFromListener(
 					return _err
 				}
 			case 1:
-				{
+				if keys == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(keys)))
 					for _, _item := range keys {
 						_data.WriteString16(_item)
@@ -6012,7 +6020,7 @@ func (p *NotificationManagerProxy) SetNotificationsShownFromListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerSetNotificationsShownFromListener, TransactionINotificationManagerSetNotificationsShownFromListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerSetNotificationsShownFromListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerSetNotificationsShownFromListener, _err)
 	}
@@ -6072,7 +6080,9 @@ func (p *NotificationManagerProxy) GetActiveNotificationsFromListener(
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
-		{
+		if keys == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(keys)))
 			for _, _item := range keys {
 				_data.WriteString16(_item)
@@ -6088,7 +6098,9 @@ func (p *NotificationManagerProxy) GetActiveNotificationsFromListener(
 					return _result, _err
 				}
 			case 1:
-				{
+				if keys == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(keys)))
 					for _, _item := range keys {
 						_data.WriteString16(_item)
@@ -6100,7 +6112,7 @@ func (p *NotificationManagerProxy) GetActiveNotificationsFromListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetActiveNotificationsFromListener, TransactionINotificationManagerGetActiveNotificationsFromListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetActiveNotificationsFromListener)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetActiveNotificationsFromListener, _err)
 	}
@@ -6183,7 +6195,7 @@ func (p *NotificationManagerProxy) GetSnoozedNotificationsFromListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetSnoozedNotificationsFromListener, TransactionINotificationManagerGetSnoozedNotificationsFromListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetSnoozedNotificationsFromListener)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetSnoozedNotificationsFromListener, _err)
 	}
@@ -6261,7 +6273,7 @@ func (p *NotificationManagerProxy) ClearRequestedListenerHints(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerClearRequestedListenerHints, TransactionINotificationManagerClearRequestedListenerHints)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerClearRequestedListenerHints)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerClearRequestedListenerHints, _err)
 	}
@@ -6334,7 +6346,7 @@ func (p *NotificationManagerProxy) RequestHintsFromListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerRequestHintsFromListener, TransactionINotificationManagerRequestHintsFromListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerRequestHintsFromListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerRequestHintsFromListener, _err)
 	}
@@ -6402,7 +6414,7 @@ func (p *NotificationManagerProxy) GetHintsFromListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetHintsFromListener, TransactionINotificationManagerGetHintsFromListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetHintsFromListener)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetHintsFromListener, _err)
 	}
@@ -6451,7 +6463,7 @@ func (p *NotificationManagerProxy) GetHintsFromListenerNoToken(
 	}()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetHintsFromListenerNoToken, TransactionINotificationManagerGetHintsFromListenerNoToken)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetHintsFromListenerNoToken)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetHintsFromListenerNoToken, _err)
 	}
@@ -6524,7 +6536,7 @@ func (p *NotificationManagerProxy) RequestInterruptionFilterFromListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerRequestInterruptionFilterFromListener, TransactionINotificationManagerRequestInterruptionFilterFromListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerRequestInterruptionFilterFromListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerRequestInterruptionFilterFromListener, _err)
 	}
@@ -6592,7 +6604,7 @@ func (p *NotificationManagerProxy) GetInterruptionFilterFromListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetInterruptionFilterFromListener, TransactionINotificationManagerGetInterruptionFilterFromListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetInterruptionFilterFromListener)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetInterruptionFilterFromListener, _err)
 	}
@@ -6670,7 +6682,7 @@ func (p *NotificationManagerProxy) SetOnNotificationPostedTrimFromListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerSetOnNotificationPostedTrimFromListener, TransactionINotificationManagerSetOnNotificationPostedTrimFromListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerSetOnNotificationPostedTrimFromListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerSetOnNotificationPostedTrimFromListener, _err)
 	}
@@ -6740,7 +6752,7 @@ func (p *NotificationManagerProxy) SetInterruptionFilter(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerSetInterruptionFilter, TransactionINotificationManagerSetInterruptionFilter)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerSetInterruptionFilter)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerSetInterruptionFilter, _err)
 	}
@@ -6830,7 +6842,7 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelGroupFromPrivilegedL
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerUpdateNotificationChannelGroupFromPrivilegedListener, TransactionINotificationManagerUpdateNotificationChannelGroupFromPrivilegedListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerUpdateNotificationChannelGroupFromPrivilegedListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerUpdateNotificationChannelGroupFromPrivilegedListener, _err)
 	}
@@ -6925,7 +6937,7 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelFromPrivilegedListen
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerUpdateNotificationChannelFromPrivilegedListener, TransactionINotificationManagerUpdateNotificationChannelFromPrivilegedListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerUpdateNotificationChannelFromPrivilegedListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerUpdateNotificationChannelFromPrivilegedListener, _err)
 	}
@@ -7009,7 +7021,7 @@ func (p *NotificationManagerProxy) GetNotificationChannelsFromPrivilegedListener
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetNotificationChannelsFromPrivilegedListener, TransactionINotificationManagerGetNotificationChannelsFromPrivilegedListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetNotificationChannelsFromPrivilegedListener)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetNotificationChannelsFromPrivilegedListener, _err)
 	}
@@ -7103,7 +7115,7 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroupsFromPrivilegedLis
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetNotificationChannelGroupsFromPrivilegedListener, TransactionINotificationManagerGetNotificationChannelGroupsFromPrivilegedListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetNotificationChannelGroupsFromPrivilegedListener)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetNotificationChannelGroupsFromPrivilegedListener, _err)
 	}
@@ -7192,7 +7204,7 @@ func (p *NotificationManagerProxy) ApplyEnqueuedAdjustmentFromAssistant(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerApplyEnqueuedAdjustmentFromAssistant, TransactionINotificationManagerApplyEnqueuedAdjustmentFromAssistant)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerApplyEnqueuedAdjustmentFromAssistant)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerApplyEnqueuedAdjustmentFromAssistant, _err)
 	}
@@ -7271,7 +7283,7 @@ func (p *NotificationManagerProxy) ApplyAdjustmentFromAssistant(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerApplyAdjustmentFromAssistant, TransactionINotificationManagerApplyAdjustmentFromAssistant)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerApplyAdjustmentFromAssistant)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerApplyAdjustmentFromAssistant, _err)
 	}
@@ -7329,7 +7341,9 @@ func (p *NotificationManagerProxy) ApplyAdjustmentsFromAssistant(
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
 			return _err
 		}
-		{
+		if adjustments == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(adjustments)))
 			for _, _item := range adjustments {
 				_data.WriteInt32(1)
@@ -7347,7 +7361,9 @@ func (p *NotificationManagerProxy) ApplyAdjustmentsFromAssistant(
 					return _err
 				}
 			case 1:
-				{
+				if adjustments == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(adjustments)))
 					for _, _item := range adjustments {
 						_data.WriteInt32(1)
@@ -7360,7 +7376,7 @@ func (p *NotificationManagerProxy) ApplyAdjustmentsFromAssistant(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerApplyAdjustmentsFromAssistant, TransactionINotificationManagerApplyAdjustmentsFromAssistant)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerApplyAdjustmentsFromAssistant)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerApplyAdjustmentsFromAssistant, _err)
 	}
@@ -7433,7 +7449,7 @@ func (p *NotificationManagerProxy) UnsnoozeNotificationFromAssistant(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerUnsnoozeNotificationFromAssistant, TransactionINotificationManagerUnsnoozeNotificationFromAssistant)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerUnsnoozeNotificationFromAssistant)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerUnsnoozeNotificationFromAssistant, _err)
 	}
@@ -7506,7 +7522,7 @@ func (p *NotificationManagerProxy) UnsnoozeNotificationFromSystemListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerUnsnoozeNotificationFromSystemListener, TransactionINotificationManagerUnsnoozeNotificationFromSystemListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerUnsnoozeNotificationFromSystemListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerUnsnoozeNotificationFromSystemListener, _err)
 	}
@@ -7550,7 +7566,7 @@ func (p *NotificationManagerProxy) GetEffectsSuppressor(
 	}()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetEffectsSuppressor, TransactionINotificationManagerGetEffectsSuppressor)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetEffectsSuppressor)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetEffectsSuppressor, _err)
 	}
@@ -7625,7 +7641,7 @@ func (p *NotificationManagerProxy) MatchesCallFilter(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerMatchesCallFilter, TransactionINotificationManagerMatchesCallFilter)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerMatchesCallFilter)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerMatchesCallFilter, _err)
 	}
@@ -7690,7 +7706,7 @@ func (p *NotificationManagerProxy) CleanUpCallersAfter(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerCleanUpCallersAfter, TransactionINotificationManagerCleanUpCallersAfter)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerCleanUpCallersAfter)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerCleanUpCallersAfter, _err)
 	}
@@ -7745,7 +7761,7 @@ func (p *NotificationManagerProxy) IsSystemConditionProviderEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerIsSystemConditionProviderEnabled, TransactionINotificationManagerIsSystemConditionProviderEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerIsSystemConditionProviderEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerIsSystemConditionProviderEnabled, _err)
 	}
@@ -7811,7 +7827,7 @@ func (p *NotificationManagerProxy) IsNotificationListenerAccessGranted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerIsNotificationListenerAccessGranted, TransactionINotificationManagerIsNotificationListenerAccessGranted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerIsNotificationListenerAccessGranted)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerIsNotificationListenerAccessGranted, _err)
 	}
@@ -7882,7 +7898,7 @@ func (p *NotificationManagerProxy) IsNotificationListenerAccessGrantedForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerIsNotificationListenerAccessGrantedForUser, TransactionINotificationManagerIsNotificationListenerAccessGrantedForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerIsNotificationListenerAccessGrantedForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerIsNotificationListenerAccessGrantedForUser, _err)
 	}
@@ -7948,7 +7964,7 @@ func (p *NotificationManagerProxy) IsNotificationAssistantAccessGranted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerIsNotificationAssistantAccessGranted, TransactionINotificationManagerIsNotificationAssistantAccessGranted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerIsNotificationAssistantAccessGranted)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerIsNotificationAssistantAccessGranted, _err)
 	}
@@ -8024,7 +8040,7 @@ func (p *NotificationManagerProxy) SetNotificationListenerAccessGranted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerSetNotificationListenerAccessGranted, TransactionINotificationManagerSetNotificationListenerAccessGranted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerSetNotificationListenerAccessGranted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerSetNotificationListenerAccessGranted, _err)
 	}
@@ -8090,7 +8106,7 @@ func (p *NotificationManagerProxy) SetNotificationAssistantAccessGranted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerSetNotificationAssistantAccessGranted, TransactionINotificationManagerSetNotificationAssistantAccessGranted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerSetNotificationAssistantAccessGranted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerSetNotificationAssistantAccessGranted, _err)
 	}
@@ -8166,7 +8182,7 @@ func (p *NotificationManagerProxy) SetNotificationListenerAccessGrantedForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerSetNotificationListenerAccessGrantedForUser, TransactionINotificationManagerSetNotificationListenerAccessGrantedForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerSetNotificationListenerAccessGrantedForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerSetNotificationListenerAccessGrantedForUser, _err)
 	}
@@ -8237,7 +8253,7 @@ func (p *NotificationManagerProxy) SetNotificationAssistantAccessGrantedForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerSetNotificationAssistantAccessGrantedForUser, TransactionINotificationManagerSetNotificationAssistantAccessGrantedForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerSetNotificationAssistantAccessGrantedForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerSetNotificationAssistantAccessGrantedForUser, _err)
 	}
@@ -8276,7 +8292,7 @@ func (p *NotificationManagerProxy) GetEnabledNotificationListenerPackages(
 	}()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetEnabledNotificationListenerPackages, TransactionINotificationManagerGetEnabledNotificationListenerPackages)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetEnabledNotificationListenerPackages)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetEnabledNotificationListenerPackages, _err)
 	}
@@ -8349,7 +8365,7 @@ func (p *NotificationManagerProxy) GetEnabledNotificationListeners(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetEnabledNotificationListeners, TransactionINotificationManagerGetEnabledNotificationListeners)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetEnabledNotificationListeners)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetEnabledNotificationListeners, _err)
 	}
@@ -8427,7 +8443,7 @@ func (p *NotificationManagerProxy) GetAllowedNotificationAssistantForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetAllowedNotificationAssistantForUser, TransactionINotificationManagerGetAllowedNotificationAssistantForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetAllowedNotificationAssistantForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetAllowedNotificationAssistantForUser, _err)
 	}
@@ -8476,7 +8492,7 @@ func (p *NotificationManagerProxy) GetAllowedNotificationAssistant(
 	}()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetAllowedNotificationAssistant, TransactionINotificationManagerGetAllowedNotificationAssistant)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetAllowedNotificationAssistant)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetAllowedNotificationAssistant, _err)
 	}
@@ -8525,7 +8541,7 @@ func (p *NotificationManagerProxy) GetDefaultNotificationAssistant(
 	}()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetDefaultNotificationAssistant, TransactionINotificationManagerGetDefaultNotificationAssistant)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetDefaultNotificationAssistant)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetDefaultNotificationAssistant, _err)
 	}
@@ -8595,7 +8611,7 @@ func (p *NotificationManagerProxy) SetNASMigrationDoneAndResetDefault(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerSetNASMigrationDoneAndResetDefault, TransactionINotificationManagerSetNASMigrationDoneAndResetDefault)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerSetNASMigrationDoneAndResetDefault)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerSetNASMigrationDoneAndResetDefault, _err)
 	}
@@ -8655,7 +8671,7 @@ func (p *NotificationManagerProxy) HasEnabledNotificationListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerHasEnabledNotificationListener, TransactionINotificationManagerHasEnabledNotificationListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerHasEnabledNotificationListener)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerHasEnabledNotificationListener, _err)
 	}
@@ -8699,7 +8715,7 @@ func (p *NotificationManagerProxy) GetZenMode(
 	}()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetZenMode, TransactionINotificationManagerGetZenMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetZenMode)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetZenMode, _err)
 	}
@@ -8743,7 +8759,7 @@ func (p *NotificationManagerProxy) GetZenModeConfig(
 	}()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetZenModeConfig, TransactionINotificationManagerGetZenModeConfig)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetZenModeConfig)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetZenModeConfig, _err)
 	}
@@ -8792,7 +8808,7 @@ func (p *NotificationManagerProxy) GetConsolidatedNotificationPolicy(
 	}()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetConsolidatedNotificationPolicy, TransactionINotificationManagerGetConsolidatedNotificationPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetConsolidatedNotificationPolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetConsolidatedNotificationPolicy, _err)
 	}
@@ -8878,7 +8894,7 @@ func (p *NotificationManagerProxy) SetZenMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerSetZenMode, TransactionINotificationManagerSetZenMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerSetZenMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerSetZenMode, _err)
 	}
@@ -8923,7 +8939,9 @@ func (p *NotificationManagerProxy) NotifyConditions(
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(provider), p.Remote.Transport()); _err != nil {
 			return _err
 		}
-		{
+		if conditions == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(conditions)))
 			for _, _item := range conditions {
 				_data.WriteInt32(1)
@@ -8943,7 +8961,9 @@ func (p *NotificationManagerProxy) NotifyConditions(
 					return _err
 				}
 			case 2:
-				{
+				if conditions == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(conditions)))
 					for _, _item := range conditions {
 						_data.WriteInt32(1)
@@ -8956,7 +8976,7 @@ func (p *NotificationManagerProxy) NotifyConditions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerNotifyConditions, TransactionINotificationManagerNotifyConditions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerNotifyConditions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerNotifyConditions, _err)
 	}
@@ -9000,7 +9020,7 @@ func (p *NotificationManagerProxy) IsNotificationPolicyAccessGranted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerIsNotificationPolicyAccessGranted, TransactionINotificationManagerIsNotificationPolicyAccessGranted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerIsNotificationPolicyAccessGranted)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerIsNotificationPolicyAccessGranted, _err)
 	}
@@ -9060,7 +9080,7 @@ func (p *NotificationManagerProxy) GetNotificationPolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetNotificationPolicy, TransactionINotificationManagerGetNotificationPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetNotificationPolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetNotificationPolicy, _err)
 	}
@@ -9141,7 +9161,7 @@ func (p *NotificationManagerProxy) SetNotificationPolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerSetNotificationPolicy, TransactionINotificationManagerSetNotificationPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerSetNotificationPolicy)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerSetNotificationPolicy, _err)
 	}
@@ -9196,7 +9216,7 @@ func (p *NotificationManagerProxy) IsNotificationPolicyAccessGrantedForPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerIsNotificationPolicyAccessGrantedForPackage, TransactionINotificationManagerIsNotificationPolicyAccessGrantedForPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerIsNotificationPolicyAccessGrantedForPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerIsNotificationPolicyAccessGrantedForPackage, _err)
 	}
@@ -9261,7 +9281,7 @@ func (p *NotificationManagerProxy) SetNotificationPolicyAccessGranted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerSetNotificationPolicyAccessGranted, TransactionINotificationManagerSetNotificationPolicyAccessGranted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerSetNotificationPolicyAccessGranted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerSetNotificationPolicyAccessGranted, _err)
 	}
@@ -9326,7 +9346,7 @@ func (p *NotificationManagerProxy) SetNotificationPolicyAccessGrantedForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerSetNotificationPolicyAccessGrantedForUser, TransactionINotificationManagerSetNotificationPolicyAccessGrantedForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerSetNotificationPolicyAccessGrantedForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerSetNotificationPolicyAccessGrantedForUser, _err)
 	}
@@ -9365,7 +9385,7 @@ func (p *NotificationManagerProxy) GetDefaultZenPolicy(
 	}()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetDefaultZenPolicy, TransactionINotificationManagerGetDefaultZenPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetDefaultZenPolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetDefaultZenPolicy, _err)
 	}
@@ -9430,7 +9450,7 @@ func (p *NotificationManagerProxy) GetAutomaticZenRule(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetAutomaticZenRule, TransactionINotificationManagerGetAutomaticZenRule)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetAutomaticZenRule)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetAutomaticZenRule, _err)
 	}
@@ -9479,7 +9499,7 @@ func (p *NotificationManagerProxy) GetAutomaticZenRules(
 	}()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetAutomaticZenRules, TransactionINotificationManagerGetAutomaticZenRules)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetAutomaticZenRules)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetAutomaticZenRules, _err)
 	}
@@ -9542,7 +9562,7 @@ func (p *NotificationManagerProxy) GetZenRules(
 	}()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetZenRules, TransactionINotificationManagerGetZenRules)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetZenRules)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetZenRules, _err)
 	}
@@ -9636,7 +9656,7 @@ func (p *NotificationManagerProxy) AddAutomaticZenRule(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerAddAutomaticZenRule, TransactionINotificationManagerAddAutomaticZenRule)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerAddAutomaticZenRule)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerAddAutomaticZenRule, _err)
 	}
@@ -9712,7 +9732,7 @@ func (p *NotificationManagerProxy) UpdateAutomaticZenRule(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerUpdateAutomaticZenRule, TransactionINotificationManagerUpdateAutomaticZenRule)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerUpdateAutomaticZenRule)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerUpdateAutomaticZenRule, _err)
 	}
@@ -9777,7 +9797,7 @@ func (p *NotificationManagerProxy) RemoveAutomaticZenRule(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerRemoveAutomaticZenRule, TransactionINotificationManagerRemoveAutomaticZenRule)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerRemoveAutomaticZenRule)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerRemoveAutomaticZenRule, _err)
 	}
@@ -9842,7 +9862,7 @@ func (p *NotificationManagerProxy) RemoveAutomaticZenRules(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerRemoveAutomaticZenRules, TransactionINotificationManagerRemoveAutomaticZenRules)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerRemoveAutomaticZenRules)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerRemoveAutomaticZenRules, _err)
 	}
@@ -9908,7 +9928,7 @@ func (p *NotificationManagerProxy) GetRuleInstanceCount(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetRuleInstanceCount, TransactionINotificationManagerGetRuleInstanceCount)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetRuleInstanceCount)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetRuleInstanceCount, _err)
 	}
@@ -9968,7 +9988,7 @@ func (p *NotificationManagerProxy) GetAutomaticZenRuleState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetAutomaticZenRuleState, TransactionINotificationManagerGetAutomaticZenRuleState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetAutomaticZenRuleState)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetAutomaticZenRuleState, _err)
 	}
@@ -10039,7 +10059,7 @@ func (p *NotificationManagerProxy) SetAutomaticZenRuleState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerSetAutomaticZenRuleState, TransactionINotificationManagerSetAutomaticZenRuleState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerSetAutomaticZenRuleState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerSetAutomaticZenRuleState, _err)
 	}
@@ -10094,7 +10114,7 @@ func (p *NotificationManagerProxy) GetBackupPayload(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetBackupPayload, TransactionINotificationManagerGetBackupPayload)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetBackupPayload)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetBackupPayload, _err)
 	}
@@ -10145,29 +10165,21 @@ func (p *NotificationManagerProxy) ApplyRestore(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if payload == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(payload)
-		}
+		_data.WriteByteArray(payload)
 		_data.WriteInt32(user)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if payload == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(payload)
-				}
+				_data.WriteByteArray(payload)
 			case 1:
 				_data.WriteInt32(user)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerApplyRestore, TransactionINotificationManagerApplyRestore)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerApplyRestore)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerApplyRestore, _err)
 	}
@@ -10227,7 +10239,7 @@ func (p *NotificationManagerProxy) GetAppActiveNotifications(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetAppActiveNotifications, TransactionINotificationManagerGetAppActiveNotifications)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetAppActiveNotifications)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetAppActiveNotifications, _err)
 	}
@@ -10297,7 +10309,7 @@ func (p *NotificationManagerProxy) SetNotificationDelegate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerSetNotificationDelegate, TransactionINotificationManagerSetNotificationDelegate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerSetNotificationDelegate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerSetNotificationDelegate, _err)
 	}
@@ -10352,7 +10364,7 @@ func (p *NotificationManagerProxy) GetNotificationDelegate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetNotificationDelegate, TransactionINotificationManagerGetNotificationDelegate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetNotificationDelegate)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetNotificationDelegate, _err)
 	}
@@ -10422,7 +10434,7 @@ func (p *NotificationManagerProxy) CanNotifyAsPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerCanNotifyAsPackage, TransactionINotificationManagerCanNotifyAsPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerCanNotifyAsPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerCanNotifyAsPackage, _err)
 	}
@@ -10492,7 +10504,7 @@ func (p *NotificationManagerProxy) CanUseFullScreenIntent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerCanUseFullScreenIntent, TransactionINotificationManagerCanUseFullScreenIntent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerCanUseFullScreenIntent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerCanUseFullScreenIntent, _err)
 	}
@@ -10557,7 +10569,7 @@ func (p *NotificationManagerProxy) SetPrivateNotificationsAllowed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerSetPrivateNotificationsAllowed, TransactionINotificationManagerSetPrivateNotificationsAllowed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerSetPrivateNotificationsAllowed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerSetPrivateNotificationsAllowed, _err)
 	}
@@ -10596,7 +10608,7 @@ func (p *NotificationManagerProxy) GetPrivateNotificationsAllowed(
 	}()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetPrivateNotificationsAllowed, TransactionINotificationManagerGetPrivateNotificationsAllowed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetPrivateNotificationsAllowed)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetPrivateNotificationsAllowed, _err)
 	}
@@ -10651,13 +10663,16 @@ func (p *NotificationManagerProxy) PullStats(
 		"J",
 		"I",
 		"Z",
+		"Ljava/util/List;",
 	}
+	_sent3 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(startNs)
 		_data.WriteInt32(report)
 		_data.WriteBool(doAgg)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent3 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
@@ -10666,11 +10681,13 @@ func (p *NotificationManagerProxy) PullStats(
 				_data.WriteInt32(report)
 			case 2:
 				_data.WriteBool(doAgg)
+			case 3:
+				_sent3 = true
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerPullStats, TransactionINotificationManagerPullStats)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerPullStats)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerPullStats, _err)
 	}
@@ -10699,19 +10716,21 @@ func (p *NotificationManagerProxy) PullStats(
 	if _err != nil {
 		return _result, _err
 	}
-	_outCount0, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _outCount0 > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _outCount0)
-	}
-	if _outCount0 >= 0 {
-		(*stats) = make([]int32, _outCount0)
-		for _i := int32(0); _i < _outCount0; _i++ {
-			(*stats)[_i], _err = _reply.ReadParcelFileDescriptor()
-			if _err != nil {
-				return _result, _err
+	if _sent3 {
+		_outCount0, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _result, _err
+		}
+		if _outCount0 > 1000000 {
+			return _result, fmt.Errorf("array count too large: %d", _outCount0)
+		}
+		if _outCount0 >= 0 {
+			(*stats) = make([]int32, _outCount0)
+			for _i := int32(0); _i < _outCount0; _i++ {
+				(*stats)[_i], _err = _reply.ReadParcelFileDescriptor()
+				if _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -10757,7 +10776,7 @@ func (p *NotificationManagerProxy) GetListenerFilter(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerGetListenerFilter, TransactionINotificationManagerGetListenerFilter)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerGetListenerFilter)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerGetListenerFilter, _err)
 	}
@@ -10844,7 +10863,7 @@ func (p *NotificationManagerProxy) SetListenerFilter(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerSetListenerFilter, TransactionINotificationManagerSetListenerFilter)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerSetListenerFilter)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerSetListenerFilter, _err)
 	}
@@ -10900,7 +10919,9 @@ func (p *NotificationManagerProxy) MigrateNotificationFilter(
 			return _err
 		}
 		_data.WriteInt32(defaultTypes)
-		{
+		if disallowedPkgs == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(disallowedPkgs)))
 			for _, _item := range disallowedPkgs {
 				_data.WriteString16(_item)
@@ -10917,7 +10938,9 @@ func (p *NotificationManagerProxy) MigrateNotificationFilter(
 			case 1:
 				_data.WriteInt32(defaultTypes)
 			case 2:
-				{
+				if disallowedPkgs == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(disallowedPkgs)))
 					for _, _item := range disallowedPkgs {
 						_data.WriteString16(_item)
@@ -10927,7 +10950,7 @@ func (p *NotificationManagerProxy) MigrateNotificationFilter(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerMigrateNotificationFilter, TransactionINotificationManagerMigrateNotificationFilter)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerMigrateNotificationFilter)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerMigrateNotificationFilter, _err)
 	}
@@ -10987,7 +11010,7 @@ func (p *NotificationManagerProxy) SetToastRateLimitingEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerSetToastRateLimitingEnabled, TransactionINotificationManagerSetToastRateLimitingEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerSetToastRateLimitingEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerSetToastRateLimitingEnabled, _err)
 	}
@@ -11066,7 +11089,7 @@ func (p *NotificationManagerProxy) RegisterCallNotificationEventListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerRegisterCallNotificationEventListener, TransactionINotificationManagerRegisterCallNotificationEventListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerRegisterCallNotificationEventListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerRegisterCallNotificationEventListener, _err)
 	}
@@ -11150,7 +11173,7 @@ func (p *NotificationManagerProxy) UnregisterCallNotificationEventListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINotificationManager, MethodINotificationManagerUnregisterCallNotificationEventListener, TransactionINotificationManagerUnregisterCallNotificationEventListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationManager, MethodINotificationManagerUnregisterCallNotificationEventListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationManager, MethodINotificationManagerUnregisterCallNotificationEventListener, _err)
 	}

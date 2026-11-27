@@ -76,7 +76,7 @@ func (p *MeasurementCorrectionsInterfaceProxy) SetCorrections(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMeasurementCorrectionsInterface, MethodIMeasurementCorrectionsInterfaceSetCorrections, TransactionIMeasurementCorrectionsInterfaceSetCorrections)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIMeasurementCorrectionsInterface, MethodIMeasurementCorrectionsInterfaceSetCorrections, TransactionIMeasurementCorrectionsInterfaceSetCorrections)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMeasurementCorrectionsInterface, MethodIMeasurementCorrectionsInterfaceSetCorrections, _err)
 	}
@@ -139,7 +139,7 @@ func (p *MeasurementCorrectionsInterfaceProxy) SetCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMeasurementCorrectionsInterface, MethodIMeasurementCorrectionsInterfaceSetCallback, TransactionIMeasurementCorrectionsInterfaceSetCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIMeasurementCorrectionsInterface, MethodIMeasurementCorrectionsInterfaceSetCallback, TransactionIMeasurementCorrectionsInterfaceSetCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMeasurementCorrectionsInterface, MethodIMeasurementCorrectionsInterfaceSetCallback, _err)
 	}

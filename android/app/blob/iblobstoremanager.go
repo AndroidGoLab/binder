@@ -115,7 +115,7 @@ func (p *BlobStoreManagerProxy) CreateSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBlobStoreManager, MethodIBlobStoreManagerCreateSession, TransactionIBlobStoreManagerCreateSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerCreateSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobStoreManager, MethodIBlobStoreManagerCreateSession, _err)
 	}
@@ -184,7 +184,7 @@ func (p *BlobStoreManagerProxy) OpenSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBlobStoreManager, MethodIBlobStoreManagerOpenSession, TransactionIBlobStoreManagerOpenSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerOpenSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobStoreManager, MethodIBlobStoreManagerOpenSession, _err)
 	}
@@ -263,7 +263,7 @@ func (p *BlobStoreManagerProxy) OpenBlob(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBlobStoreManager, MethodIBlobStoreManagerOpenBlob, TransactionIBlobStoreManagerOpenBlob)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerOpenBlob)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobStoreManager, MethodIBlobStoreManagerOpenBlob, _err)
 	}
@@ -328,7 +328,7 @@ func (p *BlobStoreManagerProxy) AbandonSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBlobStoreManager, MethodIBlobStoreManagerAbandonSession, TransactionIBlobStoreManagerAbandonSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerAbandonSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobStoreManager, MethodIBlobStoreManagerAbandonSession, _err)
 	}
@@ -413,7 +413,7 @@ func (p *BlobStoreManagerProxy) AcquireLease(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBlobStoreManager, MethodIBlobStoreManagerAcquireLease, TransactionIBlobStoreManagerAcquireLease)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerAcquireLease)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobStoreManager, MethodIBlobStoreManagerAcquireLease, _err)
 	}
@@ -484,7 +484,7 @@ func (p *BlobStoreManagerProxy) ReleaseLease(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBlobStoreManager, MethodIBlobStoreManagerReleaseLease, TransactionIBlobStoreManagerReleaseLease)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerReleaseLease)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobStoreManager, MethodIBlobStoreManagerReleaseLease, _err)
 	}
@@ -539,7 +539,7 @@ func (p *BlobStoreManagerProxy) ReleaseAllLeases(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBlobStoreManager, MethodIBlobStoreManagerReleaseAllLeases, TransactionIBlobStoreManagerReleaseAllLeases)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerReleaseAllLeases)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobStoreManager, MethodIBlobStoreManagerReleaseAllLeases, _err)
 	}
@@ -594,7 +594,7 @@ func (p *BlobStoreManagerProxy) GetRemainingLeaseQuotaBytes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBlobStoreManager, MethodIBlobStoreManagerGetRemainingLeaseQuotaBytes, TransactionIBlobStoreManagerGetRemainingLeaseQuotaBytes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerGetRemainingLeaseQuotaBytes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobStoreManager, MethodIBlobStoreManagerGetRemainingLeaseQuotaBytes, _err)
 	}
@@ -664,7 +664,7 @@ func (p *BlobStoreManagerProxy) WaitForIdle(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBlobStoreManager, MethodIBlobStoreManagerWaitForIdle, TransactionIBlobStoreManagerWaitForIdle)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerWaitForIdle)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobStoreManager, MethodIBlobStoreManagerWaitForIdle, _err)
 	}
@@ -724,7 +724,7 @@ func (p *BlobStoreManagerProxy) QueryBlobsForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBlobStoreManager, MethodIBlobStoreManagerQueryBlobsForUser, TransactionIBlobStoreManagerQueryBlobsForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerQueryBlobsForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobStoreManager, MethodIBlobStoreManagerQueryBlobsForUser, _err)
 	}
@@ -802,7 +802,7 @@ func (p *BlobStoreManagerProxy) DeleteBlob(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBlobStoreManager, MethodIBlobStoreManagerDeleteBlob, TransactionIBlobStoreManagerDeleteBlob)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerDeleteBlob)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobStoreManager, MethodIBlobStoreManagerDeleteBlob, _err)
 	}
@@ -857,7 +857,7 @@ func (p *BlobStoreManagerProxy) GetLeasedBlobs(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBlobStoreManager, MethodIBlobStoreManagerGetLeasedBlobs, TransactionIBlobStoreManagerGetLeasedBlobs)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerGetLeasedBlobs)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobStoreManager, MethodIBlobStoreManagerGetLeasedBlobs, _err)
 	}
@@ -946,7 +946,7 @@ func (p *BlobStoreManagerProxy) GetLeaseInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBlobStoreManager, MethodIBlobStoreManagerGetLeaseInfo, TransactionIBlobStoreManagerGetLeaseInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerGetLeaseInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobStoreManager, MethodIBlobStoreManagerGetLeaseInfo, _err)
 	}

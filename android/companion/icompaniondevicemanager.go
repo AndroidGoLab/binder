@@ -215,7 +215,7 @@ func (p *CompanionDeviceManagerProxy) Associate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerAssociate, TransactionICompanionDeviceManagerAssociate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerAssociate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerAssociate, _err)
 	}
@@ -279,7 +279,7 @@ func (p *CompanionDeviceManagerProxy) GetAssociations(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerGetAssociations, TransactionICompanionDeviceManagerGetAssociations)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerGetAssociations)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerGetAssociations, _err)
 	}
@@ -357,7 +357,7 @@ func (p *CompanionDeviceManagerProxy) GetAllAssociationsForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerGetAllAssociationsForUser, TransactionICompanionDeviceManagerGetAllAssociationsForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerGetAllAssociationsForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerGetAllAssociationsForUser, _err)
 	}
@@ -444,7 +444,7 @@ func (p *CompanionDeviceManagerProxy) LegacyDisassociate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerLegacyDisassociate, TransactionICompanionDeviceManagerLegacyDisassociate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerLegacyDisassociate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerLegacyDisassociate, _err)
 	}
@@ -499,7 +499,7 @@ func (p *CompanionDeviceManagerProxy) Disassociate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerDisassociate, TransactionICompanionDeviceManagerDisassociate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerDisassociate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerDisassociate, _err)
 	}
@@ -560,7 +560,7 @@ func (p *CompanionDeviceManagerProxy) HasNotificationAccess(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerHasNotificationAccess, TransactionICompanionDeviceManagerHasNotificationAccess)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerHasNotificationAccess)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerHasNotificationAccess, _err)
 	}
@@ -635,7 +635,7 @@ func (p *CompanionDeviceManagerProxy) RequestNotificationAccess(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerRequestNotificationAccess, TransactionICompanionDeviceManagerRequestNotificationAccess)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerRequestNotificationAccess)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerRequestNotificationAccess, _err)
 	}
@@ -715,7 +715,7 @@ func (p *CompanionDeviceManagerProxy) IsDeviceAssociatedForWifiConnection(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerIsDeviceAssociatedForWifiConnection, TransactionICompanionDeviceManagerIsDeviceAssociatedForWifiConnection)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerIsDeviceAssociatedForWifiConnection)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerIsDeviceAssociatedForWifiConnection, _err)
 	}
@@ -784,7 +784,7 @@ func (p *CompanionDeviceManagerProxy) RegisterDevicePresenceListenerService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerRegisterDevicePresenceListenerService, TransactionICompanionDeviceManagerRegisterDevicePresenceListenerService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerRegisterDevicePresenceListenerService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerRegisterDevicePresenceListenerService, _err)
 	}
@@ -848,7 +848,7 @@ func (p *CompanionDeviceManagerProxy) UnregisterDevicePresenceListenerService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerUnregisterDevicePresenceListenerService, TransactionICompanionDeviceManagerUnregisterDevicePresenceListenerService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerUnregisterDevicePresenceListenerService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerUnregisterDevicePresenceListenerService, _err)
 	}
@@ -913,7 +913,7 @@ func (p *CompanionDeviceManagerProxy) CanPairWithoutPrompt(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerCanPairWithoutPrompt, TransactionICompanionDeviceManagerCanPairWithoutPrompt)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerCanPairWithoutPrompt)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerCanPairWithoutPrompt, _err)
 	}
@@ -971,11 +971,7 @@ func (p *CompanionDeviceManagerProxy) CreateAssociation(
 		_data.WriteString16(packageName)
 		_data.WriteString16(macAddress)
 		_data.WriteInt32(_identity.UserID)
-		if certificate == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(certificate)
-		}
+		_data.WriteByteArray(certificate)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -987,16 +983,12 @@ func (p *CompanionDeviceManagerProxy) CreateAssociation(
 			case 2:
 				_data.WriteInt32(_identity.UserID)
 			case 3:
-				if certificate == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(certificate)
-				}
+				_data.WriteByteArray(certificate)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerCreateAssociation, TransactionICompanionDeviceManagerCreateAssociation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerCreateAssociation)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerCreateAssociation, _err)
 	}
@@ -1064,7 +1056,7 @@ func (p *CompanionDeviceManagerProxy) AddOnAssociationsChangedListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerAddOnAssociationsChangedListener, TransactionICompanionDeviceManagerAddOnAssociationsChangedListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerAddOnAssociationsChangedListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerAddOnAssociationsChangedListener, _err)
 	}
@@ -1137,7 +1129,7 @@ func (p *CompanionDeviceManagerProxy) RemoveOnAssociationsChangedListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerRemoveOnAssociationsChangedListener, TransactionICompanionDeviceManagerRemoveOnAssociationsChangedListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerRemoveOnAssociationsChangedListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerRemoveOnAssociationsChangedListener, _err)
 	}
@@ -1205,7 +1197,7 @@ func (p *CompanionDeviceManagerProxy) AddOnTransportsChangedListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerAddOnTransportsChangedListener, TransactionICompanionDeviceManagerAddOnTransportsChangedListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerAddOnTransportsChangedListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerAddOnTransportsChangedListener, _err)
 	}
@@ -1273,7 +1265,7 @@ func (p *CompanionDeviceManagerProxy) RemoveOnTransportsChangedListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerRemoveOnTransportsChangedListener, TransactionICompanionDeviceManagerRemoveOnTransportsChangedListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerRemoveOnTransportsChangedListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerRemoveOnTransportsChangedListener, _err)
 	}
@@ -1327,12 +1319,10 @@ func (p *CompanionDeviceManagerProxy) SendMessage(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(messageType)
-		if data == nil {
-			_data.WriteInt32(0)
+		_data.WriteByteArray(data)
+		if associationIds == nil {
+			_data.WriteInt32(-1)
 		} else {
-			_data.WriteByteArray(data)
-		}
-		{
 			_data.WriteInt32(int32(len(associationIds)))
 			for _, _item := range associationIds {
 				_data.WriteInt32(_item)
@@ -1345,13 +1335,11 @@ func (p *CompanionDeviceManagerProxy) SendMessage(
 			case 0:
 				_data.WriteInt32(messageType)
 			case 1:
-				if data == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(data)
-				}
+				_data.WriteByteArray(data)
 			case 2:
-				{
+				if associationIds == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(associationIds)))
 					for _, _item := range associationIds {
 						_data.WriteInt32(_item)
@@ -1361,7 +1349,7 @@ func (p *CompanionDeviceManagerProxy) SendMessage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerSendMessage, TransactionICompanionDeviceManagerSendMessage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerSendMessage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerSendMessage, _err)
 	}
@@ -1429,7 +1417,7 @@ func (p *CompanionDeviceManagerProxy) AddOnMessageReceivedListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerAddOnMessageReceivedListener, TransactionICompanionDeviceManagerAddOnMessageReceivedListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerAddOnMessageReceivedListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerAddOnMessageReceivedListener, _err)
 	}
@@ -1502,7 +1490,7 @@ func (p *CompanionDeviceManagerProxy) RemoveOnMessageReceivedListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerRemoveOnMessageReceivedListener, TransactionICompanionDeviceManagerRemoveOnMessageReceivedListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerRemoveOnMessageReceivedListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerRemoveOnMessageReceivedListener, _err)
 	}
@@ -1562,7 +1550,7 @@ func (p *CompanionDeviceManagerProxy) NotifyDeviceAppeared(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerNotifyDeviceAppeared, TransactionICompanionDeviceManagerNotifyDeviceAppeared)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerNotifyDeviceAppeared)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerNotifyDeviceAppeared, _err)
 	}
@@ -1617,7 +1605,7 @@ func (p *CompanionDeviceManagerProxy) NotifyDeviceDisappeared(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerNotifyDeviceDisappeared, TransactionICompanionDeviceManagerNotifyDeviceDisappeared)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerNotifyDeviceDisappeared)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerNotifyDeviceDisappeared, _err)
 	}
@@ -1685,7 +1673,7 @@ func (p *CompanionDeviceManagerProxy) BuildPermissionTransferUserConsentIntent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerBuildPermissionTransferUserConsentIntent, TransactionICompanionDeviceManagerBuildPermissionTransferUserConsentIntent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerBuildPermissionTransferUserConsentIntent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerBuildPermissionTransferUserConsentIntent, _err)
 	}
@@ -1764,7 +1752,7 @@ func (p *CompanionDeviceManagerProxy) IsPermissionTransferUserConsented(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerIsPermissionTransferUserConsented, TransactionICompanionDeviceManagerIsPermissionTransferUserConsented)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerIsPermissionTransferUserConsented)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerIsPermissionTransferUserConsented, _err)
 	}
@@ -1847,7 +1835,7 @@ func (p *CompanionDeviceManagerProxy) StartSystemDataTransfer(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerStartSystemDataTransfer, TransactionICompanionDeviceManagerStartSystemDataTransfer)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerStartSystemDataTransfer)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerStartSystemDataTransfer, _err)
 	}
@@ -1922,7 +1910,7 @@ func (p *CompanionDeviceManagerProxy) AttachSystemDataTransport(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerAttachSystemDataTransport, TransactionICompanionDeviceManagerAttachSystemDataTransport)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerAttachSystemDataTransport)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerAttachSystemDataTransport, _err)
 	}
@@ -1987,7 +1975,7 @@ func (p *CompanionDeviceManagerProxy) DetachSystemDataTransport(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerDetachSystemDataTransport, TransactionICompanionDeviceManagerDetachSystemDataTransport)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerDetachSystemDataTransport)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerDetachSystemDataTransport, _err)
 	}
@@ -2047,7 +2035,7 @@ func (p *CompanionDeviceManagerProxy) IsCompanionApplicationBound(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerIsCompanionApplicationBound, TransactionICompanionDeviceManagerIsCompanionApplicationBound)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerIsCompanionApplicationBound)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerIsCompanionApplicationBound, _err)
 	}
@@ -2115,7 +2103,7 @@ func (p *CompanionDeviceManagerProxy) BuildAssociationCancellationIntent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerBuildAssociationCancellationIntent, TransactionICompanionDeviceManagerBuildAssociationCancellationIntent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerBuildAssociationCancellationIntent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerBuildAssociationCancellationIntent, _err)
 	}
@@ -2190,7 +2178,7 @@ func (p *CompanionDeviceManagerProxy) EnableSystemDataSync(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerEnableSystemDataSync, TransactionICompanionDeviceManagerEnableSystemDataSync)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerEnableSystemDataSync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerEnableSystemDataSync, _err)
 	}
@@ -2250,7 +2238,7 @@ func (p *CompanionDeviceManagerProxy) DisableSystemDataSync(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerDisableSystemDataSync, TransactionICompanionDeviceManagerDisableSystemDataSync)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerDisableSystemDataSync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerDisableSystemDataSync, _err)
 	}
@@ -2305,7 +2293,7 @@ func (p *CompanionDeviceManagerProxy) EnablePermissionsSync(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerEnablePermissionsSync, TransactionICompanionDeviceManagerEnablePermissionsSync)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerEnablePermissionsSync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerEnablePermissionsSync, _err)
 	}
@@ -2360,7 +2348,7 @@ func (p *CompanionDeviceManagerProxy) DisablePermissionsSync(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerDisablePermissionsSync, TransactionICompanionDeviceManagerDisablePermissionsSync)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerDisablePermissionsSync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerDisablePermissionsSync, _err)
 	}
@@ -2415,7 +2403,7 @@ func (p *CompanionDeviceManagerProxy) GetPermissionSyncRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerGetPermissionSyncRequest, TransactionICompanionDeviceManagerGetPermissionSyncRequest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerGetPermissionSyncRequest)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerGetPermissionSyncRequest, _err)
 	}
@@ -2480,7 +2468,7 @@ func (p *CompanionDeviceManagerProxy) EnableSecureTransport(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerEnableSecureTransport, TransactionICompanionDeviceManagerEnableSecureTransport)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerEnableSecureTransport)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerEnableSecureTransport, _err)
 	}
@@ -2540,7 +2528,7 @@ func (p *CompanionDeviceManagerProxy) SetAssociationTag(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerSetAssociationTag, TransactionICompanionDeviceManagerSetAssociationTag)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerSetAssociationTag)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerSetAssociationTag, _err)
 	}
@@ -2595,7 +2583,7 @@ func (p *CompanionDeviceManagerProxy) ClearAssociationTag(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerClearAssociationTag, TransactionICompanionDeviceManagerClearAssociationTag)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerClearAssociationTag)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerClearAssociationTag, _err)
 	}
@@ -2650,7 +2638,7 @@ func (p *CompanionDeviceManagerProxy) GetBackupPayload(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerGetBackupPayload, TransactionICompanionDeviceManagerGetBackupPayload)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerGetBackupPayload)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerGetBackupPayload, _err)
 	}
@@ -2701,29 +2689,21 @@ func (p *CompanionDeviceManagerProxy) ApplyRestoredPayload(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if payload == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(payload)
-		}
+		_data.WriteByteArray(payload)
 		_data.WriteInt32(_identity.UserID)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if payload == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(payload)
-				}
+				_data.WriteByteArray(payload)
 			case 1:
 				_data.WriteInt32(_identity.UserID)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerApplyRestoredPayload, TransactionICompanionDeviceManagerApplyRestoredPayload)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerApplyRestoredPayload)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerApplyRestoredPayload, _err)
 	}
@@ -2794,7 +2774,7 @@ func (p *CompanionDeviceManagerProxy) StartObservingDevicePresence(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerStartObservingDevicePresence, TransactionICompanionDeviceManagerStartObservingDevicePresence)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerStartObservingDevicePresence)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerStartObservingDevicePresence, _err)
 	}
@@ -2865,7 +2845,7 @@ func (p *CompanionDeviceManagerProxy) StopObservingDevicePresence(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerStopObservingDevicePresence, TransactionICompanionDeviceManagerStopObservingDevicePresence)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerStopObservingDevicePresence)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceManager, MethodICompanionDeviceManagerStopObservingDevicePresence, _err)
 	}

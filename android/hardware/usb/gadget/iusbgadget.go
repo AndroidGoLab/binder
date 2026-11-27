@@ -99,7 +99,7 @@ func (p *UsbGadgetProxy) SetCurrentUsbFunctions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbGadget, MethodIUsbGadgetSetCurrentUsbFunctions, TransactionIUsbGadgetSetCurrentUsbFunctions)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUsbGadget, MethodIUsbGadgetSetCurrentUsbFunctions, TransactionIUsbGadgetSetCurrentUsbFunctions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbGadget, MethodIUsbGadgetSetCurrentUsbFunctions, _err)
 	}
@@ -156,7 +156,7 @@ func (p *UsbGadgetProxy) GetCurrentUsbFunctions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbGadget, MethodIUsbGadgetGetCurrentUsbFunctions, TransactionIUsbGadgetGetCurrentUsbFunctions)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUsbGadget, MethodIUsbGadgetGetCurrentUsbFunctions, TransactionIUsbGadgetGetCurrentUsbFunctions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbGadget, MethodIUsbGadgetGetCurrentUsbFunctions, _err)
 	}
@@ -213,7 +213,7 @@ func (p *UsbGadgetProxy) GetUsbSpeed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbGadget, MethodIUsbGadgetGetUsbSpeed, TransactionIUsbGadgetGetUsbSpeed)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUsbGadget, MethodIUsbGadgetGetUsbSpeed, TransactionIUsbGadgetGetUsbSpeed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbGadget, MethodIUsbGadgetGetUsbSpeed, _err)
 	}
@@ -270,7 +270,7 @@ func (p *UsbGadgetProxy) Reset(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUsbGadget, MethodIUsbGadgetReset, TransactionIUsbGadgetReset)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUsbGadget, MethodIUsbGadgetReset, TransactionIUsbGadgetReset)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbGadget, MethodIUsbGadgetReset, _err)
 	}

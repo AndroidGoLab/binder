@@ -117,9 +117,7 @@ func (u *Equalizer) MarshalParcel(
 			return _err
 		}
 	case EqualizerTagBandLevels:
-		if u.BandLevels == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.BandLevels)))
 			for _, _item := range u.BandLevels {
 				p.WriteInt32(1)
@@ -131,18 +129,14 @@ func (u *Equalizer) MarshalParcel(
 	case EqualizerTagPreset:
 		p.WriteInt32(u.Preset)
 	case EqualizerTagCenterFreqMh:
-		if u.CenterFreqMh == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.CenterFreqMh)))
 			for _, _item := range u.CenterFreqMh {
 				p.WriteInt32(_item)
 			}
 		}
 	case EqualizerTagBandFrequencies:
-		if u.BandFrequencies == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.BandFrequencies)))
 			for _, _item := range u.BandFrequencies {
 				p.WriteInt32(1)
@@ -152,9 +146,7 @@ func (u *Equalizer) MarshalParcel(
 			}
 		}
 	case EqualizerTagPresets:
-		if u.Presets == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.Presets)))
 			for _, _item := range u.Presets {
 				p.WriteInt32(1)

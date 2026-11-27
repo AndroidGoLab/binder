@@ -89,7 +89,7 @@ func (p *PreviewImageProcessorImplProxy) OnOutputSurface(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPreviewImageProcessorImpl, MethodIPreviewImageProcessorImplOnOutputSurface, TransactionIPreviewImageProcessorImplOnOutputSurface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreviewImageProcessorImpl, MethodIPreviewImageProcessorImplOnOutputSurface)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPreviewImageProcessorImpl, MethodIPreviewImageProcessorImplOnOutputSurface, _err)
 	}
@@ -150,7 +150,7 @@ func (p *PreviewImageProcessorImplProxy) OnResolutionUpdate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPreviewImageProcessorImpl, MethodIPreviewImageProcessorImplOnResolutionUpdate, TransactionIPreviewImageProcessorImplOnResolutionUpdate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreviewImageProcessorImpl, MethodIPreviewImageProcessorImplOnResolutionUpdate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPreviewImageProcessorImpl, MethodIPreviewImageProcessorImplOnResolutionUpdate, _err)
 	}
@@ -205,7 +205,7 @@ func (p *PreviewImageProcessorImplProxy) OnImageFormatUpdate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPreviewImageProcessorImpl, MethodIPreviewImageProcessorImplOnImageFormatUpdate, TransactionIPreviewImageProcessorImplOnImageFormatUpdate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreviewImageProcessorImpl, MethodIPreviewImageProcessorImplOnImageFormatUpdate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPreviewImageProcessorImpl, MethodIPreviewImageProcessorImplOnImageFormatUpdate, _err)
 	}
@@ -295,7 +295,7 @@ func (p *PreviewImageProcessorImplProxy) Process(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPreviewImageProcessorImpl, MethodIPreviewImageProcessorImplProcess, TransactionIPreviewImageProcessorImplProcess)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreviewImageProcessorImpl, MethodIPreviewImageProcessorImplProcess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPreviewImageProcessorImpl, MethodIPreviewImageProcessorImplProcess, _err)
 	}

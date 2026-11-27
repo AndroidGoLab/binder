@@ -119,7 +119,7 @@ func (p *ImsConfigProxy) AddImsConfigCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsConfig, MethodIImsConfigAddImsConfigCallback, TransactionIImsConfigAddImsConfigCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsConfig, MethodIImsConfigAddImsConfigCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsConfig, MethodIImsConfigAddImsConfigCallback, _err)
 	}
@@ -187,7 +187,7 @@ func (p *ImsConfigProxy) RemoveImsConfigCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsConfig, MethodIImsConfigRemoveImsConfigCallback, TransactionIImsConfigRemoveImsConfigCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsConfig, MethodIImsConfigRemoveImsConfigCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsConfig, MethodIImsConfigRemoveImsConfigCallback, _err)
 	}
@@ -247,7 +247,7 @@ func (p *ImsConfigProxy) GetConfigInt(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsConfig, MethodIImsConfigGetConfigInt, TransactionIImsConfigGetConfigInt)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsConfig, MethodIImsConfigGetConfigInt)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsConfig, MethodIImsConfigGetConfigInt, _err)
 	}
@@ -307,7 +307,7 @@ func (p *ImsConfigProxy) GetConfigString(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsConfig, MethodIImsConfigGetConfigString, TransactionIImsConfigGetConfigString)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsConfig, MethodIImsConfigGetConfigString)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsConfig, MethodIImsConfigGetConfigString, _err)
 	}
@@ -372,7 +372,7 @@ func (p *ImsConfigProxy) SetConfigInt(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsConfig, MethodIImsConfigSetConfigInt, TransactionIImsConfigSetConfigInt)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsConfig, MethodIImsConfigSetConfigInt)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsConfig, MethodIImsConfigSetConfigInt, _err)
 	}
@@ -437,7 +437,7 @@ func (p *ImsConfigProxy) SetConfigString(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsConfig, MethodIImsConfigSetConfigString, TransactionIImsConfigSetConfigString)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsConfig, MethodIImsConfigSetConfigString)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsConfig, MethodIImsConfigSetConfigString, _err)
 	}
@@ -503,7 +503,7 @@ func (p *ImsConfigProxy) UpdateImsCarrierConfigs(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsConfig, MethodIImsConfigUpdateImsCarrierConfigs, TransactionIImsConfigUpdateImsCarrierConfigs)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsConfig, MethodIImsConfigUpdateImsCarrierConfigs)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsConfig, MethodIImsConfigUpdateImsCarrierConfigs, _err)
 	}
@@ -549,29 +549,21 @@ func (p *ImsConfigProxy) NotifyRcsAutoConfigurationReceived(
 		"Z",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if config == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(config)
-		}
+		_data.WriteByteArray(config)
 		_data.WriteBool(isCompressed)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if config == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(config)
-				}
+				_data.WriteByteArray(config)
 			case 1:
 				_data.WriteBool(isCompressed)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsConfig, MethodIImsConfigNotifyRcsAutoConfigurationReceived, TransactionIImsConfigNotifyRcsAutoConfigurationReceived)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsConfig, MethodIImsConfigNotifyRcsAutoConfigurationReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsConfig, MethodIImsConfigNotifyRcsAutoConfigurationReceived, _err)
 	}
@@ -610,7 +602,7 @@ func (p *ImsConfigProxy) NotifyRcsAutoConfigurationRemoved(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsConfig)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsConfig, MethodIImsConfigNotifyRcsAutoConfigurationRemoved, TransactionIImsConfigNotifyRcsAutoConfigurationRemoved)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsConfig, MethodIImsConfigNotifyRcsAutoConfigurationRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsConfig, MethodIImsConfigNotifyRcsAutoConfigurationRemoved, _err)
 	}
@@ -673,7 +665,7 @@ func (p *ImsConfigProxy) AddRcsConfigCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsConfig, MethodIImsConfigAddRcsConfigCallback, TransactionIImsConfigAddRcsConfigCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsConfig, MethodIImsConfigAddRcsConfigCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsConfig, MethodIImsConfigAddRcsConfigCallback, _err)
 	}
@@ -741,7 +733,7 @@ func (p *ImsConfigProxy) RemoveRcsConfigCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsConfig, MethodIImsConfigRemoveRcsConfigCallback, TransactionIImsConfigRemoveRcsConfigCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsConfig, MethodIImsConfigRemoveRcsConfigCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsConfig, MethodIImsConfigRemoveRcsConfigCallback, _err)
 	}
@@ -785,7 +777,7 @@ func (p *ImsConfigProxy) TriggerRcsReconfiguration(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsConfig)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsConfig, MethodIImsConfigTriggerRcsReconfiguration, TransactionIImsConfigTriggerRcsReconfiguration)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsConfig, MethodIImsConfigTriggerRcsReconfiguration)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsConfig, MethodIImsConfigTriggerRcsReconfiguration, _err)
 	}
@@ -846,7 +838,7 @@ func (p *ImsConfigProxy) SetRcsClientConfiguration(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsConfig, MethodIImsConfigSetRcsClientConfiguration, TransactionIImsConfigSetRcsClientConfiguration)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsConfig, MethodIImsConfigSetRcsClientConfiguration)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsConfig, MethodIImsConfigSetRcsClientConfiguration, _err)
 	}
@@ -906,7 +898,7 @@ func (p *ImsConfigProxy) NotifyIntImsConfigChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsConfig, MethodIImsConfigNotifyIntImsConfigChanged, TransactionIImsConfigNotifyIntImsConfigChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsConfig, MethodIImsConfigNotifyIntImsConfigChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsConfig, MethodIImsConfigNotifyIntImsConfigChanged, _err)
 	}
@@ -966,7 +958,7 @@ func (p *ImsConfigProxy) NotifyStringImsConfigChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsConfig, MethodIImsConfigNotifyStringImsConfigChanged, TransactionIImsConfigNotifyStringImsConfigChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsConfig, MethodIImsConfigNotifyStringImsConfigChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsConfig, MethodIImsConfigNotifyStringImsConfigChanged, _err)
 	}

@@ -126,7 +126,7 @@ func (p *NsdManagerCallbackProxy) OnDiscoverServicesStarted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnDiscoverServicesStarted, TransactionINsdManagerCallbackOnDiscoverServicesStarted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnDiscoverServicesStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnDiscoverServicesStarted, _err)
 	}
@@ -175,7 +175,7 @@ func (p *NsdManagerCallbackProxy) OnDiscoverServicesFailed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnDiscoverServicesFailed, TransactionINsdManagerCallbackOnDiscoverServicesFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnDiscoverServicesFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnDiscoverServicesFailed, _err)
 	}
@@ -227,7 +227,7 @@ func (p *NsdManagerCallbackProxy) OnServiceFound(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnServiceFound, TransactionINsdManagerCallbackOnServiceFound)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnServiceFound)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnServiceFound, _err)
 	}
@@ -279,7 +279,7 @@ func (p *NsdManagerCallbackProxy) OnServiceLost(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnServiceLost, TransactionINsdManagerCallbackOnServiceLost)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnServiceLost)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnServiceLost, _err)
 	}
@@ -328,7 +328,7 @@ func (p *NsdManagerCallbackProxy) OnStopDiscoveryFailed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnStopDiscoveryFailed, TransactionINsdManagerCallbackOnStopDiscoveryFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnStopDiscoveryFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnStopDiscoveryFailed, _err)
 	}
@@ -372,7 +372,7 @@ func (p *NsdManagerCallbackProxy) OnStopDiscoverySucceeded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnStopDiscoverySucceeded, TransactionINsdManagerCallbackOnStopDiscoverySucceeded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnStopDiscoverySucceeded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnStopDiscoverySucceeded, _err)
 	}
@@ -421,7 +421,7 @@ func (p *NsdManagerCallbackProxy) OnRegisterServiceFailed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnRegisterServiceFailed, TransactionINsdManagerCallbackOnRegisterServiceFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnRegisterServiceFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnRegisterServiceFailed, _err)
 	}
@@ -473,7 +473,7 @@ func (p *NsdManagerCallbackProxy) OnRegisterServiceSucceeded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnRegisterServiceSucceeded, TransactionINsdManagerCallbackOnRegisterServiceSucceeded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnRegisterServiceSucceeded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnRegisterServiceSucceeded, _err)
 	}
@@ -522,7 +522,7 @@ func (p *NsdManagerCallbackProxy) OnUnregisterServiceFailed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnUnregisterServiceFailed, TransactionINsdManagerCallbackOnUnregisterServiceFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnUnregisterServiceFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnUnregisterServiceFailed, _err)
 	}
@@ -566,7 +566,7 @@ func (p *NsdManagerCallbackProxy) OnUnregisterServiceSucceeded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnUnregisterServiceSucceeded, TransactionINsdManagerCallbackOnUnregisterServiceSucceeded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnUnregisterServiceSucceeded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnUnregisterServiceSucceeded, _err)
 	}
@@ -615,7 +615,7 @@ func (p *NsdManagerCallbackProxy) OnResolveServiceFailed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnResolveServiceFailed, TransactionINsdManagerCallbackOnResolveServiceFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnResolveServiceFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnResolveServiceFailed, _err)
 	}
@@ -667,7 +667,7 @@ func (p *NsdManagerCallbackProxy) OnResolveServiceSucceeded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnResolveServiceSucceeded, TransactionINsdManagerCallbackOnResolveServiceSucceeded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnResolveServiceSucceeded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnResolveServiceSucceeded, _err)
 	}
@@ -716,7 +716,7 @@ func (p *NsdManagerCallbackProxy) OnStopResolutionFailed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnStopResolutionFailed, TransactionINsdManagerCallbackOnStopResolutionFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnStopResolutionFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnStopResolutionFailed, _err)
 	}
@@ -760,7 +760,7 @@ func (p *NsdManagerCallbackProxy) OnStopResolutionSucceeded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnStopResolutionSucceeded, TransactionINsdManagerCallbackOnStopResolutionSucceeded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnStopResolutionSucceeded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnStopResolutionSucceeded, _err)
 	}
@@ -809,7 +809,7 @@ func (p *NsdManagerCallbackProxy) OnServiceInfoCallbackRegistrationFailed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnServiceInfoCallbackRegistrationFailed, TransactionINsdManagerCallbackOnServiceInfoCallbackRegistrationFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnServiceInfoCallbackRegistrationFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnServiceInfoCallbackRegistrationFailed, _err)
 	}
@@ -861,7 +861,7 @@ func (p *NsdManagerCallbackProxy) OnServiceUpdated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnServiceUpdated, TransactionINsdManagerCallbackOnServiceUpdated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnServiceUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnServiceUpdated, _err)
 	}
@@ -905,7 +905,7 @@ func (p *NsdManagerCallbackProxy) OnServiceUpdatedLost(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnServiceUpdatedLost, TransactionINsdManagerCallbackOnServiceUpdatedLost)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnServiceUpdatedLost)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnServiceUpdatedLost, _err)
 	}
@@ -949,7 +949,7 @@ func (p *NsdManagerCallbackProxy) OnServiceInfoCallbackUnregistered(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnServiceInfoCallbackUnregistered, TransactionINsdManagerCallbackOnServiceInfoCallbackUnregistered)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnServiceInfoCallbackUnregistered)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnServiceInfoCallbackUnregistered, _err)
 	}

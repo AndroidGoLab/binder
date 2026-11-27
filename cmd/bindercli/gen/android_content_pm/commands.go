@@ -12228,7 +12228,13 @@ func newCmdAndroidContentPmIPackageManager_GetPreferredActivities() *cobra.Comma
 			svcProxy := pm.NewPackageManagerProxy(svc)
 
 			var flagOutFilters []content.IntentFilter
+			if _n, _ := cmd.Flags().GetInt32("out-filters-length"); _n > 0 {
+				flagOutFilters = make([]content.IntentFilter, _n)
+			}
 			var flagOutActivities []content.ComponentName
+			if _n, _ := cmd.Flags().GetInt32("out-activities-length"); _n > 0 {
+				flagOutActivities = make([]content.ComponentName, _n)
+			}
 			flagPackageName, err := cmd.Flags().GetString("packageName")
 			if err != nil {
 				return fmt.Errorf("reading flag packageName: %w", err)
@@ -12251,6 +12257,8 @@ func newCmdAndroidContentPmIPackageManager_GetPreferredActivities() *cobra.Comma
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("out-filters-length", 0, "number of outFilters elements to request (out array)")
+	cmd.Flags().Int32("out-activities-length", 0, "number of outActivities elements to request (out array)")
 	cmd.Flags().String("packageName", "", "packageName (string)")
 	_ = cmd.MarkFlagRequired("packageName")
 
@@ -13380,6 +13388,9 @@ func newCmdAndroidContentPmIPackageManager_GetHomeActivities() *cobra.Command {
 			svcProxy := pm.NewPackageManagerProxy(svc)
 
 			var flagOutHomeCandidates []pm.ResolveInfo
+			if _n, _ := cmd.Flags().GetInt32("out-home-candidates-length"); _n > 0 {
+				flagOutHomeCandidates = make([]pm.ResolveInfo, _n)
+			}
 			result, err := svcProxy.GetHomeActivities(ctx, &flagOutHomeCandidates)
 			if err != nil {
 				return fmt.Errorf("android.content.pm.IPackageManager.GetHomeActivities: %w", err)
@@ -13396,6 +13407,7 @@ func newCmdAndroidContentPmIPackageManager_GetHomeActivities() *cobra.Command {
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("out-home-candidates-length", 0, "number of outHomeCandidates elements to request (out array)")
 
 	return cmd
 }

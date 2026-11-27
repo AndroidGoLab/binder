@@ -99,7 +99,7 @@ func (p *TaskFragmentOrganizerControllerProxy) RegisterOrganizer(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskFragmentOrganizerController, MethodITaskFragmentOrganizerControllerRegisterOrganizer, TransactionITaskFragmentOrganizerControllerRegisterOrganizer)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskFragmentOrganizerController, MethodITaskFragmentOrganizerControllerRegisterOrganizer)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskFragmentOrganizerController, MethodITaskFragmentOrganizerControllerRegisterOrganizer, _err)
 	}
@@ -167,7 +167,7 @@ func (p *TaskFragmentOrganizerControllerProxy) UnregisterOrganizer(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskFragmentOrganizerController, MethodITaskFragmentOrganizerControllerUnregisterOrganizer, TransactionITaskFragmentOrganizerControllerUnregisterOrganizer)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskFragmentOrganizerController, MethodITaskFragmentOrganizerControllerUnregisterOrganizer)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskFragmentOrganizerController, MethodITaskFragmentOrganizerControllerUnregisterOrganizer, _err)
 	}
@@ -246,7 +246,7 @@ func (p *TaskFragmentOrganizerControllerProxy) RegisterRemoteAnimations(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskFragmentOrganizerController, MethodITaskFragmentOrganizerControllerRegisterRemoteAnimations, TransactionITaskFragmentOrganizerControllerRegisterRemoteAnimations)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskFragmentOrganizerController, MethodITaskFragmentOrganizerControllerRegisterRemoteAnimations)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskFragmentOrganizerController, MethodITaskFragmentOrganizerControllerRegisterRemoteAnimations, _err)
 	}
@@ -314,7 +314,7 @@ func (p *TaskFragmentOrganizerControllerProxy) UnregisterRemoteAnimations(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskFragmentOrganizerController, MethodITaskFragmentOrganizerControllerUnregisterRemoteAnimations, TransactionITaskFragmentOrganizerControllerUnregisterRemoteAnimations)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskFragmentOrganizerController, MethodITaskFragmentOrganizerControllerUnregisterRemoteAnimations)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskFragmentOrganizerController, MethodITaskFragmentOrganizerControllerUnregisterRemoteAnimations, _err)
 	}
@@ -382,7 +382,7 @@ func (p *TaskFragmentOrganizerControllerProxy) IsActivityEmbedded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskFragmentOrganizerController, MethodITaskFragmentOrganizerControllerIsActivityEmbedded, TransactionITaskFragmentOrganizerControllerIsActivityEmbedded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskFragmentOrganizerController, MethodITaskFragmentOrganizerControllerIsActivityEmbedded)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITaskFragmentOrganizerController, MethodITaskFragmentOrganizerControllerIsActivityEmbedded, _err)
 	}
@@ -476,7 +476,7 @@ func (p *TaskFragmentOrganizerControllerProxy) OnTransactionHandled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskFragmentOrganizerController, MethodITaskFragmentOrganizerControllerOnTransactionHandled, TransactionITaskFragmentOrganizerControllerOnTransactionHandled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskFragmentOrganizerController, MethodITaskFragmentOrganizerControllerOnTransactionHandled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskFragmentOrganizerController, MethodITaskFragmentOrganizerControllerOnTransactionHandled, _err)
 	}
@@ -567,7 +567,7 @@ func (p *TaskFragmentOrganizerControllerProxy) ApplyTransaction(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskFragmentOrganizerController, MethodITaskFragmentOrganizerControllerApplyTransaction, TransactionITaskFragmentOrganizerControllerApplyTransaction)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskFragmentOrganizerController, MethodITaskFragmentOrganizerControllerApplyTransaction)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskFragmentOrganizerController, MethodITaskFragmentOrganizerControllerApplyTransaction, _err)
 	}

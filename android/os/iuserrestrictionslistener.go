@@ -93,7 +93,7 @@ func (p *UserRestrictionsListenerProxy) OnUserRestrictionsChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUserRestrictionsListener, MethodIUserRestrictionsListenerOnUserRestrictionsChanged, TransactionIUserRestrictionsListenerOnUserRestrictionsChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserRestrictionsListener, MethodIUserRestrictionsListenerOnUserRestrictionsChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUserRestrictionsListener, MethodIUserRestrictionsListenerOnUserRestrictionsChanged, _err)
 	}

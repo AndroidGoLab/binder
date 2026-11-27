@@ -81,7 +81,7 @@ func (p *SaveCallbackProxy) OnSuccess(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISaveCallback, MethodISaveCallbackOnSuccess, TransactionISaveCallbackOnSuccess)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISaveCallback, MethodISaveCallbackOnSuccess)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISaveCallback, MethodISaveCallbackOnSuccess, _err)
 	}
@@ -145,7 +145,7 @@ func (p *SaveCallbackProxy) OnFailure(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISaveCallback, MethodISaveCallbackOnFailure, TransactionISaveCallbackOnFailure)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISaveCallback, MethodISaveCallbackOnFailure)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISaveCallback, MethodISaveCallbackOnFailure, _err)
 	}

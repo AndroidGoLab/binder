@@ -75,7 +75,7 @@ func (p *SpellCheckerServiceCallbackProxy) OnSessionCreated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISpellCheckerServiceCallback, MethodISpellCheckerServiceCallbackOnSessionCreated, TransactionISpellCheckerServiceCallbackOnSessionCreated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpellCheckerServiceCallback, MethodISpellCheckerServiceCallbackOnSessionCreated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpellCheckerServiceCallback, MethodISpellCheckerServiceCallbackOnSessionCreated, _err)
 	}

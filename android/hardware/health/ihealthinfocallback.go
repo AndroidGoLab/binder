@@ -73,7 +73,7 @@ func (p *HealthInfoCallbackProxy) HealthInfoChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIHealthInfoCallback, MethodIHealthInfoCallbackHealthInfoChanged, TransactionIHealthInfoCallbackHealthInfoChanged)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHealthInfoCallback, MethodIHealthInfoCallbackHealthInfoChanged, TransactionIHealthInfoCallbackHealthInfoChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHealthInfoCallback, MethodIHealthInfoCallbackHealthInfoChanged, _err)
 	}

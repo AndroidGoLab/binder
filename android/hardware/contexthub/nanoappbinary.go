@@ -34,7 +34,11 @@ func (s *NanoappBinary) MarshalParcel(
 	p.WriteInt32(s.Flags)
 	p.WritePaddedByte(s.TargetChreApiMajorVersion)
 	p.WritePaddedByte(s.TargetChreApiMinorVersion)
-	p.WriteByteArray(s.CustomBinary)
+	if s.CustomBinary == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.CustomBinary)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

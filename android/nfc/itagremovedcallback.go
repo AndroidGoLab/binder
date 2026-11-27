@@ -51,7 +51,7 @@ func (p *TagRemovedCallbackProxy) OnTagRemoved(
 	}()
 	_data.WriteInterfaceToken(DescriptorITagRemovedCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITagRemovedCallback, MethodITagRemovedCallbackOnTagRemoved, TransactionITagRemovedCallbackOnTagRemoved)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITagRemovedCallback, MethodITagRemovedCallbackOnTagRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITagRemovedCallback, MethodITagRemovedCallbackOnTagRemoved, _err)
 	}

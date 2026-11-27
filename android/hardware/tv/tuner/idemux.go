@@ -91,7 +91,7 @@ func (p *DemuxProxy) SetFrontendDataSource(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDemux, MethodIDemuxSetFrontendDataSource, TransactionIDemuxSetFrontendDataSource)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDemux, MethodIDemuxSetFrontendDataSource, TransactionIDemuxSetFrontendDataSource)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDemux, MethodIDemuxSetFrontendDataSource, _err)
 	}
@@ -170,7 +170,7 @@ func (p *DemuxProxy) OpenFilter(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDemux, MethodIDemuxOpenFilter, TransactionIDemuxOpenFilter)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDemux, MethodIDemuxOpenFilter, TransactionIDemuxOpenFilter)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDemux, MethodIDemuxOpenFilter, _err)
 	}
@@ -226,7 +226,7 @@ func (p *DemuxProxy) OpenTimeFilter(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIDemux)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDemux, MethodIDemuxOpenTimeFilter, TransactionIDemuxOpenTimeFilter)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDemux, MethodIDemuxOpenTimeFilter, TransactionIDemuxOpenTimeFilter)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDemux, MethodIDemuxOpenTimeFilter, _err)
 	}
@@ -302,7 +302,7 @@ func (p *DemuxProxy) GetAvSyncHwId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDemux, MethodIDemuxGetAvSyncHwId, TransactionIDemuxGetAvSyncHwId)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDemux, MethodIDemuxGetAvSyncHwId, TransactionIDemuxGetAvSyncHwId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDemux, MethodIDemuxGetAvSyncHwId, _err)
 	}
@@ -367,7 +367,7 @@ func (p *DemuxProxy) GetAvSyncTime(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDemux, MethodIDemuxGetAvSyncTime, TransactionIDemuxGetAvSyncTime)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDemux, MethodIDemuxGetAvSyncTime, TransactionIDemuxGetAvSyncTime)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDemux, MethodIDemuxGetAvSyncTime, _err)
 	}
@@ -411,7 +411,7 @@ func (p *DemuxProxy) Close(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDemux)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDemux, MethodIDemuxClose, TransactionIDemuxClose)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDemux, MethodIDemuxClose, TransactionIDemuxClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDemux, MethodIDemuxClose, _err)
 	}
@@ -484,7 +484,7 @@ func (p *DemuxProxy) OpenDvr(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDemux, MethodIDemuxOpenDvr, TransactionIDemuxOpenDvr)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDemux, MethodIDemuxOpenDvr, TransactionIDemuxOpenDvr)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDemux, MethodIDemuxOpenDvr, _err)
 	}
@@ -552,7 +552,7 @@ func (p *DemuxProxy) ConnectCiCam(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDemux, MethodIDemuxConnectCiCam, TransactionIDemuxConnectCiCam)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDemux, MethodIDemuxConnectCiCam, TransactionIDemuxConnectCiCam)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDemux, MethodIDemuxConnectCiCam, _err)
 	}
@@ -591,7 +591,7 @@ func (p *DemuxProxy) DisconnectCiCam(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDemux)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDemux, MethodIDemuxDisconnectCiCam, TransactionIDemuxDisconnectCiCam)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDemux, MethodIDemuxDisconnectCiCam, TransactionIDemuxDisconnectCiCam)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDemux, MethodIDemuxDisconnectCiCam, _err)
 	}

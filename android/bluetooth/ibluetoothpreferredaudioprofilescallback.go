@@ -94,7 +94,7 @@ func (p *BluetoothPreferredAudioProfilesCallbackProxy) OnPreferredAudioProfilesC
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothPreferredAudioProfilesCallback, MethodIBluetoothPreferredAudioProfilesCallbackOnPreferredAudioProfilesChanged, TransactionIBluetoothPreferredAudioProfilesCallbackOnPreferredAudioProfilesChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothPreferredAudioProfilesCallback, MethodIBluetoothPreferredAudioProfilesCallbackOnPreferredAudioProfilesChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothPreferredAudioProfilesCallback, MethodIBluetoothPreferredAudioProfilesCallbackOnPreferredAudioProfilesChanged, _err)
 	}

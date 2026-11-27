@@ -92,7 +92,7 @@ func (p *RecentTasksProxy) RegisterRecentTasksListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecentTasks, MethodIRecentTasksRegisterRecentTasksListener, TransactionIRecentTasksRegisterRecentTasksListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentTasks, MethodIRecentTasksRegisterRecentTasksListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentTasks, MethodIRecentTasksRegisterRecentTasksListener, _err)
 	}
@@ -144,7 +144,7 @@ func (p *RecentTasksProxy) UnregisterRecentTasksListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecentTasks, MethodIRecentTasksUnregisterRecentTasksListener, TransactionIRecentTasksUnregisterRecentTasksListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentTasks, MethodIRecentTasksUnregisterRecentTasksListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentTasks, MethodIRecentTasksUnregisterRecentTasksListener, _err)
 	}
@@ -198,7 +198,7 @@ func (p *RecentTasksProxy) GetRecentTasks(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecentTasks, MethodIRecentTasksGetRecentTasks, TransactionIRecentTasksGetRecentTasks)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentTasks, MethodIRecentTasksGetRecentTasks)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentTasks, MethodIRecentTasksGetRecentTasks, _err)
 	}
@@ -266,7 +266,7 @@ func (p *RecentTasksProxy) GetRunningTasks(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecentTasks, MethodIRecentTasksGetRunningTasks, TransactionIRecentTasksGetRunningTasks)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentTasks, MethodIRecentTasksGetRunningTasks)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentTasks, MethodIRecentTasksGetRunningTasks, _err)
 	}
@@ -394,7 +394,7 @@ func (p *RecentTasksProxy) StartRecentsTransition(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRecentTasks, MethodIRecentTasksStartRecentsTransition, TransactionIRecentTasksStartRecentsTransition)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentTasks, MethodIRecentTasksStartRecentsTransition)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentTasks, MethodIRecentTasksStartRecentsTransition, _err)
 	}

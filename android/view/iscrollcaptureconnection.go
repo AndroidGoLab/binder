@@ -97,7 +97,7 @@ func (p *ScrollCaptureConnectionProxy) StartCapture(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIScrollCaptureConnection, MethodIScrollCaptureConnectionStartCapture, TransactionIScrollCaptureConnectionStartCapture)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIScrollCaptureConnection, MethodIScrollCaptureConnectionStartCapture)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIScrollCaptureConnection, MethodIScrollCaptureConnectionStartCapture, _err)
 	}
@@ -175,7 +175,7 @@ func (p *ScrollCaptureConnectionProxy) RequestImage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIScrollCaptureConnection, MethodIScrollCaptureConnectionRequestImage, TransactionIScrollCaptureConnectionRequestImage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIScrollCaptureConnection, MethodIScrollCaptureConnectionRequestImage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIScrollCaptureConnection, MethodIScrollCaptureConnectionRequestImage, _err)
 	}
@@ -231,7 +231,7 @@ func (p *ScrollCaptureConnectionProxy) EndCapture(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIScrollCaptureConnection)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIScrollCaptureConnection, MethodIScrollCaptureConnectionEndCapture, TransactionIScrollCaptureConnectionEndCapture)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIScrollCaptureConnection, MethodIScrollCaptureConnectionEndCapture)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIScrollCaptureConnection, MethodIScrollCaptureConnectionEndCapture, _err)
 	}
@@ -283,7 +283,7 @@ func (p *ScrollCaptureConnectionProxy) Close(
 	}()
 	_data.WriteInterfaceToken(DescriptorIScrollCaptureConnection)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIScrollCaptureConnection, MethodIScrollCaptureConnectionClose, TransactionIScrollCaptureConnectionClose)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIScrollCaptureConnection, MethodIScrollCaptureConnectionClose)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIScrollCaptureConnection, MethodIScrollCaptureConnectionClose, _err)
 	}

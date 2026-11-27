@@ -78,7 +78,7 @@ func (p *InputFilterHostProxy) SendInputEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputFilterHost, MethodIInputFilterHostSendInputEvent, TransactionIInputFilterHostSendInputEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputFilterHost, MethodIInputFilterHostSendInputEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputFilterHost, MethodIInputFilterHostSendInputEvent, _err)
 	}

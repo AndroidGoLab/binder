@@ -78,7 +78,7 @@ func (p *CapabilityExchangeEventListenerProxy) OnRequestPublishCapabilities(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICapabilityExchangeEventListener, MethodICapabilityExchangeEventListenerOnRequestPublishCapabilities, TransactionICapabilityExchangeEventListenerOnRequestPublishCapabilities)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICapabilityExchangeEventListener, MethodICapabilityExchangeEventListenerOnRequestPublishCapabilities)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICapabilityExchangeEventListener, MethodICapabilityExchangeEventListenerOnRequestPublishCapabilities, _err)
 	}
@@ -106,7 +106,7 @@ func (p *CapabilityExchangeEventListenerProxy) OnUnpublish(
 	}()
 	_data.WriteInterfaceToken(DescriptorICapabilityExchangeEventListener)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICapabilityExchangeEventListener, MethodICapabilityExchangeEventListenerOnUnpublish, TransactionICapabilityExchangeEventListenerOnUnpublish)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICapabilityExchangeEventListener, MethodICapabilityExchangeEventListenerOnUnpublish)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICapabilityExchangeEventListener, MethodICapabilityExchangeEventListenerOnUnpublish, _err)
 	}
@@ -156,7 +156,7 @@ func (p *CapabilityExchangeEventListenerProxy) OnPublishUpdated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICapabilityExchangeEventListener, MethodICapabilityExchangeEventListenerOnPublishUpdated, TransactionICapabilityExchangeEventListenerOnPublishUpdated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICapabilityExchangeEventListener, MethodICapabilityExchangeEventListenerOnPublishUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICapabilityExchangeEventListener, MethodICapabilityExchangeEventListenerOnPublishUpdated, _err)
 	}
@@ -201,7 +201,9 @@ func (p *CapabilityExchangeEventListenerProxy) OnRemoteCapabilityRequest(
 		if _err := contactUri.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		{
+		if remoteCapabilities == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(remoteCapabilities)))
 			for _, _item := range remoteCapabilities {
 				_data.WriteString16(_item)
@@ -220,7 +222,9 @@ func (p *CapabilityExchangeEventListenerProxy) OnRemoteCapabilityRequest(
 					return _err
 				}
 			case 1:
-				{
+				if remoteCapabilities == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(remoteCapabilities)))
 					for _, _item := range remoteCapabilities {
 						_data.WriteString16(_item)
@@ -234,7 +238,7 @@ func (p *CapabilityExchangeEventListenerProxy) OnRemoteCapabilityRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICapabilityExchangeEventListener, MethodICapabilityExchangeEventListenerOnRemoteCapabilityRequest, TransactionICapabilityExchangeEventListenerOnRemoteCapabilityRequest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICapabilityExchangeEventListener, MethodICapabilityExchangeEventListenerOnRemoteCapabilityRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICapabilityExchangeEventListener, MethodICapabilityExchangeEventListenerOnRemoteCapabilityRequest, _err)
 	}

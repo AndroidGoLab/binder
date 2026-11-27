@@ -68,26 +68,18 @@ func (p *RcsConfigCallbackProxy) OnConfigurationChanged(
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if config == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(config)
-		}
+		_data.WriteByteArray(config)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if config == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(config)
-				}
+				_data.WriteByteArray(config)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRcsConfigCallback, MethodIRcsConfigCallbackOnConfigurationChanged, TransactionIRcsConfigCallbackOnConfigurationChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRcsConfigCallback, MethodIRcsConfigCallbackOnConfigurationChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRcsConfigCallback, MethodIRcsConfigCallbackOnConfigurationChanged, _err)
 	}
@@ -136,7 +128,7 @@ func (p *RcsConfigCallbackProxy) OnAutoConfigurationErrorReceived(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRcsConfigCallback, MethodIRcsConfigCallbackOnAutoConfigurationErrorReceived, TransactionIRcsConfigCallbackOnAutoConfigurationErrorReceived)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRcsConfigCallback, MethodIRcsConfigCallbackOnAutoConfigurationErrorReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRcsConfigCallback, MethodIRcsConfigCallbackOnAutoConfigurationErrorReceived, _err)
 	}
@@ -164,7 +156,7 @@ func (p *RcsConfigCallbackProxy) OnConfigurationReset(
 	}()
 	_data.WriteInterfaceToken(DescriptorIRcsConfigCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRcsConfigCallback, MethodIRcsConfigCallbackOnConfigurationReset, TransactionIRcsConfigCallbackOnConfigurationReset)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRcsConfigCallback, MethodIRcsConfigCallbackOnConfigurationReset)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRcsConfigCallback, MethodIRcsConfigCallbackOnConfigurationReset, _err)
 	}
@@ -192,7 +184,7 @@ func (p *RcsConfigCallbackProxy) OnRemoved(
 	}()
 	_data.WriteInterfaceToken(DescriptorIRcsConfigCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRcsConfigCallback, MethodIRcsConfigCallbackOnRemoved, TransactionIRcsConfigCallbackOnRemoved)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRcsConfigCallback, MethodIRcsConfigCallbackOnRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRcsConfigCallback, MethodIRcsConfigCallbackOnRemoved, _err)
 	}
@@ -225,26 +217,18 @@ func (p *RcsConfigCallbackProxy) OnPreProvisioningReceived(
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		if config == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(config)
-		}
+		_data.WriteByteArray(config)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				if config == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(config)
-				}
+				_data.WriteByteArray(config)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRcsConfigCallback, MethodIRcsConfigCallbackOnPreProvisioningReceived, TransactionIRcsConfigCallbackOnPreProvisioningReceived)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRcsConfigCallback, MethodIRcsConfigCallbackOnPreProvisioningReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRcsConfigCallback, MethodIRcsConfigCallbackOnPreProvisioningReceived, _err)
 	}

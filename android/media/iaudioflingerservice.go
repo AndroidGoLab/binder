@@ -297,7 +297,7 @@ func (p *AudioFlingerServiceProxy) CreateTrack(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceCreateTrack, TransactionIAudioFlingerServiceCreateTrack)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceCreateTrack)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceCreateTrack, _err)
 	}
@@ -377,7 +377,7 @@ func (p *AudioFlingerServiceProxy) CreateRecord(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceCreateRecord, TransactionIAudioFlingerServiceCreateRecord)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceCreateRecord)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceCreateRecord, _err)
 	}
@@ -447,7 +447,7 @@ func (p *AudioFlingerServiceProxy) SampleRate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSampleRate, TransactionIAudioFlingerServiceSampleRate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSampleRate)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSampleRate, _err)
 	}
@@ -507,7 +507,7 @@ func (p *AudioFlingerServiceProxy) Format(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceFormat, TransactionIAudioFlingerServiceFormat)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceFormat)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceFormat, _err)
 	}
@@ -572,7 +572,7 @@ func (p *AudioFlingerServiceProxy) FrameCount(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceFrameCount, TransactionIAudioFlingerServiceFrameCount)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceFrameCount)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceFrameCount, _err)
 	}
@@ -632,7 +632,7 @@ func (p *AudioFlingerServiceProxy) Latency(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceLatency, TransactionIAudioFlingerServiceLatency)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceLatency)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceLatency, _err)
 	}
@@ -692,7 +692,7 @@ func (p *AudioFlingerServiceProxy) SetMasterVolume(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetMasterVolume, TransactionIAudioFlingerServiceSetMasterVolume)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetMasterVolume)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetMasterVolume, _err)
 	}
@@ -747,7 +747,7 @@ func (p *AudioFlingerServiceProxy) SetMasterMute(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetMasterMute, TransactionIAudioFlingerServiceSetMasterMute)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetMasterMute)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetMasterMute, _err)
 	}
@@ -786,7 +786,7 @@ func (p *AudioFlingerServiceProxy) MasterVolume(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceMasterVolume, TransactionIAudioFlingerServiceMasterVolume)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceMasterVolume)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceMasterVolume, _err)
 	}
@@ -830,7 +830,7 @@ func (p *AudioFlingerServiceProxy) MasterMute(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceMasterMute, TransactionIAudioFlingerServiceMasterMute)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceMasterMute)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceMasterMute, _err)
 	}
@@ -890,7 +890,7 @@ func (p *AudioFlingerServiceProxy) SetMasterBalance(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetMasterBalance, TransactionIAudioFlingerServiceSetMasterBalance)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetMasterBalance)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetMasterBalance, _err)
 	}
@@ -929,7 +929,7 @@ func (p *AudioFlingerServiceProxy) GetMasterBalance(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetMasterBalance, TransactionIAudioFlingerServiceGetMasterBalance)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetMasterBalance)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetMasterBalance, _err)
 	}
@@ -999,7 +999,7 @@ func (p *AudioFlingerServiceProxy) SetStreamVolume(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetStreamVolume, TransactionIAudioFlingerServiceSetStreamVolume)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetStreamVolume)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetStreamVolume, _err)
 	}
@@ -1059,7 +1059,7 @@ func (p *AudioFlingerServiceProxy) SetStreamMute(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetStreamMute, TransactionIAudioFlingerServiceSetStreamMute)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetStreamMute)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetStreamMute, _err)
 	}
@@ -1119,7 +1119,7 @@ func (p *AudioFlingerServiceProxy) StreamVolume(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceStreamVolume, TransactionIAudioFlingerServiceStreamVolume)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceStreamVolume)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceStreamVolume, _err)
 	}
@@ -1179,7 +1179,7 @@ func (p *AudioFlingerServiceProxy) StreamMute(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceStreamMute, TransactionIAudioFlingerServiceStreamMute)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceStreamMute)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceStreamMute, _err)
 	}
@@ -1239,7 +1239,7 @@ func (p *AudioFlingerServiceProxy) SetMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetMode, TransactionIAudioFlingerServiceSetMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetMode, _err)
 	}
@@ -1294,7 +1294,7 @@ func (p *AudioFlingerServiceProxy) SetMicMute(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetMicMute, TransactionIAudioFlingerServiceSetMicMute)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetMicMute)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetMicMute, _err)
 	}
@@ -1333,7 +1333,7 @@ func (p *AudioFlingerServiceProxy) GetMicMute(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetMicMute, TransactionIAudioFlingerServiceGetMicMute)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetMicMute)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetMicMute, _err)
 	}
@@ -1398,7 +1398,7 @@ func (p *AudioFlingerServiceProxy) SetRecordSilenced(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetRecordSilenced, TransactionIAudioFlingerServiceSetRecordSilenced)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetRecordSilenced)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetRecordSilenced, _err)
 	}
@@ -1458,7 +1458,7 @@ func (p *AudioFlingerServiceProxy) SetParameters(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetParameters, TransactionIAudioFlingerServiceSetParameters)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetParameters)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetParameters, _err)
 	}
@@ -1518,7 +1518,7 @@ func (p *AudioFlingerServiceProxy) GetParameters(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetParameters, TransactionIAudioFlingerServiceGetParameters)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetParameters)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetParameters, _err)
 	}
@@ -1586,7 +1586,7 @@ func (p *AudioFlingerServiceProxy) RegisterClient(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceRegisterClient, TransactionIAudioFlingerServiceRegisterClient)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceRegisterClient)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceRegisterClient, _err)
 	}
@@ -1668,7 +1668,7 @@ func (p *AudioFlingerServiceProxy) GetInputBufferSize(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetInputBufferSize, TransactionIAudioFlingerServiceGetInputBufferSize)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetInputBufferSize)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetInputBufferSize, _err)
 	}
@@ -1734,7 +1734,7 @@ func (p *AudioFlingerServiceProxy) OpenOutput(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceOpenOutput, TransactionIAudioFlingerServiceOpenOutput)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceOpenOutput)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceOpenOutput, _err)
 	}
@@ -1804,7 +1804,7 @@ func (p *AudioFlingerServiceProxy) OpenDuplicateOutput(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceOpenDuplicateOutput, TransactionIAudioFlingerServiceOpenDuplicateOutput)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceOpenDuplicateOutput)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceOpenDuplicateOutput, _err)
 	}
@@ -1864,7 +1864,7 @@ func (p *AudioFlingerServiceProxy) CloseOutput(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceCloseOutput, TransactionIAudioFlingerServiceCloseOutput)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceCloseOutput)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceCloseOutput, _err)
 	}
@@ -1919,7 +1919,7 @@ func (p *AudioFlingerServiceProxy) SuspendOutput(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSuspendOutput, TransactionIAudioFlingerServiceSuspendOutput)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSuspendOutput)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSuspendOutput, _err)
 	}
@@ -1974,7 +1974,7 @@ func (p *AudioFlingerServiceProxy) RestoreOutput(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceRestoreOutput, TransactionIAudioFlingerServiceRestoreOutput)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceRestoreOutput)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceRestoreOutput, _err)
 	}
@@ -2035,7 +2035,7 @@ func (p *AudioFlingerServiceProxy) OpenInput(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceOpenInput, TransactionIAudioFlingerServiceOpenInput)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceOpenInput)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceOpenInput, _err)
 	}
@@ -2100,7 +2100,7 @@ func (p *AudioFlingerServiceProxy) CloseInput(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceCloseInput, TransactionIAudioFlingerServiceCloseInput)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceCloseInput)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceCloseInput, _err)
 	}
@@ -2155,7 +2155,7 @@ func (p *AudioFlingerServiceProxy) SetVoiceVolume(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetVoiceVolume, TransactionIAudioFlingerServiceSetVoiceVolume)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetVoiceVolume)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetVoiceVolume, _err)
 	}
@@ -2210,7 +2210,7 @@ func (p *AudioFlingerServiceProxy) GetRenderPosition(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetRenderPosition, TransactionIAudioFlingerServiceGetRenderPosition)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetRenderPosition)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetRenderPosition, _err)
 	}
@@ -2275,7 +2275,7 @@ func (p *AudioFlingerServiceProxy) GetInputFramesLost(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetInputFramesLost, TransactionIAudioFlingerServiceGetInputFramesLost)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetInputFramesLost)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetInputFramesLost, _err)
 	}
@@ -2335,7 +2335,7 @@ func (p *AudioFlingerServiceProxy) NewAudioUniqueId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceNewAudioUniqueId, TransactionIAudioFlingerServiceNewAudioUniqueId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceNewAudioUniqueId)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceNewAudioUniqueId, _err)
 	}
@@ -2405,7 +2405,7 @@ func (p *AudioFlingerServiceProxy) AcquireAudioSessionId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceAcquireAudioSessionId, TransactionIAudioFlingerServiceAcquireAudioSessionId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceAcquireAudioSessionId)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceAcquireAudioSessionId, _err)
 	}
@@ -2465,7 +2465,7 @@ func (p *AudioFlingerServiceProxy) ReleaseAudioSessionId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceReleaseAudioSessionId, TransactionIAudioFlingerServiceReleaseAudioSessionId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceReleaseAudioSessionId)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceReleaseAudioSessionId, _err)
 	}
@@ -2504,7 +2504,7 @@ func (p *AudioFlingerServiceProxy) QueryNumberEffects(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceQueryNumberEffects, TransactionIAudioFlingerServiceQueryNumberEffects)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceQueryNumberEffects)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceQueryNumberEffects, _err)
 	}
@@ -2564,7 +2564,7 @@ func (p *AudioFlingerServiceProxy) QueryEffect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceQueryEffect, TransactionIAudioFlingerServiceQueryEffect)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceQueryEffect)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceQueryEffect, _err)
 	}
@@ -2651,7 +2651,7 @@ func (p *AudioFlingerServiceProxy) GetEffectDescriptor(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetEffectDescriptor, TransactionIAudioFlingerServiceGetEffectDescriptor)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetEffectDescriptor)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetEffectDescriptor, _err)
 	}
@@ -2726,7 +2726,7 @@ func (p *AudioFlingerServiceProxy) CreateEffect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceCreateEffect, TransactionIAudioFlingerServiceCreateEffect)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceCreateEffect)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceCreateEffect, _err)
 	}
@@ -2806,7 +2806,7 @@ func (p *AudioFlingerServiceProxy) MoveEffects(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceMoveEffects, TransactionIAudioFlingerServiceMoveEffects)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceMoveEffects)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceMoveEffects, _err)
 	}
@@ -2871,7 +2871,7 @@ func (p *AudioFlingerServiceProxy) SetEffectSuspended(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetEffectSuspended, TransactionIAudioFlingerServiceSetEffectSuspended)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetEffectSuspended)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetEffectSuspended, _err)
 	}
@@ -2926,7 +2926,7 @@ func (p *AudioFlingerServiceProxy) LoadHwModule(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceLoadHwModule, TransactionIAudioFlingerServiceLoadHwModule)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceLoadHwModule)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceLoadHwModule, _err)
 	}
@@ -2970,7 +2970,7 @@ func (p *AudioFlingerServiceProxy) GetPrimaryOutputSamplingRate(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetPrimaryOutputSamplingRate, TransactionIAudioFlingerServiceGetPrimaryOutputSamplingRate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetPrimaryOutputSamplingRate)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetPrimaryOutputSamplingRate, _err)
 	}
@@ -3014,7 +3014,7 @@ func (p *AudioFlingerServiceProxy) GetPrimaryOutputFrameCount(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetPrimaryOutputFrameCount, TransactionIAudioFlingerServiceGetPrimaryOutputFrameCount)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetPrimaryOutputFrameCount)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetPrimaryOutputFrameCount, _err)
 	}
@@ -3079,7 +3079,7 @@ func (p *AudioFlingerServiceProxy) SetLowRamDevice(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetLowRamDevice, TransactionIAudioFlingerServiceSetLowRamDevice)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetLowRamDevice)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetLowRamDevice, _err)
 	}
@@ -3140,7 +3140,7 @@ func (p *AudioFlingerServiceProxy) GetAudioPort(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetAudioPort, TransactionIAudioFlingerServiceGetAudioPort)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetAudioPort)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetAudioPort, _err)
 	}
@@ -3211,7 +3211,7 @@ func (p *AudioFlingerServiceProxy) CreateAudioPatch(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceCreateAudioPatch, TransactionIAudioFlingerServiceCreateAudioPatch)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceCreateAudioPatch)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceCreateAudioPatch, _err)
 	}
@@ -3271,7 +3271,7 @@ func (p *AudioFlingerServiceProxy) ReleaseAudioPatch(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceReleaseAudioPatch, TransactionIAudioFlingerServiceReleaseAudioPatch)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceReleaseAudioPatch)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceReleaseAudioPatch, _err)
 	}
@@ -3326,7 +3326,7 @@ func (p *AudioFlingerServiceProxy) ListAudioPatches(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceListAudioPatches, TransactionIAudioFlingerServiceListAudioPatches)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceListAudioPatches)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceListAudioPatches, _err)
 	}
@@ -3410,7 +3410,7 @@ func (p *AudioFlingerServiceProxy) SetAudioPortConfig(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetAudioPortConfig, TransactionIAudioFlingerServiceSetAudioPortConfig)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetAudioPortConfig)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetAudioPortConfig, _err)
 	}
@@ -3465,7 +3465,7 @@ func (p *AudioFlingerServiceProxy) GetAudioHwSyncForSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetAudioHwSyncForSession, TransactionIAudioFlingerServiceGetAudioHwSyncForSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetAudioHwSyncForSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetAudioHwSyncForSession, _err)
 	}
@@ -3509,7 +3509,7 @@ func (p *AudioFlingerServiceProxy) SystemReady(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSystemReady, TransactionIAudioFlingerServiceSystemReady)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSystemReady)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSystemReady, _err)
 	}
@@ -3537,7 +3537,7 @@ func (p *AudioFlingerServiceProxy) AudioPolicyReady(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceAudioPolicyReady, TransactionIAudioFlingerServiceAudioPolicyReady)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceAudioPolicyReady)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceAudioPolicyReady, _err)
 	}
@@ -3581,7 +3581,7 @@ func (p *AudioFlingerServiceProxy) FrameCountHAL(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceFrameCountHAL, TransactionIAudioFlingerServiceFrameCountHAL)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceFrameCountHAL)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceFrameCountHAL, _err)
 	}
@@ -3625,7 +3625,7 @@ func (p *AudioFlingerServiceProxy) GetMicrophones(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetMicrophones, TransactionIAudioFlingerServiceGetMicrophones)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetMicrophones)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetMicrophones, _err)
 	}
@@ -3692,7 +3692,9 @@ func (p *AudioFlingerServiceProxy) SetAudioHalPids(
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if pids == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(pids)))
 			for _, _item := range pids {
 				_data.WriteInt32(_item)
@@ -3703,7 +3705,9 @@ func (p *AudioFlingerServiceProxy) SetAudioHalPids(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if pids == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(pids)))
 					for _, _item := range pids {
 						_data.WriteInt32(_item)
@@ -3713,7 +3717,7 @@ func (p *AudioFlingerServiceProxy) SetAudioHalPids(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetAudioHalPids, TransactionIAudioFlingerServiceSetAudioHalPids)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetAudioHalPids)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetAudioHalPids, _err)
 	}
@@ -3757,7 +3761,9 @@ func (p *AudioFlingerServiceProxy) SetVibratorInfos(
 		"[Landroid/media/AudioVibratorInfo;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if vibratorInfos == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(vibratorInfos)))
 			for _, _item := range vibratorInfos {
 				_data.WriteInt32(1)
@@ -3771,7 +3777,9 @@ func (p *AudioFlingerServiceProxy) SetVibratorInfos(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if vibratorInfos == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(vibratorInfos)))
 					for _, _item := range vibratorInfos {
 						_data.WriteInt32(1)
@@ -3784,7 +3792,7 @@ func (p *AudioFlingerServiceProxy) SetVibratorInfos(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetVibratorInfos, TransactionIAudioFlingerServiceSetVibratorInfos)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetVibratorInfos)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetVibratorInfos, _err)
 	}
@@ -3828,7 +3836,9 @@ func (p *AudioFlingerServiceProxy) UpdateSecondaryOutputs(
 		"[Landroid/media/TrackSecondaryOutputInfo;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if trackSecondaryOutputInfos == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(trackSecondaryOutputInfos)))
 			for _, _item := range trackSecondaryOutputInfos {
 				_data.WriteInt32(1)
@@ -3842,7 +3852,9 @@ func (p *AudioFlingerServiceProxy) UpdateSecondaryOutputs(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if trackSecondaryOutputInfos == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(trackSecondaryOutputInfos)))
 					for _, _item := range trackSecondaryOutputInfos {
 						_data.WriteInt32(1)
@@ -3855,7 +3867,7 @@ func (p *AudioFlingerServiceProxy) UpdateSecondaryOutputs(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceUpdateSecondaryOutputs, TransactionIAudioFlingerServiceUpdateSecondaryOutputs)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceUpdateSecondaryOutputs)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceUpdateSecondaryOutputs, _err)
 	}
@@ -3910,7 +3922,7 @@ func (p *AudioFlingerServiceProxy) GetMmapPolicyInfos(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetMmapPolicyInfos, TransactionIAudioFlingerServiceGetMmapPolicyInfos)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetMmapPolicyInfos)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetMmapPolicyInfos, _err)
 	}
@@ -3972,7 +3984,7 @@ func (p *AudioFlingerServiceProxy) GetAAudioMixerBurstCount(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetAAudioMixerBurstCount, TransactionIAudioFlingerServiceGetAAudioMixerBurstCount)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetAAudioMixerBurstCount)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetAAudioMixerBurstCount, _err)
 	}
@@ -4016,7 +4028,7 @@ func (p *AudioFlingerServiceProxy) GetAAudioHardwareBurstMinUsec(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetAAudioHardwareBurstMinUsec, TransactionIAudioFlingerServiceGetAAudioHardwareBurstMinUsec)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetAAudioHardwareBurstMinUsec)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetAAudioHardwareBurstMinUsec, _err)
 	}
@@ -4087,7 +4099,7 @@ func (p *AudioFlingerServiceProxy) SetDeviceConnectedState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetDeviceConnectedState, TransactionIAudioFlingerServiceSetDeviceConnectedState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetDeviceConnectedState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetDeviceConnectedState, _err)
 	}
@@ -4142,7 +4154,7 @@ func (p *AudioFlingerServiceProxy) SetSimulateDeviceConnections(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetSimulateDeviceConnections, TransactionIAudioFlingerServiceSetSimulateDeviceConnections)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetSimulateDeviceConnections)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetSimulateDeviceConnections, _err)
 	}
@@ -4202,7 +4214,7 @@ func (p *AudioFlingerServiceProxy) SetRequestedLatencyMode(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetRequestedLatencyMode, TransactionIAudioFlingerServiceSetRequestedLatencyMode)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetRequestedLatencyMode)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetRequestedLatencyMode, _err)
 	}
@@ -4257,7 +4269,7 @@ func (p *AudioFlingerServiceProxy) GetSupportedLatencyModes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetSupportedLatencyModes, TransactionIAudioFlingerServiceGetSupportedLatencyModes)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetSupportedLatencyModes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetSupportedLatencyModes, _err)
 	}
@@ -4315,7 +4327,7 @@ func (p *AudioFlingerServiceProxy) SupportsBluetoothVariableLatency(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSupportsBluetoothVariableLatency, TransactionIAudioFlingerServiceSupportsBluetoothVariableLatency)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSupportsBluetoothVariableLatency)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSupportsBluetoothVariableLatency, _err)
 	}
@@ -4375,7 +4387,7 @@ func (p *AudioFlingerServiceProxy) SetBluetoothVariableLatencyEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetBluetoothVariableLatencyEnabled, TransactionIAudioFlingerServiceSetBluetoothVariableLatencyEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetBluetoothVariableLatencyEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetBluetoothVariableLatencyEnabled, _err)
 	}
@@ -4414,7 +4426,7 @@ func (p *AudioFlingerServiceProxy) IsBluetoothVariableLatencyEnabled(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceIsBluetoothVariableLatencyEnabled, TransactionIAudioFlingerServiceIsBluetoothVariableLatencyEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceIsBluetoothVariableLatencyEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceIsBluetoothVariableLatencyEnabled, _err)
 	}
@@ -4482,7 +4494,7 @@ func (p *AudioFlingerServiceProxy) GetSoundDoseInterface(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetSoundDoseInterface, TransactionIAudioFlingerServiceGetSoundDoseInterface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetSoundDoseInterface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetSoundDoseInterface, _err)
 	}
@@ -4539,7 +4551,9 @@ func (p *AudioFlingerServiceProxy) InvalidateTracks(
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if portIds == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(portIds)))
 			for _, _item := range portIds {
 				_data.WriteInt32(_item)
@@ -4550,7 +4564,9 @@ func (p *AudioFlingerServiceProxy) InvalidateTracks(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if portIds == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(portIds)))
 					for _, _item := range portIds {
 						_data.WriteInt32(_item)
@@ -4560,7 +4576,7 @@ func (p *AudioFlingerServiceProxy) InvalidateTracks(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceInvalidateTracks, TransactionIAudioFlingerServiceInvalidateTracks)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceInvalidateTracks)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceInvalidateTracks, _err)
 	}
@@ -4599,7 +4615,7 @@ func (p *AudioFlingerServiceProxy) GetAudioPolicyConfig(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetAudioPolicyConfig, TransactionIAudioFlingerServiceGetAudioPolicyConfig)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetAudioPolicyConfig)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetAudioPolicyConfig, _err)
 	}
@@ -4681,7 +4697,7 @@ func (p *AudioFlingerServiceProxy) GetAudioMixPort(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetAudioMixPort, TransactionIAudioFlingerServiceGetAudioMixPort)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetAudioMixPort)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetAudioMixPort, _err)
 	}

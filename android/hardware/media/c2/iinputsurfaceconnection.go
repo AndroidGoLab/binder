@@ -54,7 +54,7 @@ func (p *InputSurfaceConnectionProxy) Disconnect(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputSurfaceConnection)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputSurfaceConnection, MethodIInputSurfaceConnectionDisconnect, TransactionIInputSurfaceConnectionDisconnect)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIInputSurfaceConnection, MethodIInputSurfaceConnectionDisconnect, TransactionIInputSurfaceConnectionDisconnect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputSurfaceConnection, MethodIInputSurfaceConnectionDisconnect, _err)
 	}
@@ -93,7 +93,7 @@ func (p *InputSurfaceConnectionProxy) SignalEndOfStream(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputSurfaceConnection)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputSurfaceConnection, MethodIInputSurfaceConnectionSignalEndOfStream, TransactionIInputSurfaceConnectionSignalEndOfStream)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIInputSurfaceConnection, MethodIInputSurfaceConnectionSignalEndOfStream, TransactionIInputSurfaceConnectionSignalEndOfStream)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputSurfaceConnection, MethodIInputSurfaceConnectionSignalEndOfStream, _err)
 	}

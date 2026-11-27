@@ -20,10 +20,12 @@ func (s *AttestationKey) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	p.WriteByteArray(s.KeyBlob)
-	if s.AttestKeyParams == nil {
-		p.WriteInt32(-1)
+	if s.KeyBlob == nil {
+		p.WriteInt32(0)
 	} else {
+		p.WriteByteArray(s.KeyBlob)
+	}
+	{
 		p.WriteInt32(int32(len(s.AttestKeyParams)))
 		for _, _item := range s.AttestKeyParams {
 			p.WriteInt32(1)
@@ -32,7 +34,11 @@ func (s *AttestationKey) MarshalParcel(
 			}
 		}
 	}
-	p.WriteByteArray(s.IssuerSubjectName)
+	if s.IssuerSubjectName == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.IssuerSubjectName)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

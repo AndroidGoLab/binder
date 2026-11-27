@@ -74,11 +74,7 @@ func (p *DropBoxManagerServiceProxy) AddData(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(tag)
-		if data == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(data)
-		}
+		_data.WriteByteArray(data)
 		_data.WriteInt32(flags)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -87,18 +83,14 @@ func (p *DropBoxManagerServiceProxy) AddData(
 			case 0:
 				_data.WriteString16(tag)
 			case 1:
-				if data == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(data)
-				}
+				_data.WriteByteArray(data)
 			case 2:
 				_data.WriteInt32(flags)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceAddData, TransactionIDropBoxManagerServiceAddData)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceAddData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceAddData, _err)
 	}
@@ -163,7 +155,7 @@ func (p *DropBoxManagerServiceProxy) AddFile(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceAddFile, TransactionIDropBoxManagerServiceAddFile)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceAddFile)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceAddFile, _err)
 	}
@@ -218,7 +210,7 @@ func (p *DropBoxManagerServiceProxy) IsTagEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceIsTagEnabled, TransactionIDropBoxManagerServiceIsTagEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceIsTagEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceIsTagEnabled, _err)
 	}
@@ -288,7 +280,7 @@ func (p *DropBoxManagerServiceProxy) GetNextEntry(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceGetNextEntry, TransactionIDropBoxManagerServiceGetNextEntry)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceGetNextEntry)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceGetNextEntry, _err)
 	}
@@ -368,7 +360,7 @@ func (p *DropBoxManagerServiceProxy) GetNextEntryWithAttribution(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceGetNextEntryWithAttribution, TransactionIDropBoxManagerServiceGetNextEntryWithAttribution)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceGetNextEntryWithAttribution)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceGetNextEntryWithAttribution, _err)
 	}

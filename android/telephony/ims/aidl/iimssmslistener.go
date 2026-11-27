@@ -96,7 +96,7 @@ func (p *ImsSmsListenerProxy) OnSendSmsResult(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsSmsListener, MethodIImsSmsListenerOnSendSmsResult, TransactionIImsSmsListenerOnSendSmsResult)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsSmsListener, MethodIImsSmsListenerOnSendSmsResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsSmsListener, MethodIImsSmsListenerOnSendSmsResult, _err)
 	}
@@ -135,11 +135,7 @@ func (p *ImsSmsListenerProxy) OnSmsStatusReportReceived(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(token)
 		_data.WriteString16(format)
-		if pdu == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(pdu)
-		}
+		_data.WriteByteArray(pdu)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -149,16 +145,12 @@ func (p *ImsSmsListenerProxy) OnSmsStatusReportReceived(
 			case 1:
 				_data.WriteString16(format)
 			case 2:
-				if pdu == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(pdu)
-				}
+				_data.WriteByteArray(pdu)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsSmsListener, MethodIImsSmsListenerOnSmsStatusReportReceived, TransactionIImsSmsListenerOnSmsStatusReportReceived)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsSmsListener, MethodIImsSmsListenerOnSmsStatusReportReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsSmsListener, MethodIImsSmsListenerOnSmsStatusReportReceived, _err)
 	}
@@ -197,11 +189,7 @@ func (p *ImsSmsListenerProxy) OnSmsReceived(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(token)
 		_data.WriteString16(format)
-		if pdu == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(pdu)
-		}
+		_data.WriteByteArray(pdu)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -211,16 +199,12 @@ func (p *ImsSmsListenerProxy) OnSmsReceived(
 			case 1:
 				_data.WriteString16(format)
 			case 2:
-				if pdu == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(pdu)
-				}
+				_data.WriteByteArray(pdu)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsSmsListener, MethodIImsSmsListenerOnSmsReceived, TransactionIImsSmsListenerOnSmsReceived)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsSmsListener, MethodIImsSmsListenerOnSmsReceived)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsSmsListener, MethodIImsSmsListenerOnSmsReceived, _err)
 	}
@@ -274,7 +258,7 @@ func (p *ImsSmsListenerProxy) OnMemoryAvailableResult(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsSmsListener, MethodIImsSmsListenerOnMemoryAvailableResult, TransactionIImsSmsListenerOnMemoryAvailableResult)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsSmsListener, MethodIImsSmsListenerOnMemoryAvailableResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsSmsListener, MethodIImsSmsListenerOnMemoryAvailableResult, _err)
 	}

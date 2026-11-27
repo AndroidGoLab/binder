@@ -85,7 +85,7 @@ func (p *LocationProviderProxy) SetLocationProviderManager(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationProvider, MethodILocationProviderSetLocationProviderManager, TransactionILocationProviderSetLocationProviderManager)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationProvider, MethodILocationProviderSetLocationProviderManager)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationProvider, MethodILocationProviderSetLocationProviderManager, _err)
 	}
@@ -135,7 +135,7 @@ func (p *LocationProviderProxy) SetRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationProvider, MethodILocationProviderSetRequest, TransactionILocationProviderSetRequest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationProvider, MethodILocationProviderSetRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationProvider, MethodILocationProviderSetRequest, _err)
 	}
@@ -163,7 +163,7 @@ func (p *LocationProviderProxy) Flush(
 	}()
 	_data.WriteInterfaceToken(DescriptorILocationProvider)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationProvider, MethodILocationProviderFlush, TransactionILocationProviderFlush)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationProvider, MethodILocationProviderFlush)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationProvider, MethodILocationProviderFlush, _err)
 	}
@@ -222,7 +222,7 @@ func (p *LocationProviderProxy) SendExtraCommand(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorILocationProvider, MethodILocationProviderSendExtraCommand, TransactionILocationProviderSendExtraCommand)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationProvider, MethodILocationProviderSendExtraCommand)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationProvider, MethodILocationProviderSendExtraCommand, _err)
 	}

@@ -26,7 +26,11 @@ func (s *WifiDebugPacketFateFrameInfo) MarshalParcel(
 	p.WriteInt64(s.FrameLen)
 	p.WriteInt64(s.DriverTimestampUsec)
 	p.WriteInt64(s.FirmwareTimestampUsec)
-	p.WriteByteArray(s.FrameContent)
+	if s.FrameContent == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.FrameContent)
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil

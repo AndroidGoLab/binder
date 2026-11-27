@@ -89,7 +89,7 @@ func (p *DownloadStatusListenerProxy) OnStatusUpdated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDownloadStatusListener, MethodIDownloadStatusListenerOnStatusUpdated, TransactionIDownloadStatusListenerOnStatusUpdated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDownloadStatusListener, MethodIDownloadStatusListenerOnStatusUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDownloadStatusListener, MethodIDownloadStatusListenerOnStatusUpdated, _err)
 	}

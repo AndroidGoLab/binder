@@ -51,7 +51,7 @@ func (p *AppTransitionAnimationSpecsFutureProxy) Get(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAppTransitionAnimationSpecsFuture)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAppTransitionAnimationSpecsFuture, MethodIAppTransitionAnimationSpecsFutureGet, TransactionIAppTransitionAnimationSpecsFutureGet)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppTransitionAnimationSpecsFuture, MethodIAppTransitionAnimationSpecsFutureGet)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppTransitionAnimationSpecsFuture, MethodIAppTransitionAnimationSpecsFutureGet, _err)
 	}

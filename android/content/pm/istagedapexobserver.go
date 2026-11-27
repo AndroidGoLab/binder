@@ -73,7 +73,7 @@ func (p *StagedApexObserverProxy) OnApexStaged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIStagedApexObserver, MethodIStagedApexObserverOnApexStaged, TransactionIStagedApexObserverOnApexStaged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStagedApexObserver, MethodIStagedApexObserverOnApexStaged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStagedApexObserver, MethodIStagedApexObserverOnApexStaged, _err)
 	}

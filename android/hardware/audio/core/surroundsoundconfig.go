@@ -18,9 +18,7 @@ func (s *SurroundSoundConfig) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.FormatFamilies == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.FormatFamilies)))
 		for _, _item := range s.FormatFamilies {
 			p.WriteInt32(1)

@@ -126,7 +126,7 @@ func (p *IncidentCompanionProxy) AuthorizeReport(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentCompanion, MethodIIncidentCompanionAuthorizeReport, TransactionIIncidentCompanionAuthorizeReport)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentCompanion, MethodIIncidentCompanionAuthorizeReport)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentCompanion, MethodIIncidentCompanionAuthorizeReport, _err)
 	}
@@ -178,7 +178,7 @@ func (p *IncidentCompanionProxy) CancelAuthorization(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentCompanion, MethodIIncidentCompanionCancelAuthorization, TransactionIIncidentCompanionCancelAuthorization)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentCompanion, MethodIIncidentCompanionCancelAuthorization)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentCompanion, MethodIIncidentCompanionCancelAuthorization, _err)
 	}
@@ -227,7 +227,7 @@ func (p *IncidentCompanionProxy) SendReportReadyBroadcast(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentCompanion, MethodIIncidentCompanionSendReportReadyBroadcast, TransactionIIncidentCompanionSendReportReadyBroadcast)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentCompanion, MethodIIncidentCompanionSendReportReadyBroadcast)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentCompanion, MethodIIncidentCompanionSendReportReadyBroadcast, _err)
 	}
@@ -255,7 +255,7 @@ func (p *IncidentCompanionProxy) GetPendingReports(
 	}()
 	_data.WriteInterfaceToken(DescriptorIIncidentCompanion)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentCompanion, MethodIIncidentCompanionGetPendingReports, TransactionIIncidentCompanionGetPendingReports)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentCompanion, MethodIIncidentCompanionGetPendingReports)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentCompanion, MethodIIncidentCompanionGetPendingReports, _err)
 	}
@@ -328,7 +328,7 @@ func (p *IncidentCompanionProxy) ApproveReport(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentCompanion, MethodIIncidentCompanionApproveReport, TransactionIIncidentCompanionApproveReport)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentCompanion, MethodIIncidentCompanionApproveReport)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentCompanion, MethodIIncidentCompanionApproveReport, _err)
 	}
@@ -383,7 +383,7 @@ func (p *IncidentCompanionProxy) DenyReport(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentCompanion, MethodIIncidentCompanionDenyReport, TransactionIIncidentCompanionDenyReport)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentCompanion, MethodIIncidentCompanionDenyReport)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentCompanion, MethodIIncidentCompanionDenyReport, _err)
 	}
@@ -443,7 +443,7 @@ func (p *IncidentCompanionProxy) GetIncidentReportList(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentCompanion, MethodIIncidentCompanionGetIncidentReportList, TransactionIIncidentCompanionGetIncidentReportList)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentCompanion, MethodIIncidentCompanionGetIncidentReportList)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentCompanion, MethodIIncidentCompanionGetIncidentReportList, _err)
 	}
@@ -526,7 +526,7 @@ func (p *IncidentCompanionProxy) GetIncidentReport(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentCompanion, MethodIIncidentCompanionGetIncidentReport, TransactionIIncidentCompanionGetIncidentReport)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentCompanion, MethodIIncidentCompanionGetIncidentReport)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentCompanion, MethodIIncidentCompanionGetIncidentReport, _err)
 	}
@@ -601,7 +601,7 @@ func (p *IncidentCompanionProxy) DeleteIncidentReports(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentCompanion, MethodIIncidentCompanionDeleteIncidentReports, TransactionIIncidentCompanionDeleteIncidentReports)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentCompanion, MethodIIncidentCompanionDeleteIncidentReports)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentCompanion, MethodIIncidentCompanionDeleteIncidentReports, _err)
 	}
@@ -656,7 +656,7 @@ func (p *IncidentCompanionProxy) DeleteAllIncidentReports(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentCompanion, MethodIIncidentCompanionDeleteAllIncidentReports, TransactionIIncidentCompanionDeleteAllIncidentReports)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentCompanion, MethodIIncidentCompanionDeleteAllIncidentReports)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentCompanion, MethodIIncidentCompanionDeleteAllIncidentReports, _err)
 	}

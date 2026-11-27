@@ -63,7 +63,7 @@ func (p *OMXBufferSourceProxy) OnOmxExecuting(
 	}()
 	_data.WriteInterfaceToken(DescriptorIOMXBufferSource)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOMXBufferSource, MethodIOMXBufferSourceOnOmxExecuting, TransactionIOMXBufferSourceOnOmxExecuting)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOMXBufferSource, MethodIOMXBufferSourceOnOmxExecuting)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOMXBufferSource, MethodIOMXBufferSourceOnOmxExecuting, _err)
 	}
@@ -102,7 +102,7 @@ func (p *OMXBufferSourceProxy) OnOmxIdle(
 	}()
 	_data.WriteInterfaceToken(DescriptorIOMXBufferSource)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOMXBufferSource, MethodIOMXBufferSourceOnOmxIdle, TransactionIOMXBufferSourceOnOmxIdle)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOMXBufferSource, MethodIOMXBufferSourceOnOmxIdle)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOMXBufferSource, MethodIOMXBufferSourceOnOmxIdle, _err)
 	}
@@ -141,7 +141,7 @@ func (p *OMXBufferSourceProxy) OnOmxLoaded(
 	}()
 	_data.WriteInterfaceToken(DescriptorIOMXBufferSource)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOMXBufferSource, MethodIOMXBufferSourceOnOmxLoaded, TransactionIOMXBufferSourceOnOmxLoaded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOMXBufferSource, MethodIOMXBufferSourceOnOmxLoaded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOMXBufferSource, MethodIOMXBufferSourceOnOmxLoaded, _err)
 	}
@@ -196,7 +196,7 @@ func (p *OMXBufferSourceProxy) OnInputBufferAdded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOMXBufferSource, MethodIOMXBufferSourceOnInputBufferAdded, TransactionIOMXBufferSourceOnInputBufferAdded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOMXBufferSource, MethodIOMXBufferSourceOnInputBufferAdded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOMXBufferSource, MethodIOMXBufferSourceOnInputBufferAdded, _err)
 	}
@@ -262,7 +262,7 @@ func (p *OMXBufferSourceProxy) OnInputBufferEmptied(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOMXBufferSource, MethodIOMXBufferSourceOnInputBufferEmptied, TransactionIOMXBufferSourceOnInputBufferEmptied)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOMXBufferSource, MethodIOMXBufferSourceOnInputBufferEmptied)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOMXBufferSource, MethodIOMXBufferSourceOnInputBufferEmptied, _err)
 	}

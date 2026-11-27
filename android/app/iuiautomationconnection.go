@@ -141,7 +141,7 @@ func (p *UiAutomationConnectionProxy) Connect(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionConnect, TransactionIUiAutomationConnectionConnect)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionConnect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionConnect, _err)
 	}
@@ -185,7 +185,7 @@ func (p *UiAutomationConnectionProxy) Disconnect(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionDisconnect, TransactionIUiAutomationConnectionDisconnect)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionDisconnect)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionDisconnect, _err)
 	}
@@ -256,7 +256,7 @@ func (p *UiAutomationConnectionProxy) InjectInputEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionInjectInputEvent, TransactionIUiAutomationConnectionInjectInputEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionInjectInputEvent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionInjectInputEvent, _err)
 	}
@@ -322,7 +322,7 @@ func (p *UiAutomationConnectionProxy) InjectInputEventToInputFilter(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionInjectInputEventToInputFilter, TransactionIUiAutomationConnectionInjectInputEventToInputFilter)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionInjectInputEventToInputFilter)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionInjectInputEventToInputFilter, _err)
 	}
@@ -377,7 +377,7 @@ func (p *UiAutomationConnectionProxy) SyncInputTransactions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionSyncInputTransactions, TransactionIUiAutomationConnectionSyncInputTransactions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionSyncInputTransactions)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionSyncInputTransactions, _err)
 	}
@@ -432,7 +432,7 @@ func (p *UiAutomationConnectionProxy) SetRotation(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionSetRotation, TransactionIUiAutomationConnectionSetRotation)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionSetRotation)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionSetRotation, _err)
 	}
@@ -509,7 +509,7 @@ func (p *UiAutomationConnectionProxy) TakeScreenshot(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionTakeScreenshot, TransactionIUiAutomationConnectionTakeScreenshot)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionTakeScreenshot)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionTakeScreenshot, _err)
 	}
@@ -586,7 +586,7 @@ func (p *UiAutomationConnectionProxy) TakeSurfaceControlScreenshot(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionTakeSurfaceControlScreenshot, TransactionIUiAutomationConnectionTakeSurfaceControlScreenshot)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionTakeSurfaceControlScreenshot)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionTakeSurfaceControlScreenshot, _err)
 	}
@@ -646,7 +646,7 @@ func (p *UiAutomationConnectionProxy) ClearWindowContentFrameStats(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionClearWindowContentFrameStats, TransactionIUiAutomationConnectionClearWindowContentFrameStats)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionClearWindowContentFrameStats)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionClearWindowContentFrameStats, _err)
 	}
@@ -706,7 +706,7 @@ func (p *UiAutomationConnectionProxy) GetWindowContentFrameStats(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionGetWindowContentFrameStats, TransactionIUiAutomationConnectionGetWindowContentFrameStats)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionGetWindowContentFrameStats)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionGetWindowContentFrameStats, _err)
 	}
@@ -755,7 +755,7 @@ func (p *UiAutomationConnectionProxy) ClearWindowAnimationFrameStats(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionClearWindowAnimationFrameStats, TransactionIUiAutomationConnectionClearWindowAnimationFrameStats)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionClearWindowAnimationFrameStats)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionClearWindowAnimationFrameStats, _err)
 	}
@@ -794,7 +794,7 @@ func (p *UiAutomationConnectionProxy) GetWindowAnimationFrameStats(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionGetWindowAnimationFrameStats, TransactionIUiAutomationConnectionGetWindowAnimationFrameStats)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionGetWindowAnimationFrameStats)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionGetWindowAnimationFrameStats, _err)
 	}
@@ -869,7 +869,7 @@ func (p *UiAutomationConnectionProxy) ExecuteShellCommand(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionExecuteShellCommand, TransactionIUiAutomationConnectionExecuteShellCommand)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionExecuteShellCommand)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionExecuteShellCommand, _err)
 	}
@@ -934,7 +934,7 @@ func (p *UiAutomationConnectionProxy) GrantRuntimePermission(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionGrantRuntimePermission, TransactionIUiAutomationConnectionGrantRuntimePermission)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionGrantRuntimePermission)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionGrantRuntimePermission, _err)
 	}
@@ -999,7 +999,7 @@ func (p *UiAutomationConnectionProxy) RevokeRuntimePermission(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionRevokeRuntimePermission, TransactionIUiAutomationConnectionRevokeRuntimePermission)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionRevokeRuntimePermission)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionRevokeRuntimePermission, _err)
 	}
@@ -1046,7 +1046,9 @@ func (p *UiAutomationConnectionProxy) AdoptShellPermissionIdentity(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(uid)
-		{
+		if permissions == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(permissions)))
 			for _, _item := range permissions {
 				_data.WriteString16(_item)
@@ -1059,7 +1061,9 @@ func (p *UiAutomationConnectionProxy) AdoptShellPermissionIdentity(
 			case 0:
 				_data.WriteInt32(uid)
 			case 1:
-				{
+				if permissions == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(permissions)))
 					for _, _item := range permissions {
 						_data.WriteString16(_item)
@@ -1069,7 +1073,7 @@ func (p *UiAutomationConnectionProxy) AdoptShellPermissionIdentity(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionAdoptShellPermissionIdentity, TransactionIUiAutomationConnectionAdoptShellPermissionIdentity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionAdoptShellPermissionIdentity)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionAdoptShellPermissionIdentity, _err)
 	}
@@ -1108,7 +1112,7 @@ func (p *UiAutomationConnectionProxy) DropShellPermissionIdentity(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionDropShellPermissionIdentity, TransactionIUiAutomationConnectionDropShellPermissionIdentity)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionDropShellPermissionIdentity)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionDropShellPermissionIdentity, _err)
 	}
@@ -1147,7 +1151,7 @@ func (p *UiAutomationConnectionProxy) Shutdown(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionShutdown, TransactionIUiAutomationConnectionShutdown)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionShutdown)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionShutdown, _err)
 	}
@@ -1206,7 +1210,7 @@ func (p *UiAutomationConnectionProxy) ExecuteShellCommandWithStderr(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionExecuteShellCommandWithStderr, TransactionIUiAutomationConnectionExecuteShellCommandWithStderr)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionExecuteShellCommandWithStderr)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionExecuteShellCommandWithStderr, _err)
 	}
@@ -1245,7 +1249,7 @@ func (p *UiAutomationConnectionProxy) GetAdoptedShellPermissions(
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionGetAdoptedShellPermissions, TransactionIUiAutomationConnectionGetAdoptedShellPermissions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionGetAdoptedShellPermissions)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionGetAdoptedShellPermissions, _err)
 	}

@@ -33,9 +33,7 @@ func (s *GnssPowerStats) MarshalParcel(
 	p.WriteFloat64(s.MultibandTrackingModeEnergyMilliJoule)
 	p.WriteFloat64(s.SinglebandAcquisitionModeEnergyMilliJoule)
 	p.WriteFloat64(s.MultibandAcquisitionModeEnergyMilliJoule)
-	if s.OtherModesEnergyMilliJoule == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.OtherModesEnergyMilliJoule)))
 		for _, _item := range s.OtherModesEnergyMilliJoule {
 			p.WriteFloat64(_item)

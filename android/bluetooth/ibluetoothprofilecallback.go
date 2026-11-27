@@ -75,7 +75,7 @@ func (p *BluetoothProfileCallbackProxy) GetProfileReply(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBluetoothProfileCallback, MethodIBluetoothProfileCallbackGetProfileReply, TransactionIBluetoothProfileCallbackGetProfileReply)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothProfileCallback, MethodIBluetoothProfileCallbackGetProfileReply)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothProfileCallback, MethodIBluetoothProfileCallbackGetProfileReply, _err)
 	}

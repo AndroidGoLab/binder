@@ -94,7 +94,7 @@ func (p *CaptureCallbackProxy) OnCaptureStarted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureStarted, TransactionICaptureCallbackOnCaptureStarted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureStarted, _err)
 	}
@@ -149,7 +149,7 @@ func (p *CaptureCallbackProxy) OnCaptureProcessStarted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureProcessStarted, TransactionICaptureCallbackOnCaptureProcessStarted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureProcessStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureProcessStarted, _err)
 	}
@@ -204,7 +204,7 @@ func (p *CaptureCallbackProxy) OnCaptureFailed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureFailed, TransactionICaptureCallbackOnCaptureFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureFailed, _err)
 	}
@@ -259,7 +259,7 @@ func (p *CaptureCallbackProxy) OnCaptureSequenceCompleted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureSequenceCompleted, TransactionICaptureCallbackOnCaptureSequenceCompleted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureSequenceCompleted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureSequenceCompleted, _err)
 	}
@@ -314,7 +314,7 @@ func (p *CaptureCallbackProxy) OnCaptureSequenceAborted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureSequenceAborted, TransactionICaptureCallbackOnCaptureSequenceAborted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureSequenceAborted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureSequenceAborted, _err)
 	}
@@ -385,7 +385,7 @@ func (p *CaptureCallbackProxy) OnCaptureCompleted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureCompleted, TransactionICaptureCallbackOnCaptureCompleted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureCompleted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureCompleted, _err)
 	}
@@ -440,7 +440,7 @@ func (p *CaptureCallbackProxy) OnCaptureProcessProgressed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureProcessProgressed, TransactionICaptureCallbackOnCaptureProcessProgressed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureProcessProgressed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureProcessProgressed, _err)
 	}
@@ -500,7 +500,7 @@ func (p *CaptureCallbackProxy) OnCaptureProcessFailed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureProcessFailed, TransactionICaptureCallbackOnCaptureProcessFailed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureProcessFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureProcessFailed, _err)
 	}

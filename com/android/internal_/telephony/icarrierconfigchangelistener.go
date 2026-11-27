@@ -82,7 +82,7 @@ func (p *CarrierConfigChangeListenerProxy) OnCarrierConfigChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICarrierConfigChangeListener, MethodICarrierConfigChangeListenerOnCarrierConfigChanged, TransactionICarrierConfigChangeListenerOnCarrierConfigChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierConfigChangeListener, MethodICarrierConfigChangeListenerOnCarrierConfigChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierConfigChangeListener, MethodICarrierConfigChangeListenerOnCarrierConfigChanged, _err)
 	}

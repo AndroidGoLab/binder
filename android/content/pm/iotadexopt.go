@@ -66,7 +66,7 @@ func (p *OtaDexoptProxy) Prepare(
 	}()
 	_data.WriteInterfaceToken(DescriptorIOtaDexopt)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOtaDexopt, MethodIOtaDexoptPrepare, TransactionIOtaDexoptPrepare)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOtaDexopt, MethodIOtaDexoptPrepare)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOtaDexopt, MethodIOtaDexoptPrepare, _err)
 	}
@@ -105,7 +105,7 @@ func (p *OtaDexoptProxy) Cleanup(
 	}()
 	_data.WriteInterfaceToken(DescriptorIOtaDexopt)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOtaDexopt, MethodIOtaDexoptCleanup, TransactionIOtaDexoptCleanup)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOtaDexopt, MethodIOtaDexoptCleanup)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOtaDexopt, MethodIOtaDexoptCleanup, _err)
 	}
@@ -144,7 +144,7 @@ func (p *OtaDexoptProxy) IsDone(
 	}()
 	_data.WriteInterfaceToken(DescriptorIOtaDexopt)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOtaDexopt, MethodIOtaDexoptIsDone, TransactionIOtaDexoptIsDone)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOtaDexopt, MethodIOtaDexoptIsDone)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOtaDexopt, MethodIOtaDexoptIsDone, _err)
 	}
@@ -188,7 +188,7 @@ func (p *OtaDexoptProxy) GetProgress(
 	}()
 	_data.WriteInterfaceToken(DescriptorIOtaDexopt)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOtaDexopt, MethodIOtaDexoptGetProgress, TransactionIOtaDexoptGetProgress)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOtaDexopt, MethodIOtaDexoptGetProgress)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOtaDexopt, MethodIOtaDexoptGetProgress, _err)
 	}
@@ -232,7 +232,7 @@ func (p *OtaDexoptProxy) DexoptNextPackage(
 	}()
 	_data.WriteInterfaceToken(DescriptorIOtaDexopt)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOtaDexopt, MethodIOtaDexoptDexoptNextPackage, TransactionIOtaDexoptDexoptNextPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOtaDexopt, MethodIOtaDexoptDexoptNextPackage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOtaDexopt, MethodIOtaDexoptDexoptNextPackage, _err)
 	}
@@ -271,7 +271,7 @@ func (p *OtaDexoptProxy) NextDexoptCommand(
 	}()
 	_data.WriteInterfaceToken(DescriptorIOtaDexopt)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOtaDexopt, MethodIOtaDexoptNextDexoptCommand, TransactionIOtaDexoptNextDexoptCommand)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOtaDexopt, MethodIOtaDexoptNextDexoptCommand)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOtaDexopt, MethodIOtaDexoptNextDexoptCommand, _err)
 	}

@@ -112,7 +112,7 @@ func (p *VcnManagementServiceProxy) SetVcnConfig(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVcnManagementService, MethodIVcnManagementServiceSetVcnConfig, TransactionIVcnManagementServiceSetVcnConfig)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVcnManagementService, MethodIVcnManagementServiceSetVcnConfig)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVcnManagementService, MethodIVcnManagementServiceSetVcnConfig, _err)
 	}
@@ -178,7 +178,7 @@ func (p *VcnManagementServiceProxy) ClearVcnConfig(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVcnManagementService, MethodIVcnManagementServiceClearVcnConfig, TransactionIVcnManagementServiceClearVcnConfig)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVcnManagementService, MethodIVcnManagementServiceClearVcnConfig)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVcnManagementService, MethodIVcnManagementServiceClearVcnConfig, _err)
 	}
@@ -233,7 +233,7 @@ func (p *VcnManagementServiceProxy) GetConfiguredSubscriptionGroups(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVcnManagementService, MethodIVcnManagementServiceGetConfiguredSubscriptionGroups, TransactionIVcnManagementServiceGetConfiguredSubscriptionGroups)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVcnManagementService, MethodIVcnManagementServiceGetConfiguredSubscriptionGroups)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVcnManagementService, MethodIVcnManagementServiceGetConfiguredSubscriptionGroups, _err)
 	}
@@ -319,7 +319,7 @@ func (p *VcnManagementServiceProxy) AddVcnUnderlyingNetworkPolicyListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVcnManagementService, MethodIVcnManagementServiceAddVcnUnderlyingNetworkPolicyListener, TransactionIVcnManagementServiceAddVcnUnderlyingNetworkPolicyListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVcnManagementService, MethodIVcnManagementServiceAddVcnUnderlyingNetworkPolicyListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVcnManagementService, MethodIVcnManagementServiceAddVcnUnderlyingNetworkPolicyListener, _err)
 	}
@@ -387,7 +387,7 @@ func (p *VcnManagementServiceProxy) RemoveVcnUnderlyingNetworkPolicyListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVcnManagementService, MethodIVcnManagementServiceRemoveVcnUnderlyingNetworkPolicyListener, TransactionIVcnManagementServiceRemoveVcnUnderlyingNetworkPolicyListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVcnManagementService, MethodIVcnManagementServiceRemoveVcnUnderlyingNetworkPolicyListener)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVcnManagementService, MethodIVcnManagementServiceRemoveVcnUnderlyingNetworkPolicyListener, _err)
 	}
@@ -458,7 +458,7 @@ func (p *VcnManagementServiceProxy) GetUnderlyingNetworkPolicy(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVcnManagementService, MethodIVcnManagementServiceGetUnderlyingNetworkPolicy, TransactionIVcnManagementServiceGetUnderlyingNetworkPolicy)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVcnManagementService, MethodIVcnManagementServiceGetUnderlyingNetworkPolicy)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVcnManagementService, MethodIVcnManagementServiceGetUnderlyingNetworkPolicy, _err)
 	}
@@ -547,7 +547,7 @@ func (p *VcnManagementServiceProxy) RegisterVcnStatusCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVcnManagementService, MethodIVcnManagementServiceRegisterVcnStatusCallback, TransactionIVcnManagementServiceRegisterVcnStatusCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVcnManagementService, MethodIVcnManagementServiceRegisterVcnStatusCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVcnManagementService, MethodIVcnManagementServiceRegisterVcnStatusCallback, _err)
 	}
@@ -615,7 +615,7 @@ func (p *VcnManagementServiceProxy) UnregisterVcnStatusCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIVcnManagementService, MethodIVcnManagementServiceUnregisterVcnStatusCallback, TransactionIVcnManagementServiceUnregisterVcnStatusCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVcnManagementService, MethodIVcnManagementServiceUnregisterVcnStatusCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVcnManagementService, MethodIVcnManagementServiceUnregisterVcnStatusCallback, _err)
 	}

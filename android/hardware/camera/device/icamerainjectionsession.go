@@ -87,7 +87,7 @@ func (p *CameraInjectionSessionProxy) ConfigureInjectionStreams(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraInjectionSession, MethodICameraInjectionSessionConfigureInjectionStreams, TransactionICameraInjectionSessionConfigureInjectionStreams)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraInjectionSession, MethodICameraInjectionSessionConfigureInjectionStreams, TransactionICameraInjectionSessionConfigureInjectionStreams)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraInjectionSession, MethodICameraInjectionSessionConfigureInjectionStreams, _err)
 	}
@@ -130,7 +130,7 @@ func (p *CameraInjectionSessionProxy) GetCameraDeviceSession(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorICameraInjectionSession)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICameraInjectionSession, MethodICameraInjectionSessionGetCameraDeviceSession, TransactionICameraInjectionSessionGetCameraDeviceSession)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraInjectionSession, MethodICameraInjectionSessionGetCameraDeviceSession, TransactionICameraInjectionSessionGetCameraDeviceSession)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraInjectionSession, MethodICameraInjectionSessionGetCameraDeviceSession, _err)
 	}

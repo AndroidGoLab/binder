@@ -67,7 +67,7 @@ func (p *TunnelModeEnabledListenerProxy) OnTunnelModeEnabledChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunnelModeEnabledListener, MethodITunnelModeEnabledListenerOnTunnelModeEnabledChanged, TransactionITunnelModeEnabledListenerOnTunnelModeEnabledChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunnelModeEnabledListener, MethodITunnelModeEnabledListenerOnTunnelModeEnabledChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunnelModeEnabledListener, MethodITunnelModeEnabledListenerOnTunnelModeEnabledChanged, _err)
 	}

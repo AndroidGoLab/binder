@@ -112,7 +112,7 @@ func (p *AidlTestProxy) IntMethod(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAidlTest, MethodIAidlTestIntMethod, TransactionIAidlTestIntMethod)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAidlTest, MethodIAidlTestIntMethod)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAidlTest, MethodIAidlTestIntMethod, _err)
 	}
@@ -178,7 +178,7 @@ func (p *AidlTestProxy) ParcelableIn(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAidlTest, MethodIAidlTestParcelableIn, TransactionIAidlTestParcelableIn)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAidlTest, MethodIAidlTestParcelableIn)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAidlTest, MethodIAidlTestParcelableIn, _err)
 	}
@@ -230,8 +230,24 @@ func (p *AidlTestProxy) ParcelableOut(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAidlTest)
+	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAidlTest, MethodIAidlTestParcelableOut)
+	_compiledDescs := []string{
+		"Landroid/os/AidlTest$TestParcelable;",
+	}
+	_sent0 := true
+	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	} else {
+		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent0 = false
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 0:
+				_sent0 = true
+			}
+		}
+	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAidlTest, MethodIAidlTestParcelableOut, TransactionIAidlTestParcelableOut)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAidlTest, MethodIAidlTestParcelableOut)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAidlTest, MethodIAidlTestParcelableOut, _err)
 	}
@@ -265,14 +281,16 @@ func (p *AidlTestProxy) ParcelableOut(
 			return _result, _err
 		}
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*p_).UnmarshalParcel(_reply); _err != nil {
+	if _sent0 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*p_).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -298,6 +316,7 @@ func (p *AidlTestProxy) ParcelableInOut(
 	_compiledDescs := []string{
 		"Landroid/os/AidlTest$TestParcelable;",
 	}
+	_sent0 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := (*p_).MarshalParcel(ctx, _data); _err != nil {
@@ -305,9 +324,11 @@ func (p *AidlTestProxy) ParcelableInOut(
 		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent0 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
+				_sent0 = true
 				_data.WriteInt32(1)
 				if _err := (*p_).MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
@@ -316,7 +337,7 @@ func (p *AidlTestProxy) ParcelableInOut(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAidlTest, MethodIAidlTestParcelableInOut, TransactionIAidlTestParcelableInOut)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAidlTest, MethodIAidlTestParcelableInOut)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAidlTest, MethodIAidlTestParcelableInOut, _err)
 	}
@@ -350,14 +371,16 @@ func (p *AidlTestProxy) ParcelableInOut(
 			return _result, _err
 		}
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*p_).UnmarshalParcel(_reply); _err != nil {
+	if _sent0 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*p_).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -385,8 +408,11 @@ func (p *AidlTestProxy) ListParcelableLonger(
 		"Ljava/util/List;",
 		"I",
 	}
+	_sent0 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if (*list) == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len((*list))))
 			for _, _item := range *list {
 				_data.WriteInt32(1)
@@ -398,10 +424,14 @@ func (p *AidlTestProxy) ListParcelableLonger(
 		_data.WriteInt32(index)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent0 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				_sent0 = true
+				if (*list) == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len((*list))))
 					for _, _item := range *list {
 						_data.WriteInt32(1)
@@ -416,7 +446,7 @@ func (p *AidlTestProxy) ListParcelableLonger(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAidlTest, MethodIAidlTestListParcelableLonger, TransactionIAidlTestListParcelableLonger)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAidlTest, MethodIAidlTestListParcelableLonger)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAidlTest, MethodIAidlTestListParcelableLonger, _err)
 	}
@@ -450,21 +480,23 @@ func (p *AidlTestProxy) ListParcelableLonger(
 			return _result, _err
 		}
 	}
-	_outCount0, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _outCount0 > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _outCount0)
-	}
-	if _outCount0 >= 0 {
-		(*list) = make([]AidlTestTestParcelable, _outCount0)
-		for _i := int32(0); _i < _outCount0; _i++ {
-			if _, _err = _reply.ReadInt32(); _err != nil {
-				return _result, _err
-			}
-			if _err = (*list)[_i].UnmarshalParcel(_reply); _err != nil {
-				return _result, _err
+	if _sent0 {
+		_outCount0, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _result, _err
+		}
+		if _outCount0 > 1000000 {
+			return _result, fmt.Errorf("array count too large: %d", _outCount0)
+		}
+		if _outCount0 >= 0 {
+			(*list) = make([]AidlTestTestParcelable, _outCount0)
+			for _i := int32(0); _i < _outCount0; _i++ {
+				if _, _err = _reply.ReadInt32(); _err != nil {
+					return _result, _err
+				}
+				if _err = (*list)[_i].UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -492,8 +524,11 @@ func (p *AidlTestProxy) ListParcelableShorter(
 		"Ljava/util/List;",
 		"I",
 	}
+	_sent0 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if (*list) == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len((*list))))
 			for _, _item := range *list {
 				_data.WriteInt32(1)
@@ -505,10 +540,14 @@ func (p *AidlTestProxy) ListParcelableShorter(
 		_data.WriteInt32(index)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent0 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				_sent0 = true
+				if (*list) == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len((*list))))
 					for _, _item := range *list {
 						_data.WriteInt32(1)
@@ -523,7 +562,7 @@ func (p *AidlTestProxy) ListParcelableShorter(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAidlTest, MethodIAidlTestListParcelableShorter, TransactionIAidlTestListParcelableShorter)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAidlTest, MethodIAidlTestListParcelableShorter)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAidlTest, MethodIAidlTestListParcelableShorter, _err)
 	}
@@ -552,21 +591,23 @@ func (p *AidlTestProxy) ListParcelableShorter(
 	if _err != nil {
 		return _result, _err
 	}
-	_outCount0, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _outCount0 > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _outCount0)
-	}
-	if _outCount0 >= 0 {
-		(*list) = make([]AidlTestTestParcelable, _outCount0)
-		for _i := int32(0); _i < _outCount0; _i++ {
-			if _, _err = _reply.ReadInt32(); _err != nil {
-				return _result, _err
-			}
-			if _err = (*list)[_i].UnmarshalParcel(_reply); _err != nil {
-				return _result, _err
+	if _sent0 {
+		_outCount0, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _result, _err
+		}
+		if _outCount0 > 1000000 {
+			return _result, fmt.Errorf("array count too large: %d", _outCount0)
+		}
+		if _outCount0 >= 0 {
+			(*list) = make([]AidlTestTestParcelable, _outCount0)
+			for _i := int32(0); _i < _outCount0; _i++ {
+				if _, _err = _reply.ReadInt32(); _err != nil {
+					return _result, _err
+				}
+				if _err = (*list)[_i].UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -597,16 +638,23 @@ func (p *AidlTestProxy) BooleanArray(
 	_compiledDescs := []string{
 		"[Z",
 		"[Z",
+		"[Z",
 	}
+	_sent1 := true
+	_sent2 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if a0 == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(a0)))
 			for _, _item := range a0 {
 				_data.WriteBool(_item)
 			}
 		}
 		_data.WriteInt32(int32(len((*a1))))
-		{
+		if (*a2) == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len((*a2))))
 			for _, _item := range *a2 {
 				_data.WriteBool(_item)
@@ -614,17 +662,27 @@ func (p *AidlTestProxy) BooleanArray(
 		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent1 = false
+		_sent2 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if a0 == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(a0)))
 					for _, _item := range a0 {
 						_data.WriteBool(_item)
 					}
 				}
 			case 1:
-				{
+				_sent1 = true
+				_data.WriteInt32(int32(len((*a1))))
+			case 2:
+				_sent2 = true
+				if (*a2) == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len((*a2))))
 					for _, _item := range *a2 {
 						_data.WriteBool(_item)
@@ -632,10 +690,9 @@ func (p *AidlTestProxy) BooleanArray(
 				}
 			}
 		}
-		_data.WriteInt32(int32(len((*a1))))
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAidlTest, MethodIAidlTestBooleanArray, TransactionIAidlTestBooleanArray)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAidlTest, MethodIAidlTestBooleanArray)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAidlTest, MethodIAidlTestBooleanArray, _err)
 	}
@@ -677,35 +734,39 @@ func (p *AidlTestProxy) BooleanArray(
 			}
 		}
 	}
-	_outCount0, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _outCount0 > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _outCount0)
-	}
-	if _outCount0 >= 0 {
-		(*a1) = make([]bool, _outCount0)
-		for _i := int32(0); _i < _outCount0; _i++ {
-			(*a1)[_i], _err = _reply.ReadBool()
-			if _err != nil {
-				return _result, _err
+	if _sent1 {
+		_outCount0, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _result, _err
+		}
+		if _outCount0 > 1000000 {
+			return _result, fmt.Errorf("array count too large: %d", _outCount0)
+		}
+		if _outCount0 >= 0 {
+			(*a1) = make([]bool, _outCount0)
+			for _i := int32(0); _i < _outCount0; _i++ {
+				(*a1)[_i], _err = _reply.ReadBool()
+				if _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
-	_outCount1, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _outCount1 > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _outCount1)
-	}
-	if _outCount1 >= 0 {
-		(*a2) = make([]bool, _outCount1)
-		for _i := int32(0); _i < _outCount1; _i++ {
-			(*a2)[_i], _err = _reply.ReadBool()
-			if _err != nil {
-				return _result, _err
+	if _sent2 {
+		_outCount1, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _result, _err
+		}
+		if _outCount1 > 1000000 {
+			return _result, fmt.Errorf("array count too large: %d", _outCount1)
+		}
+		if _outCount1 >= 0 {
+			(*a2) = make([]bool, _outCount1)
+			for _i := int32(0); _i < _outCount1; _i++ {
+				(*a2)[_i], _err = _reply.ReadBool()
+				if _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -736,16 +797,23 @@ func (p *AidlTestProxy) CharArray(
 	_compiledDescs := []string{
 		"[C",
 		"[C",
+		"[C",
 	}
+	_sent1 := true
+	_sent2 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if a0 == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(a0)))
 			for _, _item := range a0 {
 				_data.WriteInt32(int32(_item))
 			}
 		}
 		_data.WriteInt32(int32(len((*a1))))
-		{
+		if (*a2) == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len((*a2))))
 			for _, _item := range *a2 {
 				_data.WriteInt32(int32(_item))
@@ -753,17 +821,27 @@ func (p *AidlTestProxy) CharArray(
 		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent1 = false
+		_sent2 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if a0 == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(a0)))
 					for _, _item := range a0 {
 						_data.WriteInt32(int32(_item))
 					}
 				}
 			case 1:
-				{
+				_sent1 = true
+				_data.WriteInt32(int32(len((*a1))))
+			case 2:
+				_sent2 = true
+				if (*a2) == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len((*a2))))
 					for _, _item := range *a2 {
 						_data.WriteInt32(int32(_item))
@@ -771,10 +849,9 @@ func (p *AidlTestProxy) CharArray(
 				}
 			}
 		}
-		_data.WriteInt32(int32(len((*a1))))
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAidlTest, MethodIAidlTestCharArray, TransactionIAidlTestCharArray)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAidlTest, MethodIAidlTestCharArray)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAidlTest, MethodIAidlTestCharArray, _err)
 	}
@@ -817,38 +894,42 @@ func (p *AidlTestProxy) CharArray(
 			_result[_i] = uint16(_raw)
 		}
 	}
-	_outCount0, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _outCount0 > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _outCount0)
-	}
-	if _outCount0 >= 0 {
-		(*a1) = make([]uint16, _outCount0)
-		for _i := int32(0); _i < _outCount0; _i++ {
-			_raw, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
+	if _sent1 {
+		_outCount0, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _result, _err
+		}
+		if _outCount0 > 1000000 {
+			return _result, fmt.Errorf("array count too large: %d", _outCount0)
+		}
+		if _outCount0 >= 0 {
+			(*a1) = make([]uint16, _outCount0)
+			for _i := int32(0); _i < _outCount0; _i++ {
+				_raw, _err := _reply.ReadInt32()
+				if _err != nil {
+					return _result, _err
+				}
+				(*a1)[_i] = uint16(_raw)
 			}
-			(*a1)[_i] = uint16(_raw)
 		}
 	}
-	_outCount1, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _outCount1 > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _outCount1)
-	}
-	if _outCount1 >= 0 {
-		(*a2) = make([]uint16, _outCount1)
-		for _i := int32(0); _i < _outCount1; _i++ {
-			_raw, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
+	if _sent2 {
+		_outCount1, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _result, _err
+		}
+		if _outCount1 > 1000000 {
+			return _result, fmt.Errorf("array count too large: %d", _outCount1)
+		}
+		if _outCount1 >= 0 {
+			(*a2) = make([]uint16, _outCount1)
+			for _i := int32(0); _i < _outCount1; _i++ {
+				_raw, _err := _reply.ReadInt32()
+				if _err != nil {
+					return _result, _err
+				}
+				(*a2)[_i] = uint16(_raw)
 			}
-			(*a2)[_i] = uint16(_raw)
 		}
 	}
 
@@ -878,16 +959,23 @@ func (p *AidlTestProxy) IntArray(
 	_compiledDescs := []string{
 		"[I",
 		"[I",
+		"[I",
 	}
+	_sent1 := true
+	_sent2 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if a0 == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(a0)))
 			for _, _item := range a0 {
 				_data.WriteInt32(_item)
 			}
 		}
 		_data.WriteInt32(int32(len((*a1))))
-		{
+		if (*a2) == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len((*a2))))
 			for _, _item := range *a2 {
 				_data.WriteInt32(_item)
@@ -895,17 +983,27 @@ func (p *AidlTestProxy) IntArray(
 		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent1 = false
+		_sent2 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if a0 == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(a0)))
 					for _, _item := range a0 {
 						_data.WriteInt32(_item)
 					}
 				}
 			case 1:
-				{
+				_sent1 = true
+				_data.WriteInt32(int32(len((*a1))))
+			case 2:
+				_sent2 = true
+				if (*a2) == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len((*a2))))
 					for _, _item := range *a2 {
 						_data.WriteInt32(_item)
@@ -913,10 +1011,9 @@ func (p *AidlTestProxy) IntArray(
 				}
 			}
 		}
-		_data.WriteInt32(int32(len((*a1))))
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAidlTest, MethodIAidlTestIntArray, TransactionIAidlTestIntArray)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAidlTest, MethodIAidlTestIntArray)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAidlTest, MethodIAidlTestIntArray, _err)
 	}
@@ -958,35 +1055,39 @@ func (p *AidlTestProxy) IntArray(
 			}
 		}
 	}
-	_outCount0, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _outCount0 > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _outCount0)
-	}
-	if _outCount0 >= 0 {
-		(*a1) = make([]int32, _outCount0)
-		for _i := int32(0); _i < _outCount0; _i++ {
-			(*a1)[_i], _err = _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
+	if _sent1 {
+		_outCount0, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _result, _err
+		}
+		if _outCount0 > 1000000 {
+			return _result, fmt.Errorf("array count too large: %d", _outCount0)
+		}
+		if _outCount0 >= 0 {
+			(*a1) = make([]int32, _outCount0)
+			for _i := int32(0); _i < _outCount0; _i++ {
+				(*a1)[_i], _err = _reply.ReadInt32()
+				if _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
-	_outCount1, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _outCount1 > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _outCount1)
-	}
-	if _outCount1 >= 0 {
-		(*a2) = make([]int32, _outCount1)
-		for _i := int32(0); _i < _outCount1; _i++ {
-			(*a2)[_i], _err = _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
+	if _sent2 {
+		_outCount1, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _result, _err
+		}
+		if _outCount1 > 1000000 {
+			return _result, fmt.Errorf("array count too large: %d", _outCount1)
+		}
+		if _outCount1 >= 0 {
+			(*a2) = make([]int32, _outCount1)
+			for _i := int32(0); _i < _outCount1; _i++ {
+				(*a2)[_i], _err = _reply.ReadInt32()
+				if _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -1017,16 +1118,23 @@ func (p *AidlTestProxy) LongArray(
 	_compiledDescs := []string{
 		"[J",
 		"[J",
+		"[J",
 	}
+	_sent1 := true
+	_sent2 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if a0 == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(a0)))
 			for _, _item := range a0 {
 				_data.WriteInt64(_item)
 			}
 		}
 		_data.WriteInt32(int32(len((*a1))))
-		{
+		if (*a2) == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len((*a2))))
 			for _, _item := range *a2 {
 				_data.WriteInt64(_item)
@@ -1034,17 +1142,27 @@ func (p *AidlTestProxy) LongArray(
 		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent1 = false
+		_sent2 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if a0 == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(a0)))
 					for _, _item := range a0 {
 						_data.WriteInt64(_item)
 					}
 				}
 			case 1:
-				{
+				_sent1 = true
+				_data.WriteInt32(int32(len((*a1))))
+			case 2:
+				_sent2 = true
+				if (*a2) == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len((*a2))))
 					for _, _item := range *a2 {
 						_data.WriteInt64(_item)
@@ -1052,10 +1170,9 @@ func (p *AidlTestProxy) LongArray(
 				}
 			}
 		}
-		_data.WriteInt32(int32(len((*a1))))
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAidlTest, MethodIAidlTestLongArray, TransactionIAidlTestLongArray)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAidlTest, MethodIAidlTestLongArray)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAidlTest, MethodIAidlTestLongArray, _err)
 	}
@@ -1097,35 +1214,39 @@ func (p *AidlTestProxy) LongArray(
 			}
 		}
 	}
-	_outCount0, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _outCount0 > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _outCount0)
-	}
-	if _outCount0 >= 0 {
-		(*a1) = make([]int64, _outCount0)
-		for _i := int32(0); _i < _outCount0; _i++ {
-			(*a1)[_i], _err = _reply.ReadInt64()
-			if _err != nil {
-				return _result, _err
+	if _sent1 {
+		_outCount0, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _result, _err
+		}
+		if _outCount0 > 1000000 {
+			return _result, fmt.Errorf("array count too large: %d", _outCount0)
+		}
+		if _outCount0 >= 0 {
+			(*a1) = make([]int64, _outCount0)
+			for _i := int32(0); _i < _outCount0; _i++ {
+				(*a1)[_i], _err = _reply.ReadInt64()
+				if _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
-	_outCount1, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _outCount1 > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _outCount1)
-	}
-	if _outCount1 >= 0 {
-		(*a2) = make([]int64, _outCount1)
-		for _i := int32(0); _i < _outCount1; _i++ {
-			(*a2)[_i], _err = _reply.ReadInt64()
-			if _err != nil {
-				return _result, _err
+	if _sent2 {
+		_outCount1, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _result, _err
+		}
+		if _outCount1 > 1000000 {
+			return _result, fmt.Errorf("array count too large: %d", _outCount1)
+		}
+		if _outCount1 >= 0 {
+			(*a2) = make([]int64, _outCount1)
+			for _i := int32(0); _i < _outCount1; _i++ {
+				(*a2)[_i], _err = _reply.ReadInt64()
+				if _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -1156,16 +1277,23 @@ func (p *AidlTestProxy) FloatArray(
 	_compiledDescs := []string{
 		"[F",
 		"[F",
+		"[F",
 	}
+	_sent1 := true
+	_sent2 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if a0 == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(a0)))
 			for _, _item := range a0 {
 				_data.WriteFloat32(_item)
 			}
 		}
 		_data.WriteInt32(int32(len((*a1))))
-		{
+		if (*a2) == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len((*a2))))
 			for _, _item := range *a2 {
 				_data.WriteFloat32(_item)
@@ -1173,17 +1301,27 @@ func (p *AidlTestProxy) FloatArray(
 		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent1 = false
+		_sent2 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if a0 == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(a0)))
 					for _, _item := range a0 {
 						_data.WriteFloat32(_item)
 					}
 				}
 			case 1:
-				{
+				_sent1 = true
+				_data.WriteInt32(int32(len((*a1))))
+			case 2:
+				_sent2 = true
+				if (*a2) == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len((*a2))))
 					for _, _item := range *a2 {
 						_data.WriteFloat32(_item)
@@ -1191,10 +1329,9 @@ func (p *AidlTestProxy) FloatArray(
 				}
 			}
 		}
-		_data.WriteInt32(int32(len((*a1))))
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAidlTest, MethodIAidlTestFloatArray, TransactionIAidlTestFloatArray)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAidlTest, MethodIAidlTestFloatArray)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAidlTest, MethodIAidlTestFloatArray, _err)
 	}
@@ -1236,35 +1373,39 @@ func (p *AidlTestProxy) FloatArray(
 			}
 		}
 	}
-	_outCount0, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _outCount0 > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _outCount0)
-	}
-	if _outCount0 >= 0 {
-		(*a1) = make([]float32, _outCount0)
-		for _i := int32(0); _i < _outCount0; _i++ {
-			(*a1)[_i], _err = _reply.ReadFloat32()
-			if _err != nil {
-				return _result, _err
+	if _sent1 {
+		_outCount0, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _result, _err
+		}
+		if _outCount0 > 1000000 {
+			return _result, fmt.Errorf("array count too large: %d", _outCount0)
+		}
+		if _outCount0 >= 0 {
+			(*a1) = make([]float32, _outCount0)
+			for _i := int32(0); _i < _outCount0; _i++ {
+				(*a1)[_i], _err = _reply.ReadFloat32()
+				if _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
-	_outCount1, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _outCount1 > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _outCount1)
-	}
-	if _outCount1 >= 0 {
-		(*a2) = make([]float32, _outCount1)
-		for _i := int32(0); _i < _outCount1; _i++ {
-			(*a2)[_i], _err = _reply.ReadFloat32()
-			if _err != nil {
-				return _result, _err
+	if _sent2 {
+		_outCount1, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _result, _err
+		}
+		if _outCount1 > 1000000 {
+			return _result, fmt.Errorf("array count too large: %d", _outCount1)
+		}
+		if _outCount1 >= 0 {
+			(*a2) = make([]float32, _outCount1)
+			for _i := int32(0); _i < _outCount1; _i++ {
+				(*a2)[_i], _err = _reply.ReadFloat32()
+				if _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -1295,16 +1436,23 @@ func (p *AidlTestProxy) DoubleArray(
 	_compiledDescs := []string{
 		"[D",
 		"[D",
+		"[D",
 	}
+	_sent1 := true
+	_sent2 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if a0 == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(a0)))
 			for _, _item := range a0 {
 				_data.WriteFloat64(_item)
 			}
 		}
 		_data.WriteInt32(int32(len((*a1))))
-		{
+		if (*a2) == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len((*a2))))
 			for _, _item := range *a2 {
 				_data.WriteFloat64(_item)
@@ -1312,17 +1460,27 @@ func (p *AidlTestProxy) DoubleArray(
 		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent1 = false
+		_sent2 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if a0 == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(a0)))
 					for _, _item := range a0 {
 						_data.WriteFloat64(_item)
 					}
 				}
 			case 1:
-				{
+				_sent1 = true
+				_data.WriteInt32(int32(len((*a1))))
+			case 2:
+				_sent2 = true
+				if (*a2) == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len((*a2))))
 					for _, _item := range *a2 {
 						_data.WriteFloat64(_item)
@@ -1330,10 +1488,9 @@ func (p *AidlTestProxy) DoubleArray(
 				}
 			}
 		}
-		_data.WriteInt32(int32(len((*a1))))
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAidlTest, MethodIAidlTestDoubleArray, TransactionIAidlTestDoubleArray)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAidlTest, MethodIAidlTestDoubleArray)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAidlTest, MethodIAidlTestDoubleArray, _err)
 	}
@@ -1375,35 +1532,39 @@ func (p *AidlTestProxy) DoubleArray(
 			}
 		}
 	}
-	_outCount0, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _outCount0 > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _outCount0)
-	}
-	if _outCount0 >= 0 {
-		(*a1) = make([]float64, _outCount0)
-		for _i := int32(0); _i < _outCount0; _i++ {
-			(*a1)[_i], _err = _reply.ReadFloat64()
-			if _err != nil {
-				return _result, _err
+	if _sent1 {
+		_outCount0, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _result, _err
+		}
+		if _outCount0 > 1000000 {
+			return _result, fmt.Errorf("array count too large: %d", _outCount0)
+		}
+		if _outCount0 >= 0 {
+			(*a1) = make([]float64, _outCount0)
+			for _i := int32(0); _i < _outCount0; _i++ {
+				(*a1)[_i], _err = _reply.ReadFloat64()
+				if _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
-	_outCount1, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _outCount1 > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _outCount1)
-	}
-	if _outCount1 >= 0 {
-		(*a2) = make([]float64, _outCount1)
-		for _i := int32(0); _i < _outCount1; _i++ {
-			(*a2)[_i], _err = _reply.ReadFloat64()
-			if _err != nil {
-				return _result, _err
+	if _sent2 {
+		_outCount1, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _result, _err
+		}
+		if _outCount1 > 1000000 {
+			return _result, fmt.Errorf("array count too large: %d", _outCount1)
+		}
+		if _outCount1 >= 0 {
+			(*a2) = make([]float64, _outCount1)
+			for _i := int32(0); _i < _outCount1; _i++ {
+				(*a2)[_i], _err = _reply.ReadFloat64()
+				if _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -1434,16 +1595,23 @@ func (p *AidlTestProxy) StringArray(
 	_compiledDescs := []string{
 		"[Ljava/lang/String;",
 		"[Ljava/lang/String;",
+		"[Ljava/lang/String;",
 	}
+	_sent1 := true
+	_sent2 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if a0 == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(a0)))
 			for _, _item := range a0 {
 				_data.WriteString16(_item)
 			}
 		}
 		_data.WriteInt32(int32(len((*a1))))
-		{
+		if (*a2) == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len((*a2))))
 			for _, _item := range *a2 {
 				_data.WriteString16(_item)
@@ -1451,17 +1619,27 @@ func (p *AidlTestProxy) StringArray(
 		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent1 = false
+		_sent2 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if a0 == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(a0)))
 					for _, _item := range a0 {
 						_data.WriteString16(_item)
 					}
 				}
 			case 1:
-				{
+				_sent1 = true
+				_data.WriteInt32(int32(len((*a1))))
+			case 2:
+				_sent2 = true
+				if (*a2) == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len((*a2))))
 					for _, _item := range *a2 {
 						_data.WriteString16(_item)
@@ -1469,10 +1647,9 @@ func (p *AidlTestProxy) StringArray(
 				}
 			}
 		}
-		_data.WriteInt32(int32(len((*a1))))
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAidlTest, MethodIAidlTestStringArray, TransactionIAidlTestStringArray)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAidlTest, MethodIAidlTestStringArray)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAidlTest, MethodIAidlTestStringArray, _err)
 	}
@@ -1514,35 +1691,39 @@ func (p *AidlTestProxy) StringArray(
 			}
 		}
 	}
-	_outCount0, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _outCount0 > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _outCount0)
-	}
-	if _outCount0 >= 0 {
-		(*a1) = make([]string, _outCount0)
-		for _i := int32(0); _i < _outCount0; _i++ {
-			(*a1)[_i], _err = _reply.ReadString16()
-			if _err != nil {
-				return _result, _err
+	if _sent1 {
+		_outCount0, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _result, _err
+		}
+		if _outCount0 > 1000000 {
+			return _result, fmt.Errorf("array count too large: %d", _outCount0)
+		}
+		if _outCount0 >= 0 {
+			(*a1) = make([]string, _outCount0)
+			for _i := int32(0); _i < _outCount0; _i++ {
+				(*a1)[_i], _err = _reply.ReadString16()
+				if _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
-	_outCount1, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _outCount1 > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _outCount1)
-	}
-	if _outCount1 >= 0 {
-		(*a2) = make([]string, _outCount1)
-		for _i := int32(0); _i < _outCount1; _i++ {
-			(*a2)[_i], _err = _reply.ReadString16()
-			if _err != nil {
-				return _result, _err
+	if _sent2 {
+		_outCount1, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _result, _err
+		}
+		if _outCount1 > 1000000 {
+			return _result, fmt.Errorf("array count too large: %d", _outCount1)
+		}
+		if _outCount1 >= 0 {
+			(*a2) = make([]string, _outCount1)
+			for _i := int32(0); _i < _outCount1; _i++ {
+				(*a2)[_i], _err = _reply.ReadString16()
+				if _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -1573,9 +1754,14 @@ func (p *AidlTestProxy) ParcelableArray(
 	_compiledDescs := []string{
 		"[Landroid/os/AidlTest$TestParcelable;",
 		"[Landroid/os/AidlTest$TestParcelable;",
+		"[Landroid/os/AidlTest$TestParcelable;",
 	}
+	_sent1 := true
+	_sent2 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if a0 == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(a0)))
 			for _, _item := range a0 {
 				_data.WriteInt32(1)
@@ -1585,7 +1771,9 @@ func (p *AidlTestProxy) ParcelableArray(
 			}
 		}
 		_data.WriteInt32(int32(len((*a1))))
-		{
+		if (*a2) == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len((*a2))))
 			for _, _item := range *a2 {
 				_data.WriteInt32(1)
@@ -1596,10 +1784,14 @@ func (p *AidlTestProxy) ParcelableArray(
 		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent1 = false
+		_sent2 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if a0 == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(a0)))
 					for _, _item := range a0 {
 						_data.WriteInt32(1)
@@ -1609,7 +1801,13 @@ func (p *AidlTestProxy) ParcelableArray(
 					}
 				}
 			case 1:
-				{
+				_sent1 = true
+				_data.WriteInt32(int32(len((*a1))))
+			case 2:
+				_sent2 = true
+				if (*a2) == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len((*a2))))
 					for _, _item := range *a2 {
 						_data.WriteInt32(1)
@@ -1620,10 +1818,9 @@ func (p *AidlTestProxy) ParcelableArray(
 				}
 			}
 		}
-		_data.WriteInt32(int32(len((*a1))))
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAidlTest, MethodIAidlTestParcelableArray, TransactionIAidlTestParcelableArray)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAidlTest, MethodIAidlTestParcelableArray)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAidlTest, MethodIAidlTestParcelableArray, _err)
 	}
@@ -1670,39 +1867,43 @@ func (p *AidlTestProxy) ParcelableArray(
 			}
 		}
 	}
-	_outCount0, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _outCount0 > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _outCount0)
-	}
-	if _outCount0 >= 0 {
-		(*a1) = make([]AidlTestTestParcelable, _outCount0)
-		for _i := int32(0); _i < _outCount0; _i++ {
-			if _, _err = _reply.ReadInt32(); _err != nil {
-				return _result, _err
-			}
-			if _err = (*a1)[_i].UnmarshalParcel(_reply); _err != nil {
-				return _result, _err
+	if _sent1 {
+		_outCount0, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _result, _err
+		}
+		if _outCount0 > 1000000 {
+			return _result, fmt.Errorf("array count too large: %d", _outCount0)
+		}
+		if _outCount0 >= 0 {
+			(*a1) = make([]AidlTestTestParcelable, _outCount0)
+			for _i := int32(0); _i < _outCount0; _i++ {
+				if _, _err = _reply.ReadInt32(); _err != nil {
+					return _result, _err
+				}
+				if _err = (*a1)[_i].UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
-	_outCount1, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _outCount1 > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _outCount1)
-	}
-	if _outCount1 >= 0 {
-		(*a2) = make([]AidlTestTestParcelable, _outCount1)
-		for _i := int32(0); _i < _outCount1; _i++ {
-			if _, _err = _reply.ReadInt32(); _err != nil {
-				return _result, _err
-			}
-			if _err = (*a2)[_i].UnmarshalParcel(_reply); _err != nil {
-				return _result, _err
+	if _sent2 {
+		_outCount1, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _result, _err
+		}
+		if _outCount1 > 1000000 {
+			return _result, fmt.Errorf("array count too large: %d", _outCount1)
+		}
+		if _outCount1 >= 0 {
+			(*a2) = make([]AidlTestTestParcelable, _outCount1)
+			for _i := int32(0); _i < _outCount1; _i++ {
+				if _, _err = _reply.ReadInt32(); _err != nil {
+					return _result, _err
+				}
+				if _err = (*a2)[_i].UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -1721,7 +1922,7 @@ func (p *AidlTestProxy) VoidSecurityException(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAidlTest)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAidlTest, MethodIAidlTestVoidSecurityException, TransactionIAidlTestVoidSecurityException)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAidlTest, MethodIAidlTestVoidSecurityException)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAidlTest, MethodIAidlTestVoidSecurityException, _err)
 	}
@@ -1760,7 +1961,7 @@ func (p *AidlTestProxy) IntSecurityException(
 	}()
 	_data.WriteInterfaceToken(DescriptorIAidlTest)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAidlTest, MethodIAidlTestIntSecurityException, TransactionIAidlTestIntSecurityException)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAidlTest, MethodIAidlTestIntSecurityException)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAidlTest, MethodIAidlTestIntSecurityException, _err)
 	}

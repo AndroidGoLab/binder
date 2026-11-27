@@ -20,9 +20,7 @@ func (s *SessionInfo) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.SharedKeys == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.SharedKeys)))
 		for _, _item := range s.SharedKeys {
 			p.WriteInt32(1)
@@ -31,7 +29,11 @@ func (s *SessionInfo) MarshalParcel(
 			}
 		}
 	}
-	p.WriteByteArray(s.SessionId)
+	if s.SessionId == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.SessionId)
+	}
 	p.WriteInt32(1) // non-null indicator
 	if _err := s.Signature.MarshalParcel(ctx, p); _err != nil {
 		return _err

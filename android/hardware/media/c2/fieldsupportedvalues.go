@@ -89,18 +89,14 @@ func (u *FieldSupportedValues) MarshalParcel(
 			return _err
 		}
 	case FieldSupportedValuesTagValues:
-		if u.Values == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.Values)))
 			for _, _item := range u.Values {
 				p.WriteInt64(_item)
 			}
 		}
 	case FieldSupportedValuesTagFlags:
-		if u.Flags == nil {
-			p.WriteInt32(-1)
-		} else {
+		{
 			p.WriteInt32(int32(len(u.Flags)))
 			for _, _item := range u.Flags {
 				p.WriteInt64(_item)

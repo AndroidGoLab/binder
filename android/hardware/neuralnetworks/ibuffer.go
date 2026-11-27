@@ -91,7 +91,7 @@ func (p *BufferProxy) CopyFrom(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBuffer, MethodIBufferCopyFrom, TransactionIBufferCopyFrom)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBuffer, MethodIBufferCopyFrom, TransactionIBufferCopyFrom)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBuffer, MethodIBufferCopyFrom, _err)
 	}
@@ -152,7 +152,7 @@ func (p *BufferProxy) CopyTo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBuffer, MethodIBufferCopyTo, TransactionIBufferCopyTo)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBuffer, MethodIBufferCopyTo, TransactionIBufferCopyTo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBuffer, MethodIBufferCopyTo, _err)
 	}

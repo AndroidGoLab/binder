@@ -79,7 +79,7 @@ func (p *TvInteractiveAppManagerCallbackProxy) OnInteractiveAppServiceAdded(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManagerCallback, MethodITvInteractiveAppManagerCallbackOnInteractiveAppServiceAdded, TransactionITvInteractiveAppManagerCallbackOnInteractiveAppServiceAdded)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManagerCallback, MethodITvInteractiveAppManagerCallbackOnInteractiveAppServiceAdded)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManagerCallback, MethodITvInteractiveAppManagerCallbackOnInteractiveAppServiceAdded, _err)
 	}
@@ -123,7 +123,7 @@ func (p *TvInteractiveAppManagerCallbackProxy) OnInteractiveAppServiceRemoved(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManagerCallback, MethodITvInteractiveAppManagerCallbackOnInteractiveAppServiceRemoved, TransactionITvInteractiveAppManagerCallbackOnInteractiveAppServiceRemoved)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManagerCallback, MethodITvInteractiveAppManagerCallbackOnInteractiveAppServiceRemoved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManagerCallback, MethodITvInteractiveAppManagerCallbackOnInteractiveAppServiceRemoved, _err)
 	}
@@ -167,7 +167,7 @@ func (p *TvInteractiveAppManagerCallbackProxy) OnInteractiveAppServiceUpdated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManagerCallback, MethodITvInteractiveAppManagerCallbackOnInteractiveAppServiceUpdated, TransactionITvInteractiveAppManagerCallbackOnInteractiveAppServiceUpdated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManagerCallback, MethodITvInteractiveAppManagerCallbackOnInteractiveAppServiceUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManagerCallback, MethodITvInteractiveAppManagerCallbackOnInteractiveAppServiceUpdated, _err)
 	}
@@ -221,7 +221,7 @@ func (p *TvInteractiveAppManagerCallbackProxy) OnTvInteractiveAppServiceInfoUpda
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManagerCallback, MethodITvInteractiveAppManagerCallbackOnTvInteractiveAppServiceInfoUpdated, TransactionITvInteractiveAppManagerCallbackOnTvInteractiveAppServiceInfoUpdated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManagerCallback, MethodITvInteractiveAppManagerCallbackOnTvInteractiveAppServiceInfoUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManagerCallback, MethodITvInteractiveAppManagerCallbackOnTvInteractiveAppServiceInfoUpdated, _err)
 	}
@@ -280,7 +280,7 @@ func (p *TvInteractiveAppManagerCallbackProxy) OnStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvInteractiveAppManagerCallback, MethodITvInteractiveAppManagerCallbackOnStateChanged, TransactionITvInteractiveAppManagerCallbackOnStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppManagerCallback, MethodITvInteractiveAppManagerCallbackOnStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppManagerCallback, MethodITvInteractiveAppManagerCallbackOnStateChanged, _err)
 	}

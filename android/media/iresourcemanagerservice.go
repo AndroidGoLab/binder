@@ -97,7 +97,9 @@ func (p *ResourceManagerServiceProxy) Config(
 		"[Landroid/media/MediaResourcePolicyParcel;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if policies == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(policies)))
 			for _, _item := range policies {
 				_data.WriteInt32(1)
@@ -111,7 +113,9 @@ func (p *ResourceManagerServiceProxy) Config(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if policies == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(policies)))
 					for _, _item := range policies {
 						_data.WriteInt32(1)
@@ -124,7 +128,7 @@ func (p *ResourceManagerServiceProxy) Config(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIResourceManagerService, MethodIResourceManagerServiceConfig, TransactionIResourceManagerServiceConfig)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIResourceManagerService, MethodIResourceManagerServiceConfig)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIResourceManagerService, MethodIResourceManagerServiceConfig, _err)
 	}
@@ -183,7 +187,9 @@ func (p *ResourceManagerServiceProxy) AddResource(
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
 			return _err
 		}
-		{
+		if resources == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(resources)))
 			for _, _item := range resources {
 				_data.WriteInt32(1)
@@ -206,7 +212,9 @@ func (p *ResourceManagerServiceProxy) AddResource(
 					return _err
 				}
 			case 2:
-				{
+				if resources == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(resources)))
 					for _, _item := range resources {
 						_data.WriteInt32(1)
@@ -219,7 +227,7 @@ func (p *ResourceManagerServiceProxy) AddResource(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIResourceManagerService, MethodIResourceManagerServiceAddResource, TransactionIResourceManagerServiceAddResource)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIResourceManagerService, MethodIResourceManagerServiceAddResource)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIResourceManagerService, MethodIResourceManagerServiceAddResource, _err)
 	}
@@ -274,7 +282,9 @@ func (p *ResourceManagerServiceProxy) RemoveResource(
 		if _err := clientInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		{
+		if resources == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(resources)))
 			for _, _item := range resources {
 				_data.WriteInt32(1)
@@ -293,7 +303,9 @@ func (p *ResourceManagerServiceProxy) RemoveResource(
 					return _err
 				}
 			case 1:
-				{
+				if resources == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(resources)))
 					for _, _item := range resources {
 						_data.WriteInt32(1)
@@ -306,7 +318,7 @@ func (p *ResourceManagerServiceProxy) RemoveResource(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIResourceManagerService, MethodIResourceManagerServiceRemoveResource, TransactionIResourceManagerServiceRemoveResource)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIResourceManagerService, MethodIResourceManagerServiceRemoveResource)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIResourceManagerService, MethodIResourceManagerServiceRemoveResource, _err)
 	}
@@ -367,7 +379,7 @@ func (p *ResourceManagerServiceProxy) RemoveClient(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIResourceManagerService, MethodIResourceManagerServiceRemoveClient, TransactionIResourceManagerServiceRemoveClient)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIResourceManagerService, MethodIResourceManagerServiceRemoveClient)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIResourceManagerService, MethodIResourceManagerServiceRemoveClient, _err)
 	}
@@ -417,7 +429,9 @@ func (p *ResourceManagerServiceProxy) ReclaimResource(
 		if _err := clientInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
-		{
+		if resources == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(resources)))
 			for _, _item := range resources {
 				_data.WriteInt32(1)
@@ -436,7 +450,9 @@ func (p *ResourceManagerServiceProxy) ReclaimResource(
 					return _result, _err
 				}
 			case 1:
-				{
+				if resources == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(resources)))
 					for _, _item := range resources {
 						_data.WriteInt32(1)
@@ -449,7 +465,7 @@ func (p *ResourceManagerServiceProxy) ReclaimResource(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIResourceManagerService, MethodIResourceManagerServiceReclaimResource, TransactionIResourceManagerServiceReclaimResource)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIResourceManagerService, MethodIResourceManagerServiceReclaimResource)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIResourceManagerService, MethodIResourceManagerServiceReclaimResource, _err)
 	}
@@ -514,7 +530,7 @@ func (p *ResourceManagerServiceProxy) OverridePid(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIResourceManagerService, MethodIResourceManagerServiceOverridePid, TransactionIResourceManagerServiceOverridePid)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIResourceManagerService, MethodIResourceManagerServiceOverridePid)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIResourceManagerService, MethodIResourceManagerServiceOverridePid, _err)
 	}
@@ -592,7 +608,7 @@ func (p *ResourceManagerServiceProxy) OverrideProcessInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIResourceManagerService, MethodIResourceManagerServiceOverrideProcessInfo, TransactionIResourceManagerServiceOverrideProcessInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIResourceManagerService, MethodIResourceManagerServiceOverrideProcessInfo)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIResourceManagerService, MethodIResourceManagerServiceOverrideProcessInfo, _err)
 	}
@@ -658,7 +674,7 @@ func (p *ResourceManagerServiceProxy) MarkClientForPendingRemoval(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIResourceManagerService, MethodIResourceManagerServiceMarkClientForPendingRemoval, TransactionIResourceManagerServiceMarkClientForPendingRemoval)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIResourceManagerService, MethodIResourceManagerServiceMarkClientForPendingRemoval)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIResourceManagerService, MethodIResourceManagerServiceMarkClientForPendingRemoval, _err)
 	}
@@ -713,7 +729,7 @@ func (p *ResourceManagerServiceProxy) ReclaimResourcesFromClientsPendingRemoval(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIResourceManagerService, MethodIResourceManagerServiceReclaimResourcesFromClientsPendingRemoval, TransactionIResourceManagerServiceReclaimResourcesFromClientsPendingRemoval)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIResourceManagerService, MethodIResourceManagerServiceReclaimResourcesFromClientsPendingRemoval)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIResourceManagerService, MethodIResourceManagerServiceReclaimResourcesFromClientsPendingRemoval, _err)
 	}
@@ -774,7 +790,7 @@ func (p *ResourceManagerServiceProxy) NotifyClientCreated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIResourceManagerService, MethodIResourceManagerServiceNotifyClientCreated, TransactionIResourceManagerServiceNotifyClientCreated)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIResourceManagerService, MethodIResourceManagerServiceNotifyClientCreated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIResourceManagerService, MethodIResourceManagerServiceNotifyClientCreated, _err)
 	}
@@ -835,7 +851,7 @@ func (p *ResourceManagerServiceProxy) NotifyClientStarted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIResourceManagerService, MethodIResourceManagerServiceNotifyClientStarted, TransactionIResourceManagerServiceNotifyClientStarted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIResourceManagerService, MethodIResourceManagerServiceNotifyClientStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIResourceManagerService, MethodIResourceManagerServiceNotifyClientStarted, _err)
 	}
@@ -896,7 +912,7 @@ func (p *ResourceManagerServiceProxy) NotifyClientStopped(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIResourceManagerService, MethodIResourceManagerServiceNotifyClientStopped, TransactionIResourceManagerServiceNotifyClientStopped)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIResourceManagerService, MethodIResourceManagerServiceNotifyClientStopped)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIResourceManagerService, MethodIResourceManagerServiceNotifyClientStopped, _err)
 	}
@@ -957,7 +973,7 @@ func (p *ResourceManagerServiceProxy) NotifyClientConfigChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIResourceManagerService, MethodIResourceManagerServiceNotifyClientConfigChanged, TransactionIResourceManagerServiceNotifyClientConfigChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIResourceManagerService, MethodIResourceManagerServiceNotifyClientConfigChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIResourceManagerService, MethodIResourceManagerServiceNotifyClientConfigChanged, _err)
 	}

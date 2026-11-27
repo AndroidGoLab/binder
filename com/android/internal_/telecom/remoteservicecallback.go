@@ -55,7 +55,7 @@ func (p *RemoteServiceCallbackProxy) OnError(
 	}()
 	_data.WriteInterfaceToken(DescriptorRemoteServiceCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorRemoteServiceCallback, MethodRemoteServiceCallbackOnError, TransactionRemoteServiceCallbackOnError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorRemoteServiceCallback, MethodRemoteServiceCallbackOnError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorRemoteServiceCallback, MethodRemoteServiceCallbackOnError, _err)
 	}
@@ -94,7 +94,9 @@ func (p *RemoteServiceCallbackProxy) OnResult(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if components == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(components)))
 			for _, _item := range components {
 				_data.WriteInt32(1)
@@ -103,7 +105,9 @@ func (p *RemoteServiceCallbackProxy) OnResult(
 				}
 			}
 		}
-		{
+		if callServices == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(callServices)))
 			for _, _item := range callServices {
 				if _err := binder.WriteBinderToParcel(ctx, _data, _item, p.Remote.Transport()); _err != nil {
@@ -116,7 +120,9 @@ func (p *RemoteServiceCallbackProxy) OnResult(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if components == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(components)))
 					for _, _item := range components {
 						_data.WriteInt32(1)
@@ -126,7 +132,9 @@ func (p *RemoteServiceCallbackProxy) OnResult(
 					}
 				}
 			case 1:
-				{
+				if callServices == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(callServices)))
 					for _, _item := range callServices {
 						if _err := binder.WriteBinderToParcel(ctx, _data, _item, p.Remote.Transport()); _err != nil {
@@ -138,7 +146,7 @@ func (p *RemoteServiceCallbackProxy) OnResult(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorRemoteServiceCallback, MethodRemoteServiceCallbackOnResult, TransactionRemoteServiceCallbackOnResult)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorRemoteServiceCallback, MethodRemoteServiceCallbackOnResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorRemoteServiceCallback, MethodRemoteServiceCallbackOnResult, _err)
 	}

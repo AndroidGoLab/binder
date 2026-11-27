@@ -67,7 +67,7 @@ func (p *UpdateSubscriptionNicknameCallbackProxy) OnComplete(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIUpdateSubscriptionNicknameCallback, MethodIUpdateSubscriptionNicknameCallbackOnComplete, TransactionIUpdateSubscriptionNicknameCallbackOnComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUpdateSubscriptionNicknameCallback, MethodIUpdateSubscriptionNicknameCallbackOnComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUpdateSubscriptionNicknameCallback, MethodIUpdateSubscriptionNicknameCallbackOnComplete, _err)
 	}

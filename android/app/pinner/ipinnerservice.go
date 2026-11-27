@@ -51,7 +51,7 @@ func (p *PinnerServiceProxy) GetPinnerStats(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPinnerService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPinnerService, MethodIPinnerServiceGetPinnerStats, TransactionIPinnerServiceGetPinnerStats)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPinnerService, MethodIPinnerServiceGetPinnerStats)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPinnerService, MethodIPinnerServiceGetPinnerStats, _err)
 	}

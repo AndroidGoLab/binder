@@ -110,7 +110,7 @@ func (p *OffloadProxy) InitOffload(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOffload, MethodIOffloadInitOffload, TransactionIOffloadInitOffload)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIOffload, MethodIOffloadInitOffload, TransactionIOffloadInitOffload)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOffload, MethodIOffloadInitOffload, _err)
 	}
@@ -154,7 +154,7 @@ func (p *OffloadProxy) StopOffload(
 	}()
 	_data.WriteInterfaceToken(DescriptorIOffload)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOffload, MethodIOffloadStopOffload, TransactionIOffloadStopOffload)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIOffload, MethodIOffloadStopOffload, TransactionIOffloadStopOffload)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOffload, MethodIOffloadStopOffload, _err)
 	}
@@ -219,7 +219,7 @@ func (p *OffloadProxy) SetLocalPrefixes(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOffload, MethodIOffloadSetLocalPrefixes, TransactionIOffloadSetLocalPrefixes)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIOffload, MethodIOffloadSetLocalPrefixes, TransactionIOffloadSetLocalPrefixes)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOffload, MethodIOffloadSetLocalPrefixes, _err)
 	}
@@ -274,7 +274,7 @@ func (p *OffloadProxy) GetForwardedStats(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOffload, MethodIOffloadGetForwardedStats, TransactionIOffloadGetForwardedStats)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIOffload, MethodIOffloadGetForwardedStats, TransactionIOffloadGetForwardedStats)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOffload, MethodIOffloadGetForwardedStats, _err)
 	}
@@ -349,7 +349,7 @@ func (p *OffloadProxy) SetDataWarningAndLimit(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOffload, MethodIOffloadSetDataWarningAndLimit, TransactionIOffloadSetDataWarningAndLimit)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIOffload, MethodIOffloadSetDataWarningAndLimit, TransactionIOffloadSetDataWarningAndLimit)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOffload, MethodIOffloadSetDataWarningAndLimit, _err)
 	}
@@ -429,7 +429,7 @@ func (p *OffloadProxy) SetUpstreamParameters(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOffload, MethodIOffloadSetUpstreamParameters, TransactionIOffloadSetUpstreamParameters)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIOffload, MethodIOffloadSetUpstreamParameters, TransactionIOffloadSetUpstreamParameters)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOffload, MethodIOffloadSetUpstreamParameters, _err)
 	}
@@ -489,7 +489,7 @@ func (p *OffloadProxy) AddDownstream(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOffload, MethodIOffloadAddDownstream, TransactionIOffloadAddDownstream)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIOffload, MethodIOffloadAddDownstream, TransactionIOffloadAddDownstream)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOffload, MethodIOffloadAddDownstream, _err)
 	}
@@ -549,7 +549,7 @@ func (p *OffloadProxy) RemoveDownstream(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOffload, MethodIOffloadRemoveDownstream, TransactionIOffloadRemoveDownstream)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIOffload, MethodIOffloadRemoveDownstream, TransactionIOffloadRemoveDownstream)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOffload, MethodIOffloadRemoveDownstream, _err)
 	}

@@ -91,7 +91,7 @@ func (p *PrintDocumentAdapterProxy) SetObserver(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintDocumentAdapter, MethodIPrintDocumentAdapterSetObserver, TransactionIPrintDocumentAdapterSetObserver)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintDocumentAdapter, MethodIPrintDocumentAdapterSetObserver)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintDocumentAdapter, MethodIPrintDocumentAdapterSetObserver, _err)
 	}
@@ -119,7 +119,7 @@ func (p *PrintDocumentAdapterProxy) Start(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPrintDocumentAdapter)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintDocumentAdapter, MethodIPrintDocumentAdapterStart, TransactionIPrintDocumentAdapterStart)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintDocumentAdapter, MethodIPrintDocumentAdapterStart)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintDocumentAdapter, MethodIPrintDocumentAdapterStart, _err)
 	}
@@ -209,7 +209,7 @@ func (p *PrintDocumentAdapterProxy) Layout(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintDocumentAdapter, MethodIPrintDocumentAdapterLayout, TransactionIPrintDocumentAdapterLayout)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintDocumentAdapter, MethodIPrintDocumentAdapterLayout)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintDocumentAdapter, MethodIPrintDocumentAdapterLayout, _err)
 	}
@@ -252,7 +252,9 @@ func (p *PrintDocumentAdapterProxy) Write(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if pages == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(pages)))
 			for _, _item := range pages {
 				_data.WriteInt32(1)
@@ -271,7 +273,9 @@ func (p *PrintDocumentAdapterProxy) Write(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if pages == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(pages)))
 					for _, _item := range pages {
 						_data.WriteInt32(1)
@@ -292,7 +296,7 @@ func (p *PrintDocumentAdapterProxy) Write(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintDocumentAdapter, MethodIPrintDocumentAdapterWrite, TransactionIPrintDocumentAdapterWrite)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintDocumentAdapter, MethodIPrintDocumentAdapterWrite)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintDocumentAdapter, MethodIPrintDocumentAdapterWrite, _err)
 	}
@@ -320,7 +324,7 @@ func (p *PrintDocumentAdapterProxy) Finish(
 	}()
 	_data.WriteInterfaceToken(DescriptorIPrintDocumentAdapter)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintDocumentAdapter, MethodIPrintDocumentAdapterFinish, TransactionIPrintDocumentAdapterFinish)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintDocumentAdapter, MethodIPrintDocumentAdapterFinish)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintDocumentAdapter, MethodIPrintDocumentAdapterFinish, _err)
 	}
@@ -364,7 +368,7 @@ func (p *PrintDocumentAdapterProxy) Kill(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPrintDocumentAdapter, MethodIPrintDocumentAdapterKill, TransactionIPrintDocumentAdapterKill)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintDocumentAdapter, MethodIPrintDocumentAdapterKill)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintDocumentAdapter, MethodIPrintDocumentAdapterKill, _err)
 	}

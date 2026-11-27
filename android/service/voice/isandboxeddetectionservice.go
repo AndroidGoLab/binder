@@ -135,7 +135,7 @@ func (p *SandboxedDetectionServiceProxy) DetectFromDspSource(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceDetectFromDspSource, TransactionISandboxedDetectionServiceDetectFromDspSource)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceDetectFromDspSource)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceDetectFromDspSource, _err)
 	}
@@ -219,7 +219,7 @@ func (p *SandboxedDetectionServiceProxy) DetectFromMicrophoneSource(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceDetectFromMicrophoneSource, TransactionISandboxedDetectionServiceDetectFromMicrophoneSource)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceDetectFromMicrophoneSource)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceDetectFromMicrophoneSource, _err)
 	}
@@ -271,7 +271,7 @@ func (p *SandboxedDetectionServiceProxy) DetectWithVisualSignals(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceDetectWithVisualSignals, TransactionISandboxedDetectionServiceDetectWithVisualSignals)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceDetectWithVisualSignals)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceDetectWithVisualSignals, _err)
 	}
@@ -345,7 +345,7 @@ func (p *SandboxedDetectionServiceProxy) UpdateState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceUpdateState, TransactionISandboxedDetectionServiceUpdateState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceUpdateState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceUpdateState, _err)
 	}
@@ -397,7 +397,7 @@ func (p *SandboxedDetectionServiceProxy) UpdateAudioFlinger(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceUpdateAudioFlinger, TransactionISandboxedDetectionServiceUpdateAudioFlinger)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceUpdateAudioFlinger)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceUpdateAudioFlinger, _err)
 	}
@@ -460,7 +460,7 @@ func (p *SandboxedDetectionServiceProxy) UpdateContentCaptureManager(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceUpdateContentCaptureManager, TransactionISandboxedDetectionServiceUpdateContentCaptureManager)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceUpdateContentCaptureManager)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceUpdateContentCaptureManager, _err)
 	}
@@ -512,7 +512,7 @@ func (p *SandboxedDetectionServiceProxy) UpdateRecognitionServiceManager(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceUpdateRecognitionServiceManager, TransactionISandboxedDetectionServiceUpdateRecognitionServiceManager)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceUpdateRecognitionServiceManager)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceUpdateRecognitionServiceManager, _err)
 	}
@@ -564,7 +564,7 @@ func (p *SandboxedDetectionServiceProxy) Ping(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServicePing, TransactionISandboxedDetectionServicePing)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServicePing)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISandboxedDetectionService, MethodISandboxedDetectionServicePing, _err)
 	}
@@ -592,7 +592,7 @@ func (p *SandboxedDetectionServiceProxy) StopDetection(
 	}()
 	_data.WriteInterfaceToken(DescriptorISandboxedDetectionService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceStopDetection, TransactionISandboxedDetectionServiceStopDetection)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceStopDetection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceStopDetection, _err)
 	}
@@ -644,7 +644,7 @@ func (p *SandboxedDetectionServiceProxy) RegisterRemoteStorageService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceRegisterRemoteStorageService, TransactionISandboxedDetectionServiceRegisterRemoteStorageService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceRegisterRemoteStorageService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceRegisterRemoteStorageService, _err)
 	}

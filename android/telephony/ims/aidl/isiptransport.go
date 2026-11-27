@@ -104,7 +104,7 @@ func (p *SipTransportProxy) CreateSipDelegate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISipTransport, MethodISipTransportCreateSipDelegate, TransactionISipTransportCreateSipDelegate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISipTransport, MethodISipTransportCreateSipDelegate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISipTransport, MethodISipTransportCreateSipDelegate, _err)
 	}
@@ -161,7 +161,7 @@ func (p *SipTransportProxy) DestroySipDelegate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISipTransport, MethodISipTransportDestroySipDelegate, TransactionISipTransportDestroySipDelegate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISipTransport, MethodISipTransportDestroySipDelegate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorISipTransport, MethodISipTransportDestroySipDelegate, _err)
 	}

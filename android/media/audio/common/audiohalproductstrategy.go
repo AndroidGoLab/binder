@@ -24,9 +24,7 @@ func (s *AudioHalProductStrategy) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.Id)
-	if s.AttributesGroups == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.AttributesGroups)))
 		for _, _item := range s.AttributesGroups {
 			p.WriteInt32(1)

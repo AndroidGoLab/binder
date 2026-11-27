@@ -19,7 +19,11 @@ func (s *KeyStatus) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	p.WriteByteArray(s.KeyId)
+	if s.KeyId == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.KeyId)
+	}
 	p.WriteInt32(int32(s.Type))
 
 	parcel.WriteParcelableFooter(p, _headerPos)

@@ -51,7 +51,7 @@ func (p *InputThreadProxy) Finish(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputThread)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputThread, MethodIInputThreadFinish, TransactionIInputThreadFinish)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputThread, MethodIInputThreadFinish)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputThread, MethodIInputThreadFinish, _err)
 	}

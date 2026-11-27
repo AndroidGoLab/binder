@@ -60,7 +60,7 @@ func (p *InputFilterProxy) IsEnabled(
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputFilter)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputFilter, MethodIInputFilterIsEnabled, TransactionIInputFilterIsEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputFilter, MethodIInputFilterIsEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputFilter, MethodIInputFilterIsEnabled, _err)
 	}
@@ -126,7 +126,7 @@ func (p *InputFilterProxy) NotifyKey(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputFilter, MethodIInputFilterNotifyKey, TransactionIInputFilterNotifyKey)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputFilter, MethodIInputFilterNotifyKey)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputFilter, MethodIInputFilterNotifyKey, _err)
 	}
@@ -170,7 +170,9 @@ func (p *InputFilterProxy) NotifyInputDevicesChanged(
 		"[Lcom/android/server/inputflinger/DeviceInfo;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if deviceInfos == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(deviceInfos)))
 			for _, _item := range deviceInfos {
 				_data.WriteInt32(1)
@@ -184,7 +186,9 @@ func (p *InputFilterProxy) NotifyInputDevicesChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if deviceInfos == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(deviceInfos)))
 					for _, _item := range deviceInfos {
 						_data.WriteInt32(1)
@@ -197,7 +201,7 @@ func (p *InputFilterProxy) NotifyInputDevicesChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputFilter, MethodIInputFilterNotifyInputDevicesChanged, TransactionIInputFilterNotifyInputDevicesChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputFilter, MethodIInputFilterNotifyInputDevicesChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputFilter, MethodIInputFilterNotifyInputDevicesChanged, _err)
 	}
@@ -258,7 +262,7 @@ func (p *InputFilterProxy) NotifyConfigurationChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIInputFilter, MethodIInputFilterNotifyConfigurationChanged, TransactionIInputFilterNotifyConfigurationChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputFilter, MethodIInputFilterNotifyConfigurationChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputFilter, MethodIInputFilterNotifyConfigurationChanged, _err)
 	}

@@ -93,7 +93,7 @@ func (p *TunerCallbackProxy) OnTuneFailed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerCallback, MethodITunerCallbackOnTuneFailed, TransactionITunerCallbackOnTuneFailed)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITunerCallback, MethodITunerCallbackOnTuneFailed, TransactionITunerCallbackOnTuneFailed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerCallback, MethodITunerCallbackOnTuneFailed, _err)
 	}
@@ -143,7 +143,7 @@ func (p *TunerCallbackProxy) OnCurrentProgramInfoChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerCallback, MethodITunerCallbackOnCurrentProgramInfoChanged, TransactionITunerCallbackOnCurrentProgramInfoChanged)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITunerCallback, MethodITunerCallbackOnCurrentProgramInfoChanged, TransactionITunerCallbackOnCurrentProgramInfoChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerCallback, MethodITunerCallbackOnCurrentProgramInfoChanged, _err)
 	}
@@ -193,7 +193,7 @@ func (p *TunerCallbackProxy) OnProgramListUpdated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerCallback, MethodITunerCallbackOnProgramListUpdated, TransactionITunerCallbackOnProgramListUpdated)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITunerCallback, MethodITunerCallbackOnProgramListUpdated, TransactionITunerCallbackOnProgramListUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerCallback, MethodITunerCallbackOnProgramListUpdated, _err)
 	}
@@ -237,7 +237,7 @@ func (p *TunerCallbackProxy) OnAntennaStateChange(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerCallback, MethodITunerCallbackOnAntennaStateChange, TransactionITunerCallbackOnAntennaStateChange)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITunerCallback, MethodITunerCallbackOnAntennaStateChange, TransactionITunerCallbackOnAntennaStateChange)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerCallback, MethodITunerCallbackOnAntennaStateChange, _err)
 	}
@@ -286,7 +286,7 @@ func (p *TunerCallbackProxy) OnConfigFlagUpdated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerCallback, MethodITunerCallbackOnConfigFlagUpdated, TransactionITunerCallbackOnConfigFlagUpdated)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITunerCallback, MethodITunerCallbackOnConfigFlagUpdated, TransactionITunerCallbackOnConfigFlagUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerCallback, MethodITunerCallbackOnConfigFlagUpdated, _err)
 	}
@@ -346,7 +346,7 @@ func (p *TunerCallbackProxy) OnParametersUpdated(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITunerCallback, MethodITunerCallbackOnParametersUpdated, TransactionITunerCallbackOnParametersUpdated)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITunerCallback, MethodITunerCallbackOnParametersUpdated, TransactionITunerCallbackOnParametersUpdated)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerCallback, MethodITunerCallbackOnParametersUpdated, _err)
 	}

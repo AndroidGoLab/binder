@@ -70,7 +70,7 @@ func (p *CaptivePortalProxy) AppRequest(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICaptivePortal, MethodICaptivePortalAppRequest, TransactionICaptivePortalAppRequest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICaptivePortal, MethodICaptivePortalAppRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICaptivePortal, MethodICaptivePortalAppRequest, _err)
 	}
@@ -114,7 +114,7 @@ func (p *CaptivePortalProxy) AppResponse(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICaptivePortal, MethodICaptivePortalAppResponse, TransactionICaptivePortalAppResponse)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICaptivePortal, MethodICaptivePortalAppResponse)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICaptivePortal, MethodICaptivePortalAppResponse, _err)
 	}

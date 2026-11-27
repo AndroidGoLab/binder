@@ -72,7 +72,7 @@ func (p *RemoteVolumeObserverProxy) DispatchRemoteVolumeUpdate(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteVolumeObserver, MethodIRemoteVolumeObserverDispatchRemoteVolumeUpdate, TransactionIRemoteVolumeObserverDispatchRemoteVolumeUpdate)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteVolumeObserver, MethodIRemoteVolumeObserverDispatchRemoteVolumeUpdate)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteVolumeObserver, MethodIRemoteVolumeObserverDispatchRemoteVolumeUpdate, _err)
 	}

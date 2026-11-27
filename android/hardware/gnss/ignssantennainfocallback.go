@@ -83,7 +83,7 @@ func (p *GnssAntennaInfoCallbackProxy) GnssAntennaInfoCb(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssAntennaInfoCallback, MethodIGnssAntennaInfoCallbackGnssAntennaInfoCb, TransactionIGnssAntennaInfoCallbackGnssAntennaInfoCb)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssAntennaInfoCallback, MethodIGnssAntennaInfoCallbackGnssAntennaInfoCb, TransactionIGnssAntennaInfoCallbackGnssAntennaInfoCb)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssAntennaInfoCallback, MethodIGnssAntennaInfoCallbackGnssAntennaInfoCb, _err)
 	}

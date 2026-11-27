@@ -51,7 +51,7 @@ func (p *DreamOverlayCallbackProxy) OnExitRequested(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDreamOverlayCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDreamOverlayCallback, MethodIDreamOverlayCallbackOnExitRequested, TransactionIDreamOverlayCallbackOnExitRequested)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamOverlayCallback, MethodIDreamOverlayCallbackOnExitRequested)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamOverlayCallback, MethodIDreamOverlayCallbackOnExitRequested, _err)
 	}

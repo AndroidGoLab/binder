@@ -78,7 +78,7 @@ func (p *SuspendControlServiceProxy) RegisterCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISuspendControlService, MethodISuspendControlServiceRegisterCallback, TransactionISuspendControlServiceRegisterCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISuspendControlService, MethodISuspendControlServiceRegisterCallback)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISuspendControlService, MethodISuspendControlServiceRegisterCallback, _err)
 	}
@@ -156,7 +156,7 @@ func (p *SuspendControlServiceProxy) RegisterWakelockCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorISuspendControlService, MethodISuspendControlServiceRegisterWakelockCallback, TransactionISuspendControlServiceRegisterWakelockCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISuspendControlService, MethodISuspendControlServiceRegisterWakelockCallback)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISuspendControlService, MethodISuspendControlServiceRegisterWakelockCallback, _err)
 	}

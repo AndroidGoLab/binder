@@ -24,7 +24,11 @@ func (s *NanPairingSecurityConfig) MarshalParcel(
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(int32(s.SecurityType))
 	p.WriteFixedByteArray(s.Pmk, 32)
-	p.WriteByteArray(s.Passphrase)
+	if s.Passphrase == nil {
+		p.WriteInt32(0)
+	} else {
+		p.WriteByteArray(s.Passphrase)
+	}
 	p.WriteInt32(int32(s.Akm))
 	p.WriteInt32(int32(s.CipherType))
 

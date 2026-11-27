@@ -89,7 +89,7 @@ func (p *OptionsServiceProxy) GetVersion(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOptionsService, MethodIOptionsServiceGetVersion, TransactionIOptionsServiceGetVersion)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOptionsService, MethodIOptionsServiceGetVersion)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOptionsService, MethodIOptionsServiceGetVersion, _err)
 	}
@@ -153,6 +153,7 @@ func (p *OptionsServiceProxy) AddListener(
 		"Lcom/android/ims/internal/uce/options/IOptionsListener;",
 		"Lcom/android/ims/internal/uce/common/UceLong;",
 	}
+	_sent2 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(optionsServiceHandle)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(optionsListener), p.Remote.Transport()); _err != nil {
@@ -164,6 +165,7 @@ func (p *OptionsServiceProxy) AddListener(
 		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent2 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
@@ -173,6 +175,7 @@ func (p *OptionsServiceProxy) AddListener(
 					return _result, _err
 				}
 			case 2:
+				_sent2 = true
 				_data.WriteInt32(1)
 				if _err := (*optionsServiceListenerHdl).MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
@@ -181,7 +184,7 @@ func (p *OptionsServiceProxy) AddListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOptionsService, MethodIOptionsServiceAddListener, TransactionIOptionsServiceAddListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOptionsService, MethodIOptionsServiceAddListener)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOptionsService, MethodIOptionsServiceAddListener, _err)
 	}
@@ -220,14 +223,16 @@ func (p *OptionsServiceProxy) AddListener(
 			return _result, _err
 		}
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*optionsServiceListenerHdl).UnmarshalParcel(_reply); _err != nil {
+	if _sent2 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*optionsServiceListenerHdl).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -273,7 +278,7 @@ func (p *OptionsServiceProxy) RemoveListener(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOptionsService, MethodIOptionsServiceRemoveListener, TransactionIOptionsServiceRemoveListener)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOptionsService, MethodIOptionsServiceRemoveListener)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOptionsService, MethodIOptionsServiceRemoveListener, _err)
 	}
@@ -354,7 +359,7 @@ func (p *OptionsServiceProxy) SetMyInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOptionsService, MethodIOptionsServiceSetMyInfo, TransactionIOptionsServiceSetMyInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOptionsService, MethodIOptionsServiceSetMyInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOptionsService, MethodIOptionsServiceSetMyInfo, _err)
 	}
@@ -424,7 +429,7 @@ func (p *OptionsServiceProxy) GetMyInfo(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOptionsService, MethodIOptionsServiceGetMyInfo, TransactionIOptionsServiceGetMyInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOptionsService, MethodIOptionsServiceGetMyInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOptionsService, MethodIOptionsServiceGetMyInfo, _err)
 	}
@@ -499,7 +504,7 @@ func (p *OptionsServiceProxy) GetContactCap(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOptionsService, MethodIOptionsServiceGetContactCap, TransactionIOptionsServiceGetContactCap)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOptionsService, MethodIOptionsServiceGetContactCap)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOptionsService, MethodIOptionsServiceGetContactCap, _err)
 	}
@@ -558,7 +563,9 @@ func (p *OptionsServiceProxy) GetContactListCap(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(optionsServiceHandle)
-		{
+		if remoteURIList == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(remoteURIList)))
 			for _, _item := range remoteURIList {
 				_data.WriteString16(_item)
@@ -572,7 +579,9 @@ func (p *OptionsServiceProxy) GetContactListCap(
 			case 0:
 				_data.WriteInt32(optionsServiceHandle)
 			case 1:
-				{
+				if remoteURIList == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(remoteURIList)))
 					for _, _item := range remoteURIList {
 						_data.WriteString16(_item)
@@ -584,7 +593,7 @@ func (p *OptionsServiceProxy) GetContactListCap(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOptionsService, MethodIOptionsServiceGetContactListCap, TransactionIOptionsServiceGetContactListCap)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOptionsService, MethodIOptionsServiceGetContactListCap)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOptionsService, MethodIOptionsServiceGetContactListCap, _err)
 	}
@@ -680,7 +689,7 @@ func (p *OptionsServiceProxy) ResponseIncomingOptions(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOptionsService, MethodIOptionsServiceResponseIncomingOptions, TransactionIOptionsServiceResponseIncomingOptions)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOptionsService, MethodIOptionsServiceResponseIncomingOptions)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOptionsService, MethodIOptionsServiceResponseIncomingOptions, _err)
 	}

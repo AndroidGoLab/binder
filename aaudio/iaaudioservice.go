@@ -105,7 +105,7 @@ func (p *AAudioServiceProxy) RegisterClient(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAAudioService, MethodIAAudioServiceRegisterClient, TransactionIAAudioServiceRegisterClient)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAAudioService, MethodIAAudioServiceRegisterClient)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAAudioService, MethodIAAudioServiceRegisterClient, _err)
 	}
@@ -160,7 +160,9 @@ func (p *AAudioServiceProxy) OpenStream(
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAAudioService, MethodIAAudioServiceOpenStream)
 	_compiledDescs := []string{
 		"Laaudio/StreamRequest;",
+		"Laaudio/StreamParameters;",
 	}
+	_sent1 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
@@ -168,6 +170,7 @@ func (p *AAudioServiceProxy) OpenStream(
 		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent1 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
@@ -175,11 +178,13 @@ func (p *AAudioServiceProxy) OpenStream(
 				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
+			case 1:
+				_sent1 = true
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAAudioService, MethodIAAudioServiceOpenStream, TransactionIAAudioServiceOpenStream)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAAudioService, MethodIAAudioServiceOpenStream)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAAudioService, MethodIAAudioServiceOpenStream, _err)
 	}
@@ -213,14 +218,16 @@ func (p *AAudioServiceProxy) OpenStream(
 	if _err != nil {
 		return _result, _err
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*paramsOut).UnmarshalParcel(_reply); _err != nil {
+	if _sent1 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*paramsOut).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -255,7 +262,7 @@ func (p *AAudioServiceProxy) CloseStream(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAAudioService, MethodIAAudioServiceCloseStream, TransactionIAAudioServiceCloseStream)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAAudioService, MethodIAAudioServiceCloseStream)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAAudioService, MethodIAAudioServiceCloseStream, _err)
 	}
@@ -306,20 +313,25 @@ func (p *AAudioServiceProxy) GetStreamDescription(
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAAudioService, MethodIAAudioServiceGetStreamDescription)
 	_compiledDescs := []string{
 		"I",
+		"Laaudio/Endpoint;",
 	}
+	_sent1 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(streamHandle)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent1 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(streamHandle)
+			case 1:
+				_sent1 = true
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAAudioService, MethodIAAudioServiceGetStreamDescription, TransactionIAAudioServiceGetStreamDescription)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAAudioService, MethodIAAudioServiceGetStreamDescription)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAAudioService, MethodIAAudioServiceGetStreamDescription, _err)
 	}
@@ -348,14 +360,16 @@ func (p *AAudioServiceProxy) GetStreamDescription(
 	if _err != nil {
 		return _result, _err
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*endpoint).UnmarshalParcel(_reply); _err != nil {
+	if _sent1 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*endpoint).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -390,7 +404,7 @@ func (p *AAudioServiceProxy) StartStream(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAAudioService, MethodIAAudioServiceStartStream, TransactionIAAudioServiceStartStream)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAAudioService, MethodIAAudioServiceStartStream)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAAudioService, MethodIAAudioServiceStartStream, _err)
 	}
@@ -450,7 +464,7 @@ func (p *AAudioServiceProxy) PauseStream(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAAudioService, MethodIAAudioServicePauseStream, TransactionIAAudioServicePauseStream)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAAudioService, MethodIAAudioServicePauseStream)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAAudioService, MethodIAAudioServicePauseStream, _err)
 	}
@@ -510,7 +524,7 @@ func (p *AAudioServiceProxy) StopStream(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAAudioService, MethodIAAudioServiceStopStream, TransactionIAAudioServiceStopStream)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAAudioService, MethodIAAudioServiceStopStream)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAAudioService, MethodIAAudioServiceStopStream, _err)
 	}
@@ -570,7 +584,7 @@ func (p *AAudioServiceProxy) FlushStream(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAAudioService, MethodIAAudioServiceFlushStream, TransactionIAAudioServiceFlushStream)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAAudioService, MethodIAAudioServiceFlushStream)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAAudioService, MethodIAAudioServiceFlushStream, _err)
 	}
@@ -640,7 +654,7 @@ func (p *AAudioServiceProxy) RegisterAudioThread(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAAudioService, MethodIAAudioServiceRegisterAudioThread, TransactionIAAudioServiceRegisterAudioThread)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAAudioService, MethodIAAudioServiceRegisterAudioThread)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAAudioService, MethodIAAudioServiceRegisterAudioThread, _err)
 	}
@@ -705,7 +719,7 @@ func (p *AAudioServiceProxy) UnregisterAudioThread(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAAudioService, MethodIAAudioServiceUnregisterAudioThread, TransactionIAAudioServiceUnregisterAudioThread)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAAudioService, MethodIAAudioServiceUnregisterAudioThread)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAAudioService, MethodIAAudioServiceUnregisterAudioThread, _err)
 	}
@@ -756,20 +770,25 @@ func (p *AAudioServiceProxy) ExitStandby(
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAAudioService, MethodIAAudioServiceExitStandby)
 	_compiledDescs := []string{
 		"I",
+		"Laaudio/Endpoint;",
 	}
+	_sent1 := true
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(streamHandle)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent1 = false
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(streamHandle)
+			case 1:
+				_sent1 = true
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAAudioService, MethodIAAudioServiceExitStandby, TransactionIAAudioServiceExitStandby)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAAudioService, MethodIAAudioServiceExitStandby)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAAudioService, MethodIAAudioServiceExitStandby, _err)
 	}
@@ -798,14 +817,16 @@ func (p *AAudioServiceProxy) ExitStandby(
 	if _err != nil {
 		return _result, _err
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*endpoint).UnmarshalParcel(_reply); _err != nil {
+	if _sent1 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*endpoint).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}

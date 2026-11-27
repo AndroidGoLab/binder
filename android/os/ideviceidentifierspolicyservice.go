@@ -54,7 +54,7 @@ func (p *DeviceIdentifiersPolicyServiceProxy) GetSerial(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdentifiersPolicyService)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceIdentifiersPolicyService, MethodIDeviceIdentifiersPolicyServiceGetSerial, TransactionIDeviceIdentifiersPolicyServiceGetSerial)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdentifiersPolicyService, MethodIDeviceIdentifiersPolicyServiceGetSerial)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdentifiersPolicyService, MethodIDeviceIdentifiersPolicyServiceGetSerial, _err)
 	}
@@ -118,7 +118,7 @@ func (p *DeviceIdentifiersPolicyServiceProxy) GetSerialForPackage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceIdentifiersPolicyService, MethodIDeviceIdentifiersPolicyServiceGetSerialForPackage, TransactionIDeviceIdentifiersPolicyServiceGetSerialForPackage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdentifiersPolicyService, MethodIDeviceIdentifiersPolicyServiceGetSerialForPackage)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdentifiersPolicyService, MethodIDeviceIdentifiersPolicyServiceGetSerialForPackage, _err)
 	}

@@ -75,7 +75,7 @@ func (p *ImsRegistrationProxy) GetRegistrationTechnology(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsRegistration)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRegistration, MethodIImsRegistrationGetRegistrationTechnology, TransactionIImsRegistrationGetRegistrationTechnology)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRegistration, MethodIImsRegistrationGetRegistrationTechnology)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRegistration, MethodIImsRegistrationGetRegistrationTechnology, _err)
 	}
@@ -143,7 +143,7 @@ func (p *ImsRegistrationProxy) AddRegistrationCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRegistration, MethodIImsRegistrationAddRegistrationCallback, TransactionIImsRegistrationAddRegistrationCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRegistration, MethodIImsRegistrationAddRegistrationCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRegistration, MethodIImsRegistrationAddRegistrationCallback, _err)
 	}
@@ -195,7 +195,7 @@ func (p *ImsRegistrationProxy) RemoveRegistrationCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRegistration, MethodIImsRegistrationRemoveRegistrationCallback, TransactionIImsRegistrationRemoveRegistrationCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRegistration, MethodIImsRegistrationRemoveRegistrationCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRegistration, MethodIImsRegistrationRemoveRegistrationCallback, _err)
 	}
@@ -247,7 +247,7 @@ func (p *ImsRegistrationProxy) AddEmergencyRegistrationCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRegistration, MethodIImsRegistrationAddEmergencyRegistrationCallback, TransactionIImsRegistrationAddEmergencyRegistrationCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRegistration, MethodIImsRegistrationAddEmergencyRegistrationCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRegistration, MethodIImsRegistrationAddEmergencyRegistrationCallback, _err)
 	}
@@ -299,7 +299,7 @@ func (p *ImsRegistrationProxy) RemoveEmergencyRegistrationCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRegistration, MethodIImsRegistrationRemoveEmergencyRegistrationCallback, TransactionIImsRegistrationRemoveEmergencyRegistrationCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRegistration, MethodIImsRegistrationRemoveEmergencyRegistrationCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRegistration, MethodIImsRegistrationRemoveEmergencyRegistrationCallback, _err)
 	}
@@ -348,7 +348,7 @@ func (p *ImsRegistrationProxy) TriggerFullNetworkRegistration(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRegistration, MethodIImsRegistrationTriggerFullNetworkRegistration, TransactionIImsRegistrationTriggerFullNetworkRegistration)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRegistration, MethodIImsRegistrationTriggerFullNetworkRegistration)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRegistration, MethodIImsRegistrationTriggerFullNetworkRegistration, _err)
 	}
@@ -376,7 +376,7 @@ func (p *ImsRegistrationProxy) TriggerUpdateSipDelegateRegistration(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsRegistration)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRegistration, MethodIImsRegistrationTriggerUpdateSipDelegateRegistration, TransactionIImsRegistrationTriggerUpdateSipDelegateRegistration)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRegistration, MethodIImsRegistrationTriggerUpdateSipDelegateRegistration)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRegistration, MethodIImsRegistrationTriggerUpdateSipDelegateRegistration, _err)
 	}
@@ -404,7 +404,7 @@ func (p *ImsRegistrationProxy) TriggerSipDelegateDeregistration(
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsRegistration)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRegistration, MethodIImsRegistrationTriggerSipDelegateDeregistration, TransactionIImsRegistrationTriggerSipDelegateDeregistration)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRegistration, MethodIImsRegistrationTriggerSipDelegateDeregistration)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRegistration, MethodIImsRegistrationTriggerSipDelegateDeregistration, _err)
 	}
@@ -448,7 +448,7 @@ func (p *ImsRegistrationProxy) TriggerDeregistration(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIImsRegistration, MethodIImsRegistrationTriggerDeregistration, TransactionIImsRegistrationTriggerDeregistration)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRegistration, MethodIImsRegistrationTriggerDeregistration)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRegistration, MethodIImsRegistrationTriggerDeregistration, _err)
 	}

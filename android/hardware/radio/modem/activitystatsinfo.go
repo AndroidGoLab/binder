@@ -22,9 +22,7 @@ func (s *ActivityStatsInfo) MarshalParcel(
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.SleepModeTimeMs)
 	p.WriteInt32(s.IdleModeTimeMs)
-	if s.TechSpecificInfo == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.TechSpecificInfo)))
 		for _, _item := range s.TechSpecificInfo {
 			p.WriteInt32(1)

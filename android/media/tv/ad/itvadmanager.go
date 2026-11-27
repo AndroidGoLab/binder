@@ -139,7 +139,7 @@ func (p *TvAdManagerProxy) GetTvAdServiceList(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdManager, MethodITvAdManagerGetTvAdServiceList, TransactionITvAdManagerGetTvAdServiceList)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdManager, MethodITvAdManagerGetTvAdServiceList)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdManager, MethodITvAdManagerGetTvAdServiceList, _err)
 	}
@@ -242,7 +242,7 @@ func (p *TvAdManagerProxy) SendAppLinkCommand(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdManager, MethodITvAdManagerSendAppLinkCommand, TransactionITvAdManagerSendAppLinkCommand)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdManager, MethodITvAdManagerSendAppLinkCommand)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdManager, MethodITvAdManagerSendAppLinkCommand, _err)
 	}
@@ -330,7 +330,7 @@ func (p *TvAdManagerProxy) CreateSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdManager, MethodITvAdManagerCreateSession, TransactionITvAdManagerCreateSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdManager, MethodITvAdManagerCreateSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdManager, MethodITvAdManagerCreateSession, _err)
 	}
@@ -403,7 +403,7 @@ func (p *TvAdManagerProxy) ReleaseSession(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdManager, MethodITvAdManagerReleaseSession, TransactionITvAdManagerReleaseSession)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdManager, MethodITvAdManagerReleaseSession)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdManager, MethodITvAdManagerReleaseSession, _err)
 	}
@@ -476,7 +476,7 @@ func (p *TvAdManagerProxy) StartAdService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdManager, MethodITvAdManagerStartAdService, TransactionITvAdManagerStartAdService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdManager, MethodITvAdManagerStartAdService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdManager, MethodITvAdManagerStartAdService, _err)
 	}
@@ -549,7 +549,7 @@ func (p *TvAdManagerProxy) StopAdService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdManager, MethodITvAdManagerStopAdService, TransactionITvAdManagerStopAdService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdManager, MethodITvAdManagerStopAdService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdManager, MethodITvAdManagerStopAdService, _err)
 	}
@@ -622,7 +622,7 @@ func (p *TvAdManagerProxy) ResetAdService(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdManager, MethodITvAdManagerResetAdService, TransactionITvAdManagerResetAdService)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdManager, MethodITvAdManagerResetAdService)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdManager, MethodITvAdManagerResetAdService, _err)
 	}
@@ -706,7 +706,7 @@ func (p *TvAdManagerProxy) SetSurface(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdManager, MethodITvAdManagerSetSurface, TransactionITvAdManagerSetSurface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdManager, MethodITvAdManagerSetSurface)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdManager, MethodITvAdManagerSetSurface, _err)
 	}
@@ -794,7 +794,7 @@ func (p *TvAdManagerProxy) DispatchSurfaceChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdManager, MethodITvAdManagerDispatchSurfaceChanged, TransactionITvAdManagerDispatchSurfaceChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdManager, MethodITvAdManagerDispatchSurfaceChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdManager, MethodITvAdManagerDispatchSurfaceChanged, _err)
 	}
@@ -878,7 +878,7 @@ func (p *TvAdManagerProxy) SendCurrentVideoBounds(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdManager, MethodITvAdManagerSendCurrentVideoBounds, TransactionITvAdManagerSendCurrentVideoBounds)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdManager, MethodITvAdManagerSendCurrentVideoBounds)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdManager, MethodITvAdManagerSendCurrentVideoBounds, _err)
 	}
@@ -962,7 +962,7 @@ func (p *TvAdManagerProxy) SendCurrentChannelUri(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdManager, MethodITvAdManagerSendCurrentChannelUri, TransactionITvAdManagerSendCurrentChannelUri)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdManager, MethodITvAdManagerSendCurrentChannelUri)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdManager, MethodITvAdManagerSendCurrentChannelUri, _err)
 	}
@@ -1022,7 +1022,9 @@ func (p *TvAdManagerProxy) SendTrackInfoList(
 		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
 			return _err
 		}
-		{
+		if tracks == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(tracks)))
 			for _, _item := range tracks {
 				_data.WriteInt32(1)
@@ -1041,7 +1043,9 @@ func (p *TvAdManagerProxy) SendTrackInfoList(
 					return _err
 				}
 			case 1:
-				{
+				if tracks == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(tracks)))
 					for _, _item := range tracks {
 						_data.WriteInt32(1)
@@ -1056,7 +1060,7 @@ func (p *TvAdManagerProxy) SendTrackInfoList(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdManager, MethodITvAdManagerSendTrackInfoList, TransactionITvAdManagerSendTrackInfoList)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdManager, MethodITvAdManagerSendTrackInfoList)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdManager, MethodITvAdManagerSendTrackInfoList, _err)
 	}
@@ -1134,7 +1138,7 @@ func (p *TvAdManagerProxy) SendCurrentTvInputId(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdManager, MethodITvAdManagerSendCurrentTvInputId, TransactionITvAdManagerSendCurrentTvInputId)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdManager, MethodITvAdManagerSendCurrentTvInputId)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdManager, MethodITvAdManagerSendCurrentTvInputId, _err)
 	}
@@ -1197,11 +1201,7 @@ func (p *TvAdManagerProxy) SendSigningResult(
 			return _err
 		}
 		_data.WriteString16(signingId)
-		if result == nil {
-			_data.WriteInt32(0)
-		} else {
-			_data.WriteByteArray(result)
-		}
+		_data.WriteByteArray(result)
 		_data.WriteInt32(_identity.UserID)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -1214,18 +1214,14 @@ func (p *TvAdManagerProxy) SendSigningResult(
 			case 1:
 				_data.WriteString16(signingId)
 			case 2:
-				if result == nil {
-					_data.WriteInt32(0)
-				} else {
-					_data.WriteByteArray(result)
-				}
+				_data.WriteByteArray(result)
 			case 3:
 				_data.WriteInt32(_identity.UserID)
 			}
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdManager, MethodITvAdManagerSendSigningResult, TransactionITvAdManagerSendSigningResult)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdManager, MethodITvAdManagerSendSigningResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdManager, MethodITvAdManagerSendSigningResult, _err)
 	}
@@ -1314,7 +1310,7 @@ func (p *TvAdManagerProxy) NotifyError(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdManager, MethodITvAdManagerNotifyError, TransactionITvAdManagerNotifyError)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdManager, MethodITvAdManagerNotifyError)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdManager, MethodITvAdManagerNotifyError, _err)
 	}
@@ -1403,7 +1399,7 @@ func (p *TvAdManagerProxy) NotifyTvMessage(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdManager, MethodITvAdManagerNotifyTvMessage, TransactionITvAdManagerNotifyTvMessage)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdManager, MethodITvAdManagerNotifyTvMessage)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdManager, MethodITvAdManagerNotifyTvMessage, _err)
 	}
@@ -1476,7 +1472,7 @@ func (p *TvAdManagerProxy) RegisterCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdManager, MethodITvAdManagerRegisterCallback, TransactionITvAdManagerRegisterCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdManager, MethodITvAdManagerRegisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdManager, MethodITvAdManagerRegisterCallback, _err)
 	}
@@ -1549,7 +1545,7 @@ func (p *TvAdManagerProxy) UnregisterCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdManager, MethodITvAdManagerUnregisterCallback, TransactionITvAdManagerUnregisterCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdManager, MethodITvAdManagerUnregisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdManager, MethodITvAdManagerUnregisterCallback, _err)
 	}
@@ -1642,7 +1638,7 @@ func (p *TvAdManagerProxy) CreateMediaView(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdManager, MethodITvAdManagerCreateMediaView, TransactionITvAdManagerCreateMediaView)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdManager, MethodITvAdManagerCreateMediaView)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdManager, MethodITvAdManagerCreateMediaView, _err)
 	}
@@ -1726,7 +1722,7 @@ func (p *TvAdManagerProxy) RelayoutMediaView(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdManager, MethodITvAdManagerRelayoutMediaView, TransactionITvAdManagerRelayoutMediaView)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdManager, MethodITvAdManagerRelayoutMediaView)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdManager, MethodITvAdManagerRelayoutMediaView, _err)
 	}
@@ -1799,7 +1795,7 @@ func (p *TvAdManagerProxy) RemoveMediaView(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdManager, MethodITvAdManagerRemoveMediaView, TransactionITvAdManagerRemoveMediaView)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdManager, MethodITvAdManagerRemoveMediaView)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdManager, MethodITvAdManagerRemoveMediaView, _err)
 	}
@@ -1888,7 +1884,7 @@ func (p *TvAdManagerProxy) NotifyTvInputSessionData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITvAdManager, MethodITvAdManagerNotifyTvInputSessionData, TransactionITvAdManagerNotifyTvInputSessionData)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdManager, MethodITvAdManagerNotifyTvInputSessionData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdManager, MethodITvAdManagerNotifyTvInputSessionData, _err)
 	}

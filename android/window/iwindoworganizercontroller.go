@@ -111,7 +111,7 @@ func (p *WindowOrganizerControllerProxy) ApplyTransaction(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowOrganizerController, MethodIWindowOrganizerControllerApplyTransaction, TransactionIWindowOrganizerControllerApplyTransaction)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowOrganizerController, MethodIWindowOrganizerControllerApplyTransaction)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowOrganizerController, MethodIWindowOrganizerControllerApplyTransaction, _err)
 	}
@@ -190,7 +190,7 @@ func (p *WindowOrganizerControllerProxy) ApplySyncTransaction(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowOrganizerController, MethodIWindowOrganizerControllerApplySyncTransaction, TransactionIWindowOrganizerControllerApplySyncTransaction)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowOrganizerController, MethodIWindowOrganizerControllerApplySyncTransaction)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowOrganizerController, MethodIWindowOrganizerControllerApplySyncTransaction, _err)
 	}
@@ -278,7 +278,7 @@ func (p *WindowOrganizerControllerProxy) StartNewTransition(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowOrganizerController, MethodIWindowOrganizerControllerStartNewTransition, TransactionIWindowOrganizerControllerStartNewTransition)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowOrganizerController, MethodIWindowOrganizerControllerStartNewTransition)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowOrganizerController, MethodIWindowOrganizerControllerStartNewTransition, _err)
 	}
@@ -371,7 +371,7 @@ func (p *WindowOrganizerControllerProxy) StartTransition(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowOrganizerController, MethodIWindowOrganizerControllerStartTransition, TransactionIWindowOrganizerControllerStartTransition)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowOrganizerController, MethodIWindowOrganizerControllerStartTransition)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowOrganizerController, MethodIWindowOrganizerControllerStartTransition, _err)
 	}
@@ -466,7 +466,7 @@ func (p *WindowOrganizerControllerProxy) StartLegacyTransition(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowOrganizerController, MethodIWindowOrganizerControllerStartLegacyTransition, TransactionIWindowOrganizerControllerStartLegacyTransition)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowOrganizerController, MethodIWindowOrganizerControllerStartLegacyTransition)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowOrganizerController, MethodIWindowOrganizerControllerStartLegacyTransition, _err)
 	}
@@ -558,7 +558,7 @@ func (p *WindowOrganizerControllerProxy) FinishTransition(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowOrganizerController, MethodIWindowOrganizerControllerFinishTransition, TransactionIWindowOrganizerControllerFinishTransition)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowOrganizerController, MethodIWindowOrganizerControllerFinishTransition)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowOrganizerController, MethodIWindowOrganizerControllerFinishTransition, _err)
 	}
@@ -606,7 +606,7 @@ func (p *WindowOrganizerControllerProxy) GetTaskOrganizerController(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIWindowOrganizerController)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowOrganizerController, MethodIWindowOrganizerControllerGetTaskOrganizerController, TransactionIWindowOrganizerControllerGetTaskOrganizerController)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowOrganizerController, MethodIWindowOrganizerControllerGetTaskOrganizerController)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowOrganizerController, MethodIWindowOrganizerControllerGetTaskOrganizerController, _err)
 	}
@@ -662,7 +662,7 @@ func (p *WindowOrganizerControllerProxy) GetDisplayAreaOrganizerController(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIWindowOrganizerController)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowOrganizerController, MethodIWindowOrganizerControllerGetDisplayAreaOrganizerController, TransactionIWindowOrganizerControllerGetDisplayAreaOrganizerController)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowOrganizerController, MethodIWindowOrganizerControllerGetDisplayAreaOrganizerController)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowOrganizerController, MethodIWindowOrganizerControllerGetDisplayAreaOrganizerController, _err)
 	}
@@ -718,7 +718,7 @@ func (p *WindowOrganizerControllerProxy) GetTaskFragmentOrganizerController(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIWindowOrganizerController)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowOrganizerController, MethodIWindowOrganizerControllerGetTaskFragmentOrganizerController, TransactionIWindowOrganizerControllerGetTaskFragmentOrganizerController)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowOrganizerController, MethodIWindowOrganizerControllerGetTaskFragmentOrganizerController)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowOrganizerController, MethodIWindowOrganizerControllerGetTaskFragmentOrganizerController, _err)
 	}
@@ -794,7 +794,7 @@ func (p *WindowOrganizerControllerProxy) RegisterTransitionPlayer(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowOrganizerController, MethodIWindowOrganizerControllerRegisterTransitionPlayer, TransactionIWindowOrganizerControllerRegisterTransitionPlayer)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowOrganizerController, MethodIWindowOrganizerControllerRegisterTransitionPlayer)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowOrganizerController, MethodIWindowOrganizerControllerRegisterTransitionPlayer, _err)
 	}
@@ -842,7 +842,7 @@ func (p *WindowOrganizerControllerProxy) GetTransitionMetricsReporter(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIWindowOrganizerController)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowOrganizerController, MethodIWindowOrganizerControllerGetTransitionMetricsReporter, TransactionIWindowOrganizerControllerGetTransitionMetricsReporter)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowOrganizerController, MethodIWindowOrganizerControllerGetTransitionMetricsReporter)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowOrganizerController, MethodIWindowOrganizerControllerGetTransitionMetricsReporter, _err)
 	}
@@ -898,7 +898,7 @@ func (p *WindowOrganizerControllerProxy) GetApplyToken(
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIWindowOrganizerController)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIWindowOrganizerController, MethodIWindowOrganizerControllerGetApplyToken, TransactionIWindowOrganizerControllerGetApplyToken)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowOrganizerController, MethodIWindowOrganizerControllerGetApplyToken)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowOrganizerController, MethodIWindowOrganizerControllerGetApplyToken, _err)
 	}

@@ -92,7 +92,7 @@ func (p *ServiceConnectionProxy) Connected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIServiceConnection, MethodIServiceConnectionConnected, TransactionIServiceConnectionConnected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIServiceConnection, MethodIServiceConnectionConnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIServiceConnection, MethodIServiceConnectionConnected, _err)
 	}

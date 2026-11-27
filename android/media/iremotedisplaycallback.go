@@ -73,7 +73,7 @@ func (p *RemoteDisplayCallbackProxy) OnStateChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIRemoteDisplayCallback, MethodIRemoteDisplayCallbackOnStateChanged, TransactionIRemoteDisplayCallbackOnStateChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteDisplayCallback, MethodIRemoteDisplayCallbackOnStateChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteDisplayCallback, MethodIRemoteDisplayCallbackOnStateChanged, _err)
 	}

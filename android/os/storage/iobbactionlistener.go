@@ -77,7 +77,7 @@ func (p *ObbActionListenerProxy) OnObbResult(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIObbActionListener, MethodIObbActionListenerOnObbResult, TransactionIObbActionListenerOnObbResult)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIObbActionListener, MethodIObbActionListenerOnObbResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIObbActionListener, MethodIObbActionListenerOnObbResult, _err)
 	}

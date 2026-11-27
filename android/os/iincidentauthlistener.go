@@ -54,7 +54,7 @@ func (p *IncidentAuthListenerProxy) OnReportApproved(
 	}()
 	_data.WriteInterfaceToken(DescriptorIIncidentAuthListener)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentAuthListener, MethodIIncidentAuthListenerOnReportApproved, TransactionIIncidentAuthListenerOnReportApproved)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentAuthListener, MethodIIncidentAuthListenerOnReportApproved)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentAuthListener, MethodIIncidentAuthListenerOnReportApproved, _err)
 	}
@@ -82,7 +82,7 @@ func (p *IncidentAuthListenerProxy) OnReportDenied(
 	}()
 	_data.WriteInterfaceToken(DescriptorIIncidentAuthListener)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIIncidentAuthListener, MethodIIncidentAuthListenerOnReportDenied, TransactionIIncidentAuthListenerOnReportDenied)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentAuthListener, MethodIIncidentAuthListenerOnReportDenied)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentAuthListener, MethodIIncidentAuthListenerOnReportDenied, _err)
 	}

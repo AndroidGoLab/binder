@@ -24,25 +24,19 @@ func (s *DuckingInfo) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.ZoneId)
-	if s.DeviceAddressesToDuck == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.DeviceAddressesToDuck)))
 		for _, _item := range s.DeviceAddressesToDuck {
 			p.WriteString16(_item)
 		}
 	}
-	if s.DeviceAddressesToUnduck == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.DeviceAddressesToUnduck)))
 		for _, _item := range s.DeviceAddressesToUnduck {
 			p.WriteString16(_item)
 		}
 	}
-	if s.UsagesHoldingFocus == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.UsagesHoldingFocus)))
 		for _, _item := range s.UsagesHoldingFocus {
 			p.WriteString16(_item)

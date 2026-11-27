@@ -72,7 +72,7 @@ func (p *AGnssCallbackProxy) AgnssStatusCb(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIAGnssCallback, MethodIAGnssCallbackAgnssStatusCb, TransactionIAGnssCallbackAgnssStatusCb)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIAGnssCallback, MethodIAGnssCallbackAgnssStatusCb, TransactionIAGnssCallbackAgnssStatusCb)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAGnssCallback, MethodIAGnssCallbackAgnssStatusCb, _err)
 	}

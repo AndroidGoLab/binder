@@ -83,7 +83,7 @@ func (p *GnssPsdsProxy) InjectPsdsData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssPsds, MethodIGnssPsdsInjectPsdsData, TransactionIGnssPsdsInjectPsdsData)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssPsds, MethodIGnssPsdsInjectPsdsData, TransactionIGnssPsdsInjectPsdsData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssPsds, MethodIGnssPsdsInjectPsdsData, _err)
 	}
@@ -146,7 +146,7 @@ func (p *GnssPsdsProxy) SetCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIGnssPsds, MethodIGnssPsdsSetCallback, TransactionIGnssPsdsSetCallback)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssPsds, MethodIGnssPsdsSetCallback, TransactionIGnssPsdsSetCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssPsds, MethodIGnssPsdsSetCallback, _err)
 	}

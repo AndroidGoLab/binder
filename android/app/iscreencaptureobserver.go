@@ -51,7 +51,7 @@ func (p *ScreenCaptureObserverProxy) OnScreenCaptured(
 	}()
 	_data.WriteInterfaceToken(DescriptorIScreenCaptureObserver)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIScreenCaptureObserver, MethodIScreenCaptureObserverOnScreenCaptured, TransactionIScreenCaptureObserverOnScreenCaptured)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIScreenCaptureObserver, MethodIScreenCaptureObserverOnScreenCaptured)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIScreenCaptureObserver, MethodIScreenCaptureObserverOnScreenCaptured, _err)
 	}

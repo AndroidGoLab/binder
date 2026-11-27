@@ -88,7 +88,7 @@ func (p *DrmFactoryProxy) CreateDrmPlugin(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmFactory, MethodIDrmFactoryCreateDrmPlugin, TransactionIDrmFactoryCreateDrmPlugin)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmFactory, MethodIDrmFactoryCreateDrmPlugin, TransactionIDrmFactoryCreateDrmPlugin)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmFactory, MethodIDrmFactoryCreateDrmPlugin, _err)
 	}
@@ -179,7 +179,7 @@ func (p *DrmFactoryProxy) CreateCryptoPlugin(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmFactory, MethodIDrmFactoryCreateCryptoPlugin, TransactionIDrmFactoryCreateCryptoPlugin)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmFactory, MethodIDrmFactoryCreateCryptoPlugin, TransactionIDrmFactoryCreateCryptoPlugin)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmFactory, MethodIDrmFactoryCreateCryptoPlugin, _err)
 	}
@@ -231,7 +231,7 @@ func (p *DrmFactoryProxy) GetSupportedCryptoSchemes(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDrmFactory)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDrmFactory, MethodIDrmFactoryGetSupportedCryptoSchemes, TransactionIDrmFactoryGetSupportedCryptoSchemes)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmFactory, MethodIDrmFactoryGetSupportedCryptoSchemes, TransactionIDrmFactoryGetSupportedCryptoSchemes)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmFactory, MethodIDrmFactoryGetSupportedCryptoSchemes, _err)
 	}

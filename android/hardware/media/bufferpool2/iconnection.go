@@ -86,7 +86,7 @@ func (p *ConnectionProxy) Fetch(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnection, MethodIConnectionFetch, TransactionIConnectionFetch)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIConnection, MethodIConnectionFetch, TransactionIConnectionFetch)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnection, MethodIConnectionFetch, _err)
 	}
@@ -148,7 +148,7 @@ func (p *ConnectionProxy) Sync(
 	}()
 	_data.WriteInterfaceToken(DescriptorIConnection)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnection, MethodIConnectionSync, TransactionIConnectionSync)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIConnection, MethodIConnectionSync, TransactionIConnectionSync)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnection, MethodIConnectionSync, _err)
 	}
@@ -231,9 +231,7 @@ func (s *ConnectionStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		if _result == nil {
-			_reply.WriteInt32(-1)
-		} else {
+		{
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)

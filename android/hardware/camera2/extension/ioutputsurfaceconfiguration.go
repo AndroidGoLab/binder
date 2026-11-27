@@ -60,7 +60,7 @@ func (p *OutputSurfaceConfigurationProxy) GetPreviewOutputSurface(
 	}()
 	_data.WriteInterfaceToken(DescriptorIOutputSurfaceConfiguration)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOutputSurfaceConfiguration, MethodIOutputSurfaceConfigurationGetPreviewOutputSurface, TransactionIOutputSurfaceConfigurationGetPreviewOutputSurface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOutputSurfaceConfiguration, MethodIOutputSurfaceConfigurationGetPreviewOutputSurface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOutputSurfaceConfiguration, MethodIOutputSurfaceConfigurationGetPreviewOutputSurface, _err)
 	}
@@ -109,7 +109,7 @@ func (p *OutputSurfaceConfigurationProxy) GetImageCaptureOutputSurface(
 	}()
 	_data.WriteInterfaceToken(DescriptorIOutputSurfaceConfiguration)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOutputSurfaceConfiguration, MethodIOutputSurfaceConfigurationGetImageCaptureOutputSurface, TransactionIOutputSurfaceConfigurationGetImageCaptureOutputSurface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOutputSurfaceConfiguration, MethodIOutputSurfaceConfigurationGetImageCaptureOutputSurface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOutputSurfaceConfiguration, MethodIOutputSurfaceConfigurationGetImageCaptureOutputSurface, _err)
 	}
@@ -158,7 +158,7 @@ func (p *OutputSurfaceConfigurationProxy) GetImageAnalysisOutputSurface(
 	}()
 	_data.WriteInterfaceToken(DescriptorIOutputSurfaceConfiguration)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOutputSurfaceConfiguration, MethodIOutputSurfaceConfigurationGetImageAnalysisOutputSurface, TransactionIOutputSurfaceConfigurationGetImageAnalysisOutputSurface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOutputSurfaceConfiguration, MethodIOutputSurfaceConfigurationGetImageAnalysisOutputSurface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOutputSurfaceConfiguration, MethodIOutputSurfaceConfigurationGetImageAnalysisOutputSurface, _err)
 	}
@@ -207,7 +207,7 @@ func (p *OutputSurfaceConfigurationProxy) GetPostviewOutputSurface(
 	}()
 	_data.WriteInterfaceToken(DescriptorIOutputSurfaceConfiguration)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIOutputSurfaceConfiguration, MethodIOutputSurfaceConfigurationGetPostviewOutputSurface, TransactionIOutputSurfaceConfigurationGetPostviewOutputSurface)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOutputSurfaceConfiguration, MethodIOutputSurfaceConfigurationGetPostviewOutputSurface)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOutputSurfaceConfiguration, MethodIOutputSurfaceConfigurationGetPostviewOutputSurface, _err)
 	}

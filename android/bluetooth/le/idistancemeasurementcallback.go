@@ -83,7 +83,7 @@ func (p *DistanceMeasurementCallbackProxy) OnStarted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDistanceMeasurementCallback, MethodIDistanceMeasurementCallbackOnStarted, TransactionIDistanceMeasurementCallbackOnStarted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDistanceMeasurementCallback, MethodIDistanceMeasurementCallbackOnStarted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDistanceMeasurementCallback, MethodIDistanceMeasurementCallbackOnStarted, _err)
 	}
@@ -138,7 +138,7 @@ func (p *DistanceMeasurementCallbackProxy) OnStartFail(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDistanceMeasurementCallback, MethodIDistanceMeasurementCallbackOnStartFail, TransactionIDistanceMeasurementCallbackOnStartFail)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDistanceMeasurementCallback, MethodIDistanceMeasurementCallbackOnStartFail)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDistanceMeasurementCallback, MethodIDistanceMeasurementCallbackOnStartFail, _err)
 	}
@@ -193,7 +193,7 @@ func (p *DistanceMeasurementCallbackProxy) OnStopped(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDistanceMeasurementCallback, MethodIDistanceMeasurementCallbackOnStopped, TransactionIDistanceMeasurementCallbackOnStopped)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDistanceMeasurementCallback, MethodIDistanceMeasurementCallbackOnStopped)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDistanceMeasurementCallback, MethodIDistanceMeasurementCallbackOnStopped, _err)
 	}
@@ -254,7 +254,7 @@ func (p *DistanceMeasurementCallbackProxy) OnResult(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDistanceMeasurementCallback, MethodIDistanceMeasurementCallbackOnResult, TransactionIDistanceMeasurementCallbackOnResult)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDistanceMeasurementCallback, MethodIDistanceMeasurementCallbackOnResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDistanceMeasurementCallback, MethodIDistanceMeasurementCallbackOnResult, _err)
 	}

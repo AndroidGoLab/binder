@@ -84,7 +84,7 @@ func (p *ApInterfaceProxy) RegisterCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApInterface, MethodIApInterfaceRegisterCallback, TransactionIApInterfaceRegisterCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApInterface, MethodIApInterfaceRegisterCallback)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIApInterface, MethodIApInterfaceRegisterCallback, _err)
 	}
@@ -133,7 +133,7 @@ func (p *ApInterfaceProxy) GetInterfaceName(
 	}()
 	_data.WriteInterfaceToken(DescriptorIApInterface)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIApInterface, MethodIApInterfaceGetInterfaceName, TransactionIApInterfaceGetInterfaceName)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApInterface, MethodIApInterfaceGetInterfaceName)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIApInterface, MethodIApInterfaceGetInterfaceName, _err)
 	}

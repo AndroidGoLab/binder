@@ -72,7 +72,7 @@ func (p *PackageDataObserverProxy) OnRemoveCompleted(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIPackageDataObserver, MethodIPackageDataObserverOnRemoveCompleted, TransactionIPackageDataObserverOnRemoveCompleted)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageDataObserver, MethodIPackageDataObserverOnRemoveCompleted)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageDataObserver, MethodIPackageDataObserverOnRemoveCompleted, _err)
 	}

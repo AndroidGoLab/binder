@@ -54,7 +54,7 @@ func (p *CompatCameraControlCallbackProxy) ApplyCameraCompatTreatment(
 	}()
 	_data.WriteInterfaceToken(DescriptorICompatCameraControlCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompatCameraControlCallback, MethodICompatCameraControlCallbackApplyCameraCompatTreatment, TransactionICompatCameraControlCallbackApplyCameraCompatTreatment)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompatCameraControlCallback, MethodICompatCameraControlCallbackApplyCameraCompatTreatment)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICompatCameraControlCallback, MethodICompatCameraControlCallbackApplyCameraCompatTreatment, _err)
 	}
@@ -82,7 +82,7 @@ func (p *CompatCameraControlCallbackProxy) RevertCameraCompatTreatment(
 	}()
 	_data.WriteInterfaceToken(DescriptorICompatCameraControlCallback)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorICompatCameraControlCallback, MethodICompatCameraControlCallbackRevertCameraCompatTreatment, TransactionICompatCameraControlCallbackRevertCameraCompatTreatment)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompatCameraControlCallback, MethodICompatCameraControlCallbackRevertCameraCompatTreatment)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorICompatCameraControlCallback, MethodICompatCameraControlCallbackRevertCameraCompatTreatment, _err)
 	}

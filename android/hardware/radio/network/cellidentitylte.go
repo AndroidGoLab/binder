@@ -39,9 +39,7 @@ func (s *CellIdentityLte) MarshalParcel(
 		return _err
 	}
 	p.WriteInt32(s.Bandwidth)
-	if s.AdditionalPlmns == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.AdditionalPlmns)))
 		for _, _item := range s.AdditionalPlmns {
 			p.WriteString16(_item)
@@ -55,9 +53,7 @@ func (s *CellIdentityLte) MarshalParcel(
 			return _err
 		}
 	}
-	if s.Bands == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Bands)))
 		for _, _item := range s.Bands {
 			p.WriteInt32(int32(_item))

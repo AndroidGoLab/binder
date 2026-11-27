@@ -58,8 +58,29 @@ func (p *FencedExecutionCallbackProxy) GetExecutionInfo(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFencedExecutionCallback)
+	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFencedExecutionCallback, MethodIFencedExecutionCallbackGetExecutionInfo)
+	_compiledDescs := []string{
+		"Landroid/hardware/neuralnetworks/Timing;",
+		"Landroid/hardware/neuralnetworks/Timing;",
+	}
+	_sent0 := true
+	_sent1 := true
+	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	} else {
+		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		_sent0 = false
+		_sent1 = false
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 0:
+				_sent0 = true
+			case 1:
+				_sent1 = true
+			}
+		}
+	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIFencedExecutionCallback, MethodIFencedExecutionCallbackGetExecutionInfo, TransactionIFencedExecutionCallbackGetExecutionInfo)
+	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFencedExecutionCallback, MethodIFencedExecutionCallbackGetExecutionInfo, TransactionIFencedExecutionCallbackGetExecutionInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFencedExecutionCallback, MethodIFencedExecutionCallbackGetExecutionInfo, _err)
 	}
@@ -89,25 +110,29 @@ func (p *FencedExecutionCallbackProxy) GetExecutionInfo(
 		return _result, _err
 	}
 	_result = ErrorStatus(_raw)
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*timingLaunched).UnmarshalParcel(_reply); _err != nil {
+	if _sent0 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*timingLaunched).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = (*timingFenced).UnmarshalParcel(_reply); _err != nil {
+	if _sent1 {
+		{
+			_nullInd, _err := _reply.ReadInt32()
+			if _err != nil {
 				return _result, _err
+			}
+			if _nullInd != 0 {
+				if _err = (*timingFenced).UnmarshalParcel(_reply); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}

@@ -41,9 +41,7 @@ func (s *CardStatus) MarshalParcel(
 	p.WriteInt32(s.GsmUmtsSubscriptionAppIndex)
 	p.WriteInt32(s.CdmaSubscriptionAppIndex)
 	p.WriteInt32(s.ImsSubscriptionAppIndex)
-	if s.Applications == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Applications)))
 		for _, _item := range s.Applications {
 			p.WriteInt32(1)

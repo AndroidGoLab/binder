@@ -79,7 +79,7 @@ func (p *ConnectivityDiagnosticsCallbackProxy) OnConnectivityReportAvailable(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityDiagnosticsCallback, MethodIConnectivityDiagnosticsCallbackOnConnectivityReportAvailable, TransactionIConnectivityDiagnosticsCallbackOnConnectivityReportAvailable)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityDiagnosticsCallback, MethodIConnectivityDiagnosticsCallbackOnConnectivityReportAvailable)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityDiagnosticsCallback, MethodIConnectivityDiagnosticsCallbackOnConnectivityReportAvailable, _err)
 	}
@@ -129,7 +129,7 @@ func (p *ConnectivityDiagnosticsCallbackProxy) OnDataStallSuspected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityDiagnosticsCallback, MethodIConnectivityDiagnosticsCallbackOnDataStallSuspected, TransactionIConnectivityDiagnosticsCallbackOnDataStallSuspected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityDiagnosticsCallback, MethodIConnectivityDiagnosticsCallbackOnDataStallSuspected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityDiagnosticsCallback, MethodIConnectivityDiagnosticsCallbackOnDataStallSuspected, _err)
 	}
@@ -184,7 +184,7 @@ func (p *ConnectivityDiagnosticsCallbackProxy) OnNetworkConnectivityReported(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIConnectivityDiagnosticsCallback, MethodIConnectivityDiagnosticsCallbackOnNetworkConnectivityReported, TransactionIConnectivityDiagnosticsCallbackOnNetworkConnectivityReported)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConnectivityDiagnosticsCallback, MethodIConnectivityDiagnosticsCallbackOnNetworkConnectivityReported)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnectivityDiagnosticsCallback, MethodIConnectivityDiagnosticsCallbackOnNetworkConnectivityReported, _err)
 	}

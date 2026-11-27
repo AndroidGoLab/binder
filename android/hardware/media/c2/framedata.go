@@ -35,9 +35,7 @@ func (s *FrameData) MarshalParcel(
 	if _err := s.Ordinal.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	if s.Buffers == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.Buffers)))
 		for _, _item := range s.Buffers {
 			p.WriteInt32(1)
@@ -50,9 +48,7 @@ func (s *FrameData) MarshalParcel(
 	if _err := s.ConfigUpdate.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	if s.InfoBuffers == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.InfoBuffers)))
 		for _, _item := range s.InfoBuffers {
 			p.WriteInt32(1)

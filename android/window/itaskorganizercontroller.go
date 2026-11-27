@@ -104,7 +104,7 @@ func (p *TaskOrganizerControllerProxy) RegisterTaskOrganizer(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerRegisterTaskOrganizer, TransactionITaskOrganizerControllerRegisterTaskOrganizer)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerRegisterTaskOrganizer)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITaskOrganizerController, MethodITaskOrganizerControllerRegisterTaskOrganizer, _err)
 	}
@@ -182,7 +182,7 @@ func (p *TaskOrganizerControllerProxy) UnregisterTaskOrganizer(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerUnregisterTaskOrganizer, TransactionITaskOrganizerControllerUnregisterTaskOrganizer)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerUnregisterTaskOrganizer)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskOrganizerController, MethodITaskOrganizerControllerUnregisterTaskOrganizer, _err)
 	}
@@ -265,7 +265,7 @@ func (p *TaskOrganizerControllerProxy) CreateRootTask(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerCreateRootTask, TransactionITaskOrganizerControllerCreateRootTask)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerCreateRootTask)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskOrganizerController, MethodITaskOrganizerControllerCreateRootTask, _err)
 	}
@@ -335,7 +335,7 @@ func (p *TaskOrganizerControllerProxy) DeleteRootTask(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerDeleteRootTask, TransactionITaskOrganizerControllerDeleteRootTask)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerDeleteRootTask)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITaskOrganizerController, MethodITaskOrganizerControllerDeleteRootTask, _err)
 	}
@@ -399,7 +399,9 @@ func (p *TaskOrganizerControllerProxy) GetChildTasks(
 		if _err := parent.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
-		{
+		if activityTypes == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(activityTypes)))
 			for _, _item := range activityTypes {
 				_data.WriteInt32(_item)
@@ -415,7 +417,9 @@ func (p *TaskOrganizerControllerProxy) GetChildTasks(
 					return _result, _err
 				}
 			case 1:
-				{
+				if activityTypes == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(activityTypes)))
 					for _, _item := range activityTypes {
 						_data.WriteInt32(_item)
@@ -425,7 +429,7 @@ func (p *TaskOrganizerControllerProxy) GetChildTasks(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerGetChildTasks, TransactionITaskOrganizerControllerGetChildTasks)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerGetChildTasks)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITaskOrganizerController, MethodITaskOrganizerControllerGetChildTasks, _err)
 	}
@@ -500,7 +504,9 @@ func (p *TaskOrganizerControllerProxy) GetRootTasks(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
-		{
+		if activityTypes == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(activityTypes)))
 			for _, _item := range activityTypes {
 				_data.WriteInt32(_item)
@@ -513,7 +519,9 @@ func (p *TaskOrganizerControllerProxy) GetRootTasks(
 			case 0:
 				_data.WriteInt32(displayId)
 			case 1:
-				{
+				if activityTypes == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(activityTypes)))
 					for _, _item := range activityTypes {
 						_data.WriteInt32(_item)
@@ -523,7 +531,7 @@ func (p *TaskOrganizerControllerProxy) GetRootTasks(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerGetRootTasks, TransactionITaskOrganizerControllerGetRootTasks)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerGetRootTasks)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITaskOrganizerController, MethodITaskOrganizerControllerGetRootTasks, _err)
 	}
@@ -605,7 +613,7 @@ func (p *TaskOrganizerControllerProxy) GetImeTarget(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerGetImeTarget, TransactionITaskOrganizerControllerGetImeTarget)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerGetImeTarget)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITaskOrganizerController, MethodITaskOrganizerControllerGetImeTarget, _err)
 	}
@@ -690,7 +698,7 @@ func (p *TaskOrganizerControllerProxy) SetInterceptBackPressedOnTaskRoot(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerSetInterceptBackPressedOnTaskRoot, TransactionITaskOrganizerControllerSetInterceptBackPressedOnTaskRoot)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerSetInterceptBackPressedOnTaskRoot)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskOrganizerController, MethodITaskOrganizerControllerSetInterceptBackPressedOnTaskRoot, _err)
 	}
@@ -760,7 +768,7 @@ func (p *TaskOrganizerControllerProxy) RestartTaskTopActivityProcessIfVisible(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerRestartTaskTopActivityProcessIfVisible, TransactionITaskOrganizerControllerRestartTaskTopActivityProcessIfVisible)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerRestartTaskTopActivityProcessIfVisible)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskOrganizerController, MethodITaskOrganizerControllerRestartTaskTopActivityProcessIfVisible, _err)
 	}
@@ -835,7 +843,7 @@ func (p *TaskOrganizerControllerProxy) UpdateCameraCompatControlState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerUpdateCameraCompatControlState, TransactionITaskOrganizerControllerUpdateCameraCompatControlState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerUpdateCameraCompatControlState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskOrganizerController, MethodITaskOrganizerControllerUpdateCameraCompatControlState, _err)
 	}

@@ -65,7 +65,9 @@ func (p *MuteAwaitConnectionCallbackProxy) DispatchOnMutedUntilConnection(
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		{
+		if mutedUsages == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(mutedUsages)))
 			for _, _item := range mutedUsages {
 				_data.WriteInt32(_item)
@@ -81,7 +83,9 @@ func (p *MuteAwaitConnectionCallbackProxy) DispatchOnMutedUntilConnection(
 					return _err
 				}
 			case 1:
-				{
+				if mutedUsages == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(mutedUsages)))
 					for _, _item := range mutedUsages {
 						_data.WriteInt32(_item)
@@ -91,7 +95,7 @@ func (p *MuteAwaitConnectionCallbackProxy) DispatchOnMutedUntilConnection(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMuteAwaitConnectionCallback, MethodIMuteAwaitConnectionCallbackDispatchOnMutedUntilConnection, TransactionIMuteAwaitConnectionCallbackDispatchOnMutedUntilConnection)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMuteAwaitConnectionCallback, MethodIMuteAwaitConnectionCallbackDispatchOnMutedUntilConnection)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMuteAwaitConnectionCallback, MethodIMuteAwaitConnectionCallbackDispatchOnMutedUntilConnection, _err)
 	}
@@ -133,7 +137,9 @@ func (p *MuteAwaitConnectionCallbackProxy) DispatchOnUnmutedEvent(
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		{
+		if mutedUsages == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(mutedUsages)))
 			for _, _item := range mutedUsages {
 				_data.WriteInt32(_item)
@@ -151,7 +157,9 @@ func (p *MuteAwaitConnectionCallbackProxy) DispatchOnUnmutedEvent(
 					return _err
 				}
 			case 2:
-				{
+				if mutedUsages == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(mutedUsages)))
 					for _, _item := range mutedUsages {
 						_data.WriteInt32(_item)
@@ -161,7 +169,7 @@ func (p *MuteAwaitConnectionCallbackProxy) DispatchOnUnmutedEvent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIMuteAwaitConnectionCallback, MethodIMuteAwaitConnectionCallbackDispatchOnUnmutedEvent, TransactionIMuteAwaitConnectionCallbackDispatchOnUnmutedEvent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMuteAwaitConnectionCallback, MethodIMuteAwaitConnectionCallbackDispatchOnUnmutedEvent)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMuteAwaitConnectionCallback, MethodIMuteAwaitConnectionCallbackDispatchOnUnmutedEvent, _err)
 	}

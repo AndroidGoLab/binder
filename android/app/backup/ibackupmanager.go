@@ -257,7 +257,7 @@ func (p *BackupManagerProxy) DataChangedForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerDataChangedForUser, TransactionIBackupManagerDataChangedForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerDataChangedForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerDataChangedForUser, _err)
 	}
@@ -312,7 +312,7 @@ func (p *BackupManagerProxy) DataChanged(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerDataChanged, TransactionIBackupManagerDataChanged)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerDataChanged)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerDataChanged, _err)
 	}
@@ -377,7 +377,7 @@ func (p *BackupManagerProxy) ClearBackupDataForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerClearBackupDataForUser, TransactionIBackupManagerClearBackupDataForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerClearBackupDataForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerClearBackupDataForUser, _err)
 	}
@@ -437,7 +437,7 @@ func (p *BackupManagerProxy) ClearBackupData(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerClearBackupData, TransactionIBackupManagerClearBackupData)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerClearBackupData)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerClearBackupData, _err)
 	}
@@ -490,7 +490,9 @@ func (p *BackupManagerProxy) InitializeTransportsForUser(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
-		{
+		if transportNames == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(transportNames)))
 			for _, _item := range transportNames {
 				_data.WriteString16(_item)
@@ -506,7 +508,9 @@ func (p *BackupManagerProxy) InitializeTransportsForUser(
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			case 1:
-				{
+				if transportNames == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(transportNames)))
 					for _, _item := range transportNames {
 						_data.WriteString16(_item)
@@ -520,7 +524,7 @@ func (p *BackupManagerProxy) InitializeTransportsForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerInitializeTransportsForUser, TransactionIBackupManagerInitializeTransportsForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerInitializeTransportsForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerInitializeTransportsForUser, _err)
 	}
@@ -598,7 +602,7 @@ func (p *BackupManagerProxy) AgentConnectedForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerAgentConnectedForUser, TransactionIBackupManagerAgentConnectedForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerAgentConnectedForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerAgentConnectedForUser, _err)
 	}
@@ -671,7 +675,7 @@ func (p *BackupManagerProxy) AgentConnected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerAgentConnected, TransactionIBackupManagerAgentConnected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerAgentConnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerAgentConnected, _err)
 	}
@@ -736,7 +740,7 @@ func (p *BackupManagerProxy) AgentDisconnectedForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerAgentDisconnectedForUser, TransactionIBackupManagerAgentDisconnectedForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerAgentDisconnectedForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerAgentDisconnectedForUser, _err)
 	}
@@ -791,7 +795,7 @@ func (p *BackupManagerProxy) AgentDisconnected(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerAgentDisconnected, TransactionIBackupManagerAgentDisconnected)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerAgentDisconnected)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerAgentDisconnected, _err)
 	}
@@ -856,7 +860,7 @@ func (p *BackupManagerProxy) RestoreAtInstallForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerRestoreAtInstallForUser, TransactionIBackupManagerRestoreAtInstallForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerRestoreAtInstallForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerRestoreAtInstallForUser, _err)
 	}
@@ -916,7 +920,7 @@ func (p *BackupManagerProxy) RestoreAtInstall(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerRestoreAtInstall, TransactionIBackupManagerRestoreAtInstall)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerRestoreAtInstall)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerRestoreAtInstall, _err)
 	}
@@ -976,7 +980,7 @@ func (p *BackupManagerProxy) SetBackupEnabledForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerSetBackupEnabledForUser, TransactionIBackupManagerSetBackupEnabledForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerSetBackupEnabledForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerSetBackupEnabledForUser, _err)
 	}
@@ -1036,7 +1040,7 @@ func (p *BackupManagerProxy) SetFrameworkSchedulingEnabledForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerSetFrameworkSchedulingEnabledForUser, TransactionIBackupManagerSetFrameworkSchedulingEnabledForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerSetFrameworkSchedulingEnabledForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerSetFrameworkSchedulingEnabledForUser, _err)
 	}
@@ -1091,7 +1095,7 @@ func (p *BackupManagerProxy) SetBackupEnabled(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerSetBackupEnabled, TransactionIBackupManagerSetBackupEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerSetBackupEnabled)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerSetBackupEnabled, _err)
 	}
@@ -1151,7 +1155,7 @@ func (p *BackupManagerProxy) SetAutoRestoreForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerSetAutoRestoreForUser, TransactionIBackupManagerSetAutoRestoreForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerSetAutoRestoreForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerSetAutoRestoreForUser, _err)
 	}
@@ -1206,7 +1210,7 @@ func (p *BackupManagerProxy) SetAutoRestore(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerSetAutoRestore, TransactionIBackupManagerSetAutoRestore)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerSetAutoRestore)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerSetAutoRestore, _err)
 	}
@@ -1261,7 +1265,7 @@ func (p *BackupManagerProxy) IsBackupEnabledForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerIsBackupEnabledForUser, TransactionIBackupManagerIsBackupEnabledForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerIsBackupEnabledForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerIsBackupEnabledForUser, _err)
 	}
@@ -1305,7 +1309,7 @@ func (p *BackupManagerProxy) IsBackupEnabled(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerIsBackupEnabled, TransactionIBackupManagerIsBackupEnabled)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerIsBackupEnabled)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerIsBackupEnabled, _err)
 	}
@@ -1370,7 +1374,7 @@ func (p *BackupManagerProxy) SetBackupPassword(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerSetBackupPassword, TransactionIBackupManagerSetBackupPassword)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerSetBackupPassword)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerSetBackupPassword, _err)
 	}
@@ -1414,7 +1418,7 @@ func (p *BackupManagerProxy) HasBackupPassword(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerHasBackupPassword, TransactionIBackupManagerHasBackupPassword)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerHasBackupPassword)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerHasBackupPassword, _err)
 	}
@@ -1474,7 +1478,7 @@ func (p *BackupManagerProxy) BackupNowForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerBackupNowForUser, TransactionIBackupManagerBackupNowForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerBackupNowForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerBackupNowForUser, _err)
 	}
@@ -1513,7 +1517,7 @@ func (p *BackupManagerProxy) BackupNow(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerBackupNow, TransactionIBackupManagerBackupNow)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerBackupNow)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerBackupNow, _err)
 	}
@@ -1587,7 +1591,9 @@ func (p *BackupManagerProxy) AdbBackup(
 		_data.WriteBool(allIncludesSystem)
 		_data.WriteBool(doCompress)
 		_data.WriteBool(doKeyValue)
-		{
+		if packageNames == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -1618,7 +1624,9 @@ func (p *BackupManagerProxy) AdbBackup(
 			case 9:
 				_data.WriteBool(doKeyValue)
 			case 10:
-				{
+				if packageNames == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -1628,7 +1636,7 @@ func (p *BackupManagerProxy) AdbBackup(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerAdbBackup, TransactionIBackupManagerAdbBackup)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerAdbBackup)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerAdbBackup, _err)
 	}
@@ -1675,7 +1683,9 @@ func (p *BackupManagerProxy) FullTransportBackupForUser(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
-		{
+		if packageNames == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
 				_data.WriteString16(_item)
@@ -1688,7 +1698,9 @@ func (p *BackupManagerProxy) FullTransportBackupForUser(
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			case 1:
-				{
+				if packageNames == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(packageNames)))
 					for _, _item := range packageNames {
 						_data.WriteString16(_item)
@@ -1698,7 +1710,7 @@ func (p *BackupManagerProxy) FullTransportBackupForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerFullTransportBackupForUser, TransactionIBackupManagerFullTransportBackupForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerFullTransportBackupForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerFullTransportBackupForUser, _err)
 	}
@@ -1758,7 +1770,7 @@ func (p *BackupManagerProxy) AdbRestore(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerAdbRestore, TransactionIBackupManagerAdbRestore)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerAdbRestore)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerAdbRestore, _err)
 	}
@@ -1846,7 +1858,7 @@ func (p *BackupManagerProxy) AcknowledgeFullBackupOrRestoreForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerAcknowledgeFullBackupOrRestoreForUser, TransactionIBackupManagerAcknowledgeFullBackupOrRestoreForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerAcknowledgeFullBackupOrRestoreForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerAcknowledgeFullBackupOrRestoreForUser, _err)
 	}
@@ -1934,7 +1946,7 @@ func (p *BackupManagerProxy) AcknowledgeFullBackupOrRestore(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerAcknowledgeFullBackupOrRestore, TransactionIBackupManagerAcknowledgeFullBackupOrRestore)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerAcknowledgeFullBackupOrRestore)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerAcknowledgeFullBackupOrRestore, _err)
 	}
@@ -2046,7 +2058,7 @@ func (p *BackupManagerProxy) UpdateTransportAttributesForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerUpdateTransportAttributesForUser, TransactionIBackupManagerUpdateTransportAttributesForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerUpdateTransportAttributesForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerUpdateTransportAttributesForUser, _err)
 	}
@@ -2106,7 +2118,7 @@ func (p *BackupManagerProxy) GetCurrentTransportForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerGetCurrentTransportForUser, TransactionIBackupManagerGetCurrentTransportForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerGetCurrentTransportForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerGetCurrentTransportForUser, _err)
 	}
@@ -2150,7 +2162,7 @@ func (p *BackupManagerProxy) GetCurrentTransport(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerGetCurrentTransport, TransactionIBackupManagerGetCurrentTransport)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerGetCurrentTransport)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerGetCurrentTransport, _err)
 	}
@@ -2210,7 +2222,7 @@ func (p *BackupManagerProxy) GetCurrentTransportComponentForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerGetCurrentTransportComponentForUser, TransactionIBackupManagerGetCurrentTransportComponentForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerGetCurrentTransportComponentForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerGetCurrentTransportComponentForUser, _err)
 	}
@@ -2275,7 +2287,7 @@ func (p *BackupManagerProxy) ListAllTransportsForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerListAllTransportsForUser, TransactionIBackupManagerListAllTransportsForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerListAllTransportsForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerListAllTransportsForUser, _err)
 	}
@@ -2332,7 +2344,7 @@ func (p *BackupManagerProxy) ListAllTransports(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerListAllTransports, TransactionIBackupManagerListAllTransports)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerListAllTransports)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerListAllTransports, _err)
 	}
@@ -2405,7 +2417,7 @@ func (p *BackupManagerProxy) ListAllTransportComponentsForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerListAllTransportComponentsForUser, TransactionIBackupManagerListAllTransportComponentsForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerListAllTransportComponentsForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerListAllTransportComponentsForUser, _err)
 	}
@@ -2467,7 +2479,7 @@ func (p *BackupManagerProxy) GetTransportWhitelist(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerGetTransportWhitelist, TransactionIBackupManagerGetTransportWhitelist)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerGetTransportWhitelist)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerGetTransportWhitelist, _err)
 	}
@@ -2545,7 +2557,7 @@ func (p *BackupManagerProxy) SelectBackupTransportForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerSelectBackupTransportForUser, TransactionIBackupManagerSelectBackupTransportForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerSelectBackupTransportForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerSelectBackupTransportForUser, _err)
 	}
@@ -2605,7 +2617,7 @@ func (p *BackupManagerProxy) SelectBackupTransport(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerSelectBackupTransport, TransactionIBackupManagerSelectBackupTransport)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerSelectBackupTransport)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerSelectBackupTransport, _err)
 	}
@@ -2689,7 +2701,7 @@ func (p *BackupManagerProxy) SelectBackupTransportAsyncForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerSelectBackupTransportAsyncForUser, TransactionIBackupManagerSelectBackupTransportAsyncForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerSelectBackupTransportAsyncForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerSelectBackupTransportAsyncForUser, _err)
 	}
@@ -2758,7 +2770,7 @@ func (p *BackupManagerProxy) GetConfigurationIntentForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerGetConfigurationIntentForUser, TransactionIBackupManagerGetConfigurationIntentForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerGetConfigurationIntentForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerGetConfigurationIntentForUser, _err)
 	}
@@ -2832,7 +2844,7 @@ func (p *BackupManagerProxy) GetConfigurationIntent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerGetConfigurationIntent, TransactionIBackupManagerGetConfigurationIntent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerGetConfigurationIntent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerGetConfigurationIntent, _err)
 	}
@@ -2907,7 +2919,7 @@ func (p *BackupManagerProxy) GetDestinationStringForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerGetDestinationStringForUser, TransactionIBackupManagerGetDestinationStringForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerGetDestinationStringForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerGetDestinationStringForUser, _err)
 	}
@@ -2967,7 +2979,7 @@ func (p *BackupManagerProxy) GetDestinationString(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerGetDestinationString, TransactionIBackupManagerGetDestinationString)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerGetDestinationString)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerGetDestinationString, _err)
 	}
@@ -3036,7 +3048,7 @@ func (p *BackupManagerProxy) GetDataManagementIntentForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerGetDataManagementIntentForUser, TransactionIBackupManagerGetDataManagementIntentForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerGetDataManagementIntentForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerGetDataManagementIntentForUser, _err)
 	}
@@ -3110,7 +3122,7 @@ func (p *BackupManagerProxy) GetDataManagementIntent(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerGetDataManagementIntent, TransactionIBackupManagerGetDataManagementIntent)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerGetDataManagementIntent)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerGetDataManagementIntent, _err)
 	}
@@ -3189,7 +3201,7 @@ func (p *BackupManagerProxy) GetDataManagementLabelForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerGetDataManagementLabelForUser, TransactionIBackupManagerGetDataManagementLabelForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerGetDataManagementLabelForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerGetDataManagementLabelForUser, _err)
 	}
@@ -3268,7 +3280,7 @@ func (p *BackupManagerProxy) BeginRestoreSessionForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerBeginRestoreSessionForUser, TransactionIBackupManagerBeginRestoreSessionForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerBeginRestoreSessionForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerBeginRestoreSessionForUser, _err)
 	}
@@ -3346,7 +3358,7 @@ func (p *BackupManagerProxy) OpCompleteForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerOpCompleteForUser, TransactionIBackupManagerOpCompleteForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerOpCompleteForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerOpCompleteForUser, _err)
 	}
@@ -3406,7 +3418,7 @@ func (p *BackupManagerProxy) OpComplete(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerOpComplete, TransactionIBackupManagerOpComplete)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerOpComplete)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerOpComplete, _err)
 	}
@@ -3466,7 +3478,7 @@ func (p *BackupManagerProxy) SetBackupServiceActive(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerSetBackupServiceActive, TransactionIBackupManagerSetBackupServiceActive)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerSetBackupServiceActive)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerSetBackupServiceActive, _err)
 	}
@@ -3521,7 +3533,7 @@ func (p *BackupManagerProxy) IsBackupServiceActive(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerIsBackupServiceActive, TransactionIBackupManagerIsBackupServiceActive)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerIsBackupServiceActive)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerIsBackupServiceActive, _err)
 	}
@@ -3581,7 +3593,7 @@ func (p *BackupManagerProxy) IsUserReadyForBackup(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerIsUserReadyForBackup, TransactionIBackupManagerIsUserReadyForBackup)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerIsUserReadyForBackup)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerIsUserReadyForBackup, _err)
 	}
@@ -3646,7 +3658,7 @@ func (p *BackupManagerProxy) GetAvailableRestoreTokenForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerGetAvailableRestoreTokenForUser, TransactionIBackupManagerGetAvailableRestoreTokenForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerGetAvailableRestoreTokenForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerGetAvailableRestoreTokenForUser, _err)
 	}
@@ -3711,7 +3723,7 @@ func (p *BackupManagerProxy) IsAppEligibleForBackupForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerIsAppEligibleForBackupForUser, TransactionIBackupManagerIsAppEligibleForBackupForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerIsAppEligibleForBackupForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerIsAppEligibleForBackupForUser, _err)
 	}
@@ -3763,7 +3775,9 @@ func (p *BackupManagerProxy) FilterAppsEligibleForBackupForUser(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
-		{
+		if packages == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(packages)))
 			for _, _item := range packages {
 				_data.WriteString16(_item)
@@ -3776,7 +3790,9 @@ func (p *BackupManagerProxy) FilterAppsEligibleForBackupForUser(
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			case 1:
-				{
+				if packages == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(packages)))
 					for _, _item := range packages {
 						_data.WriteString16(_item)
@@ -3786,7 +3802,7 @@ func (p *BackupManagerProxy) FilterAppsEligibleForBackupForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerFilterAppsEligibleForBackupForUser, TransactionIBackupManagerFilterAppsEligibleForBackupForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerFilterAppsEligibleForBackupForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerFilterAppsEligibleForBackupForUser, _err)
 	}
@@ -3861,7 +3877,9 @@ func (p *BackupManagerProxy) RequestBackupForUser(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
-		{
+		if packages == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(packages)))
 			for _, _item := range packages {
 				_data.WriteString16(_item)
@@ -3881,7 +3899,9 @@ func (p *BackupManagerProxy) RequestBackupForUser(
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			case 1:
-				{
+				if packages == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(packages)))
 					for _, _item := range packages {
 						_data.WriteString16(_item)
@@ -3901,7 +3921,7 @@ func (p *BackupManagerProxy) RequestBackupForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerRequestBackupForUser, TransactionIBackupManagerRequestBackupForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerRequestBackupForUser)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerRequestBackupForUser, _err)
 	}
@@ -3965,7 +3985,9 @@ func (p *BackupManagerProxy) RequestBackup(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		{
+		if packages == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(packages)))
 			for _, _item := range packages {
 				_data.WriteString16(_item)
@@ -3983,7 +4005,9 @@ func (p *BackupManagerProxy) RequestBackup(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				{
+				if packages == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(packages)))
 					for _, _item := range packages {
 						_data.WriteString16(_item)
@@ -4003,7 +4027,7 @@ func (p *BackupManagerProxy) RequestBackup(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerRequestBackup, TransactionIBackupManagerRequestBackup)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerRequestBackup)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerRequestBackup, _err)
 	}
@@ -4068,7 +4092,7 @@ func (p *BackupManagerProxy) CancelBackupsForUser(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerCancelBackupsForUser, TransactionIBackupManagerCancelBackupsForUser)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerCancelBackupsForUser)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerCancelBackupsForUser, _err)
 	}
@@ -4107,7 +4131,7 @@ func (p *BackupManagerProxy) CancelBackups(
 	}()
 	_data.WriteInterfaceToken(DescriptorIBackupManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerCancelBackups, TransactionIBackupManagerCancelBackups)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerCancelBackups)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerCancelBackups, _err)
 	}
@@ -4162,7 +4186,7 @@ func (p *BackupManagerProxy) GetUserForAncestralSerialNumber(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerGetUserForAncestralSerialNumber, TransactionIBackupManagerGetUserForAncestralSerialNumber)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerGetUserForAncestralSerialNumber)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerGetUserForAncestralSerialNumber, _err)
 	}
@@ -4227,7 +4251,7 @@ func (p *BackupManagerProxy) SetAncestralSerialNumber(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerSetAncestralSerialNumber, TransactionIBackupManagerSetAncestralSerialNumber)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerSetAncestralSerialNumber)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerSetAncestralSerialNumber, _err)
 	}
@@ -4274,7 +4298,9 @@ func (p *BackupManagerProxy) ExcludeKeysFromRestore(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
-		{
+		if keys == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(keys)))
 			for _, _item := range keys {
 				_data.WriteString16(_item)
@@ -4287,7 +4313,9 @@ func (p *BackupManagerProxy) ExcludeKeysFromRestore(
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
-				{
+				if keys == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(keys)))
 					for _, _item := range keys {
 						_data.WriteString16(_item)
@@ -4297,7 +4325,7 @@ func (p *BackupManagerProxy) ExcludeKeysFromRestore(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerExcludeKeysFromRestore, TransactionIBackupManagerExcludeKeysFromRestore)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerExcludeKeysFromRestore)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerExcludeKeysFromRestore, _err)
 	}
@@ -4344,7 +4372,9 @@ func (p *BackupManagerProxy) ReportDelayedRestoreResult(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
-		{
+		if results == nil {
+			_data.WriteInt32(-1)
+		} else {
 			_data.WriteInt32(int32(len(results)))
 			for _, _item := range results {
 				_data.WriteInt32(1)
@@ -4360,7 +4390,9 @@ func (p *BackupManagerProxy) ReportDelayedRestoreResult(
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
-				{
+				if results == nil {
+					_data.WriteInt32(-1)
+				} else {
 					_data.WriteInt32(int32(len(results)))
 					for _, _item := range results {
 						_data.WriteInt32(1)
@@ -4373,7 +4405,7 @@ func (p *BackupManagerProxy) ReportDelayedRestoreResult(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIBackupManager, MethodIBackupManagerReportDelayedRestoreResult, TransactionIBackupManagerReportDelayedRestoreResult)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupManager, MethodIBackupManagerReportDelayedRestoreResult)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupManager, MethodIBackupManagerReportDelayedRestoreResult, _err)
 	}

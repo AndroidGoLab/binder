@@ -69,7 +69,7 @@ func (p *DeviceStateManagerProxy) GetDeviceStateInfo(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceStateManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceStateManager, MethodIDeviceStateManagerGetDeviceStateInfo, TransactionIDeviceStateManagerGetDeviceStateInfo)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceStateManager, MethodIDeviceStateManagerGetDeviceStateInfo)
 	if _err != nil {
 		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceStateManager, MethodIDeviceStateManagerGetDeviceStateInfo, _err)
 	}
@@ -142,7 +142,7 @@ func (p *DeviceStateManagerProxy) RegisterCallback(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceStateManager, MethodIDeviceStateManagerRegisterCallback, TransactionIDeviceStateManagerRegisterCallback)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceStateManager, MethodIDeviceStateManagerRegisterCallback)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceStateManager, MethodIDeviceStateManagerRegisterCallback, _err)
 	}
@@ -220,7 +220,7 @@ func (p *DeviceStateManagerProxy) RequestState(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceStateManager, MethodIDeviceStateManagerRequestState, TransactionIDeviceStateManagerRequestState)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceStateManager, MethodIDeviceStateManagerRequestState)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceStateManager, MethodIDeviceStateManagerRequestState, _err)
 	}
@@ -264,7 +264,7 @@ func (p *DeviceStateManagerProxy) CancelStateRequest(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceStateManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceStateManager, MethodIDeviceStateManagerCancelStateRequest, TransactionIDeviceStateManagerCancelStateRequest)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceStateManager, MethodIDeviceStateManagerCancelStateRequest)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceStateManager, MethodIDeviceStateManagerCancelStateRequest, _err)
 	}
@@ -337,7 +337,7 @@ func (p *DeviceStateManagerProxy) RequestBaseStateOverride(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceStateManager, MethodIDeviceStateManagerRequestBaseStateOverride, TransactionIDeviceStateManagerRequestBaseStateOverride)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceStateManager, MethodIDeviceStateManagerRequestBaseStateOverride)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceStateManager, MethodIDeviceStateManagerRequestBaseStateOverride, _err)
 	}
@@ -381,7 +381,7 @@ func (p *DeviceStateManagerProxy) CancelBaseStateOverride(
 	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceStateManager)
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceStateManager, MethodIDeviceStateManagerCancelBaseStateOverride, TransactionIDeviceStateManagerCancelBaseStateOverride)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceStateManager, MethodIDeviceStateManagerCancelBaseStateOverride)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceStateManager, MethodIDeviceStateManagerCancelBaseStateOverride, _err)
 	}
@@ -436,7 +436,7 @@ func (p *DeviceStateManagerProxy) OnStateRequestOverlayDismissed(
 		}
 	}
 
-	_code, _err := binder.ResolveCode(ctx, p.Remote, DescriptorIDeviceStateManager, MethodIDeviceStateManagerOnStateRequestOverlayDismissed, TransactionIDeviceStateManagerOnStateRequestOverlayDismissed)
+	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceStateManager, MethodIDeviceStateManagerOnStateRequestOverlayDismissed)
 	if _err != nil {
 		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceStateManager, MethodIDeviceStateManagerOnStateRequestOverlayDismissed, _err)
 	}

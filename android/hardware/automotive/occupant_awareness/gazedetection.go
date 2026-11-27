@@ -25,25 +25,19 @@ func (s *GazeDetection) MarshalParcel(
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WritePaddedByte(byte(s.GazeConfidence))
-	if s.HeadPosition == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.HeadPosition)))
 		for _, _item := range s.HeadPosition {
 			p.WriteFloat64(_item)
 		}
 	}
-	if s.HeadAngleUnitVector == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.HeadAngleUnitVector)))
 		for _, _item := range s.HeadAngleUnitVector {
 			p.WriteFloat64(_item)
 		}
 	}
-	if s.GazeAngleUnitVector == nil {
-		p.WriteInt32(-1)
-	} else {
+	{
 		p.WriteInt32(int32(len(s.GazeAngleUnitVector)))
 		for _, _item := range s.GazeAngleUnitVector {
 			p.WriteFloat64(_item)
