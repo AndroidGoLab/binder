@@ -15,6 +15,7 @@ require (
 	github.com/xaionaro-go/observability v0.0.0-20250525144555-018b6a3a9c5a
 	golang.org/x/sys v0.42.0
 	golang.org/x/term v0.41.0
+	google.golang.org/protobuf v1.36.11
 	gopkg.in/yaml.v3 v3.0.1
 )
 

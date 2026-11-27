@@ -1194,6 +1194,9 @@ func (t *Transport) Transact(
 		if reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
 			reply.SetDisplayInfoWireProfile(caps.DisplayInfoWireProfile)
 		}
+		if reply.WireFeatures() == nil {
+			reply.SetWireFeatures(caps.WireFeatures)
+		}
 	}
 	return reply, err
 }
@@ -1291,7 +1294,7 @@ func (t *Transport) APILevel() int {
 //
 // Example: choose a capture request format without inferring it from the API.
 func (t *Transport) ProtocolCapabilities() binder.ProtocolCapabilities {
-	caps := binder.ProtocolCapabilities{APILevel: t.apiLevel}
+	caps := binder.ProtocolCapabilities{APILevel: t.apiLevel, WireFeatures: DeviceWireFeatures{APILevel: t.apiLevel}}
 	if t.surfaceComposerAndroid14R35 {
 		caps.SurfaceComposerCapture = binder.SurfaceComposerCaptureAndroid14R35
 	}

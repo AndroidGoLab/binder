@@ -22,8 +22,8 @@ type ProtocolCapabilities struct {
 	APILevel               int
 	DisplayInfoWireProfile parcel.DisplayInfoWireProfile
 	SurfaceComposerCapture SurfaceComposerCapture
-	// WireFeatures overrides the target's aconfig/dexfield answers; nil uses
-	// this process's own snapshots, which are the target's when running on-device.
+	// WireFeatures answers the target's wire features (aconfig flags, dex
+	// fields); nil means none are known, so feature-gated codecs fail.
 	WireFeatures parcel.WireFeatures
 }
 
