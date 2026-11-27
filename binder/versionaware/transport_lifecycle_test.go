@@ -243,6 +243,9 @@ func TestRevisionProbesDisposeFailedRepliesBeforeUsingNextCandidate(t *testing.T
 	)
 	oldRevisions, oldTables := Revisions, Tables
 	Revisions = APIRevisions{probeAPI: {"34.bad", "34.valid"}}
+	// CompiledTable.Resolve binary-searches, so entries must be sorted by
+	// descriptor ("android.app.IActivityManager" < "android.os.IServiceManager"),
+	// as generated tables are; out of order, checkService resolves to 0.
 	Tables = MultiVersionTable{
 		"34.bad": {
 			{Descriptor: activityManagerDescriptor, Methods: []MethodEntry{{Method: "isUserAMonkey", Code: firstProbe}}},
@@ -259,6 +262,9 @@ func TestRevisionProbesDisposeFailedRepliesBeforeUsingNextCandidate(t *testing.T
 		// Example: other tests still see the original revision tables.
 		func() { Revisions, Tables = oldRevisions, oldTables },
 	)
+	for rev, table := range Tables {
+		require.True(t, table.IsSorted(), "fixture table %s must be sorted for Resolve", rev)
+	}
 	var codes []binder.TransactionCode
 	var requestLeases []*translationLease
 	failedLookupReply := &translationLease{}
