@@ -5,6 +5,7 @@ package main
 import (
 	"context"
 	"fmt"
+	"strings"
 
 	"github.com/facebookincubator/go-belt/tool/logger"
 	"github.com/mark3labs/mcp-go/mcp"
@@ -32,15 +33,16 @@ func handleGetCPUInfo(
 	logger.Tracef(ctx, "handleGetCPUInfo")
 	defer func() { logger.Tracef(ctx, "/handleGetCPUInfo") }()
 
-	out, err := shellExec(
-		"echo '=== CPU Info ===' && cat /proc/cpuinfo | head -30 && " +
-			"echo '=== CPU Usage ===' && cat /proc/stat | head -10",
-	)
+	cpuInfo, err := readHeadLines("/proc/cpuinfo", 30)
 	if err != nil {
-		if out == "" {
-			return mcp.NewToolResultError(fmt.Sprintf("cpu info: %v", err)), nil
-		}
+		return mcp.NewToolResultError(fmt.Sprintf("cpu info: %v", err)), nil
 	}
 
-	return mcp.NewToolResultText(out), nil
+	cpuUsage, err := readHeadLines("/proc/stat", 10)
+	if err != nil {
+		return mcp.NewToolResultError(fmt.Sprintf("cpu usage: %v", err)), nil
+	}
+
+	out := "=== CPU Info ===\n" + cpuInfo + "=== CPU Usage ===\n" + cpuUsage
+	return mcp.NewToolResultText(strings.TrimSpace(out)), nil
 }

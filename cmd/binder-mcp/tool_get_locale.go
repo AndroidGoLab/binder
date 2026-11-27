@@ -5,6 +5,7 @@ package main
 import (
 	"context"
 	"fmt"
+	"strings"
 
 	"github.com/facebookincubator/go-belt/tool/logger"
 	"github.com/mark3labs/mcp-go/mcp"
@@ -32,10 +33,12 @@ func handleGetLocale(
 	logger.Tracef(ctx, "handleGetLocale")
 	defer func() { logger.Tracef(ctx, "/handleGetLocale") }()
 
-	out, err := shellExec("getprop persist.sys.locale && getprop ro.product.locale")
+	values, err := getprops("persist.sys.locale", "ro.product.locale")
 	if err != nil {
 		return mcp.NewToolResultError(fmt.Sprintf("getprop: %v", err)), nil
 	}
+
+	out := strings.TrimSpace(values[0] + "\n" + values[1])
 
 	if out == "" {
 		out = "locale not set"

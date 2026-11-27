@@ -31,10 +31,12 @@ func handleGetTimezone(
 	logger.Tracef(ctx, "handleGetTimezone")
 	defer func() { logger.Tracef(ctx, "/handleGetTimezone") }()
 
-	out, err := shellExec("getprop persist.sys.timezone")
+	values, err := getprops("persist.sys.timezone")
 	if err != nil {
 		return mcp.NewToolResultError(fmt.Sprintf("getprop: %v", err)), nil
 	}
+
+	out := values[0]
 
 	if out == "" {
 		out = "timezone not set"

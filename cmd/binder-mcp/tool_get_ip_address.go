@@ -5,6 +5,8 @@ package main
 import (
 	"context"
 	"fmt"
+	"net"
+	"strings"
 
 	"github.com/facebookincubator/go-belt/tool/logger"
 	"github.com/mark3labs/mcp-go/mcp"
@@ -14,7 +16,7 @@ import (
 func registerGetIPAddress(s *server.MCPServer) {
 	tool := mcp.NewTool("get_ip_address",
 		mcp.WithDescription(
-			"Get the device IP address(es) from network interfaces using 'ip addr show'. "+
+			"Get the device IPv4 address(es) of network interfaces, one 'ip addr show' inet line each. "+
 				"Returns addresses for all active interfaces.",
 		),
 		mcp.WithString("interface",
@@ -37,20 +39,25 @@ func handleGetIPAddress(
 
 	iface := request.GetString("interface", "")
 
-	var cmd string
-	switch iface {
-	case "":
-		cmd = "ip addr show | grep 'inet '"
-	default:
-		cmd = fmt.Sprintf("ip addr show %s | grep 'inet '", shellQuote(iface))
-	}
-
-	out, err := shellExec(cmd)
-	if err != nil {
-		if out == "" {
+	var ifIndex uint32
+	if iface != "" {
+		ifc, err := net.InterfaceByName(iface)
+		if err != nil {
 			return mcp.NewToolResultError(fmt.Sprintf("ip addr: %v", err)), nil
 		}
+		ifIndex = uint32(ifc.Index)
 	}
+
+	addrs, err := listIPv4Addresses(ifIndex)
+	if err != nil {
+		return mcp.NewToolResultError(fmt.Sprintf("ip addr: %v", err)), nil
+	}
+
+	lines := make([]string, len(addrs))
+	for i, a := range addrs {
+		lines[i] = a.String()
+	}
+	out := strings.TrimSpace(strings.Join(lines, "\n"))
 
 	if out == "" {
 		out = "no IP addresses found"

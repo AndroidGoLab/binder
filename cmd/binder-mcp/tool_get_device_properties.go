@@ -6,7 +6,6 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"strings"
 
 	"github.com/facebookincubator/go-belt/tool/logger"
 	"github.com/mark3labs/mcp-go/mcp"
@@ -35,44 +34,20 @@ func handleGetDeviceProperties(
 	logger.Tracef(ctx, "handleGetDeviceProperties")
 	defer func() { logger.Tracef(ctx, "/handleGetDeviceProperties") }()
 
-	out, err := shellExec("getprop")
+	props, err := allProperties()
 	if err != nil {
 		return mcp.NewToolResultError(fmt.Sprintf("getprop: %v", err)), nil
 	}
 
-	props := parseGetpropOutput(out)
+	byName := make(map[string]string, len(props))
+	for _, p := range props {
+		byName[p.Name] = p.Value
+	}
 
-	data, err := json.Marshal(props)
+	data, err := json.Marshal(byName)
 	if err != nil {
 		return nil, fmt.Errorf("marshaling properties: %w", err)
 	}
 
 	return mcp.NewToolResultText(string(data)), nil
-}
-
-// parseGetpropOutput parses `getprop` output lines of the form
-// "[key]: [value]" into a map.
-func parseGetpropOutput(output string) map[string]string {
-	props := make(map[string]string)
-	for _, line := range strings.Split(output, "\n") {
-		line = strings.TrimSpace(line)
-		if line == "" {
-			continue
-		}
-
-		// Format: [key]: [value]
-		colonIdx := strings.Index(line, "]: [")
-		if colonIdx < 0 {
-			continue
-		}
-
-		if !strings.HasPrefix(line, "[") || !strings.HasSuffix(line, "]") {
-			continue
-		}
-
-		key := line[1:colonIdx]
-		value := line[colonIdx+4 : len(line)-1]
-		props[key] = value
-	}
-	return props
 }

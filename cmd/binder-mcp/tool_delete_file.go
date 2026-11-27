@@ -40,8 +40,7 @@ func handleDeleteFile(
 		return mcp.NewToolResultError(err.Error()), nil
 	}
 
-	cmd := fmt.Sprintf("rm -f %s", shellQuote(path))
-	_, err = shellExec(cmd)
+	err = removeFile(path)
 	if err != nil {
 		return mcp.NewToolResultError(fmt.Sprintf("delete file: %v", err)), nil
 	}

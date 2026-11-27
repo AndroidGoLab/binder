@@ -48,8 +48,9 @@ func handleReadFile(
 
 	lines := request.GetInt("lines", defaultReadFileLines)
 
-	cmd := fmt.Sprintf("head -n %d %s", lines, shellQuote(path))
-	out, err := shellExec(cmd)
+	// The content is returned verbatim; the former `head` shell-out
+	// trimmed leading and trailing whitespace from it.
+	out, err := readHeadLines(path, lines)
 	if err != nil {
 		return mcp.NewToolResultError(fmt.Sprintf("read file: %v", err)), nil
 	}

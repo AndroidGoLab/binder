@@ -32,7 +32,7 @@ func handleGetStorageInfo(
 	logger.Tracef(ctx, "handleGetStorageInfo")
 	defer func() { logger.Tracef(ctx, "/handleGetStorageInfo") }()
 
-	out, err := shellExec("df -h")
+	out, err := diskUsageReport()
 	if err != nil {
 		return mcp.NewToolResultError(fmt.Sprintf("df: %v", err)), nil
 	}

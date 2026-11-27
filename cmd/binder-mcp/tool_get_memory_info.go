@@ -5,6 +5,7 @@ package main
 import (
 	"context"
 	"fmt"
+	"strings"
 
 	"github.com/facebookincubator/go-belt/tool/logger"
 	"github.com/mark3labs/mcp-go/mcp"
@@ -32,10 +33,10 @@ func handleGetMemoryInfo(
 	logger.Tracef(ctx, "handleGetMemoryInfo")
 	defer func() { logger.Tracef(ctx, "/handleGetMemoryInfo") }()
 
-	out, err := shellExec("cat /proc/meminfo | head -20")
+	out, err := readHeadLines("/proc/meminfo", 20)
 	if err != nil {
 		return mcp.NewToolResultError(fmt.Sprintf("meminfo: %v", err)), nil
 	}
 
-	return mcp.NewToolResultText(out), nil
+	return mcp.NewToolResultText(strings.TrimSpace(out)), nil
 }

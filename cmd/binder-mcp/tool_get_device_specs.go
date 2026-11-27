@@ -14,19 +14,19 @@ import (
 
 // DeviceSpecs holds key device identification and version information.
 type DeviceSpecs struct {
-	Model        string `json:"model"`
-	Manufacturer string `json:"manufacturer"`
-	Brand        string `json:"brand"`
-	Device       string `json:"device"`
-	Product      string `json:"product"`
-	SDKVersion   string `json:"sdk_version"`
-	Release      string `json:"android_version"`
-	BuildID      string `json:"build_id"`
-	Fingerprint  string `json:"fingerprint"`
-	Hardware     string `json:"hardware"`
-	ABIs         string `json:"supported_abis"`
+	Model         string `json:"model"`
+	Manufacturer  string `json:"manufacturer"`
+	Brand         string `json:"brand"`
+	Device        string `json:"device"`
+	Product       string `json:"product"`
+	SDKVersion    string `json:"sdk_version"`
+	Release       string `json:"android_version"`
+	BuildID       string `json:"build_id"`
+	Fingerprint   string `json:"fingerprint"`
+	Hardware      string `json:"hardware"`
+	ABIs          string `json:"supported_abis"`
 	SecurityPatch string `json:"security_patch"`
-	Serial       string `json:"serial"`
+	Serial        string `json:"serial"`
 }
 
 func registerGetDeviceSpecs(s *server.MCPServer) {
@@ -50,20 +50,39 @@ func handleGetDeviceSpecs(
 	logger.Tracef(ctx, "handleGetDeviceSpecs")
 	defer func() { logger.Tracef(ctx, "/handleGetDeviceSpecs") }()
 
+	values, err := getprops(
+		"ro.build.model",
+		"ro.product.manufacturer",
+		"ro.product.brand",
+		"ro.product.device",
+		"ro.product.name",
+		"ro.build.version.sdk",
+		"ro.build.version.release",
+		"ro.build.display.id",
+		"ro.build.fingerprint",
+		"ro.hardware",
+		"ro.product.cpu.abilist",
+		"ro.build.version.security_patch",
+		"ro.serialno",
+	)
+	if err != nil {
+		return mcp.NewToolResultError(fmt.Sprintf("device specs: %v", err)), nil
+	}
+
 	specs := DeviceSpecs{
-		Model:         getprop("ro.build.model"),
-		Manufacturer:  getprop("ro.product.manufacturer"),
-		Brand:         getprop("ro.product.brand"),
-		Device:        getprop("ro.product.device"),
-		Product:       getprop("ro.product.name"),
-		SDKVersion:    getprop("ro.build.version.sdk"),
-		Release:       getprop("ro.build.version.release"),
-		BuildID:       getprop("ro.build.display.id"),
-		Fingerprint:   getprop("ro.build.fingerprint"),
-		Hardware:      getprop("ro.hardware"),
-		ABIs:          getprop("ro.product.cpu.abilist"),
-		SecurityPatch: getprop("ro.build.version.security_patch"),
-		Serial:        getprop("ro.serialno"),
+		Model:         values[0],
+		Manufacturer:  values[1],
+		Brand:         values[2],
+		Device:        values[3],
+		Product:       values[4],
+		SDKVersion:    values[5],
+		Release:       values[6],
+		BuildID:       values[7],
+		Fingerprint:   values[8],
+		Hardware:      values[9],
+		ABIs:          values[10],
+		SecurityPatch: values[11],
+		Serial:        values[12],
 	}
 
 	data, err := json.Marshal(specs)
@@ -72,13 +91,4 @@ func handleGetDeviceSpecs(
 	}
 
 	return mcp.NewToolResultText(string(data)), nil
-}
-
-// getprop reads a single Android system property.
-func getprop(key string) string {
-	out, err := shellExec("getprop " + shellQuote(key))
-	if err != nil {
-		return ""
-	}
-	return out
 }

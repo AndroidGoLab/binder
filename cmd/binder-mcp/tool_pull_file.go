@@ -4,7 +4,9 @@ package main
 
 import (
 	"context"
+	"encoding/base64"
 	"fmt"
+	"os"
 
 	"github.com/facebookincubator/go-belt/tool/logger"
 	"github.com/mark3labs/mcp-go/mcp"
@@ -41,10 +43,10 @@ func handlePullFile(
 		return mcp.NewToolResultError(err.Error()), nil
 	}
 
-	b64, err := shellExec(fmt.Sprintf("base64 -w 0 %s", shellQuote(path)))
+	data, err := os.ReadFile(path)
 	if err != nil {
 		return mcp.NewToolResultError(fmt.Sprintf("read file: %v", err)), nil
 	}
 
-	return mcp.NewToolResultText(b64), nil
+	return mcp.NewToolResultText(base64.StdEncoding.EncodeToString(data)), nil
 }

@@ -37,9 +37,8 @@ func runDevice(cmd *cobra.Command, _ []string) error {
 		return fmt.Errorf("reading --target-api: %w", err)
 	}
 
-	// Detect API level before opening /dev/binder. Detection may fork
-	// a child process (getprop), and forking after mmap-ing the binder
-	// driver corrupts its state.
+	// Detect the API level from files (versionaware reads
+	// /etc/build_flags.json); no child process is forked.
 	if targetAPI <= 0 {
 		targetAPI = versionaware.DetectAPILevel()
 	}

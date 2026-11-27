@@ -54,16 +54,7 @@ func handleWriteFile(
 
 	appendMode := request.GetBool("append", false)
 
-	var operator string
-	switch {
-	case appendMode:
-		operator = ">>"
-	default:
-		operator = ">"
-	}
-
-	cmd := fmt.Sprintf("printf '%%s' %s %s %s", shellQuote(content), operator, shellQuote(path))
-	_, err = shellExec(cmd)
+	err = writeFile(path, content, appendMode)
 	if err != nil {
 		return mcp.NewToolResultError(fmt.Sprintf("write file: %v", err)), nil
 	}

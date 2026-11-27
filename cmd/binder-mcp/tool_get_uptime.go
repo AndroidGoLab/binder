@@ -6,6 +6,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"os"
 	"strconv"
 	"strings"
 
@@ -42,12 +43,12 @@ func handleGetUptime(
 	logger.Tracef(ctx, "handleGetUptime")
 	defer func() { logger.Tracef(ctx, "/handleGetUptime") }()
 
-	out, err := shellExec("cat /proc/uptime")
+	raw, err := os.ReadFile("/proc/uptime")
 	if err != nil {
 		return mcp.NewToolResultError(fmt.Sprintf("uptime: %v", err)), nil
 	}
 
-	result := parseUptime(out)
+	result := parseUptime(string(raw))
 
 	data, err := json.Marshal(result)
 	if err != nil {
