@@ -14,6 +14,7 @@ import (
 	aidlerrors "github.com/AndroidGoLab/binder/errors"
 	"github.com/AndroidGoLab/binder/logger"
 	"github.com/AndroidGoLab/binder/parcel"
+	"github.com/xaionaro-go/observability"
 	"golang.org/x/sys/unix"
 )
 
@@ -39,9 +40,10 @@ func (d *Driver) RegisterReceiver(
 	// intended behavior (the fd is already closed).
 	d.readLoopOnce.Do(func() {
 		d.readLoopStarted.Store(true)
-		// Use a plain goroutine because observability.Go is not available
-		// in this module. TODO: switch to observability.Go when available.
-		go d.runReadLoop(ctx)
+		// The loop serves every receiver for the driver's lifetime and
+		// stops only on Close (readLoopStop); the first registrant's ctx
+		// must not end it, or later receivers never get their calls.
+		observability.Go(context.WithoutCancel(ctx), d.runReadLoop)
 	})
 
 	logger.Tracef(ctx, "/RegisterReceiver: cookie=0x%x", cookie)
@@ -114,9 +116,6 @@ func (d *Driver) runReadLoop(
 	readBuf := make([]byte, readBufferSize)
 	for {
 		select {
-		case <-ctx.Done():
-			d.sendExitLooper(ctx)
-			return
 		case <-d.readLoopStop:
 			// Close() requested clean shutdown — send BC_EXIT_LOOPER
 			// while the fd is still open, then exit.

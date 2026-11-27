@@ -63,6 +63,8 @@ func newServiceShellCommandCmd() *cobra.Command {
 		},
 	}
 	addProxyFlag(cmd.Flags())
+	// Flags after the service name belong to its shell command.
+	cmd.Flags().SetInterspersed(false)
 	return cmd
 }
 
@@ -85,7 +87,7 @@ func newRemoteCmd() *cobra.Command {
 //
 // Example: bindercli remote --proxy 10.0.0.2:7100 shell cmd thermalservice reset.
 func newRemoteShellCmd() *cobra.Command {
-	return &cobra.Command{
+	cmd := &cobra.Command{
 		Use:   "shell [command [args...]]",
 		Short: "Run a command as binder-proxyd's user; without one, a shell (interactive on a terminal)",
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -119,6 +121,9 @@ func newRemoteShellCmd() *cobra.Command {
 			return nil
 		},
 	}
+	// Flags after the command belong to it: `shell ls -l`.
+	cmd.Flags().SetInterspersed(false)
+	return cmd
 }
 
 // runRemote runs req through the daemon at addr with this process's stdio
