@@ -47,6 +47,17 @@ func TestOutParamsRoundTrip(t *testing.T) {
 		MethodName: "readNullable", ReturnType: &parser.TypeSpecifier{Name: "void"},
 		Params: []*parser.ParamDecl{{ParamName: "ids", Direction: parser.DirectionIn,
 			Type: &parser.TypeSpecifier{Name: "int", IsArray: true, Annots: []*parser.Annotation{{Name: "nullable"}}}}},
+	}, {
+		// Two outs a device may reorder.
+		MethodName: "outs", ReturnType: &parser.TypeSpecifier{Name: "void"},
+		Params: []*parser.ParamDecl{
+			{ParamName: "a", Type: intArray, Direction: parser.DirectionOut},
+			{ParamName: "b", Type: &parser.TypeSpecifier{Name: "long", IsArray: true}, Direction: parser.DirectionOut},
+		},
+	}, {
+		// One in a device may extend with parameters we don't compile.
+		MethodName: "scalar", ReturnType: &parser.TypeSpecifier{Name: "void"},
+		Params:     []*parser.ParamDecl{{ParamName: "x", Type: &parser.TypeSpecifier{Name: "int"}, Direction: parser.DirectionIn}},
 	}}}
 	src, err := GenerateInterface(decl, "example", "example.IList")
 	require.NoError(t, err)
@@ -69,6 +80,7 @@ const outParamRuntimeWitness = `package example
 import (
 	"context"
 	"encoding/binary"
+	"errors"
 	"slices"
 	"testing"
 
@@ -256,6 +268,70 @@ func TestProxyIntArrayWireOrder(t *testing.T) {
 	}
 }
 
+// A device that reorders two outs sends their lengths and reply values in
+// its order; each value still lands in its own Go destination.
+func TestProxyReorderedOuts(t *testing.T) {
+	tr := &listTransport{sig: []string{"[J", "[I"}, reply: parcel.New()}
+	binder.WriteStatus(tr.reply, nil)
+	tr.reply.WriteInt32(1)
+	tr.reply.WriteInt64(77)
+	tr.reply.WriteInt32(2)
+	tr.reply.WriteInt32(5)
+	tr.reply.WriteInt32(6)
+	proxy := NewListProxy(binder.NewProxyBinder(tr, binder.CallerIdentity{}, 1))
+	a := make([]int32, 2)
+	b := make([]int64, 1)
+	if err := proxy.Outs(t.Context(), &a, &b); err != nil {
+		t.Fatal(err)
+	}
+	if got, want := requestTail(tr.request, 2), []int32{1, 2}; !slices.Equal(got, want) {
+		t.Fatalf("requested lengths = %v, want %v (device order b, a)", got, want)
+	}
+	if !slices.Equal(a, []int32{5, 6}) || !slices.Equal(b, []int64{77}) {
+		t.Fatalf("a=%v b=%v", a, b)
+	}
+}
+
+// A device-only primitive slot gets an explicit default; a device-only
+// slot of any other type fails before anything is sent.
+func TestProxyDeviceOnlySlots(t *testing.T) {
+	ctx := t.Context()
+	matching := &listTransport{reply: parcel.New()}
+	binder.WriteStatus(matching.reply, nil)
+	if err := NewListProxy(binder.NewProxyBinder(matching, binder.CallerIdentity{}, 1)).Scalar(ctx, 3); err != nil {
+		t.Fatal(err)
+	}
+	same := &listTransport{sig: []string{"I"}, reply: parcel.New()}
+	binder.WriteStatus(same.reply, nil)
+	if err := NewListProxy(binder.NewProxyBinder(same, binder.CallerIdentity{}, 1)).Scalar(ctx, 3); err != nil {
+		t.Fatal(err)
+	}
+	if !slices.Equal(same.request, matching.request) {
+		t.Fatalf("matching signature request %x, want %x", same.request, matching.request)
+	}
+
+	extra := &listTransport{sig: []string{"I", "I"}, reply: parcel.New()}
+	binder.WriteStatus(extra.reply, nil)
+	if err := NewListProxy(binder.NewProxyBinder(extra, binder.CallerIdentity{}, 1)).Scalar(ctx, 3); err != nil {
+		t.Fatal(err)
+	}
+	if got, want := len(extra.request), len(matching.request)+4; got != want {
+		t.Fatalf("request length %d, want %d", got, want)
+	}
+	if got := requestTail(extra.request, 2); !slices.Equal(got, []int32{3, 0}) {
+		t.Fatalf("request tail = %v, want [3 0]", got)
+	}
+
+	parcelable := &listTransport{sig: []string{"I", "Landroid/foo/Bar;"}}
+	err := NewListProxy(binder.NewProxyBinder(parcelable, binder.CallerIdentity{}, 1)).Scalar(ctx, 3)
+	if !errors.Is(err, binder.ErrSignatureMismatch) {
+		t.Fatalf("err = %v, want ErrSignatureMismatch", err)
+	}
+	if parcelable.request != nil {
+		t.Fatal("request sent despite the signature mismatch")
+	}
+}
+
 // listImpl fills the out array the stub allocated.
 type listImpl struct{ gotLen int }
 
@@ -268,6 +344,10 @@ func (*listImpl) ListFor(context.Context, int32, *[]int64, *[]int32) (int32, err
 func (*listImpl) IntArray(context.Context, []int32, *[]int32, *[]int32) error { return nil }
 
 func (*listImpl) AsBinder() binder.IBinder { return nil }
+
+func (*listImpl) Outs(context.Context, *[]int32, *[]int64) error { return nil }
+
+func (*listImpl) Scalar(context.Context, int32) error { return nil }
 
 func (l *listImpl) List(_ context.Context, counts *[]int32, items *[]int32) (int32, error) {
 	l.gotLen = len(*items)

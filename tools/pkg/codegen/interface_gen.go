@@ -2,6 +2,7 @@ package codegen
 
 import (
 	"fmt"
+	"slices"
 	"strings"
 
 	"github.com/AndroidGoLab/binder/binder"
@@ -1372,14 +1373,12 @@ func writeProxyMethod(
 		}
 	}
 
-	// sent maps an out/inout param index to the generated flag recording
-	// whether the device signature kept it; the reply carries only kept ones.
-	// TODO: the reply is read in compiled order, not device order (v8 L3),
-	// and device-only params are written as nothing; both matter only if a
-	// device reorders or adds out params.
-	var sent map[int]string
+	// adapted reports that the method resolves the device signature; then
+	// _paramMap is the device's slot order (nil when the signatures match)
+	// and the reply carries out/inout values in that order.
+	adapted := false
 	if allResolvable {
-		sent = writeSignatureAwareParams(f, m, wireParams, identityParams, nameMap, hasReturn, opts, typeRef, descriptorConst, interfaceName)
+		adapted = writeSignatureAwareParams(f, m, wireParams, identityParams, nameMap, hasReturn, opts, typeRef, descriptorConst, interfaceName)
 	} else {
 		// Fallback: write all params unconditionally (no signature adaptation).
 		writeAllParamsNormally(f, m, wireParams, identityParams, nameMap, hasReturn, opts, typeRef)
@@ -1454,18 +1453,26 @@ func writeProxyMethod(
 
 		// Out/inout params are pointer destinations, so decoded values reach callers.
 		outArrayCounter := 0
-		for i, param := range m.Params {
-			if param.Direction != parser.DirectionOut && param.Direction != parser.DirectionInOut {
-				continue
+		switch {
+		case adapted && hasOutParams(m):
+			f.P("\tif _paramMap == nil {")
+			readOutParamsInOrder(f, m, nameMap, hasReturn, opts, typeRef, &outArrayCounter)
+			f.P("\t} else {")
+			// A device omits the params it dropped and orders the rest its way.
+			f.P("\t\tfor _, _pi := range _paramMap {")
+			f.P("\t\t\tswitch _pi {")
+			for i, param := range m.Params {
+				if !isOutOrInOut(param) {
+					continue
+				}
+				f.P("\t\t\tcase %d:", i)
+				readOutParam(f, param, nameMap, hasReturn, opts, typeRef, &outArrayCounter)
 			}
-			flag, gated := sent[i]
-			if gated {
-				f.P("\tif %s {", flag)
-			}
-			readOutParam(f, param, nameMap, hasReturn, opts, typeRef, &outArrayCounter)
-			if gated {
-				f.P("\t}")
-			}
+			f.P("\t\t\t}")
+			f.P("\t\t}")
+			f.P("\t}")
+		default:
+			readOutParamsInOrder(f, m, nameMap, hasReturn, opts, typeRef, &outArrayCounter)
 		}
 
 		f.P("")
@@ -1478,6 +1485,33 @@ func writeProxyMethod(
 
 	f.P("}")
 	f.P("")
+}
+
+// hasOutParams reports whether m has an out or inout parameter.
+//
+// Example: decide whether a proxy reads anything after the return value.
+func hasOutParams(m *parser.MethodDecl) bool {
+	return slices.ContainsFunc(m.Params, isOutOrInOut)
+}
+
+// readOutParamsInOrder emits reads of every out/inout param in the
+// compiled order.
+//
+// Example: the reply of a call whose device signature matches the build.
+func readOutParamsInOrder(
+	f *GoFile,
+	m *parser.MethodDecl,
+	nameMap map[*parser.ParamDecl]string,
+	hasReturn bool,
+	opts GenOptions,
+	typeRef *TypeRefResolver,
+	outArrayCounter *int,
+) {
+	for _, param := range m.Params {
+		if isOutOrInOut(param) {
+			readOutParam(f, param, nameMap, hasReturn, opts, typeRef, outArrayCounter)
+		}
+	}
 }
 
 // writeProxyParcelCleanup emits delayed recycling for a parcel owned by the generated method.
@@ -1531,13 +1565,14 @@ func writeAllParamsNormally(
 // writeSignatureAwareParams emits code that resolves the device's method
 // signature and adapts parameter marshaling accordingly. If the device
 // signature matches the compiled one (or is unknown), params are written
-// normally. Otherwise, params are reordered/filtered to match the
-// device's expected parameter types.
+// normally and _paramMap stays nil. Otherwise _paramMap holds, per device
+// slot, the compiled param index (-1 for a device-only slot), and params
+// are written in that order: a device-only slot gets its type's explicit
+// default, or the call fails with binder.ErrSignatureMismatch before
+// anything is sent.
 // Compiled descriptors list every param, out ones included, as device
-// (Java) signatures do. It returns, per out/inout param index, the generated
-// bool variable that is true when the device signature kept the param; the
-// device omits a dropped one from the reply too, so the caller gates
-// reading it on that flag.
+// (Java) signatures do. It reports whether _paramMap was emitted, which
+// the reply reader then follows.
 func writeSignatureAwareParams(
 	f *GoFile,
 	m *parser.MethodDecl,
@@ -1549,7 +1584,7 @@ func writeSignatureAwareParams(
 	typeRef *TypeRefResolver,
 	descriptorConst string,
 	interfaceName string,
-) map[int]string {
+) bool {
 	methodConst := "Method" + interfaceName + AIDLToGoName(m.MethodName)
 
 	// Build the compiled descriptors slice literal.
@@ -1570,18 +1605,10 @@ func writeSignatureAwareParams(
 		f.P("\t\treturn %sfmt.Errorf(%q)", codecErrorPrefix(hasReturn), m.MethodName+": incompatible native scanner signature")
 		f.P("\t}")
 		writeParamToParcel(f, m.Params[wireParams[0].index], nameMap, hasReturn, opts, typeRef)
-		return nil
+		return false
 	}
 
-	sent := map[int]string{}
-	for wi, wp := range wireParams {
-		if wp.out || m.Params[wp.index].Direction == parser.DirectionInOut {
-			name := fmt.Sprintf("_sent%d", wi)
-			sent[wp.index] = name
-			f.P("\t%s := true", name)
-		}
-	}
-
+	f.P("\tvar _paramMap []int")
 	f.P("\tif _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {")
 
 	// Normal path: write all params in compiled order.
@@ -1594,25 +1621,22 @@ func writeSignatureAwareParams(
 	// Adapted path: write params matching device signature order.
 	// Uses MatchParamsToSignature to map device param slots to compiled
 	// param indices, then a switch dispatches to the right serializer.
-	f.P("\t\t_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)")
-	for _, wp := range wireParams {
-		if name, ok := sent[wp.index]; ok {
-			f.P("\t\t%s = false", name)
-		}
-	}
-	f.P("\t\tfor _, _pi := range _paramMap {")
+	f.AddImport("fmt", "")
+	f.P("\t\t_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)")
+	f.P("\t\tfor _di, _pi := range _paramMap {")
 	f.P("\t\t\tswitch _pi {")
+	f.P("\t\t\tcase -1:")
+	f.P("\t\t\t\tif _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {")
+	f.P("\t\t\t\t\treturn %sfmt.Errorf(\"%%s: device parameter %%d: %%w\", %s+\".\"+%s, _di, _err)", codecErrorPrefix(hasReturn), descriptorConst, methodConst)
+	f.P("\t\t\t\t}")
 	for wi, wp := range wireParams {
 		f.P("\t\t\tcase %d:", wi)
-		if name, ok := sent[wp.index]; ok {
-			f.P("\t\t\t\t%s = true", name)
-		}
 		writeWireParam(f, m, wp, nameMap, hasReturn, opts, typeRef, "\t\t\t\t")
 	}
 	f.P("\t\t\t}")
 	f.P("\t\t}")
 	f.P("\t}")
-	return sent
+	return true
 }
 
 // writeParamToParcelIndented writes param serialization code at the
