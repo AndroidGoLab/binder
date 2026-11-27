@@ -564,6 +564,7 @@ More examples: [`examples/`](examples/)
 | [`app_hibernation`](examples/app_hibernation/) | Query app hibernation status via the AppHibernationService. |
 | [`attention_monitor`](examples/attention_monitor/) | Monitor user presence via PowerManager and display state. |
 | [`attestation_verify`](examples/attestation_verify/) | Query attestation verification and related security services. |
+| [`audio_device_ports`](examples/audio_device_ports/) | List audio device ports with the names the audio policy service renders |
 | [`audio_focus`](examples/audio_focus/) | Query current audio focus state via AudioService. |
 | [`audio_ports`](examples/audio_ports/) | List audio device ports via IAudioPolicyService.listAudioPorts. |
 | [`audio_recording_monitor`](examples/audio_recording_monitor/) | Detect which apps are currently recording audio. |
@@ -2124,7 +2125,7 @@ git submodule update --init --depth 1
 make generate
 ```
 
-This discovers all AIDL files across `frameworks-base`, `frameworks-native`, `hardware-interfaces`, and `system-hardware-interfaces`, infers search roots from package declarations, and generates Go proxies for all AOSP services. The current AOSP snapshot produces **5,423 Go files** across **417 packages**.
+This discovers all AIDL files across `frameworks-base`, `frameworks-native`, `hardware-interfaces`, and `system-hardware-interfaces`, infers search roots from package declarations, and generates Go proxies for all AOSP services. The current AOSP snapshot produces **5,424 Go files** across **417 packages**.
 
 Generated specs preserve the spelling of each AIDL type reference and record its
 resolved identity separately. The binding also retains a known package/type
@@ -2447,7 +2448,7 @@ See the example app at [`examples/gomobile/`](examples/gomobile/).
 │   └── driver.go             Open, mmap, ioctl BINDER_WRITE_READ
 ├── servicemanager/           ServiceManager client
 ├── errors/                   AIDL exception types (ExceptionCode, StatusError)
-├── android/                  Pre-generated AOSP service proxies (5,423 files)
+├── android/                  Pre-generated AOSP service proxies (5,424 files)
 │   ├── app/                  ActivityManager, AlarmManager, ...
 │   ├── os/                   ServiceManager, PowerManager, ...
 │   ├── hardware/             HAL interfaces
@@ -2456,6 +2457,6 @@ See the example app at [`examples/gomobile/`](examples/gomobile/).
 ├── interop/                  Interoperability helpers
 │   ├── gadb/                 Pure-Go ADB integration
 │   └── gomobile/             Android AAR via gomobile
-├── examples/                 111 runnable examples
+├── examples/                 112 runnable examples
 └── .github/workflows/        CI configuration
 ```
