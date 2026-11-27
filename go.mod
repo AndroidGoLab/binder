@@ -3,6 +3,7 @@ module github.com/AndroidGoLab/binder
 go 1.25.0
 
 require (
+	github.com/antlr4-go/antlr/v4 v4.13.1
 	github.com/electricbubble/gadb v0.1.0
 	github.com/facebookincubator/go-belt v0.0.0-20250308011339-62fb7027b11f
 	github.com/gen2brain/jpegn v0.5.0
@@ -14,11 +15,11 @@ require (
 	github.com/xaionaro-go/observability v0.0.0-20250525144555-018b6a3a9c5a
 	golang.org/x/sys v0.42.0
 	golang.org/x/term v0.41.0
+	gopkg.in/yaml.v3 v3.0.1
 )
 
 require (
 	github.com/DataDog/gostackparse v0.7.0 // indirect
-	github.com/antlr4-go/antlr/v4 v4.13.1 // indirect
 	github.com/bahlo/generic-list-go v0.2.0 // indirect
 	github.com/buger/jsonparser v1.1.1 // indirect
 	github.com/cyphar/filepath-securejoin v0.5.1 // indirect
@@ -46,6 +47,5 @@ require (
 	github.com/xaionaro-go/xsync v0.0.0-20250111141039-3e7f31b1a2c6 // indirect
 	github.com/yosida95/uritemplate/v3 v3.0.2 // indirect
 	golang.org/x/exp v0.0.0-20240823005443-9b4947da3948 // indirect
-	gopkg.in/yaml.v3 v3.0.1 // indirect
 	lukechampine.com/blake3 v1.3.0 // indirect
 )
