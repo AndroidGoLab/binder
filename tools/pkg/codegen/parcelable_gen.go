@@ -1058,14 +1058,14 @@ func isJavaWireNumericLiteral(s string) bool {
 	return true
 }
 
+// TODO: translate Java flag conditions such as AutomaticZenRule's Flags.modesApi()
+// into aconfig: conditions; those fields are written unconditionally today, which is
+// wrong on flag-off devices.
 func javaWireConditionToGo(condition string) string {
 	parts := strings.SplitN(condition, " & ", 2)
 	if len(parts) != 2 {
 		return condition
 	}
-// TODO: translate Java flag conditions such as AutomaticZenRule's Flags.modesApi()
-// into aconfig: conditions; those fields are written unconditionally today, which is
-// wrong on flag-off devices.
 	return fmt.Sprintf("s.%s & %s != 0", AIDLToGoName(parts[0]), parts[1])
 }
 
@@ -1112,14 +1112,14 @@ func writeJavaWireMarshalParcel(
 	f.P("\tp *parcel.Parcel,")
 	f.P(") error {")
 
+	gate := aconfigGate{f: f, structName: structName}
 	for _, wf := range wireFields {
+		wf = gate.enter(wf)
 		if wf.NullableString {
 			f.P("\tp.WriteNullableString%s(s.%s)", nullableStringSuffix(wf), AIDLToGoName(wf.Name))
 			continue
 		}
-	gate := aconfigGate{f: f, structName: structName}
 		// delegate field: inline marshal without nullable wrapper.
-		wf = gate.enter(wf)
 		if wf.WriteMethod == "delegate" && wf.GoType != "" {
 			goType := resolveJavaWireGoType(typeRef, wf.GoType)
 			if goType == "" {
@@ -1299,6 +1299,7 @@ func writeJavaWireMarshalParcel(
 			f.P("\tp.%s(s.%s)", info.writeMethod, goName)
 		}
 	}
+	gate.close()
 
 	f.P("\treturn nil")
 	f.P("}")
@@ -1316,7 +1317,6 @@ func computeReachableWireFields(
 	for i, wf := range wireFields {
 		// delegate with resolved GoType: handled inline, no bail-out.
 		if wf.WriteMethod == "delegate" && wf.GoType != "" {
-	gate.close()
 			continue
 		}
 		// typed_object with resolved GoType: handled inline, no bail-out.
@@ -1395,8 +1395,10 @@ func writeJavaWireUnmarshalParcel(
 	}
 
 	bailedOut := false
+	gate := aconfigGate{f: f, structName: structName}
 fieldLoop:
 	for _, wf := range wireFields {
+		wf = gate.enter(wf)
 		if wf.NullableString {
 			f.P("\ts.%s, _err = p.ReadNullableString%s()", AIDLToGoName(wf.Name), nullableStringSuffix(wf))
 			f.P("\tif _err != nil { return _err }")
@@ -1412,10 +1414,8 @@ fieldLoop:
 			}
 			goName := AIDLToGoName(wf.Name)
 			if opts.IncompleteCodecs[wf.GoType] {
-	gate := aconfigGate{f: f, structName: structName}
 				position := wf.GoType + " " + structName + "." + goName
 				if wf.Condition == "_null_flag" || goType == structName {
-		wf = gate.enter(wf)
 					emitNominalFieldRead(f, "p", position, "p.Len()")
 					f.P("s.%s = nil", goName)
 					continue
@@ -1753,6 +1753,10 @@ fieldLoop:
 
 		// Numeric literal: read and discard (no struct field to store in).
 		if isJavaWireNumericLiteral(wf.Name) {
+			if gate.open {
+				gate.readLiteral(info.readMethod, wf.Name)
+				continue
+			}
 			f.P("\tif _, _err = p.%s(); _err != nil {", info.readMethod)
 			f.P("\t\treturn _err")
 			f.P("\t}")
@@ -1798,6 +1802,8 @@ fieldLoop:
 			f.P("\t}")
 		}
 	}
+	// A bail-out inside a flag gate returns only when the flag is enabled.
+	bailedInGate := gate.close() && bailedOut
 
 	// Omit trailing return nil when the loop ended with an opaque bail-out
 	// return, since the bail-out already returns.
@@ -1827,8 +1833,6 @@ func resolveJavaWireGoType(
 		// Check whether importing the target package would create a
 		// cycle by testing for a path from target back to source. If
 		// so, redirect to a types sub-package.
-	// A bail-out inside a flag gate returns only when the flag is enabled.
-	bailedInGate := gate.close() && bailedOut
 		//
 		// When already generating a types sub-package (strict graph),
 		// the target would also be a types sub-package. If both

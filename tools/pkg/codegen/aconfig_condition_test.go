@@ -23,6 +23,7 @@ func TestJavaWireAconfigCondition(t *testing.T) {
 	}, JavaWireFormat: []parser.JavaWireField{
 		{Name: "Action", WriteMethod: "int32"},
 		{Name: "Tail", WriteMethod: "int32", Condition: "aconfig:android.security.prevent_intent_redirect"},
+		{Name: "0", WriteMethod: "int32", Condition: "aconfig:android.security.prevent_intent_redirect"},
 	}}
 	src, err := GenerateParcelable(decl, "example", "example.Holder", WithCurrentPkg("example"))
 	require.NoError(t, err)
@@ -89,6 +90,7 @@ func TestHolderAconfigWire(t *testing.T) {
 		want.WriteInt32(7)
 		if tc.tail {
 			want.WriteInt32(0)
+			want.WriteInt32(0)
 		}
 		if !bytes.Equal(p.Data(), want.Data()) {
 			t.Fatalf("%s: wire %x, want %x", tc.name, p.Data(), want.Data())
@@ -97,6 +99,7 @@ func TestHolderAconfigWire(t *testing.T) {
 		in := parcel.New()
 		in.WriteInt32(7)
 		in.WriteInt32(9)
+		in.WriteInt32(0)
 		in.SetPosition(0)
 		in.SetAconfigFlags(tc.flags)
 		var got Holder
@@ -105,11 +108,18 @@ func TestHolderAconfigWire(t *testing.T) {
 		}
 		wantTail, wantPos := int32(0), 4
 		if tc.tail {
-			wantTail, wantPos = 9, 8
+			wantTail, wantPos = 9, 12
 		}
 		if got.Tail != wantTail || in.Position() != wantPos {
 			t.Fatalf("%s: tail %d at %d, want %d at %d", tc.name, got.Tail, in.Position(), wantTail, wantPos)
 		}
+	}
+
+	nonZero := parcel.FromBytes([]byte{7, 0, 0, 0, 9, 0, 0, 0, 1, 0, 0, 0})
+	nonZero.SetAconfigFlags(flags{flag: {true, true}})
+	var got Holder
+	if err := got.UnmarshalParcel(nonZero); err == nil || !strings.Contains(err.Error(), "unsupported") {
+		t.Fatalf("non-zero gated literal: unmarshal error %v, want unsupported", err)
 	}
 
 	for _, unknown := range []parcel.AconfigFlags{nil, flags{flag: {true, false}}} {
