@@ -245,12 +245,12 @@ func TestRevisionProbesDisposeFailedRepliesBeforeUsingNextCandidate(t *testing.T
 	Revisions = APIRevisions{probeAPI: {"34.bad", "34.valid"}}
 	Tables = MultiVersionTable{
 		"34.bad": {
-			{Descriptor: serviceManagerDescriptor, Methods: []MethodEntry{{Method: "checkService", Code: firstLookup}}},
 			{Descriptor: activityManagerDescriptor, Methods: []MethodEntry{{Method: "isUserAMonkey", Code: firstProbe}}},
+			{Descriptor: serviceManagerDescriptor, Methods: []MethodEntry{{Method: "checkService", Code: firstLookup}}},
 		},
 		"34.valid": {
-			{Descriptor: serviceManagerDescriptor, Methods: []MethodEntry{{Method: "checkService", Code: secondLookup}}},
 			{Descriptor: activityManagerDescriptor, Methods: []MethodEntry{{Method: "isUserAMonkey", Code: secondProbe}}},
+			{Descriptor: serviceManagerDescriptor, Methods: []MethodEntry{{Method: "checkService", Code: secondLookup}}},
 		},
 	}
 	t.Cleanup(
