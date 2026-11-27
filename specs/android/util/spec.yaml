@@ -5,6 +5,7 @@ go_package: android/util
 interfaces:
     - name: IRemoteMemoryIntArray
       descriptor: android.util.IRemoteMemoryIntArray
+      server_backend: java
       methods:
         - name: peekInstance
           transaction_code_offset: 0

@@ -5,6 +5,7 @@ go_package: android/hardware/tests/extension/vibrator
 interfaces:
     - name: ICustomVibrator
       descriptor: android.hardware.tests.extension.vibrator.ICustomVibrator
+      server_backend: native
       methods:
         - name: getVendorCapabilities
           transaction_code_offset: 0

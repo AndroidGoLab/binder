@@ -6,6 +6,7 @@ interfaces:
     - name: ITvInteractiveAppClient
       descriptor: android.media.tv.interactive.ITvInteractiveAppClient
       oneway: true
+      server_backend: java
       methods:
         - name: onSessionCreated
           transaction_code_offset: 0
@@ -717,6 +718,7 @@ interfaces:
                 canonical: void
     - name: ITvInteractiveAppManager
       descriptor: android.media.tv.interactive.ITvInteractiveAppManager
+      server_backend: java
       methods:
         - name: getTvInteractiveAppServiceList
           transaction_code_offset: 0
@@ -2223,6 +2225,7 @@ interfaces:
     - name: ITvInteractiveAppManagerCallback
       descriptor: android.media.tv.interactive.ITvInteractiveAppManagerCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onInteractiveAppServiceAdded
           transaction_code_offset: 0
@@ -2309,6 +2312,7 @@ interfaces:
     - name: ITvInteractiveAppService
       descriptor: android.media.tv.interactive.ITvInteractiveAppService
       oneway: true
+      server_backend: java
       methods:
         - name: registerCallback
           transaction_code_offset: 0
@@ -2422,6 +2426,7 @@ interfaces:
     - name: ITvInteractiveAppServiceCallback
       descriptor: android.media.tv.interactive.ITvInteractiveAppServiceCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onStateChanged
           transaction_code_offset: 0
@@ -2448,6 +2453,7 @@ interfaces:
     - name: ITvInteractiveAppSession
       descriptor: android.media.tv.interactive.ITvInteractiveAppSession
       oneway: true
+      server_backend: java
       methods:
         - name: startInteractiveApp
           transaction_code_offset: 0
@@ -3210,6 +3216,7 @@ interfaces:
     - name: ITvInteractiveAppSessionCallback
       descriptor: android.media.tv.interactive.ITvInteractiveAppSessionCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onSessionCreated
           transaction_code_offset: 0

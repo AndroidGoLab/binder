@@ -5,6 +5,7 @@ go_package: android/hardware/gnss/visibility_control
 interfaces:
     - name: IGnssVisibilityControl
       descriptor: android.hardware.gnss.visibility_control.IGnssVisibilityControl
+      server_backend: native
       methods:
         - name: enableNfwLocationAccess
           transaction_code_offset: 0
@@ -41,6 +42,7 @@ interfaces:
         - VintfStability
     - name: IGnssVisibilityControlCallback
       descriptor: android.hardware.gnss.visibility_control.IGnssVisibilityControlCallback
+      server_backend: native
       methods:
         - name: nfwNotifyCb
           transaction_code_offset: 0

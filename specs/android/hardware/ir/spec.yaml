@@ -5,6 +5,7 @@ go_package: android/hardware/ir
 interfaces:
     - name: IConsumerIr
       descriptor: android.hardware.ir.IConsumerIr
+      server_backend: native
       methods:
         - name: getCarrierFreqs
           transaction_code_offset: 0

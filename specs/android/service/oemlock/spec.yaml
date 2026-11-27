@@ -5,6 +5,7 @@ go_package: android/service/oemlock
 interfaces:
     - name: IOemLockService
       descriptor: android.service.oemlock.IOemLockService
+      server_backend: java
       methods:
         - name: getLockName
           transaction_code_offset: 0

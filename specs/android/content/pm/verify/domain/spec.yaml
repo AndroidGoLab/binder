@@ -5,6 +5,7 @@ go_package: android/content/pm/verify/domain
 interfaces:
     - name: IDomainVerificationManager
       descriptor: android.content.pm.verify.domain.IDomainVerificationManager
+      server_backend: java
       methods:
         - name: queryValidVerificationPackageNames
           transaction_code_offset: 0

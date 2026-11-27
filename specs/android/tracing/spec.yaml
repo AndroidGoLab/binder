@@ -5,6 +5,7 @@ go_package: android/tracing
 interfaces:
     - name: ITracingServiceProxy
       descriptor: android.tracing.ITracingServiceProxy
+      server_backend: java
       methods:
         - name: notifyTraceSessionEnded
           transaction_code_offset: 0

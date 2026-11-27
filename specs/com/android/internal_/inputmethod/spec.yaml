@@ -6,6 +6,7 @@ interfaces:
     - name: IAccessibilityInputMethodSession
       descriptor: com.android.internal.inputmethod.IAccessibilityInputMethodSession
       oneway: true
+      server_backend: java
       methods:
         - name: updateSelection
           transaction_code_offset: 0
@@ -87,6 +88,7 @@ interfaces:
     - name: IAccessibilityInputMethodSessionCallback
       descriptor: com.android.internal.inputmethod.IAccessibilityInputMethodSessionCallback
       oneway: true
+      server_backend: java
       methods:
         - name: sessionCreated
           transaction_code_offset: 0
@@ -110,6 +112,7 @@ interfaces:
     - name: IBooleanListener
       descriptor: com.android.internal.inputmethod.IBooleanListener
       oneway: true
+      server_backend: java
       methods:
         - name: onResult
           transaction_code_offset: 0
@@ -126,6 +129,7 @@ interfaces:
     - name: IConnectionlessHandwritingCallback
       descriptor: com.android.internal.inputmethod.IConnectionlessHandwritingCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onResult
           transaction_code_offset: 0
@@ -154,6 +158,7 @@ interfaces:
                 canonical: void
     - name: IImeTracker
       descriptor: com.android.internal.inputmethod.IImeTracker
+      server_backend: java
       methods:
         - name: onStart
           transaction_code_offset: 0
@@ -299,6 +304,7 @@ interfaces:
     - name: IInlineSuggestionsRequestCallback
       descriptor: com.android.internal.inputmethod.IInlineSuggestionsRequestCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onInlineSuggestionsUnsupported
           transaction_code_offset: 0
@@ -383,6 +389,7 @@ interfaces:
     - name: IInlineSuggestionsResponseCallback
       descriptor: com.android.internal.inputmethod.IInlineSuggestionsResponseCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onInlineSuggestionsResponse
           transaction_code_offset: 0
@@ -409,6 +416,7 @@ interfaces:
                 canonical: void
     - name: IInputContentUriToken
       descriptor: com.android.internal.inputmethod.IInputContentUriToken
+      server_backend: java
       methods:
         - name: take
           transaction_code_offset: 0
@@ -425,6 +433,7 @@ interfaces:
     - name: IInputMethod
       descriptor: com.android.internal.inputmethod.IInputMethod
       oneway: true
+      server_backend: java
       methods:
         - name: initializeInternal
           transaction_code_offset: 0
@@ -761,6 +770,7 @@ interfaces:
     - name: IInputMethodClient
       descriptor: com.android.internal.inputmethod.IInputMethodClient
       oneway: true
+      server_backend: java
       methods:
         - name: onBindMethod
           transaction_code_offset: 0
@@ -936,6 +946,7 @@ interfaces:
     - name: IInputMethodPrivilegedOperations
       descriptor: com.android.internal.inputmethod.IInputMethodPrivilegedOperations
       oneway: true
+      server_backend: java
       methods:
         - name: setImeWindowStatusAsync
           transaction_code_offset: 0
@@ -1264,6 +1275,7 @@ interfaces:
     - name: IInputMethodSession
       descriptor: com.android.internal.inputmethod.IInputMethodSession
       oneway: true
+      server_backend: java
       methods:
         - name: updateExtractedText
           transaction_code_offset: 0
@@ -1449,6 +1461,7 @@ interfaces:
     - name: IInputMethodSessionCallback
       descriptor: com.android.internal.inputmethod.IInputMethodSessionCallback
       oneway: true
+      server_backend: java
       methods:
         - name: sessionCreated
           transaction_code_offset: 0
@@ -1467,6 +1480,7 @@ interfaces:
     - name: IRemoteAccessibilityInputConnection
       descriptor: com.android.internal.inputmethod.IRemoteAccessibilityInputConnection
       oneway: true
+      server_backend: java
       methods:
         - name: commitText
           transaction_code_offset: 0
@@ -1703,6 +1717,7 @@ interfaces:
     - name: IRemoteInputConnection
       descriptor: com.android.internal.inputmethod.IRemoteInputConnection
       oneway: true
+      server_backend: java
       methods:
         - name: getTextBeforeCursor
           transaction_code_offset: 0

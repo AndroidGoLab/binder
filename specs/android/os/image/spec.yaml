@@ -5,6 +5,7 @@ go_package: android/os/image
 interfaces:
     - name: IDynamicSystemService
       descriptor: android.os.image.IDynamicSystemService
+      server_backend: java
       methods:
         - name: startInstallation
           transaction_code_offset: 0

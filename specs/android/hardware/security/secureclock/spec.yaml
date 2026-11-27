@@ -5,6 +5,7 @@ go_package: android/hardware/security/secureclock
 interfaces:
     - name: ISecureClock
       descriptor: android.hardware.security.secureclock.ISecureClock
+      server_backend: native
       methods:
         - name: generateTimeStamp
           transaction_code_offset: 0

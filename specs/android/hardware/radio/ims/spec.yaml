@@ -6,6 +6,7 @@ interfaces:
     - name: IRadioIms
       descriptor: android.hardware.radio.ims.IRadioIms
       oneway: true
+      server_backend: native
       methods:
         - name: setSrvccCallInfo
           transaction_code_offset: 0
@@ -203,6 +204,7 @@ interfaces:
     - name: IRadioImsIndication
       descriptor: android.hardware.radio.ims.IRadioImsIndication
       oneway: true
+      server_backend: native
       methods:
         - name: onConnectionSetupFailure
           transaction_code_offset: 0
@@ -296,6 +298,7 @@ interfaces:
     - name: IRadioImsResponse
       descriptor: android.hardware.radio.ims.IRadioImsResponse
       oneway: true
+      server_backend: native
       methods:
         - name: setSrvccCallInfoResponse
           transaction_code_offset: 0

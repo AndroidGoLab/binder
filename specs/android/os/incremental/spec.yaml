@@ -5,6 +5,7 @@ go_package: android/os/incremental
 interfaces:
     - name: IIncrementalService
       descriptor: android.os.incremental.IIncrementalService
+      server_backend: java
       methods:
         - name: openStorage
           transaction_code_offset: 0
@@ -628,6 +629,7 @@ interfaces:
           value: '"lastReadErrorNo"'
     - name: IIncrementalServiceConnector
       descriptor: android.os.incremental.IIncrementalServiceConnector
+      server_backend: java
       methods:
         - name: setStorageParams
           transaction_code_offset: 0
@@ -644,6 +646,7 @@ interfaces:
     - name: IStorageHealthListener
       descriptor: android.os.incremental.IStorageHealthListener
       oneway: true
+      server_backend: java
       methods:
         - name: onHealthStatus
           transaction_code_offset: 0
@@ -680,6 +683,7 @@ interfaces:
     - name: IStorageLoadingProgressListener
       descriptor: android.os.incremental.IStorageLoadingProgressListener
       oneway: true
+      server_backend: java
       methods:
         - name: onStorageLoadingProgressChanged
           transaction_code_offset: 0

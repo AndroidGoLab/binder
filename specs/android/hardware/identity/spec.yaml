@@ -5,6 +5,7 @@ go_package: android/hardware/identity
 interfaces:
     - name: IIdentityCredential
       descriptor: android.hardware.identity.IIdentityCredential
+      server_backend: native
       methods:
         - name: deleteCredential
           transaction_code_offset: 0
@@ -294,6 +295,7 @@ interfaces:
         - VintfStability
     - name: IIdentityCredentialStore
       descriptor: android.hardware.identity.IIdentityCredentialStore
+      server_backend: native
       methods:
         - name: getHardwareInformation
           transaction_code_offset: 0
@@ -419,6 +421,7 @@ interfaces:
         - VintfStability
     - name: IPresentationSession
       descriptor: android.hardware.identity.IPresentationSession
+      server_backend: native
       methods:
         - name: getEphemeralKeyPair
           transaction_code_offset: 0
@@ -481,6 +484,7 @@ interfaces:
         - VintfStability
     - name: IWritableIdentityCredential
       descriptor: android.hardware.identity.IWritableIdentityCredential
+      server_backend: native
       methods:
         - name: getAttestationCertificate
           transaction_code_offset: 0

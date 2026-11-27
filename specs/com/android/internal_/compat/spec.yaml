@@ -5,6 +5,7 @@ go_package: com/android/internal_/compat
 interfaces:
     - name: IOverrideValidator
       descriptor: com.android.internal.compat.IOverrideValidator
+      server_backend: java
       methods:
         - name: getOverrideAllowedState
           transaction_code_offset: 0
@@ -27,6 +28,7 @@ interfaces:
                 type: OverrideAllowedState
     - name: IPlatformCompat
       descriptor: com.android.internal.compat.IPlatformCompat
+      server_backend: java
       methods:
         - name: reportChange
           transaction_code_offset: 0
@@ -447,6 +449,7 @@ interfaces:
             - RequiresNoPermission
     - name: IPlatformCompatNative
       descriptor: com.android.internal.compat.IPlatformCompatNative
+      server_backend: java
       methods:
         - name: reportChangeByPackageName
           transaction_code_offset: 0

@@ -5,6 +5,7 @@ go_package: com/android/wm/shell/draganddrop
 interfaces:
     - name: IDragAndDrop
       descriptor: com.android.wm.shell.draganddrop.IDragAndDrop
+      server_backend: java
       methods:
         - name: isReadyToHandleDrag
           transaction_code_offset: 0

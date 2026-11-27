@@ -6,6 +6,7 @@ interfaces:
     - name: ICameraDeviceCallback
       descriptor: android.frameworks.cameraservice.device.ICameraDeviceCallback
       oneway: true
+      server_backend: native
       methods:
         - name: onCaptureStarted
           transaction_code_offset: 0
@@ -125,6 +126,7 @@ interfaces:
         - VintfStability
     - name: ICameraDeviceUser
       descriptor: android.frameworks.cameraservice.device.ICameraDeviceUser
+      server_backend: native
       methods:
         - name: beginConfigure
           transaction_code_offset: 0

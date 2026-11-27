@@ -5,6 +5,7 @@ go_package: android/companion/virtualnative
 interfaces:
     - name: IVirtualDeviceManagerNative
       descriptor: android.companion.virtualnative.IVirtualDeviceManagerNative
+      server_backend: java
       methods:
         - name: getDeviceIdsForUid
           transaction_code_offset: 0

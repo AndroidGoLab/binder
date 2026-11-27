@@ -6,6 +6,7 @@ interfaces:
     - name: IFaceAuthenticatorsRegisteredCallback
       descriptor: android.hardware.face.IFaceAuthenticatorsRegisteredCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onAllAuthenticatorsRegistered
           transaction_code_offset: 0
@@ -28,6 +29,7 @@ interfaces:
                 canonical: void
     - name: IFaceService
       descriptor: android.hardware.face.IFaceService
+      server_backend: java
       methods:
         - name: createTestSession
           transaction_code_offset: 0
@@ -986,6 +988,7 @@ interfaces:
     - name: IFaceServiceReceiver
       descriptor: android.hardware.face.IFaceServiceReceiver
       oneway: true
+      server_backend: java
       methods:
         - name: onEnrollResult
           transaction_code_offset: 0

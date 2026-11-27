@@ -6,6 +6,7 @@ interfaces:
     - name: IGameService
       descriptor: android.service.games.IGameService
       oneway: true
+      server_backend: java
       methods:
         - name: connected
           transaction_code_offset: 0
@@ -52,6 +53,7 @@ interfaces:
     - name: IGameServiceController
       descriptor: android.service.games.IGameServiceController
       oneway: true
+      server_backend: java
       methods:
         - name: createGameSession
           transaction_code_offset: 0
@@ -70,6 +72,7 @@ interfaces:
     - name: IGameSession
       descriptor: android.service.games.IGameSession
       oneway: true
+      server_backend: java
       methods:
         - name: onDestroyed
           transaction_code_offset: 0
@@ -110,6 +113,7 @@ interfaces:
     - name: IGameSessionController
       descriptor: android.service.games.IGameSessionController
       oneway: true
+      server_backend: java
       methods:
         - name: takeScreenshot
           transaction_code_offset: 0
@@ -151,6 +155,7 @@ interfaces:
     - name: IGameSessionService
       descriptor: android.service.games.IGameSessionService
       oneway: true
+      server_backend: java
       methods:
         - name: create
           transaction_code_offset: 0

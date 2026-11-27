@@ -5,6 +5,7 @@ go_package: android/hardware/soundtrigger3
 interfaces:
     - name: ISoundTriggerHw
       descriptor: android.hardware.soundtrigger3.ISoundTriggerHw
+      server_backend: java
       methods:
         - name: getProperties
           transaction_code_offset: 0
@@ -224,6 +225,7 @@ interfaces:
         - VintfStability
     - name: ISoundTriggerHwCallback
       descriptor: android.hardware.soundtrigger3.ISoundTriggerHwCallback
+      server_backend: java
       methods:
         - name: modelUnloaded
           transaction_code_offset: 0
@@ -284,6 +286,7 @@ interfaces:
         - VintfStability
     - name: ISoundTriggerHwGlobalCallback
       descriptor: android.hardware.soundtrigger3.ISoundTriggerHwGlobalCallback
+      server_backend: java
       methods:
         - name: onResourcesAvailable
           transaction_code_offset: 0

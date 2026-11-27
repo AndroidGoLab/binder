@@ -6,6 +6,7 @@ interfaces:
     - name: IAugmentedAutofillService
       descriptor: android.service.autofill.augmented.IAugmentedAutofillService
       oneway: true
+      server_backend: java
       methods:
         - name: onConnected
           transaction_code_offset: 0
@@ -106,6 +107,7 @@ interfaces:
                 canonical: void
     - name: IFillCallback
       descriptor: android.service.autofill.augmented.IFillCallback
+      server_backend: java
       methods:
         - name: onCancellable
           transaction_code_offset: 0

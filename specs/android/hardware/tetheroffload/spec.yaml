@@ -5,6 +5,7 @@ go_package: android/hardware/tetheroffload
 interfaces:
     - name: IOffload
       descriptor: android.hardware.tetheroffload.IOffload
+      server_backend: native
       methods:
         - name: initOffload
           transaction_code_offset: 0
@@ -172,6 +173,7 @@ interfaces:
     - name: ITetheringOffloadCallback
       descriptor: android.hardware.tetheroffload.ITetheringOffloadCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onEvent
           transaction_code_offset: 0

@@ -5,6 +5,7 @@ go_package: android/hardware/graphics/allocator
 interfaces:
     - name: IAllocator
       descriptor: android.hardware.graphics.allocator.IAllocator
+      server_backend: native
       methods:
         - name: allocate
           transaction_code_offset: 0

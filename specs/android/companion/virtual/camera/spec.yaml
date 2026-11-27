@@ -5,6 +5,7 @@ go_package: android/companion/virtual/camera
 interfaces:
     - name: IVirtualCameraCallback
       descriptor: android.companion.virtual.camera.IVirtualCameraCallback
+      server_backend: java
       methods:
         - name: onStreamConfigured
           transaction_code_offset: 0

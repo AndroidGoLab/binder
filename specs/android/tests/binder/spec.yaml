@@ -5,6 +5,7 @@ go_package: android/tests/binder
 interfaces:
     - name: IBenchmark
       descriptor: android.tests.binder.IBenchmark
+      server_backend: native
       methods:
         - name: sendVec
           transaction_code_offset: 0

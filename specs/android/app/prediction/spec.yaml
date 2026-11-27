@@ -6,6 +6,7 @@ interfaces:
     - name: IPredictionCallback
       descriptor: android.app.prediction.IPredictionCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onResult
           transaction_code_offset: 0
@@ -24,6 +25,7 @@ interfaces:
                 canonical: void
     - name: IPredictionManager
       descriptor: android.app.prediction.IPredictionManager
+      server_backend: java
       methods:
         - name: createPredictionSession
           transaction_code_offset: 0

@@ -5,6 +5,7 @@ go_package: android/hardware/location
 interfaces:
     - name: IActivityRecognitionHardware
       descriptor: android.hardware.location.IActivityRecognitionHardware
+      server_backend: java
       methods:
         - name: getSupportedActivities
           transaction_code_offset: 0
@@ -120,6 +121,7 @@ interfaces:
     - name: IActivityRecognitionHardwareClient
       descriptor: android.hardware.location.IActivityRecognitionHardwareClient
       oneway: true
+      server_backend: java
       methods:
         - name: onAvailabilityChanged
           transaction_code_offset: 0
@@ -146,6 +148,7 @@ interfaces:
             - UnsupportedAppUsage
     - name: IActivityRecognitionHardwareSink
       descriptor: android.hardware.location.IActivityRecognitionHardwareSink
+      server_backend: java
       methods:
         - name: onActivityChanged
           transaction_code_offset: 0
@@ -164,6 +167,7 @@ interfaces:
                 canonical: void
     - name: IActivityRecognitionHardwareWatcher
       descriptor: android.hardware.location.IActivityRecognitionHardwareWatcher
+      server_backend: java
       methods:
         - name: onInstanceChanged
           transaction_code_offset: 0
@@ -183,6 +187,7 @@ interfaces:
     - name: IContextHubCallback
       descriptor: android.hardware.location.IContextHubCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onMessageReceipt
           transaction_code_offset: 0
@@ -211,6 +216,7 @@ interfaces:
                 canonical: void
     - name: IContextHubClient
       descriptor: android.hardware.location.IContextHubClient
+      server_backend: java
       methods:
         - name: sendMessageToNanoApp
           transaction_code_offset: 0
@@ -288,6 +294,7 @@ interfaces:
     - name: IContextHubClientCallback
       descriptor: android.hardware.location.IContextHubClientCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onMessageFromNanoApp
           transaction_code_offset: 0
@@ -394,6 +401,7 @@ interfaces:
                 canonical: void
     - name: IContextHubService
       descriptor: android.hardware.location.IContextHubService
+      server_backend: java
       methods:
         - name: registerCallback
           transaction_code_offset: 0
@@ -793,6 +801,7 @@ interfaces:
     - name: IContextHubTransactionCallback
       descriptor: android.hardware.location.IContextHubTransactionCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onQueryResponse
           transaction_code_offset: 0
@@ -832,6 +841,7 @@ interfaces:
                 canonical: void
     - name: IGeofenceHardware
       descriptor: android.hardware.location.IGeofenceHardware
+      server_backend: java
       methods:
         - name: setGpsGeofenceHardware
           transaction_code_offset: 0
@@ -1023,6 +1033,7 @@ interfaces:
     - name: IGeofenceHardwareCallback
       descriptor: android.hardware.location.IGeofenceHardwareCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onGeofenceTransition
           transaction_code_offset: 0
@@ -1130,6 +1141,7 @@ interfaces:
     - name: IGeofenceHardwareMonitorCallback
       descriptor: android.hardware.location.IGeofenceHardwareMonitorCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onMonitoringSystemChange
           transaction_code_offset: 0

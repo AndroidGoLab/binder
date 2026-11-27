@@ -5,6 +5,7 @@ go_package: com/android/ims/internal_/uce/options
 interfaces:
     - name: IOptionsListener
       descriptor: com.android.ims.internal.uce.options.IOptionsListener
+      server_backend: java
       methods:
         - name: getVersionCb
           transaction_code_offset: 0
@@ -132,6 +133,7 @@ interfaces:
             - UnsupportedAppUsage
     - name: IOptionsService
       descriptor: com.android.ims.internal.uce.options.IOptionsService
+      server_backend: java
       methods:
         - name: getVersion
           transaction_code_offset: 0

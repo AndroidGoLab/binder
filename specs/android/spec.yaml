@@ -5,8 +5,10 @@ go_package: android
 interfaces:
     - name: IDataSource
       descriptor: android.IDataSource
+      server_backend: native
     - name: IGraphicBufferSource
       descriptor: android.IGraphicBufferSource
+      server_backend: native
       methods:
         - name: configure
           transaction_code_offset: 0
@@ -147,8 +149,10 @@ interfaces:
                 canonical: void
     - name: IMediaExtractor
       descriptor: android.IMediaExtractor
+      server_backend: native
     - name: IMediaExtractorService
       descriptor: android.IMediaExtractorService
+      server_backend: native
       methods:
         - name: makeExtractor
           transaction_code_offset: 0
@@ -210,6 +214,7 @@ interfaces:
             - utf8InCpp
     - name: IOMXBufferSource
       descriptor: android.IOMXBufferSource
+      server_backend: native
       methods:
         - name: onOmxExecuting
           transaction_code_offset: 0
@@ -263,5 +268,6 @@ interfaces:
                 canonical: void
     - name: IOMXNode
       descriptor: android.IOMXNode
+      server_backend: native
 parcelables:
     - name: OMXFenceParcelable

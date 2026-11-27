@@ -6,6 +6,7 @@ interfaces:
     - name: IDataService
       descriptor: android.telephony.data.IDataService
       oneway: true
+      server_backend: java
       methods:
         - name: createDataServiceProvider
           transaction_code_offset: 0
@@ -379,6 +380,7 @@ interfaces:
     - name: IDataServiceCallback
       descriptor: android.telephony.data.IDataServiceCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onSetupDataCallComplete
           transaction_code_offset: 0
@@ -533,6 +535,7 @@ interfaces:
                 canonical: void
     - name: IQualifiedNetworksService
       descriptor: android.telephony.data.IQualifiedNetworksService
+      server_backend: java
       methods:
         - name: createNetworkAvailabilityProvider
           transaction_code_offset: 0
@@ -613,6 +616,7 @@ interfaces:
     - name: IQualifiedNetworksServiceCallback
       descriptor: android.telephony.data.IQualifiedNetworksServiceCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onQualifiedNetworkTypesChanged
           transaction_code_offset: 0

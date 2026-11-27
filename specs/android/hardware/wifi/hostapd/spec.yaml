@@ -5,6 +5,7 @@ go_package: android/hardware/wifi/hostapd
 interfaces:
     - name: IHostapd
       descriptor: android.hardware.wifi.hostapd.IHostapd
+      server_backend: native
       methods:
         - name: addAccessPoint
           transaction_code_offset: 0
@@ -111,6 +112,7 @@ interfaces:
         - VintfStability
     - name: IHostapdCallback
       descriptor: android.hardware.wifi.hostapd.IHostapdCallback
+      server_backend: native
       methods:
         - name: onApInstanceInfoChanged
           transaction_code_offset: 0

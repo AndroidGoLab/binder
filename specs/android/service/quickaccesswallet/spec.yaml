@@ -5,6 +5,7 @@ go_package: android/service/quickaccesswallet
 interfaces:
     - name: IQuickAccessWalletService
       descriptor: android.service.quickaccesswallet.IQuickAccessWalletService
+      server_backend: java
       methods:
         - name: onWalletCardsRequested
           transaction_code_offset: 0
@@ -111,6 +112,7 @@ interfaces:
                 canonical: void
     - name: IQuickAccessWalletServiceCallbacks
       descriptor: android.service.quickaccesswallet.IQuickAccessWalletServiceCallbacks
+      server_backend: java
       methods:
         - name: onGetWalletCardsSuccess
           transaction_code_offset: 0

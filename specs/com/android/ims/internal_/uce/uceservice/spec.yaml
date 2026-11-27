@@ -5,6 +5,7 @@ go_package: com/android/ims/internal_/uce/uceservice
 interfaces:
     - name: IUceListener
       descriptor: com.android.ims.internal.uce.uceservice.IUceListener
+      server_backend: java
       methods:
         - name: setStatus
           transaction_code_offset: 0
@@ -22,6 +23,7 @@ interfaces:
             - UnsupportedAppUsage
     - name: IUceService
       descriptor: com.android.ims.internal.uce.uceservice.IUceService
+      server_backend: java
       methods:
         - name: startService
           transaction_code_offset: 0

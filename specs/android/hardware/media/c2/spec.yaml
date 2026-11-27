@@ -5,6 +5,7 @@ go_package: android/hardware/media/c2
 interfaces:
     - name: IComponent
       descriptor: android.hardware.media.c2.IComponent
+      server_backend: native
       methods:
         - name: configureVideoTunnel
           transaction_code_offset: 0
@@ -153,6 +154,7 @@ interfaces:
         - VintfStability
     - name: IComponentInterface
       descriptor: android.hardware.media.c2.IComponentInterface
+      server_backend: native
       methods:
         - name: getConfigurable
           transaction_code_offset: 0
@@ -167,6 +169,7 @@ interfaces:
     - name: IComponentListener
       descriptor: android.hardware.media.c2.IComponentListener
       oneway: true
+      server_backend: native
       methods:
         - name: onError
           transaction_code_offset: 0
@@ -259,6 +262,7 @@ interfaces:
         - VintfStability
     - name: IComponentStore
       descriptor: android.hardware.media.c2.IComponentStore
+      server_backend: native
       methods:
         - name: copyBuffer
           transaction_code_offset: 0
@@ -385,6 +389,7 @@ interfaces:
         - VintfStability
     - name: IConfigurable
       descriptor: android.hardware.media.c2.IConfigurable
+      server_backend: native
       methods:
         - name: config
           transaction_code_offset: 0
@@ -497,6 +502,7 @@ interfaces:
         - VintfStability
     - name: IGraphicBufferAllocator
       descriptor: android.hardware.media.c2.IGraphicBufferAllocator
+      server_backend: native
       methods:
         - name: allocate
           transaction_code_offset: 0
@@ -541,6 +547,7 @@ interfaces:
         - VintfStability
     - name: IInputSink
       descriptor: android.hardware.media.c2.IInputSink
+      server_backend: native
       methods:
         - name: queue
           transaction_code_offset: 0
@@ -561,6 +568,7 @@ interfaces:
         - VintfStability
     - name: IInputSurface
       descriptor: android.hardware.media.c2.IInputSurface
+      server_backend: native
       methods:
         - name: getSurface
           transaction_code_offset: 0
@@ -599,6 +607,7 @@ interfaces:
         - VintfStability
     - name: IInputSurfaceConnection
       descriptor: android.hardware.media.c2.IInputSurfaceConnection
+      server_backend: native
       methods:
         - name: disconnect
           transaction_code_offset: 0
@@ -616,6 +625,7 @@ interfaces:
         - VintfStability
     - name: IPooledGraphicBufferAllocator
       descriptor: android.hardware.media.c2.IPooledGraphicBufferAllocator
+      server_backend: native
       methods:
         - name: allocate
           transaction_code_offset: 0

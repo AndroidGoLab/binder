@@ -6,6 +6,7 @@ interfaces:
     - name: ITextToSpeechCallback
       descriptor: android.speech.tts.ITextToSpeechCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onStart
           transaction_code_offset: 0
@@ -141,6 +142,7 @@ interfaces:
     - name: ITextToSpeechManager
       descriptor: android.speech.tts.ITextToSpeechManager
       oneway: true
+      server_backend: java
       methods:
         - name: createSession
           transaction_code_offset: 0
@@ -165,6 +167,7 @@ interfaces:
                 canonical: void
     - name: ITextToSpeechService
       descriptor: android.speech.tts.ITextToSpeechService
+      server_backend: java
       methods:
         - name: speak
           transaction_code_offset: 0
@@ -507,6 +510,7 @@ interfaces:
     - name: ITextToSpeechSession
       descriptor: android.speech.tts.ITextToSpeechSession
       oneway: true
+      server_backend: java
       methods:
         - name: disconnect
           transaction_code_offset: 0
@@ -517,6 +521,7 @@ interfaces:
     - name: ITextToSpeechSessionCallback
       descriptor: android.speech.tts.ITextToSpeechSessionCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onConnected
           transaction_code_offset: 0

@@ -6,6 +6,7 @@ interfaces:
     - name: IRotationResolverCallback
       descriptor: android.service.rotationresolver.IRotationResolverCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onCancellable
           transaction_code_offset: 0
@@ -48,6 +49,7 @@ interfaces:
     - name: IRotationResolverService
       descriptor: android.service.rotationresolver.IRotationResolverService
       oneway: true
+      server_backend: java
       methods:
         - name: resolveRotation
           transaction_code_offset: 0

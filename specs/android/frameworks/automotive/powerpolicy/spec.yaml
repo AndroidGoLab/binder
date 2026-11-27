@@ -6,6 +6,7 @@ interfaces:
     - name: ICarPowerPolicyChangeCallback
       descriptor: android.frameworks.automotive.powerpolicy.ICarPowerPolicyChangeCallback
       oneway: true
+      server_backend: native
       methods:
         - name: onPolicyChanged
           transaction_code_offset: 0
@@ -26,6 +27,7 @@ interfaces:
         - VintfStability
     - name: ICarPowerPolicyServer
       descriptor: android.frameworks.automotive.powerpolicy.ICarPowerPolicyServer
+      server_backend: native
       methods:
         - name: getCurrentPowerPolicy
           transaction_code_offset: 0

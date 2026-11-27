@@ -6,6 +6,7 @@ interfaces:
     - name: IWearableSensingService
       descriptor: android.service.wearable.IWearableSensingService
       oneway: true
+      server_backend: java
       methods:
         - name: provideSecureConnection
           transaction_code_offset: 0

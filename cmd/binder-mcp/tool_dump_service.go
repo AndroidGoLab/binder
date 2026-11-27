@@ -43,6 +43,7 @@ func handleDumpService(
 		return mcp.NewToolResultError(err.Error()), nil
 	}
 
+	// TODO: use binder.Dump instead of shelling out to dumpsys.
 	cmd := fmt.Sprintf("dumpsys %s", shellQuote(service))
 	out, err := shellExec(cmd)
 	if err != nil {

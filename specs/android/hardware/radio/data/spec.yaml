@@ -6,6 +6,7 @@ interfaces:
     - name: IRadioData
       descriptor: android.hardware.radio.data.IRadioData
       oneway: true
+      server_backend: native
       methods:
         - name: allocatePduSessionId
           transaction_code_offset: 0
@@ -374,6 +375,7 @@ interfaces:
     - name: IRadioDataIndication
       descriptor: android.hardware.radio.data.IRadioDataIndication
       oneway: true
+      server_backend: native
       methods:
         - name: dataCallListChanged
           transaction_code_offset: 0
@@ -496,6 +498,7 @@ interfaces:
     - name: IRadioDataResponse
       descriptor: android.hardware.radio.data.IRadioDataResponse
       oneway: true
+      server_backend: native
       methods:
         - name: acknowledgeRequest
           transaction_code_offset: 0

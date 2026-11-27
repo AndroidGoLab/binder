@@ -5,6 +5,7 @@ go_package: android/hardware/lights
 interfaces:
     - name: ILightsManager
       descriptor: android.hardware.lights.ILightsManager
+      server_backend: java
       methods:
         - name: getLights
           transaction_code_offset: 0

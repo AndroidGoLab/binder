@@ -5,6 +5,7 @@ go_package: android/hardware/security/see/storage
 interfaces:
     - name: IDir
       descriptor: android.hardware.security.see.storage.IDir
+      server_backend: native
       methods:
         - name: readNextFilenames
           transaction_code_offset: 0
@@ -23,6 +24,7 @@ interfaces:
             - utf8InCpp
     - name: IFile
       descriptor: android.hardware.security.see.storage.IFile
+      server_backend: native
       methods:
         - name: read
           transaction_code_offset: 0
@@ -104,6 +106,7 @@ interfaces:
                 canonical: void
     - name: ISecureStorage
       descriptor: android.hardware.security.see.storage.ISecureStorage
+      server_backend: native
       methods:
         - name: startSession
           transaction_code_offset: 0
@@ -146,6 +149,7 @@ interfaces:
           value: "7"
     - name: IStorageSession
       descriptor: android.hardware.security.see.storage.IStorageSession
+      server_backend: native
       methods:
         - name: commitChanges
           transaction_code_offset: 0

@@ -11,8 +11,11 @@ type JavaWireField struct {
 	// string8, string16, typed_object, repeated, or opaque.
 	WriteMethod string
 	NullableString bool
-	// Condition, if non-empty, is a bitmask expression like "FieldsMask & 256"
-	// meaning the field is only serialized when that bit is set.
+	// Condition, if non-empty, gates the field. Forms: a bitmask
+	// expression like "FieldsMask & 256" (serialized only when that bit
+	// is set); "aconfig:<flag>" (serialized only when that aconfig flag
+	// is enabled on the device); "_null_flag" (preceded by an int32
+	// non-null marker).
 	Condition string
 	// GoType, if non-empty, is the qualified Go type for a typed_object field
 	// whose parcelable was found in the spec registry (e.g., "os.WorkSource").

@@ -5,6 +5,7 @@ go_package: android/frameworks/stats
 interfaces:
     - name: IStats
       descriptor: android.frameworks.stats.IStats
+      server_backend: native
       methods:
         - name: reportVendorAtom
           transaction_code_offset: 0

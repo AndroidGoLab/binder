@@ -6,6 +6,7 @@ interfaces:
     - name: IVirtualSensorCallback
       descriptor: android.companion.virtual.sensor.IVirtualSensorCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onConfigurationChanged
           transaction_code_offset: 0

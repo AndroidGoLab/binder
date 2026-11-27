@@ -5,6 +5,7 @@ go_package: com/android/systemui/screenshot
 interfaces:
     - name: ICrossProfileService
       descriptor: com.android.systemui.screenshot.ICrossProfileService
+      server_backend: java
       methods:
         - name: launchIntent
           transaction_code_offset: 0
@@ -31,6 +32,7 @@ interfaces:
                 canonical: void
     - name: IOnDoneCallback
       descriptor: com.android.systemui.screenshot.IOnDoneCallback
+      server_backend: java
       methods:
         - name: onDone
           transaction_code_offset: 0
@@ -46,6 +48,7 @@ interfaces:
                 canonical: void
     - name: IScreenshotProxy
       descriptor: com.android.systemui.screenshot.IScreenshotProxy
+      server_backend: java
       methods:
         - name: isNotificationShadeExpanded
           transaction_code_offset: 0

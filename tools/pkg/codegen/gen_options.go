@@ -22,10 +22,16 @@ type GenOptions struct {
 	IncompleteCodecs    map[string]bool
 	NativeScannerInputs NativeScannerInputs
 	scannerInput        *parser.TypeSpecifier
-	// Stable reports a VintfStability interface or parcelable, used by the
-	// NDK or C++ backend: non-@nullable arrays must not be null and
-	// transaction codes are frozen by versioned AIDL.
-	Stable bool
+	// ArrayNilAsEmpty sends a nil non-@nullable array as empty (0) rather
+	// than null (-1). True for interfaces served by NDK/C++ (server backend
+	// native, or VintfStability) and for structured parcelable and union
+	// fields, whose non-@nullable arrays promise non-null to readers in
+	// every backend.
+	ArrayNilAsEmpty bool
+	// CompiledCodes lets a proxy fall back to its compiled transaction
+	// codes when the device has no table for the descriptor. True only for
+	// VintfStability interfaces, whose codes are frozen by versioned AIDL.
+	CompiledCodes bool
 	// CycleTypeCallback is called when a type is redirected to a "types"
 	// sub-package to break an import cycle. The callback receives the
 	// qualified AIDL name and the types sub-package AIDL name.

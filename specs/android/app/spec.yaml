@@ -5,6 +5,7 @@ go_package: android/app
 interfaces:
     - name: IActivityClientController
       descriptor: android.app.IActivityClientController
+      server_backend: java
       methods:
         - name: activityIdle
           transaction_code_offset: 0
@@ -1324,6 +1325,7 @@ interfaces:
             - JavaPassthrough
     - name: IActivityController
       descriptor: android.app.IActivityController
+      server_backend: java
       methods:
         - name: activityStarting
           transaction_code_offset: 0
@@ -1452,6 +1454,7 @@ interfaces:
                 canonical: int
     - name: IActivityManager
       descriptor: android.app.IActivityManager
+      server_backend: java
       methods:
         - name: openContentUri
           transaction_code_offset: 0
@@ -7208,6 +7211,7 @@ interfaces:
                 canonical: int
     - name: IActivityPendingResult
       descriptor: android.app.IActivityPendingResult
+      server_backend: java
       methods:
         - name: sendResult
           transaction_code_offset: 0
@@ -7236,6 +7240,7 @@ interfaces:
                 canonical: boolean
     - name: IActivityTaskManager
       descriptor: android.app.IActivityTaskManager
+      server_backend: java
       methods:
         - name: startActivity
           transaction_code_offset: 0
@@ -9403,6 +9408,7 @@ interfaces:
                 canonical: void
     - name: IAlarmCompleteListener
       descriptor: android.app.IAlarmCompleteListener
+      server_backend: java
       methods:
         - name: alarmComplete
           transaction_code_offset: 0
@@ -9420,6 +9426,7 @@ interfaces:
     - name: IAlarmListener
       descriptor: android.app.IAlarmListener
       oneway: true
+      server_backend: java
       methods:
         - name: doAlarm
           transaction_code_offset: 0
@@ -9438,6 +9445,7 @@ interfaces:
                 canonical: void
     - name: IAlarmManager
       descriptor: android.app.IAlarmManager
+      server_backend: java
       methods:
         - name: set
           transaction_code_offset: 0
@@ -9640,6 +9648,7 @@ interfaces:
             - EnforcePermission
     - name: IAppTask
       descriptor: android.app.IAppTask
+      server_backend: java
       methods:
         - name: finishAndRemoveTask
           transaction_code_offset: 0
@@ -9735,6 +9744,7 @@ interfaces:
                 canonical: void
     - name: IAppTraceRetriever
       descriptor: android.app.IAppTraceRetriever
+      server_backend: java
       methods:
         - name: getTraceFileDescriptor
           transaction_code_offset: 0
@@ -9761,6 +9771,7 @@ interfaces:
                 canonical: ParcelFileDescriptor
     - name: IApplicationStartInfoCompleteListener
       descriptor: android.app.IApplicationStartInfoCompleteListener
+      server_backend: java
       methods:
         - name: onApplicationStartInfoComplete
           transaction_code_offset: 0
@@ -9780,6 +9791,7 @@ interfaces:
     - name: IApplicationThread
       descriptor: android.app.IApplicationThread
       oneway: true
+      server_backend: java
       methods:
         - name: scheduleReceiver
           transaction_code_offset: 0
@@ -11367,6 +11379,7 @@ interfaces:
     - name: IAssistDataReceiver
       descriptor: android.app.IAssistDataReceiver
       oneway: true
+      server_backend: java
       methods:
         - name: onHandleAssistData
           transaction_code_offset: 0
@@ -11405,6 +11418,7 @@ interfaces:
     - name: IBackupAgent
       descriptor: android.app.IBackupAgent
       oneway: true
+      server_backend: java
       methods:
         - name: doBackup
           transaction_code_offset: 0
@@ -11757,6 +11771,7 @@ interfaces:
     - name: ICallNotificationEventCallback
       descriptor: android.app.ICallNotificationEventCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onCallNotificationPosted
           transaction_code_offset: 0
@@ -11801,6 +11816,7 @@ interfaces:
     - name: ICompatCameraControlCallback
       descriptor: android.app.ICompatCameraControlCallback
       oneway: true
+      server_backend: java
       methods:
         - name: applyCameraCompatTreatment
           transaction_code_offset: 0
@@ -11817,6 +11833,7 @@ interfaces:
     - name: IEphemeralResolver
       descriptor: android.app.IEphemeralResolver
       oneway: true
+      server_backend: java
       methods:
         - name: getEphemeralResolveInfoList
           transaction_code_offset: 0
@@ -11871,6 +11888,7 @@ interfaces:
     - name: IForegroundServiceObserver
       descriptor: android.app.IForegroundServiceObserver
       oneway: true
+      server_backend: java
       methods:
         - name: onForegroundStateChanged
           transaction_code_offset: 0
@@ -11903,6 +11921,7 @@ interfaces:
                 canonical: void
     - name: IGameManager
       descriptor: android.app.IGameManager
+      server_backend: java
       methods:
         - name: getGameMode
           transaction_code_offset: 0
@@ -11912,6 +11931,7 @@ interfaces:
                 canonical: int
     - name: IGameManagerService
       descriptor: android.app.IGameManagerService
+      server_backend: java
       methods:
         - name: getGameMode
           transaction_code_offset: 0
@@ -12228,6 +12248,7 @@ interfaces:
             - EnforcePermission
     - name: IGameModeListener
       descriptor: android.app.IGameModeListener
+      server_backend: java
       methods:
         - name: onGameModeChanged
           transaction_code_offset: 0
@@ -12258,6 +12279,7 @@ interfaces:
                 canonical: void
     - name: IGameStateListener
       descriptor: android.app.IGameStateListener
+      server_backend: java
       methods:
         - name: onGameStateChanged
           transaction_code_offset: 0
@@ -12287,6 +12309,7 @@ interfaces:
                 canonical: void
     - name: IGrammaticalInflectionManager
       descriptor: android.app.IGrammaticalInflectionManager
+      server_backend: java
       methods:
         - name: setRequestedApplicationGrammaticalGender
           transaction_code_offset: 0
@@ -12350,6 +12373,7 @@ interfaces:
     - name: IInstantAppResolver
       descriptor: android.app.IInstantAppResolver
       oneway: true
+      server_backend: java
       methods:
         - name: getInstantAppResolveInfoList
           transaction_code_offset: 0
@@ -12402,6 +12426,7 @@ interfaces:
                 canonical: void
     - name: IInstrumentationWatcher
       descriptor: android.app.IInstrumentationWatcher
+      server_backend: java
       methods:
         - name: instrumentationStatus
           transaction_code_offset: 0
@@ -12464,6 +12489,7 @@ interfaces:
     - name: ILocalWallpaperColorConsumer
       descriptor: android.app.ILocalWallpaperColorConsumer
       oneway: true
+      server_backend: java
       methods:
         - name: onColorsChanged
           transaction_code_offset: 0
@@ -12490,6 +12516,7 @@ interfaces:
                 canonical: void
     - name: ILocaleManager
       descriptor: android.app.ILocaleManager
+      server_backend: java
       methods:
         - name: setApplicationLocales
           transaction_code_offset: 0
@@ -12594,6 +12621,7 @@ interfaces:
                 type: LocaleConfig
     - name: INotificationManager
       descriptor: android.app.INotificationManager
+      server_backend: java
       methods:
         - name: cancelAllNotifications
           transaction_code_offset: 0
@@ -15636,6 +15664,7 @@ interfaces:
     - name: IOnProjectionStateChangedListener
       descriptor: android.app.IOnProjectionStateChangedListener
       oneway: true
+      server_backend: java
       methods:
         - name: onProjectionStateChanged
           transaction_code_offset: 0
@@ -15661,6 +15690,7 @@ interfaces:
                 canonical: void
     - name: IParcelFileDescriptorRetriever
       descriptor: android.app.IParcelFileDescriptorRetriever
+      server_backend: java
       methods:
         - name: getPfd
           transaction_code_offset: 0
@@ -15671,6 +15701,7 @@ interfaces:
     - name: IProcessObserver
       descriptor: android.app.IProcessObserver
       oneway: true
+      server_backend: java
       methods:
         - name: onProcessStarted
           transaction_code_offset: 0
@@ -15772,6 +15803,7 @@ interfaces:
     - name: IRequestFinishCallback
       descriptor: android.app.IRequestFinishCallback
       oneway: true
+      server_backend: java
       methods:
         - name: requestFinish
           transaction_code_offset: 0
@@ -15781,6 +15813,7 @@ interfaces:
                 canonical: void
     - name: IScreenCaptureObserver
       descriptor: android.app.IScreenCaptureObserver
+      server_backend: java
       methods:
         - name: onScreenCaptured
           transaction_code_offset: 0
@@ -15791,6 +15824,7 @@ interfaces:
                 canonical: void
     - name: ISearchManager
       descriptor: android.app.ISearchManager
+      server_backend: java
       methods:
         - name: getSearchableInfo
           transaction_code_offset: 0
@@ -15874,6 +15908,7 @@ interfaces:
     - name: ISearchManagerCallback
       descriptor: android.app.ISearchManagerCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onDismiss
           transaction_code_offset: 0
@@ -15890,6 +15925,7 @@ interfaces:
     - name: IServiceConnection
       descriptor: android.app.IServiceConnection
       oneway: true
+      server_backend: java
       methods:
         - name: connected
           transaction_code_offset: 0
@@ -15920,6 +15956,7 @@ interfaces:
             - UnsupportedAppUsage
     - name: IStopUserCallback
       descriptor: android.app.IStopUserCallback
+      server_backend: java
       methods:
         - name: userStopped
           transaction_code_offset: 0
@@ -15950,6 +15987,7 @@ interfaces:
     - name: ITaskStackListener
       descriptor: android.app.ITaskStackListener
       oneway: true
+      server_backend: java
       methods:
         - name: onTaskStackChanged
           transaction_code_offset: 0
@@ -16355,6 +16393,7 @@ interfaces:
     - name: ITransientNotification
       descriptor: android.app.ITransientNotification
       oneway: true
+      server_backend: java
       methods:
         - name: show
           transaction_code_offset: 0
@@ -16379,6 +16418,7 @@ interfaces:
     - name: ITransientNotificationCallback
       descriptor: android.app.ITransientNotificationCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onToastShown
           transaction_code_offset: 0
@@ -16394,6 +16434,7 @@ interfaces:
                 canonical: void
     - name: IUiAutomationConnection
       descriptor: android.app.IUiAutomationConnection
+      server_backend: java
       methods:
         - name: connect
           transaction_code_offset: 0
@@ -16712,6 +16753,7 @@ interfaces:
                     canonical: String
     - name: IUiModeManager
       descriptor: android.app.IUiModeManager
+      server_backend: java
       methods:
         - name: addCallback
           transaction_code_offset: 0
@@ -17058,6 +17100,7 @@ interfaces:
     - name: IUiModeManagerCallback
       descriptor: android.app.IUiModeManagerCallback
       oneway: true
+      server_backend: java
       methods:
         - name: notifyContrastChanged
           transaction_code_offset: 0
@@ -17074,6 +17117,7 @@ interfaces:
     - name: IUidFrozenStateChangedCallback
       descriptor: android.app.IUidFrozenStateChangedCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onUidFrozenStateChanged
           transaction_code_offset: 0
@@ -17099,6 +17143,7 @@ interfaces:
     - name: IUidObserver
       descriptor: android.app.IUidObserver
       oneway: true
+      server_backend: java
       methods:
         - name: onUidGone
           transaction_code_offset: 0
@@ -17210,6 +17255,7 @@ interfaces:
     - name: IUnsafeIntentStrictModeCallback
       descriptor: android.app.IUnsafeIntentStrictModeCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onImplicitIntentMatchedInternalComponent
           transaction_code_offset: 0
@@ -17228,6 +17274,7 @@ interfaces:
                 canonical: void
     - name: IUriGrantsManager
       descriptor: android.app.IUriGrantsManager
+      server_backend: java
       methods:
         - name: takePersistableUriPermission
           transaction_code_offset: 0
@@ -17437,6 +17484,7 @@ interfaces:
     - name: IUserSwitchObserver
       descriptor: android.app.IUserSwitchObserver
       oneway: true
+      server_backend: java
       methods:
         - name: onBeforeUserSwitching
           transaction_code_offset: 0
@@ -17507,6 +17555,7 @@ interfaces:
                 canonical: void
     - name: IWallpaperManager
       descriptor: android.app.IWallpaperManager
+      server_backend: java
       methods:
         - name: setWallpaper
           transaction_code_offset: 0
@@ -18343,6 +18392,7 @@ interfaces:
     - name: IWallpaperManagerCallback
       descriptor: android.app.IWallpaperManagerCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onWallpaperChanged
           transaction_code_offset: 0
@@ -18398,6 +18448,7 @@ parcelables:
     - name: AppOpsManager.OpEntry
     - name: AppOpsManager.OpFeatureEntry
     - name: AppOpsManager.PackageOps
+      native_parcelable: true
     - name: ApplicationErrorReport.ParcelableCrashInfo
     - name: ApplicationExitInfo
       java_wire_format:

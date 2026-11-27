@@ -5,6 +5,7 @@ go_package: android/hardware/uwb
 interfaces:
     - name: IUwb
       descriptor: android.hardware.uwb.IUwb
+      server_backend: native
       methods:
         - name: getChips
           transaction_code_offset: 0
@@ -34,6 +35,7 @@ interfaces:
         - VintfStability
     - name: IUwbChip
       descriptor: android.hardware.uwb.IUwbChip
+      server_backend: native
       methods:
         - name: getName
           transaction_code_offset: 0
@@ -105,6 +107,7 @@ interfaces:
     - name: IUwbClientCallback
       descriptor: android.hardware.uwb.IUwbClientCallback
       oneway: true
+      server_backend: native
       methods:
         - name: onUciMessage
           transaction_code_offset: 0

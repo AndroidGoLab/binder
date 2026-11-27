@@ -6,6 +6,7 @@ interfaces:
     - name: IAutoFillService
       descriptor: android.service.autofill.IAutoFillService
       oneway: true
+      server_backend: java
       methods:
         - name: onConnectedStateChanged
           transaction_code_offset: 0
@@ -137,6 +138,7 @@ interfaces:
     - name: IAutofillFieldClassificationService
       descriptor: android.service.autofill.IAutofillFieldClassificationService
       oneway: true
+      server_backend: java
       methods:
         - name: calculateScores
           transaction_code_offset: 0
@@ -208,6 +210,7 @@ interfaces:
     - name: IConvertCredentialCallback
       descriptor: android.service.autofill.IConvertCredentialCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onSuccess
           transaction_code_offset: 0
@@ -239,6 +242,7 @@ interfaces:
     - name: IFillCallback
       descriptor: android.service.autofill.IFillCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onCancellable
           transaction_code_offset: 0
@@ -290,6 +294,7 @@ interfaces:
     - name: IInlineSuggestionRenderService
       descriptor: android.service.autofill.IInlineSuggestionRenderService
       oneway: true
+      server_backend: java
       methods:
         - name: renderSuggestion
           transaction_code_offset: 0
@@ -380,6 +385,7 @@ interfaces:
     - name: IInlineSuggestionUi
       descriptor: android.service.autofill.IInlineSuggestionUi
       oneway: true
+      server_backend: java
       methods:
         - name: getSurfacePackage
           transaction_code_offset: 0
@@ -404,6 +410,7 @@ interfaces:
     - name: IInlineSuggestionUiCallback
       descriptor: android.service.autofill.IInlineSuggestionUiCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onClick
           transaction_code_offset: 0
@@ -491,6 +498,7 @@ interfaces:
                 canonical: void
     - name: ISaveCallback
       descriptor: android.service.autofill.ISaveCallback
+      server_backend: java
       methods:
         - name: onSuccess
           transaction_code_offset: 0
@@ -522,6 +530,7 @@ interfaces:
     - name: ISurfacePackageResultCallback
       descriptor: android.service.autofill.ISurfacePackageResultCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onResult
           transaction_code_offset: 0

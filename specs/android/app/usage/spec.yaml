@@ -6,6 +6,7 @@ interfaces:
     - name: ICacheQuotaService
       descriptor: android.app.usage.ICacheQuotaService
       oneway: true
+      server_backend: java
       methods:
         - name: computeCacheQuotaHints
           transaction_code_offset: 0
@@ -36,6 +37,7 @@ interfaces:
                 canonical: void
     - name: IStorageStatsManager
       descriptor: android.app.usage.IStorageStatsManager
+      server_backend: java
       methods:
         - name: isQuotaSupported
           transaction_code_offset: 0
@@ -324,6 +326,7 @@ interfaces:
                 type: ParceledListSlice
     - name: IUsageStatsManager
       descriptor: android.app.usage.IUsageStatsManager
+      server_backend: java
       methods:
         - name: queryUsageStats
           transaction_code_offset: 0

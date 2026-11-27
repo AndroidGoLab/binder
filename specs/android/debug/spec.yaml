@@ -6,6 +6,7 @@ interfaces:
     - name: IAdbCallback
       descriptor: android.debug.IAdbCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onDebuggingChanged
           transaction_code_offset: 0
@@ -28,6 +29,7 @@ interfaces:
                 canonical: void
     - name: IAdbManager
       descriptor: android.debug.IAdbManager
+      server_backend: java
       methods:
         - name: allowDebugging
           transaction_code_offset: 0
@@ -179,6 +181,7 @@ interfaces:
                 canonical: void
     - name: IAdbTransport
       descriptor: android.debug.IAdbTransport
+      server_backend: java
       methods:
         - name: onAdbEnabled
           transaction_code_offset: 0

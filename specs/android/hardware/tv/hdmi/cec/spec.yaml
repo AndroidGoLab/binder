@@ -5,6 +5,7 @@ go_package: android/hardware/tv/hdmi/cec
 interfaces:
     - name: IHdmiCec
       descriptor: android.hardware.tv.hdmi.cec.IHdmiCec
+      server_backend: native
       methods:
         - name: addLogicalAddress
           transaction_code_offset: 0
@@ -156,6 +157,7 @@ interfaces:
     - name: IHdmiCecCallback
       descriptor: android.hardware.tv.hdmi.cec.IHdmiCecCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onCecMessage
           transaction_code_offset: 0

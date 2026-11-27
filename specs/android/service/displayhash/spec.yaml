@@ -6,6 +6,7 @@ interfaces:
     - name: IDisplayHashingService
       descriptor: android.service.displayhash.IDisplayHashingService
       oneway: true
+      server_backend: java
       methods:
         - name: generateDisplayHash
           transaction_code_offset: 0

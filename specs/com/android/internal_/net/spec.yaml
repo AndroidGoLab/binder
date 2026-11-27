@@ -5,6 +5,7 @@ go_package: com/android/internal_/net
 interfaces:
     - name: INetworkWatchlistManager
       descriptor: com.android.internal.net.INetworkWatchlistManager
+      server_backend: java
       methods:
         - name: startWatchlistLogging
           transaction_code_offset: 0
@@ -39,6 +40,7 @@ interfaces:
             is_array: true
     - name: IOemNetd
       descriptor: com.android.internal.net.IOemNetd
+      server_backend: native
       methods:
         - name: isAlive
           transaction_code_offset: 0
@@ -63,6 +65,7 @@ interfaces:
     - name: IOemNetdUnsolicitedEventListener
       descriptor: com.android.internal.net.IOemNetdUnsolicitedEventListener
       oneway: true
+      server_backend: native
       methods:
         - name: onRegistered
           transaction_code_offset: 0

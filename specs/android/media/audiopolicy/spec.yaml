@@ -6,6 +6,7 @@ interfaces:
     - name: IAudioPolicyCallback
       descriptor: android.media.audiopolicy.IAudioPolicyCallback
       oneway: true
+      server_backend: java
       methods:
         - name: notifyAudioFocusGrant
           transaction_code_offset: 0

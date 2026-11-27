@@ -5,6 +5,7 @@ go_package: android/se/omapi
 interfaces:
     - name: ISecureElementChannel
       descriptor: android.se.omapi.ISecureElementChannel
+      server_backend: java
       methods:
         - name: close
           transaction_code_offset: 0
@@ -56,10 +57,12 @@ interfaces:
         - VintfStability
     - name: ISecureElementListener
       descriptor: android.se.omapi.ISecureElementListener
+      server_backend: java
       annotations:
         - VintfStability
     - name: ISecureElementReader
       descriptor: android.se.omapi.ISecureElementReader
+      server_backend: java
       methods:
         - name: isSecureElementPresent
           transaction_code_offset: 0
@@ -91,6 +94,7 @@ interfaces:
         - VintfStability
     - name: ISecureElementService
       descriptor: android.se.omapi.ISecureElementService
+      server_backend: java
       methods:
         - name: getReaders
           transaction_code_offset: 0
@@ -152,6 +156,7 @@ interfaces:
         - VintfStability
     - name: ISecureElementSession
       descriptor: android.se.omapi.ISecureElementSession
+      server_backend: java
       methods:
         - name: getAtr
           transaction_code_offset: 0

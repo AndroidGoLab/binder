@@ -5,6 +5,7 @@ go_package: android/media/projection
 interfaces:
     - name: IMediaProjection
       descriptor: android.media.projection.IMediaProjection
+      server_backend: java
       methods:
         - name: start
           transaction_code_offset: 0
@@ -143,6 +144,7 @@ interfaces:
     - name: IMediaProjectionCallback
       descriptor: android.media.projection.IMediaProjectionCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onStop
           transaction_code_offset: 0
@@ -181,6 +183,7 @@ interfaces:
                 canonical: void
     - name: IMediaProjectionManager
       descriptor: android.media.projection.IMediaProjectionManager
+      server_backend: java
       methods:
         - name: hasProjectionPermission
           transaction_code_offset: 0
@@ -534,6 +537,7 @@ interfaces:
     - name: IMediaProjectionWatcherCallback
       descriptor: android.media.projection.IMediaProjectionWatcherCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onStart
           transaction_code_offset: 0

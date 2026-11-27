@@ -6,6 +6,7 @@ interfaces:
     - name: ICapabilityExchangeEventListener
       descriptor: android.telephony.ims.aidl.ICapabilityExchangeEventListener
       oneway: true
+      server_backend: java
       methods:
         - name: onRequestPublishCapabilities
           transaction_code_offset: 0
@@ -75,6 +76,7 @@ interfaces:
     - name: IFeatureProvisioningCallback
       descriptor: android.telephony.ims.aidl.IFeatureProvisioningCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onFeatureProvisioningChanged
           transaction_code_offset: 0
@@ -123,6 +125,7 @@ interfaces:
     - name: IImsCallSessionListener
       descriptor: android.telephony.ims.aidl.IImsCallSessionListener
       oneway: true
+      server_backend: java
       methods:
         - name: callSessionInitiating
           transaction_code_offset: 0
@@ -786,6 +789,7 @@ interfaces:
     - name: IImsCapabilityCallback
       descriptor: android.telephony.ims.aidl.IImsCapabilityCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onQueryCapabilityConfiguration
           transaction_code_offset: 0
@@ -845,6 +849,7 @@ interfaces:
                 canonical: void
     - name: IImsConfig
       descriptor: android.telephony.ims.aidl.IImsConfig
+      server_backend: java
       methods:
         - name: addImsConfigCallback
           transaction_code_offset: 0
@@ -1058,6 +1063,7 @@ interfaces:
     - name: IImsConfigCallback
       descriptor: android.telephony.ims.aidl.IImsConfigCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onIntConfigChanged
           transaction_code_offset: 0
@@ -1095,6 +1101,7 @@ interfaces:
                 canonical: void
     - name: IImsMmTelFeature
       descriptor: android.telephony.ims.aidl.IImsMmTelFeature
+      server_backend: java
       methods:
         - name: setListener
           transaction_code_offset: 0
@@ -1556,6 +1563,7 @@ interfaces:
                 canonical: void
     - name: IImsMmTelListener
       descriptor: android.telephony.ims.aidl.IImsMmTelListener
+      server_backend: java
       methods:
         - name: onIncomingCall
           transaction_code_offset: 0
@@ -1735,6 +1743,7 @@ interfaces:
                 canonical: void
     - name: IImsRcsController
       descriptor: android.telephony.ims.aidl.IImsRcsController
+      server_backend: java
       methods:
         - name: registerImsRegistrationCallback
           transaction_code_offset: 0
@@ -2246,6 +2255,7 @@ interfaces:
                 canonical: void
     - name: IImsRcsFeature
       descriptor: android.telephony.ims.aidl.IImsRcsFeature
+      server_backend: java
       methods:
         - name: queryCapabilityStatus
           transaction_code_offset: 0
@@ -2435,6 +2445,7 @@ interfaces:
                 canonical: void
     - name: IImsRegistration
       descriptor: android.telephony.ims.aidl.IImsRegistration
+      server_backend: java
       methods:
         - name: getRegistrationTechnology
           transaction_code_offset: 0
@@ -2550,6 +2561,7 @@ interfaces:
     - name: IImsRegistrationCallback
       descriptor: android.telephony.ims.aidl.IImsRegistrationCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onRegistered
           transaction_code_offset: 0
@@ -2677,6 +2689,7 @@ interfaces:
                 canonical: void
     - name: IImsServiceController
       descriptor: android.telephony.ims.aidl.IImsServiceController
+      server_backend: java
       methods:
         - name: setListener
           transaction_code_offset: 0
@@ -2945,6 +2958,7 @@ interfaces:
     - name: IImsServiceControllerListener
       descriptor: android.telephony.ims.aidl.IImsServiceControllerListener
       oneway: true
+      server_backend: java
       methods:
         - name: onUpdateSupportedImsFeatures
           transaction_code_offset: 0
@@ -2964,6 +2978,7 @@ interfaces:
     - name: IImsSmsListener
       descriptor: android.telephony.ims.aidl.IImsSmsListener
       oneway: true
+      server_backend: java
       methods:
         - name: onSendSmsResult
           transaction_code_offset: 0
@@ -3072,6 +3087,7 @@ interfaces:
     - name: IImsTrafficSessionCallback
       descriptor: android.telephony.ims.aidl.IImsTrafficSessionCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onReady
           transaction_code_offset: 0
@@ -3097,6 +3113,7 @@ interfaces:
     - name: IOptionsRequestCallback
       descriptor: android.telephony.ims.aidl.IOptionsRequestCallback
       oneway: true
+      server_backend: java
       methods:
         - name: respondToCapabilityRequest
           transaction_code_offset: 0
@@ -3138,6 +3155,7 @@ interfaces:
     - name: IOptionsResponseCallback
       descriptor: android.telephony.ims.aidl.IOptionsResponseCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onCommandError
           transaction_code_offset: 0
@@ -3181,6 +3199,7 @@ interfaces:
     - name: IPublishResponseCallback
       descriptor: android.telephony.ims.aidl.IPublishResponseCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onCommandError
           transaction_code_offset: 0
@@ -3212,6 +3231,7 @@ interfaces:
     - name: IRcsConfigCallback
       descriptor: android.telephony.ims.aidl.IRcsConfigCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onConfigurationChanged
           transaction_code_offset: 0
@@ -3273,6 +3293,7 @@ interfaces:
     - name: IRcsUceControllerCallback
       descriptor: android.telephony.ims.aidl.IRcsUceControllerCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onCapabilitiesReceived
           transaction_code_offset: 0
@@ -3336,6 +3357,7 @@ interfaces:
     - name: IRcsUcePublishStateCallback
       descriptor: android.telephony.ims.aidl.IRcsUcePublishStateCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onPublishUpdated
           transaction_code_offset: 0
@@ -3355,6 +3377,7 @@ interfaces:
     - name: ISipDelegate
       descriptor: android.telephony.ims.aidl.ISipDelegate
       oneway: true
+      server_backend: java
       methods:
         - name: sendMessage
           transaction_code_offset: 0
@@ -3423,6 +3446,7 @@ interfaces:
     - name: ISipDelegateConnectionStateCallback
       descriptor: android.telephony.ims.aidl.ISipDelegateConnectionStateCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onCreated
           transaction_code_offset: 0
@@ -3510,6 +3534,7 @@ interfaces:
     - name: ISipDelegateMessageCallback
       descriptor: android.telephony.ims.aidl.ISipDelegateMessageCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onMessageReceived
           transaction_code_offset: 0
@@ -3560,6 +3585,7 @@ interfaces:
     - name: ISipDelegateStateCallback
       descriptor: android.telephony.ims.aidl.ISipDelegateStateCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onCreated
           transaction_code_offset: 0
@@ -3647,6 +3673,7 @@ interfaces:
     - name: ISipTransport
       descriptor: android.telephony.ims.aidl.ISipTransport
       oneway: true
+      server_backend: java
       methods:
         - name: createSipDelegate
           transaction_code_offset: 0
@@ -3704,6 +3731,7 @@ interfaces:
     - name: ISrvccStartedCallback
       descriptor: android.telephony.ims.aidl.ISrvccStartedCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onSrvccCallNotified
           transaction_code_offset: 0
@@ -3727,6 +3755,7 @@ interfaces:
     - name: ISubscribeResponseCallback
       descriptor: android.telephony.ims.aidl.ISubscribeResponseCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onCommandError
           transaction_code_offset: 0

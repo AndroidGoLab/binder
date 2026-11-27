@@ -5,6 +5,7 @@ go_package: com/android/systemui/screenshot/appclips
 interfaces:
     - name: IAppClipsScreenshotHelperService
       descriptor: com.android.systemui.screenshot.appclips.IAppClipsScreenshotHelperService
+      server_backend: java
       methods:
         - name: takeScreenshot
           transaction_code_offset: 0

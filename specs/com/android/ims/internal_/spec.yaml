@@ -5,6 +5,7 @@ go_package: com/android/ims/internal_
 interfaces:
     - name: IImsCallSession
       descriptor: com.android.ims.internal.IImsCallSession
+      server_backend: java
       methods:
         - name: close
           transaction_code_offset: 0
@@ -470,6 +471,7 @@ interfaces:
     - name: IImsCallSessionListener
       descriptor: com.android.ims.internal.IImsCallSessionListener
       oneway: true
+      server_backend: java
       methods:
         - name: callSessionProgressing
           transaction_code_offset: 0
@@ -1378,6 +1380,7 @@ interfaces:
                 canonical: void
     - name: IImsConfig
       descriptor: com.android.ims.internal.IImsConfig
+      server_backend: java
       methods:
         - name: getProvisionedValue
           transaction_code_offset: 0
@@ -1535,6 +1538,7 @@ interfaces:
                 canonical: void
     - name: IImsEcbm
       descriptor: com.android.ims.internal.IImsEcbm
+      server_backend: java
       methods:
         - name: setListener
           transaction_code_offset: 0
@@ -1560,6 +1564,7 @@ interfaces:
     - name: IImsEcbmListener
       descriptor: com.android.ims.internal.IImsEcbmListener
       oneway: true
+      server_backend: java
       methods:
         - name: enteredECBM
           transaction_code_offset: 0
@@ -1576,6 +1581,7 @@ interfaces:
     - name: IImsExternalCallStateListener
       descriptor: com.android.ims.internal.IImsExternalCallStateListener
       oneway: true
+      server_backend: java
       methods:
         - name: onImsExternalCallStateUpdate
           transaction_code_offset: 0
@@ -1599,6 +1605,7 @@ interfaces:
     - name: IImsFeatureStatusCallback
       descriptor: com.android.ims.internal.IImsFeatureStatusCallback
       oneway: true
+      server_backend: java
       methods:
         - name: notifyImsFeatureStatus
           transaction_code_offset: 0
@@ -1614,6 +1621,7 @@ interfaces:
                 canonical: void
     - name: IImsMMTelFeature
       descriptor: com.android.ims.internal.IImsMMTelFeature
+      server_backend: java
       methods:
         - name: startSession
           transaction_code_offset: 0
@@ -1840,6 +1848,7 @@ interfaces:
                 type: IImsMultiEndpoint
     - name: IImsMultiEndpoint
       descriptor: com.android.ims.internal.IImsMultiEndpoint
+      server_backend: java
       methods:
         - name: setListener
           transaction_code_offset: 0
@@ -1864,9 +1873,11 @@ interfaces:
                 canonical: void
     - name: IImsRcsFeature
       descriptor: com.android.ims.internal.IImsRcsFeature
+      server_backend: java
     - name: IImsRegistrationListener
       descriptor: com.android.ims.internal.IImsRegistrationListener
       oneway: true
+      server_backend: java
       methods:
         - name: registrationConnected
           transaction_code_offset: 0
@@ -2041,6 +2052,7 @@ interfaces:
             - UnsupportedAppUsage
     - name: IImsService
       descriptor: com.android.ims.internal.IImsService
+      server_backend: java
       methods:
         - name: open
           transaction_code_offset: 0
@@ -2346,6 +2358,7 @@ interfaces:
                 type: IImsMultiEndpoint
     - name: IImsServiceController
       descriptor: com.android.ims.internal.IImsServiceController
+      server_backend: java
       methods:
         - name: createEmergencyMMTelFeature
           transaction_code_offset: 0
@@ -2459,6 +2472,7 @@ interfaces:
     - name: IImsServiceFeatureCallback
       descriptor: com.android.ims.internal.IImsServiceFeatureCallback
       oneway: true
+      server_backend: java
       methods:
         - name: imsFeatureCreated
           transaction_code_offset: 0
@@ -2523,6 +2537,7 @@ interfaces:
                 canonical: void
     - name: IImsStreamMediaSession
       descriptor: com.android.ims.internal.IImsStreamMediaSession
+      server_backend: java
       methods:
         - name: close
           transaction_code_offset: 0
@@ -2532,6 +2547,7 @@ interfaces:
                 canonical: void
     - name: IImsUt
       descriptor: com.android.ims.internal.IImsUt
+      server_backend: java
       methods:
         - name: close
           transaction_code_offset: 0
@@ -2832,6 +2848,7 @@ interfaces:
     - name: IImsUtListener
       descriptor: com.android.ims.internal.IImsUtListener
       oneway: true
+      server_backend: java
       methods:
         - name: utConfigurationUpdated
           transaction_code_offset: 0
@@ -3076,6 +3093,7 @@ interfaces:
     - name: IImsVideoCallCallback
       descriptor: com.android.ims.internal.IImsVideoCallCallback
       oneway: true
+      server_backend: java
       methods:
         - name: receiveSessionModifyRequest
           transaction_code_offset: 0
@@ -3205,6 +3223,7 @@ interfaces:
     - name: IImsVideoCallProvider
       descriptor: com.android.ims.internal.IImsVideoCallProvider
       oneway: true
+      server_backend: java
       methods:
         - name: setCallback
           transaction_code_offset: 0

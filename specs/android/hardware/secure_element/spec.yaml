@@ -5,6 +5,7 @@ go_package: android/hardware/secure_element
 interfaces:
     - name: ISecureElement
       descriptor: android.hardware.secure_element.ISecureElement
+      server_backend: native
       methods:
         - name: closeChannel
           transaction_code_offset: 0
@@ -131,6 +132,7 @@ interfaces:
         - VintfStability
     - name: ISecureElementCallback
       descriptor: android.hardware.secure_element.ISecureElementCallback
+      server_backend: native
       methods:
         - name: onStateChange
           transaction_code_offset: 0

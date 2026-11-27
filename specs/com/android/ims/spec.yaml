@@ -6,6 +6,7 @@ interfaces:
     - name: ImsConfigListener
       descriptor: com.android.ims.ImsConfigListener
       oneway: true
+      server_backend: java
       methods:
         - name: onGetFeatureResponse
           transaction_code_offset: 0

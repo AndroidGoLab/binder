@@ -5,6 +5,7 @@ go_package: android/media/tv/tuner
 interfaces:
     - name: ITunerDemux
       descriptor: android.media.tv.tuner.ITunerDemux
+      server_backend: native
       methods:
         - name: setFrontendDataSource
           transaction_code_offset: 0
@@ -158,6 +159,7 @@ interfaces:
                 canonical: void
     - name: ITunerDescrambler
       descriptor: android.media.tv.tuner.ITunerDescrambler
+      server_backend: native
       methods:
         - name: setDemuxSource
           transaction_code_offset: 0
@@ -242,6 +244,7 @@ interfaces:
                 canonical: void
     - name: ITunerDvr
       descriptor: android.media.tv.tuner.ITunerDvr
+      server_backend: native
       methods:
         - name: getQueueDesc
           transaction_code_offset: 0
@@ -344,6 +347,7 @@ interfaces:
                 canonical: void
     - name: ITunerDvrCallback
       descriptor: android.media.tv.tuner.ITunerDvrCallback
+      server_backend: native
       methods:
         - name: onRecordStatus
           transaction_code_offset: 0
@@ -377,6 +381,7 @@ interfaces:
                 canonical: void
     - name: ITunerFilter
       descriptor: android.media.tv.tuner.ITunerFilter
+      server_backend: native
       methods:
         - name: getId
           transaction_code_offset: 0
@@ -581,6 +586,7 @@ interfaces:
                 canonical: void
     - name: ITunerFilterCallback
       descriptor: android.media.tv.tuner.ITunerFilterCallback
+      server_backend: native
       methods:
         - name: onFilterStatus
           transaction_code_offset: 0
@@ -615,6 +621,7 @@ interfaces:
                 canonical: void
     - name: ITunerFrontend
       descriptor: android.media.tv.tuner.ITunerFrontend
+      server_backend: native
       methods:
         - name: setCallback
           transaction_code_offset: 0
@@ -792,6 +799,7 @@ interfaces:
             is_array: true
     - name: ITunerFrontendCallback
       descriptor: android.media.tv.tuner.ITunerFrontendCallback
+      server_backend: native
       methods:
         - name: onEvent
           transaction_code_offset: 0
@@ -833,6 +841,7 @@ interfaces:
                 canonical: void
     - name: ITunerLnb
       descriptor: android.media.tv.tuner.ITunerLnb
+      server_backend: native
       methods:
         - name: setCallback
           transaction_code_offset: 0
@@ -916,6 +925,7 @@ interfaces:
                 canonical: void
     - name: ITunerLnbCallback
       descriptor: android.media.tv.tuner.ITunerLnbCallback
+      server_backend: native
       methods:
         - name: onEvent
           transaction_code_offset: 0
@@ -948,6 +958,7 @@ interfaces:
                 canonical: void
     - name: ITunerService
       descriptor: android.media.tv.tuner.ITunerService
+      server_backend: native
       methods:
         - name: getFrontendIds
           transaction_code_offset: 0
@@ -1173,6 +1184,7 @@ interfaces:
         - SuppressWarnings
     - name: ITunerTimeFilter
       descriptor: android.media.tv.tuner.ITunerTimeFilter
+      server_backend: native
       methods:
         - name: setTimeStamp
           transaction_code_offset: 0

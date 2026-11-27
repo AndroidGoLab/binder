@@ -5,6 +5,7 @@ go_package: com/android/server/bluetooth
 interfaces:
     - name: SystemServiceMessage
       descriptor: com.android.server.bluetooth.SystemServiceMessage
+      server_backend: native
       nested_types:
         - SystemServiceMessage.RegisterAdapter
         - SystemServiceMessage.UnregisterAdapter

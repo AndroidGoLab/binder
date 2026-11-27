@@ -5,6 +5,7 @@ go_package: android/hardware/camera2
 interfaces:
     - name: ICameraDeviceCallbacks
       descriptor: android.hardware.camera2.ICameraDeviceCallbacks
+      server_backend: java
       methods:
         - name: onDeviceError
           transaction_code_offset: 0
@@ -155,6 +156,7 @@ interfaces:
           value: "6"
     - name: ICameraDeviceUser
       descriptor: android.hardware.camera2.ICameraDeviceUser
+      server_backend: native
       methods:
         - name: disconnect
           transaction_code_offset: 0
@@ -527,6 +529,7 @@ interfaces:
           value: "3"
     - name: ICameraInjectionCallback
       descriptor: android.hardware.camera2.ICameraInjectionCallback
+      server_backend: java
       methods:
         - name: onInjectionError
           transaction_code_offset: 0
@@ -556,6 +559,7 @@ interfaces:
           value: "2"
     - name: ICameraInjectionSession
       descriptor: android.hardware.camera2.ICameraInjectionSession
+      server_backend: native
       methods:
         - name: stopInjection
           transaction_code_offset: 0
@@ -566,6 +570,7 @@ interfaces:
                 canonical: void
     - name: ICameraOfflineSession
       descriptor: android.hardware.camera2.ICameraOfflineSession
+      server_backend: native
       methods:
         - name: disconnect
           transaction_code_offset: 0

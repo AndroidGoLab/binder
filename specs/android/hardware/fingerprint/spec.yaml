@@ -6,6 +6,7 @@ interfaces:
     - name: IFingerprintAuthenticatorsRegisteredCallback
       descriptor: android.hardware.fingerprint.IFingerprintAuthenticatorsRegisteredCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onAllAuthenticatorsRegistered
           transaction_code_offset: 0
@@ -29,6 +30,7 @@ interfaces:
     - name: IFingerprintClientActiveCallback
       descriptor: android.hardware.fingerprint.IFingerprintClientActiveCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onClientActiveChanged
           transaction_code_offset: 0
@@ -44,6 +46,7 @@ interfaces:
                 canonical: void
     - name: IFingerprintService
       descriptor: android.hardware.fingerprint.IFingerprintService
+      server_backend: java
       methods:
         - name: createTestSession
           transaction_code_offset: 0
@@ -1083,6 +1086,7 @@ interfaces:
     - name: IFingerprintServiceReceiver
       descriptor: android.hardware.fingerprint.IFingerprintServiceReceiver
       oneway: true
+      server_backend: java
       methods:
         - name: onEnrollResult
           transaction_code_offset: 0
@@ -1266,6 +1270,7 @@ interfaces:
     - name: ISidefpsController
       descriptor: android.hardware.fingerprint.ISidefpsController
       oneway: true
+      server_backend: java
       methods:
         - name: show
           transaction_code_offset: 0
@@ -1299,6 +1304,7 @@ interfaces:
     - name: IUdfpsOverlayController
       descriptor: android.hardware.fingerprint.IUdfpsOverlayController
       oneway: true
+      server_backend: java
       methods:
         - name: showUdfpsOverlay
           transaction_code_offset: 0
@@ -1407,6 +1413,7 @@ interfaces:
     - name: IUdfpsOverlayControllerCallback
       descriptor: android.hardware.fingerprint.IUdfpsOverlayControllerCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onUserCanceled
           transaction_code_offset: 0
@@ -1417,6 +1424,7 @@ interfaces:
     - name: IUdfpsRefreshRateRequestCallback
       descriptor: android.hardware.fingerprint.IUdfpsRefreshRateRequestCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onRequestEnabled
           transaction_code_offset: 0

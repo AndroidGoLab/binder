@@ -5,6 +5,7 @@ go_package: android/hardware/media/bufferpool2
 interfaces:
     - name: IAccessor
       descriptor: android.hardware.media.bufferpool2.IAccessor
+      server_backend: native
       methods:
         - name: connect
           transaction_code_offset: 0
@@ -29,6 +30,7 @@ interfaces:
         - VintfStability
     - name: IClientManager
       descriptor: android.hardware.media.bufferpool2.IClientManager
+      server_backend: native
       methods:
         - name: registerSender
           transaction_code_offset: 0
@@ -70,6 +72,7 @@ interfaces:
         - VintfStability
     - name: IConnection
       descriptor: android.hardware.media.bufferpool2.IConnection
+      server_backend: native
       methods:
         - name: fetch
           transaction_code_offset: 0
@@ -103,6 +106,7 @@ interfaces:
         - VintfStability
     - name: IObserver
       descriptor: android.hardware.media.bufferpool2.IObserver
+      server_backend: native
       methods:
         - name: onMessage
           transaction_code_offset: 0

@@ -5,6 +5,7 @@ go_package: android/permission
 interfaces:
     - name: ILegacyPermissionManager
       descriptor: android.permission.ILegacyPermissionManager
+      server_backend: java
       methods:
         - name: checkDeviceIdentifierAccess
           transaction_code_offset: 0
@@ -204,6 +205,7 @@ interfaces:
     - name: IOnPermissionsChangeListener
       descriptor: android.permission.IOnPermissionsChangeListener
       oneway: true
+      server_backend: java
       methods:
         - name: onPermissionsChanged
           transaction_code_offset: 0
@@ -224,6 +226,7 @@ interfaces:
                 canonical: void
     - name: IPermissionChecker
       descriptor: android.permission.IPermissionChecker
+      server_backend: java
       methods:
         - name: checkPermission
           transaction_code_offset: 0
@@ -345,6 +348,7 @@ interfaces:
     - name: IPermissionController
       descriptor: android.permission.IPermissionController
       oneway: true
+      server_backend: java
       methods:
         - name: revokeRuntimePermissions
           transaction_code_offset: 0
@@ -779,6 +783,7 @@ interfaces:
                 canonical: void
     - name: IPermissionManager
       descriptor: android.permission.IPermissionManager
+      server_backend: java
       methods:
         - name: getAllPermissionGroups
           transaction_code_offset: 0

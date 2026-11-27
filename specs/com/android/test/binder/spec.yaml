@@ -5,8 +5,10 @@ go_package: com/android/test/binder
 interfaces:
     - name: IFoo
       descriptor: com.android.test.binder.IFoo
+      server_backend: java
     - name: IFooProvider
       descriptor: com.android.test.binder.IFooProvider
+      server_backend: java
       methods:
         - name: createFoo
           transaction_code_offset: 0

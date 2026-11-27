@@ -6,6 +6,7 @@ interfaces:
     - name: ICheckCredentialProgressCallback
       descriptor: com.android.internal.widget.ICheckCredentialProgressCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onCredentialVerified
           transaction_code_offset: 0
@@ -15,6 +16,7 @@ interfaces:
                 canonical: void
     - name: ILockSettings
       descriptor: com.android.internal.widget.ILockSettings
+      server_backend: java
       methods:
         - name: setBoolean
           transaction_code_offset: 0
@@ -1041,6 +1043,7 @@ interfaces:
                 canonical: void
     - name: IRemoteViewsFactory
       descriptor: com.android.internal.widget.IRemoteViewsFactory
+      server_backend: java
       methods:
         - name: onDataSetChanged
           transaction_code_offset: 0
@@ -1156,6 +1159,7 @@ interfaces:
     - name: IWeakEscrowTokenActivatedListener
       descriptor: com.android.internal.widget.IWeakEscrowTokenActivatedListener
       oneway: true
+      server_backend: java
       methods:
         - name: onWeakEscrowTokenActivated
           transaction_code_offset: 0
@@ -1177,6 +1181,7 @@ interfaces:
     - name: IWeakEscrowTokenRemovedListener
       descriptor: com.android.internal.widget.IWeakEscrowTokenRemovedListener
       oneway: true
+      server_backend: java
       methods:
         - name: onWeakEscrowTokenRemoved
           transaction_code_offset: 0

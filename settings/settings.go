@@ -96,7 +96,6 @@ func (c *Client) Get(
 		Pid:         int32(os.Getpid()),
 		Uid:         int32(os.Getuid()),
 		PackageName: callingPackage(),
-		Next:        []content.AttributionSourceState{},
 	}
 	reply, err := c.provider.Call(ctx, attr, authority, "GET_"+string(table), &name, nil)
 	if err != nil {

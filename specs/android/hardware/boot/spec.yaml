@@ -5,6 +5,7 @@ go_package: android/hardware/boot
 interfaces:
     - name: IBootControl
       descriptor: android.hardware.boot.IBootControl
+      server_backend: native
       methods:
         - name: getActiveBootSlot
           transaction_code_offset: 0

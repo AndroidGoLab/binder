@@ -6,6 +6,7 @@ interfaces:
     - name: ISliceListener
       descriptor: android.app.slice.ISliceListener
       oneway: true
+      server_backend: java
       methods:
         - name: onSliceUpdated
           transaction_code_offset: 0
@@ -24,6 +25,7 @@ interfaces:
                 canonical: void
     - name: ISliceManager
       descriptor: android.app.slice.ISliceManager
+      server_backend: java
       methods:
         - name: pinSlice
           transaction_code_offset: 0

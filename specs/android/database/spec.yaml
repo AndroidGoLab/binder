@@ -5,6 +5,7 @@ go_package: android/database
 interfaces:
     - name: IContentObserver
       descriptor: android.database.IContentObserver
+      server_backend: java
       methods:
         - name: onChange
           transaction_code_offset: 0

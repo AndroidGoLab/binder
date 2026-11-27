@@ -5,6 +5,7 @@ go_package: com/android/printspooler/renderer
 interfaces:
     - name: IPdfEditor
       descriptor: com.android.printspooler.renderer.IPdfEditor
+      server_backend: java
       methods:
         - name: openDocument
           transaction_code_offset: 0
@@ -71,6 +72,7 @@ interfaces:
                 canonical: void
     - name: IPdfRenderer
       descriptor: com.android.printspooler.renderer.IPdfRenderer
+      server_backend: java
       methods:
         - name: openDocument
           transaction_code_offset: 0

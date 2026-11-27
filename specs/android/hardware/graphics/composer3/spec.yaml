@@ -5,6 +5,7 @@ go_package: android/hardware/graphics/composer3
 interfaces:
     - name: IComposer
       descriptor: android.hardware.graphics.composer3.IComposer
+      server_backend: native
       methods:
         - name: createClient
           transaction_code_offset: 0
@@ -31,6 +32,7 @@ interfaces:
         - VintfStability
     - name: IComposerCallback
       descriptor: android.hardware.graphics.composer3.IComposerCallback
+      server_backend: native
       methods:
         - name: onHotplug
           transaction_code_offset: 0
@@ -171,6 +173,7 @@ interfaces:
         - VintfStability
     - name: IComposerClient
       descriptor: android.hardware.graphics.composer3.IComposerClient
+      server_backend: native
       methods:
         - name: createLayer
           transaction_code_offset: 0

@@ -5,6 +5,7 @@ go_package: android/hardware/audio/core
 interfaces:
     - name: IBluetooth
       descriptor: android.hardware.audio.core.IBluetooth
+      server_backend: native
       methods:
         - name: setScoConfig
           transaction_code_offset: 0
@@ -47,6 +48,7 @@ interfaces:
         - VintfStability
     - name: IBluetoothA2dp
       descriptor: android.hardware.audio.core.IBluetoothA2dp
+      server_backend: native
       methods:
         - name: isEnabled
           transaction_code_offset: 0
@@ -92,6 +94,7 @@ interfaces:
         - VintfStability
     - name: IBluetoothLe
       descriptor: android.hardware.audio.core.IBluetoothLe
+      server_backend: native
       methods:
         - name: isEnabled
           transaction_code_offset: 0
@@ -137,6 +140,7 @@ interfaces:
         - VintfStability
     - name: IConfig
       descriptor: android.hardware.audio.core.IConfig
+      server_backend: native
       methods:
         - name: getSurroundSoundConfig
           transaction_code_offset: 0
@@ -158,6 +162,7 @@ interfaces:
         - VintfStability
     - name: IModule
       descriptor: android.hardware.audio.core.IModule
+      server_backend: native
       methods:
         - name: setModuleDebug
           transaction_code_offset: 0
@@ -679,6 +684,7 @@ interfaces:
     - name: IStreamCallback
       descriptor: android.hardware.audio.core.IStreamCallback
       oneway: true
+      server_backend: native
       methods:
         - name: onTransferReady
           transaction_code_offset: 0
@@ -702,6 +708,7 @@ interfaces:
         - VintfStability
     - name: IStreamCommon
       descriptor: android.hardware.audio.core.IStreamCommon
+      server_backend: native
       methods:
         - name: close
           transaction_code_offset: 0
@@ -801,6 +808,7 @@ interfaces:
         - VintfStability
     - name: IStreamIn
       descriptor: android.hardware.audio.core.IStreamIn
+      server_backend: native
       methods:
         - name: getStreamCommon
           transaction_code_offset: 0
@@ -917,6 +925,7 @@ interfaces:
         - VintfStability
     - name: IStreamOut
       descriptor: android.hardware.audio.core.IStreamOut
+      server_backend: native
       methods:
         - name: getStreamCommon
           transaction_code_offset: 0
@@ -1095,6 +1104,7 @@ interfaces:
     - name: IStreamOutEventCallback
       descriptor: android.hardware.audio.core.IStreamOutEventCallback
       oneway: true
+      server_backend: native
       methods:
         - name: onCodecFormatChanged
           transaction_code_offset: 0
@@ -1130,6 +1140,7 @@ interfaces:
         - VintfStability
     - name: ITelephony
       descriptor: android.hardware.audio.core.ITelephony
+      server_backend: native
       methods:
         - name: getSupportedAudioModes
           transaction_code_offset: 0

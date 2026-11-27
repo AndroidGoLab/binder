@@ -5,6 +5,7 @@ go_package: com/android/frameworks/perftests/am/util
 interfaces:
     - name: ICommandReceiver
       descriptor: com.android.frameworks.perftests.am.util.ICommandReceiver
+      server_backend: java
       methods:
         - name: sendCommand
           transaction_code_offset: 0
@@ -49,6 +50,7 @@ interfaces:
                 canonical: void
     - name: ITimeReceiverCallback
       descriptor: com.android.frameworks.perftests.am.util.ITimeReceiverCallback
+      server_backend: java
       methods:
         - name: sendTime
           transaction_code_offset: 0

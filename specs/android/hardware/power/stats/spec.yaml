@@ -5,6 +5,7 @@ go_package: android/hardware/power/stats
 interfaces:
     - name: IPowerStats
       descriptor: android.hardware.power.stats.IPowerStats
+      server_backend: native
       methods:
         - name: getPowerEntityInfo
           transaction_code_offset: 0

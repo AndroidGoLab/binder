@@ -6,6 +6,7 @@ interfaces:
     - name: IOnDeviceIntelligenceService
       descriptor: android.service.ondeviceintelligence.IOnDeviceIntelligenceService
       oneway: true
+      server_backend: java
       methods:
         - name: getVersion
           transaction_code_offset: 0
@@ -178,6 +179,7 @@ interfaces:
     - name: IOnDeviceTrustedInferenceService
       descriptor: android.service.ondeviceintelligence.IOnDeviceTrustedInferenceService
       oneway: true
+      server_backend: java
       methods:
         - name: registerRemoteStorageService
           transaction_code_offset: 0
@@ -364,6 +366,7 @@ interfaces:
                 canonical: void
     - name: IProcessingUpdateStatusCallback
       descriptor: android.service.ondeviceintelligence.IProcessingUpdateStatusCallback
+      server_backend: java
       methods:
         - name: onSuccess
           transaction_code_offset: 0
@@ -401,6 +404,7 @@ interfaces:
     - name: IRemoteProcessingService
       descriptor: android.service.ondeviceintelligence.IRemoteProcessingService
       oneway: true
+      server_backend: java
       methods:
         - name: updateProcessingState
           transaction_code_offset: 0
@@ -428,6 +432,7 @@ interfaces:
     - name: IRemoteStorageService
       descriptor: android.service.ondeviceintelligence.IRemoteStorageService
       oneway: true
+      server_backend: java
       methods:
         - name: getReadOnlyFileDescriptor
           transaction_code_offset: 0

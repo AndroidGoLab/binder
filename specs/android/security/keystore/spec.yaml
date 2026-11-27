@@ -5,6 +5,7 @@ go_package: android/security/keystore
 interfaces:
     - name: IKeyAttestationApplicationIdProvider
       descriptor: android.security.keystore.IKeyAttestationApplicationIdProvider
+      server_backend: java
       methods:
         - name: getKeyAttestationApplicationId
           transaction_code_offset: 0

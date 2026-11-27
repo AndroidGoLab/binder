@@ -5,6 +5,7 @@ go_package: android/hardware/net/nlinterceptor
 interfaces:
     - name: IInterceptor
       descriptor: android.hardware.net.nlinterceptor.IInterceptor
+      server_backend: native
       methods:
         - name: createSocket
           transaction_code_offset: 0

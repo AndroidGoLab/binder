@@ -5,6 +5,7 @@ go_package: android/hardware/security/authgraph
 interfaces:
     - name: IAuthGraphKeyExchange
       descriptor: android.hardware.security.authgraph.IAuthGraphKeyExchange
+      server_backend: native
       methods:
         - name: create
           transaction_code_offset: 0

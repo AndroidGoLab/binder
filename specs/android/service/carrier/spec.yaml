@@ -5,6 +5,7 @@ go_package: android/service/carrier
 interfaces:
     - name: IApnSourceService
       descriptor: android.service.carrier.IApnSourceService
+      server_backend: java
       methods:
         - name: getApns
           transaction_code_offset: 0
@@ -24,6 +25,7 @@ interfaces:
     - name: ICarrierMessagingCallback
       descriptor: android.service.carrier.ICarrierMessagingCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onFilterComplete
           transaction_code_offset: 0
@@ -106,9 +108,11 @@ interfaces:
                 canonical: void
     - name: ICarrierMessagingClientService
       descriptor: android.service.carrier.ICarrierMessagingClientService
+      server_backend: java
     - name: ICarrierMessagingService
       descriptor: android.service.carrier.ICarrierMessagingService
       oneway: true
+      server_backend: java
       methods:
         - name: filterSms
           transaction_code_offset: 0
@@ -341,6 +345,7 @@ interfaces:
                 canonical: void
     - name: ICarrierService
       descriptor: android.service.carrier.ICarrierService
+      server_backend: java
       methods:
         - name: getCarrierConfig
           transaction_code_offset: 0

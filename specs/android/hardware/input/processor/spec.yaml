@@ -5,6 +5,7 @@ go_package: android/hardware/input/processor
 interfaces:
     - name: IInputProcessor
       descriptor: android.hardware.input.processor.IInputProcessor
+      server_backend: native
       methods:
         - name: classify
           transaction_code_offset: 0

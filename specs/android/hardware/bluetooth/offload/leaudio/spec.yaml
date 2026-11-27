@@ -5,6 +5,7 @@ go_package: android/hardware/bluetooth/offload/leaudio
 interfaces:
     - name: IHciProxy
       descriptor: android.hardware.bluetooth.offload.leaudio.IHciProxy
+      server_backend: native
       methods:
         - name: registerCallbacks
           transaction_code_offset: 0
@@ -50,6 +51,7 @@ interfaces:
                 canonical: void
     - name: IHciProxyCallbacks
       descriptor: android.hardware.bluetooth.offload.leaudio.IHciProxyCallbacks
+      server_backend: native
       methods:
         - name: startStream
           transaction_code_offset: 0

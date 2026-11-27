@@ -5,6 +5,7 @@ go_package: android/hardware/biometrics/fingerprint
 interfaces:
     - name: IFingerprint
       descriptor: android.hardware.biometrics.fingerprint.IFingerprint
+      server_backend: java
       methods:
         - name: getSensorProps
           transaction_code_offset: 0
@@ -48,6 +49,7 @@ interfaces:
         - VintfStability
     - name: ISession
       descriptor: android.hardware.biometrics.fingerprint.ISession
+      server_backend: java
       methods:
         - name: generateChallenge
           transaction_code_offset: 0
@@ -359,6 +361,7 @@ interfaces:
         - VintfStability
     - name: ISessionCallback
       descriptor: android.hardware.biometrics.fingerprint.ISessionCallback
+      server_backend: java
       methods:
         - name: onChallengeGenerated
           transaction_code_offset: 0

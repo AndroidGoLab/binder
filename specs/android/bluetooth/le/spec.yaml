@@ -6,6 +6,7 @@ interfaces:
     - name: IAdvertisingSetCallback
       descriptor: android.bluetooth.le.IAdvertisingSetCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onAdvertisingSetStarted
           transaction_code_offset: 0
@@ -230,6 +231,7 @@ interfaces:
     - name: IDistanceMeasurementCallback
       descriptor: android.bluetooth.le.IDistanceMeasurementCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onStarted
           transaction_code_offset: 0
@@ -314,6 +316,7 @@ interfaces:
     - name: IPeriodicAdvertisingCallback
       descriptor: android.bluetooth.le.IPeriodicAdvertisingCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onSyncEstablished
           transaction_code_offset: 0
@@ -431,6 +434,7 @@ interfaces:
     - name: IScannerCallback
       descriptor: android.bluetooth.le.IScannerCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onScannerRegistered
           transaction_code_offset: 0

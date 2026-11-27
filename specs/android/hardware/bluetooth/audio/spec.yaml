@@ -5,6 +5,7 @@ go_package: android/hardware/bluetooth/audio
 interfaces:
     - name: IBluetoothAudioPort
       descriptor: android.hardware.bluetooth.audio.IBluetoothAudioPort
+      server_backend: native
       methods:
         - name: getPresentationPosition
           transaction_code_offset: 0
@@ -87,6 +88,7 @@ interfaces:
         - VintfStability
     - name: IBluetoothAudioProvider
       descriptor: android.hardware.bluetooth.audio.IBluetoothAudioProvider
+      server_backend: native
       methods:
         - name: endSession
           transaction_code_offset: 0
@@ -511,6 +513,7 @@ interfaces:
         - VintfStability
     - name: IBluetoothAudioProviderFactory
       descriptor: android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory
+      server_backend: native
       methods:
         - name: getProviderCapabilities
           transaction_code_offset: 0

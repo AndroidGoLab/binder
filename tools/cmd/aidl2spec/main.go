@@ -188,7 +188,7 @@ func runExplicitFiles(
 	}
 
 	allDefs := r.Registry.All()
-	specs := convertToSpecs(allDefs, r.DefinitionDocuments)
+	specs := convertToSpecs(allDefs, r.DefinitionDocuments, nil)
 
 	return spec.WriteAllSpecs(outputDir, specs)
 }
@@ -254,7 +254,13 @@ func runDiscovery(
 	allDefs := r.Registry.All()
 	fmt.Fprintf(os.Stderr, "Total definitions: %d\n", len(allDefs))
 
-	specs := convertToSpecs(allDefs, r.DefinitionDocuments)
+	fmt.Fprintf(os.Stderr, "Scanning Java stub implementations...\n")
+	backends, err := loadServerBackends(absThirdparty)
+	if err != nil {
+		return fmt.Errorf("scanning Java stub implementations: %w", err)
+	}
+
+	specs := convertToSpecs(allDefs, r.DefinitionDocuments, backends)
 
 	if fetchVersions {
 		if err := embedVersionCodes(absThirdparty, defaultAPI, specs); err != nil {
@@ -278,10 +284,11 @@ func runDiscovery(
 }
 
 // convertToSpecs converts the resolver's type registry into spec.PackageSpec
-// grouped by Go package.
+// grouped by Go package. A nil backends leaves ServerBackend empty.
 func convertToSpecs(
 	allDefs map[string]parser.Definition,
 	documents map[string]*parser.Document,
+	backends *serverBackends,
 ) map[string]*spec.PackageSpec {
 	specs := map[string]*spec.PackageSpec{}
 
@@ -315,6 +322,9 @@ func convertToSpecs(
 		}
 
 		convertDefinition(ps, typeName, qualifiedName, def)
+		if _, isIface := def.(*parser.InterfaceDecl); isIface {
+			ps.Interfaces[len(ps.Interfaces)-1].ServerBackend = backends.backend(qualifiedName, doc.Package.Pos.Filename)
+		}
 	}
 
 	// Sort all slices within each package spec for deterministic output.

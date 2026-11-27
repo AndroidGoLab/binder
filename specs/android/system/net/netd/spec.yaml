@@ -5,6 +5,7 @@ go_package: android/system/net/netd
 interfaces:
     - name: INetd
       descriptor: android.system.net.netd.INetd
+      server_backend: native
       methods:
         - name: addInterfaceToOemNetwork
           transaction_code_offset: 0

@@ -5,6 +5,7 @@ go_package: android/media/metrics
 interfaces:
     - name: IMediaMetricsManager
       descriptor: android.media.metrics.IMediaMetricsManager
+      server_backend: java
       methods:
         - name: reportPlaybackMetrics
           transaction_code_offset: 0

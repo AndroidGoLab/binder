@@ -5,6 +5,7 @@ go_package: android/hardware/nfc
 interfaces:
     - name: INfc
       descriptor: android.hardware.nfc.INfc
+      server_backend: native
       methods:
         - name: open
           transaction_code_offset: 0
@@ -105,6 +106,7 @@ interfaces:
         - VintfStability
     - name: INfcClientCallback
       descriptor: android.hardware.nfc.INfcClientCallback
+      server_backend: native
       methods:
         - name: sendData
           transaction_code_offset: 0

@@ -5,6 +5,7 @@ go_package: android/hardware/automotive/evs
 interfaces:
     - name: IEvsCamera
       descriptor: android.hardware.automotive.evs.IEvsCamera
+      server_backend: native
       methods:
         - name: doneWithFrame
           transaction_code_offset: 0
@@ -237,6 +238,7 @@ interfaces:
     - name: IEvsCameraStream
       descriptor: android.hardware.automotive.evs.IEvsCameraStream
       oneway: true
+      server_backend: native
       methods:
         - name: deliverFrame
           transaction_code_offset: 0
@@ -273,6 +275,7 @@ interfaces:
         - VintfStability
     - name: IEvsDisplay
       descriptor: android.hardware.automotive.evs.IEvsDisplay
+      server_backend: native
       methods:
         - name: getDisplayInfo
           transaction_code_offset: 0
@@ -332,6 +335,7 @@ interfaces:
         - VintfStability
     - name: IEvsEnumerator
       descriptor: android.hardware.automotive.evs.IEvsEnumerator
+      server_backend: native
       methods:
         - name: closeCamera
           transaction_code_offset: 0
@@ -523,6 +527,7 @@ interfaces:
     - name: IEvsEnumeratorStatusCallback
       descriptor: android.hardware.automotive.evs.IEvsEnumeratorStatusCallback
       oneway: true
+      server_backend: native
       methods:
         - name: deviceStatusChanged
           transaction_code_offset: 0
@@ -544,6 +549,7 @@ interfaces:
         - VintfStability
     - name: IEvsUltrasonicsArray
       descriptor: android.hardware.automotive.evs.IEvsUltrasonicsArray
+      server_backend: native
       methods:
         - name: doneWithDataFrame
           transaction_code_offset: 0
@@ -606,6 +612,7 @@ interfaces:
         - VintfStability
     - name: IEvsUltrasonicsArrayStream
       descriptor: android.hardware.automotive.evs.IEvsUltrasonicsArrayStream
+      server_backend: native
       methods:
         - name: deliverDataFrame
           transaction_code_offset: 0

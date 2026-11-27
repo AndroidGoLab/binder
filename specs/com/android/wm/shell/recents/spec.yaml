@@ -5,6 +5,7 @@ go_package: com/android/wm/shell/recents
 interfaces:
     - name: IRecentTasks
       descriptor: com.android.wm.shell.recents.IRecentTasks
+      server_backend: java
       methods:
         - name: registerRecentTasksListener
           transaction_code_offset: 0
@@ -127,6 +128,7 @@ interfaces:
     - name: IRecentTasksListener
       descriptor: com.android.wm.shell.recents.IRecentTasksListener
       oneway: true
+      server_backend: java
       methods:
         - name: onRecentTasksChanged
           transaction_code_offset: 0

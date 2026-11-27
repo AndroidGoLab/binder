@@ -3,6 +3,7 @@ package content
 import (
 	"bytes"
 	"context"
+	"encoding/binary"
 	"testing"
 
 	"github.com/AndroidGoLab/binder/android/os"
@@ -43,7 +44,8 @@ func TestContentProviderCallWire(t *testing.T) {
 
 	transport := &providerCallTransport{reply: reply}
 	proxy := NewContentProviderProxy(binder.NewProxyBinder(transport, binder.CallerIdentity{}, 1))
-	attr := AttributionSourceState{Uid: 2000, PackageName: "com.android.shell", Next: []AttributionSourceState{}}
+	// Next stays nil: the non-@nullable parcelable field is sent as empty.
+	attr := AttributionSourceState{Uid: 2000, PackageName: "com.android.shell"}
 	arg := "screen_off_timeout"
 	got, err := proxy.Call(ctx, attr, "settings", "GET_system", &arg, nil)
 	require.NoError(t, err)
@@ -54,6 +56,8 @@ func TestContentProviderCallWire(t *testing.T) {
 	require.Equal(t, binder.FirstCallTransaction+20, transport.code)
 	body := parcel.New()
 	require.NoError(t, attr.MarshalParcel(ctx, body))
+	// Next is the last field; its length word must be 0, not null (-1).
+	require.Equal(t, uint32(0), binary.LittleEndian.Uint32(body.Data()[len(body.Data())-4:]))
 	body.WriteString16("settings")
 	body.WriteString16("GET_system")
 	body.WriteString16(arg)

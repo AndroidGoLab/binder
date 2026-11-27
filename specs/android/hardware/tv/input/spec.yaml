@@ -5,6 +5,7 @@ go_package: android/hardware/tv/input
 interfaces:
     - name: ITvInput
       descriptor: android.hardware.tv.input.ITvInput
+      server_backend: native
       methods:
         - name: closeStream
           transaction_code_offset: 0
@@ -158,6 +159,7 @@ interfaces:
         - VintfStability
     - name: ITvInputCallback
       descriptor: android.hardware.tv.input.ITvInputCallback
+      server_backend: native
       methods:
         - name: notify
           transaction_code_offset: 0

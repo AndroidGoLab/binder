@@ -5,6 +5,7 @@ go_package: aaudio
 interfaces:
     - name: IAAudioClient
       descriptor: aaudio.IAAudioClient
+      server_backend: native
       methods:
         - name: onStreamChange
           transaction_code_offset: 0
@@ -31,6 +32,7 @@ interfaces:
                 canonical: void
     - name: IAAudioService
       descriptor: aaudio.IAAudioService
+      server_backend: native
       methods:
         - name: registerClient
           transaction_code_offset: 0

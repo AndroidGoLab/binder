@@ -6,6 +6,7 @@ interfaces:
     - name: ITimeDetectorListener
       descriptor: android.app.time.ITimeDetectorListener
       oneway: true
+      server_backend: java
       methods:
         - name: onChange
           transaction_code_offset: 0
@@ -16,6 +17,7 @@ interfaces:
     - name: ITimeZoneDetectorListener
       descriptor: android.app.time.ITimeZoneDetectorListener
       oneway: true
+      server_backend: java
       methods:
         - name: onChange
           transaction_code_offset: 0

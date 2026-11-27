@@ -6,6 +6,7 @@ interfaces:
     - name: IRadioSim
       descriptor: android.hardware.radio.sim.IRadioSim
       oneway: true
+      server_backend: native
       methods:
         - name: areUiccApplicationsEnabled
           transaction_code_offset: 0
@@ -814,6 +815,7 @@ interfaces:
     - name: IRadioSimIndication
       descriptor: android.hardware.radio.sim.IRadioSimIndication
       oneway: true
+      server_backend: native
       methods:
         - name: carrierInfoForImsiEncryption
           transaction_code_offset: 0
@@ -1042,6 +1044,7 @@ interfaces:
     - name: IRadioSimResponse
       descriptor: android.hardware.radio.sim.IRadioSimResponse
       oneway: true
+      server_backend: native
       methods:
         - name: acknowledgeRequest
           transaction_code_offset: 0

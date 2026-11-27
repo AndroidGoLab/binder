@@ -6,6 +6,7 @@ interfaces:
     - name: IDisplayPortAltModeInfoListener
       descriptor: android.hardware.usb.IDisplayPortAltModeInfoListener
       oneway: true
+      server_backend: java
       methods:
         - name: onDisplayPortAltModeInfoChanged
           transaction_code_offset: 0
@@ -31,6 +32,7 @@ interfaces:
     - name: IUsb
       descriptor: android.hardware.usb.IUsb
       oneway: true
+      server_backend: native
       methods:
         - name: enableContaminantPresenceDetection
           transaction_code_offset: 0
@@ -196,6 +198,7 @@ interfaces:
     - name: IUsbCallback
       descriptor: android.hardware.usb.IUsbCallback
       oneway: true
+      server_backend: java
       methods:
         - name: notifyPortStatusChange
           transaction_code_offset: 0
@@ -430,6 +433,7 @@ interfaces:
         - VintfStability
     - name: IUsbManager
       descriptor: android.hardware.usb.IUsbManager
+      server_backend: java
       methods:
         - name: getDeviceList
           transaction_code_offset: 0
@@ -1332,6 +1336,7 @@ interfaces:
     - name: IUsbOperationInternal
       descriptor: android.hardware.usb.IUsbOperationInternal
       oneway: true
+      server_backend: java
       methods:
         - name: onOperationComplete
           transaction_code_offset: 0
@@ -1348,6 +1353,7 @@ interfaces:
                 canonical: void
     - name: IUsbSerialReader
       descriptor: android.hardware.usb.IUsbSerialReader
+      server_backend: java
       methods:
         - name: getSerial
           transaction_code_offset: 0

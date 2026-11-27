@@ -5,6 +5,7 @@ go_package: android/gui
 interfaces:
     - name: IDisplayEventConnection
       descriptor: android.gui.IDisplayEventConnection
+      server_backend: native
       methods:
         - name: stealReceiveChannel
           transaction_code_offset: 0
@@ -60,6 +61,7 @@ interfaces:
     - name: IFpsListener
       descriptor: android.gui.IFpsListener
       oneway: true
+      server_backend: native
       methods:
         - name: onFpsReported
           transaction_code_offset: 0
@@ -75,6 +77,7 @@ interfaces:
                 canonical: void
     - name: IHdrConversionConstants
       descriptor: android.gui.IHdrConversionConstants
+      server_backend: native
       constants:
         - name: HdrConversionModePassthrough
           type: int
@@ -88,6 +91,7 @@ interfaces:
     - name: IHdrLayerInfoListener
       descriptor: android.gui.IHdrLayerInfoListener
       oneway: true
+      server_backend: native
       methods:
         - name: onHdrLayerInfoChanged
           transaction_code_offset: 0
@@ -124,6 +128,7 @@ interfaces:
     - name: IRegionSamplingListener
       descriptor: android.gui.IRegionSamplingListener
       oneway: true
+      server_backend: native
       methods:
         - name: onSampleCollected
           transaction_code_offset: 0
@@ -140,6 +145,7 @@ interfaces:
     - name: IScreenCaptureListener
       descriptor: android.gui.IScreenCaptureListener
       oneway: true
+      server_backend: native
       methods:
         - name: onScreenCaptureCompleted
           transaction_code_offset: 0
@@ -158,6 +164,7 @@ interfaces:
                 canonical: void
     - name: ISurfaceComposer
       descriptor: android.gui.ISurfaceComposer
+      server_backend: native
       methods:
         - name: bootFinished
           transaction_code_offset: 0
@@ -1215,6 +1222,7 @@ interfaces:
         - ISurfaceComposer.EventRegistration
     - name: ISurfaceComposerClient
       descriptor: android.gui.ISurfaceComposerClient
+      server_backend: native
       methods:
         - name: createSurface
           transaction_code_offset: 0
@@ -1363,6 +1371,7 @@ interfaces:
     - name: ITunnelModeEnabledListener
       descriptor: android.gui.ITunnelModeEnabledListener
       oneway: true
+      server_backend: native
       methods:
         - name: onTunnelModeEnabledChanged
           transaction_code_offset: 0
@@ -1379,6 +1388,7 @@ interfaces:
     - name: IWindowInfosListener
       descriptor: android.gui.IWindowInfosListener
       oneway: true
+      server_backend: native
       methods:
         - name: onWindowInfosChanged
           transaction_code_offset: 0
@@ -1398,6 +1408,7 @@ interfaces:
     - name: IWindowInfosPublisher
       descriptor: android.gui.IWindowInfosPublisher
       oneway: true
+      server_backend: native
       methods:
         - name: ackWindowInfosReceived
           transaction_code_offset: 0
@@ -1419,6 +1430,7 @@ interfaces:
     - name: IWindowInfosReportedListener
       descriptor: android.gui.IWindowInfosReportedListener
       oneway: true
+      server_backend: native
       methods:
         - name: onWindowInfosReported
           transaction_code_offset: 0

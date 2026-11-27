@@ -5,6 +5,7 @@ go_package: com/android/wm/shell/bubbles
 interfaces:
     - name: IBubbles
       descriptor: com.android.wm.shell.bubbles.IBubbles
+      server_backend: java
       methods:
         - name: registerBubbleListener
           transaction_code_offset: 0
@@ -131,6 +132,7 @@ interfaces:
     - name: IBubblesListener
       descriptor: com.android.wm.shell.bubbles.IBubblesListener
       oneway: true
+      server_backend: java
       methods:
         - name: onBubbleStateChange
           transaction_code_offset: 0

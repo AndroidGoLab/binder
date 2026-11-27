@@ -6,6 +6,7 @@ interfaces:
     - name: IInputDeviceBatteryListener
       descriptor: android.hardware.input.IInputDeviceBatteryListener
       oneway: true
+      server_backend: java
       methods:
         - name: onBatteryStateChanged
           transaction_code_offset: 0
@@ -24,6 +25,7 @@ interfaces:
                 canonical: void
     - name: IInputDevicesChangedListener
       descriptor: android.hardware.input.IInputDevicesChangedListener
+      server_backend: java
       methods:
         - name: onInputDevicesChanged
           transaction_code_offset: 0
@@ -42,6 +44,7 @@ interfaces:
                 canonical: void
     - name: IInputManager
       descriptor: android.hardware.input.IInputManager
+      server_backend: java
       methods:
         - name: getVelocityTrackerStrategy
           transaction_code_offset: 0
@@ -1323,6 +1326,7 @@ interfaces:
             - JavaPassthrough
     - name: IInputSensorEventListener
       descriptor: android.hardware.input.IInputSensorEventListener
+      server_backend: java
       methods:
         - name: onInputSensorChanged
           transaction_code_offset: 0
@@ -1385,6 +1389,7 @@ interfaces:
     - name: IKeyboardBacklightListener
       descriptor: android.hardware.input.IKeyboardBacklightListener
       oneway: true
+      server_backend: java
       methods:
         - name: onBrightnessChanged
           transaction_code_offset: 0
@@ -1414,6 +1419,7 @@ interfaces:
     - name: IStickyModifierStateListener
       descriptor: android.hardware.input.IStickyModifierStateListener
       oneway: true
+      server_backend: java
       methods:
         - name: onStickyModifierStateChanged
           transaction_code_offset: 0
@@ -1434,6 +1440,7 @@ interfaces:
                 canonical: void
     - name: ITabletModeChangedListener
       descriptor: android.hardware.input.ITabletModeChangedListener
+      server_backend: java
       methods:
         - name: onTabletModeChanged
           transaction_code_offset: 0

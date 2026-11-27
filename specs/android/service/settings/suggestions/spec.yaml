@@ -5,6 +5,7 @@ go_package: android/service/settings/suggestions
 interfaces:
     - name: ISuggestionService
       descriptor: android.service.settings.suggestions.ISuggestionService
+      server_backend: java
       methods:
         - name: getSuggestions
           transaction_code_offset: 0

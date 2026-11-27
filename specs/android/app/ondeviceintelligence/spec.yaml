@@ -6,6 +6,7 @@ interfaces:
     - name: IDownloadCallback
       descriptor: android.app.ondeviceintelligence.IDownloadCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onDownloadStarted
           transaction_code_offset: 0
@@ -73,6 +74,7 @@ interfaces:
                 canonical: void
     - name: IFeatureCallback
       descriptor: android.app.ondeviceintelligence.IFeatureCallback
+      server_backend: java
       methods:
         - name: onSuccess
           transaction_code_offset: 0
@@ -117,6 +119,7 @@ interfaces:
                 canonical: void
     - name: IFeatureDetailsCallback
       descriptor: android.app.ondeviceintelligence.IFeatureDetailsCallback
+      server_backend: java
       methods:
         - name: onSuccess
           transaction_code_offset: 0
@@ -161,6 +164,7 @@ interfaces:
                 canonical: void
     - name: IListFeaturesCallback
       descriptor: android.app.ondeviceintelligence.IListFeaturesCallback
+      server_backend: java
       methods:
         - name: onSuccess
           transaction_code_offset: 0
@@ -210,6 +214,7 @@ interfaces:
     - name: IOnDeviceIntelligenceManager
       descriptor: android.app.ondeviceintelligence.IOnDeviceIntelligenceManager
       oneway: true
+      server_backend: java
       methods:
         - name: getVersion
           transaction_code_offset: 0
@@ -477,6 +482,7 @@ interfaces:
     - name: IProcessingSignal
       descriptor: android.app.ondeviceintelligence.IProcessingSignal
       oneway: true
+      server_backend: java
       methods:
         - name: sendSignal
           transaction_code_offset: 1
@@ -495,6 +501,7 @@ interfaces:
                 canonical: void
     - name: IResponseCallback
       descriptor: android.app.ondeviceintelligence.IResponseCallback
+      server_backend: java
       methods:
         - name: onSuccess
           transaction_code_offset: 0
@@ -539,6 +546,7 @@ interfaces:
                 canonical: void
     - name: IStreamingResponseCallback
       descriptor: android.app.ondeviceintelligence.IStreamingResponseCallback
+      server_backend: java
       methods:
         - name: onNewContent
           transaction_code_offset: 0
@@ -598,6 +606,7 @@ interfaces:
                 canonical: void
     - name: ITokenCountCallback
       descriptor: android.app.ondeviceintelligence.ITokenCountCallback
+      server_backend: java
       methods:
         - name: onSuccess
           transaction_code_offset: 0

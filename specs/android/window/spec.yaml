@@ -5,6 +5,7 @@ go_package: android/window
 interfaces:
     - name: IBackAnimationFinishedCallback
       descriptor: android.window.IBackAnimationFinishedCallback
+      server_backend: java
       methods:
         - name: onAnimationFinished
           transaction_code_offset: 0
@@ -22,6 +23,7 @@ interfaces:
     - name: IBackAnimationRunner
       descriptor: android.window.IBackAnimationRunner
       oneway: true
+      server_backend: java
       methods:
         - name: onAnimationCancelled
           transaction_code_offset: 0
@@ -74,6 +76,7 @@ interfaces:
     - name: IDisplayAreaOrganizer
       descriptor: android.window.IDisplayAreaOrganizer
       oneway: true
+      server_backend: java
       methods:
         - name: onDisplayAreaAppeared
           transaction_code_offset: 0
@@ -130,6 +133,7 @@ interfaces:
                 canonical: void
     - name: IDisplayAreaOrganizerController
       descriptor: android.window.IDisplayAreaOrganizerController
+      server_backend: java
       methods:
         - name: registerOrganizer
           transaction_code_offset: 0
@@ -224,6 +228,7 @@ interfaces:
                 canonical: void
     - name: IDumpCallback
       descriptor: android.window.IDumpCallback
+      server_backend: java
       methods:
         - name: onDump
           transaction_code_offset: 0
@@ -242,6 +247,7 @@ interfaces:
     - name: IGlobalDragListener
       descriptor: android.window.IGlobalDragListener
       oneway: true
+      server_backend: java
       methods:
         - name: onCrossWindowDrop
           transaction_code_offset: 0
@@ -284,6 +290,7 @@ interfaces:
     - name: IOnBackInvokedCallback
       descriptor: android.window.IOnBackInvokedCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onBackStarted
           transaction_code_offset: 0
@@ -330,6 +337,7 @@ interfaces:
     - name: IRemoteTransition
       descriptor: android.window.IRemoteTransition
       oneway: true
+      server_backend: java
       methods:
         - name: startAnimation
           transaction_code_offset: 0
@@ -432,6 +440,7 @@ interfaces:
                 canonical: void
     - name: IRemoteTransitionFinishedCallback
       descriptor: android.window.IRemoteTransitionFinishedCallback
+      server_backend: java
       methods:
         - name: onTransitionFinished
           transaction_code_offset: 0
@@ -459,6 +468,7 @@ interfaces:
     - name: IScreenRecordingCallback
       descriptor: android.window.IScreenRecordingCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onScreenRecordingStateChanged
           transaction_code_offset: 0
@@ -474,6 +484,7 @@ interfaces:
                 canonical: void
     - name: ISurfaceSyncGroup
       descriptor: android.window.ISurfaceSyncGroup
+      server_backend: java
       methods:
         - name: onAddedToSyncGroup
           transaction_code_offset: 0
@@ -515,6 +526,7 @@ interfaces:
                 canonical: boolean
     - name: ISurfaceSyncGroupCompletedListener
       descriptor: android.window.ISurfaceSyncGroupCompletedListener
+      server_backend: java
       methods:
         - name: onSurfaceSyncGroupComplete
           transaction_code_offset: 0
@@ -526,6 +538,7 @@ interfaces:
     - name: ITaskFpsCallback
       descriptor: android.window.ITaskFpsCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onFpsReported
           transaction_code_offset: 0
@@ -543,6 +556,7 @@ interfaces:
     - name: ITaskFragmentOrganizer
       descriptor: android.window.ITaskFragmentOrganizer
       oneway: true
+      server_backend: java
       methods:
         - name: onTransactionReady
           transaction_code_offset: 0
@@ -561,6 +575,7 @@ interfaces:
                 canonical: void
     - name: ITaskFragmentOrganizerController
       descriptor: android.window.ITaskFragmentOrganizerController
+      server_backend: java
       methods:
         - name: registerOrganizer
           transaction_code_offset: 0
@@ -718,6 +733,7 @@ interfaces:
     - name: ITaskOrganizer
       descriptor: android.window.ITaskOrganizer
       oneway: true
+      server_backend: java
       methods:
         - name: addStartingWindow
           transaction_code_offset: 0
@@ -855,6 +871,7 @@ interfaces:
                 canonical: void
     - name: ITaskOrganizerController
       descriptor: android.window.ITaskOrganizerController
+      server_backend: java
       methods:
         - name: registerTaskOrganizer
           transaction_code_offset: 0
@@ -1058,6 +1075,7 @@ interfaces:
                 canonical: void
     - name: ITransactionReadyCallback
       descriptor: android.window.ITransactionReadyCallback
+      server_backend: java
       methods:
         - name: onTransactionReady
           transaction_code_offset: 0
@@ -1078,6 +1096,7 @@ interfaces:
     - name: ITransitionMetricsReporter
       descriptor: android.window.ITransitionMetricsReporter
       oneway: true
+      server_backend: java
       methods:
         - name: reportAnimationStart
           transaction_code_offset: 0
@@ -1099,6 +1118,7 @@ interfaces:
     - name: ITransitionPlayer
       descriptor: android.window.ITransitionPlayer
       oneway: true
+      server_backend: java
       methods:
         - name: onTransitionReady
           transaction_code_offset: 0
@@ -1161,6 +1181,7 @@ interfaces:
     - name: ITrustedPresentationListener
       descriptor: android.window.ITrustedPresentationListener
       oneway: true
+      server_backend: java
       methods:
         - name: onTrustedPresentationChanged
           transaction_code_offset: 0
@@ -1186,6 +1207,7 @@ interfaces:
     - name: IUnhandledDragCallback
       descriptor: android.window.IUnhandledDragCallback
       oneway: true
+      server_backend: java
       methods:
         - name: notifyUnhandledDropComplete
           transaction_code_offset: 0
@@ -1201,9 +1223,11 @@ interfaces:
                 canonical: void
     - name: IWindowContainerToken
       descriptor: android.window.IWindowContainerToken
+      server_backend: java
     - name: IWindowContainerTransactionCallback
       descriptor: android.window.IWindowContainerTransactionCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onTransactionReady
           transaction_code_offset: 0
@@ -1227,6 +1251,7 @@ interfaces:
                 canonical: void
     - name: IWindowOrganizerController
       descriptor: android.window.IWindowOrganizerController
+      server_backend: java
       methods:
         - name: applyTransaction
           transaction_code_offset: 0
@@ -1421,6 +1446,7 @@ interfaces:
                 canonical: IBinder
     - name: IWindowlessStartingSurfaceCallback
       descriptor: android.window.IWindowlessStartingSurfaceCallback
+      server_backend: java
       methods:
         - name: onSurfaceAdded
           transaction_code_offset: 0

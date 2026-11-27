@@ -5,6 +5,7 @@ go_package: android/webkit
 interfaces:
     - name: IWebViewUpdateService
       descriptor: android.webkit.IWebViewUpdateService
+      server_backend: java
       methods:
         - name: notifyRelroCreationCompleted
           transaction_code_offset: 0

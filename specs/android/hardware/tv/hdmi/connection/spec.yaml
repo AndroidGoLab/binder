@@ -5,6 +5,7 @@ go_package: android/hardware/tv/hdmi/connection
 interfaces:
     - name: IHdmiConnection
       descriptor: android.hardware.tv.hdmi.connection.IHdmiConnection
+      server_backend: native
       methods:
         - name: getPortInfo
           transaction_code_offset: 0
@@ -83,6 +84,7 @@ interfaces:
     - name: IHdmiConnectionCallback
       descriptor: android.hardware.tv.hdmi.connection.IHdmiConnectionCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onHotplugEvent
           transaction_code_offset: 0

@@ -6,6 +6,7 @@ interfaces:
     - name: IAcknowledgeEvent
       descriptor: android.media.soundtrigger_middleware.IAcknowledgeEvent
       oneway: true
+      server_backend: java
       methods:
         - name: eventReceived
           transaction_code_offset: 0
@@ -16,6 +17,7 @@ interfaces:
     - name: IInjectGlobalEvent
       descriptor: android.media.soundtrigger_middleware.IInjectGlobalEvent
       oneway: true
+      server_backend: java
       methods:
         - name: triggerRestart
           transaction_code_offset: 0
@@ -51,6 +53,7 @@ interfaces:
     - name: IInjectModelEvent
       descriptor: android.media.soundtrigger_middleware.IInjectModelEvent
       oneway: true
+      server_backend: java
       methods:
         - name: triggerUnloadModel
           transaction_code_offset: 0
@@ -61,6 +64,7 @@ interfaces:
     - name: IInjectRecognitionEvent
       descriptor: android.media.soundtrigger_middleware.IInjectRecognitionEvent
       oneway: true
+      server_backend: java
       methods:
         - name: triggerRecognitionEvent
           transaction_code_offset: 0
@@ -95,6 +99,7 @@ interfaces:
     - name: ISoundTriggerCallback
       descriptor: android.media.soundtrigger_middleware.ISoundTriggerCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onRecognition
           transaction_code_offset: 0
@@ -173,6 +178,7 @@ interfaces:
     - name: ISoundTriggerInjection
       descriptor: android.media.soundtrigger_middleware.ISoundTriggerInjection
       oneway: true
+      server_backend: java
       methods:
         - name: registerGlobalEventInjection
           transaction_code_offset: 0
@@ -384,6 +390,7 @@ interfaces:
           value: '"injection"'
     - name: ISoundTriggerMiddlewareService
       descriptor: android.media.soundtrigger_middleware.ISoundTriggerMiddlewareService
+      server_backend: java
       methods:
         - name: listModulesAsOriginator
           transaction_code_offset: 0
@@ -516,6 +523,7 @@ interfaces:
                 canonical: void
     - name: ISoundTriggerModule
       descriptor: android.media.soundtrigger_middleware.ISoundTriggerModule
+      server_backend: java
       methods:
         - name: loadModel
           transaction_code_offset: 0

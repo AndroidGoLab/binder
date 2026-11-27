@@ -5,6 +5,7 @@ go_package: com/google/android/lint/integration_tests
 interfaces:
     - name: IFoo
       descriptor: com.google.android.lint.integration_tests.IFoo
+      server_backend: java
       methods:
         - name: Method
           transaction_code_offset: 0

@@ -6,6 +6,7 @@ interfaces:
     - name: IDeleteSubscriptionCallback
       descriptor: android.service.euicc.IDeleteSubscriptionCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onComplete
           transaction_code_offset: 0
@@ -24,6 +25,7 @@ interfaces:
     - name: IDownloadSubscriptionCallback
       descriptor: android.service.euicc.IDownloadSubscriptionCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onComplete
           transaction_code_offset: 0
@@ -43,6 +45,7 @@ interfaces:
     - name: IEraseSubscriptionsCallback
       descriptor: android.service.euicc.IEraseSubscriptionsCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onComplete
           transaction_code_offset: 0
@@ -61,6 +64,7 @@ interfaces:
     - name: IEuiccService
       descriptor: android.service.euicc.IEuiccService
       oneway: true
+      server_backend: java
       methods:
         - name: downloadSubscription
           transaction_code_offset: 0
@@ -479,6 +483,7 @@ interfaces:
     - name: IEuiccServiceDumpResultCallback
       descriptor: android.service.euicc.IEuiccServiceDumpResultCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onComplete
           transaction_code_offset: 0
@@ -496,6 +501,7 @@ interfaces:
     - name: IGetAvailableMemoryInBytesCallback
       descriptor: android.service.euicc.IGetAvailableMemoryInBytesCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onSuccess
           transaction_code_offset: 0
@@ -524,6 +530,7 @@ interfaces:
     - name: IGetDefaultDownloadableSubscriptionListCallback
       descriptor: android.service.euicc.IGetDefaultDownloadableSubscriptionListCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onComplete
           transaction_code_offset: 0
@@ -545,6 +552,7 @@ interfaces:
     - name: IGetDownloadableSubscriptionMetadataCallback
       descriptor: android.service.euicc.IGetDownloadableSubscriptionMetadataCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onComplete
           transaction_code_offset: 0
@@ -566,6 +574,7 @@ interfaces:
     - name: IGetEidCallback
       descriptor: android.service.euicc.IGetEidCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onSuccess
           transaction_code_offset: 0
@@ -584,6 +593,7 @@ interfaces:
     - name: IGetEuiccInfoCallback
       descriptor: android.service.euicc.IGetEuiccInfoCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onSuccess
           transaction_code_offset: 0
@@ -605,6 +615,7 @@ interfaces:
     - name: IGetEuiccProfileInfoListCallback
       descriptor: android.service.euicc.IGetEuiccProfileInfoListCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onComplete
           transaction_code_offset: 0
@@ -626,6 +637,7 @@ interfaces:
     - name: IGetOtaStatusCallback
       descriptor: android.service.euicc.IGetOtaStatusCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onSuccess
           transaction_code_offset: 0
@@ -642,6 +654,7 @@ interfaces:
     - name: IOtaStatusChangedCallback
       descriptor: android.service.euicc.IOtaStatusChangedCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onOtaStatusChanged
           transaction_code_offset: 0
@@ -658,6 +671,7 @@ interfaces:
     - name: IRetainSubscriptionsForFactoryResetCallback
       descriptor: android.service.euicc.IRetainSubscriptionsForFactoryResetCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onComplete
           transaction_code_offset: 0
@@ -676,6 +690,7 @@ interfaces:
     - name: ISwitchToSubscriptionCallback
       descriptor: android.service.euicc.ISwitchToSubscriptionCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onComplete
           transaction_code_offset: 0
@@ -694,6 +709,7 @@ interfaces:
     - name: IUpdateSubscriptionNicknameCallback
       descriptor: android.service.euicc.IUpdateSubscriptionNicknameCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onComplete
           transaction_code_offset: 0

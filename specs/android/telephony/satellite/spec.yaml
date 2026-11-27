@@ -6,6 +6,7 @@ interfaces:
     - name: INtnSignalStrengthCallback
       descriptor: android.telephony.satellite.INtnSignalStrengthCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onNtnSignalStrengthChanged
           transaction_code_offset: 0
@@ -25,6 +26,7 @@ interfaces:
     - name: ISatelliteCapabilitiesCallback
       descriptor: android.telephony.satellite.ISatelliteCapabilitiesCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onSatelliteCapabilitiesChanged
           transaction_code_offset: 0
@@ -44,6 +46,7 @@ interfaces:
     - name: ISatelliteCommunicationAllowedStateCallback
       descriptor: android.telephony.satellite.ISatelliteCommunicationAllowedStateCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onSatelliteCommunicationAllowedStateChanged
           transaction_code_offset: 0
@@ -61,6 +64,7 @@ interfaces:
     - name: ISatelliteDatagramCallback
       descriptor: android.telephony.satellite.ISatelliteDatagramCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onSatelliteDatagramReceived
           transaction_code_offset: 0
@@ -97,6 +101,7 @@ interfaces:
     - name: ISatelliteModemStateCallback
       descriptor: android.telephony.satellite.ISatelliteModemStateCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onSatelliteModemStateChanged
           transaction_code_offset: 0
@@ -114,6 +119,7 @@ interfaces:
     - name: ISatelliteProvisionStateCallback
       descriptor: android.telephony.satellite.ISatelliteProvisionStateCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onSatelliteProvisionStateChanged
           transaction_code_offset: 0
@@ -131,6 +137,7 @@ interfaces:
     - name: ISatelliteSupportedStateCallback
       descriptor: android.telephony.satellite.ISatelliteSupportedStateCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onSatelliteSupportedStateChanged
           transaction_code_offset: 0
@@ -148,6 +155,7 @@ interfaces:
     - name: ISatelliteTransmissionUpdateCallback
       descriptor: android.telephony.satellite.ISatelliteTransmissionUpdateCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onSendDatagramStateChanged
           transaction_code_offset: 0

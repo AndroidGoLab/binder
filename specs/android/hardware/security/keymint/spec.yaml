@@ -5,6 +5,7 @@ go_package: android/hardware/security/keymint
 interfaces:
     - name: IKeyMintDevice
       descriptor: android.hardware.security.keymint.IKeyMintDevice
+      server_backend: native
       methods:
         - name: getHardwareInfo
           transaction_code_offset: 0
@@ -361,6 +362,7 @@ interfaces:
         - SensitiveData
     - name: IKeyMintOperation
       descriptor: android.hardware.security.keymint.IKeyMintOperation
+      server_backend: native
       methods:
         - name: updateAad
           transaction_code_offset: 0
@@ -488,6 +490,7 @@ interfaces:
         - SensitiveData
     - name: IRemotelyProvisionedComponent
       descriptor: android.hardware.security.keymint.IRemotelyProvisionedComponent
+      server_backend: native
       methods:
         - name: getHardwareInfo
           transaction_code_offset: 0

@@ -5,6 +5,7 @@ go_package: android/hardware/vibrator
 interfaces:
     - name: IVibrator
       descriptor: android.hardware.vibrator.IVibrator
+      server_backend: native
       methods:
         - name: getCapabilities
           transaction_code_offset: 0
@@ -329,6 +330,7 @@ interfaces:
         - VintfStability
     - name: IVibratorCallback
       descriptor: android.hardware.vibrator.IVibratorCallback
+      server_backend: native
       methods:
         - name: onComplete
           transaction_code_offset: 0
@@ -341,6 +343,7 @@ interfaces:
         - VintfStability
     - name: IVibratorManager
       descriptor: android.hardware.vibrator.IVibratorManager
+      server_backend: native
       methods:
         - name: getCapabilities
           transaction_code_offset: 0

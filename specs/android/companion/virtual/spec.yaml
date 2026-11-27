@@ -5,6 +5,7 @@ go_package: android/companion/virtual
 interfaces:
     - name: IVirtualDevice
       descriptor: android.companion.virtual.IVirtualDevice
+      server_backend: java
       methods:
         - name: getAssociationId
           transaction_code_offset: 0
@@ -681,6 +682,7 @@ interfaces:
     - name: IVirtualDeviceActivityListener
       descriptor: android.companion.virtual.IVirtualDeviceActivityListener
       oneway: true
+      server_backend: java
       methods:
         - name: onTopActivityChanged
           transaction_code_offset: 0
@@ -723,6 +725,7 @@ interfaces:
     - name: IVirtualDeviceIntentInterceptor
       descriptor: android.companion.virtual.IVirtualDeviceIntentInterceptor
       oneway: true
+      server_backend: java
       methods:
         - name: onIntentIntercepted
           transaction_code_offset: 0
@@ -742,6 +745,7 @@ interfaces:
     - name: IVirtualDeviceListener
       descriptor: android.companion.virtual.IVirtualDeviceListener
       oneway: true
+      server_backend: java
       methods:
         - name: onVirtualDeviceCreated
           transaction_code_offset: 0
@@ -769,6 +773,7 @@ interfaces:
                 canonical: void
     - name: IVirtualDeviceManager
       descriptor: android.companion.virtual.IVirtualDeviceManager
+      server_backend: java
       methods:
         - name: createVirtualDevice
           transaction_code_offset: 0
@@ -1036,6 +1041,7 @@ interfaces:
     - name: IVirtualDeviceSoundEffectListener
       descriptor: android.companion.virtual.IVirtualDeviceSoundEffectListener
       oneway: true
+      server_backend: java
       methods:
         - name: onPlaySoundEffect
           transaction_code_offset: 0

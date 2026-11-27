@@ -6,6 +6,7 @@ interfaces:
     - name: ISoundTriggerDetectionService
       descriptor: android.media.soundtrigger.ISoundTriggerDetectionService
       oneway: true
+      server_backend: java
       methods:
         - name: setClient
           transaction_code_offset: 0
@@ -129,6 +130,7 @@ interfaces:
     - name: ISoundTriggerDetectionServiceClient
       descriptor: android.media.soundtrigger.ISoundTriggerDetectionServiceClient
       oneway: true
+      server_backend: java
       methods:
         - name: onOpFinished
           transaction_code_offset: 0

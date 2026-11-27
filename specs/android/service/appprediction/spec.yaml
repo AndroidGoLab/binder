@@ -6,6 +6,7 @@ interfaces:
     - name: IPredictionService
       descriptor: android.service.appprediction.IPredictionService
       oneway: true
+      server_backend: java
       methods:
         - name: onCreatePredictionSession
           transaction_code_offset: 0

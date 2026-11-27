@@ -5,6 +5,7 @@ go_package: android/hardware/automotive/remoteaccess
 interfaces:
     - name: IRemoteAccess
       descriptor: android.hardware.automotive.remoteaccess.IRemoteAccess
+      server_backend: native
       methods:
         - name: getVehicleId
           transaction_code_offset: 0
@@ -157,6 +158,7 @@ interfaces:
         - VintfStability
     - name: IRemoteTaskCallback
       descriptor: android.hardware.automotive.remoteaccess.IRemoteTaskCallback
+      server_backend: native
       methods:
         - name: onRemoteTaskRequested
           transaction_code_offset: 0

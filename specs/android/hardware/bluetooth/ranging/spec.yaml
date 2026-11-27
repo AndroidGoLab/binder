@@ -5,6 +5,7 @@ go_package: android/hardware/bluetooth/ranging
 interfaces:
     - name: IBluetoothChannelSounding
       descriptor: android.hardware.bluetooth.ranging.IBluetoothChannelSounding
+      server_backend: native
       methods:
         - name: getVendorSpecificData
           transaction_code_offset: 0
@@ -67,6 +68,7 @@ interfaces:
         - VintfStability
     - name: IBluetoothChannelSoundingSession
       descriptor: android.hardware.bluetooth.ranging.IBluetoothChannelSoundingSession
+      server_backend: native
       methods:
         - name: getVendorSpecificReplies
           transaction_code_offset: 0
@@ -127,6 +129,7 @@ interfaces:
         - VintfStability
     - name: IBluetoothChannelSoundingSessionCallback
       descriptor: android.hardware.bluetooth.ranging.IBluetoothChannelSoundingSessionCallback
+      server_backend: native
       methods:
         - name: onOpened
           transaction_code_offset: 0

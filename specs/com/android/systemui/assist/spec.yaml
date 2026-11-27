@@ -5,6 +5,7 @@ go_package: com/android/systemui/assist
 interfaces:
     - name: IAssistHandleService
       descriptor: com.android.systemui.assist.IAssistHandleService
+      server_backend: java
       methods:
         - name: requestAssistHandles
           transaction_code_offset: 0

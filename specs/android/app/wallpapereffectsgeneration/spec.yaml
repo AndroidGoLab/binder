@@ -6,6 +6,7 @@ interfaces:
     - name: ICinematicEffectListener
       descriptor: android.app.wallpapereffectsgeneration.ICinematicEffectListener
       oneway: true
+      server_backend: java
       methods:
         - name: onCinematicEffectGenerated
           transaction_code_offset: 0
@@ -25,6 +26,7 @@ interfaces:
     - name: IWallpaperEffectsGenerationManager
       descriptor: android.app.wallpapereffectsgeneration.IWallpaperEffectsGenerationManager
       oneway: true
+      server_backend: java
       methods:
         - name: generateCinematicEffect
           transaction_code_offset: 0

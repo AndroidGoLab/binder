@@ -6,6 +6,7 @@ interfaces:
     - name: IAttestationVerificationManagerService
       descriptor: android.security.attestationverification.IAttestationVerificationManagerService
       oneway: true
+      server_backend: java
       methods:
         - name: verifyAttestation
           transaction_code_offset: 0
@@ -85,6 +86,7 @@ interfaces:
     - name: IAttestationVerificationService
       descriptor: android.security.attestationverification.IAttestationVerificationService
       oneway: true
+      server_backend: java
       methods:
         - name: onVerifyAttestation
           transaction_code_offset: 0

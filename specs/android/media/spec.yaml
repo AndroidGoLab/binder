@@ -6,6 +6,7 @@ interfaces:
     - name: IAudioDeviceVolumeDispatcher
       descriptor: android.media.IAudioDeviceVolumeDispatcher
       oneway: true
+      server_backend: java
       methods:
         - name: dispatchDeviceVolumeChanged
           transaction_code_offset: 0
@@ -65,6 +66,7 @@ interfaces:
                 canonical: void
     - name: IAudioFlingerClient
       descriptor: android.media.IAudioFlingerClient
+      server_backend: native
       methods:
         - name: ioConfigChanged
           transaction_code_offset: 0
@@ -113,6 +115,7 @@ interfaces:
                 canonical: void
     - name: IAudioFlingerService
       descriptor: android.media.IAudioFlingerService
+      server_backend: native
       methods:
         - name: createTrack
           transaction_code_offset: 0
@@ -1158,6 +1161,7 @@ interfaces:
     - name: IAudioFocusDispatcher
       descriptor: android.media.IAudioFocusDispatcher
       oneway: true
+      server_backend: java
       methods:
         - name: dispatchAudioFocusChange
           transaction_code_offset: 0
@@ -1198,6 +1202,7 @@ interfaces:
     - name: IAudioModeDispatcher
       descriptor: android.media.IAudioModeDispatcher
       oneway: true
+      server_backend: java
       methods:
         - name: dispatchAudioModeChanged
           transaction_code_offset: 0
@@ -1213,6 +1218,7 @@ interfaces:
                 canonical: void
     - name: IAudioPolicyService
       descriptor: android.media.IAudioPolicyService
+      server_backend: native
       methods:
         - name: onNewAudioModulesAvailable
           transaction_code_offset: 0
@@ -3179,6 +3185,7 @@ interfaces:
     - name: IAudioPolicyServiceClient
       descriptor: android.media.IAudioPolicyServiceClient
       oneway: true
+      server_backend: native
       methods:
         - name: onAudioVolumeGroupChanged
           transaction_code_offset: 0
@@ -3308,6 +3315,7 @@ interfaces:
                 canonical: void
     - name: IAudioRecord
       descriptor: android.media.IAudioRecord
+      server_backend: native
       methods:
         - name: start
           transaction_code_offset: 0
@@ -3394,6 +3402,7 @@ interfaces:
     - name: IAudioRoutesObserver
       descriptor: android.media.IAudioRoutesObserver
       oneway: true
+      server_backend: java
       methods:
         - name: dispatchAudioRoutesChanged
           transaction_code_offset: 0
@@ -3413,6 +3422,7 @@ interfaces:
     - name: IAudioServerStateDispatcher
       descriptor: android.media.IAudioServerStateDispatcher
       oneway: true
+      server_backend: java
       methods:
         - name: dispatchAudioServerStateChange
           transaction_code_offset: 0
@@ -3428,6 +3438,7 @@ interfaces:
                 canonical: void
     - name: IAudioService
       descriptor: android.media.IAudioService
+      server_backend: java
       methods:
         - name: trackPlayer
           transaction_code_offset: 0
@@ -7912,6 +7923,7 @@ interfaces:
             - JavaPassthrough
     - name: IAudioTrack
       descriptor: android.media.IAudioTrack
+      server_backend: native
       methods:
         - name: getCblk
           transaction_code_offset: 0
@@ -8116,6 +8128,7 @@ interfaces:
                 canonical: void
     - name: IAudioTrackCallback
       descriptor: android.media.IAudioTrackCallback
+      server_backend: native
       methods:
         - name: onCodecFormatChanged
           transaction_code_offset: 0
@@ -8135,6 +8148,7 @@ interfaces:
     - name: ICapturePresetDevicesRoleDispatcher
       descriptor: android.media.ICapturePresetDevicesRoleDispatcher
       oneway: true
+      server_backend: java
       methods:
         - name: dispatchDevicesRoleChanged
           transaction_code_offset: 0
@@ -8168,6 +8182,7 @@ interfaces:
     - name: ICaptureStateListener
       descriptor: android.media.ICaptureStateListener
       oneway: true
+      server_backend: native
       methods:
         - name: setCaptureState
           transaction_code_offset: 0
@@ -8184,6 +8199,7 @@ interfaces:
     - name: ICommunicationDeviceDispatcher
       descriptor: android.media.ICommunicationDeviceDispatcher
       oneway: true
+      server_backend: java
       methods:
         - name: dispatchCommunicationDeviceChanged
           transaction_code_offset: 0
@@ -8200,6 +8216,7 @@ interfaces:
     - name: IDeviceVolumeBehaviorDispatcher
       descriptor: android.media.IDeviceVolumeBehaviorDispatcher
       oneway: true
+      server_backend: java
       methods:
         - name: dispatchDeviceVolumeBehaviorChanged
           transaction_code_offset: 0
@@ -8224,6 +8241,7 @@ interfaces:
     - name: IDevicesForAttributesCallback
       descriptor: android.media.IDevicesForAttributesCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onDevicesForAttributesChanged
           transaction_code_offset: 0
@@ -8259,6 +8277,7 @@ interfaces:
                 canonical: void
     - name: IEffect
       descriptor: android.media.IEffect
+      server_backend: native
       methods:
         - name: enable
           transaction_code_offset: 0
@@ -8334,6 +8353,7 @@ interfaces:
                 canonical: int
     - name: IEffectClient
       descriptor: android.media.IEffectClient
+      server_backend: native
       methods:
         - name: controlStatusChanged
           transaction_code_offset: 0
@@ -8404,6 +8424,7 @@ interfaces:
     - name: ILoudnessCodecUpdatesDispatcher
       descriptor: android.media.ILoudnessCodecUpdatesDispatcher
       oneway: true
+      server_backend: java
       methods:
         - name: dispatchLoudnessCodecParameterChange
           transaction_code_offset: 0
@@ -8427,6 +8448,7 @@ interfaces:
                 canonical: void
     - name: IMediaCommunicationService
       descriptor: android.media.IMediaCommunicationService
+      server_backend: java
       methods:
         - name: notifySession2Created
           transaction_code_offset: 0
@@ -8540,6 +8562,7 @@ interfaces:
     - name: IMediaCommunicationServiceCallback
       descriptor: android.media.IMediaCommunicationServiceCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onSession2Created
           transaction_code_offset: 0
@@ -8580,6 +8603,7 @@ interfaces:
     - name: IMediaController2
       descriptor: android.media.IMediaController2
       oneway: true
+      server_backend: java
       methods:
         - name: notifyConnected
           transaction_code_offset: 0
@@ -8680,6 +8704,7 @@ interfaces:
                 canonical: void
     - name: IMediaHTTPConnection
       descriptor: android.media.IMediaHTTPConnection
+      server_backend: java
       methods:
         - name: connect
           transaction_code_offset: 0
@@ -8743,6 +8768,7 @@ interfaces:
                 canonical: String
     - name: IMediaHTTPService
       descriptor: android.media.IMediaHTTPService
+      server_backend: java
       methods:
         - name: makeHTTPConnection
           transaction_code_offset: 0
@@ -8754,6 +8780,7 @@ interfaces:
                 type: IMediaHTTPConnection
     - name: IMediaMetricsService
       descriptor: android.media.IMediaMetricsService
+      server_backend: native
       methods:
         - name: submitBuffer
           transaction_code_offset: 0
@@ -8772,6 +8799,7 @@ interfaces:
                 canonical: void
     - name: IMediaResourceMonitor
       descriptor: android.media.IMediaResourceMonitor
+      server_backend: java
       methods:
         - name: notifyResourceGranted
           transaction_code_offset: 0
@@ -8796,6 +8824,7 @@ interfaces:
     - name: IMediaRoute2ProviderService
       descriptor: android.media.IMediaRoute2ProviderService
       oneway: true
+      server_backend: java
       methods:
         - name: setCallback
           transaction_code_offset: 0
@@ -8987,6 +9016,7 @@ interfaces:
     - name: IMediaRoute2ProviderServiceCallback
       descriptor: android.media.IMediaRoute2ProviderServiceCallback
       oneway: true
+      server_backend: java
       methods:
         - name: notifyProviderUpdated
           transaction_code_offset: 0
@@ -9077,6 +9107,7 @@ interfaces:
     - name: IMediaRouter2
       descriptor: android.media.IMediaRouter2
       oneway: true
+      server_backend: java
       methods:
         - name: notifyRouterRegistered
           transaction_code_offset: 0
@@ -9220,6 +9251,7 @@ interfaces:
     - name: IMediaRouter2Manager
       descriptor: android.media.IMediaRouter2Manager
       oneway: true
+      server_backend: java
       methods:
         - name: notifySessionCreated
           transaction_code_offset: 0
@@ -9351,6 +9383,7 @@ interfaces:
     - name: IMediaRouterClient
       descriptor: android.media.IMediaRouterClient
       oneway: true
+      server_backend: java
       methods:
         - name: onStateChanged
           transaction_code_offset: 0
@@ -9378,6 +9411,7 @@ interfaces:
                 canonical: void
     - name: IMediaRouterService
       descriptor: android.media.IMediaRouterService
+      server_backend: java
       methods:
         - name: registerClientAsUser
           transaction_code_offset: 0
@@ -10295,6 +10329,7 @@ interfaces:
     - name: IMediaScannerListener
       descriptor: android.media.IMediaScannerListener
       oneway: true
+      server_backend: java
       methods:
         - name: scanCompleted
           transaction_code_offset: 0
@@ -10318,6 +10353,7 @@ interfaces:
                 canonical: void
     - name: IMediaScannerService
       descriptor: android.media.IMediaScannerService
+      server_backend: java
       methods:
         - name: requestScanFile
           transaction_code_offset: 0
@@ -10368,6 +10404,7 @@ interfaces:
     - name: IMediaSession2
       descriptor: android.media.IMediaSession2
       oneway: true
+      server_backend: java
       methods:
         - name: connect
           transaction_code_offset: 0
@@ -10484,6 +10521,7 @@ interfaces:
     - name: IMediaSession2Service
       descriptor: android.media.IMediaSession2Service
       oneway: true
+      server_backend: java
       methods:
         - name: connect
           transaction_code_offset: 0
@@ -10515,6 +10553,7 @@ interfaces:
                 canonical: void
     - name: IMediaTranscodingService
       descriptor: android.media.IMediaTranscodingService
+      server_backend: native
       methods:
         - name: registerClient
           transaction_code_offset: 0
@@ -10582,6 +10621,7 @@ interfaces:
     - name: IMuteAwaitConnectionCallback
       descriptor: android.media.IMuteAwaitConnectionCallback
       oneway: true
+      server_backend: java
       methods:
         - name: dispatchOnMutedUntilConnection
           transaction_code_offset: 0
@@ -10635,6 +10675,7 @@ interfaces:
     - name: INativeSpatializerCallback
       descriptor: android.media.INativeSpatializerCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onLevelChanged
           transaction_code_offset: 0
@@ -10664,6 +10705,7 @@ interfaces:
                 canonical: void
     - name: INearbyMediaDevicesProvider
       descriptor: android.media.INearbyMediaDevicesProvider
+      server_backend: java
       methods:
         - name: registerNearbyDevicesCallback
           transaction_code_offset: 1
@@ -10700,6 +10742,7 @@ interfaces:
     - name: INearbyMediaDevicesUpdateCallback
       descriptor: android.media.INearbyMediaDevicesUpdateCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onDevicesUpdated
           transaction_code_offset: 0
@@ -10723,6 +10766,7 @@ interfaces:
     - name: IPlaybackConfigDispatcher
       descriptor: android.media.IPlaybackConfigDispatcher
       oneway: true
+      server_backend: java
       methods:
         - name: dispatchPlaybackConfigChange
           transaction_code_offset: 0
@@ -10751,6 +10795,7 @@ interfaces:
                 canonical: void
     - name: IPlayer
       descriptor: android.media.IPlayer
+      server_backend: java
       methods:
         - name: start
           transaction_code_offset: 0
@@ -10839,6 +10884,7 @@ interfaces:
     - name: IPreferredMixerAttributesDispatcher
       descriptor: android.media.IPreferredMixerAttributesDispatcher
       oneway: true
+      server_backend: java
       methods:
         - name: dispatchPrefMixerAttributesChanged
           transaction_code_offset: 0
@@ -10872,6 +10918,7 @@ interfaces:
     - name: IRecordingConfigDispatcher
       descriptor: android.media.IRecordingConfigDispatcher
       oneway: true
+      server_backend: java
       methods:
         - name: dispatchRecordingConfigChange
           transaction_code_offset: 0
@@ -10895,6 +10942,7 @@ interfaces:
     - name: IRemoteDisplayCallback
       descriptor: android.media.IRemoteDisplayCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onStateChanged
           transaction_code_offset: 0
@@ -10916,6 +10964,7 @@ interfaces:
     - name: IRemoteDisplayProvider
       descriptor: android.media.IRemoteDisplayProvider
       oneway: true
+      server_backend: java
       methods:
         - name: setCallback
           transaction_code_offset: 0
@@ -11005,6 +11054,7 @@ interfaces:
     - name: IRemoteSessionCallback
       descriptor: android.media.IRemoteSessionCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onVolumeChanged
           transaction_code_offset: 0
@@ -11044,6 +11094,7 @@ interfaces:
     - name: IRemoteVolumeObserver
       descriptor: android.media.IRemoteVolumeObserver
       oneway: true
+      server_backend: java
       methods:
         - name: dispatchRemoteVolumeUpdate
           transaction_code_offset: 0
@@ -11064,6 +11115,7 @@ interfaces:
                 canonical: void
     - name: IResourceManagerClient
       descriptor: android.media.IResourceManagerClient
+      server_backend: native
       methods:
         - name: reclaimResource
           transaction_code_offset: 0
@@ -11081,6 +11133,7 @@ interfaces:
             - utf8InCpp
     - name: IResourceManagerService
       descriptor: android.media.IResourceManagerService
+      server_backend: native
       methods:
         - name: config
           transaction_code_offset: 0
@@ -11334,6 +11387,7 @@ interfaces:
           value: '"supports-secure-with-non-secure-codec"'
     - name: IResourceObserver
       descriptor: android.media.IResourceObserver
+      server_backend: native
       methods:
         - name: onStatusChanged
           transaction_code_offset: 0
@@ -11371,6 +11425,7 @@ interfaces:
                 canonical: void
     - name: IResourceObserverService
       descriptor: android.media.IResourceObserverService
+      server_backend: native
       methods:
         - name: registerObserver
           transaction_code_offset: 0
@@ -11411,6 +11466,7 @@ interfaces:
                 canonical: void
     - name: IRingtonePlayer
       descriptor: android.media.IRingtonePlayer
+      server_backend: java
       methods:
         - name: play
           transaction_code_offset: 0
@@ -11635,6 +11691,7 @@ interfaces:
                 canonical: ParcelFileDescriptor
     - name: ISoundDose
       descriptor: android.media.ISoundDose
+      server_backend: native
       methods:
         - name: setOutputRs2UpperBound
           transaction_code_offset: 0
@@ -11783,6 +11840,7 @@ interfaces:
         - ISoundDose.AudioDeviceCategory
     - name: ISoundDoseCallback
       descriptor: android.media.ISoundDoseCallback
+      server_backend: java
       methods:
         - name: onMomentaryExposure
           transaction_code_offset: 0
@@ -11826,6 +11884,7 @@ interfaces:
                 canonical: void
     - name: ISpatializer
       descriptor: android.media.ISpatializer
+      server_backend: native
       methods:
         - name: release
           transaction_code_offset: 0
@@ -12053,6 +12112,7 @@ interfaces:
     - name: ISpatializerCallback
       descriptor: android.media.ISpatializerCallback
       oneway: true
+      server_backend: java
       methods:
         - name: dispatchSpatializerEnabledChanged
           transaction_code_offset: 0
@@ -12081,6 +12141,7 @@ interfaces:
     - name: ISpatializerHeadToSoundStagePoseCallback
       descriptor: android.media.ISpatializerHeadToSoundStagePoseCallback
       oneway: true
+      server_backend: java
       methods:
         - name: dispatchPoseChanged
           transaction_code_offset: 0
@@ -12099,6 +12160,7 @@ interfaces:
     - name: ISpatializerHeadTrackerAvailableCallback
       descriptor: android.media.ISpatializerHeadTrackerAvailableCallback
       oneway: true
+      server_backend: java
       methods:
         - name: dispatchSpatializerHeadTrackerAvailable
           transaction_code_offset: 0
@@ -12115,6 +12177,7 @@ interfaces:
     - name: ISpatializerHeadTrackingCallback
       descriptor: android.media.ISpatializerHeadTrackingCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onHeadTrackingModeChanged
           transaction_code_offset: 0
@@ -12147,6 +12210,7 @@ interfaces:
     - name: ISpatializerHeadTrackingModeCallback
       descriptor: android.media.ISpatializerHeadTrackingModeCallback
       oneway: true
+      server_backend: java
       methods:
         - name: dispatchSpatializerActualHeadTrackingModeChanged
           transaction_code_offset: 0
@@ -12175,6 +12239,7 @@ interfaces:
     - name: ISpatializerOutputCallback
       descriptor: android.media.ISpatializerOutputCallback
       oneway: true
+      server_backend: java
       methods:
         - name: dispatchSpatializerOutputChanged
           transaction_code_offset: 0
@@ -12191,6 +12256,7 @@ interfaces:
     - name: IStrategyNonDefaultDevicesDispatcher
       descriptor: android.media.IStrategyNonDefaultDevicesDispatcher
       oneway: true
+      server_backend: java
       methods:
         - name: dispatchNonDefDevicesChanged
           transaction_code_offset: 0
@@ -12219,6 +12285,7 @@ interfaces:
     - name: IStrategyPreferredDevicesDispatcher
       descriptor: android.media.IStrategyPreferredDevicesDispatcher
       oneway: true
+      server_backend: java
       methods:
         - name: dispatchPrefDevicesChanged
           transaction_code_offset: 0
@@ -12247,6 +12314,7 @@ interfaces:
     - name: IStreamAliasingDispatcher
       descriptor: android.media.IStreamAliasingDispatcher
       oneway: true
+      server_backend: java
       methods:
         - name: dispatchStreamAliasingChanged
           transaction_code_offset: 0
@@ -12256,6 +12324,7 @@ interfaces:
                 canonical: void
     - name: ITranscodingClient
       descriptor: android.media.ITranscodingClient
+      server_backend: native
       methods:
         - name: submitRequest
           transaction_code_offset: 0
@@ -12356,6 +12425,7 @@ interfaces:
                 canonical: void
     - name: ITranscodingClientCallback
       descriptor: android.media.ITranscodingClientCallback
+      server_backend: java
       methods:
         - name: openFileDescriptor
           transaction_code_offset: 0
@@ -12515,6 +12585,7 @@ interfaces:
     - name: IVolumeController
       descriptor: android.media.IVolumeController
       oneway: true
+      server_backend: java
       methods:
         - name: displaySafeVolumeWarning
           transaction_code_offset: 0

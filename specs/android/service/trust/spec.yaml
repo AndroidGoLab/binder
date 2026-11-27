@@ -5,6 +5,7 @@ go_package: android/service/trust
 interfaces:
     - name: ITrustAgentService
       descriptor: android.service.trust.ITrustAgentService
+      server_backend: java
       methods:
         - name: onUnlockAttempt
           transaction_code_offset: 0
@@ -180,6 +181,7 @@ interfaces:
     - name: ITrustAgentServiceCallback
       descriptor: android.service.trust.ITrustAgentServiceCallback
       oneway: true
+      server_backend: java
       methods:
         - name: grantTrust
           transaction_code_offset: 0

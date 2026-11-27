@@ -5,6 +5,7 @@ go_package: android/hardware/contexthub
 interfaces:
     - name: IContextHub
       descriptor: android.hardware.contexthub.IContextHub
+      server_backend: native
       methods:
         - name: getContextHubs
           transaction_code_offset: 0
@@ -294,6 +295,7 @@ interfaces:
         - VintfStability
     - name: IContextHubCallback
       descriptor: android.hardware.contexthub.IContextHubCallback
+      server_backend: native
       methods:
         - name: handleNanoappInfo
           transaction_code_offset: 0

@@ -5,6 +5,7 @@ go_package: android/tests/enforcepermission
 interfaces:
     - name: INested
       descriptor: android.tests.enforcepermission.INested
+      server_backend: java
       methods:
         - name: ProtectedByAccessNetworkState
           transaction_code_offset: 0
@@ -24,6 +25,7 @@ interfaces:
             - EnforcePermission
     - name: IProtected
       descriptor: android.tests.enforcepermission.IProtected
+      server_backend: java
       methods:
         - name: ProtectedByInternet
           transaction_code_offset: 0

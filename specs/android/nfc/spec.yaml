@@ -5,6 +5,7 @@ go_package: android/nfc
 interfaces:
     - name: IAppCallback
       descriptor: android.nfc.IAppCallback
+      server_backend: java
       methods:
         - name: onTagDiscovered
           transaction_code_offset: 0
@@ -24,6 +25,7 @@ interfaces:
                 canonical: void
     - name: INfcAdapter
       descriptor: android.nfc.INfcAdapter
+      server_backend: java
       methods:
         - name: getNfcTagInterface
           transaction_code_offset: 0
@@ -624,6 +626,7 @@ interfaces:
                 canonical: void
     - name: INfcAdapterExtras
       descriptor: android.nfc.INfcAdapterExtras
+      server_backend: java
       methods:
         - name: open
           transaction_code_offset: 0
@@ -767,6 +770,7 @@ interfaces:
             - UnsupportedAppUsage
     - name: INfcCardEmulation
       descriptor: android.nfc.INfcCardEmulation
+      server_backend: java
       methods:
         - name: isDefaultServiceForCategory
           transaction_code_offset: 0
@@ -1178,6 +1182,7 @@ interfaces:
     - name: INfcControllerAlwaysOnListener
       descriptor: android.nfc.INfcControllerAlwaysOnListener
       oneway: true
+      server_backend: java
       methods:
         - name: onControllerAlwaysOnChanged
           transaction_code_offset: 0
@@ -1193,6 +1198,7 @@ interfaces:
                 canonical: void
     - name: INfcDta
       descriptor: android.nfc.INfcDta
+      server_backend: java
       methods:
         - name: enableDta
           transaction_code_offset: 0
@@ -1291,6 +1297,7 @@ interfaces:
                 canonical: boolean
     - name: INfcFCardEmulation
       descriptor: android.nfc.INfcFCardEmulation
+      server_backend: java
       methods:
         - name: getSystemCodeForService
           transaction_code_offset: 0
@@ -1449,6 +1456,7 @@ interfaces:
                 canonical: int
     - name: INfcTag
       descriptor: android.nfc.INfcTag
+      server_backend: java
       methods:
         - name: connect
           transaction_code_offset: 0
@@ -1712,6 +1720,7 @@ interfaces:
                 canonical: boolean
     - name: INfcUnlockHandler
       descriptor: android.nfc.INfcUnlockHandler
+      server_backend: java
       methods:
         - name: onUnlockAttempted
           transaction_code_offset: 0
@@ -1731,6 +1740,7 @@ interfaces:
     - name: INfcVendorNciCallback
       descriptor: android.nfc.INfcVendorNciCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onVendorResponseReceived
           transaction_code_offset: 0
@@ -1783,6 +1793,7 @@ interfaces:
     - name: INfcWlcStateListener
       descriptor: android.nfc.INfcWlcStateListener
       oneway: true
+      server_backend: java
       methods:
         - name: onWlcStateChanged
           transaction_code_offset: 0
@@ -1802,6 +1813,7 @@ interfaces:
     - name: ITagRemovedCallback
       descriptor: android.nfc.ITagRemovedCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onTagRemoved
           transaction_code_offset: 0

@@ -5,6 +5,7 @@ go_package: android/hardware/health
 interfaces:
     - name: IHealth
       descriptor: android.hardware.health.IHealth
+      server_backend: native
       methods:
         - name: registerCallback
           transaction_code_offset: 0
@@ -147,6 +148,7 @@ interfaces:
         - VintfStability
     - name: IHealthInfoCallback
       descriptor: android.hardware.health.IHealthInfoCallback
+      server_backend: java
       methods:
         - name: healthInfoChanged
           transaction_code_offset: 0

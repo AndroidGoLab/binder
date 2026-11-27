@@ -6,6 +6,7 @@ import (
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/tools/pkg/parser"
+	"github.com/AndroidGoLab/binder/tools/pkg/spec"
 )
 
 // GenerateInterface generates Go source for an AIDL interface declaration.
@@ -23,7 +24,9 @@ func GenerateInterface(
 	options ...GenOption,
 ) ([]byte, error) {
 	opts := applyGenOptions(options)
-	opts.Stable = hasAnnotation(decl.Annots, "VintfStability")
+	vintf := hasAnnotation(decl.Annots, "VintfStability")
+	opts.ArrayNilAsEmpty = vintf || decl.ServerBackend == spec.ServerBackendNative
+	opts.CompiledCodes = vintf
 	f := NewGoFile(pkg)
 	typeRef := opts.newTypeRefResolver(f)
 
@@ -1371,6 +1374,9 @@ func writeProxyMethod(
 
 	// sent maps an out/inout param index to the generated flag recording
 	// whether the device signature kept it; the reply carries only kept ones.
+	// TODO: the reply is read in compiled order, not device order (v8 L3),
+	// and device-only params are written as nothing; both matter only if a
+	// device reorders or adds out params.
 	var sent map[int]string
 	if allResolvable {
 		sent = writeSignatureAwareParams(f, m, wireParams, identityParams, nameMap, hasReturn, opts, typeRef, descriptorConst, interfaceName)
@@ -1393,7 +1399,7 @@ func writeProxyMethod(
 	// table for the descriptor at all.
 	f.AddImport("fmt", "")
 	f.P("")
-	if opts.Stable {
+	if opts.CompiledCodes {
 		f.P("\t_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, %s, %s, %s)", descriptorConst, methodConst, "Transaction"+interfaceName+goName)
 	} else {
 		f.P("\t_code, _err := p.Remote.ResolveCode(ctx, %s, %s)", descriptorConst, methodConst)
@@ -1664,7 +1670,7 @@ func writeParamToParcelIndented(
 				f.P("%s\t%s", indent, writeExpr)
 			}
 			f.P("%s} else {", indent)
-			f.P("%s\t_data.WriteInt32(%d)", indent, nullableInterfaceMarker(param.Type))
+			f.P("%s\t_data.WriteInt32(%d)", indent, nullableNullMarker(info.WriteExpr))
 			f.P("%s}", indent)
 			return
 		}
@@ -1753,12 +1759,14 @@ func writeArrayToParcelWithIndent(
 }
 
 // arrayNilIsNull reports whether a nil Go slice for the array or List ts is
-// sent as a null array (-1). Java servers accept null arrays whether or not
-// they are @nullable, and may treat null specially, so nil stays null. Stable
-// (VintfStability, NDK/C++) peers reject a null non-@nullable array with
-// UNEXPECTED_NULL, so there nil is sent as empty.
+// sent as a null array (-1). @nullable always sends null. Otherwise
+// opts.ArrayNilAsEmpty decides: Java servers accept null arrays and may treat
+// null specially (IAppOpsService.getPackagesForOps(null) means every
+// package), so nil stays null; NDK/C++ servers and readers of a structured
+// parcelable's non-@nullable field reject a null array with UNEXPECTED_NULL,
+// so there nil is sent as empty.
 func arrayNilIsNull(ts *parser.TypeSpecifier, opts GenOptions) bool {
-	return !opts.Stable || hasAnnotation(ts.Annots, "nullable")
+	return !opts.ArrayNilAsEmpty || hasAnnotation(ts.Annots, "nullable")
 }
 
 // writeArrayLengthOpen writes an array's length prefix under the nil rule of
@@ -1853,7 +1861,7 @@ func writeParamToParcel(
 			if strings.Contains(info.WriteExpr, ".MarshalParcel") {
 				// AIDL wire format: int32(1) as non-null indicator
 				// before the parcelable data, matching writeTypedObject
-				// semantics. The null branch writes int32(-1).
+				// semantics. The null branch writes int32(0).
 				f.P("\t\t_data.WriteInt32(1)")
 				f.P("\t\tif _err := %s; _err != nil {", writeExpr)
 				if hasReturn {
@@ -1866,7 +1874,7 @@ func writeParamToParcel(
 				f.P("\t\t%s", writeExpr)
 			}
 			f.P("\t} else {")
-			f.P("\t\t_data.WriteInt32(%d)", nullableInterfaceMarker(param.Type))
+			f.P("\t\t_data.WriteInt32(%d)", nullableNullMarker(info.WriteExpr))
 			f.P("\t}")
 			return
 		}
@@ -2753,11 +2761,12 @@ func isDisplayModeReference(ts *parser.TypeSpecifier) bool {
 	return !ts.IsArray && typeIdentityName(ts) == "android.view.Display.Mode"
 }
 
-// nullableInterfaceMarker gives the established null marker for this parameter.
-//
-// Example: Display.Mode keeps Java's zero marker without changing other codecs.
-func nullableInterfaceMarker(ts *parser.TypeSpecifier) int {
-	if isDisplayModeReference(ts) {
+// nullableNullMarker gives the marker written for a nil @nullable pointer
+// param. A typed parcelable's null marker is 0 in every backend (Java
+// readTypedObject treats any non-zero marker as present); other pointer
+// values keep -1.
+func nullableNullMarker(writeExpr string) int {
+	if strings.Contains(writeExpr, ".MarshalParcel") {
 		return 0
 	}
 	return -1

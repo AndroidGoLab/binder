@@ -5,6 +5,7 @@ go_package: android/frameworks/location/altitude
 interfaces:
     - name: IAltitudeService
       descriptor: android.frameworks.location.altitude.IAltitudeService
+      server_backend: java
       methods:
         - name: addMslAltitudeToLocation
           transaction_code_offset: 0

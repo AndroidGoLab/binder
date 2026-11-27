@@ -5,6 +5,7 @@ go_package: android/graphics/bufferstreams
 interfaces:
     - name: IBufferOwner
       descriptor: android.graphics.bufferstreams.IBufferOwner
+      server_backend: native
       methods:
         - name: onBufferReleased
           transaction_code_offset: 0
@@ -29,6 +30,7 @@ interfaces:
                 canonical: void
     - name: IBufferSubscriber
       descriptor: android.graphics.bufferstreams.IBufferSubscriber
+      server_backend: native
       methods:
         - name: onSubscribe
           transaction_code_offset: 0
@@ -94,6 +96,7 @@ interfaces:
                 canonical: void
     - name: IBufferSubscription
       descriptor: android.graphics.bufferstreams.IBufferSubscription
+      server_backend: native
       methods:
         - name: request
           transaction_code_offset: 0

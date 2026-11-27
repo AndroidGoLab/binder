@@ -5,6 +5,7 @@ go_package: com/android/internal_/view
 interfaces:
     - name: IDragAndDropPermissions
       descriptor: com.android.internal.view.IDragAndDropPermissions
+      server_backend: java
       methods:
         - name: take
           transaction_code_offset: 0
@@ -32,6 +33,7 @@ interfaces:
                 canonical: void
     - name: IInputMethodManager
       descriptor: com.android.internal.view.IInputMethodManager
+      server_backend: java
       methods:
         - name: addClient
           transaction_code_offset: 0

@@ -5,6 +5,7 @@ go_package: android/hardware/iris
 interfaces:
     - name: IIrisService
       descriptor: android.hardware.iris.IIrisService
+      server_backend: java
       methods:
         - name: registerAuthenticators
           transaction_code_offset: 0

@@ -5,6 +5,7 @@ go_package: android/hardware/automotive/can
 interfaces:
     - name: ICanController
       descriptor: android.hardware.automotive.can.ICanController
+      server_backend: native
       methods:
         - name: getSupportedInterfaceTypes
           transaction_code_offset: 0

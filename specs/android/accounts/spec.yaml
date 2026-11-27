@@ -6,6 +6,7 @@ interfaces:
     - name: IAccountAuthenticator
       descriptor: android.accounts.IAccountAuthenticator
       oneway: true
+      server_backend: java
       methods:
         - name: addAccount
           transaction_code_offset: 0
@@ -468,6 +469,7 @@ interfaces:
     - name: IAccountAuthenticatorResponse
       descriptor: android.accounts.IAccountAuthenticatorResponse
       oneway: true
+      server_backend: java
       methods:
         - name: onResult
           transaction_code_offset: 0
@@ -515,6 +517,7 @@ interfaces:
             - UnsupportedAppUsage
     - name: IAccountManager
       descriptor: android.accounts.IAccountManager
+      server_backend: java
       methods:
         - name: getPassword
           transaction_code_offset: 0
@@ -1773,6 +1776,7 @@ interfaces:
     - name: IAccountManagerResponse
       descriptor: android.accounts.IAccountManagerResponse
       oneway: true
+      server_backend: java
       methods:
         - name: onResult
           transaction_code_offset: 0

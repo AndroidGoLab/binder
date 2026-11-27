@@ -6,6 +6,7 @@ interfaces:
     - name: IRadioVoice
       descriptor: android.hardware.radio.voice.IRadioVoice
       oneway: true
+      server_backend: native
       methods:
         - name: acceptCall
           transaction_code_offset: 0
@@ -697,6 +698,7 @@ interfaces:
     - name: IRadioVoiceIndication
       descriptor: android.hardware.radio.voice.IRadioVoiceIndication
       oneway: true
+      server_backend: native
       methods:
         - name: callRing
           transaction_code_offset: 0
@@ -1024,6 +1026,7 @@ interfaces:
     - name: IRadioVoiceResponse
       descriptor: android.hardware.radio.voice.IRadioVoiceResponse
       oneway: true
+      server_backend: native
       methods:
         - name: acceptCallResponse
           transaction_code_offset: 0

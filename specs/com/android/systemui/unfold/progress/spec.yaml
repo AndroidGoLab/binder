@@ -6,6 +6,7 @@ interfaces:
     - name: IUnfoldAnimation
       descriptor: com.android.systemui.unfold.progress.IUnfoldAnimation
       oneway: true
+      server_backend: java
       methods:
         - name: setListener
           transaction_code_offset: 0
@@ -25,6 +26,7 @@ interfaces:
     - name: IUnfoldTransitionListener
       descriptor: com.android.systemui.unfold.progress.IUnfoldTransitionListener
       oneway: true
+      server_backend: java
       methods:
         - name: onTransitionStarted
           transaction_code_offset: 0

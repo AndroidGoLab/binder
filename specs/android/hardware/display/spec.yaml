@@ -5,6 +5,7 @@ go_package: android/hardware/display
 interfaces:
     - name: IColorDisplayManager
       descriptor: android.hardware.display.IColorDisplayManager
+      server_backend: java
       methods:
         - name: isDeviceColorManaged
           transaction_code_offset: 0
@@ -265,6 +266,7 @@ interfaces:
                 canonical: float
     - name: IDeviceProductInfoConstants
       descriptor: android.hardware.display.IDeviceProductInfoConstants
+      server_backend: native
       constants:
         - name: CONNECTION_TO_SINK_UNKNOWN
           type: int
@@ -280,6 +282,7 @@ interfaces:
           value: "3"
     - name: IDisplayManager
       descriptor: android.hardware.display.IDisplayManager
+      server_backend: java
       methods:
         - name: getDisplayInfo
           transaction_code_offset: 0
@@ -1100,6 +1103,7 @@ interfaces:
             - EnforcePermission
     - name: IDisplayManagerCallback
       descriptor: android.hardware.display.IDisplayManagerCallback
+      server_backend: java
       methods:
         - name: onDisplayEvent
           transaction_code_offset: 0
@@ -1122,6 +1126,7 @@ interfaces:
     - name: IVirtualDisplayCallback
       descriptor: android.hardware.display.IVirtualDisplayCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onPaused
           transaction_code_offset: 0

@@ -6,6 +6,7 @@ interfaces:
     - name: IAppWidgetHost
       descriptor: com.android.internal.appwidget.IAppWidgetHost
       oneway: true
+      server_backend: java
       methods:
         - name: updateAppWidget
           transaction_code_offset: 0
@@ -84,6 +85,7 @@ interfaces:
                 canonical: void
     - name: IAppWidgetService
       descriptor: com.android.internal.appwidget.IAppWidgetService
+      server_backend: java
       methods:
         - name: startListening
           transaction_code_offset: 0

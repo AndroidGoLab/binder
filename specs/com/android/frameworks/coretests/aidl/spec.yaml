@@ -5,6 +5,7 @@ go_package: com/android/frameworks/coretests/aidl
 interfaces:
     - name: IBinderProxyCountingService
       descriptor: com.android.frameworks.coretests.aidl.IBinderProxyCountingService
+      server_backend: java
       methods:
         - name: registerCallback
           transaction_code_offset: 0
@@ -38,6 +39,7 @@ interfaces:
                 canonical: void
     - name: IBpcCallbackObserver
       descriptor: com.android.frameworks.coretests.aidl.IBpcCallbackObserver
+      server_backend: java
       methods:
         - name: onCallback
           transaction_code_offset: 0
@@ -53,6 +55,7 @@ interfaces:
                 canonical: void
     - name: IBpcTestAppCmdService
       descriptor: com.android.frameworks.coretests.aidl.IBpcTestAppCmdService
+      server_backend: java
       methods:
         - name: createSystemBinders
           transaction_code_offset: 0
@@ -122,6 +125,7 @@ interfaces:
                 canonical: void
     - name: IBpcTestServiceCmdService
       descriptor: com.android.frameworks.coretests.aidl.IBpcTestServiceCmdService
+      server_backend: java
       methods:
         - name: forceGc
           transaction_code_offset: 0
@@ -186,6 +190,7 @@ interfaces:
                 canonical: void
     - name: ICmdCallback
       descriptor: com.android.frameworks.coretests.aidl.ICmdCallback
+      server_backend: java
       methods:
         - name: onLaunched
           transaction_code_offset: 0
@@ -201,6 +206,7 @@ interfaces:
                 canonical: void
     - name: ICmdReceiver
       descriptor: com.android.frameworks.coretests.aidl.ICmdReceiver
+      server_backend: java
       methods:
         - name: doSomeWork
           transaction_code_offset: 0
@@ -228,8 +234,10 @@ interfaces:
                 canonical: void
     - name: ITestRemoteCallback
       descriptor: com.android.frameworks.coretests.aidl.ITestRemoteCallback
+      server_backend: java
     - name: ITestServiceConnectorService
       descriptor: com.android.frameworks.coretests.aidl.ITestServiceConnectorService
+      server_backend: java
       methods:
         - name: crashProcess
           transaction_code_offset: 0

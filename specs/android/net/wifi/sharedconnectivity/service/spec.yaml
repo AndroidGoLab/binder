@@ -5,6 +5,7 @@ go_package: android/net/wifi/sharedconnectivity/service
 interfaces:
     - name: ISharedConnectivityCallback
       descriptor: android.net.wifi.sharedconnectivity.service.ISharedConnectivityCallback
+      server_backend: java
       methods:
         - name: onHotspotNetworksUpdated
           transaction_code_offset: 0
@@ -103,6 +104,7 @@ interfaces:
                 canonical: void
     - name: ISharedConnectivityService
       descriptor: android.net.wifi.sharedconnectivity.service.ISharedConnectivityService
+      server_backend: java
       methods:
         - name: registerCallback
           transaction_code_offset: 0

@@ -5,6 +5,7 @@ go_package: android/hardware/audio/sounddose
 interfaces:
     - name: ISoundDoseFactory
       descriptor: android.hardware.audio.sounddose.ISoundDoseFactory
+      server_backend: native
       methods:
         - name: getSoundDose
           transaction_code_offset: 0

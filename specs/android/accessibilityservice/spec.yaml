@@ -6,6 +6,7 @@ interfaces:
     - name: IAccessibilityServiceClient
       descriptor: android.accessibilityservice.IAccessibilityServiceClient
       oneway: true
+      server_backend: java
       methods:
         - name: init
           transaction_code_offset: 0
@@ -320,6 +321,7 @@ interfaces:
                 canonical: void
     - name: IAccessibilityServiceConnection
       descriptor: android.accessibilityservice.IAccessibilityServiceConnection
+      server_backend: java
       methods:
         - name: setServiceInfo
           transaction_code_offset: 0
@@ -1406,6 +1408,7 @@ interfaces:
             - JavaPassthrough
     - name: IBrailleDisplayConnection
       descriptor: android.accessibilityservice.IBrailleDisplayConnection
+      server_backend: java
       methods:
         - name: disconnect
           transaction_code_offset: 0
@@ -1432,6 +1435,7 @@ interfaces:
     - name: IBrailleDisplayController
       descriptor: android.accessibilityservice.IBrailleDisplayController
       oneway: true
+      server_backend: java
       methods:
         - name: onConnected
           transaction_code_offset: 0

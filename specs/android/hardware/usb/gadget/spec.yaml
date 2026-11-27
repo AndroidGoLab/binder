@@ -6,6 +6,7 @@ interfaces:
     - name: IUsbGadget
       descriptor: android.hardware.usb.gadget.IUsbGadget
       oneway: true
+      server_backend: native
       methods:
         - name: setCurrentUsbFunctions
           transaction_code_offset: 0
@@ -104,6 +105,7 @@ interfaces:
     - name: IUsbGadgetCallback
       descriptor: android.hardware.usb.gadget.IUsbGadgetCallback
       oneway: true
+      server_backend: java
       methods:
         - name: setCurrentUsbFunctionsCb
           transaction_code_offset: 0

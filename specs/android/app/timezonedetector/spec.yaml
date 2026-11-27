@@ -5,6 +5,7 @@ go_package: android/app/timezonedetector
 interfaces:
     - name: ITimeZoneDetectorService
       descriptor: android.app.timezonedetector.ITimeZoneDetectorService
+      server_backend: java
       methods:
         - name: getCapabilitiesAndConfig
           transaction_code_offset: 0

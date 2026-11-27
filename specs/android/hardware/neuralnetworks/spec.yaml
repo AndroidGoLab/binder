@@ -5,6 +5,7 @@ go_package: android/hardware/neuralnetworks
 interfaces:
     - name: IBuffer
       descriptor: android.hardware.neuralnetworks.IBuffer
+      server_backend: native
       methods:
         - name: copyFrom
           transaction_code_offset: 0
@@ -47,6 +48,7 @@ interfaces:
         - VintfStability
     - name: IBurst
       descriptor: android.hardware.neuralnetworks.IBurst
+      server_backend: native
       methods:
         - name: executeSynchronously
           transaction_code_offset: 0
@@ -145,6 +147,7 @@ interfaces:
         - VintfStability
     - name: IDevice
       descriptor: android.hardware.neuralnetworks.IDevice
+      server_backend: native
       methods:
         - name: allocate
           transaction_code_offset: 0
@@ -407,6 +410,7 @@ interfaces:
         - VintfStability
     - name: IExecution
       descriptor: android.hardware.neuralnetworks.IExecution
+      server_backend: native
       methods:
         - name: executeSynchronously
           transaction_code_offset: 0
@@ -455,6 +459,7 @@ interfaces:
         - VintfStability
     - name: IFencedExecutionCallback
       descriptor: android.hardware.neuralnetworks.IFencedExecutionCallback
+      server_backend: native
       methods:
         - name: getExecutionInfo
           transaction_code_offset: 0
@@ -485,6 +490,7 @@ interfaces:
         - VintfStability
     - name: IPreparedModel
       descriptor: android.hardware.neuralnetworks.IPreparedModel
+      server_backend: native
       methods:
         - name: executeSynchronously
           transaction_code_offset: 0
@@ -688,6 +694,7 @@ interfaces:
         - VintfStability
     - name: IPreparedModelCallback
       descriptor: android.hardware.neuralnetworks.IPreparedModelCallback
+      server_backend: native
       methods:
         - name: notify
           transaction_code_offset: 0

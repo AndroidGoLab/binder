@@ -297,9 +297,10 @@ func convertInterfaceToAST(
 	iface spec.InterfaceSpec,
 ) *parser.InterfaceDecl {
 	decl := &parser.InterfaceDecl{
-		IntfName: iface.Name,
-		Oneway:   iface.Oneway,
-		Annots:   convertAnnotationNamesToAST(iface.Annotations),
+		IntfName:      iface.Name,
+		Oneway:        iface.Oneway,
+		Annots:        convertAnnotationNamesToAST(iface.Annotations),
+		ServerBackend: iface.ServerBackend,
 	}
 
 	for _, m := range iface.Methods {

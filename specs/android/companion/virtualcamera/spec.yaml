@@ -6,6 +6,7 @@ interfaces:
     - name: IVirtualCameraCallback
       descriptor: android.companion.virtualcamera.IVirtualCameraCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onStreamConfigured
           transaction_code_offset: 0
@@ -76,6 +77,7 @@ interfaces:
                 canonical: void
     - name: IVirtualCameraService
       descriptor: android.companion.virtualcamera.IVirtualCameraService
+      server_backend: native
       methods:
         - name: registerCamera
           transaction_code_offset: 0

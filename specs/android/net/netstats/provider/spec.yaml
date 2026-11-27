@@ -6,6 +6,7 @@ interfaces:
     - name: INetworkStatsProvider
       descriptor: android.net.netstats.provider.INetworkStatsProvider
       oneway: true
+      server_backend: java
       methods:
         - name: onRequestStatsUpdate
           transaction_code_offset: 0
@@ -56,6 +57,7 @@ interfaces:
     - name: INetworkStatsProviderCallback
       descriptor: android.net.netstats.provider.INetworkStatsProviderCallback
       oneway: true
+      server_backend: java
       methods:
         - name: notifyStatsUpdated
           transaction_code_offset: 0

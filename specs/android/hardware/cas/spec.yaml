@@ -5,6 +5,7 @@ go_package: android/hardware/cas
 interfaces:
     - name: ICas
       descriptor: android.hardware.cas.ICas
+      server_backend: native
       methods:
         - name: closeSession
           transaction_code_offset: 0
@@ -223,6 +224,7 @@ interfaces:
         - VintfStability
     - name: ICasListener
       descriptor: android.hardware.cas.ICasListener
+      server_backend: java
       methods:
         - name: onEvent
           transaction_code_offset: 0
@@ -308,6 +310,7 @@ interfaces:
         - VintfStability
     - name: IDescrambler
       descriptor: android.hardware.cas.IDescrambler
+      server_backend: native
       methods:
         - name: descramble
           transaction_code_offset: 0
@@ -398,6 +401,7 @@ interfaces:
         - VintfStability
     - name: IMediaCasService
       descriptor: android.hardware.cas.IMediaCasService
+      server_backend: native
       methods:
         - name: createDescrambler
           transaction_code_offset: 0

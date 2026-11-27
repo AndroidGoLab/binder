@@ -5,6 +5,7 @@ go_package: com/android/server/inputflinger
 interfaces:
     - name: IInputFilter
       descriptor: com.android.server.inputflinger.IInputFilter
+      server_backend: native
       methods:
         - name: isEnabled
           transaction_code_offset: 0
@@ -62,6 +63,7 @@ interfaces:
         - IInputFilter.IInputFilterCallbacks
     - name: IInputFilter.IInputFilterCallbacks
       descriptor: com.android.server.inputflinger.IInputFilter.IInputFilterCallbacks
+      server_backend: native
       methods:
         - name: sendKeyEvent
           transaction_code_offset: 0
@@ -114,6 +116,7 @@ interfaces:
                 type: IInputThread
     - name: IInputFlingerRust
       descriptor: com.android.server.inputflinger.IInputFlingerRust
+      server_backend: native
       methods:
         - name: createInputFilter
           transaction_code_offset: 0
@@ -135,6 +138,7 @@ interfaces:
         - IInputFlingerRust.IInputFlingerRustBootstrapCallback
     - name: IInputFlingerRust.IInputFlingerRustBootstrapCallback
       descriptor: com.android.server.inputflinger.IInputFlingerRust.IInputFlingerRustBootstrapCallback
+      server_backend: native
       methods:
         - name: onProvideInputFlingerRust
           transaction_code_offset: 0
@@ -153,6 +157,7 @@ interfaces:
                 canonical: void
     - name: IInputThread
       descriptor: com.android.server.inputflinger.IInputThread
+      server_backend: native
       methods:
         - name: finish
           transaction_code_offset: 0
@@ -164,6 +169,7 @@ interfaces:
         - IInputThread.IInputThreadCallback
     - name: IInputThread.IInputThreadCallback
       descriptor: com.android.server.inputflinger.IInputThread.IInputThreadCallback
+      server_backend: native
       methods:
         - name: loopOnce
           transaction_code_offset: 0

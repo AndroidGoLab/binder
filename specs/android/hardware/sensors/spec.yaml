@@ -5,6 +5,7 @@ go_package: android/hardware/sensors
 interfaces:
     - name: ISensors
       descriptor: android.hardware.sensors.ISensors
+      server_backend: native
       methods:
         - name: activate
           transaction_code_offset: 0
@@ -265,6 +266,7 @@ interfaces:
         - VintfStability
     - name: ISensorsCallback
       descriptor: android.hardware.sensors.ISensorsCallback
+      server_backend: native
       methods:
         - name: onDynamicSensorsConnected
           transaction_code_offset: 0

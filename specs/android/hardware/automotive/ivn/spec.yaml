@@ -5,6 +5,7 @@ go_package: android/hardware/automotive/ivn
 interfaces:
     - name: IIvnAndroidDevice
       descriptor: android.hardware.automotive.ivn.IIvnAndroidDevice
+      server_backend: native
       methods:
         - name: getMyDeviceId
           transaction_code_offset: 0

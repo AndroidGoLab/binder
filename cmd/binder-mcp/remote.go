@@ -592,6 +592,8 @@ func (b *remoteIBinder) Transact(
 	return b.rsm.rt.Transact(ctx, b.descriptor, uint32(code), uint32(flags), data)
 }
 
+// TODO: never returns binder.ErrUnknownDescriptor, so VintfStability
+// proxies over the remote transport never fall back to compiled codes.
 func (b *remoteIBinder) ResolveCode(
 	_ context.Context,
 	descriptor string,

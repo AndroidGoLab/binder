@@ -6,6 +6,7 @@ interfaces:
     - name: IContentCaptureService
       descriptor: android.service.contentcapture.IContentCaptureService
       oneway: true
+      server_backend: java
       methods:
         - name: onConnected
           transaction_code_offset: 0
@@ -161,6 +162,7 @@ interfaces:
     - name: IContentCaptureServiceCallback
       descriptor: android.service.contentcapture.IContentCaptureServiceCallback
       oneway: true
+      server_backend: java
       methods:
         - name: setContentCaptureWhitelist
           transaction_code_offset: 0
@@ -265,6 +267,7 @@ interfaces:
     - name: IContentProtectionAllowlistCallback
       descriptor: android.service.contentcapture.IContentProtectionAllowlistCallback
       oneway: true
+      server_backend: java
       methods:
         - name: setAllowlist
           transaction_code_offset: 0
@@ -286,6 +289,7 @@ interfaces:
     - name: IContentProtectionService
       descriptor: android.service.contentcapture.IContentProtectionService
       oneway: true
+      server_backend: java
       methods:
         - name: onLoginDetected
           transaction_code_offset: 0
@@ -318,6 +322,7 @@ interfaces:
     - name: IDataShareCallback
       descriptor: android.service.contentcapture.IDataShareCallback
       oneway: true
+      server_backend: java
       methods:
         - name: accept
           transaction_code_offset: 0
@@ -343,6 +348,7 @@ interfaces:
     - name: IDataShareReadAdapter
       descriptor: android.service.contentcapture.IDataShareReadAdapter
       oneway: true
+      server_backend: java
       methods:
         - name: start
           transaction_code_offset: 0

@@ -6,6 +6,7 @@ interfaces:
     - name: IAnnouncementListener
       descriptor: android.hardware.radio.IAnnouncementListener
       oneway: true
+      server_backend: java
       methods:
         - name: onListUpdated
           transaction_code_offset: 0
@@ -28,6 +29,7 @@ interfaces:
                 canonical: void
     - name: ICloseHandle
       descriptor: android.hardware.radio.ICloseHandle
+      server_backend: java
       methods:
         - name: close
           transaction_code_offset: 0
@@ -37,6 +39,7 @@ interfaces:
                 canonical: void
     - name: IRadioService
       descriptor: android.hardware.radio.IRadioService
+      server_backend: java
       methods:
         - name: listModules
           transaction_code_offset: 0
@@ -111,6 +114,7 @@ interfaces:
                 type: ICloseHandle
     - name: ITuner
       descriptor: android.hardware.radio.ITuner
+      server_backend: java
       methods:
         - name: close
           transaction_code_offset: 0
@@ -362,6 +366,7 @@ interfaces:
     - name: ITunerCallback
       descriptor: android.hardware.radio.ITunerCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onError
           transaction_code_offset: 0

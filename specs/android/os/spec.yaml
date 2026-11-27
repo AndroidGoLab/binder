@@ -5,6 +5,7 @@ go_package: android/os
 interfaces:
     - name: IAidlTest
       descriptor: android.os.IAidlTest
+      server_backend: java
       methods:
         - name: intMethod
           transaction_code_offset: 0
@@ -373,6 +374,7 @@ interfaces:
                 canonical: int
     - name: IBatteryPropertiesRegistrar
       descriptor: android.os.IBatteryPropertiesRegistrar
+      server_backend: java
       methods:
         - name: getProperty
           transaction_code_offset: 0
@@ -404,6 +406,7 @@ interfaces:
                 canonical: void
     - name: IBinderThreadPriorityService
       descriptor: android.os.IBinderThreadPriorityService
+      server_backend: java
       methods:
         - name: getThreadPriority
           transaction_code_offset: 0
@@ -452,6 +455,7 @@ interfaces:
                 canonical: void
     - name: IBinderWorkSourceNestedService
       descriptor: android.os.IBinderWorkSourceNestedService
+      server_backend: java
       methods:
         - name: nestedCallWithWorkSourceToSet
           transaction_code_offset: 0
@@ -475,6 +479,7 @@ interfaces:
             is_array: true
     - name: IBinderWorkSourceService
       descriptor: android.os.IBinderWorkSourceService
+      server_backend: java
       methods:
         - name: getIncomingWorkSourceUid
           transaction_code_offset: 0
@@ -514,6 +519,7 @@ interfaces:
                 canonical: void
     - name: ICancellationSignal
       descriptor: android.os.ICancellationSignal
+      server_backend: java
       methods:
         - name: cancel
           transaction_code_offset: 0
@@ -525,6 +531,7 @@ interfaces:
     - name: IClientCallback
       descriptor: android.os.IClientCallback
       oneway: true
+      server_backend: native
       methods:
         - name: onClients
           transaction_code_offset: 0
@@ -545,6 +552,7 @@ interfaces:
                 canonical: void
     - name: IDeviceIdentifiersPolicyService
       descriptor: android.os.IDeviceIdentifiersPolicyService
+      server_backend: java
       methods:
         - name: getSerial
           transaction_code_offset: 0
@@ -572,6 +580,7 @@ interfaces:
                 canonical: String
     - name: IDeviceIdleController
       descriptor: android.os.IDeviceIdleController
+      server_backend: java
       methods:
         - name: addPowerSaveWhitelistApp
           transaction_code_offset: 0
@@ -867,6 +876,7 @@ interfaces:
             - EnforcePermission
     - name: IDumpstate
       descriptor: android.os.IDumpstate
+      server_backend: java
       methods:
         - name: preDumpUiData
           transaction_code_offset: 0
@@ -1036,6 +1046,7 @@ interfaces:
           value: "0x4"
     - name: IDumpstateListener
       descriptor: android.os.IDumpstateListener
+      server_backend: java
       methods:
         - name: onProgress
           transaction_code_offset: 0
@@ -1119,6 +1130,7 @@ interfaces:
           value: "6"
     - name: IExternalVibrationController
       descriptor: android.os.IExternalVibrationController
+      server_backend: java
       methods:
         - name: mute
           transaction_code_offset: 0
@@ -1134,6 +1146,7 @@ interfaces:
                 canonical: boolean
     - name: IExternalVibratorService
       descriptor: android.os.IExternalVibratorService
+      server_backend: java
       methods:
         - name: onExternalVibrationStart
           transaction_code_offset: 0
@@ -1169,6 +1182,7 @@ interfaces:
                 canonical: void
     - name: IHardwarePropertiesManager
       descriptor: android.os.IHardwarePropertiesManager
+      server_backend: java
       methods:
         - name: getDeviceTemperatures
           transaction_code_offset: 0
@@ -1223,6 +1237,7 @@ interfaces:
             is_array: true
     - name: IHintManager
       descriptor: android.os.IHintManager
+      server_backend: java
       methods:
         - name: createHintSession
           transaction_code_offset: 0
@@ -1298,6 +1313,7 @@ interfaces:
     - name: IHintSession
       descriptor: android.os.IHintSession
       oneway: true
+      server_backend: java
       methods:
         - name: updateTargetWorkDuration
           transaction_code_offset: 0
@@ -1385,6 +1401,7 @@ interfaces:
                 canonical: void
     - name: IIdmap2
       descriptor: android.os.IIdmap2
+      server_backend: java
       methods:
         - name: getIdmapPath
           transaction_code_offset: 0
@@ -1603,6 +1620,7 @@ interfaces:
     - name: IIncidentAuthListener
       descriptor: android.os.IIncidentAuthListener
       oneway: true
+      server_backend: java
       methods:
         - name: onReportApproved
           transaction_code_offset: 0
@@ -1618,6 +1636,7 @@ interfaces:
                 canonical: void
     - name: IIncidentCompanion
       descriptor: android.os.IIncidentCompanion
+      server_backend: java
       methods:
         - name: authorizeReport
           transaction_code_offset: 0
@@ -1808,6 +1827,7 @@ interfaces:
     - name: IIncidentDumpCallback
       descriptor: android.os.IIncidentDumpCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onDumpSection
           transaction_code_offset: 0
@@ -1824,6 +1844,7 @@ interfaces:
                 canonical: void
     - name: IIncidentManager
       descriptor: android.os.IIncidentManager
+      server_backend: java
       methods:
         - name: reportIncident
           transaction_code_offset: 0
@@ -2020,6 +2041,7 @@ interfaces:
     - name: IIncidentReportStatusListener
       descriptor: android.os.IIncidentReportStatusListener
       oneway: true
+      server_backend: java
       methods:
         - name: onReportStarted
           transaction_code_offset: 0
@@ -2065,6 +2087,7 @@ interfaces:
           value: "2"
     - name: IInputConstants
       descriptor: android.os.IInputConstants
+      server_backend: native
       constants:
         - name: UNMULTIPLIED_DEFAULT_DISPATCHING_TIMEOUT_MILLIS
           type: int
@@ -2122,6 +2145,7 @@ interfaces:
           value: "9"
     - name: IInputFlinger
       descriptor: android.os.IInputFlinger
+      server_backend: native
       methods:
         - name: createInputChannel
           transaction_code_offset: 0
@@ -2171,6 +2195,7 @@ interfaces:
                 canonical: void
     - name: IInstalld
       descriptor: android.os.IInstalld
+      server_backend: native
       methods:
         - name: createUserData
           transaction_code_offset: 0
@@ -3791,9 +3816,11 @@ interfaces:
         - IInstalld.IFsveritySetupAuthToken
     - name: IInstalld.IFsveritySetupAuthToken
       descriptor: android.os.IInstalld.IFsveritySetupAuthToken
+      server_backend: native
     - name: IMessenger
       descriptor: android.os.IMessenger
       oneway: true
+      server_backend: java
       methods:
         - name: send
           transaction_code_offset: 0
@@ -3812,6 +3839,7 @@ interfaces:
                 canonical: void
     - name: INetworkManagementService
       descriptor: android.os.INetworkManagementService
+      server_backend: java
       methods:
         - name: registerObserver
           transaction_code_offset: 0
@@ -4385,6 +4413,7 @@ interfaces:
             - EnforcePermission
     - name: IPermissionController
       descriptor: android.os.IPermissionController
+      server_backend: java
       methods:
         - name: checkPermission
           transaction_code_offset: 0
@@ -4474,6 +4503,7 @@ interfaces:
                 canonical: int
     - name: IPowerManager
       descriptor: android.os.IPowerManager
+      server_backend: java
       methods:
         - name: acquireWakeLock
           transaction_code_offset: 0
@@ -5559,6 +5589,7 @@ interfaces:
         - IPowerManager.LowPowerStandbyPortDescription
     - name: IPowerStatsService
       descriptor: android.os.IPowerStatsService
+      server_backend: java
       methods:
         - name: getSupportedPowerMonitors
           transaction_code_offset: 0
@@ -5617,6 +5648,7 @@ interfaces:
           value: "1"
     - name: IProcessInfoService
       descriptor: android.os.IProcessInfoService
+      server_backend: java
       methods:
         - name: getProcessStatesFromPids
           transaction_code_offset: 0
@@ -5670,6 +5702,7 @@ interfaces:
     - name: IProgressListener
       descriptor: android.os.IProgressListener
       oneway: true
+      server_backend: java
       methods:
         - name: onStarted
           transaction_code_offset: 0
@@ -5738,6 +5771,7 @@ interfaces:
                 canonical: void
     - name: IRecoverySystem
       descriptor: android.os.IRecoverySystem
+      server_backend: java
       methods:
         - name: allocateSpaceForUpdate
           transaction_code_offset: 0
@@ -5902,6 +5936,7 @@ interfaces:
     - name: IRecoverySystemProgressListener
       descriptor: android.os.IRecoverySystemProgressListener
       oneway: true
+      server_backend: java
       methods:
         - name: onProgress
           transaction_code_offset: 0
@@ -5918,6 +5953,7 @@ interfaces:
     - name: IRemoteCallback
       descriptor: android.os.IRemoteCallback
       oneway: true
+      server_backend: java
       methods:
         - name: sendResult
           transaction_code_offset: 0
@@ -5938,6 +5974,7 @@ interfaces:
             - UnsupportedAppUsage
     - name: ISchedulingPolicyService
       descriptor: android.os.ISchedulingPolicyService
+      server_backend: java
       methods:
         - name: requestPriority
           transaction_code_offset: 0
@@ -5985,6 +6022,7 @@ interfaces:
                 canonical: int
     - name: ISecurityStateManager
       descriptor: android.os.ISecurityStateManager
+      server_backend: java
       methods:
         - name: getGlobalSecurityState
           transaction_code_offset: 0
@@ -5997,6 +6035,7 @@ interfaces:
     - name: IServiceCallback
       descriptor: android.os.IServiceCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onRegistration
           transaction_code_offset: 0
@@ -6019,6 +6058,7 @@ interfaces:
                 canonical: void
     - name: IServiceManager
       descriptor: android.os.IServiceManager
+      server_backend: native
       methods:
         - name: getService
           transaction_code_offset: 0
@@ -6298,6 +6338,7 @@ interfaces:
           value: 1 << 4
     - name: ISomeService
       descriptor: android.os.ISomeService
+      server_backend: java
       methods:
         - name: readDisk
           transaction_code_offset: 0
@@ -6314,6 +6355,7 @@ interfaces:
     - name: IStatsBootstrapAtomService
       descriptor: android.os.IStatsBootstrapAtomService
       oneway: true
+      server_backend: java
       methods:
         - name: reportBootstrapAtom
           transaction_code_offset: 0
@@ -6332,6 +6374,7 @@ interfaces:
                 canonical: void
     - name: ISystemConfig
       descriptor: android.os.ISystemConfig
+      server_backend: java
       methods:
         - name: getDisabledUntilUsedPreinstalledCarrierApps
           transaction_code_offset: 0
@@ -6434,6 +6477,7 @@ interfaces:
                     type: SignedPackageParcel
     - name: ISystemUpdateManager
       descriptor: android.os.ISystemUpdateManager
+      server_backend: java
       methods:
         - name: retrieveSystemUpdateInfo
           transaction_code_offset: 0
@@ -6463,6 +6507,7 @@ interfaces:
     - name: IThermalEventListener
       descriptor: android.os.IThermalEventListener
       oneway: true
+      server_backend: java
       methods:
         - name: notifyThrottling
           transaction_code_offset: 0
@@ -6481,6 +6526,7 @@ interfaces:
                 canonical: void
     - name: IThermalService
       descriptor: android.os.IThermalService
+      server_backend: java
       methods:
         - name: registerThermalEventListener
           transaction_code_offset: 0
@@ -6641,6 +6687,7 @@ interfaces:
     - name: IThermalStatusListener
       descriptor: android.os.IThermalStatusListener
       oneway: true
+      server_backend: java
       methods:
         - name: onStatusChange
           transaction_code_offset: 0
@@ -6656,6 +6703,7 @@ interfaces:
                 canonical: void
     - name: IUpdateLock
       descriptor: android.os.IUpdateLock
+      server_backend: java
       methods:
         - name: acquireUpdateLock
           transaction_code_offset: 0
@@ -6688,6 +6736,7 @@ interfaces:
                 canonical: void
     - name: IUserManager
       descriptor: android.os.IUserManager
+      server_backend: java
       methods:
         - name: getCredentialOwnerProfile
           transaction_code_offset: 0
@@ -8234,6 +8283,7 @@ interfaces:
     - name: IUserRestrictionsListener
       descriptor: android.os.IUserRestrictionsListener
       oneway: true
+      server_backend: java
       methods:
         - name: onUserRestrictionsChanged
           transaction_code_offset: 0
@@ -8265,6 +8315,7 @@ interfaces:
                 canonical: void
     - name: IVibratorManagerService
       descriptor: android.os.IVibratorManagerService
+      server_backend: java
       methods:
         - name: getVibratorIds
           transaction_code_offset: 0
@@ -8494,6 +8545,7 @@ interfaces:
     - name: IVibratorStateListener
       descriptor: android.os.IVibratorStateListener
       oneway: true
+      server_backend: java
       methods:
         - name: onVibrating
           transaction_code_offset: 0
@@ -8510,6 +8562,7 @@ interfaces:
                 canonical: void
     - name: IVold
       descriptor: android.os.IVold
+      server_backend: native
       methods:
         - name: setListener
           transaction_code_offset: 0
@@ -9873,6 +9926,7 @@ interfaces:
     - name: IVoldListener
       descriptor: android.os.IVoldListener
       oneway: true
+      server_backend: java
       methods:
         - name: onDiskCreated
           transaction_code_offset: 0
@@ -10109,6 +10163,7 @@ interfaces:
                 canonical: void
     - name: IVoldMountCallback
       descriptor: android.os.IVoldMountCallback
+      server_backend: java
       methods:
         - name: onVolumeChecking
           transaction_code_offset: 0
@@ -10139,6 +10194,7 @@ interfaces:
     - name: IVoldTaskListener
       descriptor: android.os.IVoldTaskListener
       oneway: true
+      server_backend: java
       methods:
         - name: onStatus
           transaction_code_offset: 0
@@ -10183,6 +10239,7 @@ interfaces:
     - name: IWakeLockCallback
       descriptor: android.os.IWakeLockCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onStateChanged
           transaction_code_offset: 0

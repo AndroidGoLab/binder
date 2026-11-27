@@ -6,6 +6,7 @@ interfaces:
     - name: IClassificationsCallback
       descriptor: android.app.contentsuggestions.IClassificationsCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onContentClassificationsAvailable
           transaction_code_offset: 0
@@ -34,6 +35,7 @@ interfaces:
     - name: IContentSuggestionsManager
       descriptor: android.app.contentsuggestions.IContentSuggestionsManager
       oneway: true
+      server_backend: java
       methods:
         - name: provideContextImage
           transaction_code_offset: 0
@@ -245,6 +247,7 @@ interfaces:
     - name: ISelectionsCallback
       descriptor: android.app.contentsuggestions.ISelectionsCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onContentSelectionsAvailable
           transaction_code_offset: 0

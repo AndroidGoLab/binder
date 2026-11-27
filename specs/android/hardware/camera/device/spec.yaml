@@ -5,6 +5,7 @@ go_package: android/hardware/camera/device
 interfaces:
     - name: ICameraDevice
       descriptor: android.hardware.camera.device.ICameraDevice
+      server_backend: native
       methods:
         - name: getCameraCharacteristics
           transaction_code_offset: 0
@@ -169,6 +170,7 @@ interfaces:
         - VintfStability
     - name: ICameraDeviceCallback
       descriptor: android.hardware.camera.device.ICameraDeviceCallback
+      server_backend: native
       methods:
         - name: notify
           transaction_code_offset: 0
@@ -249,6 +251,7 @@ interfaces:
         - VintfStability
     - name: ICameraDeviceSession
       descriptor: android.hardware.camera.device.ICameraDeviceSession
+      server_backend: native
       methods:
         - name: close
           transaction_code_offset: 0
@@ -465,6 +468,7 @@ interfaces:
         - VintfStability
     - name: ICameraInjectionSession
       descriptor: android.hardware.camera.device.ICameraInjectionSession
+      server_backend: native
       methods:
         - name: configureInjectionStreams
           transaction_code_offset: 0
@@ -501,6 +505,7 @@ interfaces:
         - VintfStability
     - name: ICameraOfflineSession
       descriptor: android.hardware.camera.device.ICameraOfflineSession
+      server_backend: native
       methods:
         - name: close
           transaction_code_offset: 0

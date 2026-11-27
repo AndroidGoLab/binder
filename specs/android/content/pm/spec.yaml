@@ -5,6 +5,7 @@ go_package: android/content/pm
 interfaces:
     - name: IBackgroundInstallControlService
       descriptor: android.content.pm.IBackgroundInstallControlService
+      server_backend: java
       methods:
         - name: getBackgroundInstalledPackages
           transaction_code_offset: 0
@@ -55,6 +56,7 @@ interfaces:
                 canonical: void
     - name: ICrossProfileApps
       descriptor: android.content.pm.ICrossProfileApps
+      server_backend: java
       methods:
         - name: startActivityAsUser
           transaction_code_offset: 0
@@ -310,6 +312,7 @@ interfaces:
     - name: IDataLoader
       descriptor: android.content.pm.IDataLoader
       oneway: true
+      server_backend: java
       methods:
         - name: create
           transaction_code_offset: 0
@@ -414,6 +417,7 @@ interfaces:
                 canonical: void
     - name: IDataLoaderManager
       descriptor: android.content.pm.IDataLoaderManager
+      server_backend: java
       methods:
         - name: bindToDataLoader
           transaction_code_offset: 0
@@ -476,6 +480,7 @@ interfaces:
     - name: IDataLoaderStatusListener
       descriptor: android.content.pm.IDataLoaderStatusListener
       oneway: true
+      server_backend: java
       methods:
         - name: onStatusChanged
           transaction_code_offset: 0
@@ -530,6 +535,7 @@ interfaces:
     - name: IDexModuleRegisterCallback
       descriptor: android.content.pm.IDexModuleRegisterCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onDexModuleRegistered
           transaction_code_offset: 0
@@ -558,6 +564,7 @@ interfaces:
                 canonical: void
     - name: ILauncherApps
       descriptor: android.content.pm.ILauncherApps
+      server_backend: java
       methods:
         - name: addOnAppsChangedListener
           transaction_code_offset: 0
@@ -1674,6 +1681,7 @@ interfaces:
     - name: IOnAppsChangedListener
       descriptor: android.content.pm.IOnAppsChangedListener
       oneway: true
+      server_backend: java
       methods:
         - name: onPackageRemoved
           transaction_code_offset: 0
@@ -1897,6 +1905,7 @@ interfaces:
     - name: IOnChecksumsReadyListener
       descriptor: android.content.pm.IOnChecksumsReadyListener
       oneway: true
+      server_backend: java
       methods:
         - name: onChecksumsReady
           transaction_code_offset: 0
@@ -1919,6 +1928,7 @@ interfaces:
                 canonical: void
     - name: IOtaDexopt
       descriptor: android.content.pm.IOtaDexopt
+      server_backend: java
       methods:
         - name: prepare
           transaction_code_offset: 0
@@ -1959,6 +1969,7 @@ interfaces:
     - name: IPackageDataObserver
       descriptor: android.content.pm.IPackageDataObserver
       oneway: true
+      server_backend: java
       methods:
         - name: onRemoveCompleted
           transaction_code_offset: 0
@@ -1983,6 +1994,7 @@ interfaces:
     - name: IPackageDeleteObserver
       descriptor: android.content.pm.IPackageDeleteObserver
       oneway: true
+      server_backend: java
       methods:
         - name: packageDeleted
           transaction_code_offset: 0
@@ -2008,6 +2020,7 @@ interfaces:
     - name: IPackageDeleteObserver2
       descriptor: android.content.pm.IPackageDeleteObserver2
       oneway: true
+      server_backend: java
       methods:
         - name: onUserActionRequired
           transaction_code_offset: 0
@@ -2051,6 +2064,7 @@ interfaces:
     - name: IPackageInstallObserver2
       descriptor: android.content.pm.IPackageInstallObserver2
       oneway: true
+      server_backend: java
       methods:
         - name: onUserActionRequired
           transaction_code_offset: 0
@@ -2103,6 +2117,7 @@ interfaces:
             - UnsupportedAppUsage
     - name: IPackageInstaller
       descriptor: android.content.pm.IPackageInstaller
+      server_backend: java
       methods:
         - name: createSession
           transaction_code_offset: 0
@@ -2727,6 +2742,7 @@ interfaces:
     - name: IPackageInstallerCallback
       descriptor: android.content.pm.IPackageInstallerCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onSessionCreated
           transaction_code_offset: 0
@@ -2815,6 +2831,7 @@ interfaces:
             - UnsupportedAppUsage
     - name: IPackageInstallerSession
       descriptor: android.content.pm.IPackageInstallerSession
+      server_backend: java
       methods:
         - name: setClientProgress
           transaction_code_offset: 0
@@ -3261,6 +3278,7 @@ interfaces:
                 type: DomainSet
     - name: IPackageInstallerSessionFileSystemConnector
       descriptor: android.content.pm.IPackageInstallerSessionFileSystemConnector
+      server_backend: java
       methods:
         - name: writeData
           transaction_code_offset: 0
@@ -3293,6 +3311,7 @@ interfaces:
     - name: IPackageLoadingProgressCallback
       descriptor: android.content.pm.IPackageLoadingProgressCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onPackageLoadingProgressChanged
           transaction_code_offset: 0
@@ -3308,6 +3327,7 @@ interfaces:
                 canonical: void
     - name: IPackageManager
       descriptor: android.content.pm.IPackageManager
+      server_backend: java
       methods:
         - name: checkPackageStartable
           transaction_code_offset: 0
@@ -7696,6 +7716,7 @@ interfaces:
                 type: ComponentName
     - name: IPackageManagerNative
       descriptor: android.content.pm.IPackageManagerNative
+      server_backend: java
       methods:
         - name: getNamesForUids
           transaction_code_offset: 0
@@ -7920,6 +7941,7 @@ interfaces:
     - name: IPackageMoveObserver
       descriptor: android.content.pm.IPackageMoveObserver
       oneway: true
+      server_backend: java
       methods:
         - name: onCreated
           transaction_code_offset: 0
@@ -7966,6 +7988,7 @@ interfaces:
     - name: IPackageStatsObserver
       descriptor: android.content.pm.IPackageStatsObserver
       oneway: true
+      server_backend: java
       methods:
         - name: onGetStatsCompleted
           transaction_code_offset: 0
@@ -7991,6 +8014,7 @@ interfaces:
             - UnsupportedAppUsage
     - name: IPinItemRequest
       descriptor: android.content.pm.IPinItemRequest
+      server_backend: java
       methods:
         - name: isValid
           transaction_code_offset: 0
@@ -8040,6 +8064,7 @@ interfaces:
     - name: IShortcutChangeCallback
       descriptor: android.content.pm.IShortcutChangeCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onShortcutsAddedOrUpdated
           transaction_code_offset: 0
@@ -8107,6 +8132,7 @@ interfaces:
                 canonical: void
     - name: IShortcutService
       descriptor: android.content.pm.IShortcutService
+      server_backend: java
       methods:
         - name: setDynamicShortcuts
           transaction_code_offset: 0
@@ -8666,6 +8692,7 @@ interfaces:
     - name: IStagedApexObserver
       descriptor: android.content.pm.IStagedApexObserver
       oneway: true
+      server_backend: java
       methods:
         - name: onApexStaged
           transaction_code_offset: 0

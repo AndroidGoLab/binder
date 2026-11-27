@@ -5,6 +5,7 @@ go_package: android/hardware/confirmationui
 interfaces:
     - name: IConfirmationResultCallback
       descriptor: android.hardware.confirmationui.IConfirmationResultCallback
+      server_backend: native
       methods:
         - name: result
           transaction_code_offset: 0
@@ -37,6 +38,7 @@ interfaces:
         - VintfStability
     - name: IConfirmationUI
       descriptor: android.hardware.confirmationui.IConfirmationUI
+      server_backend: native
       methods:
         - name: abort
           transaction_code_offset: 0

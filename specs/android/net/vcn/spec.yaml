@@ -5,6 +5,7 @@ go_package: android/net/vcn
 interfaces:
     - name: IVcnManagementService
       descriptor: android.net.vcn.IVcnManagementService
+      server_backend: java
       methods:
         - name: setVcnConfig
           transaction_code_offset: 0
@@ -177,6 +178,7 @@ interfaces:
     - name: IVcnStatusCallback
       descriptor: android.net.vcn.IVcnStatusCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onVcnStatusChanged
           transaction_code_offset: 0
@@ -223,6 +225,7 @@ interfaces:
     - name: IVcnUnderlyingNetworkPolicyListener
       descriptor: android.net.vcn.IVcnUnderlyingNetworkPolicyListener
       oneway: true
+      server_backend: java
       methods:
         - name: onPolicyChanged
           transaction_code_offset: 0

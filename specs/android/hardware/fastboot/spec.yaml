@@ -5,6 +5,7 @@ go_package: android/hardware/fastboot
 interfaces:
     - name: IFastboot
       descriptor: android.hardware.fastboot.IFastboot
+      server_backend: native
       methods:
         - name: doOemCommand
           transaction_code_offset: 0

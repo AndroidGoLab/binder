@@ -5,6 +5,7 @@ go_package: android/hardware/rebootescrow
 interfaces:
     - name: IRebootEscrow
       descriptor: android.hardware.rebootescrow.IRebootEscrow
+      server_backend: native
       methods:
         - name: storeKey
           transaction_code_offset: 0

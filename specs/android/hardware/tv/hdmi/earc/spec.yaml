@@ -5,6 +5,7 @@ go_package: android/hardware/tv/hdmi/earc
 interfaces:
     - name: IEArc
       descriptor: android.hardware.tv.hdmi.earc.IEArc
+      server_backend: native
       methods:
         - name: setEArcEnabled
           transaction_code_offset: 0
@@ -74,6 +75,7 @@ interfaces:
     - name: IEArcCallback
       descriptor: android.hardware.tv.hdmi.earc.IEArcCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onStateChange
           transaction_code_offset: 0

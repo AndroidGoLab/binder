@@ -5,6 +5,7 @@ go_package: android/hardware/bluetooth/lmp_event
 interfaces:
     - name: IBluetoothLmpEvent
       descriptor: android.hardware.bluetooth.lmp_event.IBluetoothLmpEvent
+      server_backend: native
       methods:
         - name: registerForLmpEvents
           transaction_code_offset: 0
@@ -73,6 +74,7 @@ interfaces:
         - VintfStability
     - name: IBluetoothLmpEventCallback
       descriptor: android.hardware.bluetooth.lmp_event.IBluetoothLmpEventCallback
+      server_backend: native
       methods:
         - name: onEventGenerated
           transaction_code_offset: 0

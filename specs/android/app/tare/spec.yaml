@@ -5,6 +5,7 @@ go_package: android/app/tare
 interfaces:
     - name: IEconomyManager
       descriptor: android.app.tare.IEconomyManager
+      server_backend: java
       methods:
         - name: getEnabledMode
           transaction_code_offset: 0

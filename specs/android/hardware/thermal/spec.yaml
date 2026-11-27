@@ -5,6 +5,7 @@ go_package: android/hardware/thermal
 interfaces:
     - name: ICoolingDeviceChangedCallback
       descriptor: android.hardware.thermal.ICoolingDeviceChangedCallback
+      server_backend: native
       methods:
         - name: notifyCoolingDeviceChanged
           transaction_code_offset: 0
@@ -26,6 +27,7 @@ interfaces:
         - VintfStability
     - name: IThermal
       descriptor: android.hardware.thermal.IThermal
+      server_backend: native
       methods:
         - name: getCoolingDevices
           transaction_code_offset: 0
@@ -203,6 +205,7 @@ interfaces:
         - VintfStability
     - name: IThermalChangedCallback
       descriptor: android.hardware.thermal.IThermalChangedCallback
+      server_backend: java
       methods:
         - name: notifyThrottling
           transaction_code_offset: 0

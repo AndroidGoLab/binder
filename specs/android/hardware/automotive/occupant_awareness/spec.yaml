@@ -5,6 +5,7 @@ go_package: android/hardware/automotive/occupant_awareness
 interfaces:
     - name: IOccupantAwareness
       descriptor: android.hardware.automotive.occupant_awareness.IOccupantAwareness
+      server_backend: native
       methods:
         - name: startDetection
           transaction_code_offset: 0
@@ -107,6 +108,7 @@ interfaces:
         - VintfStability
     - name: IOccupantAwarenessClientCallback
       descriptor: android.hardware.automotive.occupant_awareness.IOccupantAwarenessClientCallback
+      server_backend: native
       methods:
         - name: onSystemStatusChanged
           transaction_code_offset: 0

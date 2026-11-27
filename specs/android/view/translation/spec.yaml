@@ -6,6 +6,7 @@ interfaces:
     - name: ITranslationDirectManager
       descriptor: android.view.translation.ITranslationDirectManager
       oneway: true
+      server_backend: java
       methods:
         - name: onTranslationRequest
           transaction_code_offset: 0
@@ -58,6 +59,7 @@ interfaces:
     - name: ITranslationManager
       descriptor: android.view.translation.ITranslationManager
       oneway: true
+      server_backend: java
       methods:
         - name: onTranslationCapabilitiesRequest
           transaction_code_offset: 0
@@ -318,6 +320,7 @@ interfaces:
     - name: ITranslationServiceCallback
       descriptor: android.view.translation.ITranslationServiceCallback
       oneway: true
+      server_backend: java
       methods:
         - name: updateTranslationCapability
           transaction_code_offset: 0

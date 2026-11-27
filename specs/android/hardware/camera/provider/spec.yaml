@@ -5,6 +5,7 @@ go_package: android/hardware/camera/provider
 interfaces:
     - name: ICameraProvider
       descriptor: android.hardware.camera.provider.ICameraProvider
+      server_backend: native
       methods:
         - name: setCallback
           transaction_code_offset: 0
@@ -104,6 +105,7 @@ interfaces:
         - VintfStability
     - name: ICameraProviderCallback
       descriptor: android.hardware.camera.provider.ICameraProviderCallback
+      server_backend: native
       methods:
         - name: cameraDeviceStatusChange
           transaction_code_offset: 0

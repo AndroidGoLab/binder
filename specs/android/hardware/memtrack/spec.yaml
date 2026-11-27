@@ -5,6 +5,7 @@ go_package: android/hardware/memtrack
 interfaces:
     - name: IMemtrack
       descriptor: android.hardware.memtrack.IMemtrack
+      server_backend: native
       methods:
         - name: getMemory
           transaction_code_offset: 0

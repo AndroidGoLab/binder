@@ -5,6 +5,7 @@ go_package: android/hardware/bluetooth/finder
 interfaces:
     - name: IBluetoothFinder
       descriptor: android.hardware.bluetooth.finder.IBluetoothFinder
+      server_backend: native
       methods:
         - name: sendEids
           transaction_code_offset: 0

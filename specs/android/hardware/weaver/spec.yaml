@@ -5,6 +5,7 @@ go_package: android/hardware/weaver
 interfaces:
     - name: IWeaver
       descriptor: android.hardware.weaver.IWeaver
+      server_backend: native
       methods:
         - name: getConfig
           transaction_code_offset: 0

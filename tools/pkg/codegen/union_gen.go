@@ -20,7 +20,8 @@ func GenerateUnion(
 	options ...GenOption,
 ) ([]byte, error) {
 	opts := applyGenOptions(options)
-	opts.Stable = hasAnnotation(decl.Annots, "VintfStability")
+	// A union's non-@nullable array field is never null.
+	opts.ArrayNilAsEmpty = true
 	f := NewGoFile(pkg)
 	typeRef := opts.newTypeRefResolver(f)
 	f.AddImport("fmt", "")

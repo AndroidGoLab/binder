@@ -5,6 +5,7 @@ go_package: android/net/nsd
 interfaces:
     - name: INsdManager
       descriptor: android.net.nsd.INsdManager
+      server_backend: java
       methods:
         - name: connect
           transaction_code_offset: 0
@@ -30,6 +31,7 @@ interfaces:
     - name: INsdManagerCallback
       descriptor: android.net.nsd.INsdManagerCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onDiscoverServicesStarted
           transaction_code_offset: 0
@@ -332,6 +334,7 @@ interfaces:
                 canonical: void
     - name: INsdServiceConnector
       descriptor: android.net.nsd.INsdServiceConnector
+      server_backend: java
       methods:
         - name: registerService
           transaction_code_offset: 0
@@ -515,6 +518,7 @@ interfaces:
     - name: IOffloadEngine
       descriptor: android.net.nsd.IOffloadEngine
       oneway: true
+      server_backend: java
       methods:
         - name: onOffloadServiceUpdated
           transaction_code_offset: 0

@@ -6,6 +6,7 @@ interfaces:
     - name: IActiveSessionsListener
       descriptor: android.media.session.IActiveSessionsListener
       oneway: true
+      server_backend: java
       methods:
         - name: onActiveSessionsChanged
           transaction_code_offset: 0
@@ -29,6 +30,7 @@ interfaces:
     - name: IOnMediaKeyEventDispatchedListener
       descriptor: android.media.session.IOnMediaKeyEventDispatchedListener
       oneway: true
+      server_backend: java
       methods:
         - name: onMediaKeyEventDispatched
           transaction_code_offset: 0
@@ -62,6 +64,7 @@ interfaces:
     - name: IOnMediaKeyEventSessionChangedListener
       descriptor: android.media.session.IOnMediaKeyEventSessionChangedListener
       oneway: true
+      server_backend: java
       methods:
         - name: onMediaKeyEventSessionChanged
           transaction_code_offset: 0
@@ -87,6 +90,7 @@ interfaces:
     - name: IOnMediaKeyListener
       descriptor: android.media.session.IOnMediaKeyListener
       oneway: true
+      server_backend: java
       methods:
         - name: onMediaKey
           transaction_code_offset: 0
@@ -114,6 +118,7 @@ interfaces:
     - name: IOnVolumeKeyLongPressListener
       descriptor: android.media.session.IOnVolumeKeyLongPressListener
       oneway: true
+      server_backend: java
       methods:
         - name: onVolumeKeyLongPress
           transaction_code_offset: 0
@@ -132,6 +137,7 @@ interfaces:
                 canonical: void
     - name: ISession
       descriptor: android.media.session.ISession
+      server_backend: java
       methods:
         - name: sendEvent
           transaction_code_offset: 0
@@ -381,6 +387,7 @@ interfaces:
     - name: ISession2TokensListener
       descriptor: android.media.session.ISession2TokensListener
       oneway: true
+      server_backend: java
       methods:
         - name: onSession2TokensChanged
           transaction_code_offset: 0
@@ -404,6 +411,7 @@ interfaces:
     - name: ISessionCallback
       descriptor: android.media.session.ISessionCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onCommand
           transaction_code_offset: 0
@@ -1115,6 +1123,7 @@ interfaces:
                 canonical: void
     - name: ISessionController
       descriptor: android.media.session.ISessionController
+      server_backend: java
       methods:
         - name: sendCommand
           transaction_code_offset: 0
@@ -1695,6 +1704,7 @@ interfaces:
     - name: ISessionControllerCallback
       descriptor: android.media.session.ISessionControllerCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onEvent
           transaction_code_offset: 0
@@ -1811,6 +1821,7 @@ interfaces:
                 canonical: void
     - name: ISessionManager
       descriptor: android.media.session.ISessionManager
+      server_backend: java
       methods:
         - name: createSession
           transaction_code_offset: 0

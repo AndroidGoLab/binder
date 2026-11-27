@@ -5,6 +5,7 @@ go_package: com/example
 interfaces:
     - name: IPingService
       descriptor: com.example.IPingService
+      server_backend: native
       methods:
         - name: ping
           transaction_code_offset: 0

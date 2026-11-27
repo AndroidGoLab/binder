@@ -6,6 +6,7 @@ interfaces:
     - name: IAddTileResultCallback
       descriptor: com.android.internal.statusbar.IAddTileResultCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onTileRequest
           transaction_code_offset: 0
@@ -21,6 +22,7 @@ interfaces:
                 canonical: void
     - name: IAppClipsService
       descriptor: com.android.internal.statusbar.IAppClipsService
+      server_backend: java
       methods:
         - name: canLaunchCaptureContentActivityForNote
           transaction_code_offset: 0
@@ -51,6 +53,7 @@ interfaces:
     - name: ISessionListener
       descriptor: com.android.internal.statusbar.ISessionListener
       oneway: true
+      server_backend: java
       methods:
         - name: onSessionStarted
           transaction_code_offset: 0
@@ -95,6 +98,7 @@ interfaces:
     - name: IStatusBar
       descriptor: com.android.internal.statusbar.IStatusBar
       oneway: true
+      server_backend: java
       methods:
         - name: setIcon
           transaction_code_offset: 0
@@ -1311,6 +1315,7 @@ interfaces:
                 canonical: void
     - name: IStatusBarService
       descriptor: com.android.internal.statusbar.IStatusBarService
+      server_backend: java
       methods:
         - name: expandNotificationsPanel
           transaction_code_offset: 0
@@ -2626,6 +2631,7 @@ interfaces:
                 canonical: void
     - name: IUndoMediaTransferCallback
       descriptor: com.android.internal.statusbar.IUndoMediaTransferCallback
+      server_backend: java
       methods:
         - name: onUndoTriggered
           transaction_code_offset: 0

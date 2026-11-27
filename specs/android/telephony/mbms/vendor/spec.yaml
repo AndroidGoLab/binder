@@ -5,6 +5,7 @@ go_package: android/telephony/mbms/vendor
 interfaces:
     - name: IMbmsDownloadService
       descriptor: android.telephony.mbms.vendor.IMbmsDownloadService
+      server_backend: java
       methods:
         - name: initialize
           transaction_code_offset: 0
@@ -271,6 +272,7 @@ interfaces:
                 canonical: void
     - name: IMbmsGroupCallService
       descriptor: android.telephony.mbms.vendor.IMbmsGroupCallService
+      server_backend: java
       methods:
         - name: initialize
           transaction_code_offset: 0
@@ -391,6 +393,7 @@ interfaces:
                 canonical: void
     - name: IMbmsStreamingService
       descriptor: android.telephony.mbms.vendor.IMbmsStreamingService
+      server_backend: java
       methods:
         - name: initialize
           transaction_code_offset: 0

@@ -6,6 +6,7 @@ interfaces:
     - name: ICancellationSignal
       descriptor: android.hardware.biometrics.common.ICancellationSignal
       oneway: true
+      server_backend: java
       methods:
         - name: cancel
           transaction_code_offset: 0

@@ -5,6 +5,7 @@ go_package: android/apphibernation
 interfaces:
     - name: IAppHibernationService
       descriptor: android.apphibernation.IAppHibernationService
+      server_backend: java
       methods:
         - name: isHibernatingForUser
           transaction_code_offset: 0

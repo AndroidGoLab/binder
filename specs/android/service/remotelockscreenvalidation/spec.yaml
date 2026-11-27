@@ -5,6 +5,7 @@ go_package: android/service/remotelockscreenvalidation
 interfaces:
     - name: IRemoteLockscreenValidationCallback
       descriptor: android.service.remotelockscreenvalidation.IRemoteLockscreenValidationCallback
+      server_backend: java
       methods:
         - name: onSuccess
           transaction_code_offset: 0
@@ -38,6 +39,7 @@ interfaces:
                 canonical: void
     - name: IRemoteLockscreenValidationService
       descriptor: android.service.remotelockscreenvalidation.IRemoteLockscreenValidationService
+      server_backend: java
       methods:
         - name: validateLockscreenGuess
           transaction_code_offset: 0

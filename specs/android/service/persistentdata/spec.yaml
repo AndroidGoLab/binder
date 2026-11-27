@@ -5,6 +5,7 @@ go_package: android/service/persistentdata
 interfaces:
     - name: IPersistentDataBlockService
       descriptor: android.service.persistentdata.IPersistentDataBlockService
+      server_backend: java
       methods:
         - name: write
           transaction_code_offset: 0

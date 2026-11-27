@@ -6,6 +6,7 @@ interfaces:
     - name: IAndroidFuture
       descriptor: com.android.internal.infra.IAndroidFuture
       oneway: true
+      server_backend: java
       methods:
         - name: complete
           transaction_code_offset: 0

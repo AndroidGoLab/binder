@@ -5,6 +5,7 @@ go_package: com/android/test/viewembed
 interfaces:
     - name: IAttachEmbeddedWindow
       descriptor: com.android.test.viewembed.IAttachEmbeddedWindow
+      server_backend: java
       methods:
         - name: attachEmbedded
           transaction_code_offset: 0
@@ -89,6 +90,7 @@ interfaces:
                 canonical: void
     - name: IAttachEmbeddedWindowCallback
       descriptor: com.android.test.viewembed.IAttachEmbeddedWindowCallback
+      server_backend: java
       methods:
         - name: onEmbeddedWindowAttached
           transaction_code_offset: 0

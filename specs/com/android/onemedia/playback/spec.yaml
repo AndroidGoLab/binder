@@ -6,6 +6,7 @@ interfaces:
     - name: IRequestCallback
       descriptor: com.android.onemedia.playback.IRequestCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onResult
           transaction_code_offset: 0

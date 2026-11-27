@@ -5,6 +5,7 @@ go_package: com/android/wm/shell/splitscreen
 interfaces:
     - name: ISplitScreen
       descriptor: com.android.wm.shell.splitscreen.ISplitScreen
+      server_backend: java
       methods:
         - name: registerSplitScreenListener
           transaction_code_offset: 0
@@ -846,6 +847,7 @@ interfaces:
     - name: ISplitScreenListener
       descriptor: com.android.wm.shell.splitscreen.ISplitScreenListener
       oneway: true
+      server_backend: java
       methods:
         - name: onStagePositionChanged
           transaction_code_offset: 0
@@ -888,6 +890,7 @@ interfaces:
                 canonical: void
     - name: ISplitSelectListener
       descriptor: com.android.wm.shell.splitscreen.ISplitSelectListener
+      server_backend: java
       methods:
         - name: onRequestSplitSelect
           transaction_code_offset: 0

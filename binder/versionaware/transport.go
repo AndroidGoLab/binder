@@ -360,7 +360,8 @@ func (t *Transport) ResolveCode(
 	}
 
 	// An empty table is the cached negative result: no source on the
-	// device defines this descriptor, so its compiled AIDL codes apply.
+	// device defines this descriptor. ErrUnknownDescriptor lets only
+	// VintfStability proxies fall back to their compiled AIDL codes.
 	t.mu.RLock()
 	unknown := len(t.table[descriptor]) == 0
 	t.mu.RUnlock()

@@ -5,6 +5,7 @@ go_package: android/frameworks/automotive/powerpolicy/internal_
 interfaces:
     - name: ICarPowerPolicySystemNotification
       descriptor: android.frameworks.automotive.powerpolicy.internal.ICarPowerPolicySystemNotification
+      server_backend: native
       methods:
         - name: notifyCarServiceReady
           transaction_code_offset: 0

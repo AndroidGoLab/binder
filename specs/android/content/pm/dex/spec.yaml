@@ -5,6 +5,7 @@ go_package: android/content/pm/dex
 interfaces:
     - name: IArtManager
       descriptor: android.content.pm.dex.IArtManager
+      server_backend: java
       methods:
         - name: snapshotRuntimeProfile
           transaction_code_offset: 0
@@ -63,6 +64,7 @@ interfaces:
     - name: ISnapshotRuntimeProfileCallback
       descriptor: android.content.pm.dex.ISnapshotRuntimeProfileCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onSuccess
           transaction_code_offset: 0

@@ -6,6 +6,7 @@ interfaces:
     - name: IBlobCommitCallback
       descriptor: android.app.blob.IBlobCommitCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onResult
           transaction_code_offset: 0
@@ -21,6 +22,7 @@ interfaces:
                 canonical: void
     - name: IBlobStoreManager
       descriptor: android.app.blob.IBlobStoreManager
+      server_backend: java
       methods:
         - name: createSession
           transaction_code_offset: 0
@@ -274,6 +276,7 @@ interfaces:
                 type: LeaseInfo
     - name: IBlobStoreSession
       descriptor: android.app.blob.IBlobStoreSession
+      server_backend: java
       methods:
         - name: openWrite
           transaction_code_offset: 0

@@ -5,6 +5,7 @@ go_package: android/hardware/power
 interfaces:
     - name: IPower
       descriptor: android.hardware.power.IPower
+      server_backend: native
       methods:
         - name: setMode
           transaction_code_offset: 0
@@ -215,6 +216,7 @@ interfaces:
         - VintfStability
     - name: IPowerHintSession
       descriptor: android.hardware.power.IPowerHintSession
+      server_backend: native
       methods:
         - name: updateTargetWorkDuration
           transaction_code_offset: 0

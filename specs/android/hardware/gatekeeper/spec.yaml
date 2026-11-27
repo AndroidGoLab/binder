@@ -5,6 +5,7 @@ go_package: android/hardware/gatekeeper
 interfaces:
     - name: IGatekeeper
       descriptor: android.hardware.gatekeeper.IGatekeeper
+      server_backend: native
       methods:
         - name: deleteAllUsers
           transaction_code_offset: 0

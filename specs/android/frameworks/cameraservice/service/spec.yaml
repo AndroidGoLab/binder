@@ -5,6 +5,7 @@ go_package: android/frameworks/cameraservice/service
 interfaces:
     - name: ICameraService
       descriptor: android.frameworks.cameraservice.service.ICameraService
+      server_backend: native
       methods:
         - name: addListener
           transaction_code_offset: 0
@@ -91,6 +92,7 @@ interfaces:
     - name: ICameraServiceListener
       descriptor: android.frameworks.cameraservice.service.ICameraServiceListener
       oneway: true
+      server_backend: native
       methods:
         - name: onPhysicalCameraStatusChanged
           transaction_code_offset: 0

@@ -5,6 +5,7 @@ go_package: android/content
 interfaces:
     - name: IClipboard
       descriptor: android.content.IClipboard
+      server_backend: java
       methods:
         - name: setPrimaryClip
           transaction_code_offset: 0
@@ -352,6 +353,7 @@ interfaces:
                 canonical: void
     - name: IContentService
       descriptor: android.content.IContentService
+      server_backend: java
       methods:
         - name: unregisterContentObserver
           transaction_code_offset: 0
@@ -1336,6 +1338,7 @@ interfaces:
                 canonical: void
     - name: ICrossUserContentService
       descriptor: android.content.ICrossUserContentService
+      server_backend: java
       methods:
         - name: updateContent
           transaction_code_offset: 0
@@ -1385,6 +1388,7 @@ interfaces:
     - name: IIntentReceiver
       descriptor: android.content.IIntentReceiver
       oneway: true
+      server_backend: java
       methods:
         - name: performReceive
           transaction_code_offset: 0
@@ -1439,6 +1443,7 @@ interfaces:
     - name: IIntentSender
       descriptor: android.content.IIntentSender
       oneway: true
+      server_backend: java
       methods:
         - name: send
           transaction_code_offset: 0
@@ -1494,6 +1499,7 @@ interfaces:
     - name: IOnPrimaryClipChangedListener
       descriptor: android.content.IOnPrimaryClipChangedListener
       oneway: true
+      server_backend: java
       methods:
         - name: dispatchPrimaryClipChanged
           transaction_code_offset: 0
@@ -1503,6 +1509,7 @@ interfaces:
                 canonical: void
     - name: IRestrictionsManager
       descriptor: android.content.IRestrictionsManager
+      server_backend: java
       methods:
         - name: getApplicationRestrictions
           transaction_code_offset: 0
@@ -1614,6 +1621,7 @@ interfaces:
     - name: ISyncAdapter
       descriptor: android.content.ISyncAdapter
       oneway: true
+      server_backend: java
       methods:
         - name: onUnsyncableAccount
           transaction_code_offset: 0
@@ -1687,6 +1695,7 @@ interfaces:
     - name: ISyncAdapterUnsyncableAccountCallback
       descriptor: android.content.ISyncAdapterUnsyncableAccountCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onUnsyncableAccountDone
           transaction_code_offset: 0
@@ -1702,6 +1711,7 @@ interfaces:
                 canonical: void
     - name: ISyncContext
       descriptor: android.content.ISyncContext
+      server_backend: java
       methods:
         - name: sendHeartbeat
           transaction_code_offset: 0
@@ -1727,6 +1737,7 @@ interfaces:
     - name: ISyncServiceAdapter
       descriptor: android.content.ISyncServiceAdapter
       oneway: true
+      server_backend: java
       methods:
         - name: startSync
           transaction_code_offset: 0
@@ -1771,6 +1782,7 @@ interfaces:
     - name: ISyncStatusObserver
       descriptor: android.content.ISyncStatusObserver
       oneway: true
+      server_backend: java
       methods:
         - name: onStatusChanged
           transaction_code_offset: 0
@@ -1964,6 +1976,7 @@ parcelables:
           write_method: int32
         - name: ExtendedFlags
           write_method: int32
+          condition: dexfield:android.content.Intent.mExtendedFlags
         - name: Package
           write_method: string8
         - name: ComponentName
@@ -2003,6 +2016,9 @@ parcelables:
           write_method: delegate
           condition: mOriginalIntent!=null
           delegate_type: Intent
+        - name: "0"
+          write_method: int32
+          condition: aconfig:android.security.prevent_intent_redirect
     - name: IntentFilter
       java_wire_format:
         - name: Size()])

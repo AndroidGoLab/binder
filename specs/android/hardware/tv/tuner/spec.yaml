@@ -5,6 +5,7 @@ go_package: android/hardware/tv/tuner
 interfaces:
     - name: IDemux
       descriptor: android.hardware.tv.tuner.IDemux
+      server_backend: native
       methods:
         - name: setFrontendDataSource
           transaction_code_offset: 0
@@ -146,6 +147,7 @@ interfaces:
         - VintfStability
     - name: IDescrambler
       descriptor: android.hardware.tv.tuner.IDescrambler
+      server_backend: native
       methods:
         - name: setDemuxSource
           transaction_code_offset: 0
@@ -230,6 +232,7 @@ interfaces:
         - VintfStability
     - name: IDvr
       descriptor: android.hardware.tv.tuner.IDvr
+      server_backend: native
       methods:
         - name: getQueueDesc
           transaction_code_offset: 0
@@ -342,6 +345,7 @@ interfaces:
     - name: IDvrCallback
       descriptor: android.hardware.tv.tuner.IDvrCallback
       oneway: true
+      server_backend: native
       methods:
         - name: onPlaybackStatus
           transaction_code_offset: 0
@@ -377,6 +381,7 @@ interfaces:
         - VintfStability
     - name: IFilter
       descriptor: android.hardware.tv.tuner.IFilter
+      server_backend: native
       methods:
         - name: getQueueDesc
           transaction_code_offset: 0
@@ -565,6 +570,7 @@ interfaces:
     - name: IFilterCallback
       descriptor: android.hardware.tv.tuner.IFilterCallback
       oneway: true
+      server_backend: native
       methods:
         - name: onFilterEvent
           transaction_code_offset: 0
@@ -601,6 +607,7 @@ interfaces:
         - VintfStability
     - name: IFrontend
       descriptor: android.hardware.tv.tuner.IFrontend
+      server_backend: native
       methods:
         - name: setCallback
           transaction_code_offset: 0
@@ -773,6 +780,7 @@ interfaces:
     - name: IFrontendCallback
       descriptor: android.hardware.tv.tuner.IFrontendCallback
       oneway: true
+      server_backend: native
       methods:
         - name: onEvent
           transaction_code_offset: 0
@@ -816,6 +824,7 @@ interfaces:
         - VintfStability
     - name: ILnb
       descriptor: android.hardware.tv.tuner.ILnb
+      server_backend: native
       methods:
         - name: setCallback
           transaction_code_offset: 0
@@ -902,6 +911,7 @@ interfaces:
     - name: ILnbCallback
       descriptor: android.hardware.tv.tuner.ILnbCallback
       oneway: true
+      server_backend: native
       methods:
         - name: onDiseqcMessage
           transaction_code_offset: 0
@@ -936,6 +946,7 @@ interfaces:
         - VintfStability
     - name: ITimeFilter
       descriptor: android.hardware.tv.tuner.ITimeFilter
+      server_backend: native
       methods:
         - name: setTimeStamp
           transaction_code_offset: 0
@@ -978,6 +989,7 @@ interfaces:
         - VintfStability
     - name: ITuner
       descriptor: android.hardware.tv.tuner.ITuner
+      server_backend: native
       methods:
         - name: getFrontendIds
           transaction_code_offset: 0

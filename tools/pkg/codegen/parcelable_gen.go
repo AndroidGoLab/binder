@@ -21,7 +21,9 @@ func GenerateParcelable(
 	options ...GenOption,
 ) ([]byte, error) {
 	opts := applyGenOptions(options)
-	opts.Stable = hasAnnotation(decl.Annots, "VintfStability")
+	// Structured fields: a non-@nullable array is never null. A Java wire
+	// format follows its writeToParcel, which writes null as -1.
+	opts.ArrayNilAsEmpty = len(decl.JavaWireFormat) == 0
 	if opts.IncompleteCodecs[qualifiedName] {
 		f := NewGoFile(pkg)
 		name := AIDLToGoName(decl.ParcName)
@@ -1000,6 +1002,8 @@ var javaWireMethodMap = map[string]javaWireMethodInfo{
 	"int64":                {writeMethod: "WriteInt64", readMethod: "ReadInt64", zeroValue: "0"},
 	"float32":              {writeMethod: "WriteFloat32", readMethod: "ReadFloat32", zeroValue: "0"},
 	"float64":              {writeMethod: "WriteFloat64", readMethod: "ReadFloat64", zeroValue: "0"},
+	// TODO: a String8 field cannot tell "" from null: a nil Go string is
+	// written as "" where Java writes null.
 	"string8":              {writeMethod: "WriteString", readMethod: "ReadString", zeroValue: `""`},
 	"string16":             {writeMethod: "WriteString16", readMethod: "ReadString16", zeroValue: `""`},
 	"required_int_array":   {writeMethod: "WriteRequiredIntArray", readMethod: "ReadRequiredIntArray", zeroValue: "nil"},
@@ -1649,6 +1653,8 @@ fieldLoop:
 				// Java ComponentName.writeToParcel(c, dest): writes
 				// writeString(null) if null, or writeString(pkg) +
 				// writeString(cls) if non-null.
+				// TODO: the marshal side writes a zero ComponentName as
+				// ""/"" where Java writes null; implicit Intents need null.
 				f.P("\t{")
 				f.P("\t\t_pkg, _pkgErr := p.ReadString16()")
 				f.P("\t\tif _pkgErr != nil {")
@@ -1773,6 +1779,9 @@ fieldLoop:
 				// won't be populated. For single-object calls this is fine
 				// (partial struct). For array reads, the caller must handle
 				// the position being mid-element.
+				// TODO: Intent.UnmarshalParcel stops here at SourceBounds
+				// because Rect is not modeled, returning a partial Intent
+				// with no error.
 				f.P("\treturn nil // opaque %s: cannot skip without known wire format", wf.Name)
 				bailedOut = true
 				break fieldLoop

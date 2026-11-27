@@ -5,6 +5,7 @@ go_package: android/view/autofill
 interfaces:
     - name: IAugmentedAutofillManagerClient
       descriptor: android.view.autofill.IAugmentedAutofillManagerClient
+      server_backend: java
       methods:
         - name: getViewCoordinates
           transaction_code_offset: 0
@@ -170,6 +171,7 @@ interfaces:
     - name: IAutoFillManager
       descriptor: android.view.autofill.IAutoFillManager
       oneway: true
+      server_backend: java
       methods:
         - name: addClient
           transaction_code_offset: 0
@@ -742,6 +744,7 @@ interfaces:
     - name: IAutoFillManagerClient
       descriptor: android.view.autofill.IAutoFillManagerClient
       oneway: true
+      server_backend: java
       methods:
         - name: setState
           transaction_code_offset: 0
@@ -1287,6 +1290,7 @@ interfaces:
     - name: IAutofillWindowPresenter
       descriptor: android.view.autofill.IAutofillWindowPresenter
       oneway: true
+      server_backend: java
       methods:
         - name: show
           transaction_code_offset: 0

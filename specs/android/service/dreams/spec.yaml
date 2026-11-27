@@ -5,6 +5,7 @@ go_package: android/service/dreams
 interfaces:
     - name: IDreamManager
       descriptor: android.service.dreams.IDreamManager
+      server_backend: java
       methods:
         - name: dream
           transaction_code_offset: 0
@@ -250,6 +251,7 @@ interfaces:
                 canonical: void
     - name: IDreamOverlay
       descriptor: android.service.dreams.IDreamOverlay
+      server_backend: java
       methods:
         - name: getClient
           transaction_code_offset: 0
@@ -268,6 +270,7 @@ interfaces:
                 canonical: void
     - name: IDreamOverlayCallback
       descriptor: android.service.dreams.IDreamOverlayCallback
+      server_backend: java
       methods:
         - name: onExitRequested
           transaction_code_offset: 0
@@ -277,6 +280,7 @@ interfaces:
                 canonical: void
     - name: IDreamOverlayClient
       descriptor: android.service.dreams.IDreamOverlayClient
+      server_backend: java
       methods:
         - name: startDream
           transaction_code_offset: 0
@@ -327,6 +331,7 @@ interfaces:
                 canonical: void
     - name: IDreamOverlayClientCallback
       descriptor: android.service.dreams.IDreamOverlayClientCallback
+      server_backend: java
       methods:
         - name: onDreamOverlayClient
           transaction_code_offset: 0
@@ -346,6 +351,7 @@ interfaces:
     - name: IDreamService
       descriptor: android.service.dreams.IDreamService
       oneway: true
+      server_backend: java
       methods:
         - name: attach
           transaction_code_offset: 0

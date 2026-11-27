@@ -5,6 +5,7 @@ go_package: android/hardware/broadcastradio
 interfaces:
     - name: IAnnouncementListener
       descriptor: android.hardware.broadcastradio.IAnnouncementListener
+      server_backend: java
       methods:
         - name: onListUpdated
           transaction_code_offset: 0
@@ -27,6 +28,7 @@ interfaces:
         - VintfStability
     - name: IBroadcastRadio
       descriptor: android.hardware.broadcastradio.IBroadcastRadio
+      server_backend: native
       methods:
         - name: getProperties
           transaction_code_offset: 0
@@ -284,6 +286,7 @@ interfaces:
         - VintfStability
     - name: ICloseHandle
       descriptor: android.hardware.broadcastradio.ICloseHandle
+      server_backend: native
       methods:
         - name: close
           transaction_code_offset: 0
@@ -296,6 +299,7 @@ interfaces:
     - name: ITunerCallback
       descriptor: android.hardware.broadcastradio.ITunerCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onTuneFailed
           transaction_code_offset: 0

@@ -5,6 +5,7 @@ go_package: android/hardware/drm
 interfaces:
     - name: ICryptoPlugin
       descriptor: android.hardware.drm.ICryptoPlugin
+      server_backend: native
       methods:
         - name: decrypt
           transaction_code_offset: 0
@@ -98,6 +99,7 @@ interfaces:
         - VintfStability
     - name: IDrmFactory
       descriptor: android.hardware.drm.IDrmFactory
+      server_backend: native
       methods:
         - name: createDrmPlugin
           transaction_code_offset: 0
@@ -162,6 +164,7 @@ interfaces:
         - VintfStability
     - name: IDrmPlugin
       descriptor: android.hardware.drm.IDrmPlugin
+      server_backend: native
       methods:
         - name: closeSession
           transaction_code_offset: 0
@@ -890,6 +893,7 @@ interfaces:
         - VintfStability
     - name: IDrmPluginListener
       descriptor: android.hardware.drm.IDrmPluginListener
+      server_backend: native
       methods:
         - name: onEvent
           transaction_code_offset: 0

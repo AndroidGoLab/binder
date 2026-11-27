@@ -6,6 +6,7 @@ interfaces:
     - name: INtnSignalStrengthConsumer
       descriptor: android.telephony.satellite.stub.INtnSignalStrengthConsumer
       oneway: true
+      server_backend: java
       methods:
         - name: accept
           transaction_code_offset: 0
@@ -25,6 +26,7 @@ interfaces:
     - name: ISatellite
       descriptor: android.telephony.satellite.stub.ISatellite
       oneway: true
+      server_backend: java
       methods:
         - name: setSatelliteListener
           transaction_code_offset: 0
@@ -547,6 +549,7 @@ interfaces:
     - name: ISatelliteCapabilitiesConsumer
       descriptor: android.telephony.satellite.stub.ISatelliteCapabilitiesConsumer
       oneway: true
+      server_backend: java
       methods:
         - name: accept
           transaction_code_offset: 0
@@ -566,9 +569,11 @@ interfaces:
     - name: ISatelliteGateway
       descriptor: android.telephony.satellite.stub.ISatelliteGateway
       oneway: true
+      server_backend: java
     - name: ISatelliteListener
       descriptor: android.telephony.satellite.stub.ISatelliteListener
       oneway: true
+      server_backend: java
       methods:
         - name: onSatelliteProvisionStateChanged
           transaction_code_offset: 0

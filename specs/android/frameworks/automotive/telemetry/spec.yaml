@@ -5,6 +5,7 @@ go_package: android/frameworks/automotive/telemetry
 interfaces:
     - name: ICarTelemetry
       descriptor: android.frameworks.automotive.telemetry.ICarTelemetry
+      server_backend: native
       methods:
         - name: write
           transaction_code_offset: 0
@@ -64,6 +65,7 @@ interfaces:
         - VintfStability
     - name: ICarTelemetryCallback
       descriptor: android.frameworks.automotive.telemetry.ICarTelemetryCallback
+      server_backend: native
       methods:
         - name: onChange
           transaction_code_offset: 0

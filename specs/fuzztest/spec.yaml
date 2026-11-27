@@ -5,6 +5,7 @@ go_package: fuzztest
 interfaces:
     - name: ITestService
       descriptor: fuzztest.ITestService
+      server_backend: java
       methods:
         - name: repeatData
           transaction_code_offset: 0

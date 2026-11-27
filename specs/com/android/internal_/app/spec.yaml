@@ -6,6 +6,7 @@ interfaces:
     - name: IAppOpsActiveCallback
       descriptor: com.android.internal.app.IAppOpsActiveCallback
       oneway: true
+      server_backend: java
       methods:
         - name: opActiveChanged
           transaction_code_offset: 0
@@ -57,6 +58,7 @@ interfaces:
     - name: IAppOpsAsyncNotedCallback
       descriptor: com.android.internal.app.IAppOpsAsyncNotedCallback
       oneway: true
+      server_backend: java
       methods:
         - name: opNoted
           transaction_code_offset: 0
@@ -76,6 +78,7 @@ interfaces:
     - name: IAppOpsCallback
       descriptor: com.android.internal.app.IAppOpsCallback
       oneway: true
+      server_backend: java
       methods:
         - name: opChanged
           transaction_code_offset: 0
@@ -107,6 +110,7 @@ interfaces:
     - name: IAppOpsNotedCallback
       descriptor: com.android.internal.app.IAppOpsNotedCallback
       oneway: true
+      server_backend: java
       methods:
         - name: opNoted
           transaction_code_offset: 0
@@ -152,6 +156,7 @@ interfaces:
                 canonical: void
     - name: IAppOpsService
       descriptor: com.android.internal.app.IAppOpsService
+      server_backend: java
       methods:
         - name: checkOperation
           transaction_code_offset: 0
@@ -1794,6 +1799,7 @@ interfaces:
     - name: IAppOpsStartedCallback
       descriptor: com.android.internal.app.IAppOpsStartedCallback
       oneway: true
+      server_backend: java
       methods:
         - name: opStarted
           transaction_code_offset: 0
@@ -1854,6 +1860,7 @@ interfaces:
                 canonical: void
     - name: IBatteryStats
       descriptor: com.android.internal.app.IBatteryStats
+      server_backend: java
       methods:
         - name: noteStartSensor
           transaction_code_offset: 0
@@ -3606,6 +3613,7 @@ interfaces:
     - name: IHotwordRecognitionStatusCallback
       descriptor: com.android.internal.app.IHotwordRecognitionStatusCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onKeyphraseDetected
           transaction_code_offset: 0
@@ -3787,6 +3795,7 @@ interfaces:
     - name: ILogAccessDialogCallback
       descriptor: com.android.internal.app.ILogAccessDialogCallback
       oneway: true
+      server_backend: java
       methods:
         - name: approveAccessForClient
           transaction_code_offset: 0
@@ -3824,6 +3833,7 @@ interfaces:
                 canonical: void
     - name: IMediaContainerService
       descriptor: com.android.internal.app.IMediaContainerService
+      server_backend: java
       methods:
         - name: copyPackage
           transaction_code_offset: 0
@@ -3902,6 +3912,7 @@ interfaces:
                 canonical: long
     - name: ISoundTriggerService
       descriptor: com.android.internal.app.ISoundTriggerService
+      server_backend: java
       methods:
         - name: attachAsOriginator
           transaction_code_offset: 0
@@ -4020,6 +4031,7 @@ interfaces:
                 canonical: void
     - name: ISoundTriggerSession
       descriptor: com.android.internal.app.ISoundTriggerSession
+      server_backend: java
       methods:
         - name: getSoundModel
           transaction_code_offset: 0
@@ -4347,6 +4359,7 @@ interfaces:
     - name: IVisualQueryDetectionAttentionListener
       descriptor: com.android.internal.app.IVisualQueryDetectionAttentionListener
       oneway: true
+      server_backend: java
       methods:
         - name: onAttentionGained
           transaction_code_offset: 0
@@ -4378,6 +4391,7 @@ interfaces:
     - name: IVisualQueryRecognitionStatusListener
       descriptor: com.android.internal.app.IVisualQueryRecognitionStatusListener
       oneway: true
+      server_backend: java
       methods:
         - name: onStartPerceiving
           transaction_code_offset: 0
@@ -4394,6 +4408,7 @@ interfaces:
     - name: IVoiceActionCheckCallback
       descriptor: com.android.internal.app.IVoiceActionCheckCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onComplete
           transaction_code_offset: 0
@@ -4415,6 +4430,7 @@ interfaces:
     - name: IVoiceInteractionAccessibilitySettingsListener
       descriptor: com.android.internal.app.IVoiceInteractionAccessibilitySettingsListener
       oneway: true
+      server_backend: java
       methods:
         - name: onAccessibilityDetectionChanged
           transaction_code_offset: 0
@@ -4430,6 +4446,7 @@ interfaces:
                 canonical: void
     - name: IVoiceInteractionManagerService
       descriptor: com.android.internal.app.IVoiceInteractionManagerService
+      server_backend: java
       methods:
         - name: showSession
           transaction_code_offset: 0
@@ -5441,6 +5458,7 @@ interfaces:
     - name: IVoiceInteractionSessionListener
       descriptor: com.android.internal.app.IVoiceInteractionSessionListener
       oneway: true
+      server_backend: java
       methods:
         - name: onVoiceSessionShown
           transaction_code_offset: 0
@@ -5484,6 +5502,7 @@ interfaces:
     - name: IVoiceInteractionSessionShowCallback
       descriptor: com.android.internal.app.IVoiceInteractionSessionShowCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onFailed
           transaction_code_offset: 0
@@ -5499,6 +5518,7 @@ interfaces:
                 canonical: void
     - name: IVoiceInteractionSoundTriggerSession
       descriptor: com.android.internal.app.IVoiceInteractionSoundTriggerSession
+      server_backend: java
       methods:
         - name: getDspModuleProperties
           transaction_code_offset: 0
@@ -5644,6 +5664,7 @@ interfaces:
                 canonical: void
     - name: IVoiceInteractor
       descriptor: com.android.internal.app.IVoiceInteractor
+      server_backend: java
       methods:
         - name: startConfirmation
           transaction_code_offset: 0
@@ -5891,6 +5912,7 @@ interfaces:
     - name: IVoiceInteractorCallback
       descriptor: com.android.internal.app.IVoiceInteractorCallback
       oneway: true
+      server_backend: java
       methods:
         - name: deliverConfirmationResult
           transaction_code_offset: 0
@@ -6048,6 +6070,7 @@ interfaces:
                 canonical: void
     - name: IVoiceInteractorRequest
       descriptor: com.android.internal.app.IVoiceInteractorRequest
+      server_backend: java
       methods:
         - name: cancel
           transaction_code_offset: 0

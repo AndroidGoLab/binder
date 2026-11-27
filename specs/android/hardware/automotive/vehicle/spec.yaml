@@ -5,6 +5,7 @@ go_package: android/hardware/automotive/vehicle
 interfaces:
     - name: IVehicle
       descriptor: android.hardware.automotive.vehicle.IVehicle
+      server_backend: native
       methods:
         - name: getAllPropConfigs
           transaction_code_offset: 0
@@ -156,6 +157,7 @@ interfaces:
         - VintfStability
     - name: IVehicleCallback
       descriptor: android.hardware.automotive.vehicle.IVehicleCallback
+      server_backend: native
       methods:
         - name: onGetValues
           transaction_code_offset: 0

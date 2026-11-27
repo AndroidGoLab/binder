@@ -5,6 +5,7 @@ go_package: com/android/wm/shell/common/pip
 interfaces:
     - name: IPip
       descriptor: com.android.wm.shell.common.pip.IPip
+      server_backend: java
       methods:
         - name: startSwipePipToHome
           transaction_code_offset: 0
@@ -200,6 +201,7 @@ interfaces:
     - name: IPipAnimationListener
       descriptor: com.android.wm.shell.common.pip.IPipAnimationListener
       oneway: true
+      server_backend: java
       methods:
         - name: onPipAnimationStarted
           transaction_code_offset: 0

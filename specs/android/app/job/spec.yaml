@@ -5,6 +5,7 @@ go_package: android/app/job
 interfaces:
     - name: IJobCallback
       descriptor: android.app.job.IJobCallback
+      server_backend: java
       methods:
         - name: acknowledgeGetTransferredDownloadBytesMessage
           transaction_code_offset: 0
@@ -234,6 +235,7 @@ interfaces:
                 canonical: void
     - name: IJobScheduler
       descriptor: android.app.job.IJobScheduler
+      server_backend: java
       methods:
         - name: schedule
           transaction_code_offset: 0
@@ -540,6 +542,7 @@ interfaces:
     - name: IJobService
       descriptor: android.app.job.IJobService
       oneway: true
+      server_backend: java
       methods:
         - name: startJob
           transaction_code_offset: 0
@@ -639,6 +642,7 @@ interfaces:
     - name: IUserVisibleJobObserver
       descriptor: android.app.job.IUserVisibleJobObserver
       oneway: true
+      server_backend: java
       methods:
         - name: onUserVisibleJobStateChanged
           transaction_code_offset: 0

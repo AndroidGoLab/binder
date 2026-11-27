@@ -5,6 +5,7 @@ go_package: android/hardware/security/sharedsecret
 interfaces:
     - name: ISharedSecret
       descriptor: android.hardware.security.sharedsecret.ISharedSecret
+      server_backend: native
       methods:
         - name: getSharedSecretParameters
           transaction_code_offset: 0

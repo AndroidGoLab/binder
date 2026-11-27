@@ -5,6 +5,7 @@ go_package: android/hardware/threadnetwork
 interfaces:
     - name: IThreadChip
       descriptor: android.hardware.threadnetwork.IThreadChip
+      server_backend: native
       methods:
         - name: open
           transaction_code_offset: 0
@@ -61,6 +62,7 @@ interfaces:
         - VintfStability
     - name: IThreadChipCallback
       descriptor: android.hardware.threadnetwork.IThreadChipCallback
+      server_backend: native
       methods:
         - name: onReceiveSpinelFrame
           transaction_code_offset: 0

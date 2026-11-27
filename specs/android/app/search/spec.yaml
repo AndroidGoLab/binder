@@ -6,6 +6,7 @@ interfaces:
     - name: ISearchCallback
       descriptor: android.app.search.ISearchCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onResult
           transaction_code_offset: 0
@@ -24,6 +25,7 @@ interfaces:
                 canonical: void
     - name: ISearchUiManager
       descriptor: android.app.search.ISearchUiManager
+      server_backend: java
       methods:
         - name: createSearchSession
           transaction_code_offset: 0

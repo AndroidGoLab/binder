@@ -6,6 +6,7 @@ interfaces:
     - name: IDetectorSessionStorageService
       descriptor: android.service.voice.IDetectorSessionStorageService
       oneway: true
+      server_backend: java
       methods:
         - name: openFile
           transaction_code_offset: 0
@@ -31,6 +32,7 @@ interfaces:
     - name: IDetectorSessionVisualQueryDetectionCallback
       descriptor: android.service.voice.IDetectorSessionVisualQueryDetectionCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onAttentionGained
           transaction_code_offset: 0
@@ -102,6 +104,7 @@ interfaces:
     - name: IDspHotwordDetectionCallback
       descriptor: android.service.voice.IDspHotwordDetectionCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onDetected
           transaction_code_offset: 0
@@ -136,6 +139,7 @@ interfaces:
     - name: IMicrophoneHotwordDetectionVoiceInteractionCallback
       descriptor: android.service.voice.IMicrophoneHotwordDetectionVoiceInteractionCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onDetected
           transaction_code_offset: 0
@@ -199,6 +203,7 @@ interfaces:
     - name: ISandboxedDetectionService
       descriptor: android.service.voice.ISandboxedDetectionService
       oneway: true
+      server_backend: java
       methods:
         - name: detectFromDspSource
           transaction_code_offset: 0
@@ -414,6 +419,7 @@ interfaces:
     - name: IVisualQueryDetectionVoiceInteractionCallback
       descriptor: android.service.voice.IVisualQueryDetectionVoiceInteractionCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onQueryDetected
           transaction_code_offset: 0
@@ -473,6 +479,7 @@ interfaces:
     - name: IVoiceInteractionService
       descriptor: android.service.voice.IVoiceInteractionService
       oneway: true
+      server_backend: java
       methods:
         - name: ready
           transaction_code_offset: 0
@@ -579,6 +586,7 @@ interfaces:
     - name: IVoiceInteractionSession
       descriptor: android.service.voice.IVoiceInteractionSession
       oneway: true
+      server_backend: java
       methods:
         - name: show
           transaction_code_offset: 0
@@ -761,6 +769,7 @@ interfaces:
     - name: IVoiceInteractionSessionService
       descriptor: android.service.voice.IVoiceInteractionSessionService
       oneway: true
+      server_backend: java
       methods:
         - name: newSession
           transaction_code_offset: 0

@@ -5,6 +5,7 @@ go_package: android/content/rollback
 interfaces:
     - name: IRollbackManager
       descriptor: android.content.rollback.IRollbackManager
+      server_backend: java
       methods:
         - name: getAvailableRollbacks
           transaction_code_offset: 0

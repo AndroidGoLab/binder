@@ -5,6 +5,7 @@ go_package: android/net/wifi/nl80211
 interfaces:
     - name: IApInterface
       descriptor: android.net.wifi.nl80211.IApInterface
+      server_backend: native
       methods:
         - name: registerCallback
           transaction_code_offset: 0
@@ -41,6 +42,7 @@ interfaces:
     - name: IApInterfaceEventCallback
       descriptor: android.net.wifi.nl80211.IApInterfaceEventCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onConnectedClientsChanged
           transaction_code_offset: 0
@@ -107,6 +109,7 @@ interfaces:
           value: "7"
     - name: IClientInterface
       descriptor: android.net.wifi.nl80211.IClientInterface
+      server_backend: native
       methods:
         - name: getPacketCounters
           transaction_code_offset: 0
@@ -177,6 +180,7 @@ interfaces:
                 canonical: void
     - name: IInterfaceEventCallback
       descriptor: android.net.wifi.nl80211.IInterfaceEventCallback
+      server_backend: native
       methods:
         - name: OnClientInterfaceReady
           transaction_code_offset: 0
@@ -240,6 +244,7 @@ interfaces:
                 canonical: void
     - name: IPnoScanEvent
       descriptor: android.net.wifi.nl80211.IPnoScanEvent
+      server_backend: java
       methods:
         - name: OnPnoNetworkFound
           transaction_code_offset: 0
@@ -257,6 +262,7 @@ interfaces:
                 canonical: void
     - name: IScanEvent
       descriptor: android.net.wifi.nl80211.IScanEvent
+      server_backend: java
       methods:
         - name: OnScanResultReady
           transaction_code_offset: 0
@@ -287,6 +293,7 @@ interfaces:
                 canonical: void
     - name: ISendMgmtFrameEvent
       descriptor: android.net.wifi.nl80211.ISendMgmtFrameEvent
+      server_backend: java
       methods:
         - name: OnAck
           transaction_code_offset: 0
@@ -332,6 +339,7 @@ interfaces:
           value: "5"
     - name: IWifiScannerImpl
       descriptor: android.net.wifi.nl80211.IWifiScannerImpl
+      server_backend: native
       methods:
         - name: getScanResults
           transaction_code_offset: 0
@@ -491,6 +499,7 @@ interfaces:
           value: "-1"
     - name: IWificond
       descriptor: android.net.wifi.nl80211.IWificond
+      server_backend: native
       methods:
         - name: createApInterface
           transaction_code_offset: 0
@@ -714,6 +723,7 @@ interfaces:
                 canonical: void
     - name: IWificondEventCallback
       descriptor: android.net.wifi.nl80211.IWificondEventCallback
+      server_backend: java
       methods:
         - name: OnRegDomainChanged
           transaction_code_offset: 0

@@ -5,6 +5,7 @@ go_package: com/android/internal_/graphics/fonts
 interfaces:
     - name: IFontManager
       descriptor: com.android.internal.graphics.fonts.IFontManager
+      server_backend: java
       methods:
         - name: getFontConfig
           transaction_code_offset: 0

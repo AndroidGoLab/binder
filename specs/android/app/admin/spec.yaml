@@ -6,6 +6,7 @@ interfaces:
     - name: IAuditLogEventsCallback
       descriptor: android.app.admin.IAuditLogEventsCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onNewAuditLogEvents
           transaction_code_offset: 0
@@ -28,8 +29,10 @@ interfaces:
                 canonical: void
     - name: IDeviceAdminService
       descriptor: android.app.admin.IDeviceAdminService
+      server_backend: java
     - name: IDevicePolicyManager
       descriptor: android.app.admin.IDevicePolicyManager
+      server_backend: java
       methods:
         - name: setPasswordQuality
           transaction_code_offset: 0
@@ -7828,6 +7831,7 @@ interfaces:
                 canonical: int
     - name: IKeyguardCallback
       descriptor: android.app.admin.IKeyguardCallback
+      server_backend: java
       methods:
         - name: onRemoteContentReady
           transaction_code_offset: 0
@@ -7854,6 +7858,7 @@ interfaces:
                 canonical: void
     - name: IKeyguardClient
       descriptor: android.app.admin.IKeyguardClient
+      server_backend: java
       methods:
         - name: onCreateKeyguardSurface
           transaction_code_offset: 0
@@ -7880,6 +7885,7 @@ interfaces:
     - name: StartInstallingUpdateCallback
       descriptor: android.app.admin.StartInstallingUpdateCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onStartInstallingUpdateError
           transaction_code_offset: 0

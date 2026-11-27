@@ -6,6 +6,7 @@ interfaces:
     - name: ITvAdClient
       descriptor: android.media.tv.ad.ITvAdClient
       oneway: true
+      server_backend: java
       methods:
         - name: onSessionCreated
           transaction_code_offset: 0
@@ -195,6 +196,7 @@ interfaces:
                 canonical: void
     - name: ITvAdManager
       descriptor: android.media.tv.ad.ITvAdManager
+      server_backend: java
       methods:
         - name: getTvAdServiceList
           transaction_code_offset: 0
@@ -759,6 +761,7 @@ interfaces:
     - name: ITvAdManagerCallback
       descriptor: android.media.tv.ad.ITvAdManagerCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onAdServiceAdded
           transaction_code_offset: 0
@@ -802,6 +805,7 @@ interfaces:
     - name: ITvAdService
       descriptor: android.media.tv.ad.ITvAdService
       oneway: true
+      server_backend: java
       methods:
         - name: registerCallback
           transaction_code_offset: 0
@@ -886,9 +890,11 @@ interfaces:
     - name: ITvAdServiceCallback
       descriptor: android.media.tv.ad.ITvAdServiceCallback
       oneway: true
+      server_backend: java
     - name: ITvAdSession
       descriptor: android.media.tv.ad.ITvAdSession
       oneway: true
+      server_backend: java
       methods:
         - name: release
           transaction_code_offset: 0
@@ -1140,6 +1146,7 @@ interfaces:
     - name: ITvAdSessionCallback
       descriptor: android.media.tv.ad.ITvAdSessionCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onSessionCreated
           transaction_code_offset: 0

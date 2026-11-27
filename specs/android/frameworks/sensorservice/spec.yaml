@@ -5,6 +5,7 @@ go_package: android/frameworks/sensorservice
 interfaces:
     - name: IDirectReportChannel
       descriptor: android.frameworks.sensorservice.IDirectReportChannel
+      server_backend: native
       methods:
         - name: configure
           transaction_code_offset: 0
@@ -31,6 +32,7 @@ interfaces:
         - VintfStability
     - name: IEventQueue
       descriptor: android.frameworks.sensorservice.IEventQueue
+      server_backend: native
       methods:
         - name: disableSensor
           transaction_code_offset: 0
@@ -75,6 +77,7 @@ interfaces:
     - name: IEventQueueCallback
       descriptor: android.frameworks.sensorservice.IEventQueueCallback
       oneway: true
+      server_backend: native
       methods:
         - name: onEvent
           transaction_code_offset: 0
@@ -95,6 +98,7 @@ interfaces:
         - VintfStability
     - name: ISensorManager
       descriptor: android.frameworks.sensorservice.ISensorManager
+      server_backend: native
       methods:
         - name: createAshmemDirectChannel
           transaction_code_offset: 0

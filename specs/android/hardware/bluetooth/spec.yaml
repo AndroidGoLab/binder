@@ -5,6 +5,7 @@ go_package: android/hardware/bluetooth
 interfaces:
     - name: IBluetoothHci
       descriptor: android.hardware.bluetooth.IBluetoothHci
+      server_backend: native
       methods:
         - name: close
           transaction_code_offset: 0
@@ -87,6 +88,7 @@ interfaces:
         - VintfStability
     - name: IBluetoothHciCallbacks
       descriptor: android.hardware.bluetooth.IBluetoothHciCallbacks
+      server_backend: native
       methods:
         - name: aclDataReceived
           transaction_code_offset: 0

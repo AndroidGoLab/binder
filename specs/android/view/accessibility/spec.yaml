@@ -5,6 +5,7 @@ go_package: android/view/accessibility
 interfaces:
     - name: IAccessibilityEmbeddedConnection
       descriptor: android.view.accessibility.IAccessibilityEmbeddedConnection
+      server_backend: java
       methods:
         - name: associateEmbeddedHierarchy
           transaction_code_offset: 0
@@ -47,6 +48,7 @@ interfaces:
     - name: IAccessibilityInteractionConnection
       descriptor: android.view.accessibility.IAccessibilityInteractionConnection
       oneway: true
+      server_backend: java
       methods:
         - name: findAccessibilityNodeInfoByAccessibilityId
           transaction_code_offset: 0
@@ -508,6 +510,7 @@ interfaces:
     - name: IAccessibilityInteractionConnectionCallback
       descriptor: android.view.accessibility.IAccessibilityInteractionConnectionCallback
       oneway: true
+      server_backend: java
       methods:
         - name: setFindAccessibilityNodeInfoResult
           transaction_code_offset: 0
@@ -636,6 +639,7 @@ interfaces:
                 canonical: void
     - name: IAccessibilityManager
       descriptor: android.view.accessibility.IAccessibilityManager
+      server_backend: java
       methods:
         - name: interrupt
           transaction_code_offset: 0
@@ -1388,6 +1392,7 @@ interfaces:
     - name: IAccessibilityManagerClient
       descriptor: android.view.accessibility.IAccessibilityManagerClient
       oneway: true
+      server_backend: java
       methods:
         - name: setState
           transaction_code_offset: 0
@@ -1445,6 +1450,7 @@ interfaces:
     - name: IMagnificationConnection
       descriptor: android.view.accessibility.IMagnificationConnection
       oneway: true
+      server_backend: java
       methods:
         - name: enableWindowMagnification
           transaction_code_offset: 0
@@ -1678,6 +1684,7 @@ interfaces:
     - name: IMagnificationConnectionCallback
       descriptor: android.view.accessibility.IMagnificationConnectionCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onWindowMagnifierBoundsChanged
           transaction_code_offset: 0
@@ -1785,6 +1792,7 @@ interfaces:
     - name: IRemoteMagnificationAnimationCallback
       descriptor: android.view.accessibility.IRemoteMagnificationAnimationCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onResult
           transaction_code_offset: 0

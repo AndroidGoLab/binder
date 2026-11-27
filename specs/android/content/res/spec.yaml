@@ -5,6 +5,7 @@ go_package: android/content/res
 interfaces:
     - name: IResourcesManager
       descriptor: android.content.res.IResourcesManager
+      server_backend: java
       methods:
         - name: dumpResources
           transaction_code_offset: 0

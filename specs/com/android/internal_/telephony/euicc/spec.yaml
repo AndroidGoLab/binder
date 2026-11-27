@@ -6,6 +6,7 @@ interfaces:
     - name: IAuthenticateServerCallback
       descriptor: com.android.internal.telephony.euicc.IAuthenticateServerCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onComplete
           transaction_code_offset: 0
@@ -29,6 +30,7 @@ interfaces:
     - name: ICancelSessionCallback
       descriptor: com.android.internal.telephony.euicc.ICancelSessionCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onComplete
           transaction_code_offset: 0
@@ -52,6 +54,7 @@ interfaces:
     - name: IDeleteProfileCallback
       descriptor: com.android.internal.telephony.euicc.IDeleteProfileCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onComplete
           transaction_code_offset: 0
@@ -68,6 +71,7 @@ interfaces:
     - name: IDisableProfileCallback
       descriptor: com.android.internal.telephony.euicc.IDisableProfileCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onComplete
           transaction_code_offset: 0
@@ -83,6 +87,7 @@ interfaces:
                 canonical: void
     - name: IEuiccCardController
       descriptor: com.android.internal.telephony.euicc.IEuiccCardController
+      server_backend: java
       methods:
         - name: getAllProfiles
           transaction_code_offset: 0
@@ -844,6 +849,7 @@ interfaces:
                 canonical: void
     - name: IEuiccController
       descriptor: com.android.internal.telephony.euicc.IEuiccController
+      server_backend: java
       methods:
         - name: continueOperation
           transaction_code_offset: 0
@@ -1374,6 +1380,7 @@ interfaces:
     - name: IGetAllProfilesCallback
       descriptor: com.android.internal.telephony.euicc.IGetAllProfilesCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onComplete
           transaction_code_offset: 0
@@ -1399,6 +1406,7 @@ interfaces:
     - name: IGetDefaultSmdpAddressCallback
       descriptor: com.android.internal.telephony.euicc.IGetDefaultSmdpAddressCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onComplete
           transaction_code_offset: 0
@@ -1420,6 +1428,7 @@ interfaces:
     - name: IGetEuiccChallengeCallback
       descriptor: com.android.internal.telephony.euicc.IGetEuiccChallengeCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onComplete
           transaction_code_offset: 0
@@ -1443,6 +1452,7 @@ interfaces:
     - name: IGetEuiccInfo1Callback
       descriptor: com.android.internal.telephony.euicc.IGetEuiccInfo1Callback
       oneway: true
+      server_backend: java
       methods:
         - name: onComplete
           transaction_code_offset: 0
@@ -1466,6 +1476,7 @@ interfaces:
     - name: IGetEuiccInfo2Callback
       descriptor: com.android.internal.telephony.euicc.IGetEuiccInfo2Callback
       oneway: true
+      server_backend: java
       methods:
         - name: onComplete
           transaction_code_offset: 0
@@ -1489,6 +1500,7 @@ interfaces:
     - name: IGetProfileCallback
       descriptor: com.android.internal.telephony.euicc.IGetProfileCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onComplete
           transaction_code_offset: 0
@@ -1513,6 +1525,7 @@ interfaces:
     - name: IGetRulesAuthTableCallback
       descriptor: com.android.internal.telephony.euicc.IGetRulesAuthTableCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onComplete
           transaction_code_offset: 0
@@ -1537,6 +1550,7 @@ interfaces:
     - name: IGetSmdsAddressCallback
       descriptor: com.android.internal.telephony.euicc.IGetSmdsAddressCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onComplete
           transaction_code_offset: 0
@@ -1558,6 +1572,7 @@ interfaces:
     - name: IListNotificationsCallback
       descriptor: com.android.internal.telephony.euicc.IListNotificationsCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onComplete
           transaction_code_offset: 0
@@ -1583,6 +1598,7 @@ interfaces:
     - name: ILoadBoundProfilePackageCallback
       descriptor: com.android.internal.telephony.euicc.ILoadBoundProfilePackageCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onComplete
           transaction_code_offset: 0
@@ -1606,6 +1622,7 @@ interfaces:
     - name: IPrepareDownloadCallback
       descriptor: com.android.internal.telephony.euicc.IPrepareDownloadCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onComplete
           transaction_code_offset: 0
@@ -1629,6 +1646,7 @@ interfaces:
     - name: IRemoveNotificationFromListCallback
       descriptor: com.android.internal.telephony.euicc.IRemoveNotificationFromListCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onComplete
           transaction_code_offset: 0
@@ -1645,6 +1663,7 @@ interfaces:
     - name: IResetMemoryCallback
       descriptor: com.android.internal.telephony.euicc.IResetMemoryCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onComplete
           transaction_code_offset: 0
@@ -1661,6 +1680,7 @@ interfaces:
     - name: IRetrieveNotificationCallback
       descriptor: com.android.internal.telephony.euicc.IRetrieveNotificationCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onComplete
           transaction_code_offset: 0
@@ -1685,6 +1705,7 @@ interfaces:
     - name: IRetrieveNotificationListCallback
       descriptor: com.android.internal.telephony.euicc.IRetrieveNotificationListCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onComplete
           transaction_code_offset: 0
@@ -1710,6 +1731,7 @@ interfaces:
     - name: ISetDefaultSmdpAddressCallback
       descriptor: com.android.internal.telephony.euicc.ISetDefaultSmdpAddressCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onComplete
           transaction_code_offset: 0
@@ -1726,6 +1748,7 @@ interfaces:
     - name: ISetNicknameCallback
       descriptor: com.android.internal.telephony.euicc.ISetNicknameCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onComplete
           transaction_code_offset: 0
@@ -1742,6 +1765,7 @@ interfaces:
     - name: ISwitchToProfileCallback
       descriptor: com.android.internal.telephony.euicc.ISwitchToProfileCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onComplete
           transaction_code_offset: 0

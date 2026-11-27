@@ -5,6 +5,7 @@ go_package: android/media/tv/tunerresourcemanager
 interfaces:
     - name: IResourcesReclaimListener
       descriptor: android.media.tv.tunerresourcemanager.IResourcesReclaimListener
+      server_backend: java
       methods:
         - name: onReclaimResources
           transaction_code_offset: 0
@@ -14,6 +15,7 @@ interfaces:
                 canonical: void
     - name: ITunerResourceManager
       descriptor: android.media.tv.tunerresourcemanager.ITunerResourceManager
+      server_backend: java
       methods:
         - name: registerClientProfile
           transaction_code_offset: 0

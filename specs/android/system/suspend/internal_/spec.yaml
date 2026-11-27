@@ -5,6 +5,7 @@ go_package: android/system/suspend/internal_
 interfaces:
     - name: ISuspendControlServiceInternal
       descriptor: android.system.suspend.internal.ISuspendControlServiceInternal
+      server_backend: native
       methods:
         - name: enableAutosuspend
           transaction_code_offset: 0

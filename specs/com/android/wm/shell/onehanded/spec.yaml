@@ -5,6 +5,7 @@ go_package: com/android/wm/shell/onehanded
 interfaces:
     - name: IOneHanded
       descriptor: com.android.wm.shell.onehanded.IOneHanded
+      server_backend: java
       methods:
         - name: startOneHanded
           transaction_code_offset: 0

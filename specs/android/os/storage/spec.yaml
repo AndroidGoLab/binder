@@ -6,6 +6,7 @@ interfaces:
     - name: IObbActionListener
       descriptor: android.os.storage.IObbActionListener
       oneway: true
+      server_backend: java
       methods:
         - name: onObbResult
           transaction_code_offset: 0
@@ -33,6 +34,7 @@ interfaces:
     - name: IStorageEventListener
       descriptor: android.os.storage.IStorageEventListener
       oneway: true
+      server_backend: java
       methods:
         - name: onUsbMassStorageConnectionChanged
           transaction_code_offset: 0
@@ -161,6 +163,7 @@ interfaces:
                 canonical: void
     - name: IStorageManager
       descriptor: android.os.storage.IStorageManager
+      server_backend: java
       methods:
         - name: registerListener
           transaction_code_offset: 0
@@ -1174,6 +1177,7 @@ interfaces:
             - EnforcePermission
     - name: IStorageShutdownObserver
       descriptor: android.os.storage.IStorageShutdownObserver
+      server_backend: java
       methods:
         - name: onShutDownComplete
           transaction_code_offset: 0

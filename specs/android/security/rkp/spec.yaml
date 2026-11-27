@@ -6,6 +6,7 @@ interfaces:
     - name: IGetKeyCallback
       descriptor: android.security.rkp.IGetKeyCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onSuccess
           transaction_code_offset: 0
@@ -52,6 +53,7 @@ interfaces:
     - name: IGetRegistrationCallback
       descriptor: android.security.rkp.IGetRegistrationCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onSuccess
           transaction_code_offset: 0
@@ -89,6 +91,7 @@ interfaces:
     - name: IRegistration
       descriptor: android.security.rkp.IRegistration
       oneway: true
+      server_backend: java
       methods:
         - name: getKey
           transaction_code_offset: 0
@@ -154,6 +157,7 @@ interfaces:
     - name: IRemoteProvisioning
       descriptor: android.security.rkp.IRemoteProvisioning
       oneway: true
+      server_backend: java
       methods:
         - name: getRegistration
           transaction_code_offset: 0
@@ -177,6 +181,7 @@ interfaces:
     - name: IStoreUpgradedKeyCallback
       descriptor: android.security.rkp.IStoreUpgradedKeyCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onSuccess
           transaction_code_offset: 0

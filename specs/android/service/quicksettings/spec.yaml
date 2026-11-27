@@ -5,6 +5,7 @@ go_package: android/service/quicksettings
 interfaces:
     - name: IQSService
       descriptor: android.service.quicksettings.IQSService
+      server_backend: java
       methods:
         - name: getTile
           transaction_code_offset: 0
@@ -169,6 +170,7 @@ interfaces:
     - name: IQSTileService
       descriptor: android.service.quicksettings.IQSTileService
       oneway: true
+      server_backend: java
       methods:
         - name: onTileAdded
           transaction_code_offset: 0

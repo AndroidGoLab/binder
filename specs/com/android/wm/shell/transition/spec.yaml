@@ -6,6 +6,7 @@ interfaces:
     - name: IHomeTransitionListener
       descriptor: com.android.wm.shell.transition.IHomeTransitionListener
       oneway: true
+      server_backend: java
       methods:
         - name: onHomeVisibilityChanged
           transaction_code_offset: 0
@@ -22,6 +23,7 @@ interfaces:
                 canonical: void
     - name: IShellTransitions
       descriptor: com.android.wm.shell.transition.IShellTransitions
+      server_backend: java
       methods:
         - name: registerRemote
           transaction_code_offset: 0

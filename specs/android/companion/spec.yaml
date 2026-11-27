@@ -5,6 +5,7 @@ go_package: android/companion
 interfaces:
     - name: IAssociationRequestCallback
       descriptor: android.companion.IAssociationRequestCallback
+      server_backend: java
       methods:
         - name: onAssociationPending
           transaction_code_offset: 0
@@ -55,6 +56,7 @@ interfaces:
     - name: ICompanionDeviceDiscoveryService
       descriptor: android.companion.ICompanionDeviceDiscoveryService
       oneway: true
+      server_backend: java
       methods:
         - name: startDiscovery
           transaction_code_offset: 0
@@ -105,6 +107,7 @@ interfaces:
                 canonical: void
     - name: ICompanionDeviceManager
       descriptor: android.companion.ICompanionDeviceManager
+      server_backend: java
       methods:
         - name: associate
           transaction_code_offset: 0
@@ -930,6 +933,7 @@ interfaces:
     - name: ICompanionDeviceService
       descriptor: android.companion.ICompanionDeviceService
       oneway: true
+      server_backend: java
       methods:
         - name: onDeviceAppeared
           transaction_code_offset: 0
@@ -978,6 +982,7 @@ interfaces:
                 canonical: void
     - name: IOnAssociationsChangedListener
       descriptor: android.companion.IOnAssociationsChangedListener
+      server_backend: java
       methods:
         - name: onAssociationsChanged
           transaction_code_offset: 0
@@ -1000,6 +1005,7 @@ interfaces:
                 canonical: void
     - name: IOnMessageReceivedListener
       descriptor: android.companion.IOnMessageReceivedListener
+      server_backend: java
       methods:
         - name: onMessageReceived
           transaction_code_offset: 0
@@ -1023,6 +1029,7 @@ interfaces:
                 canonical: void
     - name: IOnTransportsChangedListener
       descriptor: android.companion.IOnTransportsChangedListener
+      server_backend: java
       methods:
         - name: onTransportsChanged
           transaction_code_offset: 0
@@ -1046,6 +1053,7 @@ interfaces:
                 canonical: void
     - name: ISystemDataTransferCallback
       descriptor: android.companion.ISystemDataTransferCallback
+      server_backend: java
       methods:
         - name: onResult
           transaction_code_offset: 0

@@ -5,6 +5,7 @@ go_package: com/android/internal_/os
 interfaces:
     - name: IBinaryTransparencyService
       descriptor: com.android.internal.os.IBinaryTransparencyService
+      server_backend: java
       methods:
         - name: getSignedImageInfo
           transaction_code_offset: 0
@@ -83,6 +84,7 @@ interfaces:
         - IBinaryTransparencyService.AppInfo
     - name: IDropBoxManagerService
       descriptor: com.android.internal.os.IDropBoxManagerService
+      server_backend: java
       methods:
         - name: addData
           transaction_code_offset: 0
@@ -200,6 +202,7 @@ interfaces:
                 type: DropBoxManager.Entry
     - name: IParcelFileDescriptorFactory
       descriptor: com.android.internal.os.IParcelFileDescriptorFactory
+      server_backend: java
       methods:
         - name: open
           transaction_code_offset: 0
@@ -221,6 +224,7 @@ interfaces:
     - name: IResultReceiver
       descriptor: com.android.internal.os.IResultReceiver
       oneway: true
+      server_backend: java
       methods:
         - name: send
           transaction_code_offset: 0
@@ -244,6 +248,7 @@ interfaces:
                 canonical: void
     - name: IShellCallback
       descriptor: com.android.internal.os.IShellCallback
+      server_backend: java
       methods:
         - name: openFile
           transaction_code_offset: 0

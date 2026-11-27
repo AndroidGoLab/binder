@@ -6,6 +6,7 @@ interfaces:
     - name: ILayoutResultCallback
       descriptor: android.print.ILayoutResultCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onLayoutStarted
           transaction_code_offset: 0
@@ -83,6 +84,7 @@ interfaces:
     - name: IPrintDocumentAdapter
       descriptor: android.print.IPrintDocumentAdapter
       oneway: true
+      server_backend: java
       methods:
         - name: setObserver
           transaction_code_offset: 0
@@ -203,6 +205,7 @@ interfaces:
     - name: IPrintDocumentAdapterObserver
       descriptor: android.print.IPrintDocumentAdapterObserver
       oneway: true
+      server_backend: java
       methods:
         - name: onDestroy
           transaction_code_offset: 0
@@ -213,6 +216,7 @@ interfaces:
     - name: IPrintJobStateChangeListener
       descriptor: android.print.IPrintJobStateChangeListener
       oneway: true
+      server_backend: java
       methods:
         - name: onPrintJobStateChanged
           transaction_code_offset: 0
@@ -231,6 +235,7 @@ interfaces:
                 canonical: void
     - name: IPrintManager
       descriptor: android.print.IPrintManager
+      server_backend: java
       methods:
         - name: getPrintJobInfos
           transaction_code_offset: 0
@@ -798,6 +803,7 @@ interfaces:
     - name: IPrintServicesChangeListener
       descriptor: android.print.IPrintServicesChangeListener
       oneway: true
+      server_backend: java
       methods:
         - name: onPrintServicesChanged
           transaction_code_offset: 0
@@ -808,6 +814,7 @@ interfaces:
     - name: IPrintSpooler
       descriptor: android.print.IPrintSpooler
       oneway: true
+      server_backend: java
       methods:
         - name: removeObsoletePrintJobs
           transaction_code_offset: 0
@@ -1200,6 +1207,7 @@ interfaces:
     - name: IPrintSpoolerCallbacks
       descriptor: android.print.IPrintSpoolerCallbacks
       oneway: true
+      server_backend: java
       methods:
         - name: onGetPrintJobInfosResult
           transaction_code_offset: 0
@@ -1343,6 +1351,7 @@ interfaces:
     - name: IPrintSpoolerClient
       descriptor: android.print.IPrintSpoolerClient
       oneway: true
+      server_backend: java
       methods:
         - name: onPrintJobQueued
           transaction_code_offset: 0
@@ -1398,6 +1407,7 @@ interfaces:
     - name: IPrinterDiscoveryObserver
       descriptor: android.print.IPrinterDiscoveryObserver
       oneway: true
+      server_backend: java
       methods:
         - name: onPrintersAdded
           transaction_code_offset: 0
@@ -1432,6 +1442,7 @@ interfaces:
     - name: IWriteResultCallback
       descriptor: android.print.IWriteResultCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onWriteStarted
           transaction_code_offset: 0

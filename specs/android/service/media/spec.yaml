@@ -6,6 +6,7 @@ interfaces:
     - name: IMediaBrowserService
       descriptor: android.service.media.IMediaBrowserService
       oneway: true
+      server_backend: java
       methods:
         - name: connect
           transaction_code_offset: 0
@@ -174,6 +175,7 @@ interfaces:
     - name: IMediaBrowserServiceCallbacks
       descriptor: android.service.media.IMediaBrowserServiceCallbacks
       oneway: true
+      server_backend: java
       methods:
         - name: onConnect
           transaction_code_offset: 0

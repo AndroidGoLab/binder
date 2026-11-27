@@ -5,6 +5,7 @@ go_package: android/hardware/biometrics/face
 interfaces:
     - name: IFace
       descriptor: android.hardware.biometrics.face.IFace
+      server_backend: java
       methods:
         - name: getSensorProps
           transaction_code_offset: 0
@@ -48,6 +49,7 @@ interfaces:
         - VintfStability
     - name: ISession
       descriptor: android.hardware.biometrics.face.ISession
+      server_backend: java
       methods:
         - name: generateChallenge
           transaction_code_offset: 0
@@ -366,6 +368,7 @@ interfaces:
         - VintfStability
     - name: ISessionCallback
       descriptor: android.hardware.biometrics.face.ISessionCallback
+      server_backend: java
       methods:
         - name: onChallengeGenerated
           transaction_code_offset: 0

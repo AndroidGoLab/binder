@@ -5,6 +5,7 @@ go_package: android/hardware/gnss
 interfaces:
     - name: IAGnss
       descriptor: android.hardware.gnss.IAGnss
+      server_backend: native
       methods:
         - name: setCallback
           transaction_code_offset: 0
@@ -97,6 +98,7 @@ interfaces:
         - VintfStability
     - name: IAGnssCallback
       descriptor: android.hardware.gnss.IAGnssCallback
+      server_backend: native
       methods:
         - name: agnssStatusCb
           transaction_code_offset: 0
@@ -128,6 +130,7 @@ interfaces:
         - VintfStability
     - name: IAGnssRil
       descriptor: android.hardware.gnss.IAGnssRil
+      server_backend: native
       methods:
         - name: setCallback
           transaction_code_offset: 0
@@ -234,6 +237,7 @@ interfaces:
         - VintfStability
     - name: IAGnssRilCallback
       descriptor: android.hardware.gnss.IAGnssRilCallback
+      server_backend: native
       methods:
         - name: requestSetIdCb
           transaction_code_offset: 0
@@ -258,6 +262,7 @@ interfaces:
         - VintfStability
     - name: IGnss
       descriptor: android.hardware.gnss.IGnss
+      server_backend: native
       methods:
         - name: setCallback
           transaction_code_offset: 0
@@ -534,6 +539,7 @@ interfaces:
         - VintfStability
     - name: IGnssAntennaInfo
       descriptor: android.hardware.gnss.IGnssAntennaInfo
+      server_backend: native
       methods:
         - name: setCallback
           transaction_code_offset: 0
@@ -560,6 +566,7 @@ interfaces:
         - VintfStability
     - name: IGnssAntennaInfoCallback
       descriptor: android.hardware.gnss.IGnssAntennaInfoCallback
+      server_backend: native
       methods:
         - name: gnssAntennaInfoCb
           transaction_code_offset: 0
@@ -585,6 +592,7 @@ interfaces:
         - VintfStability
     - name: IGnssBatching
       descriptor: android.hardware.gnss.IGnssBatching
+      server_backend: native
       methods:
         - name: init
           transaction_code_offset: 0
@@ -650,6 +658,7 @@ interfaces:
         - VintfStability
     - name: IGnssBatchingCallback
       descriptor: android.hardware.gnss.IGnssBatchingCallback
+      server_backend: native
       methods:
         - name: gnssLocationBatchCb
           transaction_code_offset: 0
@@ -671,6 +680,7 @@ interfaces:
         - VintfStability
     - name: IGnssCallback
       descriptor: android.hardware.gnss.IGnssCallback
+      server_backend: native
       methods:
         - name: gnssSetCapabilitiesCb
           transaction_code_offset: 0
@@ -878,6 +888,7 @@ interfaces:
         - VintfStability
     - name: IGnssConfiguration
       descriptor: android.hardware.gnss.IGnssConfiguration
+      server_backend: native
       methods:
         - name: setSuplVersion
           transaction_code_offset: 0
@@ -999,6 +1010,7 @@ interfaces:
         - VintfStability
     - name: IGnssDebug
       descriptor: android.hardware.gnss.IGnssDebug
+      server_backend: native
       methods:
         - name: getDebugData
           transaction_code_offset: 0
@@ -1019,6 +1031,7 @@ interfaces:
         - VintfStability
     - name: IGnssGeofence
       descriptor: android.hardware.gnss.IGnssGeofence
+      server_backend: native
       methods:
         - name: setCallback
           transaction_code_offset: 0
@@ -1139,6 +1152,7 @@ interfaces:
         - VintfStability
     - name: IGnssGeofenceCallback
       descriptor: android.hardware.gnss.IGnssGeofenceCallback
+      server_backend: native
       methods:
         - name: gnssGeofenceTransitionCb
           transaction_code_offset: 0
@@ -1308,6 +1322,7 @@ interfaces:
         - VintfStability
     - name: IGnssMeasurementCallback
       descriptor: android.hardware.gnss.IGnssMeasurementCallback
+      server_backend: native
       methods:
         - name: gnssMeasurementCb
           transaction_code_offset: 0
@@ -1328,6 +1343,7 @@ interfaces:
         - VintfStability
     - name: IGnssMeasurementInterface
       descriptor: android.hardware.gnss.IGnssMeasurementInterface
+      server_backend: native
       methods:
         - name: setCallback
           transaction_code_offset: 0
@@ -1391,6 +1407,7 @@ interfaces:
         - VintfStability
     - name: IGnssNavigationMessageCallback
       descriptor: android.hardware.gnss.IGnssNavigationMessageCallback
+      server_backend: native
       methods:
         - name: gnssNavigationMessageCb
           transaction_code_offset: 0
@@ -1413,6 +1430,7 @@ interfaces:
         - VintfStability
     - name: IGnssNavigationMessageInterface
       descriptor: android.hardware.gnss.IGnssNavigationMessageInterface
+      server_backend: native
       methods:
         - name: setCallback
           transaction_code_offset: 0
@@ -1439,6 +1457,7 @@ interfaces:
         - VintfStability
     - name: IGnssPowerIndication
       descriptor: android.hardware.gnss.IGnssPowerIndication
+      server_backend: native
       methods:
         - name: setCallback
           transaction_code_offset: 0
@@ -1466,6 +1485,7 @@ interfaces:
         - VintfStability
     - name: IGnssPowerIndicationCallback
       descriptor: android.hardware.gnss.IGnssPowerIndicationCallback
+      server_backend: native
       methods:
         - name: setCapabilitiesCb
           transaction_code_offset: 0
@@ -1519,6 +1539,7 @@ interfaces:
         - VintfStability
     - name: IGnssPsds
       descriptor: android.hardware.gnss.IGnssPsds
+      server_backend: native
       methods:
         - name: injectPsdsData
           transaction_code_offset: 0
@@ -1561,6 +1582,7 @@ interfaces:
         - VintfStability
     - name: IGnssPsdsCallback
       descriptor: android.hardware.gnss.IGnssPsdsCallback
+      server_backend: native
       methods:
         - name: downloadRequestCb
           transaction_code_offset: 0

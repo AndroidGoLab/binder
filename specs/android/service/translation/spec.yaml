@@ -6,6 +6,7 @@ interfaces:
     - name: ITranslationCallback
       descriptor: android.service.translation.ITranslationCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onTranslationResponse
           transaction_code_offset: 0
@@ -25,6 +26,7 @@ interfaces:
     - name: ITranslationService
       descriptor: android.service.translation.ITranslationService
       oneway: true
+      server_backend: java
       methods:
         - name: onConnected
           transaction_code_offset: 0

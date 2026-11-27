@@ -5,6 +5,7 @@ go_package: android/hardware/health/storage
 interfaces:
     - name: IGarbageCollectCallback
       descriptor: android.hardware.health.storage.IGarbageCollectCallback
+      server_backend: native
       methods:
         - name: onFinish
           transaction_code_offset: 0
@@ -26,6 +27,7 @@ interfaces:
         - VintfStability
     - name: IStorage
       descriptor: android.hardware.health.storage.IStorage
+      server_backend: native
       methods:
         - name: garbageCollect
           transaction_code_offset: 0

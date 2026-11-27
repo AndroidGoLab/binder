@@ -6,6 +6,7 @@ interfaces:
     - name: IExplicitHealthCheckService
       descriptor: android.service.watchdog.IExplicitHealthCheckService
       oneway: true
+      server_backend: java
       methods:
         - name: setCallback
           transaction_code_offset: 0

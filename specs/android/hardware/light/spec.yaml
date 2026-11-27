@@ -5,6 +5,7 @@ go_package: android/hardware/light
 interfaces:
     - name: ILights
       descriptor: android.hardware.light.ILights
+      server_backend: native
       methods:
         - name: setLightState
           transaction_code_offset: 0

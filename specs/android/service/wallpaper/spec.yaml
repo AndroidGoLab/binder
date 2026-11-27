@@ -5,6 +5,7 @@ go_package: android/service/wallpaper
 interfaces:
     - name: IWallpaperConnection
       descriptor: android.service.wallpaper.IWallpaperConnection
+      server_backend: java
       methods:
         - name: attachEngine
           transaction_code_offset: 0
@@ -101,6 +102,7 @@ interfaces:
                 canonical: void
     - name: IWallpaperEngine
       descriptor: android.service.wallpaper.IWallpaperEngine
+      server_backend: java
       methods:
         - name: setDesiredSize
           transaction_code_offset: 0
@@ -361,6 +363,7 @@ interfaces:
     - name: IWallpaperService
       descriptor: android.service.wallpaper.IWallpaperService
       oneway: true
+      server_backend: java
       methods:
         - name: attach
           transaction_code_offset: 0

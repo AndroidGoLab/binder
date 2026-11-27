@@ -6,6 +6,7 @@ interfaces:
     - name: IRadioModem
       descriptor: android.hardware.radio.modem.IRadioModem
       oneway: true
+      server_backend: native
       methods:
         - name: enableModem
           transaction_code_offset: 0
@@ -326,6 +327,7 @@ interfaces:
     - name: IRadioModemIndication
       descriptor: android.hardware.radio.modem.IRadioModemIndication
       oneway: true
+      server_backend: native
       methods:
         - name: hardwareConfigChanged
           transaction_code_offset: 0
@@ -461,6 +463,7 @@ interfaces:
     - name: IRadioModemResponse
       descriptor: android.hardware.radio.modem.IRadioModemResponse
       oneway: true
+      server_backend: native
       methods:
         - name: acknowledgeRequest
           transaction_code_offset: 0

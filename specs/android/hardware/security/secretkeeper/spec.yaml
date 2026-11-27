@@ -5,6 +5,7 @@ go_package: android/hardware/security/secretkeeper
 interfaces:
     - name: ISecretkeeper
       descriptor: android.hardware.security.secretkeeper.ISecretkeeper
+      server_backend: native
       methods:
         - name: getAuthGraphKe
           transaction_code_offset: 0

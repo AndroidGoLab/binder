@@ -6,6 +6,7 @@ interfaces:
     - name: IAudioConfigChangedCallback
       descriptor: android.companion.virtual.audio.IAudioConfigChangedCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onPlaybackConfigChanged
           transaction_code_offset: 0
@@ -48,6 +49,7 @@ interfaces:
     - name: IAudioRoutingCallback
       descriptor: android.companion.virtual.audio.IAudioRoutingCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onAppsNeedingAudioRoutingChanged
           transaction_code_offset: 0

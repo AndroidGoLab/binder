@@ -5,6 +5,7 @@ go_package: android/hardware/automotive/audiocontrol
 interfaces:
     - name: IAudioControl
       descriptor: android.hardware.automotive.audiocontrol.IAudioControl
+      server_backend: native
       methods:
         - name: onAudioFocusChange
           transaction_code_offset: 0
@@ -210,6 +211,7 @@ interfaces:
     - name: IAudioGainCallback
       descriptor: android.hardware.automotive.audiocontrol.IAudioGainCallback
       oneway: true
+      server_backend: native
       methods:
         - name: onAudioDeviceGainsChanged
           transaction_code_offset: 0
@@ -240,6 +242,7 @@ interfaces:
         - VintfStability
     - name: IFocusListener
       descriptor: android.hardware.automotive.audiocontrol.IFocusListener
+      server_backend: native
       methods:
         - name: abandonAudioFocus
           transaction_code_offset: 0
@@ -346,6 +349,7 @@ interfaces:
     - name: IModuleChangeCallback
       descriptor: android.hardware.automotive.audiocontrol.IModuleChangeCallback
       oneway: true
+      server_backend: native
       methods:
         - name: onAudioPortsChanged
           transaction_code_offset: 0

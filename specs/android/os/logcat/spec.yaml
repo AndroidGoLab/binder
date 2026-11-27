@@ -6,6 +6,7 @@ interfaces:
     - name: ILogcatManagerService
       descriptor: android.os.logcat.ILogcatManagerService
       oneway: true
+      server_backend: java
       methods:
         - name: startThread
           transaction_code_offset: 0

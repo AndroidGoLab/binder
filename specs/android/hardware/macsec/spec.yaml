@@ -5,6 +5,7 @@ go_package: android/hardware/macsec
 interfaces:
     - name: IMacsecPskPlugin
       descriptor: android.hardware.macsec.IMacsecPskPlugin
+      server_backend: native
       methods:
         - name: addTestKey
           transaction_code_offset: 0

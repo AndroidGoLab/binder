@@ -5,6 +5,7 @@ go_package: com/android/net
 interfaces:
     - name: IProxyCallback
       descriptor: com.android.net.IProxyCallback
+      server_backend: java
       methods:
         - name: getProxyPort
           transaction_code_offset: 0
@@ -21,6 +22,7 @@ interfaces:
                 canonical: void
     - name: IProxyPortListener
       descriptor: com.android.net.IProxyPortListener
+      server_backend: java
       methods:
         - name: setProxyPort
           transaction_code_offset: 0
@@ -37,6 +39,7 @@ interfaces:
                 canonical: void
     - name: IProxyService
       descriptor: com.android.net.IProxyService
+      server_backend: java
       methods:
         - name: resolvePacFile
           transaction_code_offset: 0

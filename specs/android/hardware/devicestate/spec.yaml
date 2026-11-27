@@ -5,6 +5,7 @@ go_package: android/hardware/devicestate
 interfaces:
     - name: IDeviceStateManager
       descriptor: android.hardware.devicestate.IDeviceStateManager
+      server_backend: java
       methods:
         - name: getDeviceStateInfo
           transaction_code_offset: 0
@@ -110,6 +111,7 @@ interfaces:
             - JavaPassthrough
     - name: IDeviceStateManagerCallback
       descriptor: android.hardware.devicestate.IDeviceStateManagerCallback
+      server_backend: java
       methods:
         - name: onDeviceStateInfoChanged
           transaction_code_offset: 0

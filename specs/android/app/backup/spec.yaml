@@ -6,6 +6,7 @@ interfaces:
     - name: IBackupCallback
       descriptor: android.app.backup.IBackupCallback
       oneway: true
+      server_backend: java
       methods:
         - name: operationComplete
           transaction_code_offset: 0
@@ -21,6 +22,7 @@ interfaces:
                 canonical: void
     - name: IBackupManager
       descriptor: android.app.backup.IBackupManager
+      server_backend: java
       methods:
         - name: dataChangedForUser
           transaction_code_offset: 0
@@ -1179,6 +1181,7 @@ interfaces:
     - name: IBackupManagerMonitor
       descriptor: android.app.backup.IBackupManagerMonitor
       oneway: true
+      server_backend: java
       methods:
         - name: onEvent
           transaction_code_offset: 0
@@ -1198,6 +1201,7 @@ interfaces:
     - name: IBackupObserver
       descriptor: android.app.backup.IBackupObserver
       oneway: true
+      server_backend: java
       methods:
         - name: onUpdate
           transaction_code_offset: 0
@@ -1251,6 +1255,7 @@ interfaces:
     - name: IFullBackupRestoreObserver
       descriptor: android.app.backup.IFullBackupRestoreObserver
       oneway: true
+      server_backend: java
       methods:
         - name: onStartBackup
           transaction_code_offset: 0
@@ -1309,6 +1314,7 @@ interfaces:
     - name: IRestoreObserver
       descriptor: android.app.backup.IRestoreObserver
       oneway: true
+      server_backend: java
       methods:
         - name: restoreSetsAvailable
           transaction_code_offset: 0
@@ -1369,6 +1375,7 @@ interfaces:
                 canonical: void
     - name: IRestoreSession
       descriptor: android.app.backup.IRestoreSession
+      server_backend: java
       methods:
         - name: getAvailableRestoreSets
           transaction_code_offset: 0
@@ -1486,6 +1493,7 @@ interfaces:
     - name: ISelectBackupTransportCallback
       descriptor: android.app.backup.ISelectBackupTransportCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onSuccess
           transaction_code_offset: 0

@@ -6,6 +6,7 @@ interfaces:
     - name: AuthenticationStateListener
       descriptor: android.hardware.biometrics.AuthenticationStateListener
       oneway: true
+      server_backend: java
       methods:
         - name: onAuthenticationStarted
           transaction_code_offset: 0
@@ -86,6 +87,7 @@ interfaces:
                 canonical: void
     - name: IAuthService
       descriptor: android.hardware.biometrics.IAuthService
+      server_backend: java
       methods:
         - name: createTestSession
           transaction_code_offset: 0
@@ -464,6 +466,7 @@ interfaces:
                 canonical: CharSequence
     - name: IBiometricAuthenticator
       descriptor: android.hardware.biometrics.IBiometricAuthenticator
+      server_backend: java
       methods:
         - name: createTestSession
           transaction_code_offset: 0
@@ -710,6 +713,7 @@ interfaces:
     - name: IBiometricContextListener
       descriptor: android.hardware.biometrics.IBiometricContextListener
       oneway: true
+      server_backend: java
       methods:
         - name: onFoldChanged
           transaction_code_offset: 0
@@ -754,6 +758,7 @@ interfaces:
     - name: IBiometricEnabledOnKeyguardCallback
       descriptor: android.hardware.biometrics.IBiometricEnabledOnKeyguardCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onChanged
           transaction_code_offset: 0
@@ -775,6 +780,7 @@ interfaces:
     - name: IBiometricSensorReceiver
       descriptor: android.hardware.biometrics.IBiometricSensorReceiver
       oneway: true
+      server_backend: java
       methods:
         - name: onAuthenticationSucceeded
           transaction_code_offset: 0
@@ -858,6 +864,7 @@ interfaces:
                 canonical: void
     - name: IBiometricService
       descriptor: android.hardware.biometrics.IBiometricService
+      server_backend: java
       methods:
         - name: createTestSession
           transaction_code_offset: 0
@@ -1266,6 +1273,7 @@ interfaces:
     - name: IBiometricServiceLockoutResetCallback
       descriptor: android.hardware.biometrics.IBiometricServiceLockoutResetCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onLockoutReset
           transaction_code_offset: 0
@@ -1289,6 +1297,7 @@ interfaces:
     - name: IBiometricServiceReceiver
       descriptor: android.hardware.biometrics.IBiometricServiceReceiver
       oneway: true
+      server_backend: java
       methods:
         - name: onAuthenticationSucceeded
           transaction_code_offset: 0
@@ -1374,6 +1383,7 @@ interfaces:
     - name: IBiometricStateListener
       descriptor: android.hardware.biometrics.IBiometricStateListener
       oneway: true
+      server_backend: java
       methods:
         - name: onStateChanged
           transaction_code_offset: 0
@@ -1424,6 +1434,7 @@ interfaces:
     - name: IBiometricSysuiReceiver
       descriptor: android.hardware.biometrics.IBiometricSysuiReceiver
       oneway: true
+      server_backend: java
       methods:
         - name: onDialogDismissed
           transaction_code_offset: 0
@@ -1488,6 +1499,7 @@ interfaces:
                 canonical: void
     - name: IInvalidationCallback
       descriptor: android.hardware.biometrics.IInvalidationCallback
+      server_backend: java
       methods:
         - name: onCompleted
           transaction_code_offset: 0
@@ -1497,6 +1509,7 @@ interfaces:
                 canonical: void
     - name: ITestSession
       descriptor: android.hardware.biometrics.ITestSession
+      server_backend: java
       methods:
         - name: setTestHalEnabled
           transaction_code_offset: 0
@@ -1623,6 +1636,7 @@ interfaces:
     - name: ITestSessionCallback
       descriptor: android.hardware.biometrics.ITestSessionCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onCleanupStarted
           transaction_code_offset: 0

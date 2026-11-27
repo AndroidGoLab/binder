@@ -5,6 +5,7 @@ go_package: com/android/systemui/wallet/controller
 interfaces:
     - name: IWalletCardsUpdatedListener
       descriptor: com.android.systemui.wallet.controller.IWalletCardsUpdatedListener
+      server_backend: java
       methods:
         - name: registerNewWalletCards
           transaction_code_offset: 0
@@ -27,6 +28,7 @@ interfaces:
                 canonical: void
     - name: IWalletContextualLocationsService
       descriptor: com.android.systemui.wallet.controller.IWalletContextualLocationsService
+      server_backend: java
       methods:
         - name: addWalletCardsUpdatedListener
           transaction_code_offset: 0

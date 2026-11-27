@@ -6,6 +6,7 @@ interfaces:
     - name: IOverviewProxy
       descriptor: com.android.systemui.shared.recents.IOverviewProxy
       oneway: true
+      server_backend: java
       methods:
         - name: onActiveNavBarRegionChanges
           transaction_code_offset: 10
@@ -235,6 +236,7 @@ interfaces:
                 canonical: void
     - name: ISystemUiProxy
       descriptor: com.android.systemui.shared.recents.ISystemUiProxy
+      server_backend: java
       methods:
         - name: startScreenPinning
           transaction_code_offset: 0

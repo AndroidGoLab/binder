@@ -5,6 +5,7 @@ go_package: com/android/smspush/unitTests
 interfaces:
     - name: IDataVerify
       descriptor: com.android.smspush.unitTests.IDataVerify
+      server_backend: java
       methods:
         - name: verifyData
           transaction_code_offset: 0

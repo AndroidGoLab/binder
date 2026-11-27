@@ -5,6 +5,7 @@ go_package: com/android/internal_/app/procstats
 interfaces:
     - name: IProcessStats
       descriptor: com.android.internal.app.procstats.IProcessStats
+      server_backend: java
       methods:
         - name: getCurrentStats
           transaction_code_offset: 0

@@ -5,6 +5,7 @@ go_package: android/media/audio
 interfaces:
     - name: IHalAdapterVendorExtension
       descriptor: android.media.audio.IHalAdapterVendorExtension
+      server_backend: native
       methods:
         - name: parseVendorParameterIds
           transaction_code_offset: 0

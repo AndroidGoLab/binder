@@ -5,6 +5,7 @@ go_package: com/android/systemui/shared/system/smartspace
 interfaces:
     - name: ILauncherUnlockAnimationController
       descriptor: com.android.systemui.shared.system.smartspace.ILauncherUnlockAnimationController
+      server_backend: java
       methods:
         - name: prepareForUnlock
           transaction_code_offset: 0
@@ -106,6 +107,7 @@ interfaces:
                 canonical: void
     - name: ISysuiUnlockAnimationController
       descriptor: com.android.systemui.shared.system.smartspace.ISysuiUnlockAnimationController
+      server_backend: java
       methods:
         - name: setLauncherUnlockController
           transaction_code_offset: 0

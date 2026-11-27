@@ -6,6 +6,7 @@ interfaces:
     - name: IStrongAuthTracker
       descriptor: android.app.trust.IStrongAuthTracker
       oneway: true
+      server_backend: java
       methods:
         - name: onStrongAuthRequiredChanged
           transaction_code_offset: 0
@@ -44,6 +45,7 @@ interfaces:
     - name: ITrustListener
       descriptor: android.app.trust.ITrustListener
       oneway: true
+      server_backend: java
       methods:
         - name: onEnabledTrustAgentsChanged
           transaction_code_offset: 0
@@ -143,6 +145,7 @@ interfaces:
                 canonical: void
     - name: ITrustManager
       descriptor: android.app.trust.ITrustManager
+      server_backend: java
       methods:
         - name: reportUnlockAttempt
           transaction_code_offset: 0

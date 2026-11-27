@@ -5,6 +5,7 @@ go_package: android/app/pinner
 interfaces:
     - name: IPinnerService
       descriptor: android.app.pinner.IPinnerService
+      server_backend: java
       methods:
         - name: getPinnerStats
           transaction_code_offset: 0

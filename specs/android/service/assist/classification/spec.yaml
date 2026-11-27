@@ -5,6 +5,7 @@ go_package: android/service/assist/classification
 interfaces:
     - name: IFieldClassificationCallback
       descriptor: android.service.assist.classification.IFieldClassificationCallback
+      server_backend: java
       methods:
         - name: onCancellable
           transaction_code_offset: 0
@@ -57,6 +58,7 @@ interfaces:
     - name: IFieldClassificationService
       descriptor: android.service.assist.classification.IFieldClassificationService
       oneway: true
+      server_backend: java
       methods:
         - name: onConnected
           transaction_code_offset: 0

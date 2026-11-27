@@ -5,6 +5,7 @@ go_package: android/dvr
 interfaces:
     - name: IVirtualTouchpadService
       descriptor: android.dvr.IVirtualTouchpadService
+      server_backend: native
       methods:
         - name: attach
           transaction_code_offset: 0

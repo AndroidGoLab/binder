@@ -6,6 +6,7 @@ interfaces:
     - name: ICaptivePortal
       descriptor: android.net.ICaptivePortal
       oneway: true
+      server_backend: java
       methods:
         - name: appRequest
           transaction_code_offset: 0
@@ -34,6 +35,7 @@ interfaces:
     - name: IConnectivityDiagnosticsCallback
       descriptor: android.net.IConnectivityDiagnosticsCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onConnectivityReportAvailable
           transaction_code_offset: 0
@@ -87,6 +89,7 @@ interfaces:
                 canonical: void
     - name: IConnectivityManager
       descriptor: android.net.IConnectivityManager
+      server_backend: java
       methods:
         - name: getActiveNetwork
           transaction_code_offset: 0
@@ -1809,6 +1812,7 @@ interfaces:
                 canonical: IBinder
     - name: IEthernetManager
       descriptor: android.net.IEthernetManager
+      server_backend: java
       methods:
         - name: getAvailableInterfaces
           transaction_code_offset: 0
@@ -2028,6 +2032,7 @@ interfaces:
     - name: IEthernetServiceListener
       descriptor: android.net.IEthernetServiceListener
       oneway: true
+      server_backend: java
       methods:
         - name: onEthernetStateChanged
           transaction_code_offset: 0
@@ -2073,6 +2078,7 @@ interfaces:
                 canonical: void
     - name: IIpConnectivityMetrics
       descriptor: android.net.IIpConnectivityMetrics
+      server_backend: java
       methods:
         - name: logEvent
           transaction_code_offset: 0
@@ -2207,6 +2213,7 @@ interfaces:
                 canonical: boolean
     - name: IIpSecService
       descriptor: android.net.IIpSecService
+      server_backend: java
       methods:
         - name: allocateSecurityParameterIndex
           transaction_code_offset: 0
@@ -2567,6 +2574,7 @@ interfaces:
     - name: INetdEventCallback
       descriptor: android.net.INetdEventCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onDnsEvent
           transaction_code_offset: 0
@@ -2713,6 +2721,7 @@ interfaces:
     - name: INetworkActivityListener
       descriptor: android.net.INetworkActivityListener
       oneway: true
+      server_backend: java
       methods:
         - name: onNetworkActive
           transaction_code_offset: 0
@@ -2723,6 +2732,7 @@ interfaces:
     - name: INetworkAgent
       descriptor: android.net.INetworkAgent
       oneway: true
+      server_backend: java
       methods:
         - name: onRegistered
           transaction_code_offset: 0
@@ -2980,6 +2990,7 @@ interfaces:
     - name: INetworkAgentRegistry
       descriptor: android.net.INetworkAgentRegistry
       oneway: true
+      server_backend: java
       methods:
         - name: sendNetworkCapabilities
           transaction_code_offset: 0
@@ -3275,6 +3286,7 @@ interfaces:
     - name: INetworkInterfaceOutcomeReceiver
       descriptor: android.net.INetworkInterfaceOutcomeReceiver
       oneway: true
+      server_backend: java
       methods:
         - name: onResult
           transaction_code_offset: 0
@@ -3307,6 +3319,7 @@ interfaces:
     - name: INetworkManagementEventObserver
       descriptor: android.net.INetworkManagementEventObserver
       oneway: true
+      server_backend: java
       methods:
         - name: interfaceStatusChanged
           transaction_code_offset: 0
@@ -3507,6 +3520,7 @@ interfaces:
     - name: INetworkOfferCallback
       descriptor: android.net.INetworkOfferCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onNetworkNeeded
           transaction_code_offset: 0
@@ -3541,6 +3555,7 @@ interfaces:
     - name: INetworkPolicyListener
       descriptor: android.net.INetworkPolicyListener
       oneway: true
+      server_backend: java
       methods:
         - name: onUidRulesChanged
           transaction_code_offset: 0
@@ -3676,6 +3691,7 @@ interfaces:
                 canonical: void
     - name: INetworkPolicyManager
       descriptor: android.net.INetworkPolicyManager
+      server_backend: java
       methods:
         - name: setUidPolicy
           transaction_code_offset: 0
@@ -4111,6 +4127,7 @@ interfaces:
     - name: INetworkRecommendationProvider
       descriptor: android.net.INetworkRecommendationProvider
       oneway: true
+      server_backend: java
       methods:
         - name: requestScores
           transaction_code_offset: 0
@@ -4131,6 +4148,7 @@ interfaces:
     - name: INetworkScoreCache
       descriptor: android.net.INetworkScoreCache
       oneway: true
+      server_backend: java
       methods:
         - name: updateScores
           transaction_code_offset: 0
@@ -4159,6 +4177,7 @@ interfaces:
                 canonical: void
     - name: INetworkScoreService
       descriptor: android.net.INetworkScoreService
+      server_backend: java
       methods:
         - name: updateScores
           transaction_code_offset: 0
@@ -4300,6 +4319,7 @@ interfaces:
                     type: NetworkScorerAppData
     - name: INetworkStatsService
       descriptor: android.net.INetworkStatsService
+      server_backend: java
       methods:
         - name: openSession
           transaction_code_offset: 0
@@ -4607,6 +4627,7 @@ interfaces:
                 canonical: void
     - name: INetworkStatsSession
       descriptor: android.net.INetworkStatsSession
+      server_backend: java
       methods:
         - name: getDeviceSummaryForNetwork
           transaction_code_offset: 0
@@ -4885,6 +4906,7 @@ interfaces:
     - name: IOnCompleteListener
       descriptor: android.net.IOnCompleteListener
       oneway: true
+      server_backend: java
       methods:
         - name: onComplete
           transaction_code_offset: 0
@@ -4895,6 +4917,7 @@ interfaces:
     - name: IPacProxyInstalledListener
       descriptor: android.net.IPacProxyInstalledListener
       oneway: true
+      server_backend: java
       methods:
         - name: onPacProxyInstalled
           transaction_code_offset: 0
@@ -4921,6 +4944,7 @@ interfaces:
                 canonical: void
     - name: IPacProxyManager
       descriptor: android.net.IPacProxyManager
+      server_backend: java
       methods:
         - name: addListener
           transaction_code_offset: 0
@@ -4968,6 +4992,7 @@ interfaces:
     - name: IQosCallback
       descriptor: android.net.IQosCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onQosEpsBearerSessionAvailable
           transaction_code_offset: 0
@@ -5045,6 +5070,7 @@ interfaces:
                 canonical: void
     - name: IRoutingCoordinator
       descriptor: android.net.IRoutingCoordinator
+      server_backend: java
       methods:
         - name: addRoute
           transaction_code_offset: 0
@@ -5183,6 +5209,7 @@ interfaces:
     - name: ISocketKeepaliveCallback
       descriptor: android.net.ISocketKeepaliveCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onStarted
           transaction_code_offset: 0
@@ -5228,6 +5255,7 @@ interfaces:
                 canonical: void
     - name: ITestNetworkManager
       descriptor: android.net.ITestNetworkManager
+      server_backend: java
       methods:
         - name: createInterface
           transaction_code_offset: 0
@@ -5349,6 +5377,7 @@ interfaces:
     - name: ITetheredInterfaceCallback
       descriptor: android.net.ITetheredInterfaceCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onAvailable
           transaction_code_offset: 0
@@ -5371,6 +5400,7 @@ interfaces:
                 canonical: void
     - name: IVpnManager
       descriptor: android.net.IVpnManager
+      server_backend: java
       methods:
         - name: prepareVpn
           transaction_code_offset: 0
@@ -6778,6 +6808,7 @@ parcelables:
     - name: Uri
       annotations:
         - JavaOnlyStableParcelable
+      native_parcelable: true
     - name: VpnProfileState
       java_wire_format:
         - name: State

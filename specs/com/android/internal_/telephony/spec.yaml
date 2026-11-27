@@ -6,6 +6,7 @@ interfaces:
     - name: IBooleanConsumer
       descriptor: com.android.internal.telephony.IBooleanConsumer
       oneway: true
+      server_backend: java
       methods:
         - name: accept
           transaction_code_offset: 0
@@ -22,6 +23,7 @@ interfaces:
     - name: ICallForwardingInfoCallback
       descriptor: com.android.internal.telephony.ICallForwardingInfoCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onCallForwardingInfoAvailable
           transaction_code_offset: 0
@@ -53,6 +55,7 @@ interfaces:
     - name: ICarrierConfigChangeListener
       descriptor: com.android.internal.telephony.ICarrierConfigChangeListener
       oneway: true
+      server_backend: java
       methods:
         - name: onCarrierConfigChanged
           transaction_code_offset: 0
@@ -83,6 +86,7 @@ interfaces:
                 canonical: void
     - name: ICarrierConfigLoader
       descriptor: com.android.internal.telephony.ICarrierConfigLoader
+      server_backend: java
       methods:
         - name: getConfigForSubId
           transaction_code_offset: 0
@@ -229,6 +233,7 @@ interfaces:
     - name: ICarrierPrivilegesCallback
       descriptor: com.android.internal.telephony.ICarrierPrivilegesCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onCarrierPrivilegesChanged
           transaction_code_offset: 0
@@ -276,6 +281,7 @@ interfaces:
     - name: IDomainSelectionServiceController
       descriptor: com.android.internal.telephony.IDomainSelectionServiceController
       oneway: true
+      server_backend: java
       methods:
         - name: selectDomain
           transaction_code_offset: 0
@@ -353,6 +359,7 @@ interfaces:
     - name: IDomainSelector
       descriptor: com.android.internal.telephony.IDomainSelector
       oneway: true
+      server_backend: java
       methods:
         - name: reselectDomain
           transaction_code_offset: 0
@@ -378,6 +385,7 @@ interfaces:
     - name: IImsStateCallback
       descriptor: com.android.internal.telephony.IImsStateCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onUnavailable
           transaction_code_offset: 0
@@ -400,6 +408,7 @@ interfaces:
     - name: IIntegerConsumer
       descriptor: com.android.internal.telephony.IIntegerConsumer
       oneway: true
+      server_backend: java
       methods:
         - name: accept
           transaction_code_offset: 0
@@ -416,6 +425,7 @@ interfaces:
     - name: ILongConsumer
       descriptor: com.android.internal.telephony.ILongConsumer
       oneway: true
+      server_backend: java
       methods:
         - name: accept
           transaction_code_offset: 0
@@ -431,6 +441,7 @@ interfaces:
                 canonical: void
     - name: IMms
       descriptor: com.android.internal.telephony.IMms
+      server_backend: java
       methods:
         - name: sendMessage
           transaction_code_offset: 0
@@ -832,6 +843,7 @@ interfaces:
     - name: INumberVerificationCallback
       descriptor: com.android.internal.telephony.INumberVerificationCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onCallReceived
           transaction_code_offset: 0
@@ -860,6 +872,7 @@ interfaces:
     - name: IOnSubscriptionsChangedListener
       descriptor: com.android.internal.telephony.IOnSubscriptionsChangedListener
       oneway: true
+      server_backend: java
       methods:
         - name: onSubscriptionsChanged
           transaction_code_offset: 0
@@ -869,6 +882,7 @@ interfaces:
                 canonical: void
     - name: IOns
       descriptor: com.android.internal.telephony.IOns
+      server_backend: java
       methods:
         - name: setEnable
           transaction_code_offset: 0
@@ -979,6 +993,7 @@ interfaces:
     - name: IPhoneStateListener
       descriptor: com.android.internal.telephony.IPhoneStateListener
       oneway: true
+      server_backend: java
       methods:
         - name: onServiceStateChanged
           transaction_code_offset: 0
@@ -1621,6 +1636,7 @@ interfaces:
                 canonical: void
     - name: IPhoneSubInfo
       descriptor: com.android.internal.telephony.IPhoneSubInfo
+      server_backend: java
       methods:
         - name: getDeviceId
           transaction_code_offset: 0
@@ -2343,6 +2359,7 @@ interfaces:
     - name: ISetOpportunisticDataCallback
       descriptor: com.android.internal.telephony.ISetOpportunisticDataCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onComplete
           transaction_code_offset: 0
@@ -2359,6 +2376,7 @@ interfaces:
     - name: ISipDialogStateCallback
       descriptor: com.android.internal.telephony.ISipDialogStateCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onActiveSipDialogsChanged
           transaction_code_offset: 0
@@ -2381,6 +2399,7 @@ interfaces:
                 canonical: void
     - name: ISms
       descriptor: com.android.internal.telephony.ISms
+      server_backend: java
       methods:
         - name: getAllMessagesFromIccEfForSubscriber
           transaction_code_offset: 0
@@ -3428,6 +3447,7 @@ interfaces:
                 canonical: long
     - name: ISub
       descriptor: com.android.internal.telephony.ISub
+      server_backend: java
       methods:
         - name: getAllSubInfoList
           transaction_code_offset: 0
@@ -4460,6 +4480,7 @@ interfaces:
             - EnforcePermission
     - name: ITelephony
       descriptor: com.android.internal.telephony.ITelephony
+      server_backend: java
       methods:
         - name: dial
           transaction_code_offset: 0
@@ -11928,6 +11949,7 @@ interfaces:
                 canonical: void
     - name: ITelephonyRegistry
       descriptor: com.android.internal.telephony.ITelephonyRegistry
+      server_backend: java
       methods:
         - name: addOnSubscriptionsChangedListener
           transaction_code_offset: 0
@@ -13225,6 +13247,7 @@ interfaces:
     - name: ITransportSelectorCallback
       descriptor: com.android.internal.telephony.ITransportSelectorCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onCreated
           transaction_code_offset: 0
@@ -13283,6 +13306,7 @@ interfaces:
     - name: ITransportSelectorResultCallback
       descriptor: com.android.internal.telephony.ITransportSelectorResultCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onCompleted
           transaction_code_offset: 0
@@ -13302,6 +13326,7 @@ interfaces:
     - name: IUpdateAvailableNetworksCallback
       descriptor: com.android.internal.telephony.IUpdateAvailableNetworksCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onComplete
           transaction_code_offset: 0
@@ -13318,6 +13343,7 @@ interfaces:
     - name: IVoidConsumer
       descriptor: com.android.internal.telephony.IVoidConsumer
       oneway: true
+      server_backend: java
       methods:
         - name: accept
           transaction_code_offset: 0
@@ -13327,6 +13353,7 @@ interfaces:
                 canonical: void
     - name: IWapPushManager
       descriptor: com.android.internal.telephony.IWapPushManager
+      server_backend: java
       methods:
         - name: processMessage
           transaction_code_offset: 0
@@ -13473,6 +13500,7 @@ interfaces:
     - name: IWwanSelectorCallback
       descriptor: com.android.internal.telephony.IWwanSelectorCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onRequestEmergencyNetworkScan
           transaction_code_offset: 0
@@ -13532,6 +13560,7 @@ interfaces:
     - name: IWwanSelectorResultCallback
       descriptor: com.android.internal.telephony.IWwanSelectorResultCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onComplete
           transaction_code_offset: 0

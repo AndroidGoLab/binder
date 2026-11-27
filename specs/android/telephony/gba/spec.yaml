@@ -5,6 +5,7 @@ go_package: android/telephony/gba
 interfaces:
     - name: IGbaService
       descriptor: android.telephony.gba.IGbaService
+      server_backend: java
       methods:
         - name: authenticationRequest
           transaction_code_offset: 0

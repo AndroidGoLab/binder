@@ -5,6 +5,7 @@ go_package: com/android/systemui/notetask
 interfaces:
     - name: INoteTaskBubblesService
       descriptor: com.android.systemui.notetask.INoteTaskBubblesService
+      server_backend: java
       methods:
         - name: areBubblesAvailable
           transaction_code_offset: 0

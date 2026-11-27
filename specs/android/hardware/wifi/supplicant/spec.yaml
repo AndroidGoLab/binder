@@ -5,6 +5,7 @@ go_package: android/hardware/wifi/supplicant
 interfaces:
     - name: INonStandardCertCallback
       descriptor: android.hardware.wifi.supplicant.INonStandardCertCallback
+      server_backend: native
       methods:
         - name: getBlob
           transaction_code_offset: 0
@@ -38,6 +39,7 @@ interfaces:
         - VintfStability
     - name: ISupplicant
       descriptor: android.hardware.wifi.supplicant.ISupplicant
+      server_backend: native
       methods:
         - name: addP2pInterface
           transaction_code_offset: 0
@@ -239,6 +241,7 @@ interfaces:
     - name: ISupplicantCallback
       descriptor: android.hardware.wifi.supplicant.ISupplicantCallback
       oneway: true
+      server_backend: native
       methods:
         - name: onInterfaceCreated
           transaction_code_offset: 0
@@ -270,6 +273,7 @@ interfaces:
         - VintfStability
     - name: ISupplicantP2pIface
       descriptor: android.hardware.wifi.supplicant.ISupplicantP2pIface
+      server_backend: native
       methods:
         - name: addBonjourService
           transaction_code_offset: 0
@@ -1328,6 +1332,7 @@ interfaces:
     - name: ISupplicantP2pIfaceCallback
       descriptor: android.hardware.wifi.supplicant.ISupplicantP2pIfaceCallback
       oneway: true
+      server_backend: native
       methods:
         - name: onDeviceFound
           transaction_code_offset: 0
@@ -1993,6 +1998,7 @@ interfaces:
         - VintfStability
     - name: ISupplicantP2pNetwork
       descriptor: android.hardware.wifi.supplicant.ISupplicantP2pNetwork
+      server_backend: native
       methods:
         - name: getBssid
           transaction_code_offset: 0
@@ -2075,6 +2081,7 @@ interfaces:
         - VintfStability
     - name: ISupplicantStaIface
       descriptor: android.hardware.wifi.supplicant.ISupplicantStaIface
+      server_backend: native
       methods:
         - name: addDppPeerUri
           transaction_code_offset: 0
@@ -3002,6 +3009,7 @@ interfaces:
     - name: ISupplicantStaIfaceCallback
       descriptor: android.hardware.wifi.supplicant.ISupplicantStaIfaceCallback
       oneway: true
+      server_backend: native
       methods:
         - name: onAnqpQueryDone
           transaction_code_offset: 0
@@ -3702,6 +3710,7 @@ interfaces:
         - VintfStability
     - name: ISupplicantStaNetwork
       descriptor: android.hardware.wifi.supplicant.ISupplicantStaNetwork
+      server_backend: native
       methods:
         - name: disable
           transaction_code_offset: 0
@@ -4773,6 +4782,7 @@ interfaces:
     - name: ISupplicantStaNetworkCallback
       descriptor: android.hardware.wifi.supplicant.ISupplicantStaNetworkCallback
       oneway: true
+      server_backend: native
       methods:
         - name: onNetworkEapIdentityRequest
           transaction_code_offset: 0

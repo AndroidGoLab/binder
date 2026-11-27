@@ -5,6 +5,7 @@ go_package: android/app/wearable
 interfaces:
     - name: IWearableSensingManager
       descriptor: android.app.wearable.IWearableSensingManager
+      server_backend: java
       methods:
         - name: provideConnection
           transaction_code_offset: 0

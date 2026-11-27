@@ -5,6 +5,7 @@ go_package: android/hardware/oemlock
 interfaces:
     - name: IOemLock
       descriptor: android.hardware.oemlock.IOemLock
+      server_backend: native
       methods:
         - name: getName
           transaction_code_offset: 0

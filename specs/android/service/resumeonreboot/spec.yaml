@@ -5,6 +5,7 @@ go_package: android/service/resumeonreboot
 interfaces:
     - name: IResumeOnRebootService
       descriptor: android.service.resumeonreboot.IResumeOnRebootService
+      server_backend: java
       methods:
         - name: wrapSecret
           transaction_code_offset: 0

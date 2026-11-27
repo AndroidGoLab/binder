@@ -6,6 +6,7 @@ interfaces:
     - name: IBackupTransport
       descriptor: com.android.internal.backup.IBackupTransport
       oneway: true
+      server_backend: java
       methods:
         - name: name
           transaction_code_offset: 0
@@ -609,6 +610,7 @@ interfaces:
     - name: IObbBackupService
       descriptor: com.android.internal.backup.IObbBackupService
       oneway: true
+      server_backend: java
       methods:
         - name: backupObbs
           transaction_code_offset: 0
@@ -703,6 +705,7 @@ interfaces:
     - name: ITransportStatusCallback
       descriptor: com.android.internal.backup.ITransportStatusCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onOperationCompleteWithStatus
           transaction_code_offset: 0

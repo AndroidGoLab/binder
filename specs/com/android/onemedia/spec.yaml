@@ -5,6 +5,7 @@ go_package: com/android/onemedia
 interfaces:
     - name: IPlayerCallback
       descriptor: com.android.onemedia.IPlayerCallback
+      server_backend: java
       methods:
         - name: onSessionChanged
           transaction_code_offset: 0
@@ -23,6 +24,7 @@ interfaces:
                 canonical: void
     - name: IPlayerService
       descriptor: com.android.onemedia.IPlayerService
+      server_backend: java
       methods:
         - name: getSessionToken
           transaction_code_offset: 0

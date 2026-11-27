@@ -6,6 +6,7 @@ interfaces:
     - name: IGeocodeCallback
       descriptor: android.location.provider.IGeocodeCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onError
           transaction_code_offset: 0
@@ -41,6 +42,7 @@ interfaces:
     - name: IGeocodeProvider
       descriptor: android.location.provider.IGeocodeProvider
       oneway: true
+      server_backend: java
       methods:
         - name: forwardGeocode
           transaction_code_offset: 0
@@ -90,6 +92,7 @@ interfaces:
                 canonical: void
     - name: ILocationProvider
       descriptor: android.location.provider.ILocationProvider
+      server_backend: java
       methods:
         - name: setLocationProviderManager
           transaction_code_offset: 0
@@ -153,6 +156,7 @@ interfaces:
                 canonical: void
     - name: ILocationProviderManager
       descriptor: android.location.provider.ILocationProviderManager
+      server_backend: java
       methods:
         - name: onInitialize
           transaction_code_offset: 0
@@ -251,6 +255,7 @@ interfaces:
     - name: IProviderRequestListener
       descriptor: android.location.provider.IProviderRequestListener
       oneway: true
+      server_backend: java
       methods:
         - name: onProviderRequestChanged
           transaction_code_offset: 0

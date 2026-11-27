@@ -5,6 +5,7 @@ go_package: android/hardware/camera2/extension
 interfaces:
     - name: IAdvancedExtenderImpl
       descriptor: android.hardware.camera2.extension.IAdvancedExtenderImpl
+      server_backend: java
       methods:
         - name: isExtensionAvailable
           transaction_code_offset: 0
@@ -222,6 +223,7 @@ interfaces:
                 type: CameraMetadataNative
     - name: ICameraExtensionsProxyService
       descriptor: android.hardware.camera2.extension.ICameraExtensionsProxyService
+      server_backend: java
       methods:
         - name: registerClient
           transaction_code_offset: 0
@@ -326,6 +328,7 @@ interfaces:
             - nullable
     - name: ICaptureCallback
       descriptor: android.hardware.camera2.extension.ICaptureCallback
+      server_backend: java
       methods:
         - name: onCaptureStarted
           transaction_code_offset: 0
@@ -448,6 +451,7 @@ interfaces:
                 canonical: void
     - name: ICaptureProcessorImpl
       descriptor: android.hardware.camera2.extension.ICaptureProcessorImpl
+      server_backend: java
       methods:
         - name: onOutputSurface
           transaction_code_offset: 0
@@ -553,6 +557,7 @@ interfaces:
                 canonical: void
     - name: IImageCaptureExtenderImpl
       descriptor: android.hardware.camera2.extension.IImageCaptureExtenderImpl
+      server_backend: java
       methods:
         - name: onInit
           transaction_code_offset: 0
@@ -796,6 +801,7 @@ interfaces:
                 canonical: boolean
     - name: IImageProcessorImpl
       descriptor: android.hardware.camera2.extension.IImageProcessorImpl
+      server_backend: java
       methods:
         - name: onNextImageAvailable
           transaction_code_offset: 0
@@ -828,6 +834,7 @@ interfaces:
                 canonical: void
     - name: IInitializeSessionCallback
       descriptor: android.hardware.camera2.extension.IInitializeSessionCallback
+      server_backend: java
       methods:
         - name: onSuccess
           transaction_code_offset: 0
@@ -843,6 +850,7 @@ interfaces:
                 canonical: void
     - name: IOutputSurfaceConfiguration
       descriptor: android.hardware.camera2.extension.IOutputSurfaceConfiguration
+      server_backend: java
       methods:
         - name: getPreviewOutputSurface
           transaction_code_offset: 0
@@ -878,6 +886,7 @@ interfaces:
                 type: OutputSurface
     - name: IPreviewExtenderImpl
       descriptor: android.hardware.camera2.extension.IPreviewExtenderImpl
+      server_backend: java
       methods:
         - name: onInit
           transaction_code_offset: 0
@@ -1059,6 +1068,7 @@ interfaces:
           value: "2"
     - name: IPreviewImageProcessorImpl
       descriptor: android.hardware.camera2.extension.IPreviewImageProcessorImpl
+      server_backend: java
       methods:
         - name: onOutputSurface
           transaction_code_offset: 0
@@ -1145,6 +1155,7 @@ interfaces:
                 canonical: void
     - name: IProcessResultImpl
       descriptor: android.hardware.camera2.extension.IProcessResultImpl
+      server_backend: java
       methods:
         - name: onCaptureCompleted
           transaction_code_offset: 0
@@ -1180,6 +1191,7 @@ interfaces:
                 canonical: void
     - name: IRequestCallback
       descriptor: android.hardware.camera2.extension.IRequestCallback
+      server_backend: java
       methods:
         - name: onCaptureStarted
           transaction_code_offset: 0
@@ -1316,6 +1328,7 @@ interfaces:
                 canonical: void
     - name: IRequestProcessorImpl
       descriptor: android.hardware.camera2.extension.IRequestProcessorImpl
+      server_backend: java
       methods:
         - name: setImageProcessor
           transaction_code_offset: 0
@@ -1427,6 +1440,7 @@ interfaces:
                 canonical: void
     - name: IRequestUpdateProcessorImpl
       descriptor: android.hardware.camera2.extension.IRequestUpdateProcessorImpl
+      server_backend: java
       methods:
         - name: onOutputSurface
           transaction_code_offset: 0
@@ -1501,6 +1515,7 @@ interfaces:
             - nullable
     - name: ISessionProcessorImpl
       descriptor: android.hardware.camera2.extension.ISessionProcessorImpl
+      server_backend: java
       methods:
         - name: initSession
           transaction_code_offset: 0

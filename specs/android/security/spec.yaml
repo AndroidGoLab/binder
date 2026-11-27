@@ -5,6 +5,7 @@ go_package: android/security
 interfaces:
     - name: IFileIntegrityService
       descriptor: android.security.IFileIntegrityService
+      server_backend: java
       methods:
         - name: isApkVeritySupported
           transaction_code_offset: 0
@@ -76,6 +77,7 @@ interfaces:
     - name: IKeyChainAliasCallback
       descriptor: android.security.IKeyChainAliasCallback
       oneway: true
+      server_backend: java
       methods:
         - name: alias
           transaction_code_offset: 0
@@ -91,6 +93,7 @@ interfaces:
                 canonical: void
     - name: IKeyChainService
       descriptor: android.security.IKeyChainService
+      server_backend: java
       methods:
         - name: requestPrivateKey
           transaction_code_offset: 0

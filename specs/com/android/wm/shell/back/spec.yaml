@@ -5,6 +5,7 @@ go_package: com/android/wm/shell/back
 interfaces:
     - name: IBackAnimation
       descriptor: com.android.wm.shell.back.IBackAnimation
+      server_backend: java
       methods:
         - name: setBackToLauncherCallback
           transaction_code_offset: 0

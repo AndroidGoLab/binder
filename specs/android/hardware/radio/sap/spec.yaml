@@ -6,6 +6,7 @@ interfaces:
     - name: ISap
       descriptor: android.hardware.radio.sap.ISap
       oneway: true
+      server_backend: native
       methods:
         - name: apduReq
           transaction_code_offset: 0
@@ -166,6 +167,7 @@ interfaces:
     - name: ISapCallback
       descriptor: android.hardware.radio.sap.ISapCallback
       oneway: true
+      server_backend: java
       methods:
         - name: apduResponse
           transaction_code_offset: 0

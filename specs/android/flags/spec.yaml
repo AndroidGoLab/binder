@@ -5,6 +5,7 @@ go_package: android/flags
 interfaces:
     - name: IFeatureFlags
       descriptor: android.flags.IFeatureFlags
+      server_backend: java
       methods:
         - name: syncFlags
           transaction_code_offset: 0
@@ -117,6 +118,7 @@ interfaces:
     - name: IFeatureFlagsCallback
       descriptor: android.flags.IFeatureFlagsCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onFlagChange
           transaction_code_offset: 0

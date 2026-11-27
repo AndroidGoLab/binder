@@ -165,7 +165,7 @@ func diffBaselineParams(
 	}
 
 	allDefs := r.Registry.All()
-	baselineSpecs := convertToSpecs(allDefs, r.DefinitionDocuments)
+	baselineSpecs := convertToSpecs(allDefs, r.DefinitionDocuments, nil)
 	fmt.Fprintf(os.Stderr, "Baseline: %d packages (%d parse failures)\n", len(baselineSpecs), parseFailCount)
 
 	// Build an index of baseline interface methods by descriptor+method name.

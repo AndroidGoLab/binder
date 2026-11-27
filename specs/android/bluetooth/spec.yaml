@@ -6,6 +6,7 @@ interfaces:
     - name: IAdapter
       descriptor: android.bluetooth.IAdapter
       oneway: true
+      server_backend: java
       methods:
         - name: offToBleOn
           transaction_code_offset: 0
@@ -104,6 +105,7 @@ interfaces:
     - name: IAudioInputCallback
       descriptor: android.bluetooth.IAudioInputCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onDescriptionChanged
           transaction_code_offset: 0
@@ -172,6 +174,7 @@ interfaces:
                 canonical: void
     - name: IBluetooth
       descriptor: android.bluetooth.IBluetooth
+      server_backend: java
       methods:
         - name: getUuids
           transaction_code_offset: 0
@@ -2908,6 +2911,7 @@ interfaces:
             - JavaPassthrough
     - name: IBluetoothA2dp
       descriptor: android.bluetooth.IBluetoothA2dp
+      server_backend: java
       methods:
         - name: connect
           transaction_code_offset: 0
@@ -3465,6 +3469,7 @@ interfaces:
             - JavaPassthrough
     - name: IBluetoothA2dpSink
       descriptor: android.bluetooth.IBluetoothA2dpSink
+      server_backend: java
       methods:
         - name: connect
           transaction_code_offset: 0
@@ -3704,6 +3709,7 @@ interfaces:
     - name: IBluetoothActivityEnergyInfoListener
       descriptor: android.bluetooth.IBluetoothActivityEnergyInfoListener
       oneway: true
+      server_backend: java
       methods:
         - name: onBluetoothActivityEnergyInfoAvailable
           transaction_code_offset: 0
@@ -3722,6 +3728,7 @@ interfaces:
                 canonical: void
     - name: IBluetoothAdvertise
       descriptor: android.bluetooth.IBluetoothAdvertise
+      server_backend: native
       methods:
         - name: startAdvertisingSet
           transaction_code_offset: 0
@@ -4082,6 +4089,7 @@ interfaces:
             - JavaPassthrough
     - name: IBluetoothAvrcpController
       descriptor: android.bluetooth.IBluetoothAvrcpController
+      server_backend: java
       methods:
         - name: getConnectedDevices
           transaction_code_offset: 0
@@ -4164,6 +4172,7 @@ interfaces:
     - name: IBluetoothCallback
       descriptor: android.bluetooth.IBluetoothCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onBluetoothStateChange
           transaction_code_offset: 0
@@ -4246,6 +4255,7 @@ interfaces:
     - name: IBluetoothConnectionCallback
       descriptor: android.bluetooth.IBluetoothConnectionCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onDeviceConnected
           transaction_code_offset: 0
@@ -4285,6 +4295,7 @@ interfaces:
                 canonical: void
     - name: IBluetoothCsipSetCoordinator
       descriptor: android.bluetooth.IBluetoothCsipSetCoordinator
+      server_backend: java
       methods:
         - name: getConnectedDevices
           transaction_code_offset: 0
@@ -4580,6 +4591,7 @@ interfaces:
     - name: IBluetoothCsipSetCoordinatorCallback
       descriptor: android.bluetooth.IBluetoothCsipSetCoordinatorCallback
       oneway: true
+      server_backend: native
       methods:
         - name: onCsisSetMemberAvailable
           transaction_code_offset: 0
@@ -4605,6 +4617,7 @@ interfaces:
     - name: IBluetoothCsipSetCoordinatorLockCallback
       descriptor: android.bluetooth.IBluetoothCsipSetCoordinatorLockCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onGroupLockSet
           transaction_code_offset: 0
@@ -4633,6 +4646,7 @@ interfaces:
                 canonical: void
     - name: IBluetoothGatt
       descriptor: android.bluetooth.IBluetoothGatt
+      server_backend: java
       methods:
         - name: getDevicesMatchingConnectionStates
           transaction_code_offset: 0
@@ -6536,6 +6550,7 @@ interfaces:
     - name: IBluetoothGattCallback
       descriptor: android.bluetooth.IBluetoothGattCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onClientRegistered
           transaction_code_offset: 0
@@ -7162,6 +7177,7 @@ interfaces:
     - name: IBluetoothGattServerCallback
       descriptor: android.bluetooth.IBluetoothGattServerCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onServerRegistered
           transaction_code_offset: 0
@@ -7760,6 +7776,7 @@ interfaces:
                 canonical: void
     - name: IBluetoothHapClient
       descriptor: android.bluetooth.IBluetoothHapClient
+      server_backend: java
       methods:
         - name: getConnectedDevices
           transaction_code_offset: 0
@@ -8365,6 +8382,7 @@ interfaces:
     - name: IBluetoothHapClientCallback
       descriptor: android.bluetooth.IBluetoothHapClientCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onPresetSelected
           transaction_code_offset: 0
@@ -8509,6 +8527,7 @@ interfaces:
     - name: IBluetoothHciVendorSpecificCallback
       descriptor: android.bluetooth.IBluetoothHciVendorSpecificCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onCommandStatus
           transaction_code_offset: 0
@@ -8568,6 +8587,7 @@ interfaces:
                 canonical: void
     - name: IBluetoothHeadset
       descriptor: android.bluetooth.IBluetoothHeadset
+      server_backend: java
       methods:
         - name: getConnectedDevices
           transaction_code_offset: 0
@@ -9131,6 +9151,7 @@ interfaces:
             - JavaPassthrough
     - name: IBluetoothHeadsetClient
       descriptor: android.bluetooth.IBluetoothHeadsetClient
+      server_backend: java
       methods:
         - name: connect
           transaction_code_offset: 0
@@ -9872,6 +9893,7 @@ interfaces:
             - JavaPassthrough
     - name: IBluetoothHearingAid
       descriptor: android.bluetooth.IBluetoothHearingAid
+      server_backend: java
       methods:
         - name: connect
           transaction_code_offset: 0
@@ -10243,6 +10265,7 @@ interfaces:
           value: "1"
     - name: IBluetoothHidDevice
       descriptor: android.bluetooth.IBluetoothHidDevice
+      server_backend: java
       methods:
         - name: registerApp
           transaction_code_offset: 0
@@ -10624,6 +10647,7 @@ interfaces:
             - JavaPassthrough
     - name: IBluetoothHidDeviceCallback
       descriptor: android.bluetooth.IBluetoothHidDeviceCallback
+      server_backend: java
       methods:
         - name: onAppStatusChanged
           transaction_code_offset: 0
@@ -10799,6 +10823,7 @@ interfaces:
                 canonical: void
     - name: IBluetoothHidHost
       descriptor: android.bluetooth.IBluetoothHidHost
+      server_backend: java
       methods:
         - name: connect
           transaction_code_offset: 0
@@ -11280,6 +11305,7 @@ interfaces:
             - JavaPassthrough
     - name: IBluetoothLeAudio
       descriptor: android.bluetooth.IBluetoothLeAudio
+      server_backend: java
       methods:
         - name: connect
           transaction_code_offset: 0
@@ -12200,6 +12226,7 @@ interfaces:
     - name: IBluetoothLeAudioCallback
       descriptor: android.bluetooth.IBluetoothLeAudioCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onCodecConfigChanged
           transaction_code_offset: 0
@@ -12311,6 +12338,7 @@ interfaces:
                 canonical: void
     - name: IBluetoothLeBroadcastAssistant
       descriptor: android.bluetooth.IBluetoothLeBroadcastAssistant
+      server_backend: java
       methods:
         - name: getConnectionState
           transaction_code_offset: 0
@@ -12773,6 +12801,7 @@ interfaces:
             - JavaPassthrough
     - name: IBluetoothLeBroadcastAssistantCallback
       descriptor: android.bluetooth.IBluetoothLeBroadcastAssistantCallback
+      server_backend: java
       methods:
         - name: onSearchStarted
           transaction_code_offset: 0
@@ -13050,6 +13079,7 @@ interfaces:
     - name: IBluetoothLeBroadcastCallback
       descriptor: android.bluetooth.IBluetoothLeBroadcastCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onBroadcastStarted
           transaction_code_offset: 0
@@ -13214,6 +13244,7 @@ interfaces:
                 canonical: void
     - name: IBluetoothManager
       descriptor: android.bluetooth.IBluetoothManager
+      server_backend: java
       methods:
         - name: registerAdapter
           transaction_code_offset: 0
@@ -13538,6 +13569,7 @@ interfaces:
     - name: IBluetoothManagerCallback
       descriptor: android.bluetooth.IBluetoothManagerCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onBluetoothServiceUp
           transaction_code_offset: 0
@@ -13572,6 +13604,7 @@ interfaces:
                 canonical: void
     - name: IBluetoothMap
       descriptor: android.bluetooth.IBluetoothMap
+      server_backend: java
       methods:
         - name: getState
           transaction_code_offset: 0
@@ -13794,6 +13827,7 @@ interfaces:
             - JavaPassthrough
     - name: IBluetoothMapClient
       descriptor: android.bluetooth.IBluetoothMapClient
+      server_backend: java
       methods:
         - name: connect
           transaction_code_offset: 0
@@ -14038,6 +14072,7 @@ interfaces:
     - name: IBluetoothMetadataListener
       descriptor: android.bluetooth.IBluetoothMetadataListener
       oneway: true
+      server_backend: java
       methods:
         - name: onMetadataChanged
           transaction_code_offset: 0
@@ -14072,6 +14107,7 @@ interfaces:
     - name: IBluetoothOobDataCallback
       descriptor: android.bluetooth.IBluetoothOobDataCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onOobData
           transaction_code_offset: 0
@@ -14107,6 +14143,7 @@ interfaces:
                 canonical: void
     - name: IBluetoothPan
       descriptor: android.bluetooth.IBluetoothPan
+      server_backend: java
       methods:
         - name: isTetheringOn
           transaction_code_offset: 0
@@ -14320,6 +14357,7 @@ interfaces:
     - name: IBluetoothPanCallback
       descriptor: android.bluetooth.IBluetoothPanCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onAvailable
           transaction_code_offset: 0
@@ -14342,6 +14380,7 @@ interfaces:
                 canonical: void
     - name: IBluetoothPbap
       descriptor: android.bluetooth.IBluetoothPbap
+      server_backend: java
       methods:
         - name: getConnectedDevices
           transaction_code_offset: 0
@@ -14478,6 +14517,7 @@ interfaces:
             - JavaPassthrough
     - name: IBluetoothPbapClient
       descriptor: android.bluetooth.IBluetoothPbapClient
+      server_backend: java
       methods:
         - name: connect
           transaction_code_offset: 0
@@ -14665,6 +14705,7 @@ interfaces:
     - name: IBluetoothPreferredAudioProfilesCallback
       descriptor: android.bluetooth.IBluetoothPreferredAudioProfilesCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onPreferredAudioProfilesChanged
           transaction_code_offset: 0
@@ -14698,6 +14739,7 @@ interfaces:
     - name: IBluetoothProfileCallback
       descriptor: android.bluetooth.IBluetoothProfileCallback
       oneway: true
+      server_backend: java
       methods:
         - name: getProfileReply
           transaction_code_offset: 0
@@ -14715,6 +14757,7 @@ interfaces:
     - name: IBluetoothProfileServiceConnection
       descriptor: android.bluetooth.IBluetoothProfileServiceConnection
       oneway: true
+      server_backend: native
       methods:
         - name: onServiceConnected
           transaction_code_offset: 0
@@ -14759,6 +14802,7 @@ interfaces:
     - name: IBluetoothQualityReportReadyCallback
       descriptor: android.bluetooth.IBluetoothQualityReportReadyCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onBluetoothQualityReportReady
           transaction_code_offset: 0
@@ -14791,6 +14835,7 @@ interfaces:
                 canonical: void
     - name: IBluetoothSap
       descriptor: android.bluetooth.IBluetoothSap
+      server_backend: java
       methods:
         - name: getState
           transaction_code_offset: 0
@@ -15013,6 +15058,7 @@ interfaces:
             - JavaPassthrough
     - name: IBluetoothScan
       descriptor: android.bluetooth.IBluetoothScan
+      server_backend: native
       methods:
         - name: registerScanner
           transaction_code_offset: 0
@@ -15400,6 +15446,7 @@ interfaces:
             - JavaPassthrough
     - name: IBluetoothSocketManager
       descriptor: android.bluetooth.IBluetoothSocketManager
+      server_backend: java
       methods:
         - name: connectSocket
           transaction_code_offset: 0
@@ -15731,6 +15778,7 @@ interfaces:
             - JavaPassthrough
     - name: IBluetoothVolumeControl
       descriptor: android.bluetooth.IBluetoothVolumeControl
+      server_backend: java
       methods:
         - name: getConnectedDevices
           transaction_code_offset: 0
@@ -16616,6 +16664,7 @@ interfaces:
     - name: IBluetoothVolumeControlCallback
       descriptor: android.bluetooth.IBluetoothVolumeControlCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onVolumeOffsetChanged
           transaction_code_offset: 0
@@ -16721,6 +16770,7 @@ interfaces:
                 canonical: void
     - name: IDistanceMeasurement
       descriptor: android.bluetooth.IDistanceMeasurement
+      server_backend: native
       methods:
         - name: getSupportedDistanceMeasurementMethods
           transaction_code_offset: 0

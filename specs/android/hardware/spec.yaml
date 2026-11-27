@@ -5,6 +5,7 @@ go_package: android/hardware
 interfaces:
     - name: ICamera
       descriptor: android.hardware.ICamera
+      server_backend: native
       methods:
         - name: disconnect
           transaction_code_offset: 0
@@ -14,8 +15,10 @@ interfaces:
                 canonical: void
     - name: ICameraClient
       descriptor: android.hardware.ICameraClient
+      server_backend: native
     - name: ICameraService
       descriptor: android.hardware.ICameraService
+      server_backend: native
       methods:
         - name: getNumberOfCameras
           transaction_code_offset: 0
@@ -658,6 +661,7 @@ interfaces:
           value: "0x80000000"
     - name: ICameraServiceListener
       descriptor: android.hardware.ICameraServiceListener
+      server_backend: java
       methods:
         - name: onStatusChanged
           transaction_code_offset: 0
@@ -820,6 +824,7 @@ interfaces:
           value: "-1"
     - name: ICameraServiceProxy
       descriptor: android.hardware.ICameraServiceProxy
+      server_backend: java
       methods:
         - name: pingForUserUpdate
           transaction_code_offset: 0
@@ -896,6 +901,7 @@ interfaces:
                 canonical: boolean
     - name: IConsumerIrService
       descriptor: android.hardware.IConsumerIrService
+      server_backend: java
       methods:
         - name: hasIrEmitter
           transaction_code_offset: 0
@@ -943,6 +949,7 @@ interfaces:
     - name: ISensorPrivacyListener
       descriptor: android.hardware.ISensorPrivacyListener
       oneway: true
+      server_backend: java
       methods:
         - name: onSensorPrivacyChanged
           transaction_code_offset: 0
@@ -990,6 +997,7 @@ interfaces:
                 canonical: void
     - name: ISensorPrivacyManager
       descriptor: android.hardware.ISensorPrivacyManager
+      server_backend: java
       methods:
         - name: supportsSensorToggle
           transaction_code_offset: 0
@@ -1266,6 +1274,7 @@ interfaces:
                 canonical: boolean
     - name: ISerialManager
       descriptor: android.hardware.ISerialManager
+      server_backend: java
       methods:
         - name: getSerialPorts
           transaction_code_offset: 0

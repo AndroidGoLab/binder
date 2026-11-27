@@ -5,6 +5,7 @@ go_package: android/system/suspend
 interfaces:
     - name: ISuspendCallback
       descriptor: android.system.suspend.ISuspendCallback
+      server_backend: native
       methods:
         - name: notifyWakeup
           transaction_code_offset: 0
@@ -29,6 +30,7 @@ interfaces:
                 canonical: void
     - name: ISuspendControlService
       descriptor: android.system.suspend.ISuspendControlService
+      server_backend: native
       methods:
         - name: registerCallback
           transaction_code_offset: 0
@@ -67,6 +69,7 @@ interfaces:
                 canonical: boolean
     - name: ISystemSuspend
       descriptor: android.system.suspend.ISystemSuspend
+      server_backend: native
       methods:
         - name: acquireWakeLock
           transaction_code_offset: 0
@@ -95,6 +98,7 @@ interfaces:
         - VintfStability
     - name: IWakeLock
       descriptor: android.system.suspend.IWakeLock
+      server_backend: native
       methods:
         - name: release
           transaction_code_offset: 0
@@ -108,6 +112,7 @@ interfaces:
     - name: IWakelockCallback
       descriptor: android.system.suspend.IWakelockCallback
       oneway: true
+      server_backend: native
       methods:
         - name: notifyAcquired
           transaction_code_offset: 0

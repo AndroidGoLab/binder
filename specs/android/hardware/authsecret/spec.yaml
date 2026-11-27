@@ -5,6 +5,7 @@ go_package: android/hardware/authsecret
 interfaces:
     - name: IAuthSecret
       descriptor: android.hardware.authsecret.IAuthSecret
+      server_backend: native
       methods:
         - name: setPrimaryUserCredential
           transaction_code_offset: 0

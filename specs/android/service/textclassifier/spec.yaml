@@ -6,6 +6,7 @@ interfaces:
     - name: ITextClassifierCallback
       descriptor: android.service.textclassifier.ITextClassifierCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onSuccess
           transaction_code_offset: 0
@@ -31,6 +32,7 @@ interfaces:
     - name: ITextClassifierService
       descriptor: android.service.textclassifier.ITextClassifierService
       oneway: true
+      server_backend: java
       methods:
         - name: onSuggestSelection
           transaction_code_offset: 0

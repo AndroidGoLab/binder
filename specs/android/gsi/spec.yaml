@@ -5,6 +5,7 @@ go_package: android/gsi
 interfaces:
     - name: IGsiService
       descriptor: android.gsi.IGsiService
+      server_backend: native
       methods:
         - name: commitGsiChunkFromStream
           transaction_code_offset: 0
@@ -334,6 +335,7 @@ interfaces:
     - name: IGsiServiceCallback
       descriptor: android.gsi.IGsiServiceCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onResult
           transaction_code_offset: 0
@@ -349,6 +351,7 @@ interfaces:
                 canonical: void
     - name: IImageService
       descriptor: android.gsi.IImageService
+      server_backend: native
       methods:
         - name: createBackingImage
           transaction_code_offset: 0
@@ -593,6 +596,7 @@ interfaces:
           value: "1"
     - name: IProgressCallback
       descriptor: android.gsi.IProgressCallback
+      server_backend: native
       methods:
         - name: onProgress
           transaction_code_offset: 0

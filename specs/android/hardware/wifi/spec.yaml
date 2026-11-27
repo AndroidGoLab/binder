@@ -5,6 +5,7 @@ go_package: android/hardware/wifi
 interfaces:
     - name: IWifi
       descriptor: android.hardware.wifi.IWifi
+      server_backend: native
       methods:
         - name: getChip
           transaction_code_offset: 0
@@ -66,6 +67,7 @@ interfaces:
         - VintfStability
     - name: IWifiApIface
       descriptor: android.hardware.wifi.IWifiApIface
+      server_backend: native
       methods:
         - name: getName
           transaction_code_offset: 0
@@ -128,6 +130,7 @@ interfaces:
         - VintfStability
     - name: IWifiChip
       descriptor: android.hardware.wifi.IWifiChip
+      server_backend: native
       methods:
         - name: configureChip
           transaction_code_offset: 0
@@ -796,6 +799,7 @@ interfaces:
     - name: IWifiChipEventCallback
       descriptor: android.hardware.wifi.IWifiChipEventCallback
       oneway: true
+      server_backend: native
       methods:
         - name: onChipReconfigureFailure
           transaction_code_offset: 0
@@ -933,6 +937,7 @@ interfaces:
     - name: IWifiEventCallback
       descriptor: android.hardware.wifi.IWifiEventCallback
       oneway: true
+      server_backend: native
       methods:
         - name: onFailure
           transaction_code_offset: 0
@@ -980,6 +985,7 @@ interfaces:
         - VintfStability
     - name: IWifiNanIface
       descriptor: android.hardware.wifi.IWifiNanIface
+      server_backend: native
       methods:
         - name: getName
           transaction_code_offset: 0
@@ -1439,6 +1445,7 @@ interfaces:
     - name: IWifiNanIfaceEventCallback
       descriptor: android.hardware.wifi.IWifiNanIfaceEventCallback
       oneway: true
+      server_backend: native
       methods:
         - name: eventClusterEvent
           transaction_code_offset: 0
@@ -2198,6 +2205,7 @@ interfaces:
         - VintfStability
     - name: IWifiP2pIface
       descriptor: android.hardware.wifi.IWifiP2pIface
+      server_backend: native
       methods:
         - name: getName
           transaction_code_offset: 0
@@ -2209,6 +2217,7 @@ interfaces:
         - VintfStability
     - name: IWifiRttController
       descriptor: android.hardware.wifi.IWifiRttController
+      server_backend: native
       methods:
         - name: disableResponder
           transaction_code_offset: 0
@@ -2388,6 +2397,7 @@ interfaces:
     - name: IWifiRttControllerEventCallback
       descriptor: android.hardware.wifi.IWifiRttControllerEventCallback
       oneway: true
+      server_backend: native
       methods:
         - name: onResults
           transaction_code_offset: 0
@@ -2415,6 +2425,7 @@ interfaces:
         - VintfStability
     - name: IWifiStaIface
       descriptor: android.hardware.wifi.IWifiStaIface
+      server_backend: native
       methods:
         - name: getName
           transaction_code_offset: 0
@@ -2911,6 +2922,7 @@ interfaces:
     - name: IWifiStaIfaceEventCallback
       descriptor: android.hardware.wifi.IWifiStaIfaceEventCallback
       oneway: true
+      server_backend: native
       methods:
         - name: onBackgroundFullScanResult
           transaction_code_offset: 0

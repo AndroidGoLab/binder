@@ -6,6 +6,7 @@ interfaces:
     - name: ICallControl
       descriptor: com.android.internal.telecom.ICallControl
       oneway: true
+      server_backend: java
       methods:
         - name: setActive
           transaction_code_offset: 0
@@ -216,6 +217,7 @@ interfaces:
     - name: ICallDiagnosticService
       descriptor: com.android.internal.telecom.ICallDiagnosticService
       oneway: true
+      server_backend: java
       methods:
         - name: setAdapter
           transaction_code_offset: 0
@@ -373,6 +375,7 @@ interfaces:
     - name: ICallDiagnosticServiceAdapter
       descriptor: com.android.internal.telecom.ICallDiagnosticServiceAdapter
       oneway: true
+      server_backend: java
       methods:
         - name: displayDiagnosticMessage
           transaction_code_offset: 0
@@ -461,6 +464,7 @@ interfaces:
     - name: ICallEventCallback
       descriptor: com.android.internal.telecom.ICallEventCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onAddCallControl
           transaction_code_offset: 0
@@ -743,6 +747,7 @@ interfaces:
     - name: ICallRedirectionAdapter
       descriptor: com.android.internal.telecom.ICallRedirectionAdapter
       oneway: true
+      server_backend: java
       methods:
         - name: cancelCall
           transaction_code_offset: 0
@@ -787,6 +792,7 @@ interfaces:
     - name: ICallRedirectionService
       descriptor: com.android.internal.telecom.ICallRedirectionService
       oneway: true
+      server_backend: java
       methods:
         - name: placeCall
           transaction_code_offset: 0
@@ -833,6 +839,7 @@ interfaces:
     - name: ICallScreeningAdapter
       descriptor: com.android.internal.telecom.ICallScreeningAdapter
       oneway: true
+      server_backend: java
       methods:
         - name: onScreeningResponse
           transaction_code_offset: 0
@@ -865,6 +872,7 @@ interfaces:
     - name: ICallScreeningService
       descriptor: com.android.internal.telecom.ICallScreeningService
       oneway: true
+      server_backend: java
       methods:
         - name: screenCall
           transaction_code_offset: 0
@@ -892,6 +900,7 @@ interfaces:
     - name: ICallStreamingService
       descriptor: com.android.internal.telecom.ICallStreamingService
       oneway: true
+      server_backend: java
       methods:
         - name: setStreamingCallAdapter
           transaction_code_offset: 0
@@ -944,6 +953,7 @@ interfaces:
     - name: IConnectionService
       descriptor: com.android.internal.telecom.IConnectionService
       oneway: true
+      server_backend: java
       methods:
         - name: addConnectionServiceAdapter
           transaction_code_offset: 0
@@ -2135,6 +2145,7 @@ interfaces:
     - name: IConnectionServiceAdapter
       descriptor: com.android.internal.telecom.IConnectionServiceAdapter
       oneway: true
+      server_backend: java
       methods:
         - name: handleCreateConnectionComplete
           transaction_code_offset: 0
@@ -3202,6 +3213,7 @@ interfaces:
                 canonical: void
     - name: IDeviceIdleControllerAdapter
       descriptor: com.android.internal.telecom.IDeviceIdleControllerAdapter
+      server_backend: java
       methods:
         - name: exemptAppTemporarilyForEvent
           transaction_code_offset: 0
@@ -3233,6 +3245,7 @@ interfaces:
     - name: IInCallAdapter
       descriptor: com.android.internal.telecom.IInCallAdapter
       oneway: true
+      server_backend: java
       methods:
         - name: answerCall
           transaction_code_offset: 0
@@ -3818,6 +3831,7 @@ interfaces:
     - name: IInCallService
       descriptor: com.android.internal.telecom.IInCallService
       oneway: true
+      server_backend: java
       methods:
         - name: setInCallAdapter
           transaction_code_offset: 0
@@ -4079,6 +4093,7 @@ interfaces:
                 canonical: void
     - name: IInternalServiceRetriever
       descriptor: com.android.internal.telecom.IInternalServiceRetriever
+      server_backend: java
       methods:
         - name: getDeviceIdleController
           transaction_code_offset: 0
@@ -4091,6 +4106,7 @@ interfaces:
     - name: IPhoneAccountSuggestionCallback
       descriptor: com.android.internal.telecom.IPhoneAccountSuggestionCallback
       oneway: true
+      server_backend: java
       methods:
         - name: suggestPhoneAccounts
           transaction_code_offset: 0
@@ -4120,6 +4136,7 @@ interfaces:
     - name: IPhoneAccountSuggestionService
       descriptor: com.android.internal.telecom.IPhoneAccountSuggestionService
       oneway: true
+      server_backend: java
       methods:
         - name: onAccountSuggestionRequest
           transaction_code_offset: 0
@@ -4145,6 +4162,7 @@ interfaces:
     - name: IStreamingCallAdapter
       descriptor: com.android.internal.telecom.IStreamingCallAdapter
       oneway: true
+      server_backend: java
       methods:
         - name: setStreamingState
           transaction_code_offset: 0
@@ -4160,6 +4178,7 @@ interfaces:
                 canonical: void
     - name: ITelecomLoader
       descriptor: com.android.internal.telecom.ITelecomLoader
+      server_backend: java
       methods:
         - name: createTelecomService
           transaction_code_offset: 0
@@ -4179,6 +4198,7 @@ interfaces:
                 type: ITelecomService
     - name: ITelecomService
       descriptor: com.android.internal.telecom.ITelecomService
+      server_backend: java
       methods:
         - name: showInCallScreen
           transaction_code_offset: 0
@@ -5471,6 +5491,7 @@ interfaces:
     - name: IVideoCallback
       descriptor: com.android.internal.telecom.IVideoCallback
       oneway: true
+      server_backend: java
       methods:
         - name: receiveSessionModifyRequest
           transaction_code_offset: 0
@@ -5586,6 +5607,7 @@ interfaces:
     - name: IVideoProvider
       descriptor: com.android.internal.telecom.IVideoProvider
       oneway: true
+      server_backend: java
       methods:
         - name: addVideoCallback
           transaction_code_offset: 0
@@ -5756,6 +5778,7 @@ interfaces:
     - name: RemoteServiceCallback
       descriptor: com.android.internal.telecom.RemoteServiceCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onError
           transaction_code_offset: 0

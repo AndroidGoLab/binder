@@ -6,6 +6,7 @@ interfaces:
     - name: IRadioMessaging
       descriptor: android.hardware.radio.messaging.IRadioMessaging
       oneway: true
+      server_backend: native
       methods:
         - name: acknowledgeIncomingGsmSmsWithPdu
           transaction_code_offset: 0
@@ -458,6 +459,7 @@ interfaces:
     - name: IRadioMessagingIndication
       descriptor: android.hardware.radio.messaging.IRadioMessagingIndication
       oneway: true
+      server_backend: native
       methods:
         - name: cdmaNewSms
           transaction_code_offset: 0
@@ -604,6 +606,7 @@ interfaces:
     - name: IRadioMessagingResponse
       descriptor: android.hardware.radio.messaging.IRadioMessagingResponse
       oneway: true
+      server_backend: native
       methods:
         - name: acknowledgeIncomingGsmSmsWithPduResponse
           transaction_code_offset: 0

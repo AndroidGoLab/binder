@@ -5,6 +5,7 @@ go_package: android/system/keystore2
 interfaces:
     - name: IKeystoreOperation
       descriptor: android.system.keystore2.IKeystoreOperation
+      server_backend: native
       methods:
         - name: updateAad
           transaction_code_offset: 0
@@ -74,6 +75,7 @@ interfaces:
         - SensitiveData
     - name: IKeystoreSecurityLevel
       descriptor: android.system.keystore2.IKeystoreSecurityLevel
+      server_backend: native
       methods:
         - name: createOperation
           transaction_code_offset: 0
@@ -295,6 +297,7 @@ interfaces:
         - SensitiveData
     - name: IKeystoreService
       descriptor: android.system.keystore2.IKeystoreService
+      server_backend: native
       methods:
         - name: getSecurityLevel
           transaction_code_offset: 0

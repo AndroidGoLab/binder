@@ -5,6 +5,7 @@ go_package: android/media/midi
 interfaces:
     - name: IBluetoothMidiService
       descriptor: android.media.midi.IBluetoothMidiService
+      server_backend: java
       methods:
         - name: addBluetoothDevice
           transaction_code_offset: 0
@@ -24,6 +25,7 @@ interfaces:
     - name: IMidiDeviceListener
       descriptor: android.media.midi.IMidiDeviceListener
       oneway: true
+      server_backend: java
       methods:
         - name: onDeviceAdded
           transaction_code_offset: 0
@@ -73,6 +75,7 @@ interfaces:
     - name: IMidiDeviceOpenCallback
       descriptor: android.media.midi.IMidiDeviceOpenCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onDeviceOpened
           transaction_code_offset: 0
@@ -96,6 +99,7 @@ interfaces:
                 canonical: void
     - name: IMidiDeviceServer
       descriptor: android.media.midi.IMidiDeviceServer
+      server_backend: java
       methods:
         - name: openInputPort
           transaction_code_offset: 0
@@ -199,6 +203,7 @@ interfaces:
                 canonical: void
     - name: IMidiManager
       descriptor: android.media.midi.IMidiManager
+      server_backend: java
       methods:
         - name: getDevices
           transaction_code_offset: 0

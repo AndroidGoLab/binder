@@ -6,6 +6,7 @@ interfaces:
     - name: IMusicRecognitionAttributionTagCallback
       descriptor: android.media.musicrecognition.IMusicRecognitionAttributionTagCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onAttributionTag
           transaction_code_offset: 0
@@ -22,6 +23,7 @@ interfaces:
                 canonical: void
     - name: IMusicRecognitionManager
       descriptor: android.media.musicrecognition.IMusicRecognitionManager
+      server_backend: java
       methods:
         - name: beginRecognition
           transaction_code_offset: 0
@@ -47,6 +49,7 @@ interfaces:
     - name: IMusicRecognitionManagerCallback
       descriptor: android.media.musicrecognition.IMusicRecognitionManagerCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onRecognitionSucceeded
           transaction_code_offset: 0
@@ -92,6 +95,7 @@ interfaces:
     - name: IMusicRecognitionService
       descriptor: android.media.musicrecognition.IMusicRecognitionService
       oneway: true
+      server_backend: java
       methods:
         - name: onAudioStreamStarted
           transaction_code_offset: 0
@@ -140,6 +144,7 @@ interfaces:
     - name: IMusicRecognitionServiceCallback
       descriptor: android.media.musicrecognition.IMusicRecognitionServiceCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onRecognitionSucceeded
           transaction_code_offset: 0

@@ -5,6 +5,7 @@ go_package: android/frameworks/vibrator
 interfaces:
     - name: IVibratorControlService
       descriptor: android.frameworks.vibrator.IVibratorControlService
+      server_backend: java
       methods:
         - name: registerVibratorController
           transaction_code_offset: 0
@@ -112,6 +113,7 @@ interfaces:
         - VintfStability
     - name: IVibratorController
       descriptor: android.frameworks.vibrator.IVibratorController
+      server_backend: native
       methods:
         - name: requestVibrationParams
           transaction_code_offset: 0

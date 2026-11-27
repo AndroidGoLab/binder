@@ -6,6 +6,7 @@ interfaces:
     - name: IConversationListener
       descriptor: android.app.people.IConversationListener
       oneway: true
+      server_backend: java
       methods:
         - name: onConversationUpdate
           transaction_code_offset: 0
@@ -24,6 +25,7 @@ interfaces:
                 canonical: void
     - name: IPeopleManager
       descriptor: android.app.people.IPeopleManager
+      server_backend: java
       methods:
         - name: getConversation
           transaction_code_offset: 0

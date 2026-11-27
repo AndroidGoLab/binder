@@ -5,6 +5,7 @@ go_package: android/location
 interfaces:
     - name: ICountryDetector
       descriptor: android.location.ICountryDetector
+      server_backend: java
       methods:
         - name: detectCountry
           transaction_code_offset: 0
@@ -47,6 +48,7 @@ interfaces:
     - name: ICountryListener
       descriptor: android.location.ICountryListener
       oneway: true
+      server_backend: java
       methods:
         - name: onCountryDetected
           transaction_code_offset: 0
@@ -65,6 +67,7 @@ interfaces:
                 canonical: void
     - name: IFusedGeofenceHardware
       descriptor: android.location.IFusedGeofenceHardware
+      server_backend: java
       methods:
         - name: isSupported
           transaction_code_offset: 0
@@ -180,6 +183,7 @@ interfaces:
     - name: IGeofenceProvider
       descriptor: android.location.IGeofenceProvider
       oneway: true
+      server_backend: java
       methods:
         - name: setGeofenceHardware
           transaction_code_offset: 0
@@ -201,6 +205,7 @@ interfaces:
     - name: IGnssAntennaInfoListener
       descriptor: android.location.IGnssAntennaInfoListener
       oneway: true
+      server_backend: java
       methods:
         - name: onGnssAntennaInfoChanged
           transaction_code_offset: 0
@@ -224,6 +229,7 @@ interfaces:
     - name: IGnssMeasurementsListener
       descriptor: android.location.IGnssMeasurementsListener
       oneway: true
+      server_backend: java
       methods:
         - name: onGnssMeasurementsReceived
           transaction_code_offset: 0
@@ -256,6 +262,7 @@ interfaces:
     - name: IGnssNavigationMessageListener
       descriptor: android.location.IGnssNavigationMessageListener
       oneway: true
+      server_backend: java
       methods:
         - name: onGnssNavigationMessageReceived
           transaction_code_offset: 0
@@ -288,6 +295,7 @@ interfaces:
     - name: IGnssNmeaListener
       descriptor: android.location.IGnssNmeaListener
       oneway: true
+      server_backend: java
       methods:
         - name: onNmeaReceived
           transaction_code_offset: 0
@@ -309,6 +317,7 @@ interfaces:
     - name: IGnssStatusListener
       descriptor: android.location.IGnssStatusListener
       oneway: true
+      server_backend: java
       methods:
         - name: onGnssStarted
           transaction_code_offset: 0
@@ -351,6 +360,7 @@ interfaces:
                 canonical: void
     - name: IGpsGeofenceHardware
       descriptor: android.location.IGpsGeofenceHardware
+      server_backend: java
       methods:
         - name: isHardwareGeofenceSupported
           transaction_code_offset: 0
@@ -449,6 +459,7 @@ interfaces:
     - name: ILocationCallback
       descriptor: android.location.ILocationCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onLocation
           transaction_code_offset: 0
@@ -469,6 +480,7 @@ interfaces:
     - name: ILocationListener
       descriptor: android.location.ILocationListener
       oneway: true
+      server_backend: java
       methods:
         - name: onLocationChanged
           transaction_code_offset: 0
@@ -529,6 +541,7 @@ interfaces:
                 canonical: void
     - name: ILocationManager
       descriptor: android.location.ILocationManager
+      server_backend: java
       methods:
         - name: getLastLocation
           transaction_code_offset: 0
@@ -1730,6 +1743,7 @@ interfaces:
                 type: PackageTagsList
     - name: INetInitiatedListener
       descriptor: android.location.INetInitiatedListener
+      server_backend: java
       methods:
         - name: sendNiResponse
           transaction_code_offset: 0

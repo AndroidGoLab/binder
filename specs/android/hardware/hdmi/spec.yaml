@@ -6,6 +6,7 @@ interfaces:
     - name: IHdmiCecSettingChangeListener
       descriptor: android.hardware.hdmi.IHdmiCecSettingChangeListener
       oneway: true
+      server_backend: java
       methods:
         - name: onChange
           transaction_code_offset: 0
@@ -23,6 +24,7 @@ interfaces:
     - name: IHdmiCecVolumeControlFeatureListener
       descriptor: android.hardware.hdmi.IHdmiCecVolumeControlFeatureListener
       oneway: true
+      server_backend: java
       methods:
         - name: onHdmiCecVolumeControlFeature
           transaction_code_offset: 0
@@ -39,6 +41,7 @@ interfaces:
     - name: IHdmiControlCallback
       descriptor: android.hardware.hdmi.IHdmiControlCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onComplete
           transaction_code_offset: 0
@@ -54,6 +57,7 @@ interfaces:
                 canonical: void
     - name: IHdmiControlService
       descriptor: android.hardware.hdmi.IHdmiControlService
+      server_backend: java
       methods:
         - name: getSupportedTypes
           transaction_code_offset: 0
@@ -911,6 +915,7 @@ interfaces:
     - name: IHdmiControlStatusChangeListener
       descriptor: android.hardware.hdmi.IHdmiControlStatusChangeListener
       oneway: true
+      server_backend: java
       methods:
         - name: onStatusChange
           transaction_code_offset: 0
@@ -932,6 +937,7 @@ interfaces:
     - name: IHdmiDeviceEventListener
       descriptor: android.hardware.hdmi.IHdmiDeviceEventListener
       oneway: true
+      server_backend: java
       methods:
         - name: onStatusChanged
           transaction_code_offset: 0
@@ -957,6 +963,7 @@ interfaces:
     - name: IHdmiHotplugEventListener
       descriptor: android.hardware.hdmi.IHdmiHotplugEventListener
       oneway: true
+      server_backend: java
       methods:
         - name: onReceived
           transaction_code_offset: 0
@@ -976,6 +983,7 @@ interfaces:
     - name: IHdmiInputChangeListener
       descriptor: android.hardware.hdmi.IHdmiInputChangeListener
       oneway: true
+      server_backend: java
       methods:
         - name: onChanged
           transaction_code_offset: 0
@@ -995,6 +1003,7 @@ interfaces:
     - name: IHdmiMhlVendorCommandListener
       descriptor: android.hardware.hdmi.IHdmiMhlVendorCommandListener
       oneway: true
+      server_backend: java
       methods:
         - name: onReceived
           transaction_code_offset: 0
@@ -1027,6 +1036,7 @@ interfaces:
                 canonical: void
     - name: IHdmiRecordListener
       descriptor: android.hardware.hdmi.IHdmiRecordListener
+      server_backend: java
       methods:
         - name: getOneTouchRecordSource
           transaction_code_offset: 0
@@ -1095,6 +1105,7 @@ interfaces:
     - name: IHdmiSystemAudioModeChangeListener
       descriptor: android.hardware.hdmi.IHdmiSystemAudioModeChangeListener
       oneway: true
+      server_backend: java
       methods:
         - name: onStatusChanged
           transaction_code_offset: 0
@@ -1112,6 +1123,7 @@ interfaces:
     - name: IHdmiVendorCommandListener
       descriptor: android.hardware.hdmi.IHdmiVendorCommandListener
       oneway: true
+      server_backend: java
       methods:
         - name: onReceived
           transaction_code_offset: 0

@@ -6,6 +6,7 @@ interfaces:
     - name: ITvInputClient
       descriptor: android.media.tv.ITvInputClient
       oneway: true
+      server_backend: java
       methods:
         - name: onSessionCreated
           transaction_code_offset: 0
@@ -608,6 +609,7 @@ interfaces:
                 canonical: void
     - name: ITvInputHardware
       descriptor: android.media.tv.ITvInputHardware
+      server_backend: java
       methods:
         - name: setSurface
           transaction_code_offset: 0
@@ -679,6 +681,7 @@ interfaces:
     - name: ITvInputHardwareCallback
       descriptor: android.media.tv.ITvInputHardwareCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onReleased
           transaction_code_offset: 0
@@ -704,6 +707,7 @@ interfaces:
                 canonical: void
     - name: ITvInputManager
       descriptor: android.media.tv.ITvInputManager
+      server_backend: java
       methods:
         - name: getTvInputList
           transaction_code_offset: 0
@@ -2234,6 +2238,7 @@ interfaces:
     - name: ITvInputManagerCallback
       descriptor: android.media.tv.ITvInputManagerCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onInputAdded
           transaction_code_offset: 0
@@ -2328,6 +2333,7 @@ interfaces:
                 canonical: void
     - name: ITvInputService
       descriptor: android.media.tv.ITvInputService
+      server_backend: java
       methods:
         - name: registerCallback
           transaction_code_offset: 0
@@ -2552,6 +2558,7 @@ interfaces:
     - name: ITvInputServiceCallback
       descriptor: android.media.tv.ITvInputServiceCallback
       oneway: true
+      server_backend: java
       methods:
         - name: addHardwareInput
           transaction_code_offset: 0
@@ -2611,6 +2618,7 @@ interfaces:
     - name: ITvInputSession
       descriptor: android.media.tv.ITvInputSession
       oneway: true
+      server_backend: java
       methods:
         - name: release
           transaction_code_offset: 0
@@ -3122,6 +3130,7 @@ interfaces:
     - name: ITvInputSessionCallback
       descriptor: android.media.tv.ITvInputSessionCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onSessionCreated
           transaction_code_offset: 0
@@ -3560,6 +3569,7 @@ interfaces:
     - name: ITvRemoteProvider
       descriptor: android.media.tv.ITvRemoteProvider
       oneway: true
+      server_backend: java
       methods:
         - name: setRemoteServiceInputSink
           transaction_code_offset: 0
@@ -3591,6 +3601,7 @@ interfaces:
     - name: ITvRemoteServiceInput
       descriptor: android.media.tv.ITvRemoteServiceInput
       oneway: true
+      server_backend: java
       methods:
         - name: openInputBridge
           transaction_code_offset: 0

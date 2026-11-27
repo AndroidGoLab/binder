@@ -6,6 +6,7 @@ interfaces:
     - name: IRadioNetwork
       descriptor: android.hardware.radio.network.IRadioNetwork
       oneway: true
+      server_backend: native
       methods:
         - name: getAllowedNetworkTypesBitmap
           transaction_code_offset: 0
@@ -853,6 +854,7 @@ interfaces:
     - name: IRadioNetworkIndication
       descriptor: android.hardware.radio.network.IRadioNetworkIndication
       oneway: true
+      server_backend: native
       methods:
         - name: barringInfoChanged
           transaction_code_offset: 0
@@ -1277,6 +1279,7 @@ interfaces:
     - name: IRadioNetworkResponse
       descriptor: android.hardware.radio.network.IRadioNetworkResponse
       oneway: true
+      server_backend: native
       methods:
         - name: acknowledgeRequest
           transaction_code_offset: 0

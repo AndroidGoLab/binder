@@ -6,6 +6,7 @@ interfaces:
     - name: ISpellCheckerService
       descriptor: com.android.internal.textservice.ISpellCheckerService
       oneway: true
+      server_backend: java
       methods:
         - name: getISpellCheckerSession
           transaction_code_offset: 0
@@ -49,6 +50,7 @@ interfaces:
     - name: ISpellCheckerServiceCallback
       descriptor: com.android.internal.textservice.ISpellCheckerServiceCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onSessionCreated
           transaction_code_offset: 0
@@ -67,6 +69,7 @@ interfaces:
     - name: ISpellCheckerSession
       descriptor: com.android.internal.textservice.ISpellCheckerSession
       oneway: true
+      server_backend: java
       methods:
         - name: onGetSuggestionsMultiple
           transaction_code_offset: 0
@@ -130,6 +133,7 @@ interfaces:
     - name: ISpellCheckerSessionListener
       descriptor: com.android.internal.textservice.ISpellCheckerSessionListener
       oneway: true
+      server_backend: java
       methods:
         - name: onGetSuggestions
           transaction_code_offset: 0
@@ -165,6 +169,7 @@ interfaces:
                 canonical: void
     - name: ITextServicesManager
       descriptor: com.android.internal.textservice.ITextServicesManager
+      server_backend: java
       methods:
         - name: getCurrentSpellChecker
           transaction_code_offset: 0
@@ -307,6 +312,7 @@ interfaces:
             is_array: true
     - name: ITextServicesSessionListener
       descriptor: com.android.internal.textservice.ITextServicesSessionListener
+      server_backend: java
       methods:
         - name: onServiceConnected
           transaction_code_offset: 0

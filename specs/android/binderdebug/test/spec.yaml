@@ -5,6 +5,7 @@ go_package: android/binderdebug/test
 interfaces:
     - name: IControl
       descriptor: android.binderdebug.test.IControl
+      server_backend: native
       methods:
         - name: Continue
           transaction_code_offset: 0

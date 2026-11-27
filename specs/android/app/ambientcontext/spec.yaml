@@ -5,6 +5,7 @@ go_package: android/app/ambientcontext
 interfaces:
     - name: IAmbientContextManager
       descriptor: android.app.ambientcontext.IAmbientContextManager
+      server_backend: java
       methods:
         - name: registerObserver
           transaction_code_offset: 0
@@ -133,6 +134,7 @@ interfaces:
     - name: IAmbientContextObserver
       descriptor: android.app.ambientcontext.IAmbientContextObserver
       oneway: true
+      server_backend: java
       methods:
         - name: onEvents
           transaction_code_offset: 0

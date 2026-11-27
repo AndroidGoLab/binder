@@ -5,6 +5,7 @@ go_package: android/frameworks/automotive/display
 interfaces:
     - name: ICarDisplayProxy
       descriptor: android.frameworks.automotive.display.ICarDisplayProxy
+      server_backend: native
       methods:
         - name: getDisplayIdList
           transaction_code_offset: 0

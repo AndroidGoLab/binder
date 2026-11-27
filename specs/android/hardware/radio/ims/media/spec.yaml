@@ -6,6 +6,7 @@ interfaces:
     - name: IImsMedia
       descriptor: android.hardware.radio.ims.media.IImsMedia
       oneway: true
+      server_backend: native
       methods:
         - name: setListener
           transaction_code_offset: 0
@@ -67,6 +68,7 @@ interfaces:
     - name: IImsMediaListener
       descriptor: android.hardware.radio.ims.media.IImsMediaListener
       oneway: true
+      server_backend: native
       methods:
         - name: onOpenSessionSuccess
           transaction_code_offset: 0
@@ -123,6 +125,7 @@ interfaces:
     - name: IImsMediaSession
       descriptor: android.hardware.radio.ims.media.IImsMediaSession
       oneway: true
+      server_backend: native
       methods:
         - name: setListener
           transaction_code_offset: 0
@@ -254,6 +257,7 @@ interfaces:
     - name: IImsMediaSessionListener
       descriptor: android.hardware.radio.ims.media.IImsMediaSessionListener
       oneway: true
+      server_backend: native
       methods:
         - name: onModifySessionResponse
           transaction_code_offset: 0

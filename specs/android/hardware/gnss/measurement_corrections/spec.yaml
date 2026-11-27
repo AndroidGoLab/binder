@@ -5,6 +5,7 @@ go_package: android/hardware/gnss/measurement_corrections
 interfaces:
     - name: IMeasurementCorrectionsCallback
       descriptor: android.hardware.gnss.measurement_corrections.IMeasurementCorrectionsCallback
+      server_backend: native
       methods:
         - name: setCapabilitiesCb
           transaction_code_offset: 0
@@ -33,6 +34,7 @@ interfaces:
         - VintfStability
     - name: IMeasurementCorrectionsInterface
       descriptor: android.hardware.gnss.measurement_corrections.IMeasurementCorrectionsInterface
+      server_backend: native
       methods:
         - name: setCorrections
           transaction_code_offset: 0

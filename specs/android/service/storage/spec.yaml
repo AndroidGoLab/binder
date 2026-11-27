@@ -6,6 +6,7 @@ interfaces:
     - name: IExternalStorageService
       descriptor: android.service.storage.IExternalStorageService
       oneway: true
+      server_backend: java
       methods:
         - name: startSession
           transaction_code_offset: 0

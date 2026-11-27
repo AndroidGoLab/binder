@@ -6,6 +6,7 @@ interfaces:
     - name: IKeyguardDismissCallback
       descriptor: com.android.internal.policy.IKeyguardDismissCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onDismissError
           transaction_code_offset: 0
@@ -28,6 +29,7 @@ interfaces:
     - name: IKeyguardDrawnCallback
       descriptor: com.android.internal.policy.IKeyguardDrawnCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onDrawn
           transaction_code_offset: 0
@@ -38,6 +40,7 @@ interfaces:
     - name: IKeyguardExitCallback
       descriptor: com.android.internal.policy.IKeyguardExitCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onKeyguardExitResult
           transaction_code_offset: 0
@@ -54,6 +57,7 @@ interfaces:
     - name: IKeyguardLockedStateListener
       descriptor: com.android.internal.policy.IKeyguardLockedStateListener
       oneway: true
+      server_backend: java
       methods:
         - name: onKeyguardLockedStateChanged
           transaction_code_offset: 0
@@ -70,6 +74,7 @@ interfaces:
     - name: IKeyguardService
       descriptor: com.android.internal.policy.IKeyguardService
       oneway: true
+      server_backend: java
       methods:
         - name: setOccluded
           transaction_code_offset: 0
@@ -356,6 +361,7 @@ interfaces:
                 canonical: void
     - name: IKeyguardStateCallback
       descriptor: com.android.internal.policy.IKeyguardStateCallback
+      server_backend: java
       methods:
         - name: onShowingStateChanged
           transaction_code_offset: 0
@@ -413,6 +419,7 @@ interfaces:
     - name: IShortcutService
       descriptor: com.android.internal.policy.IShortcutService
       oneway: true
+      server_backend: java
       methods:
         - name: notifyShortcutKeyPressed
           transaction_code_offset: 0

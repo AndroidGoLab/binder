@@ -6,6 +6,7 @@ interfaces:
     - name: IInlineContentCallback
       descriptor: com.android.internal.view.inline.IInlineContentCallback
       oneway: true
+      server_backend: java
       methods:
         - name: onContent
           transaction_code_offset: 0
@@ -47,6 +48,7 @@ interfaces:
     - name: IInlineContentProvider
       descriptor: com.android.internal.view.inline.IInlineContentProvider
       oneway: true
+      server_backend: java
       methods:
         - name: provideContent
           transaction_code_offset: 0

@@ -5,6 +5,7 @@ go_package: android/hardware/dumpstate
 interfaces:
     - name: IDumpstateDevice
       descriptor: android.hardware.dumpstate.IDumpstateDevice
+      server_backend: native
       methods:
         - name: dumpstateBoard
           transaction_code_offset: 0

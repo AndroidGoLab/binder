@@ -5,6 +5,7 @@ go_package: com/android/ims/internal_/uce/presence
 interfaces:
     - name: IPresenceListener
       descriptor: com.android.ims.internal.uce.presence.IPresenceListener
+      server_backend: java
       methods:
         - name: getVersionCb
           transaction_code_offset: 0
@@ -166,6 +167,7 @@ interfaces:
             - UnsupportedAppUsage
     - name: IPresenceService
       descriptor: com.android.ims.internal.uce.presence.IPresenceService
+      server_backend: java
       methods:
         - name: getVersion
           transaction_code_offset: 0

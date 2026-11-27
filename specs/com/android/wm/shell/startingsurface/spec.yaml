@@ -5,6 +5,7 @@ go_package: com/android/wm/shell/startingsurface
 interfaces:
     - name: IStartingWindow
       descriptor: com.android.wm.shell.startingsurface.IStartingWindow
+      server_backend: java
       methods:
         - name: setStartingWindowListener
           transaction_code_offset: 42
@@ -23,6 +24,7 @@ interfaces:
                 canonical: void
     - name: IStartingWindowListener
       descriptor: com.android.wm.shell.startingsurface.IStartingWindowListener
+      server_backend: java
       methods:
         - name: onTaskLaunching
           transaction_code_offset: 0

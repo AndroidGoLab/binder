@@ -5,6 +5,7 @@ go_package: android/hardware/audio/core/sounddose
 interfaces:
     - name: ISoundDose
       descriptor: android.hardware.audio.core.sounddose.ISoundDose
+      server_backend: native
       methods:
         - name: setOutputRs2UpperBound
           transaction_code_offset: 0
@@ -53,6 +54,7 @@ interfaces:
     - name: ISoundDose.IHalSoundDoseCallback
       descriptor: android.hardware.audio.core.sounddose.ISoundDose.IHalSoundDoseCallback
       oneway: true
+      server_backend: native
       methods:
         - name: onMomentaryExposureWarning
           transaction_code_offset: 0

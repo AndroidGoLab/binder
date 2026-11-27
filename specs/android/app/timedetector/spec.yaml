@@ -5,6 +5,7 @@ go_package: android/app/timedetector
 interfaces:
     - name: ITimeDetectorService
       descriptor: android.app.timedetector.ITimeDetectorService
+      server_backend: java
       methods:
         - name: getCapabilitiesAndConfig
           transaction_code_offset: 0

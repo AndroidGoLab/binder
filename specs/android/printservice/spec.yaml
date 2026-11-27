@@ -6,6 +6,7 @@ interfaces:
     - name: IPrintService
       descriptor: android.printservice.IPrintService
       oneway: true
+      server_backend: java
       methods:
         - name: setClient
           transaction_code_offset: 0
@@ -154,6 +155,7 @@ interfaces:
                 canonical: void
     - name: IPrintServiceClient
       descriptor: android.printservice.IPrintServiceClient
+      server_backend: java
       methods:
         - name: getPrintJobInfos
           transaction_code_offset: 0

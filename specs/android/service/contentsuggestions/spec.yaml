@@ -6,6 +6,7 @@ interfaces:
     - name: IContentSuggestionsService
       descriptor: android.service.contentsuggestions.IContentSuggestionsService
       oneway: true
+      server_backend: java
       methods:
         - name: provideContextImage
           transaction_code_offset: 0
