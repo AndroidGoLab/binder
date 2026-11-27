@@ -1,12 +1,13 @@
 package codegen
 
 import (
-	"bytes"
 	"errors"
 	"fmt"
 	"io/fs"
 	"os"
 	"path/filepath"
+
+	"golang.org/x/mod/modfile"
 )
 
 // BinderModulePath identifies the Go module that owns Binder's emitted proxies.
@@ -28,7 +29,11 @@ func FindBinderModuleRoot() (string, error) {
 		data, err := os.ReadFile(path)
 		switch {
 		case err == nil:
-			if declaresBinderModule(data) {
+			binder, err := declaresBinderModule(data)
+			if err != nil {
+				return "", fmt.Errorf("parsing module declaration %s: %w", path, err)
+			}
+			if binder {
 				return dir, nil
 			}
 		case !errors.Is(err, fs.ErrNotExist):
@@ -42,18 +47,15 @@ func FindBinderModuleRoot() (string, error) {
 	}
 }
 
-// declaresBinderModule recognizes Binder's module directive in a go.mod file.
+// declaresBinderModule recognizes Binder's module directive in a go.mod file,
+// using the Go toolchain's own go.mod grammar (quoted paths, comments, blocks).
+// A go.mod that does not parse is an error, not a foreign module.
 //
 // Example: a bare or quoted Binder import path identifies the same module.
-func declaresBinderModule(data []byte) bool {
-	for len(data) != 0 {
-		var line []byte
-		line, data, _ = bytes.Cut(data, []byte("\n"))
-		fields := bytes.Fields(line)
-		if len(fields) >= 2 && bytes.Equal(fields[0], []byte("module")) {
-			return bytes.Equal(fields[1], []byte(BinderModulePath)) ||
-				bytes.Equal(fields[1], []byte(`"`+BinderModulePath+`"`))
-		}
+func declaresBinderModule(data []byte) (bool, error) {
+	f, err := modfile.ParseLax("go.mod", data, nil)
+	if err != nil {
+		return false, err
 	}
-	return false
+	return f.Module != nil && f.Module.Mod.Path == BinderModulePath, nil
 }
