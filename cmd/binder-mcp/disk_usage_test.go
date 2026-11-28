@@ -11,14 +11,14 @@ import (
 
 func TestHumanReadableMatchesToybox(t *testing.T) {
 	for in, want := range map[uint64]string{
-		0:                       "0",
-		999:                     "999",
-		1000:                    "0.9K",
-		140 * 1024:              "140K",
-		1258291:                 "1.2M",
-		10 * 1024 * 1024:        "10M",
-		110 << 30:               "110G",
-		uint64(2.7 * (1 << 30)): "2.7G",
+		0:                   "0",
+		999:                 "999",
+		1000:                "0.9K",
+		140 * 1024:          "140K",
+		1258291:             "1.2M",
+		10 * 1024 * 1024:    "10M",
+		110 << 30:           "110G",
+		27 * (1 << 30) / 10: "2.7G",
 	} {
 		require.Equal(t, want, humanReadable(in), "%d", in)
 	}
