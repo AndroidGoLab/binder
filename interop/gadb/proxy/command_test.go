@@ -117,8 +117,13 @@ func TestRunCommandReportsDaemonError(t *testing.T) {
 
 func TestRunCommandRequiresOutputWriters(t *testing.T) {
 	t.Parallel()
-	_, err := RunCommand(context.Background(), "127.0.0.1:1", CommandRequest{Kind: CommandKindExec, Args: []string{"true"}}, CommandStdio{Stdout: io.Discard})
-	require.ErrorContains(t, err, "writers are required")
+	for name, stdio := range map[string]CommandStdio{
+		"nil stderr": {Stdout: io.Discard},
+		"nil stdout": {Stderr: io.Discard},
+	} {
+		_, err := RunCommand(context.Background(), "127.0.0.1:1", CommandRequest{Kind: CommandKindExec, Args: []string{"true"}}, stdio)
+		require.ErrorContains(t, err, "writers are required", name)
+	}
 }
 
 // closeCountingConn counts Close calls on a connection.

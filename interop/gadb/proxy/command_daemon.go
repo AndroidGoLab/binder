@@ -60,8 +60,9 @@ var errHostGone = errors.New("host disconnected")
 var errProtocolViolation = errors.New("protocol violation")
 
 // serveCommand runs one command session on conn and ends the session
-// when it returns; the session owns the connection until then, and its
-// caller (serveConnection) closes it.
+// when it returns. Its host reader keeps reading conn until conn is
+// closed, so the caller (serveConnection) must close conn after
+// serveCommand returns and must not read from it.
 //
 // TODO: a frame write to a host that vanished without FIN/RST blocks
 // until TCP gives up (as does OutputPipe.Close behind it); set
@@ -118,7 +119,8 @@ func (d *Daemon) runCommand(
 	stdin := make(chan []byte, stdinWindowFrames)
 	observability.Go(ctx,
 		// Read host frames for the whole session, so a disconnect is seen
-		// at once however far stdin delivery lags.
+		// at once however far stdin delivery lags. It keeps reading conn
+		// until conn is closed, after serveCommand returns.
 		//
 		// Example: the host closes the connection during `sleep 300`.
 		func(ctx context.Context) {

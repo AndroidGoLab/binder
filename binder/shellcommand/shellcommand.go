@@ -120,7 +120,10 @@ func Run(
 // closeErr labels a close failure of the named stream, or returns nil.
 //
 // Example: errors.Join(_err, closeErr("stdout", stdout.Close())).
-func closeErr(name string, err error) error {
+func closeErr(
+	name string,
+	err error,
+) error {
 	if err == nil {
 		return nil
 	}
