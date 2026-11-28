@@ -3,6 +3,7 @@
 package proxy
 
 import (
+	"bytes"
 	"context"
 	"encoding/binary"
 	"errors"
@@ -11,6 +12,8 @@ import (
 	"net"
 	"os"
 	"os/exec"
+	"strconv"
+	"strings"
 	"syscall"
 
 	"github.com/facebookincubator/go-belt/tool/logger"
@@ -114,8 +117,8 @@ func (d *Daemon) runPipedProcess(
 			return 0, err
 		}
 		cmd.Stdin, cmd.Stdout, cmd.Stderr = stdinR, stdout, stderr
-		// Its own process group, so a disconnect kills its children too.
-		cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
+		// Its own session, so a disconnect kills everything it started.
+		cmd.SysProcAttr = &syscall.SysProcAttr{Setsid: true}
 		return waitExitCode(cmd.Run())
 	default:
 		return 0, fmt.Errorf("unknown process kind %d", req.Kind)
@@ -208,8 +211,9 @@ func copyStdinFrames(
 
 // execCommand builds the command for args, or a shell for none (as
 // `adb shell` does: interactive on a terminal, reading stdin otherwise).
-// Cancelling ctx kills the command's whole process group; callers make
-// it a group leader.
+// Cancelling ctx kills every process of the command's session; callers
+// make it a session leader. A session rather than a process group:
+// an interactive shell puts each background job into its own group.
 //
 // Example: execCommand(ctx, []string{"id"}).
 func execCommand(
@@ -225,9 +229,58 @@ func execCommand(
 	}
 	cmd := exec.CommandContext(ctx, args[0], args[1:]...)
 	cmd.Cancel = func() error {
-		return syscall.Kill(-cmd.Process.Pid, syscall.SIGKILL)
+		return killSession(cmd.Process.Pid)
 	}
 	return cmd, nil
+}
+
+// killSession sends SIGKILL to every process whose session ID is sid.
+//
+// Example: killSession(leader.Pid) when the client disconnects.
+func killSession(sid int) error {
+	entries, err := os.ReadDir("/proc")
+	if err != nil {
+		return fmt.Errorf("listing processes: %w", err)
+	}
+	var errs []error
+	for _, entry := range entries {
+		pid, err := strconv.Atoi(entry.Name())
+		if err != nil {
+			continue // not a process directory
+		}
+		stat, err := os.ReadFile("/proc/" + entry.Name() + "/stat")
+		if err != nil {
+			continue // exited meanwhile, or not ours to read
+		}
+		if processSession(stat) != sid {
+			continue
+		}
+		if err := syscall.Kill(pid, syscall.SIGKILL); err != nil && !errors.Is(err, syscall.ESRCH) {
+			errs = append(errs, fmt.Errorf("killing %d: %w", pid, err))
+		}
+	}
+	return errors.Join(errs...)
+}
+
+// processSession parses the session ID out of a /proc/<pid>/stat line,
+// or returns -1. Fields after the parenthesized name are: state, ppid,
+// pgrp, session.
+//
+// Example: processSession([]byte("42 (sh) S 1 42 42 ...")) == 42.
+func processSession(stat []byte) int {
+	end := bytes.LastIndexByte(stat, ')')
+	if end < 0 {
+		return -1
+	}
+	fields := strings.Fields(string(stat[end+1:]))
+	if len(fields) < 4 {
+		return -1
+	}
+	sid, err := strconv.Atoi(fields[3])
+	if err != nil {
+		return -1
+	}
+	return sid
 }
 
 // findShell returns the first existing entry of shells.

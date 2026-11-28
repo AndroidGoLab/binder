@@ -133,7 +133,7 @@ func (w pidWriter) Write(p []byte) (int, error) {
 	return len(p), nil
 }
 
-func TestRunProcessDisconnectKillsProcessGroup(t *testing.T) {
+func TestRunProcessDisconnectKillsSession(t *testing.T) {
 	t.Parallel()
 	addr := startProcessDaemon(t)
 
@@ -143,7 +143,9 @@ func TestRunProcessDisconnectKillsProcessGroup(t *testing.T) {
 	go func() {
 		_, err := RunProcess(ctx, addr, ProcessRequest{
 			Kind: ProcessKindExec,
-			Args: []string{"sh", "-c", "sleep 100 & echo $!; wait"},
+			// set -m puts the job into its own process group, as an
+			// interactive shell does; it must still die with the session.
+			Args: []string{"sh", "-c", "set -m; sleep 100 & echo $!; wait"},
 		}, ProcessStdio{Stdin: blockingReader{ctx}, Stdout: out})
 		done <- err
 	}()
