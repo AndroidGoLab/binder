@@ -38,9 +38,10 @@ func DevicePorts(
 		return nil, fmt.Errorf("audiopolicy: %w", err)
 	}
 
-	// The out array is requested with length 0: the C++ server appends ports
-	// to the vector it allocates from that length, so a non-zero length
-	// would prefix the result with empty ports. count bounds the reply.
+	// The out array is requested with length 0: the C++ server allocates the
+	// requested length and appends ports to it, so a non-zero length prefixes
+	// the result with empty ports, and a large one fails the transaction
+	// outright (1024 on a Pixel 6a). count bounds the reply.
 	_, _, ports, err := media.NewAudioPolicyServiceProxy(svc).ListAudioPorts(
 		ctx, media.AudioPortRoleNONE, media.AudioPortTypeDEVICE, common.Int{Value: maxPorts}, 0,
 	)

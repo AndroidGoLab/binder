@@ -80,8 +80,9 @@ func batteryReply(value int64, withString bool, valueString string) []byte {
 }
 
 // TestBatteryPropertyValueStringGate decodes BatteryProperty with and
-// without mValueString, as the device framework decides: Android 14
-// (Pixel 6a, SDK 34) writes only the long, so the reply ends after it.
+// without mValueString, as the device framework decides: some Android 14
+// builds (the Pixel 6a's, SDK 34) lack the field and write only the long,
+// so the reply ends after it.
 func TestBatteryPropertyValueStringGate(t *testing.T) {
 	ctx := context.Background()
 	for _, tc := range []struct {
@@ -105,5 +106,5 @@ func TestBatteryPropertyValueStringGate(t *testing.T) {
 	// Without an answer for the field the layout is unknown: an error, not a guess.
 	tr := &batteryTransport{features: batteryFeatures{}, reply: batteryReply(87, false, "")}
 	_, _, err := NewBatteryPropertiesRegistrarProxy(binder.NewProxyBinder(tr, binder.CallerIdentity{}, 1)).GetProperty(ctx, 2)
-	require.Error(t, err)
+	require.ErrorContains(t, err, batteryValueString+" state is unknown")
 }
