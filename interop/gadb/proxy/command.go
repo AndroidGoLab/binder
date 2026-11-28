@@ -28,7 +28,9 @@ import (
 // exactly one commandStreamExit (int32 big-endian exit code) or
 // commandStreamError (message) frame, and closes the connection. Closing
 // the connection from the host kills every process of the command's
-// process session.
+// process session; a `_CMD` service, which runs in its own process, is
+// instead given EOF on its stdin and has its remaining output drained
+// and discarded, so its binder call can finish.
 const (
 	// commandRequestMarker opens a command session; it cannot be a legal
 	// request length (above maxMessageLen).
@@ -248,8 +250,8 @@ func RunCommand(
 			_err = errors.Join(_err, fmt.Errorf("closing connection: %w", err))
 		}
 	}()
-	session, endSession := context.WithCancel(ctx)
-	defer endSession()
+	session, endSession := context.WithCancelCause(ctx)
+	defer endSession(nil)
 	stop := context.AfterFunc(session,
 		// Unblock the reader and the stdin forwarder when the session ends.
 		//
@@ -267,14 +269,12 @@ func RunCommand(
 	frames := &commandFrameWriter{w: conn}
 	window := newStdinWindow()
 	observability.Go(session,
-		// Forward host input within the stdin window; the session ends
-		// independently of it.
+		// Forward host input within the stdin window; a stdin failure
+		// ends the session with that cause.
 		//
 		// Example: keystrokes of an interactive shell.
 		func(session context.Context) {
-			if err := forwardStdin(session, frames, window, stdio.Stdin); err != nil {
-				logger.Debugf(session, "forwarding stdin: %v", err)
-			}
+			endOnStdinFailure(session, endSession, forwardStdin(session, frames, window, stdio.Stdin))
 		})
 
 	code, err := readCommandOutput(conn, stdio, window)
@@ -284,8 +284,30 @@ func RunCommand(
 	case ctx.Err() != nil && errors.Is(err, net.ErrClosed):
 		// Our own AfterFunc closed the connection because ctx ended.
 		return 0, ctx.Err()
+	case errors.Is(err, net.ErrClosed) && context.Cause(session) != nil:
+		// The stdin forwarder ended the session.
+		return 0, context.Cause(session)
 	default:
 		return 0, errors.Join(err, ctx.Err())
+	}
+}
+
+// endOnStdinFailure ends the session with a stdin forwarding failure;
+// the session ending (context.Canceled) and the connection closing
+// under it (net.ErrClosed) are not failures of stdin.
+//
+// Example: a stdin Read fails with EIO: RunCommand returns that error.
+func endOnStdinFailure(
+	session context.Context,
+	endSession context.CancelCauseFunc,
+	err error,
+) {
+	switch {
+	case err == nil:
+	case errors.Is(err, context.Canceled), errors.Is(err, net.ErrClosed):
+		logger.Debugf(session, "forwarding stdin stopped: %v", err)
+	default:
+		endSession(fmt.Errorf("forwarding stdin: %w", err))
 	}
 }
 
@@ -341,29 +363,45 @@ func readCommandOutput(
 		if err != nil {
 			return 0, fmt.Errorf("reading command output: %w", err)
 		}
-		switch stream {
-		case commandStreamStdout:
-			if _, err := writerOrDiscard(stdio.Stdout).Write(data); err != nil {
-				return 0, fmt.Errorf("writing stdout: %w", err)
-			}
-		case commandStreamStderr:
-			if _, err := writerOrDiscard(stdio.Stderr).Write(data); err != nil {
-				return 0, fmt.Errorf("writing stderr: %w", err)
-			}
-		case commandStreamStdinAck:
-			if err := window.give(); err != nil {
-				return 0, err
-			}
-		case commandStreamExit:
-			if len(data) != exitCodeLen {
-				return 0, fmt.Errorf("invalid exit frame length %d", len(data))
-			}
-			return ExitCode(int32(binary.BigEndian.Uint32(data))), nil
-		case commandStreamError:
-			return 0, fmt.Errorf("daemon: %s", data)
-		default:
-			return 0, fmt.Errorf("unexpected command stream %d", stream)
+		code, final, err := handleOutputFrame(stream, data, stdio, window)
+		if err != nil || final {
+			return code, err
 		}
+	}
+}
+
+// handleOutputFrame applies one daemon frame; final reports the frame
+// that ends the session (exit code or error).
+//
+// Example: a stdout frame is written to stdio.Stdout and is not final.
+func handleOutputFrame(
+	stream commandStream,
+	data []byte,
+	stdio CommandStdio,
+	window stdinWindow,
+) (_ ExitCode, final bool, _ error) {
+	switch stream {
+	case commandStreamStdout:
+		if _, err := writerOrDiscard(stdio.Stdout).Write(data); err != nil {
+			return 0, true, fmt.Errorf("writing stdout: %w", err)
+		}
+		return 0, false, nil
+	case commandStreamStderr:
+		if _, err := writerOrDiscard(stdio.Stderr).Write(data); err != nil {
+			return 0, true, fmt.Errorf("writing stderr: %w", err)
+		}
+		return 0, false, nil
+	case commandStreamStdinAck:
+		return 0, false, window.give()
+	case commandStreamExit:
+		if len(data) != exitCodeLen {
+			return 0, true, fmt.Errorf("invalid exit frame length %d", len(data))
+		}
+		return ExitCode(int32(binary.BigEndian.Uint32(data))), true, nil
+	case commandStreamError:
+		return 0, true, fmt.Errorf("daemon: %s", data)
+	default:
+		return 0, true, fmt.Errorf("unexpected command stream %d", stream)
 	}
 }
 
@@ -393,10 +431,7 @@ func forwardStdin(
 			return err
 		}
 	}
-	if err := window.take(session); err != nil {
-		return err
-	}
-	return frames.writeFrame(commandStreamStdin, nil)
+	return sendStdinFrame(session, frames, window, nil)
 }
 
 // forwardStdinData sends r's data as stdin frames until EOF.
@@ -411,22 +446,49 @@ func forwardStdinData(
 	buf := make([]byte, commandFrameChunk)
 	for {
 		n, err := r.Read(buf)
-		if n > 0 {
-			if werr := window.take(session); werr != nil {
-				return werr
-			}
-			if werr := frames.writeFrame(commandStreamStdin, buf[:n]); werr != nil {
-				return werr
-			}
+		if werr := sendStdinData(session, frames, window, buf[:n]); werr != nil {
+			return werr
 		}
 		switch {
 		case err == nil:
 		case errors.Is(err, io.EOF):
 			return nil
 		default:
-			return err
+			return fmt.Errorf("reading stdin: %w", err)
 		}
 	}
+}
+
+// sendStdinData sends one read's data as a stdin frame; an empty read
+// sends nothing, since an empty frame means EOF.
+//
+// Example: sendStdinData(session, frames, window, buf[:n]) per read.
+func sendStdinData(
+	session context.Context,
+	frames *commandFrameWriter,
+	window stdinWindow,
+	data []byte,
+) error {
+	if len(data) == 0 {
+		return nil
+	}
+	return sendStdinFrame(session, frames, window, data)
+}
+
+// sendStdinFrame takes a window credit, then sends one stdin frame;
+// empty data is the EOF frame.
+//
+// Example: sendStdinFrame(session, frames, window, nil) for EOF.
+func sendStdinFrame(
+	session context.Context,
+	frames *commandFrameWriter,
+	window stdinWindow,
+	data []byte,
+) error {
+	if err := window.take(session); err != nil {
+		return err
+	}
+	return frames.writeFrame(commandStreamStdin, data)
 }
 
 // commandFrameWriter serializes frames from concurrent streams.

@@ -20,7 +20,13 @@ import (
 )
 
 // Daemon is a device-side TCP server that forwards binder transactions
-// from a host-side proxy to the Android binder driver.
+// from a host-side proxy to the Android binder driver, and serves command
+// sessions (command_daemon.go) on the same listener. When a host
+// disconnects from a `_CMD` session, the service's stdin pipe is closed
+// and its remaining output is drained and discarded, so the service's
+// binder call can finish.
+//
+// Example: d, err := NewDaemon(ctx, DaemonOptionListenAddr(":7100")); d.Serve(ctx).
 type Daemon struct {
 	listenAddr string
 	driver     *kernelbinder.Driver

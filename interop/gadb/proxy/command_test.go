@@ -6,10 +6,12 @@ import (
 	"bytes"
 	"context"
 	"encoding/binary"
+	"errors"
 	"fmt"
 	"io"
 	"net"
 	"os"
+	"strconv"
 	"strings"
 	"syscall"
 	"testing"
@@ -198,6 +200,7 @@ func TestRunCommandDisconnectKillsSession(t *testing.T) {
 			_, err := fmt.Sscan(<-out.lines, &pid)
 			require.NoError(t, err)
 			require.NoError(t, syscall.Kill(pid, 0), "the process runs before the disconnect")
+			killOnCleanup(t, fmt.Sprint(pid))
 			if name != "piped leader waiting" {
 				// Let the leader exit, or stdin back up.
 				// TODO: wait for the precondition itself (leader reaped, or
@@ -253,7 +256,8 @@ func TestDaemonRejectsHostProtocolViolations(t *testing.T) {
 			conn, err := net.Dial("tcp", startCommandDaemon(t))
 			require.NoError(t, err)
 			defer conn.Close()
-			require.NoError(t, writeCommandRequest(conn, CommandRequest{Kind: CommandKindExec, Args: []string{"sleep", "100"}}))
+			// The command reports its pid so the test can always reap it.
+			require.NoError(t, writeCommandRequest(conn, CommandRequest{Kind: CommandKindExec, Args: []string{"sh", "-c", "echo $$; exec sleep 100"}}))
 			// The daemon may close the connection mid-send once it
 			// rejected the stream, so a send error is expected here.
 			sendErr := make(chan error, 1)
@@ -263,7 +267,10 @@ func TestDaemonRejectsHostProtocolViolations(t *testing.T) {
 				stream, data, err := readCommandFrame(conn)
 				require.NoError(t, err)
 				switch stream {
-				case commandStreamStdinAck, commandStreamStdout, commandStreamStderr:
+				case commandStreamStdout:
+					killOnCleanup(t, string(data))
+					continue
+				case commandStreamStdinAck, commandStreamStderr:
 					continue
 				case commandStreamError:
 					require.Contains(t, string(data), tc.wantErr)
@@ -284,16 +291,15 @@ func TestPipeStdinDeliveryClosesAtSessionEnd(t *testing.T) {
 		stdin:      make(chan []byte),
 		endSession: endSession,
 	}
-	stdinR, delivery, err := session.startStdinPipe(ctx)
+	pipe, err := session.startStdinPipe(ctx)
 	require.NoError(t, err)
-	defer stdinR.Close()
 
 	// The host leaves without an EOF frame: a reader blocked on stdin
 	// must still see EOF.
 	endSession(errHostGone)
 	read := make(chan error, 1)
 	go func() {
-		_, err := stdinR.Read(make([]byte, 1))
+		_, err := pipe.R.Read(make([]byte, 1))
 		read <- err
 	}()
 	select {
@@ -302,7 +308,43 @@ func TestPipeStdinDeliveryClosesAtSessionEnd(t *testing.T) {
 	case <-time.After(10 * time.Second):
 		t.Fatal("stdin reader never saw EOF after the session ended")
 	}
-	require.NoError(t, delivery.Finish())
+	require.NoError(t, pipe.Close())
+}
+
+// failingReader yields some data, then fails like a broken terminal.
+type failingReader struct {
+	err  error
+	sent bool
+}
+
+func (r *failingReader) Read(p []byte) (int, error) {
+	if r.sent {
+		return 0, r.err
+	}
+	r.sent = true
+	return copy(p, "partial\n"), nil
+}
+
+func TestRunCommandReportsStdinFailure(t *testing.T) {
+	t.Parallel()
+	addr := startCommandDaemon(t)
+	stdinErr := errors.New("terminal went away")
+
+	done := make(chan error, 1)
+	go func() {
+		// cat would wait for stdin forever if the failure were dropped.
+		_, err := RunCommand(context.Background(), addr, CommandRequest{
+			Kind: CommandKindExec,
+			Args: []string{"cat"},
+		}, CommandStdio{Stdin: &failingReader{err: stdinErr}})
+		done <- err
+	}()
+	select {
+	case err := <-done:
+		require.ErrorIs(t, err, stdinErr)
+	case <-time.After(10 * time.Second):
+		t.Fatal("RunCommand did not return after its stdin failed")
+	}
 }
 
 func TestParseProcStat(t *testing.T) {
@@ -346,3 +388,17 @@ func (r blockingReader) Read([]byte) (int, error) {
 type endlessReader struct{}
 
 func (endlessReader) Read(p []byte) (int, error) { return len(p), nil }
+
+// killOnCleanup kills the process whose pid pidText holds when the test
+// ends, so a failing run never leaves it behind; only processes the test
+// itself started are ever killed.
+func killOnCleanup(t *testing.T, pidText string) {
+	t.Helper()
+	pid, err := strconv.Atoi(strings.TrimSpace(pidText))
+	require.NoError(t, err, "pid line %q", pidText)
+	t.Cleanup(func() {
+		if err := syscall.Kill(pid, syscall.SIGKILL); err != nil && !errors.Is(err, syscall.ESRCH) {
+			t.Errorf("killing %d: %v", pid, err)
+		}
+	})
+}

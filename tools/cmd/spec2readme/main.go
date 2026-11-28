@@ -946,6 +946,11 @@ claude mcp add --transport stdio binder-mcp -- adb shell /data/local/tmp/binder-
 `
 }
 
+// renderInteroperability renders the README's INTEROPERABILITY section:
+// gadb (device control, the binder proxy and its command sessions) and
+// gomobile.
+//
+// Example: the {"INTEROPERABILITY", renderInteroperability()} section entry.
 func renderInteroperability() string {
 	return `<details>
 <summary><strong>gadb</strong> — Pure Go ADB for CI/CD</summary>

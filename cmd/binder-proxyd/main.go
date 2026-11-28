@@ -1,7 +1,11 @@
 //go:build linux
 
 // Binder proxy daemon — runs on an Android device, listens on TCP,
-// and forwards binder transactions from host-side clients.
+// forwards binder transactions from host-side clients and serves their
+// command sessions (programs, shells, service shell commands). When a
+// client disconnects from a service shell command (`_CMD`), the
+// service's stdin is closed and its remaining output is drained and
+// discarded, so the service's binder call can finish.
 //
 // Build:
 //

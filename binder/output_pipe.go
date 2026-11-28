@@ -75,7 +75,7 @@ func (p *OutputPipe) CloseWriteAndWait(ctx context.Context) error {
 	select {
 	case <-p.done:
 		if p.copyErr != nil {
-			return errors.Join(closeErr, fmt.Errorf("read: %w", p.copyErr))
+			return errors.Join(closeErr, fmt.Errorf("copying output: %w", p.copyErr))
 		}
 		return closeErr
 	case <-ctx.Done():

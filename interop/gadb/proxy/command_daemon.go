@@ -14,6 +14,7 @@ import (
 	"os"
 	"os/exec"
 	"strconv"
+	"sync"
 	"syscall"
 
 	"github.com/creack/pty"
@@ -205,19 +206,55 @@ func (session commandSession) stderr() commandStreamWriter {
 	return commandStreamWriter{frames: session.frames, stream: commandStreamStderr}
 }
 
-// startStdinPipe creates the stdin pipe of a piped runner and starts
-// delivering the host's stdin into its write end; the caller owns the
-// read end and Finishes the delivery.
+// stdinPipe is a piped runner's stdin: the read end the command gets and
+// the delivery feeding the write end from the host.
 //
-// Example: stdinR, delivery, err := session.startStdinPipe(ctx).
+// Example: pipe, err := session.startStdinPipe(ctx); cmd.Stdin = pipe.R.
+type stdinPipe struct {
+	R             *os.File
+	delivery      *stdinDelivery
+	closeReadOnce sync.Once
+	closeReadErr  error
+}
+
+// startStdinPipe creates a piped runner's stdin pipe and starts
+// delivering the host's stdin into its write end.
+//
+// Example: pipe, err := session.startStdinPipe(ctx); defer pipe.Close().
 func (session commandSession) startStdinPipe(
 	ctx context.Context,
-) (*os.File, *stdinDelivery, error) {
-	stdinR, stdinW, err := os.Pipe()
+) (*stdinPipe, error) {
+	r, w, err := os.Pipe()
 	if err != nil {
-		return nil, nil, fmt.Errorf("stdin pipe: %w", err)
+		return nil, fmt.Errorf("stdin pipe: %w", err)
 	}
-	return stdinR, session.startStdinDelivery(ctx, stdinW, stdinEOFClose), nil
+	return &stdinPipe{R: r, delivery: session.startStdinDelivery(ctx, w, stdinEOFClose)}, nil
+}
+
+// CloseRead closes the daemon's read end once the command has its own
+// copy, so only the command keeps the pipe readable; later calls return
+// the first result.
+//
+// Example: right after cmd.Start().
+func (p *stdinPipe) CloseRead() error {
+	p.closeReadOnce.Do(
+		// Close the read end exactly once.
+		//
+		// Example: the first of CloseRead and Close.
+		func() {
+			if err := p.R.Close(); err != nil {
+				p.closeReadErr = fmt.Errorf("closing stdin read end: %w", err)
+			}
+		})
+	return p.closeReadErr
+}
+
+// Close closes the read end (if CloseRead did not), stops the delivery
+// and closes the write end.
+//
+// Example: deferred by the runner.
+func (p *stdinPipe) Close() error {
+	return errors.Join(p.CloseRead(), p.delivery.Finish())
 }
 
 // runShellCommand sends the request's shell command to its service with
@@ -229,39 +266,21 @@ func (session commandSession) runShellCommand(
 	sm *servicemanager.ServiceManager,
 	req CommandRequest,
 ) (_ ExitCode, _err error) {
-	stdinR, delivery, err := session.startStdinPipe(ctx)
+	pipe, err := session.startStdinPipe(ctx)
 	if err != nil {
 		return 0, err
 	}
 	defer
-	// Stop stdin delivery and close the pipe's write end.
+	// Close the stdin pipe and stop its delivery.
 	//
 	// Example: after the result code arrived.
-	func() { _err = errors.Join(_err, delivery.Finish()) }()
+	func() { _err = errors.Join(_err, pipe.Close()) }()
 
-	code, err := runShellCommandWithStdin(ctx, sm, req, stdinR, session)
-	if cerr := stdinR.Close(); cerr != nil {
-		err = errors.Join(err, fmt.Errorf("closing stdin: %w", cerr))
-	}
-	return code, err
-}
-
-// runShellCommandWithStdin looks the service up and runs its shell
-// command with stdinR as stdin.
-//
-// Example: runShellCommand's body between pipe setup and teardown.
-func runShellCommandWithStdin(
-	ctx context.Context,
-	sm *servicemanager.ServiceManager,
-	req CommandRequest,
-	stdinR *os.File,
-	session commandSession,
-) (ExitCode, error) {
 	svc, err := sm.GetService(ctx, servicemanager.ServiceName(req.Args[0]))
 	if err != nil {
 		return 0, err
 	}
-	code, err := shellcommand.Run(ctx, svc, req.Args[1:], shellcommand.Stdio{Stdin: stdinR, Stdout: session.stdout(), Stderr: session.stderr()})
+	code, err := shellcommand.Run(ctx, svc, req.Args[1:], shellcommand.Stdio{Stdin: pipe.R, Stdout: session.stdout(), Stderr: session.stderr()})
 	return ExitCode(code), err
 }
 
@@ -277,25 +296,21 @@ func (session commandSession) runExecPiped(
 	if err != nil {
 		return 0, err
 	}
-	stdinR, delivery, err := session.startStdinPipe(ctx)
+	pipe, err := session.startStdinPipe(ctx)
 	if err != nil {
 		return 0, err
 	}
 	defer
-	// Stop stdin delivery and close the pipe's write end.
+	// Close the stdin pipe and stop its delivery.
 	//
 	// Example: after the command exited.
-	func() { _err = errors.Join(_err, delivery.Finish()) }()
+	func() { _err = errors.Join(_err, pipe.Close()) }()
 
-	cmd.Stdin, cmd.Stdout, cmd.Stderr = stdinR, session.stdout(), session.stderr()
-	startErr := cmd.Start()
-	// The child has its own copy now (os/exec does not close a
+	cmd.Stdin, cmd.Stdout, cmd.Stderr = pipe.R, session.stdout(), session.stderr()
+	// The child has its own copy after Start (os/exec does not close a
 	// caller-supplied *os.File); ours would keep the pipe readable.
-	if cerr := stdinR.Close(); cerr != nil {
-		startErr = errors.Join(startErr, fmt.Errorf("closing stdin: %w", cerr))
-	}
-	if startErr != nil {
-		return 0, fmt.Errorf("starting %q: %w", cmd.Path, startErr)
+	if err := errors.Join(cmd.Start(), pipe.CloseRead()); err != nil {
+		return 0, fmt.Errorf("starting %q: %w", cmd.Path, err)
 	}
 	stopKill := killProcessSessionOnEnd(ctx, cmd.Process.Pid)
 	// Wait also waits for the output copiers, so a leftover job
@@ -377,14 +392,15 @@ type stdinDelivery struct {
 	eofPolicy stdinEOFPolicy
 	stop      chan struct{}
 	done      chan struct{}
-	// stopCloseOnEnd cancels closing dst when the session ends.
-	stopCloseOnEnd func() bool
+	closeOnce sync.Once
+	closeErr  error
 	// inputGone is set once the destination no longer takes input; it is
 	// owned by the delivery goroutine.
 	inputGone bool
 }
 
-// startStdinDelivery starts delivering stdin into dst under eofPolicy.
+// startStdinDelivery starts delivering stdin into dst under eofPolicy;
+// under stdinEOFClose it also closes dst when the session ends.
 //
 // Example: session.startStdinDelivery(ctx, stdinW, stdinEOFClose).
 func (session commandSession) startStdinDelivery(
@@ -397,23 +413,18 @@ func (session commandSession) startStdinDelivery(
 		eofPolicy: eofPolicy,
 		stop:      make(chan struct{}),
 		done:      make(chan struct{}),
-		stopCloseOnEnd:
-		// No close-on-end to cancel under stdinEOFIgnore.
-		//
-		// Example: a terminal delivery's Finish.
-		func() bool { return false },
 	}
-	if eofPolicy == stdinEOFClose {
-		delivery.stopCloseOnEnd = context.AfterFunc(ctx,
+	switch eofPolicy {
+	case stdinEOFClose:
+		observability.Go(ctx,
 			// Give a reader still blocked on stdin its EOF once the
 			// session ends, also unblocking a pending write.
 			//
 			// Example: a shell command reading stdin when the host leaves.
-			func() {
-				if err := dst.Close(); err != nil && !errors.Is(err, os.ErrClosed) {
-					logger.Debugf(ctx, "closing stdin at session end: %v", err)
-				}
-			})
+			func(ctx context.Context) { delivery.closeAtSessionEnd(ctx) })
+	case stdinEOFIgnore:
+	default:
+		panic(fmt.Sprintf("stdin delivery: unknown EOF policy %d", eofPolicy))
 	}
 	observability.Go(ctx,
 		// Deliver and acknowledge stdin frames until Finish.
@@ -426,6 +437,37 @@ func (session commandSession) startStdinDelivery(
 	return delivery
 }
 
+// closeAtSessionEnd closes the destination when ctx ends, unless Finish
+// comes first.
+//
+// Example: the host disconnects while a service reads stdin.
+func (delivery *stdinDelivery) closeAtSessionEnd(ctx context.Context) {
+	select {
+	case <-ctx.Done():
+		if err := delivery.closeDestination(); err != nil {
+			logger.Debugf(ctx, "closing stdin at session end: %v", err)
+		}
+	case <-delivery.stop:
+	}
+}
+
+// closeDestination closes the destination exactly once, from whichever
+// comes first: the EOF frame, the session end or Finish.
+//
+// Example: a pipe's write end at the host's EOF.
+func (delivery *stdinDelivery) closeDestination() error {
+	delivery.closeOnce.Do(
+		// Close the destination exactly once.
+		//
+		// Example: the first of EOF, session end and Finish.
+		func() {
+			if err := delivery.dst.Close(); err != nil {
+				delivery.closeErr = fmt.Errorf("closing stdin write end: %w", err)
+			}
+		})
+	return delivery.closeErr
+}
+
 // run is the delivery loop: each frame is delivered, then acknowledged.
 //
 // Example: started by startStdinDelivery.
@@ -434,29 +476,44 @@ func (delivery *stdinDelivery) run(
 	session commandSession,
 ) {
 	for {
-		select {
-		case data := <-session.stdin:
-			if err := delivery.deliver(ctx, data); err != nil {
-				session.endSession(err)
-				return
-			}
-			if err := session.frames.writeFrame(commandStreamStdinAck, nil); err != nil {
-				session.endSession(fmt.Errorf("%w: %w", errHostGone, err))
-				return
-			}
-		case <-delivery.stop:
+		data, ok := delivery.next(ctx, session.stdin)
+		if !ok {
 			return
-		case <-ctx.Done():
+		}
+		if err := delivery.deliver(ctx, data); err != nil {
+			session.endSession(err)
+			return
+		}
+		if err := session.frames.writeFrame(commandStreamStdinAck, nil); err != nil {
+			session.endSession(fmt.Errorf("%w: %w", errHostGone, err))
 			return
 		}
 	}
 }
 
-// deliver writes one stdin frame per the EOF policy. Once the destination
-// no longer takes input — closed by Finish or the session end
-// (os.ErrClosed), nobody reading the pipe (EPIPE), or the terminal's
-// slave side gone (EIO) — further input is discarded. Any other failure
-// is returned as the session's end cause.
+// next waits for the next queued stdin frame; ok is false once Finish
+// or the session end stops the delivery.
+//
+// Example: data, ok := delivery.next(ctx, session.stdin).
+func (delivery *stdinDelivery) next(
+	ctx context.Context,
+	stdin <-chan []byte,
+) (_ []byte, ok bool) {
+	select {
+	case data := <-stdin:
+		return data, true
+	case <-delivery.stop:
+		return nil, false
+	case <-ctx.Done():
+		return nil, false
+	}
+}
+
+// deliver writes one stdin frame, or applies the EOF policy to an empty
+// one. Once the destination no longer takes input — closed by Finish or
+// the session end (os.ErrClosed), nobody reading the pipe (EPIPE), or
+// the terminal's slave side gone (EIO) — further input is discarded.
+// Any other failure is returned as the session's end cause.
 //
 // Example: delivery.deliver(ctx, []byte("y\n")).
 func (delivery *stdinDelivery) deliver(
@@ -466,14 +523,8 @@ func (delivery *stdinDelivery) deliver(
 	switch {
 	case delivery.inputGone:
 		return nil
-	case len(data) == 0 && delivery.eofPolicy == stdinEOFClose:
-		delivery.inputGone = true
-		if err := delivery.dst.Close(); err != nil && !errors.Is(err, os.ErrClosed) {
-			return fmt.Errorf("closing stdin: %w", err)
-		}
-		return nil
 	case len(data) == 0:
-		return nil
+		return delivery.deliverEOF()
 	}
 	_, err := delivery.dst.Write(data)
 	switch {
@@ -488,20 +539,31 @@ func (delivery *stdinDelivery) deliver(
 	}
 }
 
+// deliverEOF applies the EOF policy to the host's EOF frame.
+//
+// Example: a pipe's write end closes, so the command reads EOF.
+func (delivery *stdinDelivery) deliverEOF() error {
+	switch delivery.eofPolicy {
+	case stdinEOFClose:
+		delivery.inputGone = true
+		return delivery.closeDestination()
+	case stdinEOFIgnore:
+		return nil
+	default:
+		return fmt.Errorf("stdin delivery: unknown EOF policy %d", delivery.eofPolicy)
+	}
+}
+
 // Finish stops the delivery, closes its destination and waits for the
 // loop to end. The close unblocks a pending pipe write; a pending
 // terminal write ends only once the slave side is gone (EIO).
 //
 // Example: deferred by the runner once the command finished.
 func (delivery *stdinDelivery) Finish() error {
-	delivery.stopCloseOnEnd()
 	close(delivery.stop)
-	err := delivery.dst.Close()
+	err := delivery.closeDestination()
 	<-delivery.done
-	if err != nil && !errors.Is(err, os.ErrClosed) {
-		return fmt.Errorf("closing stdin: %w", err)
-	}
-	return nil
+	return err
 }
 
 // killProcessSessionOnEnd kills every process of process session sid
