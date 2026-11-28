@@ -1,3 +1,14 @@
 parcelables:
     - name: Bundle
       native_parcelable: true
+    # BatteryProperty.writeToParcel writes mValueString after mValueLong only
+    # on frameworks that have the field (the vendored source does; Android 14,
+    # e.g. Pixel 6a SDK 34, writes the long alone), so gate on the device's
+    # framework.
+    - name: BatteryProperty
+      java_wire_format:
+        - name: ValueLong
+          write_method: int64
+        - name: ValueString
+          write_method: string8
+          condition: dexfield:android.os.BatteryProperty.mValueString

@@ -53,6 +53,11 @@ func (p *BatteryPropertiesRegistrarProxy) GetProperty(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryPropertiesRegistrar+"."+MethodIBatteryPropertiesRegistrarGetProperty, "request", _cleanupErr)
 		}
 	}()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetWireFeatures(_capabilities.WireFeatures)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBatteryPropertiesRegistrar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryPropertiesRegistrar, MethodIBatteryPropertiesRegistrarGetProperty)
 	_compiledDescs := []string{
@@ -97,6 +102,14 @@ func (p *BatteryPropertiesRegistrarProxy) GetProperty(
 	if !_replyOwned {
 		return _result, _outProp, fmt.Errorf("%s: expected a non-nil reply distinct from the request", DescriptorIBatteryPropertiesRegistrar+"."+MethodIBatteryPropertiesRegistrarGetProperty)
 	}
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	if _reply.WireFeatures() == nil {
+		_reply.SetWireFeatures(_data.WireFeatures())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _outProp, _err
@@ -200,8 +213,19 @@ func (s *BatteryPropertiesRegistrarStub) OnTransaction(
 		var _arg_prop BatteryProperty
 		_result, _arg_prop, _err = s.Impl.GetProperty(ctx, _arg_id)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetWireFeatures(_data.WireFeatures())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -210,6 +234,7 @@ func (s *BatteryPropertiesRegistrarStub) OnTransaction(
 		if _err := _arg_prop.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIBatteryPropertiesRegistrarScheduleUpdate:
 		var _err error

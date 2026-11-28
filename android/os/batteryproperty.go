@@ -2,6 +2,7 @@ package os
 
 import (
 	"context"
+	"fmt"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -24,7 +25,11 @@ func (s *BatteryProperty) MarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt64(s.ValueLong)
-	p.WriteString(s.ValueString)
+	if _featureOn, _featureKnown := p.Feature("dexfield:android.os.BatteryProperty.mValueString"); !_featureKnown {
+		return fmt.Errorf("BatteryProperty.ValueString: wire feature dexfield:android.os.BatteryProperty.mValueString state is unknown")
+	} else if _featureOn {
+		p.WriteString(s.ValueString)
+	}
 	return nil
 }
 
@@ -36,9 +41,13 @@ func (s *BatteryProperty) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
-	s.ValueString, _err = p.ReadString()
-	if _err != nil {
-		return _err
+	if _featureOn, _featureKnown := p.Feature("dexfield:android.os.BatteryProperty.mValueString"); !_featureKnown {
+		return fmt.Errorf("BatteryProperty.ValueString: wire feature dexfield:android.os.BatteryProperty.mValueString state is unknown")
+	} else if _featureOn {
+		s.ValueString, _err = p.ReadString()
+		if _err != nil {
+			return _err
+		}
 	}
 	return nil
 }
