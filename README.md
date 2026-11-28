@@ -2396,7 +2396,7 @@ defer sess.Close(ctx)
 binder-proxyd also serves command sessions on the same `-listen`
 address: a program (`exec`), an interactive shell on a pseudo-terminal,
 or a service's shell command (`_CMD`), run as the daemon's user with
-streamed stdin/stdout/stderr and the exit status (`proxy.RunCommand`,
+streamed stdin/stdout/stderr and the exit code (`proxy.RunCommand`,
 `bindercli remote` / `service shell-command --proxy`). There is no
 authentication, and the default `-listen :7100` accepts connections on
 all interfaces; pass `-listen 127.0.0.1:7100` to keep it local.
