@@ -75,27 +75,48 @@ func NewDaemon(
 	}, nil
 }
 
-// Serve accepts TCP connections and handles binder transactions.
-// Blocks until ctx is cancelled.
+// Serve accepts TCP connections on the listen address and serves each:
+// binder transactions forwarded from host-side proxies, and command
+// sessions (programs, shells, service shell commands; see RunCommand).
+// It blocks until ctx is cancelled.
+//
+// Example: go d.Serve(ctx) after NewDaemon(ctx, DaemonOptionListenAddr(":7100")).
 func (d *Daemon) Serve(
 	ctx context.Context,
 ) (_err error) {
 	logger.Tracef(ctx, "Serve")
-	defer func() { logger.Tracef(ctx, "/Serve: %v", _err) }()
+	defer
+	// Trace the result.
+	//
+	// Example: "/Serve: context canceled".
+	func() { logger.Tracef(ctx, "/Serve: %v", _err) }()
 
 	ln, err := net.Listen("tcp", d.listenAddr)
 	if err != nil {
 		return fmt.Errorf("listening on %s: %w", d.listenAddr, err)
 	}
-	defer ln.Close()
+	defer
+	// Close the listener; ctx ending may have closed it already.
+	//
+	// Example: after Accept failed.
+	func() {
+		if err := ln.Close(); err != nil && !errors.Is(err, net.ErrClosed) {
+			_err = errors.Join(_err, fmt.Errorf("closing listener: %w", err))
+		}
+	}()
 
 	logger.Debugf(ctx, "daemon listening on %s", ln.Addr())
 
-	// Close the listener when the context is cancelled so Accept unblocks.
-	go func() {
-		<-ctx.Done()
-		ln.Close()
-	}()
+	stop := context.AfterFunc(ctx,
+		// Close the listener when ctx ends so Accept unblocks.
+		//
+		// Example: SIGTERM cancels binder-proxyd's ctx.
+		func() {
+			if err := ln.Close(); err != nil && !errors.Is(err, net.ErrClosed) {
+				logger.Debugf(ctx, "closing listener: %v", err)
+			}
+		})
+	defer stop()
 
 	for {
 		conn, err := ln.Accept()
@@ -126,7 +147,8 @@ func (d *Daemon) Close(
 
 // serveConnection processes requests on a single TCP connection: an
 // optional capability negotiation, then transactions and wire feature
-// queries, or one command session that takes the connection over.
+// queries, or one command session that takes the connection over. It is
+// the connection's only closer.
 //
 // Example: Serve runs it per accepted connection.
 func (d *Daemon) serveConnection(
@@ -134,81 +156,121 @@ func (d *Daemon) serveConnection(
 	conn net.Conn,
 ) {
 	defer
-	// Close the connection; a command session may have closed it already.
+	// Close the connection once its requests are done.
 	//
-	// Example: after the client hung up.
+	// TODO: closing while a command session's host stdin is still unread
+	// makes the kernel reset the connection, which can drop queued output
+	// and the exit frame; shut down the write side after the final
+	// frame, then drain host input until EOF before closing.
+	//
+	// Example: after the client hung up, or a command session ended.
 	func() {
-		if err := conn.Close(); err != nil && !errors.Is(err, net.ErrClosed) {
+		if err := conn.Close(); err != nil {
 			logger.Debugf(ctx, "closing connection: %v", err)
 		}
 	}()
 	first := true
 
-	for {
-		select {
-		case <-ctx.Done():
-			return
-		default:
-		}
-
+	for ctx.Err() == nil {
 		var length uint32
 		if err := binary.Read(conn, binary.BigEndian, &length); err != nil {
 			logger.Debugf(ctx, "reading request length: %v", err)
 			return
 		}
-		if length == capabilitiesMarker {
-			if !first {
-				logger.Debugf(ctx, "capability request must be first")
+		switch length {
+		case capabilitiesMarker:
+			if !d.answerCapabilities(ctx, conn, first) {
 				return
 			}
-			first = false
-			if err := readCapabilitiesRequest(conn); err != nil {
-				logger.Debugf(ctx, "reading capability request: %v", err)
-				return
-			}
-			if err := writeCapabilitiesResponse(conn, d.transport.ProtocolCapabilities()); err != nil {
-				logger.Debugf(ctx, "writing capability response: %v", err)
-				return
-			}
-			continue
-		}
-		if length == commandRequestMarker {
+		case commandRequestMarker:
 			// A command session owns the rest of the connection.
 			d.serveCommand(ctx, conn)
 			return
-		}
-		if length == wireFeatureQueryMarker {
-			if first {
-				logger.Debugf(ctx, "wire feature query before capability negotiation")
+		case wireFeatureQueryMarker:
+			if !d.answerWireFeatureQuery(ctx, conn, first) {
 				return
 			}
-			name, err := readWireFeatureQuery(conn)
-			if err != nil {
-				logger.Debugf(ctx, "reading wire feature query: %v", err)
+		default:
+			if !d.serveTransaction(ctx, conn, length) {
 				return
 			}
-			if err := writeWireFeatureAnswer(conn, d.transport.ProtocolCapabilities().WireFeatures, name); err != nil {
-				logger.Debugf(ctx, "writing wire feature answer: %v", err)
-				return
-			}
-			continue
 		}
 		first = false
-		descriptor, code, flags, data, err := readRequestBody(conn, length)
-		if err != nil {
-			logger.Debugf(ctx, "reading request: %v", err)
-			return
-		}
-
-		logger.Debugf(ctx, "request: descriptor=%s code=%d flags=%d data_len=%d", descriptor, code, flags, len(data))
-
-		replyData, statusCode := d.executeTransaction(ctx, descriptor, code, flags, data)
-
-		if err := WriteResponse(conn, statusCode, replyData); err != nil {
-			logger.Debugf(ctx, "writing response: %v", err)
-			return
-		}
 	}
+}
+
+// answerCapabilities answers a capability request, which must be the
+// connection's first; it reports whether the connection may continue.
+//
+// Example: the host's NewRemoteTransport handshake.
+func (d *Daemon) answerCapabilities(
+	ctx context.Context,
+	conn net.Conn,
+	first bool,
+) bool {
+	if !first {
+		logger.Debugf(ctx, "capability request must be first")
+		return false
+	}
+	if err := readCapabilitiesRequest(conn); err != nil {
+		logger.Debugf(ctx, "reading capability request: %v", err)
+		return false
+	}
+	if err := writeCapabilitiesResponse(conn, d.transport.ProtocolCapabilities()); err != nil {
+		logger.Debugf(ctx, "writing capability response: %v", err)
+		return false
+	}
+	return true
+}
+
+// answerWireFeatureQuery answers one wire feature query, which must follow
+// capability negotiation; it reports whether the connection may continue.
+//
+// Example: the host asks for an aconfig flag's state.
+func (d *Daemon) answerWireFeatureQuery(
+	ctx context.Context,
+	conn net.Conn,
+	first bool,
+) bool {
+	if first {
+		logger.Debugf(ctx, "wire feature query before capability negotiation")
+		return false
+	}
+	name, err := readWireFeatureQuery(conn)
+	if err != nil {
+		logger.Debugf(ctx, "reading wire feature query: %v", err)
+		return false
+	}
+	if err := writeWireFeatureAnswer(conn, d.transport.ProtocolCapabilities().WireFeatures, name); err != nil {
+		logger.Debugf(ctx, "writing wire feature answer: %v", err)
+		return false
+	}
+	return true
+}
+
+// serveTransaction reads one transaction request of the given length,
+// executes it and writes the response; it reports whether the
+// connection may continue.
+//
+// Example: a host-side proxy's IThermalService call.
+func (d *Daemon) serveTransaction(
+	ctx context.Context,
+	conn net.Conn,
+	length uint32,
+) bool {
+	descriptor, code, flags, data, err := readRequestBody(conn, length)
+	if err != nil {
+		logger.Debugf(ctx, "reading request: %v", err)
+		return false
+	}
+	logger.Debugf(ctx, "request: descriptor=%s code=%d flags=%d data_len=%d", descriptor, code, flags, len(data))
+
+	replyData, statusCode := d.executeTransaction(ctx, descriptor, code, flags, data)
+	if err := WriteResponse(conn, statusCode, replyData); err != nil {
+		logger.Debugf(ctx, "writing response: %v", err)
+		return false
+	}
+	return true
 }
 
 // statusTransactFailed is the status code returned when the transaction

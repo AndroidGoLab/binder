@@ -135,7 +135,8 @@ func transactShellCommand(
 	b binder.IBinder,
 	args []string,
 	stdin *os.File,
-	stdout, stderr *binder.OutputPipe,
+	stdout *binder.OutputPipe,
+	stderr *binder.OutputPipe,
 	resultReceiver binder.IBinder,
 ) (_err error) {
 	data := parcel.New()

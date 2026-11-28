@@ -24,6 +24,9 @@ import (
 	"github.com/AndroidGoLab/binder/interop/gadb/proxy"
 )
 
+// main parses -listen and runs the daemon until SIGINT or SIGTERM.
+//
+// Example: `adb shell /data/local/tmp/binder-proxyd -listen 0.0.0.0:7100`.
 func main() {
 	listenAddr := flag.String("listen", ":7100", "TCP address to listen on; an empty host (the default) or 0.0.0.0 listens on all interfaces, 127.0.0.1 on loopback only")
 	flag.Parse()
@@ -37,7 +40,13 @@ func main() {
 	}
 }
 
-func run(ctx context.Context, listenAddr string) error {
+// run creates the daemon on listenAddr and serves until ctx ends.
+//
+// Example: run(ctx, ":7100").
+func run(
+	ctx context.Context,
+	listenAddr string,
+) error {
 	daemon, err := proxy.NewDaemon(ctx, proxy.DaemonOptionListenAddr(listenAddr))
 	if err != nil {
 		return fmt.Errorf("creating daemon: %w", err)

@@ -481,7 +481,7 @@ func newServiceShellCommandCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			return exitCodeResult(int(code))
+			return exitCodeResult(proxy.ExitCode(code))
 		},
 	}
 	addProxyFlag(cmd.Flags())

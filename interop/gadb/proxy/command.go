@@ -211,7 +211,9 @@ const (
 type CommandStdio struct {
 	// Stdin is forwarded until EOF; nil sends EOF at once. A read error
 	// other than io.EOF ends the session (see RunCommand).
-	Stdin  io.Reader
+	Stdin io.Reader
+	// Stdout and Stderr receive the command's output; both are required
+	// (io.Discard drops a stream).
 	Stdout io.Writer
 	Stderr io.Writer
 }
@@ -244,6 +246,9 @@ func RunCommand(
 
 	if err := req.validate(); err != nil {
 		return 0, err
+	}
+	if stdio.Stdout == nil || stdio.Stderr == nil {
+		return 0, fmt.Errorf("command stdout and stderr writers are required (use io.Discard to drop output)")
 	}
 	var dialer net.Dialer
 	conn, err := dialer.DialContext(ctx, "tcp", addr)
@@ -396,12 +401,12 @@ func applyOutputFrame(
 ) (_ ExitCode, final bool, _ error) {
 	switch stream {
 	case commandStreamStdout:
-		if _, err := writerOrDiscard(stdio.Stdout).Write(data); err != nil {
+		if _, err := stdio.Stdout.Write(data); err != nil {
 			return 0, false, fmt.Errorf("writing stdout: %w", err)
 		}
 		return 0, false, nil
 	case commandStreamStderr:
-		if _, err := writerOrDiscard(stdio.Stderr).Write(data); err != nil {
+		if _, err := stdio.Stderr.Write(data); err != nil {
 			return 0, false, fmt.Errorf("writing stderr: %w", err)
 		}
 		return 0, false, nil
@@ -417,16 +422,6 @@ func applyOutputFrame(
 	default:
 		return 0, false, fmt.Errorf("unexpected command stream %d", stream)
 	}
-}
-
-// writerOrDiscard returns w, or io.Discard for nil.
-//
-// Example: a caller ignoring stderr passes nil.
-func writerOrDiscard(w io.Writer) io.Writer {
-	if w == nil {
-		return io.Discard
-	}
-	return w
 }
 
 // forwardStdin sends r as stdin frames, then an empty EOF frame, each

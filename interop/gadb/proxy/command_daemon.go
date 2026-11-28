@@ -59,8 +59,9 @@ var errHostGone = errors.New("host disconnected")
 // Example: errors.Is(cause, errProtocolViolation) after an unknown frame.
 var errProtocolViolation = errors.New("protocol violation")
 
-// serveCommand runs one command session on conn. The session owns the
-// connection for good: it closes conn when it returns.
+// serveCommand runs one command session on conn and ends the session
+// when it returns; the session owns the connection until then, and its
+// caller (serveConnection) closes it.
 //
 // TODO: a frame write to a host that vanished without FIN/RST blocks
 // until TCP gives up (as does OutputPipe.Close behind it); set
@@ -71,20 +72,6 @@ func (d *Daemon) serveCommand(
 	ctx context.Context,
 	conn net.Conn,
 ) {
-	defer
-	// Close the session's connection; a double close is expected.
-	//
-	// TODO: closing while host stdin is still unread makes the kernel
-	// reset the connection, which can drop queued output and the exit
-	// frame; shut down the write side after the final frame, then drain
-	// host input until EOF before closing.
-	//
-	// Example: after the exit frame was written.
-	func() {
-		if err := conn.Close(); err != nil && !errors.Is(err, net.ErrClosed) {
-			logger.Debugf(ctx, "closing command connection: %v", err)
-		}
-	}()
 	ctx, endSession := context.WithCancelCause(ctx)
 	defer endSession(nil)
 	frames := &commandFrameWriter{w: conn}
@@ -144,7 +131,7 @@ func (d *Daemon) runCommand(
 		return session.runShellCommand(ctx, d.sm, req)
 	case CommandKindExec:
 		if req.TTY != nil {
-			return session.runTerminal(ctx, req)
+			return session.runExecTerminal(ctx, req)
 		}
 		return session.runExecPiped(ctx, req)
 	default:
@@ -189,7 +176,7 @@ func readHostFrames(
 // commandSession is what the runners share: the output frames, the
 // queued stdin frames and the session's end.
 //
-// Example: commandSession{frames, stdin, endSession}.runTerminal(ctx, req).
+// Example: commandSession{frames, stdin, endSession}.runExecTerminal(ctx, req).
 type commandSession struct {
 	frames     *commandFrameWriter
 	stdin      <-chan []byte
@@ -319,10 +306,10 @@ func (session commandSession) runExecPiped(
 	return code, errors.Join(err, closeErr)
 }
 
-// runTerminal runs an exec command on a new pseudo-terminal.
+// runExecTerminal runs an exec command on a new pseudo-terminal.
 //
 // Example: an interactive shell.
-func (session commandSession) runTerminal(
+func (session commandSession) runExecTerminal(
 	ctx context.Context,
 	req CommandRequest,
 ) (_ ExitCode, _err error) {

@@ -36,8 +36,8 @@ func (e exitCodeError) Error() string {
 // exitCodeResult maps a command's exit code to RunE's result: nil for 0,
 // otherwise an exitCodeError.
 //
-// Example: return exitCodeResult(int(code)).
-func exitCodeResult(code int) error {
+// Example: return exitCodeResult(code).
+func exitCodeResult(code proxy.ExitCode) error {
 	if code == 0 {
 		return nil
 	}
@@ -107,7 +107,7 @@ func newRemoteShellCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			return exitCodeResult(int(code))
+			return exitCodeResult(code)
 		},
 	}
 	// Flags after the command belong to it: `shell ls -l`.
@@ -128,7 +128,7 @@ func runRemote(
 	if err != nil {
 		return err
 	}
-	return exitCodeResult(int(code))
+	return exitCodeResult(code)
 }
 
 // commandStdio lends this process's standard streams to a remote command.

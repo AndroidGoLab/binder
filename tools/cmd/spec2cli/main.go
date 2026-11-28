@@ -2788,7 +2788,8 @@ func writeMethodCmd(
 
 // writeParamFlag emits the cobra flag registration for one method
 // parameter by parameter kind, and marks every non-optional, non-nullable
-// parameter's flag required.
+// parameter's flag required; the per-field flags emitted for a known
+// struct parameter are not marked required.
 //
 // Example: an int32 parameter `id` emits
 // `cmd.Flags().Int32("id", 0, "id (int32)")` and

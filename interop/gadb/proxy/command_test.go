@@ -13,6 +13,7 @@ import (
 	"os"
 	"strconv"
 	"strings"
+	"sync/atomic"
 	"syscall"
 	"testing"
 	"time"
@@ -72,7 +73,7 @@ func TestRunCommandStdinBeyondWindowIsAcknowledged(t *testing.T) {
 	code, err := RunCommand(context.Background(), addr, CommandRequest{
 		Kind: CommandKindExec,
 		Args: []string{"cat"},
-	}, CommandStdio{Stdin: strings.NewReader(input), Stdout: &out})
+	}, CommandStdio{Stdin: strings.NewReader(input), Stdout: &out, Stderr: io.Discard})
 	require.NoError(t, err)
 	require.Equal(t, ExitCode(0), code)
 	require.Equal(t, len(input), out.Len())
@@ -96,7 +97,7 @@ func TestRunCommandTerminal(t *testing.T) {
 		Kind: CommandKindExec,
 		Args: []string{"sh", "-c", "tty; stty size"},
 		TTY:  &WindowSize{Rows: 33, Cols: 101},
-	}, CommandStdio{Stdout: &out})
+	}, CommandStdio{Stdout: &out, Stderr: io.Discard})
 	require.NoError(t, err)
 	require.Equal(t, ExitCode(0), code)
 	require.Contains(t, out.String(), "/dev/pts/")
@@ -110,8 +111,52 @@ func TestRunCommandReportsDaemonError(t *testing.T) {
 	_, err := RunCommand(context.Background(), addr, CommandRequest{
 		Kind: CommandKindExec,
 		Args: []string{"/nonexistent/program"},
-	}, CommandStdio{})
+	}, CommandStdio{Stdout: io.Discard, Stderr: io.Discard})
 	require.ErrorContains(t, err, "daemon:")
+}
+
+func TestRunCommandRequiresOutputWriters(t *testing.T) {
+	t.Parallel()
+	_, err := RunCommand(context.Background(), "127.0.0.1:1", CommandRequest{Kind: CommandKindExec, Args: []string{"true"}}, CommandStdio{Stdout: io.Discard})
+	require.ErrorContains(t, err, "writers are required")
+}
+
+// closeCountingConn counts Close calls on a connection.
+type closeCountingConn struct {
+	net.Conn
+	closes atomic.Int32
+}
+
+func (c *closeCountingConn) Close() error {
+	c.closes.Add(1)
+	return c.Conn.Close()
+}
+
+func TestServeConnectionClosesCommandConnectionOnce(t *testing.T) {
+	t.Parallel()
+	server, client := net.Pipe()
+	defer client.Close()
+	conn := &closeCountingConn{Conn: server}
+	done := make(chan struct{})
+	go func() {
+		defer close(done)
+		(&Daemon{}).serveConnection(context.Background(), conn)
+	}()
+
+	require.NoError(t, writeCommandRequest(client, CommandRequest{Kind: CommandKindExec, Args: []string{"true"}}))
+	for {
+		stream, _, err := readCommandFrame(client)
+		require.NoError(t, err)
+		if stream == commandStreamExit {
+			break
+		}
+	}
+	select {
+	case <-done:
+	case <-time.After(10 * time.Second):
+		t.Fatal("serveConnection did not return after the command session")
+	}
+	require.Equal(t, int32(1), conn.closes.Load(), "the connection must have exactly one closer")
 }
 
 func TestCommandRequestRoundTrip(t *testing.T) {
@@ -193,7 +238,7 @@ func TestRunCommandDisconnectKillsSession(t *testing.T) {
 			}
 			done := make(chan error, 1)
 			go func() {
-				_, err := RunCommand(ctx, addr, req, CommandStdio{Stdin: stdin, Stdout: out})
+				_, err := RunCommand(ctx, addr, req, CommandStdio{Stdin: stdin, Stdout: out, Stderr: io.Discard})
 				done <- err
 			}()
 			var pid int
@@ -342,7 +387,7 @@ func TestRunCommandReportsStdinFailure(t *testing.T) {
 				_, err := RunCommand(context.Background(), addr, CommandRequest{
 					Kind: CommandKindExec,
 					Args: []string{"cat"},
-				}, CommandStdio{Stdin: &failingReader{err: stdinErr}})
+				}, CommandStdio{Stdin: &failingReader{err: stdinErr}, Stdout: io.Discard, Stderr: io.Discard})
 				done <- err
 			}()
 			select {
