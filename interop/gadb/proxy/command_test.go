@@ -243,7 +243,10 @@ func TestDaemonRejectsHostProtocolViolations(t *testing.T) {
 			require.NoError(t, err)
 			defer conn.Close()
 			require.NoError(t, writeCommandRequest(conn, CommandRequest{Kind: CommandKindExec, Args: []string{"sleep", "100"}}))
-			go tc.frames(&commandFrameWriter{w: conn})
+			// The daemon may close the connection mid-send once it
+			// rejected the stream, so a send error is expected here.
+			sendErr := make(chan error, 1)
+			go func() { sendErr <- tc.frames(&commandFrameWriter{w: conn}) }()
 
 			for {
 				stream, data, err := readCommandFrame(conn)
