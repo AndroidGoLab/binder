@@ -58,8 +58,9 @@ func run(
 	// One call: older services cap the reply at the inout count, newer ones
 	// (android16-qpr1+) dropped count and return every port. The result is
 	// len(ports) either way; count comes back unchanged when the device
-	// dropped it.
-	generation, _, ports, err := policy.ListAudioPorts(ctx, role, portType, common.Int{Value: request}, int(request))
+	// dropped it. The out array is requested with length 0, since the C++
+	// server appends to the vector it allocates from that length.
+	generation, _, ports, err := policy.ListAudioPorts(ctx, role, portType, common.Int{Value: request}, 0)
 	if err != nil {
 		return fmt.Errorf("listAudioPorts: %w", err)
 	}
