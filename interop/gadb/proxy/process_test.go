@@ -8,6 +8,7 @@ import (
 	"encoding/binary"
 	"fmt"
 	"net"
+	"os"
 	"strings"
 	"syscall"
 	"testing"
@@ -143,9 +144,10 @@ func TestRunProcessDisconnectKillsSession(t *testing.T) {
 	go func() {
 		_, err := RunProcess(ctx, addr, ProcessRequest{
 			Kind: ProcessKindExec,
-			// set -m puts the job into its own process group, as an
-			// interactive shell does; it must still die with the session.
-			Args: []string{"sh", "-c", "set -m; sleep 100 & echo $!; wait"},
+			// The helper moves into its own process group, as an
+			// interactive shell does with each job, then reports its pid;
+			// it must still die with the session.
+			Args: []string{"sh", "-c", ownGroupSleeperEnv + "=1 " + os.Args[0] + " -test.run=^TestHelperOwnGroupSleeper$ & wait"},
 		}, ProcessStdio{Stdin: blockingReader{ctx}, Stdout: out})
 		done <- err
 	}()
@@ -160,6 +162,23 @@ func TestRunProcessDisconnectKillsSession(t *testing.T) {
 		return syscall.Kill(pid, 0) == syscall.ESRCH
 	}, 10*time.Second, 20*time.Millisecond, "the grandchild must die with the session")
 }
+
+// TestHelperOwnGroupSleeper is not a test: run by
+// TestRunProcessDisconnectKillsSession with ownGroupSleeperEnv set, it
+// leaves its process group, prints its pid and sleeps.
+func TestHelperOwnGroupSleeper(t *testing.T) {
+	if os.Getenv(ownGroupSleeperEnv) != "1" {
+		t.Skip("helper process only")
+	}
+	if err := syscall.Setpgid(0, 0); err != nil {
+		t.Fatal(err)
+	}
+	fmt.Println(os.Getpid())
+	time.Sleep(100 * time.Second)
+}
+
+// ownGroupSleeperEnv enables TestHelperOwnGroupSleeper.
+const ownGroupSleeperEnv = "PROXY_TEST_OWN_GROUP_SLEEPER"
 
 // blockingReader is a stdin that never ends before ctx does.
 type blockingReader struct{ ctx context.Context }
