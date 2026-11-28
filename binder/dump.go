@@ -3,6 +3,7 @@ package binder
 import (
 	"bytes"
 	"context"
+	"errors"
 	"fmt"
 
 	"github.com/AndroidGoLab/binder/parcel"
@@ -10,8 +11,8 @@ import (
 
 // Dump asks b for its dump text, as `dumpsys <service> <args...>` does,
 // by sending DUMP_TRANSACTION with the write end of a pipe followed by the
-// argument count and UTF-16 arguments (BBinder::onTransact). It returns
-// everything the service wrote before closing the pipe.
+// arguments (BBinder::onTransact). It returns everything the service
+// wrote before closing the pipe.
 //
 // The service's dump permission check applies (shell and root pass).
 //
@@ -26,23 +27,54 @@ func Dump(
 	if err != nil {
 		return nil, fmt.Errorf("dump: %w", err)
 	}
-	defer pipe.Close()
+	defer
+	// Abort the pipe's copier, keeping a close failure.
+	//
+	// Example: after the dump text was collected.
+	func() {
+		if err := pipe.Close(); err != nil {
+			_err = errors.Join(_err, fmt.Errorf("dump: closing pipe: %w", err))
+		}
+	}()
 
 	data := parcel.New()
-	defer func() { ReportParcelRecycleError(ctx, &_err, "dump", "request", data.Recycle()) }()
+	defer
+	// Recycle the request, keeping a recycle failure.
+	//
+	// Example: after the transaction.
+	func() { ReportParcelRecycleError(ctx, &_err, "dump", "request", data.Recycle()) }()
 	data.WriteFileDescriptor(pipe.FD())
-	// A nil list would encode as -1 (null); services expect an empty array.
-	data.WriteStringList(append([]string{}, args...))
+	WriteTransactionArgs(data, args)
 	reply, err := b.Transact(ctx, DumpTransaction, 0, data)
 	if reply != nil && reply != data {
-		defer func() { ReportParcelRecycleError(ctx, &_err, "dump", "reply", reply.Recycle()) }()
+		defer
+		// Recycle the reply, keeping a recycle failure.
+		//
+		// Example: after the transaction.
+		func() { ReportParcelRecycleError(ctx, &_err, "dump", "reply", reply.Recycle()) }()
 	}
 	if err != nil {
 		return nil, fmt.Errorf("dump: %w", err)
 	}
 
-	if err := pipe.Wait(ctx); err != nil {
+	if err := pipe.CloseWriteAndWait(ctx); err != nil {
 		return nil, fmt.Errorf("dump: %w", err)
 	}
 	return out.Bytes(), nil
+}
+
+// WriteTransactionArgs writes args as the non-null String16 array that
+// Binder.java's DUMP and SHELL_COMMAND handlers read with readStringArray
+// (BBinder's dump reads the same count-prefixed form); nil writes an
+// empty array, never null.
+//
+// Example: WriteTransactionArgs(data, []string{"override-status", "0"}).
+func WriteTransactionArgs(
+	data *parcel.Parcel,
+	args []string,
+) {
+	data.WriteInt32(int32(len(args)))
+	for _, arg := range args {
+		data.WriteString16(arg)
+	}
 }

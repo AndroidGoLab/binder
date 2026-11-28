@@ -2786,6 +2786,9 @@ func writeMethodCmd(
 
 // ---- Per-param flag registration ----
 
+// TODO: the emitted `_ = cmd.MarkFlagRequired(...)` lines blanket-ignore
+// an error that only a programming mistake can cause; emit an assertion
+// (panic on error) instead.
 func writeParamFlag(
 	buf *bytes.Buffer,
 	p paramInfo,

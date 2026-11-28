@@ -5,6 +5,7 @@ package main
 import (
 	"context"
 	"encoding/hex"
+	"errors"
 	"fmt"
 	"os"
 	"strconv"
@@ -13,8 +14,10 @@ import (
 	"github.com/spf13/cobra"
 
 	"github.com/AndroidGoLab/binder/binder"
+	"github.com/AndroidGoLab/binder/binder/shellcommand"
 	"github.com/AndroidGoLab/binder/binder/versionaware"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/discovery"
+	"github.com/AndroidGoLab/binder/interop/gadb/proxy"
 	"github.com/AndroidGoLab/binder/parcel"
 	"github.com/AndroidGoLab/binder/servicemanager"
 )
@@ -430,4 +433,55 @@ camelCase or kebab-case) and resolved to a transaction code.`,
 			return nil
 		},
 	}
+}
+
+// newServiceShellCommandCmd runs a service's shell command on this device,
+// or through binder-proxyd with --proxy.
+//
+// Example: bindercli service shell-command thermalservice override-status 0.
+func newServiceShellCommandCmd() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "shell-command <name> [args...]",
+		Short: "Run a service's shell command (SHELL_COMMAND_TRANSACTION, as `cmd` does)",
+		Args:  cobra.MinimumNArgs(1),
+		RunE:
+		// Send the shell command through the local driver, or through
+		// the --proxy daemon's command session.
+		//
+		// Example: `bindercli service shell-command thermalservice reset`.
+		func(cmd *cobra.Command, args []string) (_err error) {
+			addr, err := cmd.Flags().GetString(proxyFlag)
+			if err != nil {
+				return err
+			}
+			if addr != "" {
+				return runRemote(cmd, addr, proxy.CommandRequest{Kind: proxy.CommandKindShellCommand, Args: args})
+			}
+
+			ctx := cmd.Context()
+			conn, err := OpenConn(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer
+			// Release the binder driver, keeping a close failure.
+			//
+			// Example: after the result code arrived.
+			func() { _err = errors.Join(_err, conn.Close(ctx)) }()
+
+			svc, err := conn.GetService(ctx, args[0])
+			if err != nil {
+				return err
+			}
+			code, err := shellcommand.Run(ctx, svc, args[1:], shellcommand.Stdio{Stdin: os.Stdin, Stdout: os.Stdout, Stderr: os.Stderr})
+			if err != nil {
+				return err
+			}
+			return exitStatusResult(int(code))
+		},
+	}
+	addProxyFlag(cmd.Flags())
+	// Flags after the service name belong to its shell command.
+	cmd.Flags().SetInterspersed(false)
+	return cmd
 }

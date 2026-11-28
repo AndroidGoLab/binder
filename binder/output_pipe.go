@@ -14,10 +14,12 @@ import (
 // descriptor and whose read end is copied into a writer concurrently, so
 // a service writing during a transaction never blocks on a full pipe.
 //
-// Example: pass FD() in a DUMP_TRANSACTION parcel, then Wait for the text.
+// Example: pass FD() in a DUMP_TRANSACTION parcel, then CloseWriteAndWait.
 type OutputPipe struct {
 	r, w *os.File
-	done chan error
+	// done is closed once the copier has stored copyErr and stopped.
+	done    chan struct{}
+	copyErr error
 }
 
 // NewOutputPipe creates a pipe whose read end is copied into dst until
@@ -32,14 +34,14 @@ func NewOutputPipe(
 	if err != nil {
 		return nil, fmt.Errorf("pipe: %w", err)
 	}
-	p := &OutputPipe{r: r, w: w, done: make(chan error, 1)}
+	p := &OutputPipe{r: r, w: w, done: make(chan struct{})}
 	observability.Go(ctx,
 		// Copy until EOF, which arrives once every write-end holder closed it.
 		//
 		// Example: a service's dump text lands in dst.
 		func(context.Context) {
-			_, err := io.Copy(dst, r)
-			p.done <- err
+			defer close(p.done)
+			_, p.copyErr = io.Copy(dst, r)
 		})
 	return p, nil
 }
@@ -51,17 +53,19 @@ func (p *OutputPipe) FD() int32 {
 	return int32(p.w.Fd())
 }
 
-// Wait closes the local write end and returns once every remote holder
-// closed its copy and dst received everything, or ctx ends.
+// CloseWriteAndWait closes the local write end, then returns once every
+// remote holder closed its copy and dst received everything, or ctx ends.
 //
 // Example: call after the transaction returned, then read dst.
-func (p *OutputPipe) Wait(ctx context.Context) error {
+func (p *OutputPipe) CloseWriteAndWait(ctx context.Context) error {
 	closeErr := p.w.Close()
+	if closeErr != nil {
+		closeErr = fmt.Errorf("closing write end: %w", closeErr)
+	}
 	select {
-	case err := <-p.done:
-		p.done <- err
-		if err != nil {
-			return errors.Join(closeErr, fmt.Errorf("read: %w", err))
+	case <-p.done:
+		if p.copyErr != nil {
+			return errors.Join(closeErr, fmt.Errorf("read: %w", p.copyErr))
 		}
 		return closeErr
 	case <-ctx.Done():
@@ -70,7 +74,7 @@ func (p *OutputPipe) Wait(ctx context.Context) error {
 }
 
 // Close aborts the copy: it closes both ends and waits for the copier.
-// It is safe after Wait.
+// It is safe after CloseWriteAndWait.
 //
 // Example: defer p.Close() right after NewOutputPipe.
 func (p *OutputPipe) Close() error {
@@ -80,7 +84,6 @@ func (p *OutputPipe) Close() error {
 			errs = append(errs, err)
 		}
 	}
-	err := <-p.done
-	p.done <- err
+	<-p.done
 	return errors.Join(errs...)
 }

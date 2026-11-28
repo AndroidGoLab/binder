@@ -148,9 +148,9 @@ func (d *Daemon) handleConnection(
 			}
 			continue
 		}
-		if length == processRequestMarker {
-			// A process session owns the rest of the connection.
-			d.serveProcess(ctx, conn)
+		if length == commandRequestMarker {
+			// A command session owns the rest of the connection.
+			d.serveCommand(ctx, conn)
 			return
 		}
 		if length == wireFeatureQueryMarker {

@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	"io"
 	"os"
@@ -47,6 +48,9 @@ and invoking Android Binder services using AIDL-generated Go bindings.`,
 			}
 			return nil
 		},
+		// TODO: a RunE error makes cobra skip this hook, so a failing
+		// command loses its CPU/memory profiles; stop and write the
+		// profiles in main after Execute instead.
 		PersistentPostRunE: func(cmd *cobra.Command, _ []string) error {
 			cpuFile, _ := cmd.Flags().GetString("cpuprofile")
 			if cpuFile != "" {
@@ -134,19 +138,26 @@ func main() {
 	cmd.SetErr(io.Discard)
 
 	err := cmd.Execute()
-	switch {
-	case err == nil:
-		return
-	case isUnknownCommandError(err):
+	cobraPrinted := false
+	if isUnknownCommandError(err) {
 		// Phase 2: the user invoked a generated command. Register all
 		// generated commands and retry with normal output.
 		addGeneratedCommands(cmd)
 		cmd.SilenceErrors = false
 		cmd.SilenceUsage = false
 		cmd.SetErr(os.Stderr)
-		if err := cmd.Execute(); err != nil {
-			os.Exit(1)
-		}
+		err = cmd.Execute()
+		cobraPrinted = true
+	}
+
+	var status exitStatusError
+	switch {
+	case err == nil:
+	case errors.As(err, &status):
+		// A remote or shell command's own exit status, not a failure of ours.
+		os.Exit(int(status))
+	case cobraPrinted:
+		os.Exit(1)
 	default:
 		// A built-in command failed. Print the error ourselves since
 		// cobra's error printing was silenced for phase 1.

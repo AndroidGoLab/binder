@@ -52,7 +52,11 @@ func Run(
 	stdio Stdio,
 ) (_ ResultCode, _err error) {
 	logger.Tracef(ctx, "Run(%q)", args)
-	defer func() { logger.Tracef(ctx, "/Run(%q): %v", args, _err) }()
+	defer
+	// Trace the result.
+	//
+	// Example: "/Run([reset]): <nil>".
+	func() { logger.Tracef(ctx, "/Run(%q): %v", args, _err) }()
 
 	stdin := stdio.Stdin
 	if stdin == nil {
@@ -60,33 +64,49 @@ func Run(
 		if err != nil {
 			return 0, fmt.Errorf("opening %s: %w", os.DevNull, err)
 		}
-		defer devNull.Close()
+		defer
+		// Close the /dev/null stand-in, keeping a close failure.
+		//
+		// Example: after the service closed its copy.
+		func() { _err = errors.Join(_err, closeErr("stdin", devNull.Close())) }()
 		stdin = devNull
 	}
 	stdout, err := binder.NewOutputPipe(ctx, writerOrDiscard(stdio.Stdout))
 	if err != nil {
 		return 0, fmt.Errorf("stdout: %w", err)
 	}
-	defer stdout.Close()
+	defer
+	// Abort the stdout copier, keeping a close failure.
+	//
+	// Example: after the output was collected.
+	func() { _err = errors.Join(_err, closeErr("stdout", stdout.Close())) }()
 	stderr, err := binder.NewOutputPipe(ctx, writerOrDiscard(stdio.Stderr))
 	if err != nil {
 		return 0, fmt.Errorf("stderr: %w", err)
 	}
-	defer stderr.Close()
+	defer
+	// Abort the stderr copier, keeping a close failure.
+	//
+	// Example: after the output was collected.
+	func() { _err = errors.Join(_err, closeErr("stderr", stderr.Close())) }()
 
 	receiver := resultReceiver{codes: make(chan ResultCode, 1)}
-	receiverStub := internalos.NewResultReceiverStub(receiver)
-	defer func() {
-		if stub, ok := receiverStub.AsBinder().(*binder.StubBinder); ok {
-			_err = errors.Join(_err, stub.Release(ctx))
-		}
-	}()
+	receiverBinder := internalos.NewResultReceiverStub(receiver).AsBinder()
+	stub, ok := receiverBinder.(*binder.StubBinder)
+	if !ok {
+		return 0, fmt.Errorf("result receiver is a %T, not a local stub", receiverBinder)
+	}
+	defer
+	// Unregister the receiver once the result arrived or ctx ended.
+	//
+	// Example: after the result code was read.
+	func() { _err = errors.Join(_err, stub.Release(ctx)) }()
 
-	if err := transactShellCommand(ctx, b, args, stdin, stdout, stderr, receiverStub.AsBinder()); err != nil {
+	if err := transactShellCommand(ctx, b, args, stdin, stdout, stderr, stub); err != nil {
 		return 0, err
 	}
 
-	if err := errors.Join(stdout.Wait(ctx), stderr.Wait(ctx)); err != nil {
+	if err := errors.Join(stdout.CloseWriteAndWait(ctx), stderr.CloseWriteAndWait(ctx)); err != nil {
 		return 0, fmt.Errorf("collecting output: %w", err)
 	}
 	select {
@@ -95,6 +115,16 @@ func Run(
 	case <-ctx.Done():
 		return 0, fmt.Errorf("awaiting result code: %w", ctx.Err())
 	}
+}
+
+// closeErr labels a close failure of the named stream, or returns nil.
+//
+// Example: errors.Join(_err, closeErr("stdout", stdout.Close())).
+func closeErr(name string, err error) error {
+	if err == nil {
+		return nil
+	}
+	return fmt.Errorf("closing %s: %w", name, err)
 }
 
 // transactShellCommand sends one SHELL_COMMAND_TRANSACTION and checks its reply.
@@ -109,12 +139,15 @@ func transactShellCommand(
 	resultReceiver binder.IBinder,
 ) (_err error) {
 	data := parcel.New()
-	defer func() { binder.ReportParcelRecycleError(ctx, &_err, "shell command", "request", data.Recycle()) }()
+	defer
+	// Recycle the request; this also drops its lease on the receiver stub.
+	//
+	// Example: before Run releases the stub.
+	func() { binder.ReportParcelRecycleError(ctx, &_err, "shell command", "request", data.Recycle()) }()
 	data.WriteFileDescriptor(int32(stdin.Fd()))
 	data.WriteFileDescriptor(stdout.FD())
 	data.WriteFileDescriptor(stderr.FD())
-	// A nil list would encode as -1 (null); services expect an array.
-	data.WriteStringList(append([]string{}, args...))
+	binder.WriteTransactionArgs(data, args)
 	if err := binder.WriteBinderToParcel(ctx, data, nil, b.Transport()); err != nil {
 		return fmt.Errorf("writing shell callback: %w", err)
 	}
@@ -124,7 +157,11 @@ func transactShellCommand(
 
 	reply, err := b.Transact(ctx, binder.ShellTransaction, 0, data)
 	if reply != nil && reply != data {
-		defer func() { binder.ReportParcelRecycleError(ctx, &_err, "shell command", "reply", reply.Recycle()) }()
+		defer
+		// Recycle the reply, keeping a recycle failure.
+		//
+		// Example: after the status header was read.
+		func() { binder.ReportParcelRecycleError(ctx, &_err, "shell command", "reply", reply.Recycle()) }()
 	}
 	if err != nil {
 		return fmt.Errorf("shell command transaction: %w", err)

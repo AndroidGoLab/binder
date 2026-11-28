@@ -1558,10 +1558,12 @@ Core subcommands:
 | `bindercli service methods <name>`               | List all methods with their transaction codes              |
 | `bindercli service transact <name> <code-or-method> [hex]` | Send a raw binder transaction (code or method name) |
 | `bindercli service resolve <name> <method-or-code>` | Resolve between method names and transaction codes      |
+| `bindercli service shell-command <name> [args…] [--proxy host:port]` | Run a service's shell command (`SHELL_COMMAND_TRANSACTION`, what `cmd` does) locally or through binder-proxyd; exits with its result code |
 | `bindercli aidl compile [-I path] <files>`       | Compile `.aidl` files to Go                                |
 | `bindercli aidl parse <file>`                    | Dump parsed AIDL AST as JSON                               |
 | `bindercli aidl check <files>`                   | Validate AIDL files without generating                     |
 | `bindercli <descriptor> <method> [--flags]`      | Call any AIDL method with typed parameters                 |
+| `bindercli remote --proxy host:port shell [command…]` | Run a command as binder-proxyd's user (an interactive shell from a terminal when no command is given); exits with its status |
 
 Global flags: `--format json|text|auto`, `--binder-device`, `--map-size`.
 
@@ -2390,6 +2392,14 @@ defer sess.Close(ctx)
 // Session manages the daemon lifecycle and port forwarding;
 // binder calls are routed through the remote transport.
 ```
+
+binder-proxyd also serves command sessions on the same `-listen`
+address: a program (`exec`), an interactive shell on a pseudo-terminal,
+or a service's shell command (`_CMD`), run as the daemon's user with
+streamed stdin/stdout/stderr and the exit status (`proxy.RunCommand`,
+`bindercli remote` / `service shell-command --proxy`). There is no
+authentication, and the default `-listen :7100` accepts connections on
+all interfaces; pass `-listen 127.0.0.1:7100` to keep it local.
 
 </details>
 

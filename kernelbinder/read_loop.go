@@ -38,13 +38,18 @@ func (d *Driver) RegisterReceiver(
 	// reused — Open always returns a fresh instance. If RegisterReceiver
 	// is called after Close, the read loop will not start, which is the
 	// intended behavior (the fd is already closed).
-	d.readLoopOnce.Do(func() {
-		d.readLoopStarted.Store(true)
-		// The loop serves every receiver for the driver's lifetime and
-		// stops only on Close (readLoopStop); the first registrant's ctx
-		// must not end it, or later receivers never get their calls.
-		observability.Go(context.WithoutCancel(ctx), d.runReadLoop)
-	})
+	d.readLoopOnce.Do(
+		// Start the read loop once, for the driver's lifetime.
+		//
+		// Example: the first callback stub registered on this driver.
+		func() {
+			d.readLoopStarted.Store(true)
+			// The loop serves every receiver for the driver's lifetime and
+			// stops only on Close (readLoopStop); it keeps no part of the
+			// first registrant's ctx except its logger, so that ctx ending
+			// cannot stop later receivers' calls.
+			observability.Go(logger.CtxWithLogger(context.Background(), logger.FromCtx(ctx)), d.runReadLoop)
+		})
 
 	logger.Tracef(ctx, "/RegisterReceiver: cookie=0x%x", cookie)
 	return cookie
@@ -90,7 +95,10 @@ func (d *Driver) lookupReceiver(
 }
 
 // runReadLoop is the background goroutine that reads BR_* events
-// from the binder driver and dispatches incoming transactions.
+// from the binder driver and dispatches incoming transactions, until
+// Close signals readLoopStop. ctx carries only the logger.
+//
+// Example: started once by the first RegisterReceiver.
 func (d *Driver) runReadLoop(
 	ctx context.Context,
 ) {

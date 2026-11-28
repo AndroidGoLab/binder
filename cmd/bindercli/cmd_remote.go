@@ -3,6 +3,7 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	"os"
 
@@ -10,62 +11,42 @@ import (
 	"github.com/spf13/pflag"
 	"golang.org/x/term"
 
-	"github.com/AndroidGoLab/binder/binder/shellcommand"
 	"github.com/AndroidGoLab/binder/interop/gadb/proxy"
 )
 
 // proxyFlag names the binder-proxyd address flag shared by the commands
-// that can run through the daemon's process stream.
+// that can run through the daemon's command sessions.
 const proxyFlag = "proxy"
+
+// exitStatusError carries a remote or shell command's nonzero exit
+// status out of RunE; main exits with it without printing an error.
+//
+// Example: return exitStatusError(1) after `false`.
+type exitStatusError int
+
+// Error describes the exit status.
+//
+// Example: "exit status 3".
+func (e exitStatusError) Error() string {
+	return fmt.Sprintf("exit status %d", int(e))
+}
+
+// exitStatusResult maps a command's exit status to RunE's result: nil
+// for 0, otherwise an exitStatusError.
+//
+// Example: return exitStatusResult(int(code)).
+func exitStatusResult(status int) error {
+	if status == 0 {
+		return nil
+	}
+	return exitStatusError(status)
+}
 
 // addProxyFlag defines --proxy on flags.
 //
 // Example: addProxyFlag(cmd.Flags()) on a command that may run remotely.
 func addProxyFlag(flags *pflag.FlagSet) {
 	flags.String(proxyFlag, "", "binder-proxyd address (host:port) to run through")
-}
-
-// newServiceShellCommandCmd runs a service's shell command on this device,
-// or through binder-proxyd with --proxy.
-//
-// Example: bindercli service shell-command thermalservice override-status 0.
-func newServiceShellCommandCmd() *cobra.Command {
-	cmd := &cobra.Command{
-		Use:   "shell-command <name> [args...]",
-		Short: "Run a service's shell command (SHELL_COMMAND_TRANSACTION, as `cmd` does)",
-		Args:  cobra.MinimumNArgs(1),
-		RunE: func(cmd *cobra.Command, args []string) error {
-			addr, err := cmd.Flags().GetString(proxyFlag)
-			if err != nil {
-				return err
-			}
-			if addr != "" {
-				return runRemote(cmd, addr, proxy.ProcessRequest{Kind: proxy.ProcessKindShellCommand, Args: args})
-			}
-
-			ctx := cmd.Context()
-			conn, err := OpenConn(ctx, cmd)
-			if err != nil {
-				return err
-			}
-			defer conn.Close(ctx)
-
-			svc, err := conn.GetService(ctx, args[0])
-			if err != nil {
-				return err
-			}
-			code, err := shellcommand.Run(ctx, svc, args[1:], shellcommand.Stdio{Stdin: os.Stdin, Stdout: os.Stdout, Stderr: os.Stderr})
-			if err != nil {
-				return err
-			}
-			exitWith(int(code))
-			return nil
-		},
-	}
-	addProxyFlag(cmd.Flags())
-	// Flags after the service name belong to its shell command.
-	cmd.Flags().SetInterspersed(false)
-	return cmd
 }
 
 // newRemoteCmd groups commands run on a device through binder-proxyd.
@@ -77,7 +58,9 @@ func newRemoteCmd() *cobra.Command {
 		Short: "Run commands on a device through binder-proxyd",
 	}
 	addProxyFlag(cmd.PersistentFlags())
-	_ = cmd.MarkPersistentFlagRequired(proxyFlag)
+	if err := cmd.MarkPersistentFlagRequired(proxyFlag); err != nil {
+		panic(fmt.Errorf("marking --%s required: %w", proxyFlag, err))
+	}
 	cmd.AddCommand(newRemoteShellCmd())
 	return cmd
 }
@@ -90,12 +73,17 @@ func newRemoteShellCmd() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "shell [command [args...]]",
 		Short: "Run a command as binder-proxyd's user; without one, a shell (interactive on a terminal)",
-		RunE: func(cmd *cobra.Command, args []string) error {
+		RunE:
+		// Run the command on pipes, or an interactive shell on a
+		// terminal when there is no command and stdin is a terminal.
+		//
+		// Example: `bindercli remote --proxy A shell` from a terminal.
+		func(cmd *cobra.Command, args []string) error {
 			addr, err := cmd.Flags().GetString(proxyFlag)
 			if err != nil {
 				return err
 			}
-			req := proxy.ProcessRequest{Kind: proxy.ProcessKindExec, Args: args}
+			req := proxy.CommandRequest{Kind: proxy.CommandKindExec, Args: args}
 			stdinFD := int(os.Stdin.Fd())
 			if len(args) > 0 || !term.IsTerminal(stdinFD) {
 				return runRemote(cmd, addr, req)
@@ -110,15 +98,14 @@ func newRemoteShellCmd() *cobra.Command {
 			if err != nil {
 				return fmt.Errorf("entering raw mode: %w", err)
 			}
-			code, err := proxy.RunProcess(cmd.Context(), addr, req, processStdio())
-			if restoreErr := term.Restore(stdinFD, state); restoreErr != nil && err == nil {
-				err = fmt.Errorf("restoring terminal: %w", restoreErr)
+			code, err := proxy.RunCommand(cmd.Context(), addr, req, commandStdio())
+			if restoreErr := term.Restore(stdinFD, state); restoreErr != nil {
+				err = errors.Join(err, fmt.Errorf("restoring terminal: %w", restoreErr))
 			}
 			if err != nil {
 				return err
 			}
-			exitWith(int(code))
-			return nil
+			return exitStatusResult(int(code))
 		},
 	}
 	// Flags after the command belong to it: `shell ls -l`.
@@ -127,34 +114,24 @@ func newRemoteShellCmd() *cobra.Command {
 }
 
 // runRemote runs req through the daemon at addr with this process's stdio
-// and exits with the remote exit code.
+// and returns its exit status as RunE's result.
 //
 // Example: the non-terminal body of the remote-capable commands.
 func runRemote(
 	cmd *cobra.Command,
 	addr string,
-	req proxy.ProcessRequest,
+	req proxy.CommandRequest,
 ) error {
-	code, err := proxy.RunProcess(cmd.Context(), addr, req, processStdio())
+	code, err := proxy.RunCommand(cmd.Context(), addr, req, commandStdio())
 	if err != nil {
 		return err
 	}
-	exitWith(int(code))
-	return nil
+	return exitStatusResult(int(code))
 }
 
-// processStdio lends this process's standard streams to a remote process.
+// commandStdio lends this process's standard streams to a remote command.
 //
-// Example: proxy.RunProcess(ctx, addr, req, processStdio()).
-func processStdio() proxy.ProcessStdio {
-	return proxy.ProcessStdio{Stdin: os.Stdin, Stdout: os.Stdout, Stderr: os.Stderr}
-}
-
-// exitWith ends the process with a command's nonzero exit code.
-//
-// Example: exitWith(1) after `false`.
-func exitWith(code int) {
-	if code != 0 {
-		os.Exit(code)
-	}
+// Example: proxy.RunCommand(ctx, addr, req, commandStdio()).
+func commandStdio() proxy.CommandStdio {
+	return proxy.CommandStdio{Stdin: os.Stdin, Stdout: os.Stdout, Stderr: os.Stderr}
 }
